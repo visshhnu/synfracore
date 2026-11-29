@@ -36,6 +36,28 @@ function groupByLevel(questions: InterviewQuestion[]): Record<Level, InterviewQu
   return grouped;
 }
 
+// Server-safe inline-code rendering for plain strings that use backtick
+// spans (` `terraform apply` `, ` `kubectl describe pod` `, etc.) without
+// pulling in a markdown library or dangerouslySetInnerHTML — this content
+// is our own authored data (lib/data/interview-bank), not user input, but
+// there's no reason to render it as raw HTML when a plain split/wrap is
+// enough. Splitting on "`" alternates plain text and code: even indices are
+// plain, odd indices are what was between a pair of backticks.
+function renderInline(text: string) {
+  return text.split("`").map((segment, i) =>
+    i % 2 === 1 ? (
+      <code
+        key={i}
+        style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.92em", background: "var(--bg-2)", padding: "1px 5px", borderRadius: "4px" }}
+      >
+        {segment}
+      </code>
+    ) : (
+      <span key={i}>{segment}</span>
+    )
+  );
+}
+
 export default async function InterviewRolePage({ params }: Props) {
   const { role } = await params;
   const r = interviewRoles[role];
@@ -74,10 +96,10 @@ export default async function InterviewRolePage({ params }: Props) {
               {grouped[level].map((q) => (
                 <details key={q.id} id={q.id} style={{ background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px 20px" }}>
                   <summary style={{ cursor: "pointer", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "15px", color: "var(--text-1)" }}>
-                    {q.question}
+                    {renderInline(q.question)}
                   </summary>
                   <div style={{ marginTop: "16px", color: "var(--text-3)", fontSize: "14px", lineHeight: 1.7 }}>
-                    {q.answer}
+                    {renderInline(q.answer)}
                   </div>
                   <div style={{ marginTop: "16px" }}>
                     <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-4)", textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: "8px" }}>
@@ -85,13 +107,13 @@ export default async function InterviewRolePage({ params }: Props) {
                     </div>
                     <ul style={{ margin: 0, paddingLeft: "20px", color: "var(--text-3)", fontSize: "13px", lineHeight: 1.7 }}>
                       {q.lookFor.map((item, i) => (
-                        <li key={i}>{item}</li>
+                        <li key={i}>{renderInline(item)}</li>
                       ))}
                     </ul>
                   </div>
                   {q.followUp && (
                     <div style={{ marginTop: "14px", fontSize: "13px", color: "var(--text-4)" }}>
-                      <strong style={{ color: "var(--text-3)" }}>Likely follow-up:</strong> {q.followUp}
+                      <strong style={{ color: "var(--text-3)" }}>Likely follow-up:</strong> {renderInline(q.followUp)}
                     </div>
                   )}
                   <div style={{ marginTop: "16px" }}>
