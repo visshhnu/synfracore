@@ -162,7 +162,7 @@ export const questions: InterviewQuestion[] = [
     level: "fresher",
     question: "How do you keep credentials out of a pipeline definition file while the pipeline still needs to use them?",
     answer:
-      "The pipeline file itself should never contain a literal secret value — only a reference to where one lives. Most CI systems provide a credentials store or secrets manager where the actual value is stored once, and the pipeline references it by an ID or name, with the platform injecting the real value only at run time into the build's environment. This keeps the pipeline definition itself safe to read, review, and even keep in a public or widely-readable repository, since there's genuinely nothing sensitive in it — only a pointer. It also makes rotation simpler: updating the secret in the store doesn't require touching any pipeline file at all. The one thing to watch for separately is secrets leaking into build logs (a script accidentally echoing an environment variable, for instance) — keeping the secret out of the pipeline file doesn't automatically protect it from being printed somewhere it shouldn't be during the build itself.",
+      "A pipeline definition should hold nothing more sensitive than a name or identifier pointing at where a credential is kept, never the credential's actual value written out in the file. The platform's own credential store, or an external secrets manager, owns the real value and hands it to the running job only at execution time, through an injected environment variable or a mounted file, so the definition itself stays something you could hand to anyone without exposing anything. That separation also makes rotating a credential painless: the store gets updated once, and every pipeline referencing it by name picks up the new value automatically, with no pipeline file needing to change at all. One thing this doesn't automatically protect against is a build step that carelessly prints an environment variable to its own log output — keeping the secret out of the pipeline file doesn't stop a script inside that pipeline from accidentally exposing it somewhere else during the run.",
     lookFor: [
       "references credentials by ID/name from a store, never a literal value in the pipeline file",
       "explains why this keeps the pipeline file itself safe to read or share",
@@ -291,7 +291,7 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     question: "A Pod under heavy load becomes slow to respond. Should that trip its liveness probe or its readiness probe, and why does the distinction actually matter?",
     answer:
-      "It should trip the readiness probe, not the liveness probe. A readiness probe answers 'should this Pod currently receive traffic?' — if it fails, the Pod is simply pulled out of the Service's routing targets until it passes again, with no restart involved, which gives an overloaded Pod room to catch up without losing its current state or in-flight work. A liveness probe answers a different question — 'is this process still working, or should it be killed and restarted?' — and if it fails, kubelet kills the container outright. Using one probe for both jobs is a real, common misconfiguration: if a single probe type is wired to both decisions, a Pod that's merely slow under load gets killed and restarted instead of just temporarily taken out of rotation, which doesn't fix the underlying load problem and adds restart churn on top of it. Configuring them separately — a readiness probe tuned to the Pod's actual responsiveness, a liveness probe tuned to genuine process health — avoids that unnecessary restart loop.",
+      "It should trip the readiness check, not the liveness check. Readiness governs whether a Pod is currently eligible for new traffic — once it starts failing, the orchestrator simply stops sending requests its way and waits for it to recover, without touching the running container process at all. Liveness asks an entirely different question: whether the container's own process has become unresponsive and needs to be killed and relaunched. Wiring both checks to the same underlying signal is a recurring misstep in real clusters, because a Pod that's merely overloaded and answering slowly then gets torn down and restarted on top of already being overloaded, instead of being quietly excluded from the traffic rotation until it catches up on its own. That extra restart adds startup overhead at exactly the moment the Pod needed breathing room, not a cold restart — the opposite of what the situation actually calls for.",
     lookFor: [
       "correctly identifies readiness, not liveness, as the one that should trip here",
       "explains readiness failing removes the Pod from traffic without restarting it",
@@ -322,7 +322,7 @@ export const questions: InterviewQuestion[] = [
     level: "senior",
     question: "Pods are stuck Pending, but the Cluster Autoscaler isn't adding any new nodes. Walk through how you'd debug this.",
     answer:
-      "The Cluster Autoscaler only adds a node when it can actually determine that doing so would let a specific Pending Pod schedule — if it can't make that determination, it simply does nothing, and critically, it doesn't surface an error on the Pod itself, so the silence can look like the autoscaler is just broken or slow. The most common real cause: the Pending Pods carry a node selector, affinity rule, or toleration that no node type the autoscaler is actually configured to provision satisfies. The autoscaler genuinely cannot create a node matching a constraint it has no node-pool template for, so from its perspective adding a node wouldn't help, and it correctly (if unhelpfully) leaves the Pods Pending rather than scaling anything. The first concrete step is `kubectl describe pod <pending-pod>` to read the exact scheduling constraint directly from the events/conditions, rather than guessing — then checking whether any configured node pool or autoscaling group actually matches that constraint. Only once that's confirmed clean is it worth looking at autoscaler-specific limits like max node count or cooldown settings.",
+      "An autoscaler only provisions a new node when its own calculation shows that node would actually resolve a specific pod's pending state — when it can't reach that conclusion, it simply stays idle, and nothing gets reported back on the pod itself to explain why, which is what makes this look like a malfunction rather than the system working exactly as designed. In practice the usual culprit is a scheduling requirement attached to the pod — a required node label, an affinity rule, or a taint toleration — that doesn't match anything the autoscaler is set up to create. It has no template for provisioning a node that would satisfy that requirement, so by its own logic, adding one wouldn't help, and the pod sits pending indefinitely as a result. Rather than assuming the autoscaler is broken, pull the actual scheduling requirement straight from `kubectl describe pod <pending-pod>`'s events first, then separately confirm whether any node pool the autoscaler manages is even capable of meeting it. Only after that comes back clean is it worth checking autoscaler-specific limits like a max node cap.",
     lookFor: [
       "explains the autoscaler only scales when it can determine a new node would actually let the Pod schedule",
       "names the common cause: a scheduling constraint no configured node pool satisfies",
@@ -412,7 +412,7 @@ export const questions: InterviewQuestion[] = [
     lesson: { academy: "devops", technology: "terraform", section: "advanced" },
   },
 
-  // ───────────────────────── ansible (3: 2 fresher, 1 mid) ─────────────────────────
+  // ───────────────────────── ansible (4: 3 fresher, 1 mid) ─────────────────────────
   {
     id: "devops-engineer-ansible-001",
     role: "devops-engineer",
@@ -459,6 +459,21 @@ export const questions: InterviewQuestion[] = [
     followUp: "How would you roll a change out to 10% of those hosts first before the rest?",
     lesson: { academy: "devops", technology: "ansible", section: "intermediate" },
   },
+  {
+    id: "devops-engineer-ansible-004",
+    role: "devops-engineer",
+    topic: "ansible",
+    level: "fresher",
+    question: "What's the difference between an Ansible ad-hoc command and a playbook, and when would you reach for each?",
+    answer:
+      "An ad-hoc command is a single module run directly from the command line against some set of hosts in the inventory, with nothing saved anywhere afterward — `ansible all -m ping` to check connectivity, or a one-off command to restart a service right now, are typical examples. It's quick, but it's a one-time action: there's no record of it beyond your shell history, and running the exact same thing again later means typing it again. A playbook is a YAML file describing a set of tasks meant to be run repeatedly and kept under version control, which makes it the right choice for anything that represents real, ongoing configuration rather than a quick check or an emergency one-off fix. The practical rule of thumb is reaching for an ad-hoc command when you just need to verify something or take a single immediate action, and writing a playbook the moment the same steps are likely to be needed again, by you or anyone else, since only the playbook leaves a reusable, reviewable record behind.",
+    lookFor: [
+      "defines an ad-hoc command as a single, one-off module run with nothing saved afterward",
+      "defines a playbook as a reusable, version-controlled set of tasks",
+      "gives a practical rule for choosing between them (quick check/one-off vs. repeatable configuration)",
+    ],
+    lesson: { academy: "devops", technology: "ansible", section: "fundamentals" },
+  },
 
   // ───────────────────────── monitoring (4: 1 fresher, 2 mid, 1 senior) ─────────────────────────
   {
@@ -468,7 +483,7 @@ export const questions: InterviewQuestion[] = [
     level: "fresher",
     question: "Why does Prometheus pull metrics from applications instead of having applications push them in?",
     answer:
-      "Pulling gives Prometheus direct control over scrape timing and, just as importantly, direct visibility into target health: if a scrape to a target fails — timeout, connection refused, whatever the reason — Prometheus itself records that as `up == 0` for that target, which is a genuinely useful signal on its own, separate from whatever metrics the target would have reported. It also keeps application code simpler: an app just exposes a `/metrics` endpoint and doesn't need to know where the monitoring system lives, or implement its own retry and backoff logic against a metrics backend. The real exception to this model is short-lived batch or cron jobs that finish and exit before a scheduled scrape could ever reach them — there's nothing to pull from once the job has already exited. That's specifically what the Pushgateway exists for: the job pushes its result metrics there once, and Prometheus scrapes the Pushgateway itself on its normal schedule, so the pull model is preserved even for jobs that can't be scraped directly.",
+      "With a pull model, the monitoring system itself decides when and how often to check each target, and a failed attempt becomes meaningful data on its own — a target that doesn't answer gets marked as down for that interval automatically, which is a useful signal in its own right rather than just a gap in the data. This also shifts responsibility away from the instrumented application: it has no idea who is watching it or how often, carries no logic for reconnecting or retrying against a collector, and only has to answer when it's actually asked. The one case this doesn't naturally cover is a process that starts, finishes, and exits entirely within the gap between two collection intervals — there's no live target left to check by the time anyone would look. That's precisely why a push-based side door exists for this model: a short-lived job can hand its results off to an intermediary that stays running to be polled normally, rather than the whole monitoring approach switching away from pulling as its general pattern.",
     lookFor: [
       "explains pull gives Prometheus control over scrape timing and visibility into target health (up==0 on failure)",
       "explains applications don't need to know where monitoring lives or handle their own retry logic",
@@ -498,7 +513,7 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     question: "A Grafana panel shows 'No data.' What's your diagnostic order for finding out whether the problem is the query itself, the datasource connection, or something further upstream?",
     answer:
-      "The first move is running the exact same query directly in Prometheus's own UI, bypassing Grafana entirely — Grafana adds a layer on top of the raw data source that can obscure whether a problem is in the query or in Grafana's connection to the data source, so checking the source of truth first narrows that immediately. If the raw query also returns nothing in Prometheus itself, the problem is upstream of Grafana altogether and has nothing to do with the dashboard: a wrong metric name, a label selector that doesn't match anything that actually exists, or the target simply not being scraped in the first place (worth checking `up` for that target directly). If the same query does return data in Prometheus's own UI but still shows nothing in the Grafana panel, the problem is specific to Grafana — check the panel's configured time range against when the data actually exists first, since a surprisingly large share of 'no data' panels are really just looking at the wrong time window, and then check the datasource configuration itself for drift, particularly after any recent change to where Prometheus is reachable from.",
+      "Start by running the identical query straight against the data source's own query interface, skipping Grafana's dashboard entirely — Grafana sits between you and the real data, so looking there first risks debugging the wrong layer of the stack. If that direct query also comes back empty, the issue has nothing to do with the dashboard at all: a metric name that's since changed, a label filter that no longer matches any series, or a target that stopped being scraped are the usual suspects, and every one of them lives upstream of Grafana entirely. If instead the data source genuinely returns results when queried directly, but the panel still shows nothing, the fault is specific to how that panel is configured — check first whether its selected time window actually overlaps with when the data exists, since that alone explains a surprising share of 'missing' panels, and only after ruling that out look at whether the datasource connection itself has drifted, for instance after the backend's address changed.",
     lookFor: [
       "checks the raw query directly against Prometheus's own UI first, not just inside Grafana",
       "if the raw query also returns nothing, correctly concludes the problem is upstream of Grafana entirely",
@@ -587,12 +602,12 @@ export const questions: InterviewQuestion[] = [
     lesson: { academy: "devops", technology: "incident", section: "faq" },
   },
 
-  // ───────────────────────── ai-era (4: 1 fresher, 2 mid, 1 senior) ─────────────────────────
+  // ───────────────────────── ai-era (4: 3 mid, 1 senior) ─────────────────────────
   {
     id: "devops-engineer-ai-era-001",
     role: "devops-engineer",
     topic: "ai-era",
-    level: "fresher",
+    level: "mid",
     question: "A teammate opens a PR with AI-generated Terraform for a new production database. What do you specifically check before approving it, beyond just 'does the plan output look reasonable'?",
     answer:
       "The plan output needs the same scrutiny you'd give a human-written change, not less — a clean-looking plan summary isn't proof of correctness, and a confidently-generated change can still get specifics wrong. Start by reading the actual resource-level details rather than trusting the overall shape: does it expose anything to a wider network range than intended, are IAM permissions scoped as narrowly as the task actually needs rather than broad defaults, do naming and tagging follow the team's existing conventions, and is the region/account target actually the right one. Pay particular attention to anything the plan shows as a forced replacement or deletion, since that's exactly the kind of destructive consequence that's easy to skim past in a long plan output if you're reading quickly. The underlying principle is that the review bar doesn't drop just because the author is an AI tool instead of a person — if anything, treating it with equal or slightly more scrutiny than a human-authored PR touching the same resources is the safer default until there's real track-record evidence either way.",
