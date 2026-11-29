@@ -4,7 +4,8 @@
 // runtime error to catch it, and a duplicated id silently makes two
 // questions collide under the same React key / anchor. Fails loudly instead.
 //
-// Checks, across every lib/data/interview-bank/*.ts file except types.ts:
+// Checks, across every lib/data/interview-bank/*.ts role file (excluding
+// types.ts and the index.ts barrel that re-exports interviewRoles):
 //   1. No duplicate `id` across the whole bank (not just within one role file).
 //   2. Every `lesson` {academy,technology,section} is a real key in
 //      lib/content/index.ts's contentRegistry — same source of truth
@@ -54,7 +55,7 @@ const registrySrc = readFileSync(REGISTRY_PATH, "utf8");
 const registryKeys = new Set([...registrySrc.matchAll(/\["([^"]+)","[^"]+"\]/g)].map((m) => m[1]));
 
 const bankFiles = readdirSync(BANK_DIR)
-  .filter((f) => f.endsWith(".ts") && f !== "types.ts")
+  .filter((f) => f.endsWith(".ts") && f !== "types.ts" && f !== "index.ts")
   .sort();
 
 if (bankFiles.length === 0) {

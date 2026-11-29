@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { MessageSquare, ArrowRight, Star, Target, Zap } from "lucide-react";
+import { MessageSquare, ArrowRight, Star, Target, Zap, Briefcase } from "lucide-react";
 import { academies } from "@/lib/data/academies";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { interviewRoles } from "@/lib/data/interview-bank";
 
 const totalTechnologies = academies.reduce(
   (sum, a) => sum + a.domains.reduce((dSum, d) => dSum + d.technologies.length, 0),
@@ -106,6 +107,26 @@ export default function InterviewPage() {
             <div style={{ fontSize: "12px", color: "var(--text-4)" }}>{stat.label}</div>
           </div>
         ))}
+      </div>
+
+      {/* Practice by role */}
+      <div style={{ marginBottom: "64px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
+          <Briefcase size={22} color="#3B82F6" />
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "20px" }}>Practice by Role</h2>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "14px" }}>
+          {Object.entries(interviewRoles).map(([slug, role]) => (
+            <Link key={slug} href={`/interview/${slug}`} className="hover-link"
+              style={{ display: "block", padding: "20px", background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "14px", textDecoration: "none" }}>
+              <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "16px", color: "var(--text-1)", marginBottom: "8px" }}>{role.title}</div>
+              <div style={{ color: "var(--text-4)", fontSize: "13px", lineHeight: 1.6, marginBottom: "12px" }}>{role.summary}</div>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "13px", fontWeight: 600 }}>
+                {role.questions.length} questions <ArrowRight size={13} />
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Interview Tracks */}

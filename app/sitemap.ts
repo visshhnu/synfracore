@@ -3,6 +3,7 @@ import { academies, getAllTechnologies } from "@/lib/data/academies";
 import { roadmaps, certifications, techSections, nonTechSections, nonTechAcademyIds } from "@/lib/data/navigation";
 import { hasContent } from "@/lib/content";
 import { articles as blogArticles } from "@/lib/data/blogPosts";
+import { interviewRoles } from "@/lib/data/interview-bank";
 
 const BASE = "https://synfracore.com";
 
@@ -92,6 +93,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 6. Every real blog post
   Object.keys(blogArticles).forEach((slug) => {
     entries.push({ url: `${BASE}/blog/${slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  });
+
+  // 7. Every role that has an interview bank (lib/data/interview-bank)
+  Object.keys(interviewRoles).forEach((role) => {
+    entries.push({ url: `${BASE}/interview/${role}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   });
 
   return entries;
