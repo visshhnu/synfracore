@@ -519,6 +519,10 @@ const securityAcademy: Academy = {
         // registry (lib/content/index.ts) but was never wired into this
         // navigation file, same pattern as the earlier law/law orphan.
         { slug: "devsecops", name: "DevSecOps", icon: "🔗", description: "Shift-left security pipeline integration — pre-commit scanning through runtime defense, tying Vault, Trivy, SonarQube, OPA/Kyverno, and Falco into one workflow", level: "Advanced", tags: ["DevSecOps", "Shift-Left", "Pipeline Security", "OPA"] },
+        // GAP-1 (new 2026-11-30): closes the interview-bank ai-engineer
+        // role's gap — the bank linked an "ai-security" lesson before this
+        // technology or its content existed.
+        { slug: "ai-security", name: "AI Security", icon: "🛡️", description: "Securing LLM applications — prompt injection, agent permission scoping, data exfiltration through tool use, and the OWASP LLM risk categories", level: "Advanced", tags: ["AI Security", "Prompt Injection", "Agents"] },
       ],
     },
   ],
