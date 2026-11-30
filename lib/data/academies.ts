@@ -396,6 +396,10 @@ const aiAcademy: Academy = {
       technologies: [
         { slug: "llmops", name: "LLMOps", icon: "⚙️", description: "Production LLM ops — prompt versioning, caching, evaluation, guardrails, cost", level: "Advanced", tags: ["LLMOps", "Production", "Monitoring"] },
         { slug: "openai", name: "OpenAI API", icon: "🌟", description: "GPT-4, DALL-E, Whisper, embeddings — building with OpenAI's platform", level: "Intermediate", tags: ["OpenAI", "GPT-4", "API"] },
+        // GAP-1 (new 2026-11-30): closes the interview-bank ai-engineer
+        // role's gap — the bank linked an "ai-evals" lesson before this
+        // technology or its content existed.
+        { slug: "ai-evals", name: "AI Evals", icon: "📊", description: "Evaluating LLM systems properly — golden sets, LLM-as-judge, regression detection, and why vibes aren't a metric", level: "Advanced", tags: ["Evals", "LLMOps", "Testing"] },
       ],
     },
   ],
