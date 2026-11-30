@@ -89,7 +89,7 @@ export default function InterviewPage() {
           Interview Hub
         </h1>
         <p style={{ color: "var(--text-4)", fontSize: "18px", maxWidth: "560px", margin: "0 auto", lineHeight: 1.7 }}>
-          1000+ curated interview questions across 101 technologies. Every topic has Beginner, Intermediate, and Advanced Q&amp;A.
+          1000+ curated interview questions across {totalTechnologies} technologies. Every topic has Beginner, Intermediate, and Advanced Q&amp;A.
         </p>
       </div>
 
