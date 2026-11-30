@@ -85,7 +85,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
   "data-analyst": {
     title: "Data Analyst",
     summary:
-      "40+ original questions across SQL, Excel, pandas, data visualization, Power BI, Tableau, statistics fundamentals, stakeholder communication, and the AI-era skills every data analyst interview now touches.",
+      "40 original questions across SQL, Excel, pandas, data visualization, Power BI, Tableau, statistics fundamentals, stakeholder communication, and the AI-era skills every data analyst interview now touches.",
     category: "tech",
     questions: dataAnalystQuestions,
   },

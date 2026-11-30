@@ -24,6 +24,17 @@
 //      used for the original "actual"/"actually" tic, which just moved the
 //      same problem under new names at the old, much looser per-answer
 //      limit (≤1 per answer still let a 40-45 question file carry dozens).
+//   6. Article check, across question + answer + lookFor + followUp text:
+//      flags "a" directly before a vowel-letter word and "an" directly
+//      before a consonant-letter word — the mechanical letter rule, not a
+//      pronunciation judgment. ARTICLE_ALLOWLIST carries the words where
+//      spelling and sound disagree (acronyms whose letter-name starts with
+//      a vowel sound — an HR, an SQL, an LLM, an SLA — silent-h words like
+//      an hourly/an honest, and vowel-letter words with a leading
+//      consonant sound like a user/a utility/a one-off). Caught 16
+//      real errors on first run, all pre-existing — most traceable to an
+//      earlier filler-word deletion removing a word standing between the
+//      article and its noun (e.g. "an actual failure" -> "an failure").
 //
 // Loads each bank file by actually executing it (esbuild -> CJS -> require),
 // the same loadModule pattern generate-content-registry.mjs uses — a regex
@@ -57,6 +68,61 @@ const MIN_COUNTS = { fresher: 15, mid: 15, senior: 10 };
 const MIN_AI_ERA = 4;
 const WORD_MIN = 80;
 const WORD_MAX = 220;
+
+// A letter's own name starts with a vowel sound for these: F("eff"),
+// H("aitch"), L("ell"), M("em"), N("en"), R("ar"), S("ess"), X("ex") — plus
+// the real vowels. An acronym (detected as starting with an uppercase
+// letter — HR, SQL, LLM, SLA, XSS, HttpOnly) beginning with one of these
+// correctly takes "an" despite the consonant spelling.
+const VOWEL_SOUND_LETTERS = new Set(["A", "E", "F", "H", "I", "L", "M", "N", "O", "R", "S", "X"]);
+
+// Lowercase words (not acronyms) where spelling and sound disagree.
+const AN_ALLOWLIST = new Set(["hour", "hourly", "hours", "honest", "honor", "honors", "honorable", "heir", "heirs"]);
+const A_ALLOWLIST = new Set([
+  "user", "users", "utility", "utilities", "union", "unions", "unique", "uniquely",
+  "unit", "units", "unified", "universal", "universally", "uuid", "uuids", "url", "urls",
+  "unix", "usable", "useful", "use", "used", "using", "usually", "one", "ones", "once",
+]);
+
+function checkArticles(text, label) {
+  const violations = [];
+  if (!text) return violations;
+  const re = /\b(a|an)\s+([A-Za-z][A-Za-z-]*)/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const article = m[1].toLowerCase();
+    const word = m[2];
+    const firstLetter = word[0];
+    const isUpperFirst = firstLetter === firstLetter.toUpperCase() && firstLetter !== firstLetter.toLowerCase();
+    // Compare against just the leading stem before any hyphen, so a
+    // hyphenated compound ("one-off", "one-time", "unified-code") is
+    // checked against the allowlist by its real first word ("one",
+    // "unified"), not the full hyphenated token.
+    const wordLower = word.toLowerCase().split("-")[0];
+
+    if (article === "an") {
+      // "an" before a consonant-letter word is wrong unless it's an
+      // acronym/word whose sound actually starts with a vowel.
+      const isVowelLetter = "aeiou".includes(firstLetter.toLowerCase());
+      if (!isVowelLetter) {
+        const soundsVowel = isUpperFirst
+          ? VOWEL_SOUND_LETTERS.has(firstLetter.toUpperCase())
+          : AN_ALLOWLIST.has(wordLower);
+        if (!soundsVowel) {
+          violations.push(`${label} has "an ${word}" — should be "a ${word}"`);
+        }
+      }
+    } else {
+      // "a" before a vowel-letter word is wrong unless the word's actual
+      // leading sound is a consonant (user, utility, one, ...).
+      const isVowelLetter = "aeiou".includes(firstLetter.toLowerCase());
+      if (isVowelLetter && !A_ALLOWLIST.has(wordLower)) {
+        violations.push(`${label} has "a ${word}" — should be "an ${word}"`);
+      }
+    }
+  }
+  return violations;
+}
 
 function loadModule(entryPoint) {
   const tmpDir = mkdtempSync(join(tmpdir(), "synfracore-ivbank-"));
@@ -146,6 +212,17 @@ for (const file of bankFiles) {
         questionHits +
         (lookForText.match(re) ?? []).length;
       fillerTotals.set(label, fillerTotals.get(label) + fileHits);
+    }
+
+    for (const [fieldLabel, text] of [
+      ["question", q.question],
+      ["answer", q.answer],
+      ["lookFor", lookForText],
+      ["followUp", q.followUp],
+    ]) {
+      for (const v of checkArticles(text, fieldLabel)) {
+        failures.push(`${file} [${q.id}]: ${v}`);
+      }
     }
   }
 

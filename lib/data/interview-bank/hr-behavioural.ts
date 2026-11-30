@@ -439,7 +439,7 @@ export const questions: InterviewQuestion[] = [
     lookFor: [
       "correctly identifies the unverifiable-claim problem with a generic answer",
       "proposes a specific real example with concrete actions and a result",
-      "gives a workable sample shape demonstrating an coping mechanism",
+      "gives a workable sample shape demonstrating a coping mechanism",
     ],
     lesson: { academy: "education", technology: "hr-interview", section: "intermediate" },
   },
@@ -465,7 +465,7 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     question: "What's a meaningful difference between describing how you handle pressure in general and describing a specific time pressure led you to make a mistake? Why might an interviewer deliberately ask for the harder, second version?",
     answer:
-      "Describing pressure-handling in general tends to produce a flattering, somewhat idealized self-portrait, since there's no specific inconvenient detail forcing honesty — the candidate controls the framing entirely. Being asked for a time pressure led to an mistake removes that control and tests something more specific: whether the candidate can be honest about pressure truly getting the better of them at some point, and more importantly, what they changed afterward as a direct result of that specific experience. An interviewer asking for this harder version is often trying to get past a rehearsed, idealized answer and toward something more genuine — the right response is to have a real example ready (the same preparation principle as the weakness question), naming a real mistake made under pressure honestly, and connecting it to a concrete change in how pressure is handled differently now as a result.",
+      "Describing pressure-handling in general tends to produce a flattering, somewhat idealized self-portrait, since there's no specific inconvenient detail forcing honesty — the candidate controls the framing entirely. Being asked for a time pressure led to a mistake removes that control and tests something more specific: whether the candidate can be honest about pressure truly getting the better of them at some point, and more importantly, what they changed afterward as a direct result of that specific experience. An interviewer asking for this harder version is often trying to get past a rehearsed, idealized answer and toward something more genuine — the right response is to have a real example ready (the same preparation principle as the weakness question), naming a real mistake made under pressure honestly, and connecting it to a concrete change in how pressure is handled differently now as a result.",
     lookFor: [
       "correctly explains why the general version allows an idealized, less-honest framing",
       "correctly explains what the harder, specific-mistake version is testing for",

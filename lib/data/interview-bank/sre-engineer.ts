@@ -111,11 +111,11 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     question: "A dashboard that tracks average latency looks completely fine, but users are reporting real slowness. What's wrong with trusting that dashboard, and what do you check instead?",
     answer:
-      "An average (or a median, p50) blends every request together, and a relatively small fraction of slow requests gets diluted into invisibility by the much larger number of fast ones — the dashboard can report a perfectly healthy-looking average while a real, user-impacting slice of traffic is suffering badly, with nothing in that specific panel revealing it. The fix is checking a higher percentile — p99 or even p999 — since that's exactly the metric designed to surface the tail behavior an average hides. If even the tail percentile looks clean and users are still affected, the next step is distributed tracing on an reported-slow request, since the dashboard's existing instrumentation may simply never have covered the specific code path or dependency that's the problem.",
+      "An average (or a median, p50) blends every request together, and a relatively small fraction of slow requests gets diluted into invisibility by the much larger number of fast ones — the dashboard can report a perfectly healthy-looking average while a real, user-impacting slice of traffic is suffering badly, with nothing in that specific panel revealing it. The fix is checking a higher percentile — p99 or even p999 — since that's exactly the metric designed to surface the tail behavior an average hides. If even the tail percentile looks clean and users are still affected, the next step is distributed tracing on a reported-slow request, since the dashboard's existing instrumentation may simply never have covered the specific code path or dependency that's the problem.",
     lookFor: [
       "explains an average/median can hide real tail-latency problems affecting a smaller slice of users",
       "names checking a higher percentile (p99 or similar) not just looking harder at the same panel",
-      "proposes tracing an slow request as the next step if existing metrics still don't reveal the cause",
+      "proposes tracing a slow request as the next step if existing metrics still don't reveal the cause",
     ],
     lesson: { academy: "devops", technology: "grafana", section: "troubleshooting" },
   },
@@ -267,10 +267,10 @@ export const questions: InterviewQuestion[] = [
     level: "senior",
     question: "How would you validate that a multi-region failover setup has enough spare capacity, rather than just trusting that the architecture diagram says it fails over?",
     answer:
-      "A diagram showing a region ready to take over traffic is a claim, not evidence — until it's been put under real conditions, it's indistinguishable from a setup that would collapse the moment it's needed. Real validation means two things together: the standby region has to be running with enough spare headroom already built in to take on the primary's full traffic, not just its own normal load, and that assumption needs to be tested directly rather than inferred from the architecture — ideally by deliberately pulling capacity away from the primary in a controlled experiment and watching whether the secondary copes with the real load that lands on it, not a number estimated on paper. The trap worth naming explicitly: if each region is only ever sized for its own everyday traffic, with nothing extra set aside for absorbing the other region's load, an regional failure effectively doubles what the survivor has to carry — and that shortfall stays completely hidden right up until the one moment it's needed for real.",
+      "A diagram showing a region ready to take over traffic is a claim, not evidence — until it's been put under real conditions, it's indistinguishable from a setup that would collapse the moment it's needed. Real validation means two things together: the standby region has to be running with enough spare headroom already built in to take on the primary's full traffic, not just its own normal load, and that assumption needs to be tested directly rather than inferred from the architecture — ideally by deliberately pulling capacity away from the primary in a controlled experiment and watching whether the secondary copes with the real load that lands on it, not a number estimated on paper. The trap worth naming explicitly: if each region is only ever sized for its own everyday traffic, with nothing extra set aside for absorbing the other region's load, a regional failure effectively doubles what the survivor has to carry — and that shortfall stays completely hidden right up until the one moment it's needed for real.",
     lookFor: [
       "explains a design that 'should' fail over but was never tested under real conditions is an unverified assumption",
-      "proposes an controlled chaos experiment removing real capacity as the validation method, not a design review",
+      "proposes a controlled chaos experiment removing real capacity as the validation method, not a design review",
       "names the specific trap — sizing each region for its own baseline load alone, with no spare capacity set aside for absorbing a failover",
     ],
     lesson: { academy: "devops", technology: "capacity-planning", section: "overview" },
@@ -346,8 +346,8 @@ export const questions: InterviewQuestion[] = [
     answer:
       "Having the settings present in code says nothing about whether they fire correctly when a real failure hits — the only way to know is to deliberately manufacture that failure and watch what happens, rather than trust the configuration on faith. That means a controlled experiment: define up front exactly what 'working normally' looks like in measurable terms, write down what you expect to happen once the failure is injected, keep the blast radius small, and have a way to abort cleanly if something goes sideways. With latency or errors injected into the dependency, watch three concrete things — does the timeout cut off the call at roughly the point it's set to, rather than quietly running longer; does the circuit breaker flip open once the failure rate crosses its configured line; and does the caller's own thread or connection usage stay flat during all of this, instead of climbing the way it would with none of these protections in place. Running this once and calling it proven is itself a gap, since both the dependency's behavior and the caller's resource ceilings shift as code and traffic evolve — safe today doesn't guarantee safe in six months without checking again.",
     lookFor: [
-      "explains configuration existing in code isn't evidence it functions correctly under an failure",
-      "proposes an controlled chaos experiment with induced latency/errors as the verification method, not a code review",
+      "explains configuration existing in code isn't evidence it functions correctly under a failure",
+      "proposes a controlled chaos experiment with induced latency/errors as the verification method, not a code review",
       "notes this needs to be a recurring check over time, not a one-time validation",
     ],
     lesson: { academy: "devops", technology: "chaos-engineering", section: "advanced" },
@@ -530,9 +530,9 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     question: "How would you quantify how much of your team's time is genuine toil, rather than relying on a general feeling that 'we spend too much time on manual stuff'?",
     answer:
-      "Track time spent by category for a representative period — either direct time-tracking for a few weeks, or categorizing recent tickets and tasks against the toil definition (manual, repetitive, automatable, no enduring value) — rather than estimating from memory, since gut-feeling estimates tend to be systematically skewed toward whichever recent incident happens to be most memorable rather than reflecting total volume across the period. Targeting toil below some fixed percentage of total team time, a well-known SRE practice, works because it's measured against an number, not a vague sense of 'too much' that two people on the same team might estimate completely differently. Without real measurement, there's no way to know whether a given automation investment reduced toil, or whether the team simply stopped consciously noticing it while it kept consuming just as much time as before.",
+      "Track time spent by category for a representative period — either direct time-tracking for a few weeks, or categorizing recent tickets and tasks against the toil definition (manual, repetitive, automatable, no enduring value) — rather than estimating from memory, since gut-feeling estimates tend to be systematically skewed toward whichever recent incident happens to be most memorable rather than reflecting total volume across the period. Targeting toil below some fixed percentage of total team time, a well-known SRE practice, works because it's measured against a number, not a vague sense of 'too much' that two people on the same team might estimate completely differently. Without real measurement, there's no way to know whether a given automation investment reduced toil, or whether the team simply stopped consciously noticing it while it kept consuming just as much time as before.",
     lookFor: [
-      "proposes an measurement method — time tracking or ticket categorization against toil's specific definition — not a survey of feelings",
+      "proposes a measurement method — time tracking or ticket categorization against toil's specific definition — not a survey of feelings",
       "explains why gut-feeling estimates are unreliable, citing recency bias toward memorable incidents",
       "connects real measurement to being able to verify whether an automation investment worked",
     ],
