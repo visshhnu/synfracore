@@ -9,6 +9,7 @@ import { questions as dataAnalystQuestions } from "./data-analyst";
 import { questions as dataEngineerQuestions } from "./data-engineer";
 import { questions as securityEngineerQuestions } from "./security-engineer";
 import { questions as databaseEngineerQuestions } from "./database-engineer";
+import { questions as hrBehaviouralQuestions } from "./hr-behavioural";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -107,5 +108,12 @@ export const interviewRoles: Record<string, InterviewRole> = {
       "40+ original questions across SQL, database design, PostgreSQL, MySQL, indexing and performance tuning, replication and backup, NoSQL (MongoDB, Redis, Cassandra, DynamoDB), and the AI-era skills every database engineering interview now touches.",
     category: "tech",
     questions: databaseEngineerQuestions,
+  },
+  "hr-behavioural": {
+    title: "HR & Behavioural Round",
+    summary:
+      "45 original questions covering the behavioral round every interview process includes, regardless of discipline — self-introduction, motivation, strengths and weaknesses, teamwork and conflict, failure, pressure, leadership, career gaps, questions to ask the panel, and honest AI use. Frameworks and example answers, never a single 'correct' script.",
+    category: "common",
+    questions: hrBehaviouralQuestions,
   },
 };
