@@ -1,4 +1,4 @@
-import type { InterviewQuestion } from "./types";
+import type { InterviewQuestion, Level } from "./types";
 import { questions as devopsEngineerQuestions } from "./devops-engineer";
 import { questions as sreEngineerQuestions } from "./sre-engineer";
 import { questions as platformEngineerQuestions } from "./platform-engineer";
@@ -10,9 +10,23 @@ import { questions as aiEngineerQuestions } from "./ai-engineer";
 // page but should never be imported from a Client Component bundle. Only
 // roles with an actual bank file belong here; a role existing on
 // /careers/[role] does not by itself mean it has an interview bank yet.
+// "tech" = a specific engineering/analytics discipline (the original 5 +
+// Wave A's 5 tech roles). "common" = a round every candidate sits regardless
+// of discipline (HR/Behavioural, Campus Placement). "industry"/"government"
+// are reserved for later waves — the /interview hub only renders a heading
+// for a category once at least one role actually has it.
+export type InterviewRoleCategory = "tech" | "industry" | "government" | "common";
+
 export interface InterviewRole {
   title: string;
   summary: string;
+  category: InterviewRoleCategory;
+  // Overrides the Fresher/Mid-Level/Senior labels shown on this role's
+  // pages (app/interview/[role]/page.tsx, PracticeClient) without changing
+  // the underlying `level` value questions are keyed/filtered/best-scored
+  // by — e.g. campus-placement labels the same three tiers Easy/Medium/Hard
+  // since every candidate sitting that round is a fresher by definition.
+  levelLabels?: Partial<Record<Level, string>>;
   questions: InterviewQuestion[];
 }
 
@@ -23,30 +37,35 @@ export const interviewRoles: Record<string, InterviewRole> = {
     title: "DevOps Engineer",
     summary:
       "40+ original questions across Linux, Git, CI/CD, Docker, Kubernetes, Terraform, Ansible, monitoring, incident response, and the AI-era skills every DevOps interview now touches.",
+    category: "tech",
     questions: devopsEngineerQuestions,
   },
   "sre-engineer": {
     title: "Site Reliability Engineer (SRE)",
     summary:
       "40 original questions across SLOs and error budgets, observability, incident response, capacity planning, reliability patterns, Linux performance, Kubernetes reliability, toil reduction, and the AI-era skills every SRE interview now touches.",
+    category: "tech",
     questions: sreEngineerQuestions,
   },
   "platform-engineer": {
     title: "Platform Engineer",
     summary:
       "40 original questions across internal developer platforms and golden paths, Kubernetes multi-tenancy, GitOps, infrastructure as code at scale, policy as code, supply-chain security, developer-experience metrics, cost guardrails, and the AI-era skills every platform engineering interview now touches.",
+    category: "tech",
     questions: platformEngineerQuestions,
   },
   "cloud-architect": {
     title: "Cloud Architect",
     summary:
       "40 original questions across well-architected trade-offs, network design, IAM and identity, HA/DR, storage and data architecture, cost and FinOps, multi-cloud and migration, security architecture, and the AI-era skills every cloud architect interview now touches.",
+    category: "tech",
     questions: cloudArchitectQuestions,
   },
   "ai-engineer": {
     title: "AI Engineer",
     summary:
       "40 original questions across LLM fundamentals, RAG, agents and tool use, evals, MCP, prompt injection and agent permissions, LLMOps and serving, latency and cost trade-offs, Python for AI, and the evolving AI-era practice of evals over vibes and knowing when not to use an LLM at all.",
+    category: "tech",
     questions: aiEngineerQuestions,
   },
 };

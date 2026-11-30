@@ -3,6 +3,18 @@ import { MessageSquare, ArrowRight, Star, Target, Zap, Briefcase } from "lucide-
 import { academies } from "@/lib/data/academies";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { interviewRoles } from "@/lib/data/interview-bank";
+import type { InterviewRoleCategory } from "@/lib/data/interview-bank";
+
+// Order is deliberate (tech first, since it's the largest and most-linked
+// group), not alphabetical. A heading only renders once at least one role
+// actually has that category — Industry and Government appear automatically
+// once Wave B/C roles are registered, with no change needed here.
+const CATEGORY_ORDER: { category: InterviewRoleCategory; heading: string }[] = [
+  { category: "tech", heading: "Tech roles" },
+  { category: "common", heading: "Common rounds" },
+  { category: "industry", heading: "Industry roles" },
+  { category: "government", heading: "Government interviews" },
+];
 
 const totalTechnologies = academies.reduce(
   (sum, a) => sum + a.domains.reduce((dSum, d) => dSum + d.technologies.length, 0),
@@ -115,24 +127,35 @@ export default function InterviewPage() {
           <Briefcase size={22} color="#3B82F6" />
           <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "20px" }}>Practice by Role</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "14px" }}>
-          {Object.entries(interviewRoles).map(([slug, role]) => (
-            <div key={slug} style={{ padding: "20px", background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "14px" }}>
-              <Link href={`/interview/${slug}`} className="hover-link" style={{ display: "block", textDecoration: "none" }}>
-                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "16px", color: "var(--text-1)", marginBottom: "8px" }}>{role.title}</div>
-                <div style={{ color: "var(--text-4)", fontSize: "13px", lineHeight: 1.6, marginBottom: "12px" }}>{role.summary}</div>
-                <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "13px", fontWeight: 600 }}>
-                  {role.questions.length} questions <ArrowRight size={13} />
-                </div>
-              </Link>
-              <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--border)" }}>
-                <Link href={`/interview/${slug}/practice`} style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--text-3)", fontSize: "12px", fontWeight: 600, textDecoration: "none" }}>
-                  Practice <ArrowRight size={11} />
-                </Link>
+        {CATEGORY_ORDER.map(({ category, heading }) => {
+          const entries = Object.entries(interviewRoles).filter(([, role]) => role.category === category);
+          if (entries.length === 0) return null;
+          return (
+            <div key={category} style={{ marginBottom: "28px" }}>
+              <h3 style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: "14px" }}>
+                {heading}
+              </h3>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "14px" }}>
+                {entries.map(([slug, role]) => (
+                  <div key={slug} style={{ padding: "20px", background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "14px" }}>
+                    <Link href={`/interview/${slug}`} className="hover-link" style={{ display: "block", textDecoration: "none" }}>
+                      <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "16px", color: "var(--text-1)", marginBottom: "8px" }}>{role.title}</div>
+                      <div style={{ color: "var(--text-4)", fontSize: "13px", lineHeight: 1.6, marginBottom: "12px" }}>{role.summary}</div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "13px", fontWeight: 600 }}>
+                        {role.questions.length} questions <ArrowRight size={13} />
+                      </div>
+                    </Link>
+                    <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--border)" }}>
+                      <Link href={`/interview/${slug}/practice`} style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--text-3)", fontSize: "12px", fontWeight: 600, textDecoration: "none" }}>
+                        Practice <ArrowRight size={11} />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
       {/* Interview Tracks */}

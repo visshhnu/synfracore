@@ -10,8 +10,8 @@ type SessionLevel = Level | "mixed";
 type Screen = "start" | "question" | "results";
 type Rating = 0 | 1 | 2;
 
-const LEVEL_LABELS: Record<SessionLevel, string> = { fresher: "Fresher", mid: "Mid-Level", senior: "Senior", mixed: "Mixed" };
-const LEVEL_SHORT: Record<SessionLevel, string> = { fresher: "Fresher", mid: "Mid", senior: "Senior", mixed: "Mixed" };
+const DEFAULT_LEVEL_LABELS: Record<SessionLevel, string> = { fresher: "Fresher", mid: "Mid-Level", senior: "Senior", mixed: "Mixed" };
+const DEFAULT_LEVEL_SHORT: Record<SessionLevel, string> = { fresher: "Fresher", mid: "Mid", senior: "Senior", mixed: "Mixed" };
 const LEVEL_ORDER: SessionLevel[] = ["fresher", "mid", "senior", "mixed"];
 const SESSION_SIZE = 10;
 
@@ -66,7 +66,24 @@ function writeBestScore(role: string, level: SessionLevel, value: number) {
   }
 }
 
-export default function PracticeClient({ role, title, questions }: { role: string; title: string; questions: InterviewQuestion[] }) {
+export default function PracticeClient({
+  role,
+  title,
+  questions,
+  levelLabels,
+}: {
+  role: string;
+  title: string;
+  questions: InterviewQuestion[];
+  levelLabels?: Partial<Record<Level, string>>;
+}) {
+  // Merges a role's overrides (e.g. campus-placement's Easy/Medium/Hard)
+  // over the Fresher/Mid-Level/Senior defaults — "mixed" is never
+  // overridable since levelLabels is keyed by the underlying Level type,
+  // which doesn't include it.
+  const LEVEL_LABELS: Record<SessionLevel, string> = { ...DEFAULT_LEVEL_LABELS, ...levelLabels };
+  const LEVEL_SHORT: Record<SessionLevel, string> = { ...DEFAULT_LEVEL_SHORT, ...levelLabels };
+
   const [screen, setScreen] = useState<Screen>("start");
   const [selectedLevel, setSelectedLevel] = useState<SessionLevel>("mixed");
   const [sessionLevel, setSessionLevel] = useState<SessionLevel>("mixed");

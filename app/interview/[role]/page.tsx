@@ -43,6 +43,7 @@ export default async function InterviewRolePage({ params }: Props) {
   if (!r) notFound();
 
   const grouped = groupByLevel(r.questions);
+  const levelLabel = (level: Level) => r.levelLabels?.[level] ?? LEVEL_LABELS[level];
 
   return (
     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "56px 24px" }}>
@@ -60,7 +61,7 @@ export default async function InterviewRolePage({ params }: Props) {
       <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
         {LEVEL_ORDER.map((level) => (
           <span key={level} style={{ background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "20px", padding: "6px 14px", fontSize: "13px", color: "var(--text-3)", fontWeight: 600 }}>
-            {grouped[level].length} {LEVEL_LABELS[level]}
+            {grouped[level].length} {levelLabel(level)}
           </span>
         ))}
       </div>
@@ -78,7 +79,7 @@ export default async function InterviewRolePage({ params }: Props) {
         grouped[level].length === 0 ? null : (
           <section key={level} style={{ marginBottom: "48px" }}>
             <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "20px", marginBottom: "20px" }}>
-              {LEVEL_LABELS[level]}
+              {levelLabel(level)}
             </h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               {grouped[level].map((q) => (

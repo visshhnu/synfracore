@@ -31,5 +31,5 @@ export default async function InterviewPracticePage({ params }: Props) {
   const r = interviewRoles[role];
   if (!r) notFound();
 
-  return <PracticeClient role={role} title={r.title} questions={r.questions} />;
+  return <PracticeClient role={role} title={r.title} questions={r.questions} levelLabels={r.levelLabels} />;
 }
