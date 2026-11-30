@@ -4,6 +4,7 @@ import { questions as sreEngineerQuestions } from "./sre-engineer";
 import { questions as platformEngineerQuestions } from "./platform-engineer";
 import { questions as cloudArchitectQuestions } from "./cloud-architect";
 import { questions as aiEngineerQuestions } from "./ai-engineer";
+import { questions as fullStackDeveloperQuestions } from "./full-stack-developer";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -67,5 +68,12 @@ export const interviewRoles: Record<string, InterviewRole> = {
       "40 original questions across LLM fundamentals, RAG, agents and tool use, evals, MCP, prompt injection and agent permissions, LLMOps and serving, latency and cost trade-offs, Python for AI, and the evolving AI-era practice of evals over vibes and knowing when not to use an LLM at all.",
     category: "tech",
     questions: aiEngineerQuestions,
+  },
+  "full-stack-developer": {
+    title: "Full-Stack Developer",
+    summary:
+      "40+ original questions across HTML/CSS, JavaScript, TypeScript, React, Next.js, Node.js/Express, REST API design, authentication, databases, testing and deployment, and the AI-era skills every full-stack interview now touches.",
+    category: "tech",
+    questions: fullStackDeveloperQuestions,
   },
 };
