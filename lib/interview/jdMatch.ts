@@ -23,10 +23,20 @@ function escapeRegExp(s: string): string {
 // multi-word alias like "ci/cd" or "machine learning" only anchors the
 // very first and last characters of the phrase, which is exactly what's
 // wanted: it stops "sql" from matching inside "mysql" (no boundary there)
-// while still matching "a SQL database" correctly.
+// while still matching "a SQL database" correctly. Two deliberate
+// flexibilities beyond a literal match: hyphen and whitespace inside a
+// multi-word alias are interchangeable ("post-mortem" alias also matches
+// "post mortem" in the JD, and vice versa), and an optional trailing
+// "s"/"es" lets a singular alias match the plural a real JD is far more
+// likely to use ("error budget" -> also matches "error budgets", "slo"
+// -> also matches "SLOs").
+function buildAliasRegex(alias: string): RegExp {
+  const flexible = escapeRegExp(alias.toLowerCase()).replace(/[\s-]+/g, "[-\\s]+");
+  return new RegExp(`\\b${flexible}(?:es|s)?\\b`, "g");
+}
+
 function countMentions(text: string, alias: string): number {
-  const re = new RegExp(`\\b${escapeRegExp(alias.toLowerCase())}\\b`, "g");
-  return (text.match(re) ?? []).length;
+  return (text.match(buildAliasRegex(alias)) ?? []).length;
 }
 
 /** Detects every skill with at least one alias mention, sorted by mentions descending. */
@@ -120,7 +130,14 @@ function poolAtLevel(questions: InterviewQuestion[], level: Level): InterviewQue
 }
 
 /**
- * Builds a 10-question session matched to a job description.
+ * Builds a session matched to a job description — up to 10 questions, but
+ * never padded with anything unrelated: every non-HR question comes from a
+ * detected skill's own targets, filtered to the requested level first and
+ * only widened to the adjacent level if that specific target's pool is
+ * thin. If fewer than 10 real matches exist, the session is shorter than
+ * 10 rather than topped up from an unmatched topic. If fewer than 2 skills
+ * with real questions are detected at all, this returns an empty array —
+ * the UI treats that as "no match" and offers the role picker instead.
  *
  * `allQuestions` is the full flattened pool of every bank's questions
  * (callers import the real banks via dynamic import and flatten them;
@@ -135,21 +152,53 @@ export function buildSession(
   const includeHr = opts.includeHr ?? true;
   const level = opts.level ?? inferLevel(jd).level;
   const seed = opts.seed ?? DEFAULT_SEED;
-  const mainSlots = includeHr ? SESSION_SIZE - 1 : SESSION_SIZE;
 
   const detected = detectSkills(jd).filter((d) => d.skill.targets.length > 0);
+  if (detected.length < 2) return [];
 
   const nonHrQuestions = allQuestions.filter((q) => q.role !== "hr-behavioural");
   const hrQuestions = allQuestions.filter((q) => q.role === "hr-behavioural");
 
-  // One shuffled, level-filtered candidate pool per detected non-HR skill,
-  // in mentions-descending order — used for the weighted round robin below.
-  const skillPools = detected
+  // Role affinity: how many distinct detected skills target each role —
+  // used below to resolve a skill that targets several roles (e.g.
+  // "python" targets ai-engineer, sre-engineer, and devops-engineer) in
+  // favor of whichever role the rest of this JD already points toward,
+  // rather than an arbitrary or always-the-same-role default.
+  const roleScore = new Map<string, number>();
+  for (const d of detected) {
+    for (const role of new Set(d.skill.targets.map((t) => t.role))) {
+      roleScore.set(role, (roleScore.get(role) ?? 0) + 1);
+    }
+  }
+
+  // Non-HR skills only — a skill whose every target is hr-behavioural
+  // (leadership, teamwork, ...) contributes to the dedicated HR pick
+  // below instead of the main pool.
+  const nonHrDetected = detected.filter((d) => d.skill.targets.some((t) => t.role !== "hr-behavioural"));
+  const mainSlots = includeHr ? SESSION_SIZE - 1 : SESSION_SIZE;
+
+  // One shuffled pool per detected non-HR skill, restricted to exactly
+  // that skill's own targets — never any other topic. When a skill
+  // targets multiple roles, only the highest-role-affinity target that
+  // actually has questions at this level (or the adjacent level) is used;
+  // a lower-affinity role's questions are never pulled in just because
+  // the top one happened to be thin.
+  const skillPools = nonHrDetected
     .map((d) => {
-      const matching = nonHrQuestions.filter((q) =>
-        d.skill.targets.some((t) => t.role === q.role && t.topic === q.topic)
+      const rolesByAffinity = [...new Set(d.skill.targets.filter((t) => t.role !== "hr-behavioural").map((t) => t.role))].sort(
+        (a, b) => (roleScore.get(b) ?? 0) - (roleScore.get(a) ?? 0)
       );
-      return { id: d.skill.id, mentions: d.mentions, pool: seededShuffle(poolAtLevel(matching, level), seed) };
+      let pool: InterviewQuestion[] = [];
+      for (const role of rolesByAffinity) {
+        const topicsForRole = d.skill.targets.filter((t) => t.role === role).map((t) => t.topic);
+        const matching = nonHrQuestions.filter((q) => q.role === role && topicsForRole.includes(q.topic));
+        const atLevel = poolAtLevel(matching, level);
+        if (atLevel.length > 0) {
+          pool = atLevel;
+          break;
+        }
+      }
+      return { id: d.skill.id, mentions: d.mentions, pool: seededShuffle(pool, seed) };
     })
     .filter((s) => s.pool.length > 0);
 
@@ -160,7 +209,9 @@ export function buildSession(
   // detected skill gets at least one question before any skill gets a
   // second — this is what "cover as many distinct skills as possible"
   // means in practice, while mentions still bias which skill gets picked
-  // from first within each round.
+  // from first within each round. No fallback beyond this: if the matched
+  // pools run out before mainSlots is reached, the session is just
+  // shorter — see the doc comment above for why.
   let madeProgress = true;
   while (chosen.length < mainSlots && madeProgress) {
     madeProgress = false;
@@ -175,40 +226,14 @@ export function buildSession(
     }
   }
 
-  // Fallback: the corpus is large enough that this should rarely trigger,
-  // but if detected skills alone can't fill every slot, widen to any
-  // remaining question at the target level (then any level at all) rather
-  // than returning a short session.
-  if (chosen.length < mainSlots) {
-    const remaining = seededShuffle(
-      poolAtLevel(nonHrQuestions, level).filter((q) => !usedIds.has(q.id)),
-      seed + 1
-    );
-    for (const q of remaining) {
-      if (chosen.length >= mainSlots) break;
-      chosen.push(q);
-      usedIds.add(q.id);
-    }
-  }
-  if (chosen.length < mainSlots) {
-    const anyLeft = seededShuffle(nonHrQuestions.filter((q) => !usedIds.has(q.id)), seed + 2);
-    for (const q of anyLeft) {
-      if (chosen.length >= mainSlots) break;
-      chosen.push(q);
-      usedIds.add(q.id);
-    }
-  }
-
   if (includeHr && hrQuestions.length > 0) {
-    const detectedHrSkillIds = new Set(detected.filter((d) => HR_SKILL_IDS.has(d.skill.id)).map((d) => d.skill.id));
+    const hrEligible = detected.filter((d) => HR_SKILL_IDS.has(d.skill.id));
     const hrSkillTopics = new Set(
-      skills
-        .filter((s) => detectedHrSkillIds.has(s.id))
-        .flatMap((s) => s.targets.map((t) => t.topic))
+      skills.filter((s) => hrEligible.some((d) => d.skill.id === s.id)).flatMap((s) => s.targets.map((t) => t.topic))
     );
     const preferred = hrQuestions.filter((q) => hrSkillTopics.has(q.topic));
-    const hrPool = seededShuffle(poolAtLevel(preferred.length > 0 ? preferred : hrQuestions, level), seed + 3);
-    const hrPick = hrPool[0] ?? seededShuffle(hrQuestions, seed + 3)[0];
+    const hrPoolAtLevel = poolAtLevel(preferred.length > 0 ? preferred : hrQuestions, level);
+    const hrPick = seededShuffle(hrPoolAtLevel, seed + 3)[0];
     if (hrPick) chosen.push(hrPick);
   }
 

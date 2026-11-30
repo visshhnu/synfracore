@@ -105,6 +105,16 @@ export default function JdMatchClient() {
   const detectedUncovered = detected.filter((d) => d.skill.targets.length === 0);
   const tooFewSkills = detectedCovered.length < 2;
 
+  // A fixed-seed preview, not a real run — buildSession is fully
+  // deterministic given a seed, so calling it here during render just to
+  // show "how many" before the user commits is safe; the real session
+  // (built with a fresh, click-time-only seed) is what actually gets
+  // played in handleStartSession.
+  const previewCount =
+    jdMatchMod && allQuestions && !tooFewSkills
+      ? jdMatchMod.buildSession(jd, allQuestions, { level: effectiveLevel, includeHr, seed: 0 }).length
+      : 0;
+
   const cardStyle: CSSProperties = { background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "14px", padding: "20px" };
   const btnPrimary: CSSProperties = { display: "inline-flex", alignItems: "center", gap: "8px", background: "linear-gradient(135deg, #3B82F6, #8B5CF6)", color: "#fff", padding: "12px 22px", borderRadius: "10px", fontSize: "14px", fontWeight: 700, border: "none", cursor: "pointer" };
   const btnSecondary: CSSProperties = { display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--bg-2)", color: "var(--text-2)", padding: "12px 22px", borderRadius: "10px", fontSize: "14px", fontWeight: 700, border: "1px solid var(--border)", cursor: "pointer" };
@@ -265,9 +275,14 @@ export default function JdMatchClient() {
                 </button>
               </div>
 
-              <button type="button" style={btnPrimary} onClick={handleStartSession}>
-                <Sparkles size={15} /> Start 10 matched questions <ArrowRight size={14} />
+              <button type="button" style={btnPrimary} onClick={handleStartSession} disabled={previewCount === 0}>
+                <Sparkles size={15} /> Start {previewCount} matched question{previewCount === 1 ? "" : "s"} <ArrowRight size={14} />
               </button>
+              {previewCount > 0 && previewCount < 10 && (
+                <p style={{ color: "var(--text-4)", fontSize: "12px", marginTop: "10px" }}>
+                  Only {previewCount} real question{previewCount === 1 ? "" : "s"} matched the skills detected at this level — shorter than the usual 10, never padded with anything unrelated.
+                </p>
+              )}
             </>
           )}
 

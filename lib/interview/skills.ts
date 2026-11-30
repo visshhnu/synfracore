@@ -107,7 +107,10 @@ export const skills: Skill[] = [
     id: "opentelemetry",
     label: "OpenTelemetry",
     aliases: ["opentelemetry", "otel", "distributed tracing"],
-    targets: [],
+    targets: [
+      { role: "sre-engineer", topic: "observability" },
+      { role: "devops-engineer", topic: "monitoring" },
+    ],
   },
   {
     id: "incident-response",
@@ -140,6 +143,7 @@ export const skills: Skill[] = [
     aliases: [
       "capacity planning", "toil reduction", "toil", "reliability patterns",
       "circuit breaker", "chaos engineering", "failover testing", "retry pattern",
+      "sre", "site reliability",
     ],
     targets: [
       { role: "sre-engineer", topic: "capacity-planning" },
@@ -185,7 +189,7 @@ export const skills: Skill[] = [
   {
     id: "aws",
     label: "AWS",
-    aliases: ["aws", "amazon web services", "ec2", "s3 bucket", "aws lambda"],
+    aliases: ["aws", "amazon web services", "ec2", "s3 bucket", "aws lambda", "eks", "ecs", "cloudwatch"],
     targets: [
       { role: "cloud-architect", topic: "well-architected" },
       { role: "cloud-architect", topic: "iam-identity" },
@@ -194,7 +198,7 @@ export const skills: Skill[] = [
   {
     id: "azure",
     label: "Azure",
-    aliases: ["azure", "microsoft azure", "azure devops", "azure functions"],
+    aliases: ["azure", "microsoft azure", "azure devops", "azure functions", "aks"],
     targets: [
       { role: "cloud-architect", topic: "well-architected" },
       { role: "cloud-architect", topic: "multi-cloud-migration" },
@@ -292,7 +296,7 @@ export const skills: Skill[] = [
   {
     id: "rest-api",
     label: "REST API Design",
-    aliases: ["rest api", "restful api", "rest apis", "api design", "graphql"],
+    aliases: ["rest api", "restful api", "api design", "graphql"],
     targets: [{ role: "full-stack-developer", topic: "rest-api-design" }],
   },
   {
@@ -495,7 +499,7 @@ export const skills: Skill[] = [
     id: "llm",
     label: "LLM Fundamentals",
     aliases: [
-      "llm", "large language model", "large language models", "gpt", "foundation model",
+      "llm", "large language model", "gpt", "foundation model",
       "prompt engineering", "few-shot prompting", "chain of thought", "system prompt",
     ],
     targets: [{ role: "ai-engineer", topic: "llm-fundamentals" }],
@@ -535,7 +539,16 @@ export const skills: Skill[] = [
     id: "python",
     label: "Python",
     aliases: ["python"],
-    targets: [{ role: "ai-engineer", topic: "python-for-ai" }],
+    // Deliberately multi-role: a bare "Python" mention means something
+    // different depending on the rest of the JD — AI/ML work (ai-engineer),
+    // or scripting/automation in an SRE or DevOps role. buildSession's role-
+    // affinity scoring picks whichever of these three the rest of the
+    // detected skills already point toward, rather than defaulting to AI.
+    targets: [
+      { role: "ai-engineer", topic: "python-for-ai" },
+      { role: "sre-engineer", topic: "toil" },
+      { role: "devops-engineer", topic: "linux" },
+    ],
   },
   {
     id: "ai-tools",
@@ -613,7 +626,7 @@ export const skills: Skill[] = [
   {
     id: "leadership",
     label: "Leadership",
-    aliases: ["leadership", "mentoring", "managing a team", "delegation"],
+    aliases: ["leadership", "mentoring", "managing a team", "delegation", "lead a team", "team lead", "people management"],
     targets: [{ role: "hr-behavioural", topic: "leadership" }],
   },
   {

@@ -71,7 +71,7 @@ Prometheus is expected.
   check("DevOps mid: reason quotes years", reason.includes("4+ years") || reason.includes("4 years"), `reason was "${reason}"`);
 
   const session = buildSession(DEVOPS_MID_JD, allQuestions, { seed: 1 });
-  check("DevOps mid: session size", session.length === 10, `expected 10, got ${session.length}`);
+  check("DevOps mid: session size", session.length > 0 && session.length <= 10, `expected 1-10, got ${session.length}`);
   check("DevOps mid: unique ids", new Set(session.map((q) => q.id)).size === session.length, "found duplicate question ids in the session");
   check("DevOps mid: exactly one HR question", session.filter((q) => q.role === "hr-behavioural").length === 1, "expected exactly 1 hr-behavioural question");
   check(
@@ -107,7 +107,7 @@ requirement.
   check("Data Analyst fresher: reason quotes keyword", reason.includes("fresher") || reason.includes("entry level") || reason.includes("entry-level") || reason.includes("graduate"), `reason was "${reason}"`);
 
   const session = buildSession(DATA_ANALYST_FRESHER_JD, allQuestions, { seed: 2 });
-  check("Data Analyst fresher: session size", session.length === 10, `expected 10, got ${session.length}`);
+  check("Data Analyst fresher: session size", session.length > 0 && session.length <= 10, `expected 1-10, got ${session.length}`);
   check("Data Analyst fresher: unique ids", new Set(session.map((q) => q.id)).size === session.length, "found duplicate question ids in the session");
 }
 
@@ -136,7 +136,7 @@ for incident response during major events.
   check("Security senior: reason quotes years", reason.includes("8+ years") || reason.includes("8 years"), `reason was "${reason}"`);
 
   const session = buildSession(SECURITY_SENIOR_JD, allQuestions, { seed: 3 });
-  check("Security senior: session size", session.length === 10, `expected 10, got ${session.length}`);
+  check("Security senior: session size", session.length > 0 && session.length <= 10, `expected 1-10, got ${session.length}`);
   check("Security senior: unique ids", new Set(session.map((q) => q.id)).size === session.length, "found duplicate question ids in the session");
 }
 
@@ -165,7 +165,7 @@ PostgreSQL database, and handle authentication flows across the stack.
   check("Full-stack mid: reason quotes years", reason.includes("3-5 years") || reason.includes("5 years"), `reason was "${reason}"`);
 
   const session = buildSession(FULLSTACK_MID_JD, allQuestions, { seed: 4 });
-  check("Full-stack mid: session size", session.length === 10, `expected 10, got ${session.length}`);
+  check("Full-stack mid: session size", session.length > 0 && session.length <= 10, `expected 1-10, got ${session.length}`);
   check("Full-stack mid: unique ids", new Set(session.map((q) => q.id)).size === session.length, "found duplicate question ids in the session");
 }
 
@@ -196,7 +196,7 @@ full training provided.
   check("Campus graduate: reason quotes keyword", reason.includes("fresher") || reason.includes("graduate"), `reason was "${reason}"`);
 
   const session = buildSession(CAMPUS_GRADUATE_JD, allQuestions, { seed: 5 });
-  check("Campus graduate: session size", session.length === 10, `expected 10, got ${session.length}`);
+  check("Campus graduate: session size", session.length > 0 && session.length <= 10, `expected 1-10, got ${session.length}`);
   check("Campus graduate: unique ids", new Set(session.map((q) => q.id)).size === session.length, "found duplicate question ids in the session");
 }
 
@@ -220,6 +220,100 @@ willingness to learn. If this sounds like you, we'd love to hear from you.
   );
 }
 
+// ───────────────────────── Regression: SRE, AI-driven fintech ─────────────────────────
+// These five are a deliberate regression set from independent testing with
+// realistic JDs — each one caught a real bug (missed plurals, a missing
+// alias, the old "pad with anything" fallback pulling in unrelated topics,
+// or a shared-target skill always resolving to the same role regardless of
+// context) before the fix landed. Kept exactly as written during that
+// testing, not simplified afterward, so a regression in any of those fixes
+// shows up here again.
+const SRE_FINTECH_JD = `We are an AI-driven fintech. Seeking a Site Reliability Engineer with 6+ years. You will own SLOs and error budgets, build observability with OpenTelemetry and Prometheus, run incident response and blameless postmortems, and support go-live of new services on Kubernetes (EKS). Scripting in Python or Golang. R&D mindset welcome.`;
+
+{
+  const detected = detectSkills(SRE_FINTECH_JD);
+  const ids = detected.map((d) => d.skill.id);
+  for (const expected of ["slo", "sre-reliability", "opentelemetry", "aws", "incident-response"]) {
+    check(`SRE fintech: detects ${expected}`, ids.includes(expected), `detected skills were: ${JSON.stringify(ids)}`);
+  }
+
+  const session = buildSession(SRE_FINTECH_JD, allQuestions, { seed: 10 });
+  check(
+    "SRE fintech: at least 1 slo-error-budgets question",
+    session.some((q) => q.role === "sre-engineer" && q.topic === "slo-error-budgets"),
+    `session topics were: ${JSON.stringify(session.map((q) => `${q.role}/${q.topic}`))}`
+  );
+  check(
+    "SRE fintech: no ai-engineer questions",
+    session.every((q) => q.role !== "ai-engineer"),
+    `session included an ai-engineer question: ${JSON.stringify(session.filter((q) => q.role === "ai-engineer").map((q) => q.id))}`
+  );
+}
+
+// ───────────────────────── Regression: Junior Azure DevOps ─────────────────────────
+const JUNIOR_AZURE_JD = `Junior DevOps Engineer (1-2 years). Build CI/CD pipelines in Azure DevOps and GitHub Actions, containerise apps with Docker, manage infrastructure with Terraform on Azure. Linux basics required. Good communication skills.`;
+
+{
+  const { level } = inferLevel(JUNIOR_AZURE_JD);
+  check("Junior Azure: level", level === "fresher", `expected fresher, got ${level}`);
+
+  const session = buildSession(JUNIOR_AZURE_JD, allQuestions, { seed: 11 });
+  const allowedTopics = new Set(["ci-cd", "docker", "terraform", "iac-at-scale", "linux", "well-architected", "multi-cloud-migration", "stakeholder-communication"]);
+  check(
+    "Junior Azure: only from ci-cd/docker/terraform/linux/azure/communication/HR topics",
+    session.every((q) => q.role === "hr-behavioural" || allowedTopics.has(q.topic)),
+    `session topics were: ${JSON.stringify(session.map((q) => `${q.role}/${q.topic}`))}`
+  );
+}
+
+// ───────────────────────── Regression: Data Scientist ─────────────────────────
+const DATA_SCIENTIST_JD = `Data Scientist, 3+ years. Machine learning model development with scikit-learn, feature engineering, A/B testing and statistics, SQL, Python and pandas. Present insights to stakeholders.`;
+
+{
+  const detected = detectSkills(DATA_SCIENTIST_JD);
+  const mlSkill = detected.find((d) => d.skill.id === "machine-learning");
+  check("Data scientist: machine-learning detected", mlSkill !== undefined, `detected skills were: ${JSON.stringify(detected.map((d) => d.skill.id))}`);
+  check("Data scientist: machine-learning listed as not covered", mlSkill?.skill.targets.length === 0, "expected machine-learning's targets to be empty (not covered yet)");
+
+  const session = buildSession(DATA_SCIENTIST_JD, allQuestions, { seed: 12 });
+  check(
+    "Data scientist: no full-stack-developer questions",
+    session.every((q) => q.role !== "full-stack-developer"),
+    `session included a full-stack-developer question: ${JSON.stringify(session.filter((q) => q.role === "full-stack-developer").map((q) => q.id))}`
+  );
+}
+
+// ───────────────────────── Regression: Senior Java backend ─────────────────────────
+const JAVA_BACKEND_JD = `Senior Java Developer, Spring Boot microservices, Kafka, PostgreSQL, Redis caching, REST APIs, AWS. 8 years experience. Lead a team of 4.`;
+
+{
+  const { level } = inferLevel(JAVA_BACKEND_JD);
+  check("Java backend: level", level === "senior", `expected senior, got ${level}`);
+
+  const detected = detectSkills(JAVA_BACKEND_JD);
+  check("Java backend: leadership detected", detected.some((d) => d.skill.id === "leadership"), `detected skills were: ${JSON.stringify(detected.map((d) => d.skill.id))}`);
+
+  const session = buildSession(JAVA_BACKEND_JD, allQuestions, { seed: 13 });
+  check(
+    "Java backend: no pen-testing questions",
+    session.every((q) => q.topic !== "pen-testing"),
+    `session included a pen-testing question`
+  );
+  check(
+    "Java backend: no gitops questions",
+    session.every((q) => q.topic !== "gitops"),
+    `session included a gitops question`
+  );
+}
+
+// ───────────────────────── Regression: Marketing (no technical skills) ─────────────────────────
+const MARKETING_JD = `Marketing executive to run social media campaigns, SEO and content calendars. 2 years experience.`;
+
+{
+  const session = buildSession(MARKETING_JD, allQuestions, { seed: 14 });
+  check("Marketing: buildSession returns []", session.length === 0, `expected an empty array, got ${session.length} question(s)`);
+}
+
 if (failures.length > 0) {
   console.error(`\nJD Match test failed (${failures.length} issue(s)):\n`);
   for (const f of failures) console.error(`  - ${f}`);
@@ -227,4 +321,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("JD Match OK — 5 sample JDs matched as expected, 1 no-skills JD correctly returned no match.");
+console.log("JD Match OK — 10 sample JDs matched as expected (5 original + 5 regression), 2 no-skills JDs correctly returned no match.");
