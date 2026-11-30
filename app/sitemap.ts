@@ -98,6 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 7. Every role that has an interview bank (lib/data/interview-bank)
   Object.keys(interviewRoles).forEach((role) => {
     entries.push({ url: `${BASE}/interview/${role}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+    entries.push({ url: `${BASE}/interview/${role}/practice`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
   });
 
   return entries;

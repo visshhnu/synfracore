@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Zap } from "lucide-react";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import type { InterviewQuestion, Level } from "@/lib/data/interview-bank/types";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { renderInline } from "@/lib/interview/renderInline";
 
 type Props = { params: Promise<{ role: string }> };
 
@@ -36,28 +37,6 @@ function groupByLevel(questions: InterviewQuestion[]): Record<Level, InterviewQu
   return grouped;
 }
 
-// Server-safe inline-code rendering for plain strings that use backtick
-// spans (` `terraform apply` `, ` `kubectl describe pod` `, etc.) without
-// pulling in a markdown library or dangerouslySetInnerHTML — this content
-// is our own authored data (lib/data/interview-bank), not user input, but
-// there's no reason to render it as raw HTML when a plain split/wrap is
-// enough. Splitting on "`" alternates plain text and code: even indices are
-// plain, odd indices are what was between a pair of backticks.
-function renderInline(text: string) {
-  return text.split("`").map((segment, i) =>
-    i % 2 === 1 ? (
-      <code
-        key={i}
-        style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.92em", background: "var(--bg-2)", padding: "1px 5px", borderRadius: "4px" }}
-      >
-        {segment}
-      </code>
-    ) : (
-      <span key={i}>{segment}</span>
-    )
-  );
-}
-
 export default async function InterviewRolePage({ params }: Props) {
   const { role } = await params;
   const r = interviewRoles[role];
@@ -78,12 +57,21 @@ export default async function InterviewRolePage({ params }: Props) {
       </h1>
       <p style={{ color: "var(--text-4)", fontSize: "17px", lineHeight: 1.7, marginBottom: "24px" }}>{r.summary}</p>
 
-      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "48px" }}>
+      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
         {LEVEL_ORDER.map((level) => (
           <span key={level} style={{ background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "20px", padding: "6px 14px", fontSize: "13px", color: "var(--text-3)", fontWeight: 600 }}>
             {grouped[level].length} {LEVEL_LABELS[level]}
           </span>
         ))}
+      </div>
+
+      <div style={{ marginBottom: "48px" }}>
+        <Link
+          href={`/interview/${role}/practice`}
+          style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "linear-gradient(135deg, #3B82F6, #8B5CF6)", color: "#fff", padding: "12px 22px", borderRadius: "10px", fontSize: "14px", fontWeight: 700, textDecoration: "none" }}
+        >
+          <Zap size={15} /> Start mock interview <ArrowRight size={14} />
+        </Link>
       </div>
 
       {LEVEL_ORDER.map((level) =>

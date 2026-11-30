@@ -117,14 +117,20 @@ export default function InterviewPage() {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "14px" }}>
           {Object.entries(interviewRoles).map(([slug, role]) => (
-            <Link key={slug} href={`/interview/${slug}`} className="hover-link"
-              style={{ display: "block", padding: "20px", background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "14px", textDecoration: "none" }}>
-              <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "16px", color: "var(--text-1)", marginBottom: "8px" }}>{role.title}</div>
-              <div style={{ color: "var(--text-4)", fontSize: "13px", lineHeight: 1.6, marginBottom: "12px" }}>{role.summary}</div>
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "13px", fontWeight: 600 }}>
-                {role.questions.length} questions <ArrowRight size={13} />
+            <div key={slug} style={{ padding: "20px", background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "14px" }}>
+              <Link href={`/interview/${slug}`} className="hover-link" style={{ display: "block", textDecoration: "none" }}>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "16px", color: "var(--text-1)", marginBottom: "8px" }}>{role.title}</div>
+                <div style={{ color: "var(--text-4)", fontSize: "13px", lineHeight: 1.6, marginBottom: "12px" }}>{role.summary}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "13px", fontWeight: 600 }}>
+                  {role.questions.length} questions <ArrowRight size={13} />
+                </div>
+              </Link>
+              <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--border)" }}>
+                <Link href={`/interview/${slug}/practice`} style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--text-3)", fontSize: "12px", fontWeight: 600, textDecoration: "none" }}>
+                  Practice <ArrowRight size={11} />
+                </Link>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>
