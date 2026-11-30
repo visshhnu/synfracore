@@ -215,7 +215,7 @@ export const questions: InterviewQuestion[] = [
       "explains this produces false negatives for answers that are substantively correct but differently worded",
       "names a real alternative — checking for required entities/facts, schema validation, or a separate judging step",
     ],
-    lesson: { academy: "ai", technology: "llmops", section: "fundamentals" },
+    lesson: { academy: "ai", technology: "ai-evals", section: "fundamentals" },
   },
   {
     id: "ai-engineer-evals-002",
@@ -230,7 +230,7 @@ export const questions: InterviewQuestion[] = [
       "names a concrete specific risk — bias toward length or confidence, or sharing the same blind spots as the model being judged",
       "proposes periodically validating the judge's scores against real human judgment on a sample, not assuming it's infallible",
     ],
-    lesson: { academy: "ai", technology: "llmops", section: "intermediate" },
+    lesson: { academy: "ai", technology: "ai-evals", section: "overview" },
   },
   {
     id: "ai-engineer-evals-003",
@@ -245,7 +245,7 @@ export const questions: InterviewQuestion[] = [
       "proposes a real evaluation dataset run against both versions with a consistent scoring method",
       "names comparing on an measured metric, not a subjective impression from a small sample",
     ],
-    lesson: { academy: "ai", technology: "rag", section: "overview" },
+    lesson: { academy: "ai", technology: "ai-evals", section: "fundamentals" },
   },
   {
     id: "ai-engineer-evals-004",
@@ -261,7 +261,7 @@ export const questions: InterviewQuestion[] = [
       "proposes periodically refreshing the evaluation set with real, recent production examples, including hard edge cases",
     ],
     followUp: "How would you decide how often to refresh the evaluation set without turning it into a constant moving target that's hard to compare against over time?",
-    lesson: { academy: "ai", technology: "llmops", section: "advanced" },
+    lesson: { academy: "ai", technology: "ai-evals", section: "intermediate" },
   },
 
   // ───────────────────────── mcp (4: 1 fresher, 2 mid, 1 senior) ─────────────────────────
@@ -278,7 +278,7 @@ export const questions: InterviewQuestion[] = [
       "explains a standard means wiring a tool up once and reusing it across many compliant applications",
       "connects this to a genuine reusability payoff, not simply 'it's more organized'",
     ],
-    lesson: { academy: "ai", technology: "ai-agents", section: "fundamentals" },
+    lesson: { academy: "ai", technology: "mcp", section: "overview" },
   },
   {
     id: "ai-engineer-mcp-002",
@@ -293,7 +293,7 @@ export const questions: InterviewQuestion[] = [
       "explains this access pattern can be influenced by untrusted content the model is currently processing",
       "connects this to a structurally different risk than a traditional API call, whose parameters come from trusted developer-written code",
     ],
-    lesson: { academy: "ai", technology: "ai-agents", section: "intermediate" },
+    lesson: { academy: "ai", technology: "mcp", section: "fundamentals" },
   },
   {
     id: "ai-engineer-mcp-003",
@@ -308,7 +308,7 @@ export const questions: InterviewQuestion[] = [
       "gives a concrete example of access that isn't needed for a specific tool's intended purpose",
       "explains why this matters more for an agent than a human — real susceptibility to being influenced by content it processes",
     ],
-    lesson: { academy: "ai", technology: "ai-agents", section: "intermediate" },
+    lesson: { academy: "ai", technology: "mcp", section: "overview" },
   },
   {
     id: "ai-engineer-mcp-004",
@@ -324,7 +324,7 @@ export const questions: InterviewQuestion[] = [
       "proposes a central registry/review process examining capability combinations, not just individual tool reviews",
     ],
     followUp: "How would you retrofit this kind of central review onto an organization that already has 30 tools connected without any central oversight?",
-    lesson: { academy: "ai", technology: "ai-agents", section: "advanced" },
+    lesson: { academy: "ai", technology: "mcp", section: "intermediate" },
   },
 
   // ───────────────────────── prompt-security (4: 2 fresher, 1 mid, 1 senior) ─────────────────────────
@@ -341,7 +341,7 @@ export const questions: InterviewQuestion[] = [
       "explains why this differs from typical input validation — no hard syntactic boundary between instructions and data in plain text",
       "connects this to why it's harder to reliably detect than a malformed-data bug",
     ],
-    lesson: { academy: "ai", technology: "prompt-engineering", section: "fundamentals" },
+    lesson: { academy: "security", technology: "ai-security", section: "fundamentals" },
   },
   {
     id: "ai-engineer-prompt-security-002",
@@ -356,7 +356,7 @@ export const questions: InterviewQuestion[] = [
       "explains why indirect injection matters even with fully trusted users",
       "identifies the real attacker in the indirect case as whoever authored the external content, not the user",
     ],
-    lesson: { academy: "ai", technology: "prompt-engineering", section: "intermediate" },
+    lesson: { academy: "security", technology: "ai-security", section: "overview" },
   },
   {
     id: "ai-engineer-prompt-security-003",
@@ -371,7 +371,7 @@ export const questions: InterviewQuestion[] = [
       "explains the specific risky pattern — reading untrusted content immediately followed by an external, consequential action",
       "distinguishes this concrete combination from a generic 'the agent might simply make a mistake' framing",
     ],
-    lesson: { academy: "ai", technology: "ai-agents", section: "intermediate" },
+    lesson: { academy: "security", technology: "ai-security", section: "intermediate" },
   },
   {
     id: "ai-engineer-prompt-security-004",
@@ -387,7 +387,7 @@ export const questions: InterviewQuestion[] = [
       "explains this approach accepts the model might occasionally be influenced, and gates the consequential action itself rather than relying on the model resisting every time",
     ],
     followUp: "How would you decide which actions are consequential enough to need this gate, versus low-stakes enough to let the agent execute directly?",
-    lesson: { academy: "ai", technology: "prompt-engineering", section: "advanced" },
+    lesson: { academy: "security", technology: "ai-security", section: "intermediate" },
   },
 
   // ───────────────────────── llmops (4: 1 fresher, 2 mid, 1 senior) ─────────────────────────

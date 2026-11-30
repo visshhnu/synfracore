@@ -23,7 +23,7 @@ export const questions: InterviewQuestion[] = [
       "explains an SLO is normally set stricter than an SLA to leave margin",
       "names a real consequence of confusing an internal target with an external commitment",
     ],
-    lesson: { academy: "devops", technology: "capacity-planning", section: "fundamentals" },
+    lesson: { academy: "devops", technology: "slo-error-budgets", section: "fundamentals" },
   },
   {
     id: "sre-engineer-slo-002",
@@ -38,7 +38,7 @@ export const questions: InterviewQuestion[] = [
       "raises the possibility the SLO itself is miscalibrated (too loose)",
       "explains an error budget is meant to be spent to enable velocity, not hoarded as a permanent safety margin",
     ],
-    lesson: { academy: "devops", technology: "capacity-planning", section: "overview" },
+    lesson: { academy: "devops", technology: "slo-error-budgets", section: "intermediate" },
   },
   {
     id: "sre-engineer-slo-003",
@@ -54,7 +54,7 @@ export const questions: InterviewQuestion[] = [
       "explains this deliberately trades velocity to honor the reliability commitment",
     ],
     followUp: "How would you decide when it's safe to lift the freeze?",
-    lesson: { academy: "devops", technology: "capacity-planning", section: "intermediate" },
+    lesson: { academy: "devops", technology: "slo-error-budgets", section: "intermediate" },
   },
   {
     id: "sre-engineer-slo-004",
@@ -70,7 +70,7 @@ export const questions: InterviewQuestion[] = [
       "notes a stricter SLO also shrinks the error budget available for routine operational work like deploys",
     ],
     followUp: "The VP names a real, specific business reason. How does that change your recommendation?",
-    lesson: { academy: "devops", technology: "capacity-planning", section: "advanced" },
+    lesson: { academy: "devops", technology: "slo-error-budgets", section: "interview" },
   },
 
   // ───────────────────────── observability (5: 1 fresher, 2 mid, 2 senior) ─────────────────────────
@@ -132,7 +132,7 @@ export const questions: InterviewQuestion[] = [
       "connects this to cross-team consistency at organizational scale, not just avoiding one vendor",
       "distinguishes 'a standard instrumentation format' from 'which backend you ultimately send data to'",
     ],
-    lesson: { academy: "devops", technology: "loki", section: "advanced" },
+    lesson: { academy: "devops", technology: "opentelemetry", section: "overview" },
   },
   {
     id: "sre-engineer-observability-005",

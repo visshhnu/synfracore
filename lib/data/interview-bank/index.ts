@@ -46,7 +46,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
   "ai-engineer": {
     title: "AI Engineer",
     summary:
-      "40 original questions across LLM fundamentals, RAG, agents and tool use, evals, MCP, prompt injection and agent permissions, LLMOps and serving, latency and cost trade-offs, Python for AI, and the evolving ai-era practice of evals over vibes and knowing when not to use an LLM at all.",
+      "40 original questions across LLM fundamentals, RAG, agents and tool use, evals, MCP, prompt injection and agent permissions, LLMOps and serving, latency and cost trade-offs, Python for AI, and the evolving AI-era practice of evals over vibes and knowing when not to use an LLM at all.",
     questions: aiEngineerQuestions,
   },
 };
