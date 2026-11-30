@@ -35,6 +35,14 @@
 //      real errors on first run, all pre-existing — most traceable to an
 //      earlier filler-word deletion removing a word standing between the
 //      article and its noun (e.g. "an actual failure" -> "an failure").
+//   7. Skills-coverage check (JD-1), against lib/interview/skills.ts:
+//      every skill's `targets` entry must be a real (role, topic) pair
+//      somewhere in the banks — a typo'd target would otherwise silently
+//      match zero questions in the JD Match UI. Separately, every real
+//      bank (role, topic) pair must be reachable by at least one skill's
+//      targets, with one exemption: a topic literally named "ai-era" is
+//      allowed to go unreached, since the "ai-tools" skill in skills.ts
+//      already reaches it for every role by design.
 //
 // Loads each bank file by actually executing it (esbuild -> CJS -> require),
 // the same loadModule pattern generate-content-registry.mjs uses — a regex
@@ -151,6 +159,7 @@ if (bankFiles.length === 0) {
 const failures = [];
 const seenIds = new Map(); // id -> [file, ...]
 let totalQuestions = 0;
+const allBankPairs = new Set(); // "role/topic", across every file, for the skills-coverage check below
 
 for (const file of bankFiles) {
   const path = join(BANK_DIR, file);
@@ -177,6 +186,7 @@ for (const file of bankFiles) {
 
     if (!seenIds.has(q.id)) seenIds.set(q.id, []);
     seenIds.get(q.id).push(file);
+    allBankPairs.add(`${q.role}/${q.topic}`);
 
     const lessonKey = q.lesson ? `${q.lesson.academy}/${q.lesson.technology}/${q.lesson.section}` : "(missing lesson)";
     if (!q.lesson || !registryKeys.has(lessonKey)) {
@@ -246,6 +256,25 @@ for (const file of bankFiles) {
 for (const [id, files] of seenIds) {
   if (files.length > 1) {
     failures.push(`Duplicate id "${id}" across: ${files.join(", ")}`);
+  }
+}
+
+const SKILLS_PATH = join(ROOT, "lib/interview/skills.ts");
+const { skills } = loadModule(SKILLS_PATH);
+const skillTargetPairs = new Set();
+for (const skill of skills) {
+  for (const t of skill.targets) {
+    const pair = `${t.role}/${t.topic}`;
+    skillTargetPairs.add(pair);
+    if (!allBankPairs.has(pair)) {
+      failures.push(`lib/interview/skills.ts [${skill.id}]: target "${pair}" does not match any real question's (role, topic)`);
+    }
+  }
+}
+for (const pair of allBankPairs) {
+  if (pair.endsWith("/ai-era")) continue;
+  if (!skillTargetPairs.has(pair)) {
+    failures.push(`lib/interview/skills.ts: no skill reaches bank topic "${pair}"`);
   }
 }
 
