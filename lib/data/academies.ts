@@ -665,6 +665,14 @@ const educationAcademy: Academy = {
         { slug: "cn", name: "Computer Networks", icon: "🌐", description: "OSI model, TCP/IP, routing, protocols, network security — GATE and interview prep", level: "Intermediate", tags: ["Networks", "GATE", "Protocols"] },
         { slug: "system-design", name: "System Design", icon: "🏗️", description: "LLD and HLD for tech interviews — design patterns, scalability, real systems", level: "Advanced", tags: ["System Design", "Interviews", "LLD/HLD"] },
         { slug: "placement-prep", name: "Placement Preparation", icon: "💼", description: "Aptitude, reasoning, coding rounds, HR interviews — campus placement complete prep", level: "Beginner", tags: ["Placement", "Aptitude", "HR"] },
+        // IP-5 Wave A (new 2026-11-30): placement-prep only brushed past HR
+        // in passing (a single "Tell me about yourself" template, one STAR
+        // worked example). This is its own full track — the STAR method in
+        // depth, multiple self-introduction frameworks, and the behavioral
+        // question families (strengths/weaknesses, gaps, failure, conflict,
+        // salary-discussion approach) every HR round draws from, regardless
+        // of discipline — not just campus placement.
+        { slug: "hr-interview", name: "HR & Behavioural Interviews", icon: "🗣️", description: "The STAR method, self-introduction, strengths and weaknesses, career gaps, failure and conflict questions, and how to approach salary discussions — the behavioral round every interview process includes", level: "Beginner", tags: ["HR", "Behavioural", "STAR Method"] },
         { slug: "java", name: "Java Programming", icon: "☕", description: "Java from scratch to advanced — OOP, collections, multithreading, Spring Boot, DSA in Java", level: "Intermediate", tags: ["Java", "OOP", "Spring"] },
         { slug: "c-programming", name: "C Programming", icon: "🔧", description: "C language fundamentals — pointers, memory management, data structures, system programming", level: "Beginner", tags: ["C", "Pointers", "Systems"] },
         { slug: "cpp", name: "C++ Programming", icon: "⚡", description: "Modern C++ — STL, OOP, templates, memory management, competitive programming", level: "Intermediate", tags: ["C++", "STL", "OOP"] },
