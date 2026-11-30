@@ -11,8 +11,23 @@ type Screen = "start" | "question" | "results";
 type Rating = 0 | 1 | 2;
 
 const LEVEL_LABELS: Record<SessionLevel, string> = { fresher: "Fresher", mid: "Mid-Level", senior: "Senior", mixed: "Mixed" };
+const LEVEL_SHORT: Record<SessionLevel, string> = { fresher: "Fresher", mid: "Mid", senior: "Senior", mixed: "Mixed" };
 const LEVEL_ORDER: SessionLevel[] = ["fresher", "mid", "senior", "mixed"];
 const SESSION_SIZE = 10;
+
+// "devops" -> "Devops" isn't desired for multi-word slugs like
+// "github-actions" -> "Github Actions" / "real-world-scenarios" ->
+// "Real World Scenarios" — title-case each hyphen-separated word.
+function titleCaseSlug(slug: string): string {
+  return slug
+    .split("-")
+    .map((word) => (word.length === 0 ? word : word[0].toUpperCase() + word.slice(1)))
+    .join(" ");
+}
+
+function lessonLabel(lesson: { technology: string; section: string }): string {
+  return `${titleCaseSlug(lesson.technology)} · ${titleCaseSlug(lesson.section)}`;
+}
 
 // Fisher-Yates — called ONLY from handleStart (an event handler), never
 // during render. Keeping it a plain, non-hook function here means there is
@@ -28,8 +43,27 @@ function shuffle<T>(arr: T[]): T[] {
   return copy;
 }
 
-function bestScoreKey(role: string) {
-  return `synfracore:interview:${role}:best`;
+function bestScoreKey(role: string, level: SessionLevel) {
+  return `synfracore:interview:${role}:${level}:best`;
+}
+
+function readBestScore(role: string, level: SessionLevel): number | null {
+  try {
+    const stored = localStorage.getItem(bestScoreKey(role, level));
+    if (stored === null) return null;
+    const n = Number(stored);
+    return Number.isNaN(n) ? null : n;
+  } catch {
+    return null;
+  }
+}
+
+function writeBestScore(role: string, level: SessionLevel, value: number) {
+  try {
+    localStorage.setItem(bestScoreKey(role, level), String(value));
+  } catch {
+    // localStorage unavailable — this run's best just won't be remembered
+  }
 }
 
 export default function PracticeClient({ role, title, questions }: { role: string; title: string; questions: InterviewQuestion[] }) {
@@ -40,22 +74,20 @@ export default function PracticeClient({ role, title, questions }: { role: strin
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [ratings, setRatings] = useState<Record<string, Rating>>({});
-  const [bestScore, setBestScore] = useState<number | null>(null);
+  const [bestScores, setBestScores] = useState<Partial<Record<SessionLevel, number>>>({});
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
 
-  // Read-only load on mount — wrapped in try/catch; if localStorage is
-  // unavailable (private browsing, blocked site data, etc.) this just
-  // silently leaves bestScore as null and no best-score UI renders.
+  // Read-only load on mount, one key per level — each read is independently
+  // try/catch'd inside readBestScore. If localStorage is unavailable
+  // (private browsing, blocked site data, etc.) this just silently leaves
+  // bestScores empty and no best-score UI renders for any level.
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(bestScoreKey(role));
-      if (stored !== null) {
-        const n = Number(stored);
-        if (!Number.isNaN(n)) setBestScore(n);
-      }
-    } catch {
-      // localStorage unavailable — just don't show a best score
+    const loaded: Partial<Record<SessionLevel, number>> = {};
+    for (const level of LEVEL_ORDER) {
+      const v = readBestScore(role, level);
+      if (v !== null) loaded[level] = v;
     }
+    setBestScores(loaded);
   }, [role]);
 
   function poolForLevel(level: SessionLevel): InterviewQuestion[] {
@@ -99,25 +131,20 @@ export default function PracticeClient({ role, title, questions }: { role: strin
     return Math.round((sum / (2 * session.length)) * 100);
   }, [session, ratings]);
 
-  // Persist a new best once results are showing — also try/catch'd; a
+  // Persist a new best for this specific level once results are showing —
+  // read and write are each independently try/catch'd inside the helpers; a
   // failure here just means this run's score won't be remembered, not a
   // broken results screen.
   useEffect(() => {
     if (screen !== "results") return;
-    try {
-      const key = bestScoreKey(role);
-      const stored = localStorage.getItem(key);
-      const storedNum = stored !== null ? Number(stored) : null;
-      if (storedNum === null || Number.isNaN(storedNum) || pct > storedNum) {
-        localStorage.setItem(key, String(pct));
-        setBestScore(pct);
-      } else {
-        setBestScore(storedNum);
-      }
-    } catch {
-      // localStorage unavailable — keep whatever bestScore (possibly null) we already have
+    const existing = readBestScore(role, sessionLevel);
+    if (existing === null || pct > existing) {
+      writeBestScore(role, sessionLevel, pct);
+      setBestScores((prev) => ({ ...prev, [sessionLevel]: pct }));
+    } else {
+      setBestScores((prev) => ({ ...prev, [sessionLevel]: existing }));
     }
-  }, [screen, pct, role]);
+  }, [screen, pct, role, sessionLevel]);
 
   const topicStats = useMemo(() => {
     const map = new Map<string, { sum: number; max: number }>();
@@ -131,14 +158,17 @@ export default function PracticeClient({ role, title, questions }: { role: strin
     return map;
   }, [session, ratings]);
 
+  // Map<topic, Map<href, label>> — the inner Map dedupes by href (several
+  // questions in the same topic can point at the same lesson) while still
+  // keeping each href's own display label.
   const focusTopics = useMemo(() => {
-    const map = new Map<string, Set<string>>();
+    const map = new Map<string, Map<string, string>>();
     for (const q of session) {
       const rating = ratings[q.id] ?? 0;
       if (rating < 2) {
         const href = `/academies/${q.lesson.academy}/${q.lesson.technology}/${q.lesson.section}`;
-        if (!map.has(q.topic)) map.set(q.topic, new Set());
-        map.get(q.topic)!.add(href);
+        if (!map.has(q.topic)) map.set(q.topic, new Map());
+        map.get(q.topic)!.set(href, lessonLabel(q.lesson));
       }
     }
     return map;
@@ -175,11 +205,11 @@ export default function PracticeClient({ role, title, questions }: { role: strin
       {screen === "start" && (
         <div>
           <p style={{ color: "var(--text-4)", fontSize: "15px", lineHeight: 1.7, marginBottom: "24px" }}>
-            Pick a level, answer {SESSION_SIZE} random questions one at a time, then self-rate each answer before seeing the model answer.
+            Pick a level, then answer {SESSION_SIZE} random questions one at a time: think it through, reveal the model answer, then rate yourself.
           </p>
-          {bestScore !== null && (
+          {bestScores[selectedLevel] !== undefined && (
             <div style={{ marginBottom: "20px", fontSize: "13px", color: "var(--text-3)" }}>
-              Your best score so far: <strong style={{ color: "#3B82F6" }}>{bestScore}%</strong>
+              Best ({LEVEL_SHORT[selectedLevel]}): <strong style={{ color: "#3B82F6" }}>{bestScores[selectedLevel]}%</strong>
             </div>
           )}
           <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "28px" }}>
@@ -279,7 +309,7 @@ export default function PracticeClient({ role, title, questions }: { role: strin
             <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: "40px", color: "#3B82F6", marginBottom: "6px" }}>{pct}%</div>
             <div style={{ color: "var(--text-4)", fontSize: "13px" }}>
               {session.length} questions · {LEVEL_LABELS[sessionLevel]}
-              {bestScore !== null && <> · Best: {bestScore}%</>}
+              {bestScores[sessionLevel] !== undefined && <> · Best ({LEVEL_SHORT[sessionLevel]}): {bestScores[sessionLevel]}%</>}
             </div>
           </div>
 
@@ -301,13 +331,13 @@ export default function PracticeClient({ role, title, questions }: { role: strin
               <p style={{ color: "var(--text-4)", fontSize: "13px" }}>Nothing to flag — every topic was rated &ldquo;Nailed it&rdquo;.</p>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                {[...focusTopics.entries()].map(([topic, hrefs]) => (
+                {[...focusTopics.entries()].map(([topic, lessons]) => (
                   <div key={topic}>
                     <div style={{ fontWeight: 600, fontSize: "13px", color: "var(--text-2)", marginBottom: "6px" }}>{topic}</div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                      {[...hrefs].map((href) => (
+                      {[...lessons.entries()].map(([href, label]) => (
                         <Link key={href} href={href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "13px", fontWeight: 600, textDecoration: "none" }}>
-                          <BookOpen size={12} /> Study this <ArrowRight size={11} />
+                          <BookOpen size={12} /> {label} <ArrowRight size={11} />
                         </Link>
                       ))}
                     </div>
