@@ -101,5 +101,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: `${BASE}/interview/${role}/practice`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
   });
 
+  // 8. JD Match — a static page, but a prominent one (banner on the
+  // interview hub), hence the higher-than-role-page priority.
+  entries.push({ url: `${BASE}/interview/jd-match`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+
   return entries;
 }

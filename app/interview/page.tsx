@@ -92,6 +92,25 @@ const tips = [
 export default function InterviewPage() {
   return (
     <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "56px 24px" }}>
+      {/* JD Match banner */}
+      <Link
+        href="/interview/jd-match"
+        className="hover-link"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px",
+          background: "linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.12))",
+          border: "1px solid rgba(59,130,246,0.25)", borderRadius: "16px", padding: "18px 24px",
+          marginBottom: "40px", textDecoration: "none",
+        }}
+      >
+        <span style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-1)" }}>
+          Have a job description? Get a mock interview matched to it →
+        </span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "14px", fontWeight: 700, flexShrink: 0 }}>
+          Try JD Match <ArrowRight size={14} />
+        </span>
+      </Link>
+
       {/* Header */}
       <div style={{ marginBottom: "64px", textAlign: "center" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.2)", borderRadius: "20px", padding: "6px 16px", fontSize: "13px", color: "#3B82F6", fontWeight: 600, marginBottom: "20px" }}>
