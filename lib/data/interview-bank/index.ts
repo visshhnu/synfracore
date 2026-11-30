@@ -5,6 +5,7 @@ import { questions as platformEngineerQuestions } from "./platform-engineer";
 import { questions as cloudArchitectQuestions } from "./cloud-architect";
 import { questions as aiEngineerQuestions } from "./ai-engineer";
 import { questions as fullStackDeveloperQuestions } from "./full-stack-developer";
+import { questions as dataAnalystQuestions } from "./data-analyst";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -75,5 +76,12 @@ export const interviewRoles: Record<string, InterviewRole> = {
       "40+ original questions across HTML/CSS, JavaScript, TypeScript, React, Next.js, Node.js/Express, REST API design, authentication, databases, testing and deployment, and the AI-era skills every full-stack interview now touches.",
     category: "tech",
     questions: fullStackDeveloperQuestions,
+  },
+  "data-analyst": {
+    title: "Data Analyst",
+    summary:
+      "40+ original questions across SQL, Excel, pandas, data visualization, Power BI, Tableau, statistics fundamentals, stakeholder communication, and the AI-era skills every data analyst interview now touches.",
+    category: "tech",
+    questions: dataAnalystQuestions,
   },
 };
