@@ -222,7 +222,7 @@ export const questions: InterviewQuestion[] = [
     role: "ai-engineer",
     topic: "evals",
     level: "mid",
-    question: "What's the idea behind using a separate model call to judge another model's output, and what's the real risk of relying on that as your only evaluation method?",
+    question: "Why do teams reach for a second model to grade a first model's output, and what goes wrong if that's the only evaluation method in place?",
     answer:
       "Using a separate model call to score or compare outputs against a defined rubric scales dramatically better than having a human review every single generated response individually, especially once volume grows beyond what any human review process could realistically keep up with. The real risk is that the judging model carries its own specific biases and blind spots — it might systematically favor longer or more confident-sounding answers regardless of their correctness, or it might share the exact same kind of mistake the model being evaluated tends to make, in which case it would reliably miss precisely the errors a human reviewer would have caught immediately. Relying on this as the only evaluation method means those specific blind spots go completely unchecked and uncorrected; the practical mitigation is periodically validating the judge's own scores against genuine human judgment on a representative sample, rather than simply assuming the judging model is itself a perfectly neutral, infallible grader.",
     lookFor: [
@@ -237,7 +237,7 @@ export const questions: InterviewQuestion[] = [
     role: "ai-engineer",
     topic: "evals",
     level: "mid",
-    question: "A team ships a new prompt version because it 'felt better' across a handful of manual tests someone ran. What's missing from this process, and what should a real evaluation process look like instead?",
+    question: "A team ships a new prompt version because it 'felt better' after someone ran a handful of ad hoc checks by hand. What's missing from this, and what would a real evaluation process look like instead?",
     answer:
       "A handful of manually chosen tests is a tiny, almost certainly unrepresentative sample, and 'felt better' has no defined, repeatable success criteria behind it — two different people looking at the exact same small set of examples could easily reach opposite conclusions, with no objective way to settle the disagreement between them. A real evaluation process needs an evaluation dataset — a sizeable, representative set of real or realistic inputs paired with defined expected properties or reference answers — run against both the old and new prompt versions, scored through a consistent method such as an automated check, a model acting as judge, or structured human review, and compared against an measured metric like win rate, not a subjective impression gathered from a small handful of hand-picked examples.",
     lookFor: [
@@ -252,7 +252,7 @@ export const questions: InterviewQuestion[] = [
     role: "ai-engineer",
     topic: "evals",
     level: "senior",
-    question: "Your evaluation dataset was built a year ago, and the current prompt and model have both scored near-perfectly on it for several months straight. What's the risk this pattern should raise, and what would you do about it?",
+    question: "The golden set backing your eval suite hasn't changed in a year, and the current prompt-and-model pairing has been sitting near the top of the scale for months. What should that pattern make you suspicious of, and how would you respond?",
     answer:
       "A score that's stayed near-perfect on the exact same fixed dataset for months is itself a signal worth investigating, not simply good news to accept at face value — either the system has gotten reliably good at exactly those particular cases, which is plausible but worth verifying rather than assumed, or the dataset has quietly stopped representing the real range of inputs the system sees in production now, with real traffic having drifted toward cases the year-old evaluation set never covered. The risk is false confidence: a perfect score on a stale, no-longer-representative dataset says essentially nothing about how the system performs on the inputs that matter today, and the fix is periodically refreshing the evaluation set with real, recent examples pulled directly from production — deliberately including hard or edge cases found in traffic — rather than continuing to treat a passing score on a year-old fixed set as ongoing, current proof of quality.",
     lookFor: [
@@ -348,9 +348,9 @@ export const questions: InterviewQuestion[] = [
     role: "ai-engineer",
     topic: "prompt-security",
     level: "fresher",
-    question: "What's the difference between direct and indirect prompt injection, and why does the indirect version still matter even if every one of your users is fully trusted?",
+    question: "Direct injection and indirect injection are both forms of prompt injection — what separates them, and why would indirect injection still be worth defending against even on a product whose entire user base is fully trusted?",
     answer:
-      "Direct injection is a user typing malicious instructions straight into their own prompt — a risk that can at least be partly addressed by being careful about what a trusted user base is capable of typing. Indirect injection is malicious instructions embedded inside separate content the model is asked to process on the user's behalf — a document it's summarizing, a webpage it's reading through — content the user themselves never wrote and quite possibly never even reviewed. Indirect injection remains a real concern even with a fully trusted user base because the attacker in that scenario isn't your user — it's whoever originally authored that external document or webpage — which means trusting your own users completely does nothing to protect against this particular vector, since the malicious content enters through data the model processes, not through anything a trusted user typed themselves.",
+      "In a direct attempt, the person typing the prompt is the one crafting the malicious instruction, so vetting or restricting your own user base at least narrows that path. In an indirect attempt, the malicious instruction arrives inside something else the model is asked to process on a user's behalf — a document it's summarizing, a webpage it's fetching — material the user never wrote and may never have even opened. A fully trusted user base does nothing to close this off, because the attacker in that scenario isn't your user at all — it's whoever wrote or planted content inside that external document, page, or file. The model reads it with the same weight it gives any other input, so the threat comes in through the data being processed, never through anything a trusted user actually typed.",
     lookFor: [
       "distinguishes direct injection (a user typing malicious instructions) from indirect (malicious instructions embedded in external processed content)",
       "explains why indirect injection matters even with fully trusted users",

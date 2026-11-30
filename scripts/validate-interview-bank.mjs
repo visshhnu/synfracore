@@ -14,10 +14,14 @@
 //      least 4 "ai-era" topic questions.
 //   4. Every `answer` is 80-220 words (split on whitespace). Every `lookFor`
 //      has 2-4 items.
-//   5. Filler guard: no `question` contains "actual"/"actually" at all, and
-//      no `answer` contains it more than once. This is a deliberate style
-//      tic that crept into generated content (hundreds of instances across
-//      the bank) — this check stops it coming back silently.
+//   5. Filler guard: no `question` contains "actual"/"actually",
+//      "genuinely", or "specifically" at all, and no `answer` contains any
+//      one of them more than once (checked independently per term). These
+//      are deliberate style tics that crept into generated content —
+//      "genuinely" and "specifically" were themselves the replacement words
+//      used to fix the original "actual"/"actually" tic, which just moved
+//      the problem under new names. This check stops all three coming back
+//      silently.
 //
 // Loads each bank file by actually executing it (esbuild -> CJS -> require),
 // the same loadModule pattern generate-content-registry.mjs uses — a regex
@@ -37,6 +41,17 @@ const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
 const BANK_DIR = join(ROOT, "lib/data/interview-bank");
 const REGISTRY_PATH = join(ROOT, "lib/content/index.ts");
+
+// Each filler term is checked independently: zero in a question, at most
+// once in an answer. "actual"/"actually" was the original IP-4 guard;
+// "genuinely" and "specifically" were added after an IP-5 review found the
+// IP-4 fix-pass had replaced "actual(ly)" with those two words so often
+// they became the exact same tic under a different name.
+const FILLER_PATTERNS = [
+  ['"actual"/"actually"', /\bactual(ly)?\b/gi],
+  ['"genuinely"', /\bgenuinely\b/gi],
+  ['"specifically"', /\bspecifically\b/gi],
+];
 
 const MIN_COUNTS = { fresher: 15, mid: 15, senior: 10 };
 const MIN_AI_ERA = 4;
@@ -119,14 +134,15 @@ for (const file of bankFiles) {
       failures.push(`${file} [${q.id}]: lookFor has ${lookForLen} items, must be 2-4`);
     }
 
-    const actualRe = /\bactual(ly)?\b/gi;
-    const questionHits = ((q.question ?? "").match(actualRe) ?? []).length;
-    if (questionHits > 0) {
-      failures.push(`${file} [${q.id}]: question contains "actual"/"actually" (${questionHits}x) — not allowed in questions`);
-    }
-    const answerHits = ((q.answer ?? "").match(actualRe) ?? []).length;
-    if (answerHits > 1) {
-      failures.push(`${file} [${q.id}]: answer contains "actual"/"actually" ${answerHits}x — at most once`);
+    for (const [label, re] of FILLER_PATTERNS) {
+      const questionHits = ((q.question ?? "").match(re) ?? []).length;
+      if (questionHits > 0) {
+        failures.push(`${file} [${q.id}]: question contains "${label}" (${questionHits}x) — not allowed in questions`);
+      }
+      const answerHits = ((q.answer ?? "").match(re) ?? []).length;
+      if (answerHits > 1) {
+        failures.push(`${file} [${q.id}]: answer contains "${label}" ${answerHits}x — at most once`);
+      }
     }
   }
 

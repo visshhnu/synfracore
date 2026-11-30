@@ -15,7 +15,7 @@ export const questions: InterviewQuestion[] = [
     role: "sre-engineer",
     topic: "slo-error-budgets",
     level: "fresher",
-    question: "What's the difference between an SLI, an SLO, and an SLA, and why does mixing them up matter?",
+    question: "SLI, SLO, and SLA get used almost interchangeably by people outside SRE — what separates the three, and why does conflating them cause real problems?",
     answer:
       "An SLI (Service Level Indicator) is the measured signal — request success rate, latency at some percentile — the raw number you observe. An SLO (Service Level Objective) is the internal target you set for that indicator, like '99.9% of requests succeed over 30 days.' An SLA (Service Level Agreement) is the external, usually contractual commitment made to customers, typically with real financial or legal consequences for missing it. The relationship matters: an SLO should normally be stricter than any SLA built on top of it, leaving a safety margin so that normal operational variance doesn't immediately breach a legally binding promise. Mixing these up has real consequences — treating an internal SLO as if it carries SLA-level legal weight can cause unnecessary panic over a miss that was always within the team's own acceptable range, while treating an SLA as loosely as an internal target risks a genuine contractual or financial consequence being missed until it's too late to react.",
     lookFor: [
@@ -239,7 +239,7 @@ export const questions: InterviewQuestion[] = [
     answer:
       "It's a second, self-inflicted failure triggered by the act of scaling out itself, separate from whatever traffic spike caused the scale-out. When a batch of new replicas all come online within the same few seconds and each one immediately runs the same costly startup routine — building out a full connection pool to a shared database, populating a local cache from scratch, pulling configuration from a shared service — that pile of simultaneous startup demand can hit a backend hard enough to knock over something that was coping fine with ordinary, steady traffic a moment earlier. Guarding against it means deliberately spreading that startup work out in time rather than letting every replica fire it off at once: randomized jitter before each replica runs its expensive initialization, and connection pools built to grow gradually instead of opening every connection the instant the process starts. Without that spreading, a scale-out intended to help under load can instead become the outage.",
     lookFor: [
-      "explains it's a secondary failure caused by the scale-out event itself, distinct from the original traffic spike",
+      "explains this new failure stems from the scale-out action itself, not a continuation of the original traffic spike",
       "names the mechanism — many new replicas simultaneously performing the same expensive startup action against a shared dependency",
       "names a concrete design fix — jittered/staggered startup rather than simultaneous initialization",
     ],
@@ -271,7 +271,7 @@ export const questions: InterviewQuestion[] = [
     lookFor: [
       "explains a design that 'should' fail over but was never tested under real conditions is an unverified assumption",
       "proposes an controlled chaos experiment removing real capacity as the validation method, not a design review",
-      "names the specific trap — provisioning each region only for its own normal traffic, with no failover headroom accounted for",
+      "names the specific trap — sizing each region for its own baseline load alone, with no spare capacity set aside for absorbing a failover",
     ],
     lesson: { academy: "devops", technology: "capacity-planning", section: "overview" },
   },
