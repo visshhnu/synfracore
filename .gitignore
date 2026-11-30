@@ -9,7 +9,6 @@ out/
 .DS_Store
 npm-debug.log*
 tsconfig.tsbuildinfo
-package-lock.json
 docs/bchhc/
 .claude/settings.json
 

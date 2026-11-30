@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "pages:build": "npm run generate:content-registry && npm run generate:labs-existence && npm run generate:content-dates && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion",
+    "pages:build": "npm run generate:content-registry && npm run generate:labs-existence && npm run generate:content-dates && opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "predeploy": "npm run validate:roadmaps && npm run validate:content-quality && npm run validate:no-hardcoded-stats && npm run validate:content-fences && npm run validate:interview-bank",
     "deploy": "npm run pages:build && opennextjs-cloudflare populateCache local && wrangler deploy",
@@ -23,7 +23,7 @@
     "screenshots:marketing": "node scripts/screenshot-marketing-sections.mjs"
   },
   "dependencies": {
-    "@clerk/nextjs": "^7.5.12",
+    "@clerk/nextjs": "^7.10.10",
     "@fontsource/inter": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/plus-jakarta-sans": "^5.2.8",
@@ -31,27 +31,27 @@
     "@tailwindcss/typography": "^0.5.19",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.17.0",
-    "next": "15.5.20",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
     "simple-icons": "^16.29.0"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "1.20.1",
+    "@opennextjs/cloudflare": "1.20.19",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "esbuild": "^0.28.1",
     "eslint": "^9",
-    "eslint-config-next": "15.5.20",
+    "eslint-config-next": "16.4.6",
     "playwright": "^1.62.1",
     "satori": "^0.28.0",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "wrangler": "4.111.0"
+    "wrangler": "4.169.1"
   }
 }
