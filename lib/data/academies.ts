@@ -381,6 +381,10 @@ const aiAcademy: Academy = {
         { slug: "langchain", name: "LangChain", icon: "🔗", description: "LLM framework — chains, LCEL, memory, tools, structured output", level: "Intermediate", tags: ["LLMs", "Framework", "LCEL"] },
         { slug: "rag", name: "RAG Systems", icon: "📚", description: "Retrieval Augmented Generation — chunking, embeddings, vector DBs, evaluation", level: "Intermediate", tags: ["RAG", "Embeddings", "Vector DB"] },
         { slug: "ai-agents", name: "AI Agents", icon: "🤖", description: "Autonomous agents — ReAct, tool use, multi-agent, memory systems, production", level: "Advanced", tags: ["Agents", "ReAct", "Tool Use"] },
+        // GAP-1 (new 2026-11-30): closes the interview-bank ai-engineer
+        // role's gap — the bank linked an "mcp" lesson before this
+        // technology or its content existed.
+        { slug: "mcp", name: "Model Context Protocol (MCP)", icon: "🔌", description: "The open protocol for connecting LLM applications to tools and data — hosts, clients, servers, and the permission model", level: "Advanced", tags: ["MCP", "Agents", "Protocol"] },
       ],
     },
     {
