@@ -134,6 +134,10 @@ const devopsAcademy: Academy = {
         // role's gap — the bank linked an "slo-error-budgets" lesson before
         // this technology or its content existed.
         { slug: "slo-error-budgets", name: "SLOs & Error Budgets", icon: "🎯", description: "Service level objectives, error budgets, and multi-window burn-rate alerting — the math behind reliability targets", level: "Advanced", tags: ["SLO", "SRE", "Error Budget"] },
+        // GAP-1 (new 2026-11-30): closes the interview-bank sre-engineer
+        // role's gap — the bank linked an "opentelemetry" lesson before
+        // this technology or its content existed.
+        { slug: "opentelemetry", name: "OpenTelemetry", icon: "📡", description: "Vendor-neutral traces, metrics, and logs — the OTel SDK, Collector, and semantic conventions", level: "Advanced", tags: ["OpenTelemetry", "Observability", "CNCF"] },
         { slug: "elk-stack", name: "ELK Stack", icon: "🔍", description: "Elasticsearch, Logstash, Kibana — centralized log management and analytics", level: "Advanced", tags: ["Logging", "Search", "Kibana"] },
         { slug: "ha-dr", name: "HA & Disaster Recovery", icon: "🛟", description: "High availability and disaster recovery — RTO/RPO, multi-AZ/region failover, backup strategy", level: "Advanced", tags: ["HA", "DR", "Resilience"] },
         { slug: "incident", name: "Incident Management", icon: "🚨", description: "Incident response process — severity levels, on-call, postmortems, communication during outages", level: "Intermediate", tags: ["Incident", "On-Call", "SRE"] },
