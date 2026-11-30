@@ -14,6 +14,10 @@
 //      least 4 "ai-era" topic questions.
 //   4. Every `answer` is 80-220 words (split on whitespace). Every `lookFor`
 //      has 2-4 items.
+//   5. Filler guard: no `question` contains "actual"/"actually" at all, and
+//      no `answer` contains it more than once. This is a deliberate style
+//      tic that crept into generated content (hundreds of instances across
+//      the bank) — this check stops it coming back silently.
 //
 // Loads each bank file by actually executing it (esbuild -> CJS -> require),
 // the same loadModule pattern generate-content-registry.mjs uses — a regex
@@ -113,6 +117,16 @@ for (const file of bankFiles) {
     const lookForLen = Array.isArray(q.lookFor) ? q.lookFor.length : 0;
     if (lookForLen < 2 || lookForLen > 4) {
       failures.push(`${file} [${q.id}]: lookFor has ${lookForLen} items, must be 2-4`);
+    }
+
+    const actualRe = /\bactual(ly)?\b/gi;
+    const questionHits = ((q.question ?? "").match(actualRe) ?? []).length;
+    if (questionHits > 0) {
+      failures.push(`${file} [${q.id}]: question contains "actual"/"actually" (${questionHits}x) — not allowed in questions`);
+    }
+    const answerHits = ((q.answer ?? "").match(actualRe) ?? []).length;
+    if (answerHits > 1) {
+      failures.push(`${file} [${q.id}]: answer contains "actual"/"actually" ${answerHits}x — at most once`);
     }
   }
 
