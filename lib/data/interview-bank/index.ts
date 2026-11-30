@@ -7,6 +7,7 @@ import { questions as aiEngineerQuestions } from "./ai-engineer";
 import { questions as fullStackDeveloperQuestions } from "./full-stack-developer";
 import { questions as dataAnalystQuestions } from "./data-analyst";
 import { questions as dataEngineerQuestions } from "./data-engineer";
+import { questions as securityEngineerQuestions } from "./security-engineer";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -91,5 +92,12 @@ export const interviewRoles: Record<string, InterviewRole> = {
       "40+ original questions across SQL, data modeling, Spark, Airflow, dbt, batch vs streaming, data quality, cloud data warehouses, and the AI-era skills every data engineering interview now touches.",
     category: "tech",
     questions: dataEngineerQuestions,
+  },
+  "security-engineer": {
+    title: "Security Engineer",
+    summary:
+      "40+ original questions across security fundamentals, network security, SOC and SIEM operations, incident response, penetration testing, cloud security, AI security, and the AI-era skills every security engineering interview now touches.",
+    category: "tech",
+    questions: securityEngineerQuestions,
   },
 };
