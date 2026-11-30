@@ -14,14 +14,16 @@
 //      least 4 "ai-era" topic questions.
 //   4. Every `answer` is 80-220 words (split on whitespace). Every `lookFor`
 //      has 2-4 items.
-//   5. Filler guard: no `question` contains "actual"/"actually",
-//      "genuinely", or "specifically" at all, and no `answer` contains any
-//      one of them more than once (checked independently per term). These
-//      are deliberate style tics that crept into generated content —
-//      "genuinely" and "specifically" were themselves the replacement words
-//      used to fix the original "actual"/"actually" tic, which just moved
-//      the problem under new names. This check stops all three coming back
-//      silently.
+//   5. Filler guard, checked per bank FILE as a whole (question + answer +
+//      lookFor text combined), not per answer: "genuinely" must not appear
+//      at all; "actual"/"actually" and "specifically" may each appear at
+//      most twice in the entire file. No `question` may contain any of the
+//      three, regardless of the file-wide count. This is the standard the
+//      original 5 banks already met naturally — "genuinely" and
+//      "specifically" were themselves the replacement words a prior fix
+//      used for the original "actual"/"actually" tic, which just moved the
+//      same problem under new names at the old, much looser per-answer
+//      limit (≤1 per answer still let a 40-45 question file carry dozens).
 //
 // Loads each bank file by actually executing it (esbuild -> CJS -> require),
 // the same loadModule pattern generate-content-registry.mjs uses — a regex
@@ -42,15 +44,13 @@ const ROOT = process.cwd();
 const BANK_DIR = join(ROOT, "lib/data/interview-bank");
 const REGISTRY_PATH = join(ROOT, "lib/content/index.ts");
 
-// Each filler term is checked independently: zero in a question, at most
-// once in an answer. "actual"/"actually" was the original IP-4 guard;
-// "genuinely" and "specifically" were added after an IP-5 review found the
-// IP-4 fix-pass had replaced "actual(ly)" with those two words so often
-// they became the exact same tic under a different name.
+// Checked per bank file as a whole, against the file-wide cap below — not
+// per answer. maxPerFile: 0 means the term may never appear anywhere in
+// the file, question or answer alike.
 const FILLER_PATTERNS = [
-  ['"actual"/"actually"', /\bactual(ly)?\b/gi],
-  ['"genuinely"', /\bgenuinely\b/gi],
-  ['"specifically"', /\bspecifically\b/gi],
+  ['"genuinely"', /\bgenuinely\b/gi, 0],
+  ['"actual"/"actually"', /\bactual(ly)?\b/gi, 2],
+  ['"specifically"', /\bspecifically\b/gi, 2],
 ];
 
 const MIN_COUNTS = { fresher: 15, mid: 15, senior: 10 };
@@ -104,6 +104,7 @@ for (const file of bankFiles) {
 
   const byLevel = { fresher: 0, mid: 0, senior: 0 };
   let aiEraCount = 0;
+  const fillerTotals = new Map(FILLER_PATTERNS.map(([label]) => [label, 0]));
 
   for (const q of questions) {
     totalQuestions++;
@@ -134,15 +135,17 @@ for (const file of bankFiles) {
       failures.push(`${file} [${q.id}]: lookFor has ${lookForLen} items, must be 2-4`);
     }
 
+    const lookForText = Array.isArray(q.lookFor) ? q.lookFor.join(" ") : "";
     for (const [label, re] of FILLER_PATTERNS) {
       const questionHits = ((q.question ?? "").match(re) ?? []).length;
       if (questionHits > 0) {
         failures.push(`${file} [${q.id}]: question contains "${label}" (${questionHits}x) — not allowed in questions`);
       }
-      const answerHits = ((q.answer ?? "").match(re) ?? []).length;
-      if (answerHits > 1) {
-        failures.push(`${file} [${q.id}]: answer contains "${label}" ${answerHits}x — at most once`);
-      }
+      const fileHits =
+        ((q.answer ?? "").match(re) ?? []).length +
+        questionHits +
+        (lookForText.match(re) ?? []).length;
+      fillerTotals.set(label, fillerTotals.get(label) + fileHits);
     }
   }
 
@@ -153,6 +156,13 @@ for (const file of bankFiles) {
   }
   if (aiEraCount < MIN_AI_ERA) {
     failures.push(`${file}: only ${aiEraCount} "ai-era" questions, needs at least ${MIN_AI_ERA}`);
+  }
+
+  for (const [label, , maxPerFile] of FILLER_PATTERNS) {
+    const total = fillerTotals.get(label);
+    if (total > maxPerFile) {
+      failures.push(`${file}: contains ${label} ${total}x across the whole file — at most ${maxPerFile} allowed`);
+    }
   }
 }
 
