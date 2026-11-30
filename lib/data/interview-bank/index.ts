@@ -10,6 +10,7 @@ import { questions as dataEngineerQuestions } from "./data-engineer";
 import { questions as securityEngineerQuestions } from "./security-engineer";
 import { questions as databaseEngineerQuestions } from "./database-engineer";
 import { questions as hrBehaviouralQuestions } from "./hr-behavioural";
+import { questions as campusPlacementQuestions } from "./campus-placement";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -115,5 +116,13 @@ export const interviewRoles: Record<string, InterviewRole> = {
       "45 original questions covering the behavioral round every interview process includes, regardless of discipline — self-introduction, motivation, strengths and weaknesses, teamwork and conflict, failure, pressure, leadership, career gaps, questions to ask the panel, and honest AI use. Frameworks and example answers, never a single 'correct' script.",
     category: "common",
     questions: hrBehaviouralQuestions,
+  },
+  "campus-placement": {
+    title: "Campus Placement",
+    summary:
+      "40 original questions for the full campus placement round — aptitude and reasoning (with the method shown, not a trick), CS fundamentals (OS, DBMS, networks, OOP), DSA, projects and internships, HR for freshers, and honest AI use. Every candidate here is a fresher, so difficulty is labeled Easy / Medium / Hard rather than by seniority.",
+    category: "common",
+    levelLabels: { fresher: "Easy", mid: "Medium", senior: "Hard" },
+    questions: campusPlacementQuestions,
   },
 };
