@@ -74,11 +74,11 @@ export const questions: InterviewQuestion[] = [
     question:
       "What's an approximate-match lookup band used for, and how is it different from the exact-match lookups you've been doing so far?",
     answer:
-      "An approximate-match lookup is for finding which range or band a value falls into — a commission tier, a discount band, a price bracket — rather than finding one exact matching value, and it requires the lookup table's band boundaries to be sorted ascending for the match to behave correctly. Where an exact-match lookup returns nothing (or an error) when there's no identical value, an approximate-match lookup deliberately returns the nearest value below (or above, depending on direction) the one being searched for, which is exactly the behavior needed for 'which tier does $47,000 of sales fall into' rather than 'is there a row for exactly $47,000.'",
+      "An approximate-match lookup is for finding which range or band a value falls into — a commission tier, a discount band, a price bracket — rather than finding one exact matching value. Where an exact-match lookup returns nothing (or an error) when there's no identical value, an approximate-match lookup deliberately returns the nearest value below (or above, depending on direction) the one being searched for, which is exactly the behavior needed for 'which tier does $47,000 of sales fall into' rather than 'is there a row for exactly $47,000.' Whether the band table needs to be sorted ascending for this to work depends on which function and mode is doing the lookup — VLOOKUP's approximate match always needs ascending order, while XLOOKUP's default approximate-match mode doesn't, which the next question covers.",
     lookFor: [
       "correctly describes approximate-match as finding which band/tier a value falls into",
-      "notes the sorted-ascending requirement for the lookup table",
       "contrasts this with exact-match's behavior of returning nothing for a non-identical value",
+      "doesn't state a blanket sorting requirement — correctly notes it depends on the specific function/mode",
     ],
     lesson: { academy: "data", technology: "excel", section: "intermediate" },
   },
@@ -92,11 +92,15 @@ export const questions: InterviewQuestion[] = [
     type: "task",
     code: "=XLOOKUP(A2, BandLowerBounds, BandRates, 0, -1)",
     answer:
-      "The fifth argument, -1, tells XLOOKUP to use 'exact match, or next smaller item' when there's no exact match, which is exactly the approximate-match-band behavior needed here — a sales total of $120,000 doesn't exactly equal any of the four listed lower bounds, so XLOOKUP finds the largest lower bound that's still less than or equal to $120,000 (the $100,000 band) and returns its rate, 6%. This only works correctly because BandLowerBounds is sorted ascending; XLOOKUP's approximate-match mode assumes that ordering and will return a wrong answer silently on an unsorted band table rather than erroring, which is worth testing explicitly before trusting this formula on a real band table someone else built.",
+      "The fifth argument, -1, tells XLOOKUP to use 'exact match, or next smaller item' when there's no exact match, which is exactly the approximate-match-band behavior needed here — a sales total of $120,000 doesn't exactly equal any of the four listed lower bounds, so XLOOKUP finds the largest lower bound that's still less than or equal to $120,000 (the $100,000 band) and returns its rate, 6%. Unlike VLOOKUP's approximate match (its fourth argument TRUE or omitted), which always does a binary search internally and needs the lookup column sorted ascending to work correctly, XLOOKUP's default search mode (the sixth argument defaults to 1, a sequential search from the first item) finds the correct next-smaller item regardless of whether BandLowerBounds is sorted — sorting only matters for XLOOKUP if the sixth argument is explicitly set to the binary-search modes, 2 or -2, which this formula doesn't use. That's a real, practical difference worth knowing: a band table built or edited by someone else, in whatever order they left it, still resolves correctly here, where the same table would silently give VLOOKUP a wrong answer if it wasn't sorted.",
     lookFor: [
       "correctly uses the -1 match-mode argument for 'exact or next smaller'",
       "walks through a concrete example of how a specific value resolves to the right band",
-      "flags the silent-wrong-answer risk on an unsorted band table rather than assuming it's safe",
+      "correctly states XLOOKUP's default search mode doesn't require sorted data, unlike VLOOKUP's approximate match, and that sorting only matters for XLOOKUP's explicit binary-search modes (2/-2)",
+    ],
+    redFlags: [
+      "claims XLOOKUP's approximate-match modes require sorted data the same way VLOOKUP's does",
+      "doesn't distinguish XLOOKUP's default sequential search from its optional binary-search modes",
     ],
     lesson: { academy: "data", technology: "excel", section: "advanced" },
   },

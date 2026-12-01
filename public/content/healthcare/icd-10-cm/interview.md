@@ -181,7 +181,7 @@ J44 COPD
 ```
 E11.621  Type 2 DM with foot ulcer
 L97.509  Non-pressure chronic ulcer of other part of unspecified foot, unspecified severity
-L08.9    Local infection of the skin and subcutaneous tissue (if cellulitis: L03.115)
+L08.9    Local infection of skin/subcutaneous tissue, unspecified (if cellulitis: L03.115)
 Z79.4    Long-term use of insulin
 ```
 

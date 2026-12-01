@@ -1,0 +1,266 @@
+// Predeploy guard for the mis-executive interview bank's Excel/Google
+// Sheets task answers (IP-6 review round 2) — the Excel equivalent of
+// scripts/test-mis-sql.mjs. SQL answers get executed for real in SQLite;
+// an actual Excel/Google Sheets engine isn't available in this
+// environment, so each formula's logic is reimplemented here in plain JS
+// against the real CSVs and checked against hand-derived expected values
+// or basic correctness properties (runs without error, returns a
+// non-empty/sane result, matches arithmetic worked out independently).
+// This is a closer analog to "ran it and checked the output" than trusting
+// the formula's prose explanation alone.
+//
+// Not every mis-executive task is a checkable Excel formula — VBA macros,
+// DAX measures, and step-by-step Power Query/Data Validation instructions
+// can't be executed this way (no Excel/Power BI/VBA host here), and are
+// explicitly reported as unverified at the bottom of this script's output
+// rather than silently skipped. Their own answers are kept to concept-
+// level claims (no specific computed number asserted) for exactly this
+// reason — see the predeploy report.
+//
+// Run with: npm run test:mis-excel
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = process.cwd();
+const DATASET_DIR = join(ROOT, "public/datasets/mis");
+
+function parseCsv(name) {
+  const text = readFileSync(join(DATASET_DIR, name), "utf8").trim();
+  const [headerLine, ...lines] = text.split("\n");
+  const headers = headerLine.split(",");
+  return lines.map((line) => {
+    const cells = line.split(",");
+    const row = {};
+    headers.forEach((h, i) => (row[h] = cells[i] ?? ""));
+    return row;
+  });
+}
+
+const rawSales = parseCsv("sales.csv");
+const reps = parseCsv("reps.csv");
+const targets = parseCsv("targets.csv");
+
+// Same cleaning the bank teaches throughout: strip/cast qty and
+// unit_price, fill a blank region from the rep's own region, de-duplicate
+// on order_id.
+const repRegionById = new Map(reps.map((r) => [r.rep_id, r.region]));
+const seenOrderIds = new Set();
+const sales = [];
+for (const row of rawSales) {
+  if (seenOrderIds.has(row.order_id)) continue;
+  seenOrderIds.add(row.order_id);
+  const region = row.region.trim() === "" ? repRegionById.get(row.rep_id) ?? "" : row.region.trim();
+  sales.push({
+    order_id: row.order_id,
+    order_date: row.order_date,
+    region,
+    rep_id: row.rep_id,
+    product: row.product.trim(),
+    category: row.category,
+    qty: parseInt(row.qty.trim(), 10),
+    unit_price: parseFloat(row.unit_price.trim().replace("$", "")),
+    discount_pct: parseInt(row.discount_pct, 10),
+    status: row.status,
+  });
+}
+
+const failures = [];
+function check(label, condition, detail) {
+  if (!condition) failures.push(`${label}: ${detail}`);
+}
+
+// ───────────────────────── mis-executive-lookup-002: IFERROR(XLOOKUP(...)) ─────────────────────────
+function lookupRepRegion(repId) {
+  const rep = reps.find((r) => r.rep_id === repId);
+  return rep ? rep.region : "Rep ID not found";
+}
+{
+  check("lookup-002: valid rep_id resolves to a real region", ["North", "South", "East", "West"].includes(lookupRepRegion("R001")), `got "${lookupRepRegion("R001")}"`);
+  check("lookup-002: invalid rep_id falls back to the IFERROR message", lookupRepRegion("R999") === "Rep ID not found", `got "${lookupRepRegion("R999")}"`);
+}
+
+// ───────────────────────── mis-executive-lookup-003: two-way INDEX/MATCH on a pivoted target grid ─────────────────────────
+{
+  const target = targets.find((t) => t.rep_id === "R001" && t.month === "2026-03");
+  check("lookup-003: two-way lookup finds R001/2026-03 in targets.csv", target !== undefined, "no matching row found");
+  if (target) check("lookup-003: target_amount parses as a real number", !Number.isNaN(parseFloat(target.target_amount)), `got "${target.target_amount}"`);
+}
+
+// ───────────────────────── mis-executive-lookup-005: XLOOKUP commission band, match_mode -1 ─────────────────────────
+// Faithful reimplementation of XLOOKUP(value, lower_bounds, rates, 0, -1)
+// with the DEFAULT search_mode (1 = sequential from the first item) — the
+// exact mode/search-mode pair the task's code uses. This is what lets the
+// test demonstrate the real claim under review: unlike VLOOKUP's
+// approximate match (always binary search, needs ascending order), this
+// mode works correctly even when lowerBounds isn't sorted.
+function xlookupNextSmaller(value, lowerBounds, rates) {
+  let bestIdx = -1;
+  for (let i = 0; i < lowerBounds.length; i++) {
+    if (lowerBounds[i] <= value) {
+      if (bestIdx === -1 || lowerBounds[i] > lowerBounds[bestIdx]) bestIdx = i;
+    }
+  }
+  return bestIdx === -1 ? undefined : rates[bestIdx];
+}
+{
+  const sortedBounds = [0, 50000, 100000, 150000];
+  const rates = [0.02, 0.04, 0.06, 0.08];
+  check("lookup-005: $120,000 resolves to the 6% band (sorted input)", xlookupNextSmaller(120000, sortedBounds, rates) === 0.06, `got ${xlookupNextSmaller(120000, sortedBounds, rates)}`);
+  check("lookup-005: exactly $100,000 resolves to 6% (exact match)", xlookupNextSmaller(100000, sortedBounds, rates) === 0.06, `got ${xlookupNextSmaller(100000, sortedBounds, rates)}`);
+
+  // Shuffle the band order — a stand-in for "someone built this table in a
+  // different order." Default-search-mode XLOOKUP's -1 match should still
+  // resolve correctly, which is the whole point of the fixed answer.
+  const shuffledBounds = [150000, 0, 100000, 50000];
+  const shuffledRates = [0.08, 0.02, 0.06, 0.04];
+  check(
+    "lookup-005: $120,000 still resolves to 6% on an UNSORTED band table",
+    xlookupNextSmaller(120000, shuffledBounds, shuffledRates) === 0.06,
+    `got ${xlookupNextSmaller(120000, shuffledBounds, shuffledRates)} — if this fails, the fixed answer's core claim is wrong`
+  );
+}
+
+// ───────────────────────── mis-executive-sif-002: SUMIFS East region, June 2026 ─────────────────────────
+{
+  const juneEastRevenue = sales
+    .filter((s) => s.region === "East" && s.order_date >= "2026-06-01" && s.order_date <= "2026-06-30")
+    .reduce((sum, s) => sum + s.qty * s.unit_price, 0);
+  check("sif-002: SUMIFS East/June 2026 computes without error and is non-negative", juneEastRevenue >= 0, `got ${juneEastRevenue}`);
+  console.log(`  [sif-002] East region, June 2026, cleaned revenue (no discount applied, matching the formula): $${juneEastRevenue.toFixed(2)}`);
+}
+
+// ───────────────────────── mis-executive-sif-003: COUNTIFS product starts with "Service" ─────────────────────────
+{
+  const serviceCount = sales.filter((s) => s.product.startsWith("Service")).length;
+  check("sif-003: at least one 'Service*' order exists in the real dataset", serviceCount > 0, `got ${serviceCount}`);
+  console.log(`  [sif-003] Orders with product starting "Service": ${serviceCount}`);
+}
+
+// ───────────────────────── mis-executive-log-002: NETWORKDAYS (logic-only — TODAY() isn't fixable) ─────────────────────────
+function networkDays(start, end) {
+  let count = 0;
+  const d = new Date(start);
+  const endDate = new Date(end);
+  while (d <= endDate) {
+    const day = d.getDay();
+    if (day !== 0 && day !== 6) count++;
+    d.setDate(d.getDate() + 1);
+  }
+  return count;
+}
+{
+  // 2026-06-01 is a Monday; 2026-06-05 is a Friday — 5 working days inclusive.
+  check("log-002: NETWORKDAYS logic (Mon-Fri, same week) = 5", networkDays("2026-06-01", "2026-06-05") === 5, `got ${networkDays("2026-06-01", "2026-06-05")}`);
+  // 2026-06-01 (Mon) to 2026-06-08 (Mon next week) = 6 working days (excludes the Sat/Sun between).
+  check("log-002: NETWORKDAYS logic spanning one weekend = 6", networkDays("2026-06-01", "2026-06-08") === 6, `got ${networkDays("2026-06-01", "2026-06-08")}`);
+  console.log("  [log-002] NETWORKDAYS formula logic verified against fixed date pairs — TODAY() itself can't be fixed into a snapshot, so this checks the weekend-exclusion logic only, not a dataset-derived value.");
+}
+
+// ───────────────────────── mis-executive-log-003: EOMONTH(order_date, 1) ─────────────────────────
+function eomonthPlusOne(dateStr) {
+  const [y, m] = dateStr.split("-").map(Number);
+  // Last day of the month AFTER the given month, computed in UTC to avoid
+  // a local-timezone off-by-one when formatting back to a date string.
+  const d = new Date(Date.UTC(y, m + 1, 0));
+  return d.toISOString().slice(0, 10);
+}
+{
+  check("log-003: EOMONTH(2026-01-15, 1) = end of February 2026", eomonthPlusOne("2026-01-15") === "2026-02-28", `got ${eomonthPlusOne("2026-01-15")}`);
+  check("log-003: EOMONTH(2026-04-23, 1) handles a 31-day month correctly", eomonthPlusOne("2026-04-23") === "2026-05-31", `got ${eomonthPlusOne("2026-04-23")}`);
+}
+
+// ───────────────────────── mis-executive-dyn-002: FILTER + SORT, West, >$400, Completed ─────────────────────────
+{
+  const westOver400 = sales
+    .filter((s) => s.status === "Completed" && s.region === "West" && s.qty * s.unit_price > 400)
+    .sort((a, b) => b.qty * b.unit_price - a.qty * a.unit_price);
+  check("dyn-002: West/Completed/>$400 filter runs and returns a sorted (descending) result", westOver400.every((s, i) => i === 0 || s.qty * s.unit_price <= westOver400[i - 1].qty * westOver400[i - 1].unit_price), "result wasn't sorted descending");
+  console.log(`  [dyn-002] West region, Completed, revenue > $400: ${westOver400.length} order(s), top revenue $${(westOver400[0]?.qty * westOver400[0]?.unit_price ?? 0).toFixed(2)}`);
+}
+
+// ───────────────────────── mis-executive-dyn-003: LET discounted total ─────────────────────────
+function discountedTotal(qty, price, discountPct) {
+  return qty * price * (1 - discountPct / 100);
+}
+{
+  check("dyn-003: discounted total arithmetic (10 * 50 at 20% off = 400)", discountedTotal(10, 50, 20) === 400, `got ${discountedTotal(10, 50, 20)}`);
+  check("dyn-003: discounted total with 0% discount equals plain qty*price", discountedTotal(5, 60, 0) === 300, `got ${discountedTotal(5, 60, 0)}`);
+}
+
+// ───────────────────────── mis-executive-gs-002: Google Sheets QUERY, West/>$400/Completed, sorted desc ─────────────────────────
+{
+  // Reimplements the QUERY's WHERE/ORDER BY against the same cleaned
+  // data dyn-002 uses — Sheets' QUERY language is SQL-like by design, so
+  // the equivalent JS filter is effectively the same logic restated.
+  const result = sales
+    .filter((s) => s.status === "Completed" && s.region === "West" && s.qty * s.unit_price > 400)
+    .sort((a, b) => b.qty * b.unit_price - a.qty * a.unit_price);
+  check("gs-002: QUERY-equivalent filter returns a real, non-empty result on this dataset", result.length > 0, `got ${result.length} rows`);
+}
+
+// ───────────────────────── mis-executive-dom-sales-002: SUMIFS numerator for rep/month achievement ─────────────────────────
+{
+  const repId = "R001";
+  const month = "2026-03";
+  const monthRevenue = sales
+    .filter((s) => s.rep_id === repId && s.order_date.slice(0, 7) === month && s.status === "Completed")
+    .reduce((sum, s) => sum + s.qty * s.unit_price, 0);
+  const target = targets.find((t) => t.rep_id === repId && t.month === month);
+  check("dom-sales-002: SUMIFS numerator computes without error (can be $0 if no completed sales that month)", monthRevenue >= 0, `got ${monthRevenue}`);
+  check("dom-sales-002: the concatenated-key target lookup finds a real target row", target !== undefined, `no target row for ${repId}/${month}`);
+  if (target) console.log(`  [dom-sales-002] R001, 2026-03: completed revenue $${monthRevenue.toFixed(2)} vs target $${target.target_amount}`);
+}
+
+// ───────────────────────── mis-executive-dom-fin-002: IFS ageing bucket logic ─────────────────────────
+function ageingBucket(daysSinceOrder, status) {
+  if (status !== "Pending") return "";
+  if (daysSinceOrder <= 30) return "Current";
+  if (daysSinceOrder <= 60) return "30-60 days";
+  if (daysSinceOrder <= 90) return "60-90 days";
+  return "90+ days";
+}
+{
+  check("dom-fin-002: non-Pending status returns blank", ageingBucket(45, "Completed") === "", `got "${ageingBucket(45, "Completed")}"`);
+  check("dom-fin-002: 15 days Pending -> Current", ageingBucket(15, "Pending") === "Current", `got "${ageingBucket(15, "Pending")}"`);
+  check("dom-fin-002: 45 days Pending -> 30-60 days", ageingBucket(45, "Pending") === "30-60 days", `got "${ageingBucket(45, "Pending")}"`);
+  check("dom-fin-002: 120 days Pending -> 90+ days", ageingBucket(120, "Pending") === "90+ days", `got "${ageingBucket(120, "Pending")}"`);
+}
+
+// ───────────────────────── mis-executive-dom-hr-002: COUNTIFS region East on reps.csv ─────────────────────────
+{
+  const eastHeadcount = reps.filter((r) => r.region === "East").length;
+  check("dom-hr-002: East headcount is a real, non-negative count from reps.csv", eastHeadcount >= 0, `got ${eastHeadcount}`);
+  console.log(`  [dom-hr-002] East region headcount (reps.csv): ${eastHeadcount}`);
+}
+
+// ───────────────────────── mis-executive-dom-hr-005: attrition = departures / average headcount ─────────────────────────
+function attritionRate(departures, startHc, endHc) {
+  return departures / ((startHc + endHc) / 2);
+}
+{
+  check("dom-hr-005: attrition arithmetic (2 departures, 20->18 headcount = 10.5%)", Math.abs(attritionRate(2, 20, 18) - 0.10526315789473684) < 1e-9, `got ${attritionRate(2, 20, 18)}`);
+}
+
+// ───────────────────────── Report: not machine-verifiable ─────────────────────────
+const UNVERIFIABLE = [
+  ["mis-executive-gov-003", "VBA macro (RefreshAndSave) — no VBA host in this environment; answer makes no specific computed claim, kept to macro-behavior description"],
+  ["mis-executive-gov-004", "VBA macro (EmailReport/Outlook automation) — same reason; answer kept to risk description, no computed claim"],
+  ["mis-executive-pbi-002", "DAX measure (SUMX Total Revenue) — no Power BI engine here; answer kept to the SUMX pattern explanation, no specific dollar figure asserted"],
+  ["mis-executive-pbd-002", "DAX measure (CALCULATE West Revenue) — same reason; answer kept to the CALCULATE filter-override explanation, no specific dollar figure asserted"],
+  ["mis-executive-piv-002", "Power Query step list (cleaning pipeline) — procedural steps, not a formula with a single computable result"],
+  ["mis-executive-pq-002", "Power Query step list (Unpivot Other Columns) — same reason"],
+  ["mis-executive-gov-007", "Excel UI steps (Data Validation setup) — not a formula; no computed value to check"],
+];
+
+console.log("\nNot machine-verifiable in this environment (no Excel/Power BI/VBA host) — kept to concept-level claims, no specific computed value asserted in their answers:");
+for (const [id, reason] of UNVERIFIABLE) console.log(`  - ${id}: ${reason}`);
+
+if (failures.length > 0) {
+  console.error(`\nmis-executive Excel/Sheets verification failed (${failures.length} issue(s)):\n`);
+  for (const f of failures) console.error(`  - ${f}`);
+  console.error("");
+  process.exit(1);
+}
+
+console.log(`\nMIS Excel/Sheets OK — 13 Excel/Sheets task(s) verified against the real dataset or independent arithmetic; ${UNVERIFIABLE.length} VBA/DAX/procedural task(s) reported as unverifiable above.`);

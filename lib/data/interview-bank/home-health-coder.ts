@@ -41,7 +41,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "A code description uses the word 'with' — what does the Alphabetic Index's convention for 'with' tell you about how to read that term?",
     answer:
-      "In the ICD-10-CM Alphabetic Index, the word 'with' or 'in' appearing immediately after a main term should be interpreted as 'associated with' or 'due to,' and the guidelines direct the coder to assume a causal or associated relationship between the two conditions unless the documentation explicitly states otherwise or another guideline directs differently. This matters most for diabetes and its complications, and for hypertension with heart or kidney disease: if a patient's chart lists diabetes and a complication like chronic kidney disease, the coder links them with a combination code by default, even if the physician's note never spells out the word 'due to.' Overriding that presumption requires the physician to document the conditions as unrelated; a coder can't just decide the link looks implausible and skip the combination code on their own judgment.",
+      "In the ICD-10-CM Alphabetic Index, the word 'with' or 'in' appearing immediately after a main term should be interpreted as 'associated with' or 'due to,' and the guidelines direct the coder to assume a causal or associated relationship between the two conditions unless the documentation explicitly states otherwise or another guideline directs differently. This matters most for diabetes and its complications [E08-E13], and for hypertension with heart or kidney disease [I11-I13]: if a patient's chart lists diabetes and a complication like chronic kidney disease, the coder links them with a combination code by default, even if the physician's note never spells out the word 'due to.' Overriding that presumption requires the physician to document the conditions as unrelated; a coder can't just decide the link looks implausible and skip the combination code on their own judgment.",
     lookFor: [
       "explains 'with' in the Index means an assumed causal/associated link",
       "states the presumption holds unless documentation or another guideline says otherwise",
@@ -475,7 +475,7 @@ export const questions: InterviewQuestion[] = [
     level: "fresher",
     question: "Why aren't aftercare Z codes used for coding an injury that's still healing?",
     answer:
-      "Aftercare Z codes are built for recovery from an underlying disease or a planned medical procedure, not for the ongoing healing process of an injury — injuries have their own dedicated mechanism for exactly this situation, the 7th character for episode of care, where D marks a subsequent encounter during the healing or recovery phase of that same injury. Using an aftercare Z code for a still-healing fracture or wound from trauma would be using the wrong tool for a problem the code set already has a built-in answer for, and it would also lose the specific injury code's own clinical detail, like the exact bone, site, or laterality, that the 7th-character approach preserves all the way through treatment.",
+      "Aftercare Z codes [Z47-Z49] are built for recovery from an underlying disease or a planned medical procedure (Guideline I.C.21.c.7), not for the ongoing healing process of an injury — injuries have their own dedicated mechanism for exactly this situation, the 7th character for episode of care, where D marks a subsequent encounter during the healing or recovery phase of that same injury. Using an aftercare Z code for a still-healing fracture or wound from trauma would be using the wrong tool for a problem the code set already has a built-in answer for, and it would also lose the specific injury code's own clinical detail, like the exact bone, site, or laterality, that the 7th-character approach preserves all the way through treatment.",
     lookFor: [
       "explains aftercare Z codes are for disease/procedure recovery, not injury healing",
       "names the correct mechanism for a healing injury — the 7th character subsequent-encounter (D)",
@@ -583,7 +583,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "A patient has documented hypertension and documented chronic kidney disease. Can you assume they're related and use a combination code, or do you need the physician to say so explicitly?",
     answer:
-      "ICD-10-CM presumes a causal relationship between hypertension and chronic kidney disease by default — the guidelines direct the coder to assume hypertensive chronic kidney disease and use the appropriate combination code whenever both conditions are documented in the same patient, without needing the physician to spell out the word 'due to.' This is the opposite of how most other condition pairs work, where a relationship has to be explicitly stated to be coded together, and it exists because hypertension's effect on the kidneys is considered an expected, well-established physiological relationship rather than something that needs case-by-case confirmation. The combination code also needs the CKD stage identified separately alongside it, since the hypertension-CKD combination code itself doesn't carry staging detail.",
+      "ICD-10-CM presumes a causal relationship between hypertension and chronic kidney disease by default (Guideline I.C.9.a.2) — the guidelines direct the coder to assume hypertensive chronic kidney disease and use the appropriate combination code from category I12 whenever both conditions are documented in the same patient, without needing the physician to spell out the word 'due to.' This is the opposite of how most other condition pairs work, where a relationship has to be explicitly stated to be coded together, and it exists because hypertension's effect on the kidneys is considered an expected, well-established physiological relationship rather than something that needs case-by-case confirmation. The I12 code also needs the CKD stage [N18] identified separately alongside it, since I12 itself doesn't carry staging detail.",
     lookFor: [
       "correctly states the presumed-causal relationship is the default, no explicit 'due to' needed",
       "explains this is the reverse of how most condition pairs are handled",
@@ -599,7 +599,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "What's different about coding hypertension together with heart disease, compared to hypertension together with CKD?",
     answer:
-      "For hypertension and CKD, the causal relationship is presumed automatically. For hypertension and heart disease, the guidelines also presume a relationship when certain heart conditions are specified as being due to hypertension, or when both are documented together without a stated unrelated cause — the combination code applies whether or not the physician explicitly links them, similar in spirit to the CKD rule but covering a different, specific set of heart conditions rather than heart disease in general terms. Where it gets more complex is when a patient has hypertension, heart disease, and CKD all three together, since there's a separate combination code family built explicitly for that three-way combination rather than trying to stack the two-way codes on top of each other.",
+      "For hypertension and CKD, the causal relationship is presumed automatically [I12]. For hypertension and heart disease [I11], the guidelines also presume a relationship when certain heart conditions are specified as being due to hypertension, or when both are documented together without a stated unrelated cause (Guideline I.C.9.a.1) — the combination code applies whether or not the physician explicitly links them, similar in spirit to the CKD rule but covering a different, specific set of heart conditions rather than heart disease in general terms. Where it gets more complex is when a patient has hypertension, heart disease, and CKD all three together, since there's a separate combination code family [I13] built explicitly for that three-way combination (Guideline I.C.9.a.3) rather than trying to stack the two-way codes on top of each other.",
     lookFor: [
       "correctly describes the presumed relationship for the specified heart-disease categories",
       "notes it applies to specific heart conditions, not a vague 'heart disease' catch-all",
@@ -687,7 +687,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "A chart documents 'type 2 diabetes with diabetic neuropathy.' Why is this coded as one combination code rather than two separate codes?",
     answer:
-      "Diabetes and its documented complications are linked by the same 'with' convention that applies to hypertension and CKD — when the Alphabetic Index shows diabetes 'with' a complication like neuropathy, the coder assumes the two are causally related and uses the specific combination code for type 2 diabetes with diabetic neuropathy, rather than coding diabetes and neuropathy as two separate, unrelated diagnoses that happen to coexist. Coding them separately would understate the clinical picture, since it would fail to communicate that the neuropathy is a complication of the diabetes rather than, say, an unrelated neurological condition the patient happens to also have. The combination code is also usually what PDGM's clinical grouping and comorbidity logic is built to recognize, not the two separate codes.",
+      "Diabetes and its documented complications [E08-E13] are linked by the same 'with' convention that applies to hypertension and CKD (Guideline I.C.4.a) — when the Alphabetic Index shows diabetes 'with' a complication like neuropathy, the coder assumes the two are causally related and uses E11.40 (type 2 diabetes with diabetic neuropathy, unspecified), rather than coding diabetes and neuropathy as two separate, unrelated diagnoses that happen to coexist. Coding them separately would understate the clinical picture, since it would fail to communicate that the neuropathy is a complication of the diabetes rather than, say, an unrelated neurological condition the patient happens to also have. The combination code is also usually what PDGM's clinical grouping and comorbidity logic is built to recognize, not the two separate codes.",
     lookFor: [
       "correctly invokes the 'with' convention for diabetes and its documented complications",
       "explains coding separately would understate/misrepresent the complication relationship",
@@ -1134,10 +1134,10 @@ export const questions: InterviewQuestion[] = [
     question:
       "A patient fell three months ago with no injury, and the referral is now for a fall-prevention and home-safety program. Do you code the fall itself as an active diagnosis?",
     answer:
-      "No — a fall with no resulting injury, especially one that happened months ago, isn't an active injury diagnosis anymore; what's clinically relevant going forward is the fact that this patient has a history of falling, which is coded with a specific history-of-falling Z code reflecting that risk factor rather than any acute injury code. This history code is exactly what supports the medical necessity of a fall-prevention and home-safety focused plan of care, since it documents the risk the whole episode is built to address, without misrepresenting a resolved, non-injurious fall from months ago as if it were a current acute event.",
+      "No — a fall with no resulting injury, especially one that happened months ago, isn't an active injury diagnosis anymore; what's clinically relevant going forward is the fact that this patient has a history of falling, which is coded with Z91.81 reflecting that risk factor rather than any acute injury code. This history code is exactly what supports the medical necessity of a fall-prevention and home-safety focused plan of care, since it documents the risk the whole episode is built to address, without misrepresenting a resolved, non-injurious fall from months ago as if it were a current acute event.",
     lookFor: [
       "correctly avoids coding the old, non-injurious fall as an active acute diagnosis",
-      "uses the history-of-falling Z code to reflect the real ongoing risk factor",
+      "uses Z91.81 (history of falling) to reflect the real ongoing risk factor",
       "connects the history code to what's supporting medical necessity for this plan of care",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "fundamentals" },
@@ -1933,13 +1933,13 @@ export const questions: InterviewQuestion[] = [
     topic: "certifications",
     level: "fresher",
     question:
-      "What's the difference between the BCHH-C and COS-C credentials, and who offers each?",
+      "What's the difference between the BCHH-C, COS-C, and HCS-D credentials, and who offers each?",
     answer:
-      "BCHH-C (Board Certified Home Health - Coding) is a home health coding-specific certification offered by WellSky, built around coding competency, regulatory knowledge, health information documentation, and OASIS — it's explicitly a coding credential. COS-C (Certificate for OASIS Specialist - Clinical) is a separate credential issued by the OASIS Certificate & Competency Board (OCCB), focused explicitly on OASIS assessment competency rather than ICD-10-CM coding itself, and it's generally aimed at the clinician doing the OASIS assessment rather than the coder. They're not interchangeable or competing versions of the same credential — they certify different skill sets, even though both matter to the same home health episode.",
+      "BCHH-C (Board Certified Home Health - Coding) is a home health coding-specific certification offered by WellSky, built around coding competency, regulatory knowledge, health information documentation, and OASIS. HCS-D (Home Care Coding Specialist - Diagnosis) is a separate home health coding credential issued by the Board of Medical Specialty Coding & Compliance (BMSC) — so there are two different organizations, each with their own coding-specific credential, not one standard industry credential. COS-C (Certificate for OASIS Specialist - Clinical) is a third, different credential issued by the OASIS Certificate & Competency Board (OCCB), focused on OASIS assessment competency rather than coding at all, and it's generally aimed at the clinician doing the OASIS assessment rather than the coder. None of the three are interchangeable with each other — BCHH-C and HCS-D both certify coding competency but from two different issuing bodies, and COS-C certifies a different skill entirely.",
     lookFor: [
-      "correctly names BCHH-C as WellSky's home health coding credential",
+      "correctly names BCHH-C as WellSky's and HCS-D as BMSC's home health coding credential — two different issuers",
       "correctly names COS-C as OCCB's OASIS-assessment-focused credential, not a coding credential",
-      "explains they certify different skill sets rather than being interchangeable alternatives",
+      "explains none of the three are simply interchangeable with each other",
     ],
     lesson: { academy: "healthcare", technology: "bchhc-prep", section: "overview" },
   },
