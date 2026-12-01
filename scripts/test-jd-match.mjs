@@ -340,6 +340,54 @@ const MARKETING_JD = `Marketing executive to run social media campaigns, SEO and
   check("Marketing: buildSession returns []", session.length === 0, `expected an empty array, got ${session.length} question(s)`);
 }
 
+// ───────────────────────── Regression: Home Health Coder (IP-6) ─────────────────────────
+const HOME_HEALTH_CODER_JD = `Home Health Medical Coder — 2 years experience. Responsible for ICD-10-CM coding for home health episodes, OASIS diagnosis accuracy, and PDGM primary diagnosis sequencing. Must maintain 95% coding accuracy on audit.`;
+
+{
+  const detected = detectSkills(HOME_HEALTH_CODER_JD);
+  const ids = detected.map((d) => d.skill.id);
+  check("Home Health Coder: detects icd-10-coding", ids.includes("icd-10-coding"), `detected skills were: ${JSON.stringify(ids)}`);
+  check("Home Health Coder: detects oasis", ids.includes("oasis"), `detected skills were: ${JSON.stringify(ids)}`);
+  check("Home Health Coder: detects pdgm", ids.includes("pdgm"), `detected skills were: ${JSON.stringify(ids)}`);
+  check("Home Health Coder: detects home-health-coding", ids.includes("home-health-coding"), `detected skills were: ${JSON.stringify(ids)}`);
+
+  const { level } = inferLevel(HOME_HEALTH_CODER_JD);
+  check("Home Health Coder: level", level === "fresher", `expected fresher, got ${level}`);
+
+  const session = buildSession(HOME_HEALTH_CODER_JD, allQuestions, { seed: 15 });
+  check("Home Health Coder: session size", session.length > 0 && session.length <= 10, `expected 1-10, got ${session.length}`);
+  const nonHr = session.filter((q) => q.role !== "hr-behavioural");
+  check(
+    "Home Health Coder: non-HR questions dominated by home-health-coder role",
+    nonHr.length > 0 && nonHr.every((q) => q.role === "home-health-coder"),
+    `non-HR roles in session were: ${JSON.stringify(nonHr.map((q) => q.role))}`
+  );
+}
+
+// ───────────────────────── Regression: Senior MIS Executive (IP-6) ─────────────────────────
+const MIS_EXECUTIVE_JD = `Senior MIS Executive, 5+ years experience. Advanced Excel (XLOOKUP, SUMIFS, pivot tables) and SQL required. Build MIS dashboards for sales and finance leadership, and automate recurring reports with VBA macros.`;
+
+{
+  const detected = detectSkills(MIS_EXECUTIVE_JD);
+  const ids = detected.map((d) => d.skill.id);
+  check("MIS Executive: detects excel", ids.includes("excel"), `detected skills were: ${JSON.stringify(ids)}`);
+  check("MIS Executive: detects sql", ids.includes("sql"), `detected skills were: ${JSON.stringify(ids)}`);
+  check("MIS Executive: detects dashboard skill", ids.includes("mis-stakeholder-management"), `detected skills were: ${JSON.stringify(ids)}`);
+  check("MIS Executive: detects vba-macros", ids.includes("vba-macros"), `detected skills were: ${JSON.stringify(ids)}`);
+
+  const { level } = inferLevel(MIS_EXECUTIVE_JD);
+  check("MIS Executive: level", level === "mid", `expected mid (5 years falls in the 3-6 mid band), got ${level}`);
+
+  const session = buildSession(MIS_EXECUTIVE_JD, allQuestions, { seed: 16 });
+  check("MIS Executive: session size", session.length > 0 && session.length <= 10, `expected 1-10, got ${session.length}`);
+  const nonHr = session.filter((q) => q.role !== "hr-behavioural");
+  check(
+    "MIS Executive: non-HR questions dominated by mis-executive role",
+    nonHr.length > 0 && nonHr.every((q) => q.role === "mis-executive"),
+    `non-HR roles in session were: ${JSON.stringify(nonHr.map((q) => q.role))}`
+  );
+}
+
 if (failures.length > 0) {
   console.error(`\nJD Match test failed (${failures.length} issue(s)):\n`);
   for (const f of failures) console.error(`  - ${f}`);
@@ -347,4 +395,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("JD Match OK — 12 sample JDs matched as expected (5 original + 7 regression), 2 no-skills JDs correctly returned no match.");
+console.log("JD Match OK — 14 sample JDs matched as expected (5 original + 9 regression), 2 no-skills JDs correctly returned no match.");

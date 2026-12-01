@@ -693,7 +693,7 @@ export const skills: Skill[] = [
   {
     id: "icd-10-coding",
     label: "ICD-10-CM Coding",
-    aliases: ["icd-10", "icd-10-cm", "icd10", "icd coding", "icd-10 codes"],
+    aliases: ["icd-10", "icd-10-cm", "icd10", "icd coding", "icd-10 codes", "medical coding"],
     targets: [
       { role: "home-health-coder", topic: "icd10-conventions" },
       { role: "home-health-coder", topic: "symptoms-vs-diagnoses" },
@@ -702,7 +702,7 @@ export const skills: Skill[] = [
   {
     id: "home-health-coding",
     label: "Home Health Coding",
-    aliases: ["home health coding", "home health coder", "home health medical coder"],
+    aliases: ["home health coding", "home health coder", "home health medical coder", "home health"],
     targets: [
       { role: "home-health-coder", topic: "primary-dx-sequencing" },
       { role: "home-health-coder", topic: "workflow-timing" },
@@ -806,7 +806,7 @@ export const skills: Skill[] = [
   {
     id: "mis-stakeholder-management",
     label: "MIS Stakeholder Management",
-    aliases: ["stakeholder management mis", "conflicting numbers", "ad-hoc reporting"],
+    aliases: ["stakeholder management mis", "conflicting numbers", "ad-hoc reporting", "dashboard"],
     targets: [{ role: "mis-executive", topic: "stakeholder-handling" }],
   },
   {
