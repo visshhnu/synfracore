@@ -12,6 +12,7 @@ import { questions as databaseEngineerQuestions } from "./database-engineer";
 import { questions as hrBehaviouralQuestions } from "./hr-behavioural";
 import { questions as campusPlacementQuestions } from "./campus-placement";
 import { questions as homeHealthCoderQuestions } from "./home-health-coder";
+import { questions as misExecutiveQuestions } from "./mis-executive";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -175,5 +176,50 @@ export const interviewRoles: Record<string, InterviewRole> = {
       },
     ],
     questions: homeHealthCoderQuestions,
+  },
+  "mis-executive": {
+    title: "Senior MIS Executive",
+    summary:
+      "119 original questions, built for real interview prep, across Excel (XLOOKUP, SUMIFS, dynamic arrays, Power Query, VBA), SQL (joins, window functions, CTEs, de-duplication), Power BI/DAX, Google Sheets, Python for MIS, reconciliation and KPI design, Sales/Finance/HR/Operations domain modules, governance at scale, senior responsibilities, and honest AI-assisted work — with 35 hands-on tasks carrying real, executable code, every SQL answer verified against this track's own practice dataset in SQLite.",
+    category: "industry",
+    rubric: [
+      {
+        dimension: "Excel/SQL correctness",
+        one: "the formula or query doesn't run, or returns a clearly wrong result on the practice dataset",
+        three: "runs and is close, but misses a specificity detail (e.g. doesn't handle the dataset's dirty columns)",
+        five: "correct, handles known data-quality issues explicitly, and the candidate can explain exactly why each part of the formula/query is needed",
+      },
+      {
+        dimension: "Data-quality instinct",
+        one: "doesn't notice or account for dirty data (text-formatted numbers, blanks, duplicates) at all",
+        three: "handles dirty data when prompted, but doesn't proactively check for it unprompted",
+        five: "proactively checks for and handles data-quality issues without being asked, and verifies a claimed fix rather than trusting it",
+      },
+      {
+        dimension: "Business communication",
+        one: "gives a technically correct answer a non-technical stakeholder couldn't act on",
+        three: "communicates clearly on straightforward numbers but struggles to resolve an ambiguous or disputed one",
+        five: "resolves ambiguity before computing a number, and can defend or walk back a number under real stakeholder challenge",
+      },
+      {
+        dimension: "Reconciliation discipline",
+        one: "trusts a single computed number without comparing it against any independent source",
+        three: "will reconcile when asked, but doesn't build reconciliation into the normal workflow",
+        five: "treats reconciliation as a default habit, and designs ongoing checks that catch a future regression, not just today's number",
+      },
+      {
+        dimension: "Tool judgment",
+        one: "defaults to one tool (Excel, SQL, Power BI, VBA) regardless of fit",
+        three: "can name the right tool for a clear-cut case but struggles to articulate the tradeoff on a genuinely close call",
+        five: "picks the right tool deliberately based on audience, lifecycle, and scale — and can explain the tradeoff either way",
+      },
+      {
+        dimension: "AI-output validation",
+        one: "trusts an AI-generated formula/query because it runs without error",
+        three: "reviews AI output but can't articulate a specific, predictable failure mode to check for",
+        five: "validates AI output against this dataset's specific known issues and an independent cross-check, and never pastes confidential data into an unapproved tool",
+      },
+    ],
+    questions: misExecutiveQuestions,
   },
 };

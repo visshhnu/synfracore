@@ -1,0 +1,334 @@
+{
+  "mis-executive-sql-002": {
+    "rowCount": 1,
+    "firstRows": [
+      {
+        "rep_id": "R017",
+        "rep_name": "Tanvi Bhatt"
+      }
+    ]
+  },
+  "mis-executive-sql-003": {
+    "rowCount": 3,
+    "firstRows": [
+      {
+        "region": "West",
+        "revenue": 182530.95
+      },
+      {
+        "region": "North",
+        "revenue": 155497.73
+      },
+      {
+        "region": "East",
+        "revenue": 126903.52
+      }
+    ]
+  },
+  "mis-executive-sql-004": {
+    "rowCount": 3,
+    "firstRows": [
+      {
+        "bucket": "Large",
+        "order_count": 261
+      },
+      {
+        "bucket": "Medium",
+        "order_count": 110
+      },
+      {
+        "bucket": "Small",
+        "order_count": 9
+      }
+    ]
+  },
+  "mis-executive-sql-005": {
+    "rowCount": 11,
+    "firstRows": [
+      {
+        "month": "2026-01",
+        "order_count": 35
+      },
+      {
+        "month": "2026-02",
+        "order_count": 38
+      },
+      {
+        "month": "2026-03",
+        "order_count": 37
+      },
+      {
+        "month": "2026-04",
+        "order_count": 33
+      },
+      {
+        "month": "2026-05",
+        "order_count": 33
+      }
+    ]
+  },
+  "mis-executive-win-002": {
+    "rowCount": 50,
+    "firstRows": [
+      {
+        "order_date": "2026-01-01",
+        "revenue": 1132.4,
+        "running_total": 1132.4
+      },
+      {
+        "order_date": "2026-01-02",
+        "revenue": 725.2,
+        "running_total": 1857.6
+      },
+      {
+        "order_date": "2026-01-21",
+        "revenue": 1558,
+        "running_total": 3415.6
+      },
+      {
+        "order_date": "2026-02-01",
+        "revenue": 1687.5,
+        "running_total": 5103.1
+      },
+      {
+        "order_date": "2026-02-03",
+        "revenue": 3278.45,
+        "running_total": 8381.55
+      }
+    ]
+  },
+  "mis-executive-win-003": {
+    "rowCount": 5,
+    "firstRows": [
+      {
+        "rep_id": "R001",
+        "revenue": 72184.1,
+        "rnk": 1
+      },
+      {
+        "rep_id": "R012",
+        "revenue": 61012.32,
+        "rnk": 2
+      },
+      {
+        "rep_id": "R004",
+        "revenue": 58361.82,
+        "rnk": 3
+      },
+      {
+        "rep_id": "R015",
+        "revenue": 54410.47,
+        "rnk": 4
+      },
+      {
+        "rep_id": "R005",
+        "revenue": 49950.85,
+        "rnk": 5
+      }
+    ]
+  },
+  "mis-executive-win-004": {
+    "rowCount": 11,
+    "firstRows": [
+      {
+        "month": "2026-01",
+        "revenue": 36976.43,
+        "mom_growth_pct": null
+      },
+      {
+        "month": "2026-02",
+        "revenue": 60521.65,
+        "mom_growth_pct": 63.7
+      },
+      {
+        "month": "2026-03",
+        "revenue": 43534.88,
+        "mom_growth_pct": -28.1
+      },
+      {
+        "month": "2026-04",
+        "revenue": 41388.57,
+        "mom_growth_pct": -4.9
+      },
+      {
+        "month": "2026-05",
+        "revenue": 33460.82,
+        "mom_growth_pct": -19.2
+      }
+    ]
+  },
+  "mis-executive-win-005": {
+    "rowCount": 380,
+    "firstRows": [
+      {
+        "order_id": "ORD00001",
+        "order_date": "2026-04-23",
+        "region": "East",
+        "rep_id": "R007",
+        "product": "Service Plan Basic",
+        "category": "Services",
+        "qty": " 7 ",
+        "unit_price": "131.50",
+        "discount_pct": "0",
+        "status": "Pending",
+        "rn": 1
+      },
+      {
+        "order_id": "ORD00002",
+        "order_date": "2026-08-02",
+        "region": "East",
+        "rep_id": "R003",
+        "product": "Component Z",
+        "category": "Hardware",
+        "qty": "14",
+        "unit_price": "466.50",
+        "discount_pct": "20",
+        "status": "Completed",
+        "rn": 1
+      },
+      {
+        "order_id": "ORD00003",
+        "order_date": "2026-10-23",
+        "region": "North",
+        "rep_id": "R001",
+        "product": "Component Z",
+        "category": "Hardware",
+        "qty": "2",
+        "unit_price": "482.50",
+        "discount_pct": "15",
+        "status": "Cancelled",
+        "rn": 1
+      },
+      {
+        "order_id": "ORD00004",
+        "order_date": "2026-07-17",
+        "region": "North",
+        "rep_id": "R013",
+        "product": "Gadget Y",
+        "category": "Electronics",
+        "qty": "2",
+        "unit_price": "32.50",
+        "discount_pct": "0",
+        "status": "Cancelled",
+        "rn": 1
+      },
+      {
+        "order_id": "ORD00005",
+        "order_date": "2026-03-23",
+        "region": "",
+        "rep_id": "R003",
+        "product": "Component Z",
+        "category": "Hardware",
+        "qty": "15",
+        "unit_price": "30.50",
+        "discount_pct": "0",
+        "status": "Cancelled",
+        "rn": 1
+      }
+    ]
+  },
+  "mis-executive-rec-002": {
+    "rowCount": 1,
+    "firstRows": [
+      {
+        "return_id": "RET0036",
+        "order_id": "ORD99999"
+      }
+    ]
+  },
+  "mis-executive-rec-003": {
+    "rowCount": 10,
+    "firstRows": [
+      {
+        "product": "Component Z",
+        "gross_revenue": 82770.1,
+        "returned_value": 428,
+        "net_revenue": 82342.1
+      },
+      {
+        "product": "Support Contract",
+        "gross_revenue": 82753.45,
+        "returned_value": 2661.5,
+        "net_revenue": 80091.95
+      },
+      {
+        "product": "Gadget X",
+        "gross_revenue": 59689.07,
+        "returned_value": 571.5,
+        "net_revenue": 59117.57
+      },
+      {
+        "product": "Sensor Kit",
+        "gross_revenue": 60192.47,
+        "returned_value": 1537.5,
+        "net_revenue": 58654.97
+      },
+      {
+        "product": "Cable Bundle",
+        "gross_revenue": 61751.38,
+        "returned_value": 4402,
+        "net_revenue": 57349.38
+      }
+    ]
+  },
+  "mis-executive-ai-003": {
+    "rowCount": 1,
+    "firstRows": [
+      {
+        "unfilled_region": 21,
+        "unstripped_dollar": 41,
+        "duplicate_count": 20
+      }
+    ]
+  },
+  "mis-executive-dom-ops-002": {
+    "rowCount": 5,
+    "firstRows": [
+      {
+        "order_id": "ORD00153",
+        "order_date": "2026-01-01",
+        "days_before_latest_order": 331
+      },
+      {
+        "order_id": "ORD00081",
+        "order_date": "2026-01-02",
+        "days_before_latest_order": 330
+      },
+      {
+        "order_id": "ORD00203",
+        "order_date": "2026-01-02",
+        "days_before_latest_order": 330
+      },
+      {
+        "order_id": "ORD00372",
+        "order_date": "2026-01-02",
+        "days_before_latest_order": 330
+      },
+      {
+        "order_id": "ORD00065",
+        "order_date": "2026-01-03",
+        "days_before_latest_order": 329
+      }
+    ]
+  },
+  "mis-executive-dom-sales-005": {
+    "rowCount": 3,
+    "firstRows": [
+      {
+        "category": "Hardware",
+        "reps_selling": 16,
+        "revenue": 233434.58
+      },
+      {
+        "category": "Services",
+        "reps_selling": 16,
+        "revenue": 168090.15
+      },
+      {
+        "category": "Electronics",
+        "reps_selling": 16,
+        "revenue": 149061.7
+      }
+    ]
+  }
+}

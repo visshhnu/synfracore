@@ -309,12 +309,14 @@ export const skills: Skill[] = [
   {
     id: "sql",
     label: "SQL",
-    aliases: ["sql", "sql queries", "joins", "window functions", "stored procedure", "database integration", "orm", "prisma", "sequelize"],
+    aliases: ["sql", "sql queries", "joins", "window functions", "stored procedure", "database integration", "orm", "prisma", "sequelize", "anti-join", "ctes", "row_number"],
     targets: [
       { role: "data-analyst", topic: "sql" },
       { role: "data-engineer", topic: "sql" },
       { role: "database-engineer", topic: "sql" },
       { role: "full-stack-developer", topic: "databases" },
+      { role: "mis-executive", topic: "sql-joins" },
+      { role: "mis-executive", topic: "sql-window-functions" },
     ],
   },
   {
@@ -371,14 +373,31 @@ export const skills: Skill[] = [
   {
     id: "excel",
     label: "Excel",
-    aliases: ["excel", "microsoft excel", "pivot table", "vlookup", "xlookup"],
-    targets: [{ role: "data-analyst", topic: "excel" }],
+    aliases: [
+      "excel", "microsoft excel", "pivot table", "vlookup", "xlookup", "index match",
+      "sumifs", "countifs", "averageifs", "pivot tables", "dynamic arrays", "advanced excel",
+    ],
+    targets: [
+      { role: "data-analyst", topic: "excel" },
+      { role: "mis-executive", topic: "excel-lookups" },
+      { role: "mis-executive", topic: "sumifs-countifs" },
+      { role: "mis-executive", topic: "excel-logic-text" },
+      { role: "mis-executive", topic: "dynamic-arrays" },
+      { role: "mis-executive", topic: "pivot-tables" },
+    ],
   },
   {
     id: "power-bi",
     label: "Power BI",
-    aliases: ["power bi", "powerbi", "dax"],
-    targets: [{ role: "data-analyst", topic: "power-bi" }],
+    aliases: [
+      "power bi", "powerbi", "dax", "calculated column", "calculate function",
+      "star schema", "row-level security", "power bi gateway",
+    ],
+    targets: [
+      { role: "data-analyst", topic: "power-bi" },
+      { role: "mis-executive", topic: "power-bi-basics" },
+      { role: "mis-executive", topic: "power-bi-depth" },
+    ],
   },
   {
     id: "tableau",
@@ -763,5 +782,69 @@ export const skills: Skill[] = [
     label: "Home Health Coding Certifications",
     aliases: ["bchh-c", "bchhc", "cos-c", "home health coding certification"],
     targets: [{ role: "home-health-coder", topic: "certifications" }],
+  },
+
+  // ───────────────────────── Senior MIS Executive (IP-6) ─────────────────────────
+  {
+    id: "power-query",
+    label: "Power Query",
+    aliases: ["power query", "data cleaning excel", "unpivot", "query folding"],
+    targets: [{ role: "mis-executive", topic: "power-query" }],
+  },
+  {
+    id: "vba-macros",
+    label: "VBA / Macros",
+    aliases: ["vba", "macros", "macro", "excel automation"],
+    targets: [{ role: "mis-executive", topic: "excel-governance" }],
+  },
+  {
+    id: "reconciliation",
+    label: "Reconciliation & KPI Design",
+    aliases: ["reconciliation", "kpi design", "data reconciliation", "report automation"],
+    targets: [{ role: "mis-executive", topic: "reconciliation-kpi" }],
+  },
+  {
+    id: "mis-stakeholder-management",
+    label: "MIS Stakeholder Management",
+    aliases: ["stakeholder management mis", "conflicting numbers", "ad-hoc reporting"],
+    targets: [{ role: "mis-executive", topic: "stakeholder-handling" }],
+  },
+  {
+    id: "google-sheets",
+    label: "Google Sheets",
+    aliases: ["google sheets", "query function", "importrange", "arrayformula", "apps script"],
+    targets: [{ role: "mis-executive", topic: "google-sheets" }],
+  },
+  {
+    id: "python-mis-skill",
+    label: "Python for MIS",
+    aliases: ["python for mis", "pandas merge", "python automation reporting"],
+    targets: [{ role: "mis-executive", topic: "python-for-mis" }],
+  },
+  {
+    id: "mis-domain-modules",
+    label: "MIS Domain Modules (Sales/Finance/HR/Ops)",
+    aliases: [
+      "sales mis", "finance mis", "hr mis", "operations mis", "ar ageing", "attrition rate",
+      "run-rate", "turnaround time", "sla compliance",
+    ],
+    targets: [
+      { role: "mis-executive", topic: "domain-modules-sales" },
+      { role: "mis-executive", topic: "domain-modules-finance" },
+      { role: "mis-executive", topic: "domain-modules-hr" },
+      { role: "mis-executive", topic: "domain-modules-operations" },
+    ],
+  },
+  {
+    id: "mis-governance",
+    label: "MIS Governance at Scale",
+    aliases: ["data dictionary", "data governance", "access control reporting", "data model power pivot"],
+    targets: [{ role: "mis-executive", topic: "governance-scale" }],
+  },
+  {
+    id: "mis-senior-responsibilities",
+    label: "Senior MIS Responsibilities",
+    aliases: ["sop writing", "request intake", "mis leadership", "reviewing junior analysts"],
+    targets: [{ role: "mis-executive", topic: "senior-responsibilities" }],
   },
 ];

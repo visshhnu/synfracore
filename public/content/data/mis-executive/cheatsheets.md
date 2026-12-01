@@ -43,11 +43,11 @@ Every pattern below is written against this track's practice dataset (`sales.csv
 |---|---|
 | Clean a text-as-number column | `CAST(REPLACE(TRIM(col), '$', '') AS REAL)` |
 | Fill a blank from another table | `COALESCE(NULLIF(TRIM(a.col), ''), b.col)` |
-| Anti-join (reps with no sales) | `SELECT r.* FROM reps r LEFT JOIN sales s ON r.rep_id = s.rep_id WHERE s.rep_id IS NULL` |
+| Anti-join (reps with no sales) | `SELECT rp.* FROM reps rp LEFT JOIN sales sl ON rp.rep_id = sl.rep_id WHERE sl.rep_id IS NULL` |
 | Running total | `SUM(amount) OVER (ORDER BY order_date)` |
 | Rank within a group | `RANK() OVER (PARTITION BY region ORDER BY revenue DESC)` |
 | Month-over-month growth | `(amount - LAG(amount) OVER (ORDER BY month)) / LAG(amount) OVER (ORDER BY month)` |
-| De-duplicate, keep one row per key | `ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY order_id) = 1` |
+| De-duplicate, keep one row per key | `ROW_NUMBER() OVER (PARTITION BY key_col ORDER BY key_col) = 1` (use your actual key column — `order_id` for this track's sales table) |
 
 **SQL dialect note:** this track's tests run on SQLite. `EOMONTH`/`NETWORKDAYS` are Excel functions, not SQL — the SQL equivalent of "this month" date bucketing is usually `strftime('%Y-%m', date_col)` (SQLite), `DATE_TRUNC('month', date_col)` (Postgres), `FORMAT(date_col, 'yyyy-MM')` or `DATEADD` arithmetic (SQL Server), or `DATE_FORMAT(date_col, '%Y-%m')` (MySQL). `LIMIT n` (SQLite/MySQL/Postgres) is `TOP n` in SQL Server. Date-math functions differ the most across engines — see each interview task's answer for the specific SQL Server/MySQL equivalent where it matters.
 

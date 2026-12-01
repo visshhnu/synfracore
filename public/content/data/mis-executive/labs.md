@@ -17,7 +17,7 @@ A condensed version of a real employer take-home, timed at 60 minutes, built on 
 
 ## Answer key
 
-1. **Cleaning:** `unit_price` cleaned with `=VALUE(SUBSTITUTE(TRIM(cell),"$",""))` (Excel) or `CAST(REPLACE(TRIM(unit_price),'$','') AS REAL)` (SQL); region filled via `COALESCE(NULLIF(TRIM(region),''), reps.region)` after a join on `rep_id`; duplicates removed by de-duplicating on `order_id`.
+1. **Cleaning:** strip whitespace and the leading `$` from `unit_price`, then cast to a number (see the Cheatsheets page for the exact Excel/SQL syntax); fill a blank `region` from the matching rep in `reps.csv`; remove duplicate rows on `order_id`.
 2. **Excel:** see the Cheatsheets page's SUMIFS, XLOOKUP, and FILTER patterns — each is the same shape used here, applied to this exact brief.
 3. **SQL:** the anti-join, window-function (`LAG` for MoM growth), and `ROW_NUMBER()`-based de-duplication patterns on the Cheatsheets page, applied to this brief's specific grouping (region/month, product category).
 4. **Dashboard brief:** a strong answer names specific KPIs (region revenue vs. target, top/bottom reps, return rate) and explicitly says what's left off and why (e.g. no raw row-level data, since a VP audience needs the summary, not the detail) — see the interview bank's "reconciliation-kpi" and "stakeholder-handling" topics for the reasoning a strong answer here draws on.

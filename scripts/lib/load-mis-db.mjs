@@ -51,5 +51,24 @@ export function loadMisDb() {
     for (const row of rows) stmt.run(...row);
   }
 
+  // A handful of answers reference `sales_clean` directly rather than
+  // repeating the cleaning expressions inline — this is the exact cleanup
+  // taught on the Intermediate/Cheatsheets pages (strip/cast qty and
+  // unit_price, fill a blank region from the rep's own region, drop
+  // duplicate order_id rows), defined once here so every such query reads
+  // the same cleaned data.
+  db.exec(`
+    CREATE VIEW sales_clean AS
+    SELECT DISTINCT order_id, order_date, rep_id,
+      TRIM(product) AS product,
+      category,
+      CAST(TRIM(qty) AS INTEGER) AS qty,
+      CAST(REPLACE(TRIM(unit_price), '$', '') AS REAL) AS unit_price,
+      CAST(discount_pct AS INTEGER) AS discount_pct,
+      status,
+      COALESCE(NULLIF(TRIM(region), ''), (SELECT region FROM reps WHERE reps.rep_id = sales.rep_id)) AS region
+    FROM sales;
+  `);
+
   return db;
 }

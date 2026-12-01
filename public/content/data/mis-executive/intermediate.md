@@ -7,7 +7,7 @@ This page assumes you've read Fundamentals and know the four files' quirks. Ever
 Before any SUMIFS, pivot table, or SQL aggregate touches `unit_price` or `qty`, strip and cast them:
 
 - Excel: `=VALUE(SUBSTITUTE(TRIM(B2),"$",""))` — `TRIM` removes stray leading/trailing spaces, `SUBSTITUTE` removes a `$` if present, `VALUE` converts the result to a real number.
-- SQL (SQLite syntax used by this track's tests; see Cheatsheets for the SQL Server/MySQL equivalents): `CAST(REPLACE(TRIM(unit_price), '$', '') AS REAL)`.
+- SQL (SQLite syntax used by this track's tests): strip the whitespace, strip the dollar sign, then cast to a real numeric type — see the Cheatsheets page for the exact expression plus the SQL Server/MySQL equivalents.
 
 Build this cleanup once — as a helper column in Excel, or a CTE/view in SQL — and reuse it everywhere, rather than repeating the `SUBSTITUTE`/`REPLACE` logic in every single formula or query.
 
