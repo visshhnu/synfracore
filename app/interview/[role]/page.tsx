@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return pageMetadata({ title: "Interview Questions", description: "Role not found.", path: `/interview/${role}` });
   return pageMetadata({
     title: `${r.title} Interview Questions — Fresher to Senior`,
-    description: `${r.questions.length}+ ${r.title} interview questions with model answers, what interviewers look for, and linked lessons — fresher, mid-level, and senior.`,
+    description: `${r.questions.length} ${r.title} interview questions with model answers, what interviewers look for, and linked lessons — fresher, mid-level, and senior.`,
     path: `/interview/${role}`,
   });
 }

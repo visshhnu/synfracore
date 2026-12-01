@@ -43,7 +43,7 @@ export const questions: InterviewQuestion[] = [
       "XLOOKUP(A2, Reps[rep_id], Reps[region]) does the real lookup, matching A2 against the rep_id column and returning the matching region. Wrapping it in IFERROR catches the #N/A XLOOKUP would otherwise return for a rep_id that doesn't exist in the table, replacing it with a message a non-technical user reading the sheet can understand, rather than a raw error code that looks like something broke. This matters on a real MIS report because a report that just shows #N/A next to a bad ID looks like the whole report is broken, when the real issue is a single mismatched or mistyped ID — IFERROR turns that into a legible signal instead of a scary one.",
     lookFor: [
       "correctly nests XLOOKUP inside IFERROR",
-      "explains #N/A is what ungaurded XLOOKUP would return for a missing match",
+      "explains #N/A is what unguarded XLOOKUP would return for a missing match",
       "connects the fix to how a #N/A reads to a non-technical report viewer",
     ],
     lesson: { academy: "data", technology: "excel", section: "intermediate" },
@@ -130,11 +130,11 @@ export const questions: InterviewQuestion[] = [
     question:
       "What's the structural difference between SUMIF and SUMIFS, beyond SUMIFS supporting multiple conditions?",
     answer:
-      "Beyond supporting multiple conditions, SUMIF and SUMIFS order their arguments differently, which is a common source of mistakes when switching between them — SUMIF takes the condition range first, then the range to sum, while SUMIFS takes the range to sum first, then each condition range and its condition in pairs. A formula copied from SUMIF into SUMIFS without re-checking the argument order can silently sum the wrong column rather than erroring, since both ranges are usually the same size and shape, so Excel has no way to catch the swap on its own. Getting used to SUMIFS's 'sum range first' order, even for a single-condition case, avoids this mistake entirely by just always using SUMIFS and never switching between the two.",
+      "Beyond supporting multiple conditions, SUMIF and SUMIFS order their arguments differently, which is a common source of mistakes when switching between them — SUMIF takes the condition range first, then the range to sum, while SUMIFS takes the range to sum first, then each condition range and its condition in pairs. A formula copied from SUMIF into SUMIFS without re-checking the argument order can silently sum the wrong column rather than erroring, since both ranges are usually the same size and shape, so Excel has no way to catch the swap on its own. The two also disagree on range sizing itself, which is its own trap: SUMIFS requires every criteria_range and sum_range to be the exact same size and shape and throws #VALUE! if they aren't, while SUMIF tolerates a sum_range of a different size by silently resizing it — anchored at sum_range's own top-left cell, stretched to range's shape — which can sum the wrong cells with no error at all if that resize wasn't intended. Getting used to SUMIFS's 'sum range first' order, even for a single-condition case, avoids both traps by just always using SUMIFS and never switching between the two.",
     lookFor: [
       "correctly describes the different argument order between SUMIF and SUMIFS",
       "explains why a copy-paste between the two can silently sum the wrong range",
-      "suggests defaulting to SUMIFS even for single-condition cases to avoid the switch",
+      "correctly contrasts SUMIFS's #VALUE! on a size mismatch with SUMIF's silent resize (anchored at sum_range's own top-left cell)",
     ],
     lesson: { academy: "data", technology: "excel", section: "fundamentals" },
   },
@@ -148,7 +148,7 @@ export const questions: InterviewQuestion[] = [
     type: "task",
     code: '=SUMIFS(Sales[line_total], Sales[region_filled], "East", Sales[order_date], ">="&DATE(2026,6,1), Sales[order_date], "<="&DATE(2026,6,30))',
     answer:
-      "Each condition range/criterion pair narrows the sum independently: the region condition filters to East, and the two date conditions together bound the range to June 2026, using DATE(2026,6,1) and DATE(2026,6,30) rather than typed date strings, since a typed string can be silently misread as text instead of a real date depending on regional settings, while DATE() always produces an unambiguous real date value. This assumes `region_filled` is the cleaned, blank-filled region column from Intermediate, not the raw `region` column straight from the CSV — running this against the raw column would quietly miss any East-region order that happened to have a blank region value in the original export.",
+      "Each condition range/criterion pair narrows the sum independently: the region condition filters to East, and the two date conditions together bound the range to June 2026, using DATE(2026,6,1) and DATE(2026,6,30) rather than typed date strings. A typed date string has two different failure modes depending on regional settings, and the DATE() function sidesteps both: if the typed pattern doesn't match the system's short-date format, Excel stores it as literal text instead of a date, which at least looks different (left-aligned) and would make this SUMIFS quietly return 0 rather than erroring; if the pattern happens to be ambiguous but still parseable (like 03/04/2026), Excel can parse it as a real date using the wrong day/month order, which is the truly silent failure — a wrong date value with no visible sign anything's off. DATE() always produces an unambiguous real date value, avoiding both. This also assumes `region_filled` is the cleaned, blank-filled region column from Intermediate, not the raw `region` column straight from the CSV — running this against the raw column would quietly miss any East-region order that happened to have a blank region value in the original export.",
     lookFor: [
       "correctly structures the SUMIFS with region and two date-bound conditions",
       "uses DATE() rather than a typed date string, and explains why",
@@ -182,11 +182,11 @@ export const questions: InterviewQuestion[] = [
     question:
       "A SUMIFS formula returns 0 when you know there should be matching rows. What are the first three things you'd check?",
     answer:
-      "First, whether the condition range and the sum range are the same size and shape — SUMIFS silently returns 0 (not an error) if they don't align, which is one of the most common SUMIFS mistakes. Second, whether the criteria value's type matches the column's type — comparing a number criterion against a column that's secretly stored as text (exactly the `unit_price`-as-text issue from this dataset) fails silently rather than erroring, since SUMIFS just finds zero numeric matches against a text column. Third, whether there's hidden whitespace or inconsistent casing in a text criterion, like matching 'East' against a region column that has 'East ' with a trailing space in some rows, which also fails silently rather than throwing an error.",
+      "First, whether the criteria value's type matches the column's type — comparing a number criterion against a column that's secretly stored as text (exactly the `unit_price`-as-text issue from this dataset) fails silently rather than erroring, since SUMIFS just finds zero numeric matches against a text column. Second, whether there's hidden whitespace or inconsistent casing in a text criterion, like matching 'East' against a region column that has 'East ' with a trailing space in some rows, which also fails silently rather than throwing an error. Third, whether the conditions, combined, are simply more restrictive than intended — an AND across every criteria range in SUMIFS, so two conditions that can't both be true for the same row (a date range that doesn't overlap with when that status occurred, for instance) correctly sum to 0, not a bug to chase. One thing this 0 specifically rules out: mismatched range sizes — per Microsoft's own documentation, SUMIFS requires every criteria_range and sum_range to be the exact same size and shape, and throws #VALUE! if they aren't, so a real size mismatch would show up as an error, not a quiet 0.",
     lookFor: [
-      "names range-size/shape mismatch as a common silent-zero cause",
       "names a type mismatch (number criterion vs. text-stored column) as a cause, tied to this dataset's known issue",
-      "names hidden whitespace/casing mismatch as the third check",
+      "names hidden whitespace/casing mismatch as a cause",
+      "names overly restrictive combined criteria as a genuine (non-bug) cause, and correctly rules out range-size mismatch (that's #VALUE!, not 0)",
     ],
     lesson: { academy: "data", technology: "excel", section: "intermediate" },
   },
@@ -317,7 +317,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "What does it mean for a formula to 'spill,' and why does that matter for how you build formulas around it?",
     answer:
-      "A spilling formula, like FILTER or UNIQUE, returns an array of results that automatically fills as many cells below and to the right as the result needs, rather than being entered into one cell and copied down manually — the formula lives in just the top-left cell of that range, and every other cell in the spill is a live, calculated result of that one formula, not a separate formula of its own. This matters because referencing the whole spilled range from another formula means referencing just that top-left cell with a trailing `#`, and because inserting a row or typing something into a cell the spill would occupy blocks the spill entirely with a #SPILL! error, which is a different failure mode than a normal formula error and confuses people seeing it for the first time.",
+      "A spilling formula, like FILTER or UNIQUE, returns an array of results that automatically fills as many cells below and to the right as the result needs, rather than being entered into one cell and copied down manually — the formula lives in just the top-left cell of that range, and every other cell in the spill is a live, calculated result of that one formula, not a separate formula of its own. This matters because referencing the whole spilled range from another formula means referencing just that top-left cell with a trailing `#`, and because any non-empty cell already sitting inside the range the spill needs — typed text, a stray value, even an empty-looking cell with leftover formatting — blocks the spill entirely with a #SPILL! error, which is a different failure mode than a normal formula error and confuses people seeing it for the first time.",
     lookFor: [
       "correctly explains spilling as one formula filling a results range automatically",
       "explains referencing a spill requires the trailing # notation",
@@ -421,9 +421,9 @@ export const questions: InterviewQuestion[] = [
     type: "task",
     code: 'Power Query steps: 1) Trim/clean unit_price and qty (strip $, trim whitespace, cast to number) 2) Merge with reps.csv on rep_id to get a fallback region 3) Add region_filled = if [region]="" then [reps.region] else [region] 4) Add line_total = [qty_clean] * [unit_price_clean] 5) Remove duplicate rows on order_id 6) Load to Data Model -> build pivot with region_filled in Rows, order_date grouped by Month in Columns, line_total in Values',
     answer:
-      "Building the pivot directly on the raw data would silently misreport revenue three separate ways at once: the text-formatted prices would either error or be excluded from the sum depending on the pivot engine, blank regions would group into their own blank bucket instead of the rep's real region, and duplicate rows would double-count whatever revenue they represent. Running the cleaning steps in Power Query first, as a repeatable query rather than one-off manual edits to the source file, means every future refresh re-applies the exact same cleaning automatically — grouping `order_date` by Month inside the pivot itself (right-click the date field, Group) is the one step that's fine to do directly in the pivot rather than in Power Query, since it's a display grouping, not a data-correctness fix.",
+      "Building the pivot directly on the raw data would misreport revenue three separate ways at once: Excel decides how to summarize a field by scanning the whole column, and if even one cell in `unit_price` is text instead of a real number, it defaults the whole field to Count instead of Sum — not an error, not a partial sum, just the wrong aggregation silently applied to every row; blank regions would group into their own blank bucket instead of the rep's real region; and duplicate rows would double-count whatever revenue they represent. Running the cleaning steps in Power Query first, as a repeatable query rather than one-off manual edits to the source file, means every future refresh re-applies the exact same cleaning automatically — grouping `order_date` by Month inside the pivot itself (right-click the date field, Group) is the one step that's fine to do directly in the pivot rather than in Power Query, since it's a display grouping, not a data-correctness fix.",
     lookFor: [
-      "identifies all three ways the raw data would misreport revenue if pivoted directly",
+      "correctly states a single text value in the column flips the whole field to Count, not Sum, plus the blank-region and duplicate-row issues",
       "sequences the cleaning in Power Query as a repeatable query, not one-off manual edits",
       "correctly treats the date-grouping-by-month step as a pivot-level display step, not a cleaning step",
     ],
@@ -1436,13 +1436,13 @@ export const questions: InterviewQuestion[] = [
     topic: "power-bi-depth",
     level: "mid",
     question:
-      "What's the difference between a 'month-to-date' and a 'same period last year' time-intelligence calculation, and why do both need a proper date table to work correctly?",
+      "What's the difference between a 'month-to-date' and a 'same period last year' time-intelligence calculation, and when does either one need a date table explicitly marked as the model's official date table?",
     answer:
-      "Month-to-date sums a measure from the start of the current month up to whatever date is currently in context, which is useful for tracking an in-progress month against where it should be by this point. Same-period-last-year shifts the entire current filter context back exactly one year and recomputes the same measure, which is useful for a seasonally sensible comparison rather than comparing against last month, which might be a naturally slower or busier period for unrelated seasonal reasons. Both rely on DAX time-intelligence functions that need a proper, continuous date table marked as the model's official date table to work correctly — without one, these functions either error outright or silently produce a wrong result, since they depend on walking a contiguous calendar, not just whatever dates happen to appear in the fact table.",
+      "Month-to-date sums a measure from the start of the current month up to whatever date is currently in context, useful for tracking an in-progress month against where it should be by this point. Same-period-last-year shifts the entire current filter context back exactly one year and recomputes the same measure, useful for a seasonally sensible comparison rather than against last month, which might be a naturally slower or busier period for unrelated seasonal reasons. Marking a table as the official date table isn't universally required for either — Power BI's default calendar-based time intelligence can work without it. It becomes necessary specifically when using the older 'Classic' DAX time-intelligence functions, or when the relationship between the fact table and the date table is built on a column that isn't typed as a Date — in either of those two cases, skipping the marking step is what produces an error or a wrong result, not time intelligence in general.",
     lookFor: [
       "correctly distinguishes month-to-date from same-period-last-year",
       "explains why same-period-last-year is a more seasonally meaningful comparison than month-over-month",
-      "explains both require a proper, marked date table, and the silent-failure risk without one",
+      "doesn't overclaim marking as universally required — names the two specific cases where it matters (Classic functions, non-Date relationship key)",
     ],
     lesson: { academy: "data", technology: "power-bi", section: "intermediate" },
   },
