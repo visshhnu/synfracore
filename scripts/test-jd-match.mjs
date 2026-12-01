@@ -306,6 +306,32 @@ const JAVA_BACKEND_JD = `Senior Java Developer, Spring Boot microservices, Kafka
   );
 }
 
+// ───────────────────────── Regression: AI Engineer, year-range level ─────────────────────────
+const AI_ENGINEER_RANGE_JD = `AI Engineer, 2-4 years. Build LLM-powered features: retrieval-augmented generation over internal docs using a vector database, tool-calling agents, and evaluation pipelines to catch regressions. Experience with prompt injection defences and MCP servers is a plus. Strong Python.`;
+
+{
+  const detected = detectSkills(AI_ENGINEER_RANGE_JD);
+  const ids = detected.map((d) => d.skill.id);
+  check("AI Engineer range: detects ai-agents", ids.includes("ai-agents"), `detected skills were: ${JSON.stringify(ids)}`);
+  check("AI Engineer range: detects ai-evals", ids.includes("ai-evals"), `detected skills were: ${JSON.stringify(ids)}`);
+
+  const { level, reason } = inferLevel(AI_ENGINEER_RANGE_JD);
+  check("AI Engineer range: level", level === "mid", `expected mid, got ${level}`);
+  check("AI Engineer range: reason quotes the range and midpoint 3", reason.includes("2-4 years") && reason.includes("3"), `reason was "${reason}"`);
+}
+
+// ───────────────────────── Regression: Platform Engineer, year-range level ─────────────────────────
+const PLATFORM_RANGE_JD = `Platform Engineer (5-7 years). Build our internal developer platform on Backstage with golden paths for service creation. Run multi-tenant Kubernetes clusters, GitOps delivery with Argo CD, admission policies with Kyverno/OPA, and Terraform modules used by 40 teams. Track DORA metrics and keep cloud costs in check.`;
+
+{
+  const { level, reason } = inferLevel(PLATFORM_RANGE_JD);
+  check("Platform Engineer range: level", level === "mid", `expected mid, got ${level}`);
+  check("Platform Engineer range: reason quotes the range and midpoint 6", reason.includes("5-7 years") && reason.includes("6"), `reason was "${reason}"`);
+
+  const detected = detectSkills(PLATFORM_RANGE_JD);
+  check("Platform Engineer range: detects finops", detected.some((d) => d.skill.id === "finops"), `detected skills were: ${JSON.stringify(detected.map((d) => d.skill.id))}`);
+}
+
 // ───────────────────────── Regression: Marketing (no technical skills) ─────────────────────────
 const MARKETING_JD = `Marketing executive to run social media campaigns, SEO and content calendars. 2 years experience.`;
 
@@ -321,4 +347,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("JD Match OK — 10 sample JDs matched as expected (5 original + 5 regression), 2 no-skills JDs correctly returned no match.");
+console.log("JD Match OK — 12 sample JDs matched as expected (5 original + 7 regression), 2 no-skills JDs correctly returned no match.");

@@ -60,6 +60,20 @@ const FRESHER_KEYWORDS = ["junior", "graduate", "fresher", "intern", "entry leve
 export function inferLevel(jd: string): { level: Level; reason: string } {
   const text = jd.toLowerCase();
 
+  // A range ("5-7 years", "2 to 4 years") is checked before the plain
+  // single-number pattern below, since that pattern alone would just
+  // match the range's second number ("7 years" inside "5-7 years") and
+  // infer the wrong level — the midpoint, rounded down, is what the
+  // range actually means.
+  const rangeMatch = text.match(/(\d+)\s*(?:-|to)\s*(\d+)\s*\+?\s*years?/);
+  if (rangeMatch) {
+    const lo = parseInt(rangeMatch[1], 10);
+    const hi = parseInt(rangeMatch[2], 10);
+    const midpoint = Math.floor((lo + hi) / 2);
+    const level: Level = midpoint < 3 ? "fresher" : midpoint <= 6 ? "mid" : "senior";
+    return { level, reason: `"${rangeMatch[0].trim()}" of experience mentioned — midpoint ${midpoint}` };
+  }
+
   const yearsMatch = text.match(/(\d+)\s*\+?\s*years?/);
   if (yearsMatch) {
     const n = parseInt(yearsMatch[1], 10);

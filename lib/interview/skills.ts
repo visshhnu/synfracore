@@ -178,7 +178,7 @@ export const skills: Skill[] = [
   {
     id: "finops",
     label: "Cloud Cost & FinOps",
-    aliases: ["finops", "cloud cost optimization", "cost guardrails", "cost optimization", "cloud spend"],
+    aliases: ["finops", "cloud cost optimization", "cost guardrails", "cost optimization", "cloud spend", "cloud cost", "cost optimisation"],
     targets: [
       { role: "platform-engineer", topic: "cost-guardrails" },
       { role: "cloud-architect", topic: "cost-finops" },
@@ -407,7 +407,7 @@ export const skills: Skill[] = [
   {
     id: "stakeholder-communication",
     label: "Stakeholder Communication",
-    aliases: ["stakeholder communication", "stakeholder management", "presenting to stakeholders", "communication skills"],
+    aliases: ["stakeholder communication", "stakeholder management", "presenting to stakeholders", "communication skills", "communicate with customers"],
     targets: [{ role: "data-analyst", topic: "stakeholder-communication" }],
   },
   {
@@ -513,7 +513,7 @@ export const skills: Skill[] = [
   {
     id: "ai-agents",
     label: "AI Agents",
-    aliases: ["ai agents", "autonomous agents", "agentic", "tool use", "react agent"],
+    aliases: ["ai agents", "autonomous agents", "agentic", "agents", "tool use", "react agent", "tool calling", "tool-calling", "function calling"],
     targets: [{ role: "ai-engineer", topic: "agents" }],
   },
   {
@@ -528,6 +528,7 @@ export const skills: Skill[] = [
     aliases: [
       "ai evals", "llm evals", "evaluation framework", "golden set", "llm-as-judge",
       "llmops", "llm ops", "prompt versioning", "inference cost", "token cost", "inference latency",
+      "evaluation pipeline", "llm evaluation", "model evaluation", "eval suite",
     ],
     targets: [
       { role: "ai-engineer", topic: "evals" },
