@@ -114,6 +114,7 @@ const A_ALLOWLIST = new Set([
   "user", "users", "utility", "utilities", "union", "unions", "unique", "uniquely",
   "unit", "units", "unified", "universal", "universally", "uuid", "uuids", "url", "urls",
   "unix", "usable", "useful", "use", "used", "using", "usually", "one", "ones", "once",
+  "unilateral", "unilaterally",
 ]);
 
 function checkArticles(text, label) {

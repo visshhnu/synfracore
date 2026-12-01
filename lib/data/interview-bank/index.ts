@@ -11,6 +11,7 @@ import { questions as securityEngineerQuestions } from "./security-engineer";
 import { questions as databaseEngineerQuestions } from "./database-engineer";
 import { questions as hrBehaviouralQuestions } from "./hr-behavioural";
 import { questions as campusPlacementQuestions } from "./campus-placement";
+import { questions as homeHealthCoderQuestions } from "./home-health-coder";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -128,5 +129,51 @@ export const interviewRoles: Record<string, InterviewRole> = {
     category: "common",
     levelLabels: { fresher: "Easy", mid: "Medium", senior: "Hard" },
     questions: campusPlacementQuestions,
+  },
+  "home-health-coder": {
+    title: "Home Health Medical Coder",
+    summary:
+      "114 original questions, built for real interview prep, across ICD-10-CM conventions, primary-diagnosis sequencing under PDGM, the uncertain-diagnosis rule, aftercare vs. injury coding, hypertension/diabetes/heart-failure/CKD combination codes, pressure ulcers and surgical wounds, OASIS-E2 diagnosis items, documentation queries, RCD/ADR/TPE audit mechanics, and honest AI-assisted coding use — with 27 fictional, de-identified chart scenarios and the interviewer's-eye 'red flags' a weak answer shows.",
+    category: "industry",
+    levelLabels: { fresher: "Entry coder", mid: "Experienced coder", senior: "QA / Lead" },
+    rubric: [
+      {
+        dimension: "Guideline accuracy",
+        one: "states a rule confidently but gets the convention or guideline wrong (e.g. confuses Excludes1/Excludes2, misapplies the uncertain-diagnosis rule)",
+        three: "gets the common cases right but hesitates or needs a prompt on edge cases like presumption overrides",
+        five: "applies conventions and guidelines correctly including edge cases, and can explain why the rule exists, not just what it says",
+      },
+      {
+        dimension: "Sequencing judgment",
+        one: "defaults to 'most severe diagnosis' or picks primary diagnosis without reference to what's driving the plan of care",
+        three: "generally sequences correctly on single-problem charts but struggles to reason through genuine multi-problem ambiguity",
+        five: "consistently anchors sequencing on what's actually driving the plan of care, and knows when to escalate a genuinely ambiguous case rather than guess",
+      },
+      {
+        dimension: "Documentation and query skill",
+        one: "either never queries (guesses instead) or writes leading queries that suggest the answer",
+        three: "writes compliant queries but inconsistently, or hesitates on when a query is actually needed",
+        five: "reliably distinguishes when a query is needed from when the chart already supports a decision, and writes genuinely open, compliant queries",
+      },
+      {
+        dimension: "Audit mindset",
+        one: "treats an audit finding or reviewer challenge as something to defend against rather than investigate",
+        three: "will investigate a flagged pattern but needs guidance on separating real error from caseload noise",
+        five: "proactively separates root causes (coding vs. documentation vs. clinical practice, knowledge gap vs. workflow gap) and proposes a systemic fix, not just a chart-level correction",
+      },
+      {
+        dimension: "Communication",
+        one: "gives a correct answer that's hard to follow, or an answer that sounds confident but can't be traced back to specific documentation",
+        three: "communicates clearly on straightforward questions but loses precision on nuanced, multi-part scenarios",
+        five: "explains reasoning clearly enough that a non-coder could follow the logic, and always ties conclusions back to specific documentation",
+      },
+      {
+        dimension: "AI-output validation",
+        one: "accepts a CAC/AI suggestion at face value, or treats a 'high confidence' flag as a substitute for review",
+        three: "reviews AI suggestions but can't clearly articulate what specifically to check for or where the tool is most likely to be wrong",
+        five: "verifies AI suggestions against documentation and conventions the tool is likely to miss (e.g. overridden presumptions), and never puts PHI into an unauthorized tool",
+      },
+    ],
+    questions: homeHealthCoderQuestions,
   },
 };

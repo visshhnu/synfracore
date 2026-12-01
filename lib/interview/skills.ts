@@ -669,4 +669,99 @@ export const skills: Skill[] = [
       { role: "hr-behavioural", topic: "questions-for-panel" },
     ],
   },
+
+  // ───────────────────────── Home health medical coding (IP-6) ─────────────────────────
+  {
+    id: "icd-10-coding",
+    label: "ICD-10-CM Coding",
+    aliases: ["icd-10", "icd-10-cm", "icd10", "icd coding", "icd-10 codes"],
+    targets: [
+      { role: "home-health-coder", topic: "icd10-conventions" },
+      { role: "home-health-coder", topic: "symptoms-vs-diagnoses" },
+    ],
+  },
+  {
+    id: "home-health-coding",
+    label: "Home Health Coding",
+    aliases: ["home health coding", "home health coder", "home health medical coder"],
+    targets: [
+      { role: "home-health-coder", topic: "primary-dx-sequencing" },
+      { role: "home-health-coder", topic: "workflow-timing" },
+      { role: "home-health-coder", topic: "face-to-face-noa" },
+    ],
+  },
+  {
+    id: "pdgm",
+    label: "PDGM",
+    aliases: ["pdgm", "patient-driven groupings model", "case-mix group", "hh pps"],
+    targets: [{ role: "home-health-coder", topic: "primary-dx-sequencing" }],
+  },
+  {
+    id: "oasis",
+    label: "OASIS",
+    aliases: ["oasis", "oasis-e", "oasis-e1", "oasis-e2", "oasis assessment"],
+    targets: [
+      { role: "home-health-coder", topic: "oasis-diagnosis-items" },
+      { role: "home-health-coder", topic: "oasis-functional-review" },
+    ],
+  },
+  {
+    id: "coding-compliance-queries",
+    label: "Coding Compliance & Documentation Queries",
+    aliases: ["uncertain diagnosis", "documentation query", "compliant query", "coding guidelines"],
+    targets: [
+      { role: "home-health-coder", topic: "uncertain-diagnosis" },
+      { role: "home-health-coder", topic: "documentation-queries" },
+    ],
+  },
+  {
+    id: "chronic-disease-coding",
+    label: "Chronic Disease Combination Coding",
+    aliases: [
+      "hypertension coding", "diabetes coding", "chronic kidney disease", "heart failure coding",
+      "copd coding", "combination codes", "diabetic coding",
+    ],
+    targets: [
+      { role: "home-health-coder", topic: "htn-heart-ckd" },
+      { role: "home-health-coder", topic: "diabetes-combination" },
+      { role: "home-health-coder", topic: "hf-copd-ckd" },
+    ],
+  },
+  {
+    id: "wound-coding",
+    label: "Wound & Aftercare Coding",
+    aliases: ["wound care coding", "pressure ulcer coding", "surgical wound coding", "aftercare coding", "wound staging"],
+    targets: [
+      { role: "home-health-coder", topic: "wounds-ulcers" },
+      { role: "home-health-coder", topic: "surgical-aftercare" },
+      { role: "home-health-coder", topic: "aftercare-vs-injury" },
+    ],
+  },
+  {
+    id: "geriatric-coding",
+    label: "Falls, Dementia & Oncology History Coding",
+    aliases: ["falls history coding", "dementia coding", "neoplasm history coding", "history of malignancy"],
+    targets: [{ role: "home-health-coder", topic: "falls-dementia-neoplasms" }],
+  },
+  {
+    id: "home-health-audit",
+    label: "Home Health Audit & QA",
+    aliases: ["review choice demonstration", "rcd", "adr", "tpe", "home health audit", "home health qa", "targeted probe and educate"],
+    targets: [
+      { role: "home-health-coder", topic: "audit-rcd" },
+      { role: "home-health-coder", topic: "productivity-qa" },
+    ],
+  },
+  {
+    id: "long-term-drug-therapy",
+    label: "Long-Term Drug Therapy Coding",
+    aliases: ["long-term drug therapy", "z79 code", "antibiotic therapy coding"],
+    targets: [{ role: "home-health-coder", topic: "infections-drug-therapy" }],
+  },
+  {
+    id: "home-health-certifications",
+    label: "Home Health Coding Certifications",
+    aliases: ["bchh-c", "bchhc", "cos-c", "home health coding certification"],
+    targets: [{ role: "home-health-coder", topic: "certifications" }],
+  },
 ];
