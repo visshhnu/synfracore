@@ -34,6 +34,10 @@ export interface InterviewRole {
   // by — e.g. campus-placement labels the same three tiers Easy/Medium/Hard
   // since every candidate sitting that round is a fresher by definition.
   levelLabels?: Partial<Record<Level, string>>;
+  // "How interviewers score you" — 5-6 dimensions, each with what a 1, 3,
+  // and 5 look like. Optional: only the roles built with an explicit
+  // interviewer rubric (home-health-coder, mis-executive so far) carry it.
+  rubric?: { dimension: string; one: string; three: string; five: string }[];
   questions: InterviewQuestion[];
 }
 

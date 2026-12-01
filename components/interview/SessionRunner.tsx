@@ -171,6 +171,11 @@ export default function SessionRunner({
                 <div style={{ color: "var(--text-3)", fontSize: "14px", lineHeight: 1.7, marginBottom: "16px" }}>
                   {renderInline(session[index].answer)}
                 </div>
+                {session[index].code && (
+                  <pre style={{ marginBottom: "16px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", padding: "14px 16px", fontSize: "12.5px", lineHeight: 1.6, overflowX: "auto", color: "var(--text-2)", fontFamily: "'JetBrains Mono', monospace" }}>
+                    {session[index].code}
+                  </pre>
+                )}
                 <div style={{ marginBottom: "16px" }}>
                   <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-4)", textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: "8px" }}>
                     What interviewers look for
@@ -181,6 +186,18 @@ export default function SessionRunner({
                     ))}
                   </ul>
                 </div>
+                {session[index].redFlags && session[index].redFlags!.length > 0 && (
+                  <div style={{ marginBottom: "16px" }}>
+                    <div style={{ fontSize: "12px", fontWeight: 700, color: "#EF4444", textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: "8px" }}>
+                      Red flags interviewers notice
+                    </div>
+                    <ul style={{ margin: 0, paddingLeft: "20px", color: "var(--text-3)", fontSize: "13px", lineHeight: 1.7 }}>
+                      {session[index].redFlags!.map((item, i) => (
+                        <li key={i}>{renderInline(item)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {session[index].followUp && (
                   <div style={{ marginBottom: "20px", fontSize: "13px", color: "var(--text-4)" }}>
                     <strong style={{ color: "var(--text-3)" }}>Likely follow-up:</strong> {renderInline(session[index].followUp as string)}

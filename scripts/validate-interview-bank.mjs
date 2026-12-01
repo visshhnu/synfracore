@@ -211,6 +211,16 @@ for (const file of bankFiles) {
       failures.push(`${file} [${q.id}]: lookFor has ${lookForLen} items, must be 2-4`);
     }
 
+    if (q.type === "task" && !q.code) {
+      failures.push(`${file} [${q.id}]: type is "task" but has no \`code\` field`);
+    }
+    if (q.redFlags !== undefined) {
+      const redFlagsLen = Array.isArray(q.redFlags) ? q.redFlags.length : -1;
+      if (redFlagsLen < 1 || redFlagsLen > 3) {
+        failures.push(`${file} [${q.id}]: redFlags has ${redFlagsLen} items, must be 1-3 when present`);
+      }
+    }
+
     const lookForText = Array.isArray(q.lookFor) ? q.lookFor.join(" ") : "";
     for (const [label, re] of FILLER_PATTERNS) {
       const questionHits = ((q.question ?? "").match(re) ?? []).length;
