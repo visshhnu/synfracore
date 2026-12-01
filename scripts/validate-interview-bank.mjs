@@ -143,6 +143,79 @@ function checkIcd10Descriptions(codeField, label) {
   return violations;
 }
 
+// Instructional-notes check (IP-6 review round 3) — every code in a `code`
+// block is looked up (own notes + every ancestor category's notes, since
+// generate-icd10-notes.mjs already combined those at generation time) in
+// data/icd10cm/fy2027-instructional-notes.json, parsed from CMS's FY2027
+// tabular XML. If a code carries a "use additional code" or "code first"
+// note, at least one code sharing a hinted companion's category prefix
+// must also appear somewhere in that same code block, OR the answer must
+// contain an explicit hedge phrase explaining why the companion doesn't
+// apply here — otherwise this fails loudly. Scoped to the `code` field
+// specifically ("that block," per the review note), not free-form prose,
+// since prose mentions a code conversationally far more often than a real
+// chart's final code list, and sweeping the whole answer would false-
+// positive constantly on a code just being discussed, not finalized. A
+// 7th-character code (e.g. T81.40XA) isn't itself a tabular <diag> entry —
+// the tabular XML only lists the base code (T81.40) — so lookup falls back
+// to progressively shorter prefixes down to the 3-character category.
+let instructionalNotes = null;
+try {
+  instructionalNotes = JSON.parse(readFileSync(join(ICD10_DIR, "fy2027-instructional-notes.json"), "utf8"));
+} catch {
+  instructionalNotes = null;
+}
+
+function lookupNotes(code) {
+  if (!instructionalNotes) return null;
+  for (let len = code.length; len >= 3; len--) {
+    const candidate = code.slice(0, len);
+    if (instructionalNotes[candidate]) return instructionalNotes[candidate];
+  }
+  return null;
+}
+
+const COMPANION_HINT_RE = /\b([A-Z]\d{2}(?:\.[A-Za-z0-9]+)?)-?/g;
+const EXPLAINED_AWAY_RE = /\b(doesn't apply|does not apply|not applicable here|not applicable in this (?:case|chart|scenario)|no companion code|not assignable here|not needed here)\b/i;
+// "any associated X" / "any follow-up examination..." is ICD-10-CM's other
+// common phrasing for an optional, only-if-actually-present companion
+// (distinct from "if applicable" wording but the same conditional sense —
+// e.g. "any associated gangrene (I96)" on a pressure ulcer code means
+// "code I96 too, if gangrene is also present," not "I96 is always required").
+const CONDITIONAL_NOTE_RE = /\bif (applicable|present|appropriate|documented|known|identified)\b|\bany associated\b|\bany follow-up\b/i;
+
+function checkInstructionalNotes(codeField, answerText, label) {
+  const violations = [];
+  if (!codeField || !instructionalNotes) return violations;
+  const codesInBlock = [...codeField.matchAll(DOTTED_CODE_RE)].map((m) => m[0]);
+  if (codesInBlock.length === 0) return violations;
+  const fullBlockText = codeField;
+
+  for (const code of codesInBlock) {
+    const notes = lookupNotes(code);
+    if (!notes) continue;
+    for (const [noteType, groups] of Object.entries(notes)) {
+      for (const group of groups) {
+        // A group with more than one <note> is a disjunctive list of
+        // alternatives (only one would ever apply to a real patient) —
+        // informational, not a specific requirement this one chart must
+        // satisfy. Same for a single note phrased conditionally ("if
+        // applicable", "if present", ...). Only a single, unconditional
+        // note is treated as a real, checkable companion requirement.
+        if (group.length !== 1 || CONDITIONAL_NOTE_RE.test(group[0])) continue;
+        const noteText = group[0];
+        const hints = [...noteText.matchAll(COMPANION_HINT_RE)].map((m) => m[1].slice(0, 3));
+        if (hints.length === 0) continue;
+        const satisfied = hints.some((prefix) => fullBlockText.includes(prefix)) || EXPLAINED_AWAY_RE.test(answerText ?? "");
+        if (!satisfied) {
+          violations.push(`${label}: ${code} has a "${noteType}" note ("${noteText}") with no companion code (${hints.join("/")}...) in the code block, and the answer doesn't explain why it doesn't apply`);
+        }
+      }
+    }
+  }
+  return violations;
+}
+
 const MIN_COUNTS = { fresher: 15, mid: 15, senior: 10 };
 const MIN_AI_ERA = 4;
 const WORD_MIN = 80;
@@ -231,6 +304,7 @@ if (bankFiles.length === 0) {
 const failures = [];
 const seenIds = new Map(); // id -> [file, ...]
 let totalQuestions = 0;
+let instructionalNotesCodesChecked = 0;
 const allBankPairs = new Set(); // "role/topic", across every file, for the skills-coverage check below
 
 for (const file of bankFiles) {
@@ -338,6 +412,10 @@ for (const file of bankFiles) {
     for (const v of checkIcd10Descriptions(q.code, "code")) {
       failures.push(`${file} [${q.id}]: ${v}`);
     }
+    if (q.code) instructionalNotesCodesChecked += [...q.code.matchAll(DOTTED_CODE_RE)].length;
+    for (const v of checkInstructionalNotes(q.code, q.answer, "code")) {
+      failures.push(`${file} [${q.id}]: ${v}`);
+    }
   }
 
   for (const level of Object.keys(MIN_COUNTS)) {
@@ -390,3 +468,4 @@ if (failures.length > 0) {
 }
 
 console.log(`Interview bank OK — ${bankFiles.length} role file(s), ${totalQuestions} question(s) total.`);
+console.log(`Instructional-notes guard — ${instructionalNotesCodesChecked} code citation(s) in \`code\` fields checked against FY2027 use-additional-code/code-first notes.`);

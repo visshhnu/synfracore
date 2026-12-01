@@ -190,17 +190,18 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: Referral says 'S/P right total knee replacement 2 weeks ago, now receiving skilled nursing for wound care and PT for gait training.' No other active problems are documented as being treated. What's the primary diagnosis, and why?",
     type: "scenario",
-    code: "M1021: Z47.1 Aftercare following joint replacement surgery",
+    code: "M1021: Z47.1 Aftercare following joint replacement surgery\nM1023: Z96.651 Presence of right artificial knee joint",
     answer:
-      "The primary diagnosis here is aftercare following joint replacement surgery (Z47.1, per Guideline I.C.21.c.7 on aftercare — used when initial treatment of a condition has been performed and the patient needs continued care during the healing or recovery phase), not a surgical-wound injury code and not the original joint condition that led to the replacement. The reasoning: the patient isn't being treated for an acute injury with a 7th-character episode-of-care code, and the original arthritis or joint disease that led to the replacement is now resolved by the surgery itself, so it's no longer the active focus of care. What's driving both the skilled nursing wound care and the PT gait training is recovery from the surgical procedure itself, which is exactly what Z47.1 is built to capture, with the wound care and gait training as secondary or supporting codes reflecting the real skilled services being delivered.",
+      "The primary diagnosis here is aftercare following joint replacement surgery (Z47.1, per Guideline I.C.21.c.7 on aftercare — used when initial treatment of a condition has been performed and the patient needs continued care during the healing or recovery phase), not a surgical-wound injury code and not the original joint condition that led to the replacement. The reasoning: the patient isn't being treated for an acute injury with a 7th-character episode-of-care code, and the original arthritis or joint disease that led to the replacement is now resolved by the surgery itself, so it's no longer the active focus of care. Z47.1 itself carries a 'use additional code' note to identify the specific joint, so Z96.651 (presence of a right artificial knee joint) is added alongside it — not optional detail, but a companion code the category instructs the coder to add. What's driving both the skilled nursing wound care and the PT gait training is recovery from the surgical procedure itself, which is exactly what Z47.1 is built to capture, with the wound care and gait training as secondary or supporting codes reflecting the real skilled services being delivered.",
     lookFor: [
       "correctly identifies Z47.1 (aftercare following joint replacement), not an injury or the original joint diagnosis, as primary",
-      "cites Guideline I.C.21.c.7 and explains why the original joint condition no longer applies once the replacement is done",
+      "adds Z96.651 per Z47.1's 'use additional code' note identifying the specific joint, not just Z47.1 alone",
       "connects the choice to what's driving the skilled services documented in the referral",
     ],
     redFlags: [
       "codes the original osteoarthritis diagnosis as primary, ignoring that the joint was already replaced",
       "reaches for a surgical-wound injury code with a 7th character instead of the aftercare Z code",
+      "codes Z47.1 alone and misses the joint-identifying companion code its own 'use additional code' note requires",
     ],
     lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
   },
@@ -266,19 +267,19 @@ export const questions: InterviewQuestion[] = [
     topic: "primary-dx-sequencing",
     level: "mid",
     question:
-      "Chart excerpt: 68-year-old referred after a CVA with residual left-sided weakness, now receiving PT and OT for the weakness and speech therapy for expressive aphasia. No other active diagnoses documented. What's the sequencing here?",
+      "Chart excerpt: 68-year-old referred after a CVA with residual left hemiparesis, now receiving PT and OT for the weakness and speech therapy for expressive aphasia. No other active diagnoses documented. What's the sequencing here?",
     type: "scenario",
     answer:
-      "The CVA itself is no longer the active condition — what's being treated is its residual effects, and the sequela codes for those residual effects (hemiplegia/hemiparesis, aphasia, each identified as 'following cerebral infarction') already carry that history relationship themselves. A separate personal-history-of-CVA code isn't added alongside them here: the personal-history code for cerebral infarction means a prior infarction without residual deficits, and this patient clearly has residual deficits, so that code would be the wrong one to reach for — it would misstate that nothing residual remains. The primary diagnosis should be the residual deficit driving the heaviest service volume, typically the hemiplegia/hemiparesis given PT and OT's involvement, with aphasia coded as an additional diagnosis for the speech therapy. One real documentation gap: the hemiplegia/hemiparesis code needs the affected side AND whether that side is the patient's dominant or non-dominant side — the chart gives the side (left) but not dominance, and 'unspecified side' isn't the right fallback when the side is already known, so this is a case for a documentation query to the physician about hand dominance rather than defaulting to a code that would understate what's already documented.",
-    code: "M1023: I69.320 Aphasia following cerebral infarction\n(Primary hemiplegia/hemiparesis code withheld — needs a query confirming hand dominance before it can be assigned; see answer.)",
+      "The CVA itself is no longer the active condition — what's being treated is its residual effects, and the sequela codes for those residual effects (hemiplegia/hemiparesis, aphasia, each identified as 'following cerebral infarction') already carry that history relationship themselves. A separate personal-history-of-CVA code isn't added alongside them here: the personal-history code for cerebral infarction means a prior infarction without residual deficits, and this patient clearly has residual deficits, so that code would be the wrong one to reach for — it would misstate that nothing residual remains. The primary diagnosis should be the residual deficit driving the heaviest service volume, the hemiplegia/hemiparesis given PT and OT's involvement, with aphasia coded as an additional diagnosis for the speech therapy. The chart documents the side (left) but not hand dominance — per Guideline I.C.9.d.1, when the affected side is documented but dominance isn't, the classification itself supplies a default rather than requiring a query: left defaults to non-dominant, right defaults to dominant, and ambidextrous defaults to dominant. Left and not specified as dominant/non-dominant means I69.354 is the correct default here, not a withheld code and not 'unspecified side' — 'unspecified side' would actually be a step backward from what's already known (the side), and a query isn't needed because the Guidelines already answer this specific gap.",
+    code: "M1021: I69.354 Hemiplegia and hemiparesis following cerebral infarction affecting left non-dominant side\nM1023: I69.320 Aphasia following cerebral infarction",
     lookFor: [
       "doesn't add a separate history-of-CVA code, since the patient has residual deficits that code excludes",
-      "sequences the residual deficit driving the heaviest service volume as primary, aphasia as an additional diagnosis",
-      "flags the real documentation gap (dominance not specified) and recommends a query rather than defaulting to 'unspecified side'",
+      "sequences the residual deficit (I69.354) driving the heaviest service volume as primary, aphasia as an additional diagnosis",
+      "cites Guideline I.C.9.d.1's dominance default (left -> non-dominant) rather than withholding the code or querying for something the Guidelines already resolve",
     ],
     redFlags: [
       "adds a personal-history-of-cerebral-infarction code alongside the residual-deficit codes without noticing it excludes residual deficits",
-      "codes 'unspecified side' when the chart already documents which side, just not dominance",
+      "codes 'unspecified side' when the chart already documents which side, or queries the physician for dominance when the Guidelines already supply a default",
     ],
     lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
   },
@@ -823,13 +824,17 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: 'CKD, last known eGFR corresponds to stage 4, nephrology following, not yet on dialysis.' How do you code the CKD stage, and what would change if dialysis were already underway?",
     type: "scenario",
-    code: "M1021: N18.4 Chronic kidney disease, stage 4 (severe)\nIf on dialysis instead, M1021 would be: N18.6 End stage renal disease",
+    code: "M1021: N18.4 Chronic kidney disease, stage 4 (severe)\nIf ESRD is documented by the provider instead, M1021 would be: N18.6 End stage renal disease\nM1023 (only once ESRD is actually documented): Z99.2 Dependence on renal dialysis",
     answer:
-      "Stage 4 CKD gets its own specific stage code, N18.4, and since the chart ties the stage to a real eGFR-based clinical finding rather than a vague descriptor, that specific stage code is exactly what's supported here — not a general unspecified CKD code. If the patient were already on dialysis, this would typically shift toward N18.6 (end stage renal disease) instead of a numbered stage, since ESRD explicitly reflects dialysis dependence rather than a numeric stage along the CKD progression, and an additional code identifying the type of dialysis (and its own aftercare or complication codes, if relevant) would usually be needed alongside it. Getting this transition right matters because ESRD and stage 4 CKD represent meaningfully different clinical pictures and billing contexts, not just two points on the same continuous scale.",
+      "Stage 4 CKD gets its own specific stage code, N18.4, and since the chart ties the stage to a real eGFR-based clinical finding rather than a vague descriptor, that specific stage code is exactly what's supported here — not a general unspecified CKD code. Being on dialysis alone doesn't support N18.6: per Guideline I.C.14.a.1, N18.6 is assigned specifically when the provider has documented end-stage renal disease, not just because dialysis is happening — a patient can be on dialysis for an acute condition without having ESRD, so 'on dialysis' and 'ESRD documented' are two different facts, and if the chart only says dialysis is underway without the provider stating ESRD, that's a documentation query, not an automatic N18.6. Once ESRD is documented, N18.6 is assigned (replacing the numbered stage, since the guideline says if both a CKD stage and ESRD are documented, only N18.6 is coded) and Z99.2 is added to identify dialysis dependence — a real companion code N18.6's own instructional note calls for, not optional detail.",
     lookFor: [
       "correctly codes stage 4 using N18.4, tied to the documented clinical finding",
-      "correctly identifies the shift to N18.6 once dialysis is underway, not just a higher numbered stage",
-      "explains why ESRD and CKD stage 4 are meaningfully different, not just points on a continuum",
+      "correctly states dialysis alone doesn't support N18.6 — ESRD must be provider-documented (cites I.C.14.a.1), otherwise it's a query",
+      "adds Z99.2 once ESRD is documented, per N18.6's own companion-code requirement",
+    ],
+    redFlags: [
+      "codes N18.6 just because dialysis is mentioned, without the provider having documented ESRD",
+      "codes N18.6 without adding Z99.2",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "intermediate" },
   },
