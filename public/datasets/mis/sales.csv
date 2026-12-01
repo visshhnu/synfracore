@@ -1,0 +1,401 @@
+order_id,order_date,region,rep_id,product,category,qty,unit_price,discount_pct,status
+ORD00001,2026-04-23,East,R007,Service Plan Basic,Services, 7 ,131.50,0,Pending
+ORD00002,2026-08-02,East,R003,Component Z,Hardware,14,466.50,20,Completed
+ORD00003,2026-10-23,North,R001,Component Z,Hardware,2,482.50,15,Cancelled
+ORD00004,2026-07-17,North,R013,Gadget Y,Electronics,2,32.50,0,Cancelled
+ORD00005,2026-03-23,,R003,Component Z,Hardware,15,30.50,0,Cancelled
+ORD00006,2026-11-18,North,R013,Component Z,Hardware,15,339.50,0,Completed
+ORD00007,2026-01-06,East,R007,Service Plan Basic,Services,15,44.50,0,Cancelled
+ORD00008,2026-07-14,,R004,Service Plan Pro,Services,15,155.50,10,Completed
+ORD00009,2026-11-24,South,R002,Gadget X,Electronics,3,279.50,0,Completed
+ORD00010,2026-01-25,West,R004,Support Contract,Services,3,54.50,0,Cancelled
+ORD00011,2026-03-03,West,R012,Cable Bundle,Hardware,13,474.50,0,Completed
+ORD00012,2026-04-24,West,R004,Sensor Kit,Electronics,11,396.50,0,Cancelled
+ORD00013,2026-01-26,West,R004,Cable Bundle,Hardware,6,149.50,0,Cancelled
+ORD00014,2026-01-23,South,R002,Widget B,Hardware,6,$455.50,15,Completed
+ORD00015,2026-05-05,North,R001,Gadget Y,Electronics,5,69.50,0,Completed
+ORD00016,2026-06-01,South,R010,Cable Bundle ,Hardware, 10 ,488.50,0,Pending
+ORD00017,2026-02-17,South,R006,Cable Bundle,Hardware,2,283.50,10,Completed
+ORD00018,2026-10-05,East,R015,Gadget Y,Electronics,7,$103.50,20,Completed
+ORD00019,2026-10-12,East,R015,Cable Bundle,Hardware,19,495.50,15,Completed
+ORD00020,2026-02-11,West,R008,Gadget Y,Electronics,17,97.50,15,Completed
+ORD00021,2026-03-23,South,R006,Component Z,Hardware,14,$215.50,0,Pending
+ORD00022,2026-08-05,North,R001,Service Plan Pro,Services,11,341.50,0,Completed
+ORD00023,2026-02-23,North,R001,Sensor Kit,Electronics,19,17.50,10,Completed
+ORD00024,2026-04-17,North,R001,Service Plan Basic,Services,1,341.50,0,Completed
+ORD00025,2026-09-04,North,R013,Gadget X,Electronics, 5 ,164.50,10,Cancelled
+ORD00026,2026-02-03,South,R006,Cable Bundle,Hardware, 3 ,305.50,10,Cancelled
+ORD00027,2026-10-08,East,R011,Gadget Y,Electronics,2,318.50,0,Pending
+ORD00028,2026-10-22,North,R013,Support Contract,Services,10,319.50,5,Completed
+ORD00029,2026-03-12,South,R002,Cable Bundle,Hardware,9,46.50,0,Completed
+ORD00030,2026-11-13,North,R009,Cable Bundle,Hardware,16,168.50,0,Completed
+ORD00031,2026-06-12,West,R004,Cable Bundle,Hardware,15,71.50,15,Completed
+ORD00032,2026-06-22,South,R006,Gadget Y,Electronics,9,334.50,0,Completed
+ORD00033,2026-04-21,West,R008,Service Plan Pro,Services,17,337.50,15,Cancelled
+ORD00034,2026-04-16,North,R005,Gadget X,Electronics,17,182.50,0,Completed
+ORD00035,2026-08-09,South,R006,Service Plan Pro,Services,5,336.50,0,Cancelled
+ORD00036,2026-10-16,West,R008,Service Plan Pro,Services,20,97.50,15,Completed
+ORD00037,2026-05-10,South,R014,Sensor Kit,Electronics,18,253.50,15,Cancelled
+ORD00038,2026-03-27,East,R011,Sensor Kit ,Electronics,1,71.50,10,Completed
+ORD00039,2026-03-09,North,R009,Support Contract,Services,4,371.50,5,Completed
+ORD00040,2026-05-13,North,R001,Widget A,Hardware,20,$371.50,0,Pending
+ORD00041,2026-05-13,South,R006,Component Z,Hardware,3,479.50,20,Pending
+ORD00042,2026-11-28,East,R007,Support Contract,Services,2,399.50,20,Completed
+ORD00043,2026-06-27,South,R014,Gadget X,Electronics,20,91.50,0,Completed
+ORD00044,2026-08-04,West,R008,Service Plan Pro,Services,20,230.50,10,Completed
+ORD00045,2026-08-07,South,R010,Gadget Y,Electronics, 14 ,79.50,5,Completed
+ORD00046,2026-10-16,North,R013,Support Contract,Services,20,24.50,5,Completed
+ORD00047,2026-09-14,West,R016,Widget A,Hardware,1,160.50,0,Completed
+ORD00048,2026-08-18,East,R015,Support Contract,Services,4,43.50,20,Completed
+ORD00049,2026-06-21,West,R004,Cable Bundle,Hardware,18,464.50,20,Completed
+ORD00050,2026-07-21,North,R001,Sensor Kit,Electronics,7,453.50,20,Completed
+ORD00051,2026-05-15,North,R005,Service Plan Pro,Services,16,173.50,15,Completed
+ORD00052,2026-02-24,North,R001,Service Plan Basic,Services,11,432.50,0,Completed
+ORD00053,2026-04-19,North,R013,Service Plan Pro,Services, 1 ,344.50,20,Completed
+ORD00054,2026-06-10,East,R011,Gadget X,Electronics,3,137.50,20,Completed
+ORD00055,2026-08-15,,R003,Service Plan Pro,Services,9,129.50,15,Pending
+ORD00056,2026-03-01,North,R013,Gadget X ,Electronics, 9 ,108.50,0,Pending
+ORD00057,2026-10-26,,R004,Gadget Y,Electronics,4,300.50,15,Completed
+ORD00058,2026-11-28,South,R002,Service Plan Pro ,Services,14,395.50,0,Completed
+ORD00059,2026-03-03,North,R009,Gadget X ,Electronics,3,282.50,0,Cancelled
+ORD00060,2026-05-17,North,R009,Component Z,Hardware,8,408.50,15,Completed
+ORD00061,2026-02-11,North,R005,Sensor Kit,Electronics, 1 ,232.50,20,Completed
+ORD00062,2026-04-04,East,R015,Widget B,Hardware,14,415.50,5,Completed
+ORD00063,2026-11-03,East,R015,Widget B,Hardware,14,299.50,20,Completed
+ORD00064,2026-09-12,North,R001,Support Contract,Services,16,400.50,20,Completed
+ORD00065,2026-01-03,West,R012,Gadget X,Electronics,10,135.50,0,Completed
+ORD00066,2026-03-14,West,R012,Service Plan Basic,Services,15,315.50,0,Cancelled
+ORD00067,2026-04-12,West,R016,Sensor Kit,Electronics,2,125.50,0,Completed
+ORD00068,2026-03-14,South,R010,Widget B,Hardware,17,$186.50,0,Pending
+ORD00069,2026-08-23,South,R002,Sensor Kit,Electronics,5,439.50,0,Completed
+ORD00070,2026-10-28,West,R004,Support Contract,Services,16,$98.50,10,Completed
+ORD00071,2026-08-01,North,R013,Service Plan Pro,Services,10,16.50,15,Cancelled
+ORD00072,2026-01-11,North,R001,Service Plan Basic,Services,20,461.50,0,Cancelled
+ORD00073,2026-09-02,East,R003,Widget B,Hardware,18,475.50,5,Completed
+ORD00074,2026-10-05,,R007,Gadget Y,Electronics,10,234.50,10,Cancelled
+ORD00075,2026-11-25,South,R002,Service Plan Basic,Services,3,442.50,0,Pending
+ORD00076,2026-08-09,South,R006,Gadget Y,Electronics,11,335.50,0,Pending
+ORD00077,2026-09-16,West,R008,Component Z,Hardware,19,$443.50,0,Completed
+ORD00078,2026-10-28,North,R013,Gadget X,Electronics,7,$120.50,15,Completed
+ORD00079,2026-01-13,South,R006,Gadget Y,Electronics,6,82.50,0,Cancelled
+ORD00080,2026-05-05,North,R009,Sensor Kit,Electronics,1,298.50,0,Completed
+ORD00081,2026-01-02,East,R007,Gadget X,Electronics,7,$129.50,20,Completed
+ORD00082,2026-11-26,South,R014,Cable Bundle,Hardware,20,133.50,0,Completed
+ORD00083,2026-06-21,South,R006,Cable Bundle ,Hardware,8,70.50,0,Completed
+ORD00084,2026-01-18,North,R013,Sensor Kit,Electronics,19,45.50,20,Cancelled
+ORD00085,2026-10-01,South,R002,Support Contract ,Services,12,$429.50,5,Completed
+ORD00086,2026-09-12,East,R015,Widget B,Hardware,9,258.50,20,Completed
+ORD00087,2026-05-12,West,R012,Component Z,Hardware, 7 ,$367.50,15,Completed
+ORD00088,2026-04-09,West,R008,Service Plan Pro,Services,16,400.50,15,Pending
+ORD00089,2026-05-13,South,R006,Sensor Kit,Electronics,7,11.50,15,Completed
+ORD00090,2026-01-19,North,R013,Cable Bundle,Hardware,5,136.50,0,Pending
+ORD00091,2026-11-07,,R006,Cable Bundle,Hardware,18,353.50,0,Completed
+ORD00092,2026-07-11,North,R005,Component Z,Hardware,19,436.50,10,Completed
+ORD00093,2026-02-08,West,R012,Sensor Kit,Electronics,4,139.50,0,Cancelled
+ORD00094,2026-03-07,North,R001,Cable Bundle,Hardware,3,410.50,0,Completed
+ORD00095,2026-09-10,North,R001,Service Plan Basic,Services,5,479.50,10,Completed
+ORD00096,2026-11-23,South,R006,Gadget X,Electronics,18,101.50,10,Completed
+ORD00097,2026-10-24,East,R011,Component Z,Hardware,11,482.50,0,Cancelled
+ORD00098,2026-06-14,North,R005,Widget B,Hardware,16,$172.50,0,Pending
+ORD00099,2026-03-17,West,R012,Service Plan Pro,Services,11,$389.50,10,Completed
+ORD00100,2026-10-14,East,R011,Component Z,Hardware,1,117.50,20,Completed
+ORD00101,2026-08-04,West,R004,Component Z,Hardware,17,437.50,0,Completed
+ORD00102,2026-10-23,West,R012,Support Contract,Services,1,182.50,5,Completed
+ORD00103,2026-07-05,North,R001,Sensor Kit ,Electronics,11,345.50,15,Completed
+ORD00104,2026-07-10,East,R015,Service Plan Basic,Services,18,410.50,0,Completed
+ORD00105,2026-04-19,South,R010,Service Plan Basic,Services, 9 ,22.50,15,Cancelled
+ORD00106,2026-08-03,South,R010,Cable Bundle,Hardware,10,386.50,5,Pending
+ORD00107,2026-06-17,North,R001,Widget A,Hardware,11,155.50,20,Completed
+ORD00108,2026-04-14,East,R011,Component Z,Hardware,14,452.50,0,Completed
+ORD00109,2026-11-21,East,R007,Widget A,Hardware,8,159.50,0,Pending
+ORD00110,2026-02-27,West,R012,Support Contract,Services,10,227.50,5,Completed
+ORD00111,2026-10-21,North,R009,Support Contract,Services,1,371.50,0,Completed
+ORD00112,2026-11-11,South,R002,Sensor Kit,Electronics,19,80.50,0,Completed
+ORD00113,2026-11-27,North,R005,Service Plan Pro,Services,11,347.50,10,Completed
+ORD00114,2026-05-04,North,R005,Service Plan Basic,Services,6,152.50,15,Cancelled
+ORD00115,2026-01-15,West,R012,Support Contract,Services,8,$157.50,5,Completed
+ORD00116,2026-03-06,North,R001,Widget A,Hardware,15,259.50,10,Completed
+ORD00117,2026-05-07,East,R011,Widget B,Hardware,7,158.50,5,Cancelled
+ORD00118,2026-01-24,West,R004,Service Plan Pro,Services,13,169.50,15,Cancelled
+ORD00119,2026-02-09,North,R005,Component Z,Hardware,13,441.50,5,Completed
+ORD00120,2026-07-03,West,R016,Widget A,Hardware,7,192.50,5,Cancelled
+ORD00121,2026-06-12,West,R016,Widget A,Hardware, 15 ,70.50,15,Pending
+ORD00122,2026-03-12,South,R002,Component Z,Hardware,4,234.50,5,Pending
+ORD00123,2026-11-03,West,R004,Gadget X,Electronics,9,445.50,15,Cancelled
+ORD00124,2026-08-23,East,R011,Sensor Kit,Electronics,6,181.50,15,Pending
+ORD00125,2026-11-16,North,R001,Support Contract,Services,2,54.50,0,Cancelled
+ORD00126,2026-02-24,North,R009,Support Contract,Services,4,261.50,20,Completed
+ORD00127,2026-02-01,East,R007,Sensor Kit,Electronics,15,112.50,0,Completed
+ORD00128,2026-02-03,West,R012,Widget B,Hardware,1,$283.50,15,Completed
+ORD00129,2026-01-21,South,R006,Service Plan Basic ,Services, 13 ,134.50,0,Completed
+ORD00130,2026-07-17,,R005,Gadget X,Electronics,8,325.50,0,Completed
+ORD00131,2026-06-24,South,R014,Sensor Kit,Electronics,16,71.50,0,Completed
+ORD00132,2026-02-25,North,R013,Service Plan Basic,Services,4,303.50,0,Completed
+ORD00133,2026-09-02,,R011,Service Plan Pro,Services,13,407.50,0,Cancelled
+ORD00134,2026-03-18,North,R005,Support Contract,Services, 13 ,221.50,0,Completed
+ORD00135,2026-11-11,South,R014,Gadget Y,Electronics,13,256.50,0,Completed
+ORD00136,2026-05-23,North,R001,Support Contract,Services,10,245.50,15,Completed
+ORD00137,2026-08-19,South,R002,Cable Bundle,Hardware,8,498.50,10,Completed
+ORD00138,2026-07-12,North,R005,Service Plan Pro ,Services,13,150.50,0,Cancelled
+ORD00139,2026-09-25,South,R014,Component Z,Hardware,1,186.50,5,Cancelled
+ORD00140,2026-11-10,North,R005,Service Plan Basic,Services, 19 ,294.50,15,Completed
+ORD00141,2026-05-08,East,R007,Support Contract,Services,1,251.50,15,Pending
+ORD00142,2026-03-21,North,R005,Cable Bundle,Hardware,7,204.50,5,Cancelled
+ORD00143,2026-10-25,West,R004,Sensor Kit,Electronics,14,391.50,20,Pending
+ORD00144,2026-07-05,South,R010,Gadget Y,Electronics, 10 ,418.50,0,Completed
+ORD00145,2026-11-07,North,R013,Cable Bundle,Hardware,9,493.50,0,Completed
+ORD00146,2026-06-03,West,R004,Service Plan Basic,Services,19,$434.50,10,Completed
+ORD00147,2026-10-12,South,R006,Sensor Kit,Electronics,13,312.50,5,Completed
+ORD00148,2026-03-17,East,R015,Cable Bundle,Hardware,12,277.50,0,Completed
+ORD00149,2026-01-14,North,R013,Widget B,Hardware,16,157.50,10,Pending
+ORD00150,2026-06-28,East,R007,Service Plan Basic,Services,20,47.50,15,Completed
+ORD00151,2026-07-21,East,R015,Component Z,Hardware,6,302.50,20,Pending
+ORD00152,2026-11-11,West,R012,Widget B,Hardware,16,419.50,0,Completed
+ORD00153,2026-01-01,East,R011,Widget A,Hardware, 19 ,74.50,20,Completed
+ORD00154,2026-03-24,West,R004,Widget A,Hardware,7,$487.50,0,Completed
+ORD00155,2026-07-13,East,R011,Widget B,Hardware,17,151.50,15,Completed
+ORD00156,2026-05-06,North,R005,Widget A,Hardware,9,480.50,10,Cancelled
+ORD00157,2026-04-27,West,R004,Widget B,Hardware, 15 ,442.50,0,Completed
+ORD00158,2026-06-01,North,R013,Gadget Y,Electronics,8,120.50,0,Pending
+ORD00159,2026-03-28,,R012,Sensor Kit,Electronics,9,462.50,20,Completed
+ORD00160,2026-11-03,North,R013,Service Plan Basic ,Services,5,312.50,0,Cancelled
+ORD00161,2026-08-16,South,R006,Gadget Y,Electronics,9,102.50,0,Completed
+ORD00162,2026-06-25,West,R004,Widget A,Hardware,10,416.50,15,Pending
+ORD00163,2026-05-27,West,R016,Gadget X,Electronics,8,339.50,0,Completed
+ORD00164,2026-08-25,North,R009,Widget B,Hardware,13,28.50,20,Completed
+ORD00165,2026-10-25,North,R013,Support Contract,Services,15,15.50,15,Completed
+ORD00166,2026-09-20,,R005,Gadget X,Electronics,15,$150.50,20,Completed
+ORD00167,2026-02-22,West,R016,Sensor Kit,Electronics,5,24.50,0,Cancelled
+ORD00168,2026-03-03,West,R012,Service Plan Pro,Services,20,$86.50,10,Pending
+ORD00169,2026-05-10,,R001,Support Contract,Services,8,49.50,0,Completed
+ORD00170,2026-09-08,North,R005,Gadget X,Electronics, 17 ,118.50,5,Cancelled
+ORD00171,2026-03-12,West,R016,Cable Bundle,Hardware,12,428.50,0,Pending
+ORD00172,2026-07-01,North,R005,Sensor Kit,Electronics,20,70.50,0,Cancelled
+ORD00173,2026-05-02,North,R001,Gadget Y,Electronics,4,108.50,0,Pending
+ORD00174,2026-09-17,North,R005,Sensor Kit,Electronics,20,69.50,0,Completed
+ORD00175,2026-04-01,North,R013,Widget B,Hardware,6,346.50,10,Completed
+ORD00176,2026-06-01,North,R001,Widget B,Hardware,9,140.50,0,Completed
+ORD00177,2026-08-27,East,R015,Gadget X,Electronics, 18 ,104.50,10,Cancelled
+ORD00178,2026-05-12,East,R015,Gadget Y,Electronics,18,45.50,10,Completed
+ORD00179,2026-11-14,East,R011,Widget A,Hardware,17,65.50,15,Completed
+ORD00180,2026-06-01,North,R001,Sensor Kit,Electronics,14,489.50,0,Completed
+ORD00181,2026-07-15,West,R004,Widget B,Hardware,12,423.50,0,Pending
+ORD00182,2026-09-10,East,R007,Cable Bundle,Hardware,12,410.50,0,Pending
+ORD00183,2026-06-09,South,R014,Gadget Y,Electronics,6,286.50,0,Completed
+ORD00184,2026-07-13,East,R011,Gadget X,Electronics,1,144.50,15,Completed
+ORD00185,2026-04-14,East,R015,Widget A,Hardware,1,398.50,10,Completed
+ORD00186,2026-06-26,East,R015,Gadget X,Electronics,20,$284.50,5,Completed
+ORD00187,2026-09-27,South,R002,Cable Bundle,Hardware,9,278.50,15,Pending
+ORD00188,2026-10-13,South,R002,Component Z,Hardware,10,79.50,0,Cancelled
+ORD00189,2026-05-27,West,R008,Component Z,Hardware,6,$14.50,5,Completed
+ORD00190,2026-03-21,,R001,Widget A,Hardware,19,36.50,0,Completed
+ORD00191,2026-07-26,South,R002,Component Z,Hardware,12,316.50,20,Cancelled
+ORD00192,2026-04-12,West,R016,Gadget X,Electronics,18,190.50,0,Completed
+ORD00193,2026-10-12,North,R001,Service Plan Basic,Services,10,389.50,5,Pending
+ORD00194,2026-11-22,,R005,Service Plan Pro,Services, 7 ,77.50,0,Completed
+ORD00195,2026-10-16,West,R012,Widget A,Hardware,2,211.50,0,Completed
+ORD00196,2026-07-04,South,R010,Sensor Kit,Electronics,20,$292.50,20,Completed
+ORD00197,2026-06-19,,R001,Widget A,Hardware,9,457.50,15,Completed
+ORD00198,2026-07-25,North,R009,Gadget X,Electronics,13,430.50,0,Pending
+ORD00199,2026-10-01,East,R003,Service Plan Basic,Services,6,307.50,0,Completed
+ORD00200,2026-01-24,North,R009,Service Plan Pro,Services,13,180.50,0,Cancelled
+ORD00201,2026-02-24,North,R013,Support Contract,Services,14,436.50,10,Completed
+ORD00202,2026-06-17,West,R012,Service Plan Basic,Services, 10 ,479.50,0,Completed
+ORD00203,2026-01-02,North,R009,Service Plan Basic,Services,10,276.50,5,Completed
+ORD00204,2026-10-24,West,R008,Service Plan Basic,Services,13,93.50,5,Pending
+ORD00205,2026-04-13,East,R003,Cable Bundle,Hardware,3,$346.50,15,Completed
+ORD00206,2026-04-26,West,R004,Gadget X,Electronics,15,190.50,0,Completed
+ORD00207,2026-01-12,South,R006,Service Plan Pro,Services,7,$15.50,5,Completed
+ORD00208,2026-03-05,South,R010,Gadget Y,Electronics,13,211.50,0,Pending
+ORD00209,2026-09-06,East,R015,Cable Bundle ,Hardware,4,188.50,0,Completed
+ORD00210,2026-02-19,North,R001,Sensor Kit,Electronics,18,330.50,20,Completed
+ORD00211,2026-07-17,South,R006,Component Z,Hardware,3,395.50,5,Pending
+ORD00212,2026-10-21,West,R012,Widget A,Hardware,2,306.50,0,Pending
+ORD00213,2026-03-24,East,R015,Support Contract,Services,9,65.50,5,Pending
+ORD00214,2026-09-09,East,R015,Cable Bundle,Hardware,2,273.50,5,Completed
+ORD00215,2026-02-26,East,R015,Service Plan Basic,Services,15,262.50,20,Pending
+ORD00216,2026-08-10,West,R016,Gadget Y,Electronics, 14 ,$84.50,20,Cancelled
+ORD00217,2026-01-03,West,R008,Component Z,Hardware,10,314.50,0,Completed
+ORD00218,2026-09-22,East,R015,Gadget X,Electronics,11,384.50,5,Cancelled
+ORD00219,2026-11-21,South,R002,Gadget X,Electronics,10,53.50,20,Completed
+ORD00220,2026-02-26,South,R014,Gadget Y,Electronics,13,262.50,5,Cancelled
+ORD00221,2026-03-21,North,R009,Support Contract,Services,3,73.50,10,Completed
+ORD00222,2026-11-19,West,R016,Cable Bundle,Hardware,15,132.50,0,Pending
+ORD00223,2026-02-21,West,R004,Support Contract,Services,15,389.50,5,Completed
+ORD00224,2026-01-07,West,R016,Support Contract,Services,5,270.50,10,Completed
+ORD00225,2026-05-10,North,R005,Widget B,Hardware,11,169.50,0,Completed
+ORD00226,2026-02-28,West,R016,Gadget Y,Electronics,16,244.50,20,Pending
+ORD00227,2026-02-01,West,R012,Sensor Kit ,Electronics,15,$359.50,0,Completed
+ORD00228,2026-08-09,West,R016,Gadget Y,Electronics,8,33.50,0,Completed
+ORD00229,2026-03-09,East,R007,Widget A,Hardware,11,238.50,0,Completed
+ORD00230,2026-03-11,West,R012,Service Plan Pro,Services,14,319.50,20,Completed
+ORD00231,2026-10-15,East,R007,Gadget X,Electronics,11,342.50,0,Completed
+ORD00232,2026-07-10,West,R008,Service Plan Basic,Services,9,101.50,5,Pending
+ORD00233,2026-01-23,South,R010,Support Contract,Services,2,183.50,10,Cancelled
+ORD00234,2026-07-23,South,R002,Cable Bundle,Hardware,1,81.50,15,Completed
+ORD00235,2026-03-04,East,R015,Component Z,Hardware,6,140.50,20,Pending
+ORD00236,2026-04-22,,R002,Component Z,Hardware,11,117.50,10,Cancelled
+ORD00237,2026-02-17,East,R011,Service Plan Pro,Services,4,236.50,0,Completed
+ORD00238,2026-11-18,South,R014,Support Contract,Services,6,453.50,5,Pending
+ORD00239,2026-09-06,North,R001,Sensor Kit,Electronics,4,378.50,15,Cancelled
+ORD00240,2026-09-06,North,R001,Widget A,Hardware,15,472.50,10,Pending
+ORD00241,2026-10-16,North,R009,Gadget Y,Electronics,20,19.50,20,Pending
+ORD00242,2026-05-15,East,R015,Support Contract,Services, 18 ,433.50,10,Completed
+ORD00243,2026-06-03,North,R001,Support Contract,Services,12,433.50,20,Completed
+ORD00244,2026-10-26,North,R009,Gadget Y,Electronics,14,$244.50,0,Completed
+ORD00245,2026-05-19,South,R006,Widget B,Hardware,19,22.50,0,Pending
+ORD00246,2026-08-19,South,R002,Sensor Kit,Electronics,9,123.50,0,Completed
+ORD00247,2026-03-01,South,R006,Service Plan Basic,Services,3,251.50,0,Cancelled
+ORD00248,2026-08-18,West,R008,Support Contract ,Services,18,482.50,5,Cancelled
+ORD00249,2026-04-12,West,R012,Widget B,Hardware,3,462.50,20,Completed
+ORD00250,2026-10-07,South,R002,Gadget X,Electronics,1,68.50,0,Cancelled
+ORD00251,2026-04-24,South,R006,Service Plan Pro,Services,5,92.50,20,Pending
+ORD00252,2026-09-09,North,R009,Sensor Kit,Electronics,5,242.50,10,Completed
+ORD00253,2026-06-02,West,R012,Service Plan Basic,Services,6,136.50,0,Completed
+ORD00254,2026-09-03,South,R014,Widget A,Hardware,20,35.50,0,Completed
+ORD00255,2026-06-16,South,R014,Support Contract ,Services, 11 ,76.50,0,Pending
+ORD00256,2026-04-09,West,R012,Widget A,Hardware,12,220.50,0,Pending
+ORD00257,2026-10-11,South,R002,Widget B,Hardware,5,32.50,5,Completed
+ORD00258,2026-09-10,West,R004,Gadget X,Electronics,3,$101.50,5,Cancelled
+ORD00259,2026-09-27,West,R004,Support Contract,Services, 11 ,143.50,15,Cancelled
+ORD00260,2026-01-25,West,R016,Support Contract,Services,16,405.50,10,Completed
+ORD00261,2026-08-18,South,R006,Gadget X,Electronics,13,449.50,10,Pending
+ORD00262,2026-11-25,East,R015,Sensor Kit ,Electronics,7,435.50,0,Pending
+ORD00263,2026-11-10,East,R007,Gadget X,Electronics,13,331.50,0,Completed
+ORD00264,2026-04-02,North,R005,Widget A,Hardware,20,182.50,0,Pending
+ORD00265,2026-11-03,East,R007,Cable Bundle,Hardware,3,127.50,15,Completed
+ORD00266,2026-08-06,East,R015,Support Contract,Services,4,263.50,0,Cancelled
+ORD00267,2026-06-27,South,R006,Service Plan Basic,Services,2,39.50,5,Pending
+ORD00268,2026-02-03,East,R007,Service Plan Pro,Services,14,275.50,15,Completed
+ORD00269,2026-07-14,East,R007,Component Z,Hardware,16,395.50,0,Cancelled
+ORD00270,2026-11-09,East,R015,Support Contract ,Services,2,102.50,0,Pending
+ORD00271,2026-03-04,West,R008,Sensor Kit,Electronics,17,168.50,5,Cancelled
+ORD00272,2026-01-21,East,R011,Component Z,Hardware,4,389.50,0,Completed
+ORD00273,2026-05-14,East,R015,Component Z,Hardware,7,401.50,10,Pending
+ORD00274,2026-10-22,North,R013,Service Plan Pro,Services, 7 ,$149.50,20,Pending
+ORD00275,2026-07-28,South,R006,Gadget X,Electronics,20,161.50,0,Cancelled
+ORD00276,2026-09-26,North,R009,Service Plan Basic,Services,3,426.50,0,Pending
+ORD00277,2026-07-21,North,R009,Widget A,Hardware,13,469.50,0,Pending
+ORD00278,2026-06-24,East,R011,Support Contract,Services,7,430.50,20,Completed
+ORD00279,2026-10-03,,R001,Service Plan Basic,Services,7,21.50,5,Cancelled
+ORD00280,2026-11-21,East,R015,Cable Bundle,Hardware, 4 ,76.50,5,Pending
+ORD00281,2026-08-27,North,R005,Support Contract,Services,13,404.50,0,Completed
+ORD00282,2026-06-09,East,R007,Widget B,Hardware,7,323.50,0,Cancelled
+ORD00283,2026-01-15,North,R001,Component Z,Hardware,19,$480.50,10,Completed
+ORD00284,2026-07-11,East,R011,Cable Bundle,Hardware,8,189.50,10,Cancelled
+ORD00285,2026-09-25,North,R005,Sensor Kit,Electronics,12,93.50,0,Pending
+ORD00286,2026-04-17,East,R011,Support Contract,Services,18,206.50,5,Cancelled
+ORD00287,2026-06-26,South,R002,Cable Bundle,Hardware,11,38.50,0,Pending
+ORD00288,2026-09-15,South,R002,Widget B,Hardware,16,468.50,5,Cancelled
+ORD00289,2026-02-25,South,R010,Gadget X ,Electronics,7,358.50,0,Completed
+ORD00290,2026-04-03,South,R014,Support Contract,Services,9,250.50,10,Pending
+ORD00291,2026-06-26,West,R008,Support Contract,Services,7,342.50,5,Completed
+ORD00292,2026-03-26,West,R012,Service Plan Basic,Services,16,102.50,15,Pending
+ORD00293,2026-10-25,South,R006,Widget B,Hardware,5,436.50,15,Cancelled
+ORD00294,2026-11-24,North,R005,Widget A,Hardware,14,167.50,15,Completed
+ORD00295,2026-03-01,North,R013,Support Contract,Services,3,85.50,0,Completed
+ORD00296,2026-08-14,,R003,Widget B,Hardware,2,275.50,0,Completed
+ORD00297,2026-05-24,South,R014,Gadget X ,Electronics,3,$192.50,0,Pending
+ORD00298,2026-05-25,West,R004,Gadget X,Electronics,7,148.50,15,Completed
+ORD00299,2026-08-16,South,R010,Service Plan Pro,Services,2,476.50,10,Pending
+ORD00300,2026-10-01,West,R012,Gadget X,Electronics, 11 ,78.50,0,Pending
+ORD00301,2026-05-06,East,R007,Gadget X,Electronics,18,385.50,20,Cancelled
+ORD00302,2026-11-22,South,R002,Widget B,Hardware, 6 ,408.50,0,Completed
+ORD00303,2026-11-18,North,R001,Sensor Kit ,Electronics,15,307.50,10,Completed
+ORD00304,2026-07-12,West,R004,Widget B,Hardware,8,412.50,20,Completed
+ORD00305,2026-08-28,West,R016,Support Contract,Services,20,344.50,0,Completed
+ORD00306,2026-04-15,North,R009,Cable Bundle,Hardware,8,102.50,10,Cancelled
+ORD00307,2026-06-05,North,R013,Gadget Y,Electronics,5,423.50,5,Pending
+ORD00308,2026-08-12,North,R009,Service Plan Basic,Services,6,317.50,20,Cancelled
+ORD00309,2026-03-28,West,R012,Component Z,Hardware,10,424.50,0,Completed
+ORD00310,2026-08-18,West,R004,Widget A,Hardware,3,54.50,10,Completed
+ORD00311,2026-11-05,West,R008,Widget A,Hardware,7,362.50,0,Pending
+ORD00312,2026-09-24,West,R004,Support Contract,Services,7,209.50,0,Completed
+ORD00313,2026-02-01,,R009,Sensor Kit ,Electronics,20,362.50,20,Cancelled
+ORD00314,2026-06-03,East,R015,Widget A,Hardware,15,$487.50,0,Completed
+ORD00315,2026-01-10,North,R001,Support Contract,Services, 16 ,199.50,5,Completed
+ORD00316,2026-02-24,South,R006,Gadget Y,Electronics,11,$362.50,10,Pending
+ORD00317,2026-02-05,East,R011,Gadget X,Electronics, 5 ,322.50,0,Cancelled
+ORD00318,2026-06-10,East,R003,Service Plan Pro,Services,3,162.50,0,Completed
+ORD00319,2026-02-17,East,R003,Gadget Y,Electronics,18,247.50,0,Pending
+ORD00320,2026-11-11,South,R002,Gadget X,Electronics,19,340.50,5,Completed
+ORD00321,2026-02-25,North,R009,Gadget Y,Electronics,7,346.50,10,Cancelled
+ORD00322,2026-03-16,East,R003,Gadget X,Electronics,19,144.50,15,Completed
+ORD00323,2026-04-10,North,R005,Service Plan Basic,Services, 9 ,431.50,0,Cancelled
+ORD00324,2026-05-12,East,R007,Service Plan Basic,Services,10,406.50,20,Completed
+ORD00325,2026-07-23,South,R014,Service Plan Pro,Services,8,94.50,0,Completed
+ORD00326,2026-11-04,East,R007,Gadget Y,Electronics,4,29.50,0,Completed
+ORD00327,2026-03-23,South,R002,Widget A,Hardware,9,470.50,20,Pending
+ORD00328,2026-04-13,West,R004,Sensor Kit,Electronics,10,434.50,0,Completed
+ORD00329,2026-11-06,North,R001,Gadget X,Electronics,2,475.50,0,Completed
+ORD00330,2026-04-18,East,R003,Sensor Kit,Electronics,2,336.50,0,Pending
+ORD00331,2026-09-15,North,R009,Widget B,Hardware, 6 ,162.50,0,Completed
+ORD00332,2026-04-07,East,R011,Service Plan Pro,Services,5,104.50,20,Completed
+ORD00333,2026-04-18,West,R012,Gadget Y,Electronics,11,249.50,15,Pending
+ORD00334,2026-10-18,North,R013,Support Contract,Services,4,$433.50,20,Cancelled
+ORD00335,2026-08-04,,R008,Support Contract,Services,16,255.50,0,Pending
+ORD00336,2026-02-11,East,R007,Gadget Y,Electronics,19,75.50,0,Cancelled
+ORD00337,2026-10-08,South,R010,Component Z,Hardware,19,389.50,15,Pending
+ORD00338,2026-11-24,North,R001,Cable Bundle,Hardware,11,373.50,0,Pending
+ORD00339,2026-08-12,East,R007,Widget B,Hardware,18,$161.50,5,Completed
+ORD00340,2026-06-28,North,R005,Gadget Y,Electronics,16,74.50,15,Completed
+ORD00341,2026-07-27,West,R008,Service Plan Pro,Services,14,64.50,15,Cancelled
+ORD00342,2026-08-11,West,R012,Cable Bundle,Hardware,12,92.50,15,Completed
+ORD00343,2026-05-25,East,R011,Gadget Y,Electronics,7,40.50,5,Completed
+ORD00344,2026-02-16,East,R007,Widget B,Hardware,11,393.50,0,Completed
+ORD00345,2026-07-22,West,R008,Service Plan Basic,Services,7,103.50,15,Pending
+ORD00346,2026-06-21,West,R008,Component Z,Hardware,15,413.50,0,Completed
+ORD00347,2026-06-21,South,R010,Cable Bundle,Hardware,9,441.50,0,Completed
+ORD00348,2026-07-15,North,R013,Widget A,Hardware,4,15.50,20,Completed
+ORD00349,2026-09-09,South,R002,Widget A,Hardware,4,283.50,0,Completed
+ORD00350,2026-06-13,West,R012,Component Z,Hardware,20,490.50,10,Completed
+ORD00351,2026-04-01,South,R010,Cable Bundle,Hardware,5,$359.50,20,Cancelled
+ORD00352,2026-07-18,North,R001,Widget A ,Hardware,18,43.50,20,Completed
+ORD00353,2026-01-18,South,R006,Gadget Y,Electronics,12,218.50,5,Pending
+ORD00354,2026-01-02,North,R013,Sensor Kit,Electronics, 14 ,447.50,0,Pending
+ORD00355,2026-02-17,West,R012,Widget A,Hardware,10,27.50,0,Cancelled
+ORD00356,2026-08-06,North,R005,Sensor Kit,Electronics,2,106.50,10,Completed
+ORD00357,2026-11-17,,R010,Cable Bundle,Hardware,18,222.50,0,Completed
+ORD00358,2026-05-12,North,R013,Widget B,Hardware,5,331.50,5,Completed
+ORD00359,2026-11-10,West,R008,Sensor Kit,Electronics,10,325.50,20,Completed
+ORD00360,2026-10-09,North,R005,Service Plan Pro,Services, 9 ,156.50,15,Cancelled
+ORD00361,2026-02-05,North,R001,Service Plan Pro,Services, 11 ,257.50,0,Completed
+ORD00362,2026-04-04,North,R001,Service Plan Pro,Services,8,307.50,0,Pending
+ORD00363,2026-08-22,South,R006,Cable Bundle,Hardware,3,439.50,15,Cancelled
+ORD00364,2026-09-22,West,R012,Sensor Kit,Electronics,13,340.50,0,Pending
+ORD00365,2026-01-15,West,R012,Service Plan Pro,Services,5,151.50,10,Completed
+ORD00366,2026-08-23,West,R004,Gadget X,Electronics,10,280.50,10,Completed
+ORD00367,2026-05-28,West,R012,Support Contract,Services,13,191.50,0,Completed
+ORD00368,2026-07-03,East,R015,Gadget Y,Electronics,19,111.50,0,Completed
+ORD00369,2026-01-25,West,R008,Support Contract,Services,8,273.50,20,Completed
+ORD00370,2026-01-22,South,R014,Widget A,Hardware,1,$80.50,0,Pending
+ORD00371,2026-08-06,East,R003,Cable Bundle,Hardware,5,268.50,0,Completed
+ORD00372,2026-01-02,West,R012,Service Plan Basic,Services,4,85.50,5,Completed
+ORD00373,2026-09-28,West,R004,Sensor Kit,Electronics,4,222.50,0,Completed
+ORD00374,2026-04-25,North,R005,Gadget Y,Electronics,17,214.50,0,Completed
+ORD00375,2026-07-19,South,R010,Cable Bundle,Hardware,15,$112.50,20,Completed
+ORD00376,2026-01-21,East,R007,Gadget Y,Electronics,19,316.50,0,Pending
+ORD00377,2026-02-05,South,R010,Gadget X,Electronics,15,423.50,0,Completed
+ORD00378,2026-05-15,South,R002,Sensor Kit,Electronics, 6 ,401.50,15,Completed
+ORD00379,2026-05-27,East,R015,Widget A ,Hardware,11,360.50,10,Pending
+ORD00380,2026-02-09,South,R010,Service Plan Pro,Services,1,352.50,10,Completed
+ORD00340,2026-06-28,North,R005,Gadget Y,Electronics,16,74.50,15,Completed
+ORD00165,2026-10-25,North,R013,Support Contract,Services,15,15.50,15,Completed
+ORD00316,2026-02-24,South,R006,Gadget Y,Electronics,11,$362.50,10,Pending
+ORD00084,2026-01-18,North,R013,Sensor Kit,Electronics,19,45.50,20,Cancelled
+ORD00168,2026-03-03,West,R012,Service Plan Pro,Services,20,$86.50,10,Pending
+ORD00214,2026-09-09,East,R015,Cable Bundle,Hardware,2,273.50,5,Completed
+ORD00344,2026-02-16,East,R007,Widget B,Hardware,11,393.50,0,Completed
+ORD00127,2026-02-01,East,R007,Sensor Kit,Electronics,15,112.50,0,Completed
+ORD00284,2026-07-11,East,R011,Cable Bundle,Hardware,8,189.50,10,Cancelled
+ORD00099,2026-03-17,West,R012,Service Plan Pro,Services,11,$389.50,10,Completed
+ORD00260,2026-01-25,West,R016,Support Contract,Services,16,405.50,10,Completed
+ORD00055,2026-08-15,,R003,Service Plan Pro,Services,9,129.50,15,Pending
+ORD00010,2026-01-25,West,R004,Support Contract,Services,3,54.50,0,Cancelled
+ORD00045,2026-08-07,South,R010,Gadget Y,Electronics, 14 ,79.50,5,Completed
+ORD00182,2026-09-10,East,R007,Cable Bundle,Hardware,12,410.50,0,Pending
+ORD00343,2026-05-25,East,R011,Gadget Y,Electronics,7,40.50,5,Completed
+ORD00241,2026-10-16,North,R009,Gadget Y,Electronics,20,19.50,20,Pending
+ORD00101,2026-08-04,West,R004,Component Z,Hardware,17,437.50,0,Completed
+ORD00170,2026-09-08,North,R005,Gadget X,Electronics, 17 ,118.50,5,Cancelled
+ORD00025,2026-09-04,North,R013,Gadget X,Electronics, 5 ,164.50,10,Cancelled

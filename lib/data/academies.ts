@@ -465,6 +465,7 @@ const dataAcademy: Academy = {
         { slug: "mis-overview", name: "MIS & Data Analytics — Start Here", icon: "🧭", description: "Orientation for this bridge path — how Excel, SQL, NumPy, Pandas, and Power BI fit together as one stack, and why an MIS-background learner would take this route instead of the standalone technologies", level: "Beginner", tags: ["MIS", "Bridge Path", "Orientation"] },
         { slug: "python-mis", name: "Python for MIS Professionals", icon: "🐍", description: "Python and SQL taught by mapping directly onto Excel intuition — VLOOKUP/XLOOKUP to pandas merge, pivot tables to groupby, for an Excel-fluent learner transitioning to code", level: "Intermediate", tags: ["MIS", "Python", "Excel-to-Python"] },
         { slug: "python-mis-advanced", name: "Python for MIS Professionals — Advanced", icon: "🚀", description: "Automation workflows for MIS professionals — scheduled reporting scripts, SQLAlchemy, Plotly dashboards, and a full Windows Task Scheduler automation pipeline", level: "Advanced", tags: ["MIS", "Automation", "SQLAlchemy"] },
+        { slug: "mis-executive", name: "Senior MIS Executive", icon: "🧮", description: "Interview-focused MIS track — Excel formulas, SQL, Power BI, reconciliation, and a downloadable practice dataset with real data-quality issues, built around the Senior MIS Executive interview bank", level: "Advanced", tags: ["MIS", "Excel", "SQL", "Interview Prep"] },
       ],
     },
   ],
