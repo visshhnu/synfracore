@@ -190,11 +190,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: Referral says 'S/P right total knee replacement 2 weeks ago, now receiving skilled nursing for wound care and PT for gait training.' No other active problems are documented as being treated. What's the primary diagnosis, and why?",
     type: "scenario",
+    code: "M1021: Z47.1 Aftercare following joint replacement surgery",
     answer:
-      "The primary diagnosis here is aftercare following joint replacement surgery, coded with an aftercare Z code for orthopedic aftercare following joint replacement, not a surgical-wound injury code and not the original joint condition that led to the replacement. The reasoning: the patient isn't being treated for an acute injury with a 7th-character episode-of-care code, and the original arthritis or joint disease that led to the replacement is now resolved by the surgery itself, so it's no longer the active focus of care. What's driving both the skilled nursing wound care and the PT gait training is recovery from the surgical procedure itself, which is exactly what an aftercare Z code for joint-replacement aftercare is built to capture, with the wound care and gait training as secondary or supporting codes reflecting the real skilled services being delivered.",
+      "The primary diagnosis here is aftercare following joint replacement surgery (Z47.1, per Guideline I.C.21.c.7 on aftercare — used when initial treatment of a condition has been performed and the patient needs continued care during the healing or recovery phase), not a surgical-wound injury code and not the original joint condition that led to the replacement. The reasoning: the patient isn't being treated for an acute injury with a 7th-character episode-of-care code, and the original arthritis or joint disease that led to the replacement is now resolved by the surgery itself, so it's no longer the active focus of care. What's driving both the skilled nursing wound care and the PT gait training is recovery from the surgical procedure itself, which is exactly what Z47.1 is built to capture, with the wound care and gait training as secondary or supporting codes reflecting the real skilled services being delivered.",
     lookFor: [
-      "correctly identifies aftercare following joint replacement, not an injury or the original joint diagnosis, as primary",
-      "explains why the original joint condition no longer applies once the replacement is done",
+      "correctly identifies Z47.1 (aftercare following joint replacement), not an injury or the original joint diagnosis, as primary",
+      "cites Guideline I.C.21.c.7 and explains why the original joint condition no longer applies once the replacement is done",
       "connects the choice to what's driving the skilled services documented in the referral",
     ],
     redFlags: [
@@ -268,15 +269,16 @@ export const questions: InterviewQuestion[] = [
       "Chart excerpt: 68-year-old referred after a CVA with residual left-sided weakness, now receiving PT and OT for the weakness and speech therapy for expressive aphasia. No other active diagnoses documented. What's the sequencing here?",
     type: "scenario",
     answer:
-      "The CVA itself, once the acute event has passed, is typically coded as a personal history of cerebral infarction, since the stroke itself is no longer the active condition — what's being treated now are its residual effects. The primary diagnosis should be the residual condition that's the strongest driver of this episode's plan of care, commonly hemiplegia/hemiparesis affecting the left side given the heaviest service volume described, with the aphasia coded as an additional diagnosis reflecting the other residual deficit being actively treated by speech therapy. The history-of-CVA code supports the clinical narrative and is typically listed as a secondary code, not primary, since under the guidelines it's the current residual condition — not the resolved acute event — that should be sequenced as what's driving today's skilled services.",
+      "The CVA itself is no longer the active condition — what's being treated is its residual effects, and the sequela codes for those residual effects (hemiplegia/hemiparesis, aphasia, each identified as 'following cerebral infarction') already carry that history relationship themselves. A separate personal-history-of-CVA code isn't added alongside them here: the personal-history code for cerebral infarction means a prior infarction without residual deficits, and this patient clearly has residual deficits, so that code would be the wrong one to reach for — it would misstate that nothing residual remains. The primary diagnosis should be the residual deficit driving the heaviest service volume, typically the hemiplegia/hemiparesis given PT and OT's involvement, with aphasia coded as an additional diagnosis for the speech therapy. One real documentation gap: the hemiplegia/hemiparesis code needs the affected side AND whether that side is the patient's dominant or non-dominant side — the chart gives the side (left) but not dominance, and 'unspecified side' isn't the right fallback when the side is already known, so this is a case for a documentation query to the physician about hand dominance rather than defaulting to a code that would understate what's already documented.",
+    code: "M1023: I69.320 Aphasia following cerebral infarction\n(Primary hemiplegia/hemiparesis code withheld — needs a query confirming hand dominance before it can be assigned; see answer.)",
     lookFor: [
-      "correctly moves the CVA itself to a personal-history code once the acute event has resolved",
-      "sequences the residual deficit (hemiplegia/hemiparesis) as primary, driven by what the plan of care is organized around",
-      "codes the aphasia as an additional diagnosis, not folded into or dropped in favor of the motor deficit",
+      "doesn't add a separate history-of-CVA code, since the patient has residual deficits that code excludes",
+      "sequences the residual deficit driving the heaviest service volume as primary, aphasia as an additional diagnosis",
+      "flags the real documentation gap (dominance not specified) and recommends a query rather than defaulting to 'unspecified side'",
     ],
     redFlags: [
-      "codes the acute CVA itself as primary instead of the history-of code plus the residual condition",
-      "drops the aphasia entirely because the motor weakness got more narrative attention in the referral",
+      "adds a personal-history-of-cerebral-infarction code alongside the residual-deficit codes without noticing it excludes residual deficits",
+      "codes 'unspecified side' when the chart already documents which side, just not dominance",
     ],
     lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
   },
@@ -339,11 +341,11 @@ export const questions: InterviewQuestion[] = [
     question:
       "The referral says 'probable UTI, awaiting culture results.' Can you code the UTI as a confirmed diagnosis?",
     answer:
-      "No. The uncertain-diagnosis rule for outpatient and home health settings — unlike the inpatient rule, which allows coding 'probable' or 'suspected' conditions as if confirmed — says a diagnosis described as probable, suspected, likely, questionable, or still being ruled out should not be coded as though it were confirmed. Instead, the coder should report the documented signs and symptoms that prompted the workup, such as the specific urinary symptoms described in the chart, until a confirmed diagnosis is documented. This rule exists because home health and outpatient care don't have the same continuous diagnostic workup an inpatient stay does, so coding a guess as fact risks a diagnosis on the record that a later culture result never confirms.",
+      "No. The ICD-10-CM Guidelines' allowance to code a 'probable' or 'suspected' condition as if confirmed (Section II.H) explicitly names and restricts itself to inpatient admissions at short-term, acute, long-term care, and psychiatric hospitals — home health isn't on that list, so that inpatient allowance doesn't extend here. Home health instead follows the stricter convention: a diagnosis described as probable, suspected, likely, questionable, or still being ruled out isn't coded as though it were confirmed. Instead, the coder reports the documented signs and symptoms that prompted the workup, such as the specific urinary symptoms described in the chart, until a confirmed diagnosis is documented. (The Guidelines' own outpatient uncertain-diagnosis text, Section IV.H, is written for hospital-based outpatient services and provider office visits and doesn't name home health either — which specific guidance governs home health's own practice here is worth checking against a current CMS home health coding resource rather than assumed from this alone.)",
     lookFor: [
-      "states the outpatient/home-health rule explicitly forbids coding uncertain diagnoses as confirmed",
-      "contrasts this correctly with the different inpatient rule, without confusing the two",
-      "names the correct fallback: code the documented signs/symptoms instead",
+      "correctly cites Section II.H's inpatient-only restriction, by name, as why the allowance doesn't apply to home health",
+      "states home health follows the stricter convention — doesn't code an uncertain diagnosis as confirmed",
+      "names the correct fallback (code the documented signs/symptoms) and is honest that the exact home-health-specific source is worth double-checking",
     ],
     lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
   },
@@ -422,11 +424,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "A chart documents 'shortness of breath, cause not yet determined' alongside a long-standing history of COPD. Do you code the symptom, the COPD, or both?",
     type: "scenario",
+    code: "M1021: R06.02 Shortness of breath\nM1023: J44.9 Chronic obstructive pulmonary disease, unspecified",
     answer:
-      "If the documentation explicitly says the cause of this specific shortness of breath hasn't yet been determined, the symptom should be coded on its own terms rather than automatically attributed to the known COPD history, since the physician is signaling real uncertainty about what's driving this particular episode, not confirming it's the usual COPD picture. The COPD itself can still be coded separately as a secondary diagnosis reflecting the patient's genuine, ongoing chronic condition and comorbidity burden, since that history is real and relevant to the plan of care regardless of what's causing today's symptom. What a coder shouldn't do is assume the shortness of breath is just COPD acting up and skip the symptom code entirely, since that would contradict what the physician wrote.",
+      "If the documentation explicitly says the cause of this specific shortness of breath hasn't yet been determined, the symptom should be coded on its own terms (R06.02) rather than automatically attributed to the known COPD history, since the physician is signaling real uncertainty about what's driving this particular episode, not confirming it's the usual COPD picture. The COPD itself (J44.9, unspecified, since no acute exacerbation is documented) can still be coded separately as a secondary diagnosis reflecting the patient's genuine, ongoing chronic condition and comorbidity burden, since that history is real and relevant to the plan of care regardless of what's causing today's symptom. What a coder shouldn't do is assume the shortness of breath is just COPD acting up and skip the symptom code entirely, since that would contradict what the physician wrote.",
     lookFor: [
-      "codes the symptom on its own terms rather than assuming it's explained by the known COPD",
-      "still captures COPD separately as a real, relevant comorbidity",
+      "codes the symptom (R06.02) on its own terms rather than assuming it's explained by the known COPD",
+      "still captures COPD (J44.9) separately as a real, relevant comorbidity",
       "doesn't silently override the physician's documented uncertainty about this episode's cause",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "fundamentals" },
@@ -504,11 +507,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: Patient admitted to home health for dressing changes 10 days after a planned surgical excision of a benign skin lesion, incision healing normally, no complications. What's the correct primary code?",
     type: "scenario",
+    code: "M1021: Z48.01 Encounter for change or removal of surgical wound dressing",
     answer:
-      "This is aftercare following surgery, not an injury, so it belongs in the Z48 aftercare range rather than any injury code with a 7th character — surgical aftercare for an uncomplicated, planned procedure with routine dressing changes fits an encounter-for-change-or-removal-of-dressing code, reflecting exactly what's being done. The original benign lesion itself is resolved by the excision and generally wouldn't be coded as an active diagnosis anymore unless pathology findings or a related history code are explicitly relevant to document. The key distinction driving the whole choice is that this was a planned surgical procedure with no complication documented, not trauma, which is what rules the injury-code pathway out entirely.",
+      "This is aftercare following surgery, not an injury, so it belongs in the Z48 aftercare range rather than any injury code with a 7th character — surgical aftercare for an uncomplicated, planned procedure with routine dressing changes fits Z48.01, reflecting exactly what's being done (not Z48.00, which is for a nonsurgical wound). The original benign lesion itself is resolved by the excision and generally wouldn't be coded as an active diagnosis anymore unless pathology findings or a related history code are explicitly relevant to document. The key distinction driving the whole choice is that this was a planned surgical procedure with no complication documented, not trauma, which is what rules the injury-code pathway out entirely.",
     lookFor: [
-      "correctly identifies this as surgical aftercare (Z48 range), not an injury code",
-      "picks the dressing-change aftercare code explicitly, matching what's being done",
+      "correctly identifies Z48.01 (surgical, not Z48.00 nonsurgical), not an injury code",
+      "picks the surgical dressing-change aftercare code explicitly, matching what's being done",
       "states the reasoning clearly: planned procedure, no complication, rules out the injury pathway",
     ],
     redFlags: [
@@ -525,11 +529,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "A surgical wound shows signs of dehiscence (the incision has partially reopened) during a home health visit. How does this change the coding from a routine postoperative aftercare picture?",
     type: "scenario",
+    code: "M1021: T81.31XA Disruption of external operation (surgical) wound, not elsewhere classified, initial encounter",
     answer:
-      "Dehiscence is a genuine surgical complication, not routine healing, so the coding shifts away from a plain aftercare Z code toward a complication code explicitly identifying disruption of the surgical wound, with the correct 7th character marking this as an initial encounter for the complication itself even though the original surgery happened earlier — the complication is a new problem being newly treated, which resets which 7th character applies to it. The underlying reason for the original surgery can still be referenced as relevant history, but it's the dehiscence itself, as an active complication now requiring skilled wound management, that should drive the primary diagnosis for this period of care, since that's what's generating the current service intensity.",
+      "Dehiscence is a genuine surgical complication, not routine healing, so the coding shifts away from a plain aftercare Z code toward T81.31XA, with the 7th character A marking this as an initial encounter for the complication itself even though the original surgery happened earlier — the complication is a new problem being newly treated, which resets which 7th character applies to it. The underlying reason for the original surgery can still be referenced as relevant history, but it's the dehiscence itself, as an active complication now requiring skilled wound management, that should drive the primary diagnosis for this period of care, since that's what's generating the current service intensity.",
     lookFor: [
-      "recognizes dehiscence as a genuine complication, not routine healing, requiring a complication code",
-      "correctly resets the 7th character to initial encounter for the newly identified complication",
+      "recognizes dehiscence as a genuine complication, not routine healing, requiring T81.31XA",
+      "correctly resets the 7th character to A (initial encounter) for the newly identified complication",
       "sequences the complication, not the original surgical reason, as what's driving the current primary diagnosis",
     ],
     followUp:
@@ -610,12 +615,13 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: 'Hypertension, heart failure, and stage 3a CKD, all long-standing and currently stable on medication management.' Home health is providing medication management and vitals monitoring. What's the coding approach?",
     type: "scenario",
+    code: "M1021: I13.0 Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease\nM1023a: I50.9 Heart failure, unspecified\nM1023b: N18.31 Chronic kidney disease, stage 3a",
     answer:
-      "This is the three-way combination, so the correct approach is the combination code for hypertensive heart and chronic kidney disease rather than separately coding hypertension, heart disease, and CKD as three unrelated conditions, since all three are documented together and the presumption applies. The heart failure type and acuity still need their own additional code, since the combination code itself doesn't carry that level of detail, and the CKD stage — here stage 3a — needs its own separate staging code too, explicitly the subcategory for stage 3a. 'Stable on medication management' doesn't change any of this; a chronic condition being well-controlled is still an active diagnosis being actively managed by the skilled service being delivered, not a resolved condition that drops off the list.",
+      "This is the three-way combination (Guideline I.C.9.a.3), so the correct approach is I13.0 rather than separately coding hypertension, heart disease, and CKD as three unrelated conditions, since all three are documented together and the presumption applies. The heart failure type and acuity still need their own additional code — here I50.9, since the chart doesn't document systolic/diastolic or acute/chronic — because the combination code itself doesn't carry that level of detail, and the CKD stage needs its own separate staging code too, N18.31 for stage 3a. 'Stable on medication management' doesn't change any of this; a chronic condition being well-controlled is still an active diagnosis being actively managed by the skilled service being delivered, not a resolved condition that drops off the list.",
     lookFor: [
-      "correctly uses the three-way hypertensive heart and CKD combination code, not three separate codes",
-      "adds the heart failure type/acuity as its own additional code",
-      "adds the specific CKD stage code (3a) and doesn't treat 'stable' as meaning 'not actively managed'",
+      "correctly uses I13.0, the three-way hypertensive heart and CKD combination code, not three separate codes",
+      "adds I50.9 (or more specific if documented) as the heart failure type/acuity code",
+      "adds N18.31 for stage 3a and doesn't treat 'stable' as meaning 'not actively managed'",
     ],
     redFlags: [
       "codes hypertension, heart disease, and CKD as three unrelated, unlinked codes",
@@ -713,12 +719,13 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: 68-year-old with type 2 diabetes, home health ordered for a non-healing diabetic foot ulcer on the right heel, documented as a full-thickness skin ulcer with exposed subcutaneous fat, no bone involvement. What's the coding approach?",
     type: "scenario",
+    code: "M1021: E11.621 Type 2 diabetes mellitus with foot ulcer\nM1023: L97.412 Non-pressure chronic ulcer of right heel and midfoot with fat layer exposed",
     answer:
-      "This needs the combination code for type 2 diabetes with a foot ulcer, plus a separate code identifying the specific ulcer site and depth — right heel, with the severity described matching full-thickness skin loss down to subcutaneous fat but not bone, which maps to a specific depth stage in the pressure/skin ulcer or non-pressure chronic ulcer coding structure depending on the ulcer's documented etiology. Laterality matters here and has to be captured precisely — right versus left heel is not interchangeable information, and a code that doesn't specify laterality when the chart clearly documents it is a specificity gap. The diabetes combination code should be sequenced first since it establishes why this is a diabetic ulcer requiring the attention a routine wound wouldn't, with the specific ulcer-site code as the companion code completing the picture.",
+      "This needs E11.621 (type 2 diabetes with foot ulcer), plus L97.412 identifying the specific ulcer site, laterality, and depth — right heel and midfoot, with 'fat layer exposed' matching the full-thickness skin loss down to subcutaneous fat described, without bone involvement. Laterality matters here and has to be captured precisely — right versus left heel is not interchangeable information, and a code that doesn't specify laterality when the chart clearly documents it is a specificity gap. E11.621 is sequenced first since it establishes why this is a diabetic ulcer requiring the attention a routine wound wouldn't, with L97.412 as the companion code completing the picture.",
     lookFor: [
-      "uses the diabetes-with-foot-ulcer combination code plus a separate site/depth-specific ulcer code",
+      "uses E11.621 (diabetes with foot ulcer) plus L97.412 (right heel/midfoot, fat layer exposed)",
       "correctly captures laterality (right heel) rather than leaving it unspecified",
-      "sequences the diabetes combination code first, with the ulcer-site code completing the picture",
+      "sequences E11.621 first, with L97.412 completing the picture",
     ],
     redFlags: [
       "codes a generic foot ulcer code with no laterality when the chart clearly documents a side",
@@ -816,11 +823,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: 'CKD, last known eGFR corresponds to stage 4, nephrology following, not yet on dialysis.' How do you code the CKD stage, and what would change if dialysis were already underway?",
     type: "scenario",
+    code: "M1021: N18.4 Chronic kidney disease, stage 4 (severe)\nIf on dialysis instead, M1021 would be: N18.6 End stage renal disease",
     answer:
-      "Stage 4 CKD gets its own specific stage code, and since the chart ties the stage to a real eGFR-based clinical finding rather than a vague descriptor, that specific stage code is exactly what's supported here — not a general unspecified CKD code. If the patient were already on dialysis, this would typically shift toward the end-stage renal disease code instead of a numbered stage, since ESRD explicitly reflects dialysis dependence rather than a numeric stage along the CKD progression, and an additional code identifying the type of dialysis (and its own aftercare or complication codes, if relevant) would usually be needed alongside it. Getting this transition right matters because ESRD and stage 4 CKD represent meaningfully different clinical pictures and billing contexts, not just two points on the same continuous scale.",
+      "Stage 4 CKD gets its own specific stage code, N18.4, and since the chart ties the stage to a real eGFR-based clinical finding rather than a vague descriptor, that specific stage code is exactly what's supported here — not a general unspecified CKD code. If the patient were already on dialysis, this would typically shift toward N18.6 (end stage renal disease) instead of a numbered stage, since ESRD explicitly reflects dialysis dependence rather than a numeric stage along the CKD progression, and an additional code identifying the type of dialysis (and its own aftercare or complication codes, if relevant) would usually be needed alongside it. Getting this transition right matters because ESRD and stage 4 CKD represent meaningfully different clinical pictures and billing contexts, not just two points on the same continuous scale.",
     lookFor: [
-      "correctly codes stage 4 using the specific stage code, tied to the documented clinical finding",
-      "correctly identifies the shift to an ESRD code once dialysis is underway, not just a higher numbered stage",
+      "correctly codes stage 4 using N18.4, tied to the documented clinical finding",
+      "correctly identifies the shift to N18.6 once dialysis is underway, not just a higher numbered stage",
       "explains why ESRD and CKD stage 4 are meaningfully different, not just points on a continuum",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "intermediate" },
@@ -913,18 +921,19 @@ export const questions: InterviewQuestion[] = [
     topic: "wounds-ulcers",
     level: "mid",
     question:
-      "Chart excerpt: 'Stage 3 pressure ulcer, right heel, present on admission, unchanged in size but now with evidence of granulation tissue at the wound base.' How do you think about staging here, and does 'granulation tissue' change anything?",
+      "Chart excerpt: 'Stage 3 pressure ulcer, right heel, present at start of care, unchanged in size but now with evidence of granulation tissue at the wound base.' How do you think about staging here, and does 'granulation tissue' change anything?",
     type: "scenario",
+    code: "M1021: L89.613 Pressure ulcer of right heel, stage 3",
     answer:
-      "Granulation tissue appearing at the wound base is a sign the wound is actively healing, but under the pressure ulcer staging convention, a healing pressure ulcer is still staged based on the deepest level of tissue damage it has ever reached, not reverse-staged downward as it improves — so this stays coded as a stage 3 ulcer rather than being recoded to a shallower stage just because granulation tissue is now present. The right heel location and laterality need to be captured explicitly, and 'present on admission' is itself clinically meaningful documentation worth preserving in the record even though it doesn't change the ICD-10-CM code itself. The key teaching point is that staging reflects the deepest damage documented for that wound's history, not its current trajectory of improvement.",
+      "Per Guideline I.C.12.a.5 (healing pressure ulcers), a pressure ulcer described as healing is assigned the stage code that matches the documentation in the record right now, not frozen at whatever the deepest stage ever documented was — if the clinician's current note still calls this a stage 3 ulcer, that's the code, and if a later note described it as stage 2, the code would follow that current documentation instead. Granulation tissue is a sign of healing worth noting clinically, but it isn't itself a stage designation, so it doesn't change the code on its own; what drives the code is whatever stage the clinician documents at this encounter. 'Present at start of care' is a home health documentation note, not a POA indicator — POA indicators are an inpatient hospital reporting concept (Appendix I of the Guidelines, scoped to inpatient claims) and don't apply to home health at all. The coder also isn't the one staging the wound: per Section I.B.14, pressure ulcer stage is an exception a non-physician clinician (commonly a nurse) can document, but the coder assigns the code from that documented stage — the coder doesn't independently assess or re-stage the wound from a description of its appearance.",
     lookFor: [
-      "correctly states pressure ulcers are staged by deepest damage reached, not reverse-staged as they heal",
-      "keeps the stage 3 code despite the improvement, with site and laterality specified",
-      "explains why 'present on admission' is clinically relevant even though it doesn't change the code",
+      "correctly states stage follows current documentation, not the deepest-ever-reached stage (cites I.C.12.a.5)",
+      "explains granulation tissue is a healing sign, not a stage designation, so it doesn't independently change the code",
+      "clarifies POA is an inpatient-only concept (not home health) and the coder codes from documented stage rather than self-staging (cites I.B.14)",
     ],
     redFlags: [
-      "reduces the stage because granulation tissue suggests the wound is improving",
-      "drops laterality even though the chart clearly documents a specific side",
+      "claims the stage is permanently frozen at the deepest level ever documented, regardless of current documentation",
+      "treats 'present at start of care' as a POA indicator or implies POA applies to home health",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "intermediate" },
   },
@@ -953,10 +962,11 @@ export const questions: InterviewQuestion[] = [
     question:
       "A patient has two separate pressure ulcers at different stages on the same side of the body. How many codes does this need, and why can't you combine them?",
     type: "scenario",
+    code: "M1021: L89.213 Pressure ulcer of right hip, stage 3\nM1023: L89.612 Pressure ulcer of right heel, stage 2",
     answer:
-      "Each distinct pressure ulcer gets its own code reflecting its own specific site and stage — two ulcers at different sites, even on the same side of the body, are two separate clinical problems with potentially different healing trajectories, risk factors, and required interventions, so collapsing them into a single code or reporting only the more severe one would lose real information the care team and any later reviewer needs. There's no single combined code built for 'multiple pressure ulcers of varying stages' that substitutes for coding each one individually; the structure of the code set assumes each distinct wound is tracked on its own terms, site by site and stage by stage, which also matters for accurately reflecting the total skilled wound care burden this patient requires.",
+      "Each distinct pressure ulcer gets its own code reflecting its own specific site and stage — a right hip stage 3 ulcer and a right heel stage 2 ulcer, for example, are two separate clinical problems with potentially different healing trajectories, risk factors, and required interventions, so collapsing them into a single code or reporting only the more severe one would lose real information the care team and any later reviewer needs. There's no single combined code built for 'multiple pressure ulcers of varying stages' that substitutes for coding each one individually; the structure of the code set assumes each distinct wound is tracked on its own terms, site by site and stage by stage, which also matters for accurately reflecting the total skilled wound care burden this patient requires.",
     lookFor: [
-      "states each distinct ulcer needs its own site- and stage-specific code",
+      "states each distinct ulcer needs its own site- and stage-specific code (e.g. L89.213 and L89.612)",
       "explains why collapsing them loses real clinical information (different sites, trajectories, interventions)",
       "correctly states there's no combined multi-ulcer code that substitutes for coding each one",
     ],
@@ -1002,11 +1012,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "A surgical wound shows signs of infection during a home health episode. How does this interact with the aftercare-vs-complication distinction covered earlier, and what sequencing does it produce?",
     type: "scenario",
+    code: "M1021: T81.40XA Infection following a procedure, unspecified, initial encounter",
     answer:
-      "A documented surgical site infection is a genuine complication, not routine postoperative aftercare, so the same principle that applies to dehiscence applies here — this moves out of the plain aftercare Z code range and into a specific infection-following-a-procedure complication code, with a 7th character marking it as a new initial encounter for the complication itself, since it's a newly identified problem being newly treated regardless of how long ago the original surgery happened. The infection, as the active complication driving the intensified wound care and any additional interventions like antibiotic management, should be sequenced as the primary diagnosis for this period, with the original reason for surgery available as relevant history but not what's driving today's service intensity.",
+      "A documented surgical site infection is a genuine complication, not routine postoperative aftercare, so the same principle that applies to dehiscence applies here — this moves out of the plain aftercare Z code range and into T81.40XA, with the 7th character A marking it as a new initial encounter for the complication itself, since it's a newly identified problem being newly treated regardless of how long ago the original surgery happened. If a specific organism or infection site is documented, a more specific code than T81.40XA (the unspecified form) would be used instead, following the same 'use the most specific code the documentation supports' principle covered elsewhere. The infection, as the active complication driving the intensified wound care and any additional interventions like antibiotic management, should be sequenced as the primary diagnosis for this period, with the original reason for surgery available as relevant history but not what's driving today's service intensity.",
     lookFor: [
       "correctly identifies the infection as a genuine complication, not routine aftercare",
-      "uses the infection-following-procedure complication code with the reset 7th character",
+      "uses T81.40XA with the reset 7th character, and notes a more specific code would apply if the organism/site is documented",
       "sequences the infection as primary, consistent with the dehiscence case's reasoning",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "advanced" },
@@ -1053,12 +1064,13 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: Patient had a planned colostomy placement for an unrelated bowel condition, now receiving home health for ostomy care education and site management, no complications noted. What's the coding approach, and what would change if the stoma site showed irritation?",
     type: "scenario",
+    code: "M1021: Z43.3 Encounter for attention to colostomy\nIf stoma irritation were documented instead: K94.09 Other complications of colostomy",
     answer:
-      "The uncomplicated picture is coded with the aftercare code for attention to an artificial opening, explicitly the colostomy-attention aftercare code, reflecting routine ostomy site management and education rather than a complication. The original bowel condition that led to the colostomy can still be relevant history, coded as a secondary diagnosis if it remains clinically active, but the aftercare code for stoma care is what's driving today's skilled visits. If the stoma site showed genuine irritation or breakdown, this would shift toward a specific complication code reflecting that colostomy complication, since irritation serious enough to require clinical management is no longer routine aftercare — the same aftercare-versus-complication logic that applies to surgical wounds applies here too.",
+      "The uncomplicated picture is coded with Z43.3 (encounter for attention to colostomy — note this is a 'Z43' attention-to-artificial-opening code, not a 'Z48' aftercare-following-surgery code; the two categories are easy to conflate but are not the same), reflecting routine ostomy site management and education rather than a complication. The original bowel condition that led to the colostomy can still be relevant history, coded as a secondary diagnosis if it remains clinically active, but Z43.3 is what's driving today's skilled visits. If the stoma site showed genuine irritation or breakdown, this would shift toward K94.09 (other complications of colostomy), since irritation serious enough to require clinical management is no longer routine aftercare — the same aftercare-versus-complication logic that applies to surgical wounds applies here too.",
     lookFor: [
-      "correctly uses the ostomy-attention aftercare code for the uncomplicated picture",
+      "correctly uses Z43.3, not a Z48 aftercare code, for the uncomplicated picture",
       "keeps the original bowel condition as relevant secondary history if still clinically active, not primary",
-      "correctly shifts to a complication code if genuine stoma irritation/breakdown is documented",
+      "correctly shifts to K94.09 if genuine stoma irritation/breakdown is documented",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "intermediate" },
   },
@@ -1070,6 +1082,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "A patient is receiving home health for aftercare following a planned chemotherapy course for a diagnosed malignancy, with the malignancy itself still active and being treated. Is the aftercare code or the malignancy code primary?",
     type: "scenario",
+    code: "No final code assignable from this excerpt — the specific malignancy site and type aren't given, and a real chart would need that detail before any code (active neoplasm vs. aftercare Z code) could be assigned.",
     answer:
       "When the malignancy itself is still active and the current encounter's purpose is management of the active cancer or its treatment-related effects — rather than a completed course of treatment being recovered from — the active neoplasm code is generally what drives primary sequencing, not an aftercare code, since the aftercare Z codes for completed treatment are explicitly meant for a resolved, completed-treatment scenario, which this isn't. This is a distinction worth getting right carefully: a Z code for aftercare following chemotherapy exists for encounters that are explicitly about the aftercare itself, but for ongoing, active treatment and active disease, the active neoplasm code sequenced appropriately with any documented treatment-related manifestation is usually the more accurate path, and this is a case worth confirming against current coding guidance given how easily the two scenarios get confused.",
     lookFor: [
@@ -1153,10 +1166,11 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: Patient has a history of breast cancer, treated and in remission four years ago, no current evidence of disease, now on home health for unrelated cardiac rehab. How do you code the cancer history?",
     type: "scenario",
+    code: "M1021: Z85.3 Personal history of malignant neoplasm of breast",
     answer:
-      "Since the malignancy is treated, in remission, with no current evidence of disease, it's no longer an active neoplasm and shouldn't be coded with an active malignancy code — the correct code is a personal history of malignant neoplasm code specific to the original cancer site, reflecting that this is now a resolved condition relevant to the patient's history rather than something currently being treated. This distinction matters because an active malignancy code implies current, ongoing cancer treatment is part of this episode's picture, which isn't accurate here and would misrepresent both the clinical reality and, if this episode were ever reviewed, exactly what home health is being provided for.",
+      "Since the malignancy is treated, in remission, with no current evidence of disease, it's no longer an active neoplasm and shouldn't be coded with an active malignancy code — the correct code is Z85.3, reflecting that this is now a resolved condition relevant to the patient's history rather than something currently being treated. This distinction matters because an active malignancy code implies current, ongoing cancer treatment is part of this episode's picture, which isn't accurate here and would misrepresent both the clinical reality and, if this episode were ever reviewed, exactly what home health is being provided for.",
     lookFor: [
-      "correctly moves a resolved, in-remission cancer to a personal-history code, not an active malignancy code",
+      "correctly moves a resolved, in-remission cancer to Z85.3, not an active malignancy code",
       "explains why using an active code would misrepresent the current clinical picture",
       "keeps the cancer history coded as relevant background, not as what's driving this unrelated episode",
     ],
@@ -1170,12 +1184,13 @@ export const questions: InterviewQuestion[] = [
     question:
       "A patient has dementia with documented agitation, and a separate recent fall resulted in a hip fracture now healing. Home health is managing both fall-risk safety measures and post-fracture mobility. How do you sequence these?",
     type: "scenario",
+    code: "M1021: S72.001D Fracture of unspecified part of neck of right femur, subsequent encounter for closed fracture with routine healing\nM1023: F03.911 Unspecified dementia, unspecified severity, with agitation",
     answer:
-      "Both conditions are active and clinically connected — the dementia with behavioral disturbance is a real contributor to this patient's fall risk, which makes the history-of-falling angle secondary to the fact that there was a recent, injurious fall that resulted in a fracture still being treated, not just a risk factor being managed preventively. The hip fracture aftercare, with its appropriate 7th character for the healing phase, is likely the stronger driver of the current service intensity given PT's involvement in mobility, with dementia with behavioral disturbance coded as a significant, actively relevant secondary diagnosis given how directly it factors into the safety and fall-risk components of the same plan of care — this is a case where both codes matter to the full clinical picture, not one where either could be safely dropped.",
+      "Both conditions are active and clinically connected — the dementia with behavioral disturbance (F03.911) is a real contributor to this patient's fall risk, which makes the history-of-falling angle secondary to the fact that there was a recent, injurious fall that resulted in a fracture still being treated, not just a risk factor being managed preventively. The hip fracture aftercare, here illustrated as S72.001D with the 7th character D for the healing phase (the exact fracture site and side need to be confirmed against the real chart rather than assumed), is likely the stronger driver of the current service intensity given PT's involvement in mobility, with F03.911 coded as a significant, actively relevant secondary diagnosis given how directly it factors into the safety and fall-risk components of the same plan of care — this is a case where both codes matter to the full clinical picture, not one where either could be safely dropped.",
     lookFor: [
       "treats both conditions as active rather than reducing one to a background risk factor",
-      "reasons toward hip fracture aftercare as likely primary given service intensity, without being rigid about it",
-      "keeps dementia with behavioral disturbance as a significant secondary diagnosis, not dropped",
+      "reasons toward the hip fracture code as likely primary given service intensity, without being rigid about it",
+      "keeps F03.911 (dementia with agitation) as a significant secondary diagnosis, not dropped",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "intermediate" },
   },
@@ -1237,11 +1252,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "Chart excerpt: Patient has a documented wound infection being treated with a specific organism identified on culture, plus a long-standing Z79 code for long-term anticoagulant use for an unrelated cardiac history. How do you sequence all of this?",
     type: "scenario",
+    code: "M1021: L08.9 Local infection of the skin and subcutaneous tissue, unspecified\nM1023: Z79.01 Long term (current) use of anticoagulants\nL08.9 is only a placeholder here — a real chart would support a more specific site code plus a B95-B97 organism code, neither of which this excerpt names.",
     answer:
-      "The active wound infection, coded with the organism identified on culture where a 'use additional code' instruction applies, is the stronger driver of today's skilled wound care and should generally be sequenced ahead of the long-term anticoagulant therapy code, since the infection is the acute, actively managed problem this episode is organized around. The long-term anticoagulant code stays on the record as a secondary diagnosis, since it remains clinically relevant — it affects wound care decisions directly, given bleeding-risk considerations around anticoagulation — but it isn't what's driving the plan of care's intensity the way the active infection is. This is a case where a secondary code that looks unrelated to the primary diagnosis on its face is clinically connected to it in a real, practical way worth noting in the documentation.",
+      "The active wound infection — L08.9 here only because this excerpt doesn't name the specific wound site or organism; a real chart would support a more specific infection code plus a B95-B97 organism code under the 'use additional code' instruction — is the stronger driver of today's skilled wound care and should generally be sequenced ahead of Z79.01, the long-term anticoagulant therapy code, since the infection is the acute, actively managed problem this episode is organized around. Z79.01 stays on the record as a secondary diagnosis, since it remains clinically relevant — it affects wound care decisions directly, given bleeding-risk considerations around anticoagulation — but it isn't what's driving the plan of care's intensity the way the active infection is. This is a case where a secondary code that looks unrelated to the primary diagnosis on its face is clinically connected to it in a real, practical way worth noting in the documentation.",
     lookFor: [
-      "sequences the active wound infection ahead of the long-term drug therapy code",
-      "correctly applies the organism identification via 'use additional code' where relevant",
+      "sequences the active wound infection ahead of Z79.01",
+      "correctly applies the organism identification via 'use additional code' where relevant, and is honest this excerpt doesn't support a more specific code",
       "notes the practical clinical connection between the two (anticoagulation affecting wound care decisions)",
     ],
     lesson: { academy: "healthcare", technology: "icd-10-cm", section: "intermediate" },

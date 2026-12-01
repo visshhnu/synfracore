@@ -72,17 +72,46 @@ const FILLER_PATTERNS = [
   ['"specifically"', /\bspecifically\b/gi, 2],
 ];
 
-// ICD-10-CM code validation (IP-6 §B) — every code with a decimal point
-// written anywhere in any bank must be a real billable code at full
-// specificity, and every bare 3-character category mentioned must be a
-// real category. Both come from data/icd10cm/, parsed directly from CMS's
-// FY 2027 order file (see data/icd10cm/README.md) — never hand-typed, so
-// a fabricated or mistyped code fails loudly instead of silently shipping.
+// ICD-10-CM code validation (IP-6 §B, extended IP-6-review) — every code
+// with a decimal point written anywhere in any bank must be a real
+// billable code at full specificity, and every bare 3-character category
+// mentioned must be a real category. Both come from data/icd10cm/, parsed
+// directly from CMS's FY 2027 order file (see data/icd10cm/README.md) —
+// never hand-typed, so a fabricated or mistyped code fails loudly instead
+// of silently shipping. The TSVs also carry each code/category's official
+// long description, which backs a second check: a `code` field line
+// shaped "label: CODE description" (the format home-health-coder's
+// scenario/task answers use, e.g. "M1021: Z47.1 Aftercare following joint
+// replacement surgery") must have its description match the official one
+// exactly, case- and whitespace-insensitive — catching a code cited
+// correctly but mislabeled with the wrong meaning, which the plain
+// code-exists check alone can't catch.
 const ICD10_DIR = join(ROOT, "data/icd10cm");
-const billableCodes = new Set(readFileSync(join(ICD10_DIR, "fy2027-billable-codes.txt"), "utf8").trim().split("\n"));
-const icd10Categories = new Set(readFileSync(join(ICD10_DIR, "fy2027-categories.txt"), "utf8").trim().split("\n"));
+
+function loadTsvMap(filename) {
+  const map = new Map();
+  for (const line of readFileSync(join(ICD10_DIR, filename), "utf8").trim().split("\n")) {
+    const tabIdx = line.indexOf("\t");
+    if (tabIdx === -1) continue;
+    map.set(line.slice(0, tabIdx), line.slice(tabIdx + 1));
+  }
+  return map;
+}
+
+const billableDescriptions = loadTsvMap("fy2027-billable-codes.tsv");
+const categoryDescriptions = loadTsvMap("fy2027-categories.tsv");
+const billableCodes = new Set(billableDescriptions.keys());
+const icd10Categories = new Set(categoryDescriptions.keys());
 const DOTTED_CODE_RE = /\b[A-Z]\d{2}\.\w{1,4}\b/g;
 const BARE_CATEGORY_RE = /\b[A-Z]\d{2}\b/g;
+// A line like "M1021: Z47.1 Aftercare following joint replacement
+// surgery" — captures the code and everything after it on the line as
+// the claimed description.
+const CODE_DESCRIPTION_LINE_RE = /^.+?:\s*([A-Z]\d{2}(?:\.\w{1,4})?)\s+(.+)$/;
+
+function normalizeDesc(s) {
+  return s.trim().toLowerCase().replace(/\s+/g, " ");
+}
 
 function checkIcd10Codes(text, label) {
   const violations = [];
@@ -92,6 +121,24 @@ function checkIcd10Codes(text, label) {
   }
   for (const m of text.matchAll(BARE_CATEGORY_RE)) {
     if (!icd10Categories.has(m[0])) violations.push(`${label} cites "${m[0]}" — not a valid FY2027 ICD-10-CM category`);
+  }
+  return violations;
+}
+
+function checkIcd10Descriptions(codeField, label) {
+  const violations = [];
+  if (!codeField) return violations;
+  for (const rawLine of codeField.split("\n")) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const m = line.match(CODE_DESCRIPTION_LINE_RE);
+    if (!m) continue;
+    const [, code, claimedDesc] = m;
+    const canonical = billableDescriptions.get(code);
+    if (canonical === undefined) continue; // not a billable code — checkIcd10Codes already flags this
+    if (normalizeDesc(claimedDesc) !== normalizeDesc(canonical)) {
+      violations.push(`${label} line "${line}" — description for ${code} doesn't match the official FY2027 description ("${canonical}")`);
+    }
   }
   return violations;
 }
@@ -287,6 +334,9 @@ for (const file of bankFiles) {
       for (const v of checkIcd10Codes(text, fieldLabel)) {
         failures.push(`${file} [${q.id}]: ${v}`);
       }
+    }
+    for (const v of checkIcd10Descriptions(q.code, "code")) {
+      failures.push(`${file} [${q.id}]: ${v}`);
     }
   }
 
