@@ -72,6 +72,30 @@ const FILLER_PATTERNS = [
   ['"specifically"', /\bspecifically\b/gi, 2],
 ];
 
+// ICD-10-CM code validation (IP-6 §B) — every code with a decimal point
+// written anywhere in any bank must be a real billable code at full
+// specificity, and every bare 3-character category mentioned must be a
+// real category. Both come from data/icd10cm/, parsed directly from CMS's
+// FY 2027 order file (see data/icd10cm/README.md) — never hand-typed, so
+// a fabricated or mistyped code fails loudly instead of silently shipping.
+const ICD10_DIR = join(ROOT, "data/icd10cm");
+const billableCodes = new Set(readFileSync(join(ICD10_DIR, "fy2027-billable-codes.txt"), "utf8").trim().split("\n"));
+const icd10Categories = new Set(readFileSync(join(ICD10_DIR, "fy2027-categories.txt"), "utf8").trim().split("\n"));
+const DOTTED_CODE_RE = /\b[A-Z]\d{2}\.\w{1,4}\b/g;
+const BARE_CATEGORY_RE = /\b[A-Z]\d{2}\b/g;
+
+function checkIcd10Codes(text, label) {
+  const violations = [];
+  if (!text) return violations;
+  for (const m of text.matchAll(DOTTED_CODE_RE)) {
+    if (!billableCodes.has(m[0])) violations.push(`${label} cites "${m[0]}" — not a valid FY2027 billable ICD-10-CM code`);
+  }
+  for (const m of text.matchAll(BARE_CATEGORY_RE)) {
+    if (!icd10Categories.has(m[0])) violations.push(`${label} cites "${m[0]}" — not a valid FY2027 ICD-10-CM category`);
+  }
+  return violations;
+}
+
 const MIN_COUNTS = { fresher: 15, mid: 15, senior: 10 };
 const MIN_AI_ERA = 4;
 const WORD_MIN = 80;
@@ -234,13 +258,32 @@ for (const file of bankFiles) {
       fillerTotals.set(label, fillerTotals.get(label) + fileHits);
     }
 
+    const redFlagsText = Array.isArray(q.redFlags) ? q.redFlags.join(" ") : "";
+    // Article checking is English-prose-only — it deliberately excludes
+    // `code`, which can be SQL/Excel/VBA/a coded claim line list and would
+    // false-positive on normal code syntax ("a ORDER BY" isn't English).
     for (const [fieldLabel, text] of [
       ["question", q.question],
       ["answer", q.answer],
       ["lookFor", lookForText],
       ["followUp", q.followUp],
+      ["redFlags", redFlagsText],
     ]) {
       for (const v of checkArticles(text, fieldLabel)) {
+        failures.push(`${file} [${q.id}]: ${v}`);
+      }
+    }
+    // ICD-10-CM code validation runs over every field, including `code` —
+    // a coded claim line list is exactly where a fabricated code would hide.
+    for (const [fieldLabel, text] of [
+      ["question", q.question],
+      ["answer", q.answer],
+      ["lookFor", lookForText],
+      ["followUp", q.followUp],
+      ["redFlags", redFlagsText],
+      ["code", q.code],
+    ]) {
+      for (const v of checkIcd10Codes(text, fieldLabel)) {
         failures.push(`${file} [${q.id}]: ${v}`);
       }
     }
