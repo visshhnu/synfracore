@@ -58,6 +58,9 @@ export default async function InterviewRolePage({ params }: Props) {
       <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px,4vw,44px)", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "16px" }}>
         {r.title} Interview Questions
       </h1>
+      {r.disclaimer && (
+        <p style={{ color: "var(--text-4)", fontSize: "13px", fontStyle: "italic", marginBottom: "16px" }}>{r.disclaimer}</p>
+      )}
       <p style={{ color: "var(--text-4)", fontSize: "17px", lineHeight: 1.7, marginBottom: "24px" }}>{r.summary}</p>
 
       <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>

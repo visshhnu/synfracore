@@ -40,6 +40,12 @@ export interface InterviewRole {
   // and 5 look like. Optional: only the roles built with an explicit
   // interviewer rubric (home-health-coder, mis-executive so far) carry it.
   rubric?: { dimension: string; one: string; three: string; five: string }[];
+  // Shown directly under the role title on its page. Reserved for a role
+  // whose content is tied to external, time-sensitive rules (coding
+  // guidelines, payment-model rules) that change on their own schedule —
+  // not a disclaimer every role needs, just the ones where "this was
+  // accurate as of when it was written" genuinely matters.
+  disclaimer?: string;
   questions: InterviewQuestion[];
 }
 
@@ -136,6 +142,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
     summary:
       "114 original questions, built for real interview prep, across ICD-10-CM conventions, primary-diagnosis sequencing under PDGM, the uncertain-diagnosis rule, aftercare vs. injury coding, hypertension/diabetes/heart-failure/CKD combination codes, pressure ulcers and surgical wounds, OASIS-E2 diagnosis items, documentation queries, RCD/ADR/TPE audit mechanics, and honest AI-assisted coding use — with 27 fictional, de-identified chart scenarios and the interviewer's-eye 'red flags' a weak answer shows.",
     category: "industry",
+    disclaimer: "Practice material — verify against current ICD-10-CM guidelines, PDGM rules and your agency's policies.",
     levelLabels: { fresher: "Entry coder", mid: "Experienced coder", senior: "QA / Lead" },
     rubric: [
       {
