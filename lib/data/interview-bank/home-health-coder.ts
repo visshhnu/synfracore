@@ -2010,9 +2010,9 @@ export const questions: InterviewQuestion[] = [
     role: "home-health-coder",
     topic: "oasis-poc-review",
     level: "fresher",
-    question: "A nurse gives a verbal order changing visit frequency. Where does that have to end up?",
+    question: "A nurse receives a verbal order from the physician changing visit frequency. Where does that have to end up?",
     answer:
-      "It has to be recorded in the POC, every single time, with no exceptions. Example: a nurse calls the physician, frequency changes from weekly to twice weekly, and that change goes straight into the POC record. Common mistake: treating a verbal order as a visit-note detail that doesn't need any POC follow-up at all. Fix: treat every verbal order as a POC update waiting to happen, not an optional add-on. Say this in the interview: 'No verbal order stays verbal. It gets written into the POC and signed by the physician or allowed practitioner.'",
+      "It has to be recorded in the POC, every single time, with no exceptions. Example: the physician calls in a change from weekly to twice weekly, and the nurse who takes that call records it straight into the POC. Common mistake: treating a received verbal order as a visit-note detail that doesn't need any POC follow-up at all. Fix: treat every verbal order as a POC update waiting to happen, not an optional add-on. Say this in the interview: 'No verbal order stays verbal. It gets written into the POC and signed by the physician or allowed practitioner.'",
     lookFor: [
       "states verbal orders must be recorded in the POC, no exceptions",
       "gives a concrete example of a verbal order (frequency change)",
@@ -2025,13 +2025,13 @@ export const questions: InterviewQuestion[] = [
     role: "home-health-coder",
     topic: "oasis-poc-review",
     level: "fresher",
-    question: "What three things does the face-to-face encounter (42 CFR 424.22) have to cover?",
+    question: "What does the home health certification (42 CFR 424.22) really require, beyond just a physician's signature?",
     answer:
-      "Homebound status, the need for intermittent skilled services, and the plan of care. Example: a visit note that only says 'patient seen, doing fine' misses all three required elements entirely. Common mistake: assuming any physician visit note satisfies the requirement on its own. Fix: check the note clearly names homebound status and skilled-service need, not just that a visit happened. Say this in the interview: 'I check the encounter really documents homebound status, skilled need, and the POC, not just that a visit occurred.'",
+      "It confirms five real things. Homebound status, the need for intermittent skilled services, and a POC established and reviewed by a physician or allowed practitioner. It also confirms the patient is under that practitioner's care, and that a face-to-face encounter happened. Example: the face-to-face encounter itself has its own rule. It must relate to the primary reason for home health. Timing matters too: no earlier than 90 days before the start-of-care date, and no later than 30 days after it. Common mistake: treating any physician visit note as proof the encounter requirement is met. Fix: check the encounter ties to the real reason for home health, inside that exact window. Say this in the interview: 'Certification covers five things, not just a signature, and the face-to-face encounter has its own timing window too.'",
     lookFor: [
-      "names all three required elements (homebound status, skilled need, POC)",
-      "explains a generic visit note doesn't automatically satisfy the requirement",
-      "cites 42 CFR 424.22 or frames this as a federal certification requirement",
+      "names the certification's real elements: homebound status, skilled-service need, POC established/reviewed, under a practitioner's care, and a face-to-face encounter",
+      "correctly states the face-to-face encounter's timing: no earlier than 90 days before start of care, no later than 30 days after",
+      "states the encounter must relate to the primary reason for home health, not just any visit",
     ],
     lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
   },
@@ -2076,14 +2076,14 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     type: "scenario",
     question:
-      "Mini-chart: M1311 (wound assessment) documents a stage 3 pressure injury, right heel. The coded diagnosis list has no pressure ulcer code at all. What's missing, and how do you fix it?",
-    code: "M1311: stage 3 pressure injury, right heel\nDiagnosis list: no pressure ulcer code\nMissing code: L89.613 Pressure ulcer of right heel, stage 3",
+      "Mini-chart: M1311 records 1 unhealed stage 3 pressure injury. The wound assessment in the visit note identifies it as the right heel. The coded diagnosis list has no pressure ulcer code at all. What's missing, and how do you fix it?",
+    code: "M1311: 1 unhealed stage 3 pressure injury (a count by stage, not a site)\nVisit note / wound assessment: site documented as right heel\nDiagnosis list: no pressure ulcer code\nMissing code: L89.613 Pressure ulcer of right heel, stage 3",
     answer:
-      "A real, documented wound never made it onto the diagnosis list. Example: M1311 clearly says stage 3, right heel, but no code reflects it anywhere. Common mistake: trusting the diagnosis list is complete just because it has other codes on it. Fix: cross-check every OASIS wound item against the coded list, every time. Say this in the interview: 'I check OASIS wound items against the diagnosis list directly. A documented wound with no matching code is a real gap, not a formality.'",
+      "A real, documented wound never made it onto the diagnosis list. Example: M1311 gives the count and stage, here 1 unhealed stage 3 injury. The real site, right heel, comes from the visit note's wound assessment, not M1311 itself. Common mistake: trusting the diagnosis list is complete just because it has other codes on it. Fix: cross-check the OASIS count against the visit note's site detail, then confirm both appear in the coded list. Say this in the interview: 'M1311 gives me a count by stage. The site comes from the wound assessment. I check both land in the diagnosis list.'",
     lookFor: [
-      "identifies the missing pressure ulcer code as the real gap",
+      "correctly states M1311 records a count of unhealed injuries by stage, not the site",
+      "identifies the visit note's wound assessment as the real source of the site (right heel)",
       "names the correct code, L89.613, matching the documented stage and site",
-      "frames this as a cross-check habit, not a one-off catch",
     ],
     redFlags: ["assumes the diagnosis list is complete without checking wound items directly"],
     lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
@@ -2129,10 +2129,10 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     question: "What's the real difference between a Recertification and a Resumption of Care (ROC), and why does that change what you check?",
     answer:
-      "Recertification continues an ongoing episode. ROC restarts care after a gap, often a hospital stay. Example: a patient readmitted to home health after 5 days in the hospital needs a ROC, not a simple recert. Common mistake: treating a ROC like a routine recert and carrying old diagnoses forward unchanged. Fix: at ROC, re-check the whole chart for what changed during the gap. Say this in the interview: 'ROC means something happened in between. I re-verify the diagnosis picture, not just continue it.'",
+      "Recertification starts a new 60-day certification period on an ongoing episode. ROC restarts care after an inpatient stay of 24 hours or longer. Example: a patient admitted for 5 days for treatment needs a ROC. A patient sent for diagnostic tests only, with no inpatient stay that long, does not. Common mistake: treating a ROC like a routine recert and carrying old diagnoses forward unchanged. Fix: at ROC, re-check the whole chart for what changed during the gap. Say this in the interview: 'ROC follows a real inpatient stay of 24 hours or more, not just any hospital visit. Recert just starts the next 60-day period.'",
     lookFor: [
-      "correctly distinguishes Recertification (continuing) from ROC (restarting after a gap)",
-      "names a concrete trigger for ROC (e.g. a hospital stay)",
+      "correctly distinguishes Recertification (new 60-day period) from ROC (restarting after a qualifying inpatient stay)",
+      "states the real ROC trigger: an inpatient stay of 24 hours or longer, not diagnostic tests alone",
       "explains ROC requires re-checking the diagnosis picture, not carrying it forward blindly",
     ],
     lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
@@ -2441,11 +2441,11 @@ export const questions: InterviewQuestion[] = [
     level: "fresher",
     question: "Why would 'dominant' versus 'non-dominant' hand or side matter for a coder, beyond just clinical interest?",
     answer:
-      "Some codes have a dominant/non-dominant distinction built directly into the code itself. Example: certain injury codes and some neurological codes ask for dominant versus non-dominant side as part of choosing the code. Common mistake: coding laterality, left or right, and assuming that automatically covers dominance too. Fix: check the code category's own rules — laterality and dominance aren't always the same axis of detail. Say this in the interview: 'I check whether a code category asks for dominance, not just left or right.'",
+      "Dominance applies to specific neurological code categories, not injury codes at all. Example: hemiplegia/hemiparesis (G81), other paralytic syndromes like monoplegia (G83), and cerebrovascular-disease sequelae (I69) all ask for dominant versus non-dominant side. Common mistake: assuming injury codes need dominance too, when injury codes use laterality, left or right, only. Fix: check whether the category is one of these specific neurological ones. Each one has its own default rule for when dominance isn't documented. Say this in the interview: 'Dominance is specific to categories like G81, G83, and I69, each with a default when it's not documented. Injury codes just need laterality.'",
     lookFor: [
-      "states some code categories build dominant/non-dominant directly into the code choice",
-      "distinguishes this from plain left/right laterality",
-      "commits to checking the specific code category rather than assuming",
+      "correctly names the specific categories dominance applies to (G81, G83, I69), not injury codes",
+      "states injury codes use laterality only, not a dominant/non-dominant distinction",
+      "notes each category has its own default rule for when dominance isn't documented",
     ],
     lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
   },
@@ -2516,11 +2516,11 @@ export const questions: InterviewQuestion[] = [
     level: "mid",
     question: "A chart describes a condition as 'idiopathic.' Does that change how you code it?",
     answer:
-      "Not usually, since idiopathic just means the cause isn't known, not that the condition itself is different. Example: idiopathic pulmonary fibrosis is still coded as pulmonary fibrosis, with 'idiopathic' describing the cause being unknown, not a separate disease. Common mistake: treating 'idiopathic' as a reason to default to a vaguer, less specific code. Fix: code the real condition at its full specificity, regardless of whether the cause is known. Say this in the interview: 'Idiopathic describes an unknown cause. It doesn't make the condition itself less specific to code.'",
+      "It can. 'Idiopathic' sometimes names its own specific code, so never assume it's just a side note on the main condition. Example: J84.112, idiopathic pulmonary fibrosis, is its own distinct code, not the general pulmonary fibrosis code with 'idiopathic' noted separately. Common mistake: assuming 'idiopathic' only ever means the cause is unknown, and the base condition codes as usual. Fix: check the Index for an 'idiopathic' entry under that condition before coding the general version. Say this in the interview: 'I check the Index for idiopathic first. Sometimes it's its own code, like J84.112, not just a cause-unknown note.'",
     lookFor: [
-      "correctly explains idiopathic describes an unknown cause, not a different or vaguer condition",
-      "gives a concrete example (idiopathic pulmonary fibrosis)",
-      "rejects defaulting to a vaguer code just because the cause is idiopathic",
+      "correctly states idiopathic can name its own specific code, not just a cause-unknown note",
+      "gives a concrete example (J84.112, idiopathic pulmonary fibrosis, as its own distinct code)",
+      "commits to checking the Index for an 'idiopathic' entry rather than assuming",
     ],
     lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
   },
