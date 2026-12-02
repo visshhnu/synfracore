@@ -722,7 +722,38 @@ export const skills: Skill[] = [
     targets: [
       { role: "home-health-coder", topic: "oasis-diagnosis-items" },
       { role: "home-health-coder", topic: "oasis-functional-review" },
+      { role: "home-health-coder", topic: "oasis-poc-review" },
     ],
+  },
+  {
+    id: "hospice-coding",
+    label: "Hospice Coding",
+    aliases: ["hospice", "hospice coding", "hope assessment", "hcs-h", "terminal diagnosis"],
+    targets: [{ role: "home-health-coder", topic: "hospice-basics" }],
+  },
+  {
+    id: "medical-terminology",
+    label: "Medical Terminology & Anatomy for Coders",
+    aliases: ["medical terminology", "anatomy coding", "laterality", "drug diagnosis coding"],
+    targets: [{ role: "home-health-coder", topic: "terminology-anatomy-pharm" }],
+  },
+  {
+    id: "coding-emr-workflow",
+    label: "Coding Workflow Tools (EMR/Coding Queue)",
+    aliases: ["coding queue", "wellsky", "hchb", "matrixcare", "axxess", "audit trail", "query tracking"],
+    targets: [{ role: "home-health-coder", topic: "emr-tools" }],
+  },
+  {
+    id: "home-health-screening",
+    label: "Home Health Screening Call Prep",
+    aliases: ["screening call", "recruiter screen", "hr screening"],
+    targets: [{ role: "home-health-coder", topic: "screening-call" }],
+  },
+  {
+    id: "home-health-managerial",
+    label: "Home Health Managerial Round Prep",
+    aliases: ["managerial round", "audit score", "qa disagreement"],
+    targets: [{ role: "home-health-coder", topic: "managerial-round" }],
   },
   {
     id: "coding-compliance-queries",

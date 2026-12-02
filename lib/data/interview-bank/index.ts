@@ -140,9 +140,9 @@ export const interviewRoles: Record<string, InterviewRole> = {
   "home-health-coder": {
     title: "Home Health Medical Coder",
     summary:
-      "114 original questions, built for real interview prep, across ICD-10-CM conventions, primary-diagnosis sequencing under PDGM, the uncertain-diagnosis rule, aftercare vs. injury coding, hypertension/diabetes/heart-failure/CKD combination codes, pressure ulcers and surgical wounds, OASIS-E2 diagnosis items, documentation queries, RCD/ADR/TPE audit mechanics, and honest AI-assisted coding use — with 27 fictional, de-identified chart scenarios and the interviewer's-eye 'red flags' a weak answer shows.",
+      "170 original questions, built for real interview prep, across ICD-10-CM conventions, primary-diagnosis sequencing under PDGM, the uncertain-diagnosis rule, aftercare vs. injury coding, hypertension/diabetes/heart-failure/CKD combination codes, pressure ulcers and surgical wounds, OASIS diagnosis items and OASIS/POC/referral consistency review, hospice basics, medical terminology for coders, documentation queries, RCD/ADR/TPE audit mechanics, EMR/coding-workflow tools, honest AI-assisted coding use, and the screening-call and managerial-round questions a real hiring process asks — with fictional, de-identified chart scenarios and the interviewer's-eye 'red flags' a weak answer shows.",
     category: "industry",
-    disclaimer: "Practice material — verify against current ICD-10-CM guidelines, PDGM rules and your agency's policies.",
+    disclaimer: "Practice material — verify against current ICD-10-CM guidelines, PDGM rules, hospice coverage rules, OASIS/POC requirements, and your agency's policies. Hospice and OASIS content here is educational; your agency's own policy and the current CMS/MAC list always prevail over anything stated here.",
     levelLabels: { fresher: "Entry coder", mid: "Experienced coder", senior: "QA / Lead" },
     rubric: [
       {
@@ -162,6 +162,12 @@ export const interviewRoles: Record<string, InterviewRole> = {
         one: "either never queries (guesses instead) or writes leading queries that suggest the answer",
         three: "writes compliant queries but inconsistently, or hesitates on when a query is actually needed",
         five: "reliably distinguishes when a query is needed from when the chart already supports a decision, and writes genuinely open, compliant queries",
+      },
+      {
+        dimension: "Chart consistency review",
+        one: "codes straight from one document (OASIS, the POC, or the referral) without checking it against the others",
+        three: "catches an obvious OASIS/POC/diagnosis mismatch when pointed at it, but doesn't proactively cross-check on every chart",
+        five: "proactively cross-checks OASIS items, the POC, and the diagnosis list against each other on every chart, and routes a real mismatch to a query instead of picking a side",
       },
       {
         dimension: "Audit mindset",

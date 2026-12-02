@@ -1973,4 +1973,873 @@ export const questions: InterviewQuestion[] = [
     ],
     lesson: { academy: "healthcare", technology: "bchhc-prep", section: "overview" },
   },
+
+  // ───────────────────────── oasis-poc-review (15: 5 fresher, 5 mid, 5 senior; 5 scenario) ─────────────────────────
+  {
+    id: "home-health-coder-opr-001",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "fresher",
+    question: "What is the coder's real job when reviewing OASIS items against the plan of care?",
+    answer:
+      "Find mismatches, don't fix them yourself. That's the whole job in one line. Example: OASIS says the patient is independent in bathing, but the plan of care orders daily help with bathing. That's a mismatch worth a query, not a silent pick. Common mistake: coding straight from whichever document looks more complete, without checking the other one against it. Fix: always read both, every single time, before coding anything. Say this in the interview: 'I check OASIS and the POC against each other, and I query the clinician instead of picking one side myself.'",
+    lookFor: [
+      "states the coder's job is finding mismatches, not resolving them unilaterally",
+      "gives a concrete example of an OASIS-vs-POC mismatch",
+      "commits to querying instead of picking a side",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-opr-002",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "fresher",
+    question: "What does a plan of care (the '485' form, now an optional template) really have to show?",
+    answer:
+      "It shows the disciplines involved, how often they visit, and for how long. Example: 'Skilled Nursing, 2 visits/week, 8 weeks.' Per 42 CFR 409.43 and 484.60, a physician or an allowed practitioner establishes and reviews it. An NP, CNS, or PA all count as an allowed practitioner here. Common mistake: assuming only a physician can sign it off. Fix: remember an NP, CNS, or PA counts too, as the allowed practitioner. Say this in the interview: 'The POC needs disciplines, frequency, and duration, signed by a physician or an allowed practitioner.'",
+    lookFor: [
+      "names disciplines, frequency, and duration as what the POC shows",
+      "correctly includes NP/CNS/PA as allowed practitioners, not physician-only",
+      "cites 42 CFR 409.43/484.60 or at least frames this as a federal requirement",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-opr-003",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "fresher",
+    question: "A nurse gives a verbal order changing visit frequency. Where does that have to end up?",
+    answer:
+      "It has to be recorded in the POC, every single time, with no exceptions. Example: a nurse calls the physician, frequency changes from weekly to twice weekly, and that change goes straight into the POC record. Common mistake: treating a verbal order as a visit-note detail that doesn't need any POC follow-up at all. Fix: treat every verbal order as a POC update waiting to happen, not an optional add-on. Say this in the interview: 'No verbal order stays verbal. It gets written into the POC and signed by the physician or allowed practitioner.'",
+    lookFor: [
+      "states verbal orders must be recorded in the POC, no exceptions",
+      "gives a concrete example of a verbal order (frequency change)",
+      "names the signature step as part of closing the loop",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-opr-004",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "fresher",
+    question: "What three things does the face-to-face encounter (42 CFR 424.22) have to cover?",
+    answer:
+      "Homebound status, the need for intermittent skilled services, and the plan of care. Example: a visit note that only says 'patient seen, doing fine' misses all three required elements entirely. Common mistake: assuming any physician visit note satisfies the requirement on its own. Fix: check the note clearly names homebound status and skilled-service need, not just that a visit happened. Say this in the interview: 'I check the encounter really documents homebound status, skilled need, and the POC, not just that a visit occurred.'",
+    lookFor: [
+      "names all three required elements (homebound status, skilled need, POC)",
+      "explains a generic visit note doesn't automatically satisfy the requirement",
+      "cites 42 CFR 424.22 or frames this as a federal certification requirement",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-opr-005",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "fresher",
+    question: "Why can't a coder just 'fix' an OASIS answer that looks wrong against the rest of the chart?",
+    answer:
+      "Because OASIS answers are clinical judgment calls, and a coder isn't the clinician who made them. Example: OASIS marks a wound as stage 2, but a visit note describes something that sounds deeper than that. The coder flags it, and doesn't change the number themselves. Common mistake: quietly 'correcting' the OASIS item to match whatever seems more likely on a quick read. Fix: query the clinician instead, and let them confirm or correct it properly. Say this in the interview: 'I never touch a clinical answer. I ask the clinician who can really judge it.'",
+    lookFor: [
+      "explains OASIS answers are clinical judgment, outside a coder's scope to change",
+      "gives a concrete example instead of staying abstract",
+      "commits to querying the clinician, not self-correcting",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-opr-006",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "mid",
+    type: "scenario",
+    question:
+      "Mini-chart: GG0170 (mobility) and GG0130 (self-care) both say 'substantial/maximal assistance.' The POC says 'patient independent in ADLs, nursing visit for wound check only.' What's the inconsistency, and what do you do?",
+    code: "GG0170/GG0130: substantial/maximal assistance\nPOC: independent in ADLs\nAction: query the clinician for which is current — don't code or revise either side yourself.",
+    answer:
+      "The functional items and the POC tell two different stories about the same patient's real needs. Example: GG items say heavy assistance is needed, while the POC says independent in ADLs. One of these two documents is stale or simply wrong. Common mistake: assuming the newer-looking document automatically wins without checking further. Fix: query the clinician instead of guessing which one is current. Say this in the interview: 'A functional-status mismatch this big is a query, not a guess about which document is more recent.'",
+    lookFor: [
+      "correctly identifies the GG-items-vs-POC contradiction as the inconsistency",
+      "doesn't assume one document automatically overrides the other",
+      "resolves via a query, not a unilateral pick",
+    ],
+    redFlags: ["picks whichever document seems more recent without querying"],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-opr-007",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "mid",
+    type: "scenario",
+    question:
+      "Mini-chart: M1311 (wound assessment) documents a stage 3 pressure injury, right heel. The coded diagnosis list has no pressure ulcer code at all. What's missing, and how do you fix it?",
+    code: "M1311: stage 3 pressure injury, right heel\nDiagnosis list: no pressure ulcer code\nMissing code: L89.613 Pressure ulcer of right heel, stage 3",
+    answer:
+      "A real, documented wound never made it onto the diagnosis list. Example: M1311 clearly says stage 3, right heel, but no code reflects it anywhere. Common mistake: trusting the diagnosis list is complete just because it has other codes on it. Fix: cross-check every OASIS wound item against the coded list, every time. Say this in the interview: 'I check OASIS wound items against the diagnosis list directly. A documented wound with no matching code is a real gap, not a formality.'",
+    lookFor: [
+      "identifies the missing pressure ulcer code as the real gap",
+      "names the correct code, L89.613, matching the documented stage and site",
+      "frames this as a cross-check habit, not a one-off catch",
+    ],
+    redFlags: ["assumes the diagnosis list is complete without checking wound items directly"],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-opr-008",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "mid",
+    type: "scenario",
+    question:
+      "Mini-chart: the medications section lists insulin and metformin. The diagnosis list has no diabetes code anywhere. What's the gap, and what's the right next step?",
+    code: "Medications: insulin, metformin\nDiagnosis list: no diabetes code\nNext step: query the physician — a medication alone can't support a diagnosis code.",
+    answer:
+      "A medication can't stand in for a diagnosis, even an obvious-looking one like insulin here. Example: insulin and metformin are both clearly on the chart, but diabetes itself isn't coded anywhere at all. Common mistake: coding E11.9, Type 2 diabetes mellitus without complications, straight from the medication list alone. Fix: query the physician to confirm the condition is really documented somewhere in the chart. Say this in the interview: 'A drug tells me what's being treated, not what to code. I query for the real diagnosis behind it.'",
+    lookFor: [
+      "states a medication alone can't support assigning a diagnosis code",
+      "explains why coding E11.9 straight from the med list would be wrong",
+      "resolves via a physician query, not an inference from medications",
+    ],
+    redFlags: ["codes a diagnosis directly from a medication name without a query"],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-opr-009",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "mid",
+    question: "How do you write a compliant query when OASIS and the POC disagree, without leading the clinician toward an answer?",
+    answer:
+      "Ask what's true right now, and don't suggest which document is the right one. Example: 'The OASIS assessment and the plan of care describe different levels of assistance needed for bathing. Can you confirm the patient's current status?' Common mistake: writing something like 'Should this say independent, like the POC?' That's a leading question. Fix: name both documents plainly, ask for the current clinical picture, and never hint at an answer. Say this in the interview: 'I describe the conflict, not a preferred resolution. The clinician decides, not me.'",
+    lookFor: [
+      "writes (or describes) a query that names both documents without suggesting an answer",
+      "explicitly rejects naming one document's value as the likely correct one",
+      "frames the clinician, not the coder, as the one deciding",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-opr-010",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "mid",
+    question: "What's the real difference between a Recertification and a Resumption of Care (ROC), and why does that change what you check?",
+    answer:
+      "Recertification continues an ongoing episode. ROC restarts care after a gap, often a hospital stay. Example: a patient readmitted to home health after 5 days in the hospital needs a ROC, not a simple recert. Common mistake: treating a ROC like a routine recert and carrying old diagnoses forward unchanged. Fix: at ROC, re-check the whole chart for what changed during the gap. Say this in the interview: 'ROC means something happened in between. I re-verify the diagnosis picture, not just continue it.'",
+    lookFor: [
+      "correctly distinguishes Recertification (continuing) from ROC (restarting after a gap)",
+      "names a concrete trigger for ROC (e.g. a hospital stay)",
+      "explains ROC requires re-checking the diagnosis picture, not carrying it forward blindly",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-opr-011",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "senior",
+    type: "scenario",
+    question:
+      "Mini-chart: referral says 'home health following hip fracture.' The POC orders PT only, no nursing. OASIS M1021 lists a cardiac code, I13.0, as primary. Walk through what you'd check, in order.",
+    code: "Referral reason: post-hip-fracture\nPOC services ordered: PT only, no nursing ordered\nOASIS primary diagnosis on M1021: a cardiac condition, not the fracture\nCheck order: referral reason vs POC services ordered vs OASIS primary diagnosis — three documents, three different stories.",
+    answer:
+      "Three documents tell three different stories about why this patient is really in home health. Example: the referral says fracture, the POC orders only PT, and OASIS codes a cardiac condition as primary. Common mistake: picking whichever one looks most 'official' and coding straight from that alone. Fix: check all three against each other first, then query for which condition is really driving care. Say this in the interview: 'When referral, POC, and OASIS disagree on the real reason for care, that's a query before it's a code.'",
+    lookFor: [
+      "checks all three documents against each other, not just one",
+      "doesn't default to the OASIS-coded diagnosis just because it's already a code",
+      "resolves via query rather than picking the most official-looking source",
+    ],
+    redFlags: ["codes straight from M1021's listed primary diagnosis without reconciling it against the referral and POC"],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-opr-012",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "senior",
+    type: "scenario",
+    question:
+      "Mini-chart: the POC says 'physician to review in 60 days.' A visit note 10 days in mentions a verbal order changing visit frequency, but no signed order appears anywhere in the POC. What's the compliance gap?",
+    code: "POC: physician review scheduled at day 60\nVisit note (day 10): verbal order changing frequency, mentioned only in the note\nPOC: no signed update reflecting the change\nGap: the verbal order was never recorded and signed in the POC itself.",
+    answer:
+      "A verbal order exists only in a visit note. It never made it into the signed POC itself. Example: frequency changed on day 10, but the POC still shows the old schedule with no update at all. Common mistake: treating the visit note itself as sufficient documentation on its own. Fix: flag this as missing POC documentation, and route it back for a signed update. Say this in the interview: 'A verbal order mentioned only in a visit note, with nothing signed in the POC, is a real compliance gap. It is not just a paperwork delay.'",
+    lookFor: [
+      "identifies the real gap as the verbal order never reaching a signed POC update",
+      "doesn't treat the visit note mention as sufficient documentation on its own",
+      "proposes routing it back for a signed POC update, not coding around it",
+    ],
+    redFlags: ["treats the visit-note mention as equivalent to a signed POC update"],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-opr-013",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "senior",
+    question: "How would you build a pre-lock checklist that catches most OASIS/POC/diagnosis mismatches before an episode locks?",
+    answer:
+      "Target the handful of places mismatches really cluster, not a line-by-line full chart re-read. Example: a short checklist — OASIS functional items vs POC services ordered, OASIS wound items vs the diagnosis list, and medications vs coded conditions. Common mistake: building a checklist so long nobody reliably finishes it under real caseload pressure. Fix: keep it to the 3-4 highest-yield checks, and track how often each one catches something, to refine it over time. Say this in the interview: 'I'd build a short, targeted checklist from where mismatches really happen, not a full re-read nobody finishes.'",
+    lookFor: [
+      "targets the specific places mismatches cluster (functional vs POC, wounds vs diagnosis list, meds vs conditions)",
+      "explains why a short, high-yield checklist beats an exhaustive one under real caseload pressure",
+      "proposes tracking hit rate to refine the checklist over time",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-opr-014",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "senior",
+    question: "A junior coder says, 'The OASIS item is probably wrong, so I'll just code from the POC instead.' How do you correct this?",
+    answer:
+      "The real problem isn't which document they picked. It's that they picked a side on a guess at all. Example: 'probably wrong' is just a guess, not a documented fact anyone can point to. Common mistake: treating a confident-sounding guess as equivalent to verified information from the chart. Fix: redirect every 'probably wrong' moment straight into a query, with no exceptions made. Say this in the interview: 'I'd tell them: a guess about which document is right still isn't verified. Query every time, with no shortcuts allowed.'",
+    lookFor: [
+      "identifies the real problem as picking a side on a guess, not which side was picked",
+      "distinguishes a confident guess from verified information",
+      "corrects the junior coder toward querying every time, not just sometimes",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-opr-015",
+    role: "home-health-coder",
+    topic: "oasis-poc-review",
+    level: "senior",
+    question: "How do you decide whether a mismatch is worth a query right now, versus just a note for QA trending later?",
+    answer:
+      "It depends on whether it affects today's coding or billing decision. Example: a wound-stage mismatch affecting the primary diagnosis needs a query now. A minor date-formatting inconsistency can wait for a trend review. Common mistake: querying every tiny inconsistency, which slows the clinician down and trains them to ignore queries. Fix: query what changes today's answer, log the rest for pattern-spotting later. Say this in the interview: 'I query what affects today's coding. Smaller things go into a QA trend log instead.'",
+    lookFor: [
+      "ties the decision to whether the mismatch affects today's coding/billing",
+      "warns against over-querying minor issues, since it trains clinicians to ignore queries",
+      "proposes a QA trend log for smaller, non-urgent inconsistencies",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+
+  // ───────────────────────── hospice-basics (12: 4 fresher, 4 mid, 4 senior) ─────────────────────────
+  {
+    id: "home-health-coder-hos-001",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "fresher",
+    question: "What replaced the Hospice Item Set (HIS), and when?",
+    answer:
+      "HOPE, the Hospice Outcomes and Patient Evaluation tool, replaced HIS on 1 Oct 2025. Example: an admission on or after that date uses only HOPE records, submitted through iQIES, not the older QIES system. Common mistake: assuming HIS records still apply to any recent admission just because they used to. Fix: check the admission date against 1 Oct 2025 first, before assuming either system applies. Say this in the interview: 'HOPE replaced HIS for admissions from 1 Oct 2025 onward, filed through iQIES.'",
+    lookFor: [
+      "correctly names HOPE as HIS's replacement, effective 1 Oct 2025",
+      "names iQIES as the current submission system, not QIES",
+      "checks the admission date rather than assuming one system applies universally",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-hos-002",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "fresher",
+    question: "What's the real test for picking a hospice principal diagnosis?",
+    answer:
+      "The condition most contributory to the terminal prognosis, using UHDDS definitions, is the real test here. Example: a patient with terminal lung cancer and well-managed diabetes — the cancer is principal, not the diabetes at all. Common mistake: picking whatever condition happens to be listed first on the referral. Fix: ask which condition is really driving the terminal prognosis, not which one was written first on the page. Say this in the interview: 'Principal diagnosis is whichever condition is most contributory to the terminal prognosis, not just the first one listed.'",
+    lookFor: [
+      "states the correct test: most contributory to the terminal prognosis",
+      "gives a concrete example distinguishing the terminal condition from a stable comorbidity",
+      "rejects referral list order as the deciding factor",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-hos-003",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "fresher",
+    question: "Can R53.81 or R62.7 ever be the hospice principal diagnosis?",
+    answer:
+      "No. Neither has been allowed as the hospice principal diagnosis since 1 Oct 2014. Example: a referral describing general debility and weight loss still needs a real underlying terminal condition named as principal, not a symptom code. Common mistake: assuming a vague-sounding referral means a vague code is fine as principal. Fix: these two codes can still appear as additional diagnoses, just never as principal. Say this in the interview: 'R53.81 and R62.7 can be additional diagnoses, but not the principal diagnosis, since 1 Oct 2014.'",
+    lookFor: [
+      "correctly states neither code may be the principal diagnosis, since 1 Oct 2014",
+      "clarifies they can still appear as additional diagnoses",
+      "redirects toward finding the real underlying terminal condition instead",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-hos-004",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "fresher",
+    question: "What is HCS-H, and who offers it?",
+    answer:
+      "HCS-H is the hospice coding credential from BMSC, the Board of Medical Specialty Coding & Compliance. Example: a coder moving from home health into hospice coding would look specifically at HCS-H. That's the right one to pursue, not a general coding credential. Common mistake: assuming HCS-D, the home health credential, automatically covers hospice too. Fix: HCS-H is its own separate, hospice-specific credential, not an extension of HCS-D at all. Say this in the interview: 'HCS-H is BMSC's hospice-specific coding credential, separate from HCS-D.'",
+    lookFor: [
+      "correctly names HCS-H as BMSC's hospice coding credential",
+      "distinguishes it from HCS-D (home health)",
+      "doesn't conflate hospice and home health credentials",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-hos-005",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "mid",
+    question: "What happens if a hospice claim is submitted with an unacceptable principal diagnosis code?",
+    answer:
+      "It gets returned to the provider through an IOCE edit, not quietly processed and paid anyway. Example: a claim lands on CMS's current unacceptable-principal-dx list and bounces straight back unpaid. Common mistake: trying to memorize every single code on that list by heart. Fix: check the current CMS/MAC list directly, since it changes over time, CR 13882 updated it on 13 Mar 2025. Say this in the interview: 'I'd check the current CMS/MAC unacceptable-code list directly, rather than relying on memory, since it gets updated.'",
+    lookFor: [
+      "correctly states the claim is returned via an IOCE edit, not silently processed",
+      "doesn't list specific additional unacceptable codes from memory",
+      "recommends checking the current CMS/MAC list, citing it changes over time (CR 13882)",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-hos-006",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "mid",
+    question: "What's a HOPE Update Visit (HUV), and why did HOPE add it?",
+    answer:
+      "An HUV is an extra assessment timepoint HOPE adds beyond what HIS had. Example: a patient whose condition changes partway through a long hospice stay gets reassessed at an HUV, not just at admission and discharge. Common mistake: treating HOPE as just a renamed version of HIS with no real content change. Fix: know HUVs are a genuine added timepoint, not a cosmetic rename. Say this in the interview: 'HOPE isn't just HIS renamed — it adds HOPE Update Visits as real extra assessment points.'",
+    lookFor: [
+      "correctly describes an HUV as an added assessment timepoint",
+      "explains why mid-stay reassessment matters (condition can change)",
+      "rejects treating HOPE as a cosmetic rename of HIS",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-hos-007",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "mid",
+    question: "Why doesn't PDGM apply to hospice coding, the way it does in home health?",
+    answer:
+      "PDGM is a home health payment model, not a hospice one. Example: a coder moving between the two settings can't carry PDGM clinical-group thinking into hospice principal-diagnosis selection. Common mistake: trying to pick a hospice principal diagnosis based on which condition would 'group well' under PDGM logic. Fix: hospice principal diagnosis is about terminal-prognosis contribution, period, not grouping. Say this in the interview: 'PDGM is home health's payment model. Hospice principal diagnosis follows the terminal-prognosis test, not a grouping model.'",
+    lookFor: [
+      "correctly states PDGM is specific to home health, not hospice",
+      "warns against importing PDGM clinical-group thinking into hospice coding",
+      "reaffirms the terminal-prognosis test as hospice's real standard",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-hos-008",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "mid",
+    question: "A referral lists a condition as 'related' to the terminal diagnosis without explaining why. What do you do?",
+    answer:
+      "Treat 'related' as a claim needing support, not a fact to simply code from directly. Example: a referral says kidney disease is 'related' to terminal heart failure, with no explanation of how that connection works. Common mistake: coding the relationship exactly as stated, without checking if the chart really supports it anywhere. Fix: query for the clinical reasoning behind the claimed relationship, before coding anything at all. Say this in the interview: 'An unexplained related-condition claim gets a query, not an automatic code.'",
+    lookFor: [
+      "treats an unexplained relationship claim as needing verification, not automatic acceptance",
+      "gives a concrete example of a vague related-condition claim",
+      "resolves via query for the underlying clinical reasoning",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-hos-009",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "senior",
+    question: "A referral names a terminal cancer diagnosis, but the clearest, most detailed documentation in the chart is about a comorbid condition. How do you handle principal diagnosis selection?",
+    answer:
+      "Documentation detail alone doesn't decide principal diagnosis, terminal-prognosis contribution does. Example: detailed daily notes about managing a comorbid condition don't make it the principal diagnosis if the cancer is the real terminal condition. Common mistake: picking whichever condition has the most documentation to point to. Fix: ask which condition is most contributory to the terminal prognosis, regardless of which one is easier to document. Say this in the interview: 'More documentation doesn't mean more contributory. I'd still anchor principal diagnosis on terminal-prognosis contribution.'",
+    lookFor: [
+      "rejects documentation volume as the deciding factor for principal diagnosis",
+      "reaffirms terminal-prognosis contribution as the real test",
+      "gives a concrete example separating documentation detail from clinical significance",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-hos-010",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "senior",
+    question: "Why would CMS keep updating the unacceptable hospice principal-diagnosis list over time, like it did with CR 13882?",
+    answer:
+      "Because coding patterns and emerging misuse keep shifting, so a static list would stop working. Example: a code that looked acceptable years ago might later show up as a pattern of inappropriately vague principal-diagnosis coding. Common mistake: treating a list update as a one-time event instead of an ongoing maintenance process. Fix: build a habit of checking the current list at each review cycle, not just once. Say this in the interview: 'I'd treat this list as something that changes, and build a habit of re-checking it, not something to memorize once.'",
+    lookFor: [
+      "explains the list changes because coding patterns and misuse evolve",
+      "treats list updates as ongoing maintenance, not a one-time event",
+      "proposes a habit of periodic re-checking rather than memorizing a snapshot",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-hos-011",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "senior",
+    question: "How would you train a new hospice coder on 'most contributory to the terminal prognosis' without handing them a rigid checklist?",
+    answer:
+      "Teach the question, not a formula. Ask this: would the terminal trajectory look different without this condition present? Example: walk through real, de-identified cases where the obvious-looking condition wasn't really the principal one. Common mistake: giving a new coder a list of 'always pick this condition type' rules. Those rules don't hold up on real charts. Fix: build judgment through real case review, not a shortcut rule. Say this in the interview: 'I'd teach the underlying question, then build judgment through real case review.' A shortcut rule just breaks on edge cases.",
+    lookFor: [
+      "frames the teaching around the underlying question (would the trajectory look different without this condition)",
+      "proposes real case review over a rigid rule list",
+      "explains why a shortcut rule would break on real edge cases",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-hos-012",
+    role: "home-health-coder",
+    topic: "hospice-basics",
+    level: "senior",
+    question: "A referral lists R53.81 as the primary reason for hospice. How do you handle this?",
+    answer:
+      "R53.81 can't be the principal diagnosis, so this referral needs a real underlying condition identified before coding. Example: 'general debility' on a referral usually has a real diagnosis behind it, like a terminal organ disease, that just wasn't named clearly. Common mistake: coding R53.81 as principal because that's literally what the referral says. Fix: query for the real underlying terminal condition driving the referral. Say this in the interview: 'R53.81 is not an allowed principal diagnosis. I'd query for the real terminal condition behind a referral like this.'",
+    lookFor: [
+      "correctly states R53.81 cannot be coded as principal",
+      "explains a vague referral usually has a real underlying condition to uncover",
+      "resolves via query for the actual terminal condition",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "advanced" },
+  },
+
+  // ───────────────────────── terminology-anatomy-pharm (10: 4 fresher, 4 mid, 2 senior) ─────────────────────────
+  {
+    id: "home-health-coder-tap-001",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "fresher",
+    question: "What's the difference between the suffix '-ectomy' and '-ostomy', and why does mixing them up matter?",
+    answer:
+      "'-ectomy' means surgical removal. '-ostomy' means creating an opening. Example: a colectomy removes part of the colon, while a colostomy creates an opening from the colon to the skin, two very different procedures. Common mistake: treating the two suffixes as interchangeable because they sound alike and both involve the colon. Fix: read what the procedure really did, not just the word's first few letters. Say this in the interview: 'I read what the procedure really did, not just the suffix sound-alike.'",
+    lookFor: [
+      "correctly defines '-ectomy' as removal and '-ostomy' as creating an opening",
+      "gives a concrete example pair (colectomy vs colostomy)",
+      "warns against relying on sound-alike similarity between the two suffixes",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-tap-002",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "fresher",
+    question: "Why does a chart need to say 'bilateral' or 'unilateral,' rather than just naming the condition?",
+    answer:
+      "Laterality changes the code itself, not just the clinical picture around it. Example: a right knee replacement and a bilateral knee replacement are two different coding situations, not one shared code. Common mistake: assuming 'knee replacement' alone is specific enough to code, without checking for laterality first. Fix: always check whether a side, or both sides, is documented before finalizing a code. Say this in the interview: 'Laterality isn't a detail, it's part of the code itself. I check for it every time.'",
+    lookFor: [
+      "explains laterality changes the real code, not just clinical detail",
+      "gives a concrete example (unilateral vs bilateral knee replacement)",
+      "commits to checking for laterality before finalizing any code",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-tap-003",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "fresher",
+    question: "Why would 'dominant' versus 'non-dominant' hand or side matter for a coder, beyond just clinical interest?",
+    answer:
+      "Some codes have a dominant/non-dominant distinction built directly into the code itself. Example: certain injury codes and some neurological codes ask for dominant versus non-dominant side as part of choosing the code. Common mistake: coding laterality, left or right, and assuming that automatically covers dominance too. Fix: check the code category's own rules — laterality and dominance aren't always the same axis of detail. Say this in the interview: 'I check whether a code category asks for dominance, not just left or right.'",
+    lookFor: [
+      "states some code categories build dominant/non-dominant directly into the code choice",
+      "distinguishes this from plain left/right laterality",
+      "commits to checking the specific code category rather than assuming",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-tap-004",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "fresher",
+    question: "A chart lists furosemide on the medication list. Can you code heart failure from that alone?",
+    answer:
+      "No. A drug name tells you what's being treated, not the diagnosis itself. Example: furosemide treats fluid overload, which shows up in heart failure, kidney disease, and other conditions too. Common mistake: coding the most common condition a drug is linked to, without the condition being documented anywhere. Fix: query the physician for the real, documented condition the drug is treating. Say this in the interview: 'A medication is a clue, not a diagnosis. I always query for the real condition.'",
+    lookFor: [
+      "correctly states a drug alone cannot support a diagnosis code",
+      "names furosemide's link to more than one possible condition, not just heart failure",
+      "resolves via a physician query",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-tap-005",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "mid",
+    question: "A chart lists an anticoagulant, like warfarin or apixaban, with no condition coded that would explain it. What do you do?",
+    answer:
+      "Treat it the same as any other drug-without-a-diagnosis gap, and query instead of guessing. Example: an anticoagulant could be treating atrial fibrillation, a prior blood clot, or a mechanical heart valve, among other real possibilities. Common mistake: picking the most statistically common reason and coding that condition directly, without confirming it. Fix: ask the physician which condition the anticoagulant is really for, before coding anything. Say this in the interview: 'Several real conditions could explain an anticoagulant. I query instead of guessing the most likely one.'",
+    lookFor: [
+      "treats this as the same drug-without-diagnosis gap pattern seen elsewhere",
+      "names more than one real condition an anticoagulant could be treating",
+      "resolves via query, not picking the statistically likely condition",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-tap-006",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "mid",
+    question: "A chart lists levothyroxine, but no thyroid condition is coded anywhere. What's the right move?",
+    answer:
+      "Query for the specific thyroid condition, since levothyroxine alone doesn't name one. Example: it could be treating hypothyroidism, or managing thyroid levels after a thyroidectomy, which are two different coding situations. Common mistake: defaulting to 'hypothyroidism, unspecified' because it's the most common reason for this drug. Fix: ask the physician which specific condition is being managed before coding anything. Say this in the interview: 'I don't default to the common case. I query for the specific condition behind the medication.'",
+    lookFor: [
+      "states levothyroxine alone doesn't name a specific condition to code",
+      "names more than one real possibility (hypothyroidism vs post-thyroidectomy management)",
+      "resolves via query rather than defaulting to the most common case",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-tap-007",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "mid",
+    question: "What's the difference between 'proximal' and 'distal,' and why does it matter for a wound or fracture code?",
+    answer:
+      "Proximal means closer to the body's trunk. Distal means farther from it. Example: a proximal tibia fracture and a distal tibia fracture are two different, more specific codes. Neither one is just a general 'tibia fracture' code. Common mistake: coding 'tibia fracture' without checking which end is really documented in the note. Fix: always look for proximal or distal in the note before finalizing the code's specificity. Say this in the interview: 'Proximal and distal change which specific code applies. I check for it every time.'",
+    lookFor: [
+      "correctly defines proximal (closer to trunk) and distal (farther from trunk)",
+      "gives a concrete example where the two produce different, more specific codes",
+      "commits to checking for this detail before finalizing specificity",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-tap-008",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "mid",
+    question: "A chart describes a condition as 'idiopathic.' Does that change how you code it?",
+    answer:
+      "Not usually, since idiopathic just means the cause isn't known, not that the condition itself is different. Example: idiopathic pulmonary fibrosis is still coded as pulmonary fibrosis, with 'idiopathic' describing the cause being unknown, not a separate disease. Common mistake: treating 'idiopathic' as a reason to default to a vaguer, less specific code. Fix: code the real condition at its full specificity, regardless of whether the cause is known. Say this in the interview: 'Idiopathic describes an unknown cause. It doesn't make the condition itself less specific to code.'",
+    lookFor: [
+      "correctly explains idiopathic describes an unknown cause, not a different or vaguer condition",
+      "gives a concrete example (idiopathic pulmonary fibrosis)",
+      "rejects defaulting to a vaguer code just because the cause is idiopathic",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-tap-009",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "senior",
+    question: "A chart lists five medications, and three of them imply conditions that aren't coded anywhere. How do you triage the queries instead of sending five separate ones?",
+    answer:
+      "Group related gaps into one clear, organized query instead of firing off several small ones. Example: list all three medication-condition gaps together in a single message, each named plainly, rather than interrupting the physician three separate times. Common mistake: sending queries one at a time as each gap is noticed, which wastes the physician's attention. Fix: batch genuine gaps from the same chart review into one organized query. Say this in the interview: 'I'd batch real gaps from one chart review into a single, organized query, not several small interruptions.'",
+    lookFor: [
+      "proposes batching multiple genuine gaps into one organized query",
+      "explains why sending several small queries wastes the physician's attention",
+      "keeps each gap named plainly within the batched query, not vague",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-tap-010",
+    role: "home-health-coder",
+    topic: "terminology-anatomy-pharm",
+    level: "senior",
+    question: "How do you train a new coder to treat 'drug does not equal diagnosis' as a reflex, not a rule they have to consciously recall every time?",
+    answer:
+      "Build it into their real chart-review habit, not a fact they memorize separately. Example: have them scan the medication list first, before touching the diagnosis list, and name what each drug could imply. Common mistake: teaching the rule once, then expecting it to apply itself under real caseload pressure. Fix: practice it repeatedly on real, de-identified charts until checking medications against diagnoses becomes automatic. Say this in the interview: 'I'd build this into their chart-review order itself, so it becomes automatic, not something they have to remember to apply.'",
+    lookFor: [
+      "proposes building the check into the real chart-review workflow, not a separate memorized rule",
+      "gives a concrete workflow change (scan medications before the diagnosis list)",
+      "explains why repeated practice, not a one-time lesson, makes it automatic",
+    ],
+    lesson: { academy: "healthcare", technology: "coding-guidelines", section: "advanced" },
+  },
+
+  // ───────────────────────── emr-tools (5: 2 fresher, 2 mid, 1 senior) ─────────────────────────
+  {
+    id: "home-health-coder-emr-001",
+    role: "home-health-coder",
+    topic: "emr-tools",
+    level: "fresher",
+    question: "What's a coding queue, and why does it matter for a coder's day-to-day workflow?",
+    answer:
+      "It's the list of charts waiting for a coder to work on, usually sorted by priority or due date. Example: WellSky, HCHB, MatrixCare, and Axxess are vendor names for systems that manage a queue like this. This track makes no feature claim about any one of them. Common mistake: working charts in whatever order they appear, instead of checking which ones are time-sensitive. Fix: check priority or due date before picking the next chart. Say this in the interview: 'I'd work the queue by priority and due date, not just top to bottom.'",
+    lookFor: [
+      "correctly describes a coding queue as a prioritized list of pending charts",
+      "names vendor examples only as names, with no feature claim about any one of them",
+      "commits to working by priority/due date, not just queue order",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-emr-002",
+    role: "home-health-coder",
+    topic: "emr-tools",
+    level: "fresher",
+    question: "What does it mean for an episode to be 'locked,' and why would a coder ever need it unlocked again?",
+    answer:
+      "Locked means the coding is finalized and billing can proceed from it. Example: an episode locks after coding is done, but a late query response might reveal a real correction is needed. Common mistake: treating a lock as permanent and impossible to revisit. Fix: know your system's real unlock process, and use it only for a genuine, documented correction, not a casual re-check. Say this in the interview: 'A lock means finalized, not unchangeable. I'd only reopen it for a real, documented reason.'",
+    lookFor: [
+      "correctly describes a lock as marking coding finalized for billing",
+      "gives a concrete reason an unlock might be really needed (a late query correction)",
+      "insists an unlock needs a real, documented reason, not casual re-checking",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-emr-003",
+    role: "home-health-coder",
+    topic: "emr-tools",
+    level: "mid",
+    question: "Why track documentation queries separately from the chart itself, instead of just noting them in a visit note?",
+    answer:
+      "A separate query log shows what was asked, when, and whether it was ever answered, which a scattered visit-note mention can't reliably show. Example: a query tracker flags an unanswered query after a set number of days, so it doesn't silently fall through. Common mistake: relying on memory or a scattered note to know which queries are still open. Fix: use the system's real query-tracking feature, not an informal workaround. Say this in the interview: 'I'd track queries in the real tracker, so nothing open gets forgotten.'",
+    lookFor: [
+      "explains a query log shows status (asked/answered) a scattered note can't reliably show",
+      "names the real risk of relying on memory for open queries",
+      "commits to using the system's real tracking feature, not an informal workaround",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-emr-004",
+    role: "home-health-coder",
+    topic: "emr-tools",
+    level: "mid",
+    question: "What's an audit trail, and why should a coder care about it personally, not just as an abstract compliance idea?",
+    answer:
+      "It's a record of who changed what, and when, inside a chart or coding system. Example: if a code changes after a query response, the audit trail shows exactly who made that change and why. Common mistake: treating the audit trail as something only QA or compliance ever looks at. Fix: remember it protects the coder too, by showing their own work was done correctly and on time. Say this in the interview: 'An audit trail isn't just for compliance to check. It's also what shows my own work was done right.'",
+    lookFor: [
+      "correctly describes an audit trail as a record of who changed what, and when",
+      "explains why a coder personally benefits from it, not just compliance",
+      "gives a concrete example (a post-query code change being traceable)",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-emr-005",
+    role: "home-health-coder",
+    topic: "emr-tools",
+    level: "senior",
+    question: "An audit trail shows an episode was unlocked and re-coded after the fact, with no note explaining why. What's the real concern, and how would you handle it?",
+    answer:
+      "An unexplained unlock-and-recode looks exactly like an undocumented change, even if the reason was perfectly legitimate. Example: a real, valid correction with no note attached is indistinguishable from an unexplained one during a later review. Common mistake: assuming the change speaks for itself because the coder knows why they made it. Fix: require a short note on every unlock explaining the reason, as a standing team habit. Say this in the interview: 'I'd treat an undocumented unlock as a real gap'. Then I'd push for a short required note on every one, going forward.",
+    lookFor: [
+      "explains an undocumented change is indistinguishable from an unexplained one on review",
+      "doesn't assume the coder's own memory of the reason is sufficient",
+      "proposes requiring a short note on every unlock as a standing team practice",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+
+  // ───────────────────────── screening-call (8: 4 fresher, 3 mid, 1 senior) ─────────────────────────
+  {
+    id: "home-health-coder-scr-001",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "fresher",
+    question: "What's your notice period, and could you start sooner if we needed you to?",
+    answer:
+      "Give the real number, and say plainly whether it's flexible at all. Example: 'My notice period is 30 days'. Add that you could discuss handing over early if that helps. Common mistake: being vague, like saying 'not too long,' which sounds evasive rather than honest and direct. Fix: state the real number first, then add any flexibility right after it, in one short line. Say this in the interview: give the exact period, then one sentence on flexibility, nothing more than that.",
+    redFlags: ["gives a vague, non-numeric answer instead of the real notice period"],
+    lookFor: [
+      "gives a direct, specific answer rather than a vague one",
+      "states flexibility honestly rather than over-promising",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-scr-002",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "fresher",
+    question: "Are you comfortable working US shift hours, including night shift if required?",
+    answer:
+      "Answer honestly about your real limits, instead of agreeing to whatever sounds like the easy answer. Example: 'I can work evening shifts reliably.' Night shift would need some real adjustment on your end, but say you're open to discussing it further. Common mistake: agreeing to any shift without thinking it through first, then struggling badly once hired. Fix: be specific about what you can really sustain long-term, not just what sounds agreeable right now in the moment. Say this in the interview: name your real, sustainable availability clearly and directly.",
+    redFlags: ["agrees to any shift without reflecting on whether it's really sustainable"],
+    lookFor: [
+      "gives an honest, specific answer about sustainable shift availability",
+      "doesn't over-promise just to sound agreeable",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-scr-003",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "fresher",
+    question: "Do you have a private, HIPAA-appropriate space to work from home?",
+    answer:
+      "Describe the real setup: a private room, a door that closes, and no one else able to see the screen. Example: 'I work from a separate room with a door'. State plainly that no one else has access to your system during work hours. Common mistake: saying 'yes' without describing anything concrete, which sounds unverified and vague to an interviewer. Fix: describe the real physical setup in one or two short sentences, with no hand-waving. Say this in the interview: describe privacy, the door, and screen visibility, in plain terms.",
+    redFlags: ["gives a bare 'yes' with no concrete description of the real setup"],
+    lookFor: [
+      "describes a concrete, private physical setup, not just a yes/no",
+      "addresses screen visibility and who else has access",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-scr-004",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "fresher",
+    question: "Is your coding certification current, and when does it expire?",
+    answer:
+      "State the certification name and the real expiry date, or say plainly if it's still in progress. Example: 'My certification is current through next year.' Add that you renew it annually, and that you track the date yourself without being reminded. Common mistake: being unsure of your own expiry date when asked this directly in an interview. Fix: know this date cold, since it's a basic, easy credibility check for any interviewer to run. Say this in the interview: name the certification and the exact status, confidently and without hesitation.",
+    redFlags: ["doesn't know their own certification's current status or expiry date"],
+    lookFor: [
+      "states the certification name and real status/expiry confidently",
+      "doesn't hesitate or guess about their own credential status",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "fundamentals" },
+  },
+  {
+    id: "home-health-coder-scr-005",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "mid",
+    question: "What's your typical daily chart volume, and can you meet a productivity target?",
+    answer:
+      "Give your real recent volume, and ask what the target really is before agreeing to meet it blindly. Example: 'I've been averaging around 20 charts a day at my current accuracy level. What's the target here, and how is accuracy weighted?' Common mistake: promising a number you've never really hit, just to sound capable. Fix: state your real number, and ask about the target's real definition before committing. Say this in the interview: give your real volume, then ask a clarifying question back.",
+    redFlags: ["promises a productivity number they haven't really demonstrated before"],
+    lookFor: [
+      "states a real, demonstrated volume rather than an aspirational guess",
+      "asks a clarifying question about the target's own definition",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-scr-006",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "mid",
+    question: "Why home health coding, rather than inpatient or outpatient coding?",
+    answer:
+      "Give a real, specific reason, not a generic 'I like coding' answer. Example: 'I like that home health coding ties directly into PDGM and OASIS'. Add that sequencing judgment really matters here, not just a simple code lookup. Common mistake: giving an answer that would apply equally to any coding job, showing no real research into this setting. Fix: name something real about home health that interests you personally. Say this in the interview: name one concrete thing about home health coding, not a generic line.",
+    redFlags: ["gives a generic answer that would fit any coding specialty equally"],
+    lookFor: [
+      "names something specific to home health, not a generic coding answer",
+      "shows real familiarity with what makes this setting distinct",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-scr-007",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "mid",
+    question: "Walk me through your coding experience so far.",
+    answer:
+      "Give a short, chronological summary: where, how long, what you really coded day to day. Example: '2 years at an agency coding wound care and chronic disease charts'. Add the next real step too: 6 months in a QA-support role reviewing others' charts. Common mistake: a long, unstructured answer that wanders without a clear timeline anyone can follow. Fix: keep it to roles, duration, and real responsibilities, in order, nothing extra. Say this in the interview: give a tight, chronological summary in well under a minute.",
+    redFlags: ["gives a long, unstructured answer with no clear timeline"],
+    lookFor: [
+      "gives a tight, chronological summary of real experience",
+      "names concrete responsibilities, not vague descriptions",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-scr-008",
+    role: "home-health-coder",
+    topic: "screening-call",
+    level: "senior",
+    question: "What are your salary expectations?",
+    answer:
+      "Give a real range you'd accept, based on your own research, not a specific number pulled from nowhere. Example: 'Based on what I've seen for this role, I'm looking at a range'. Add that you'd be glad to discuss it once you understand the full package offered. Common mistake: naming one exact figure with no flexibility, or dodging the question entirely instead of answering. Fix: give a reasoned range, and stay open to discussing the full package, not just the base number. Say this in the interview: give a reasoned range, tied to your own research, not a blind guess.",
+    redFlags: ["dodges the question entirely, or gives one rigid number with zero flexibility"],
+    lookFor: [
+      "gives a reasoned range rather than a rigid single figure or a dodge",
+      "ties the range to real research, not an arbitrary guess",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+
+  // ───────────────────────── managerial-round (6: 2 mid, 4 senior) ─────────────────────────
+  {
+    id: "home-health-coder-mgr-001",
+    role: "home-health-coder",
+    topic: "managerial-round",
+    level: "mid",
+    question: "Your last audit score came back below 95%. How do you explain this to your manager?",
+    answer:
+      "Own the result, name the real pattern behind it, and state the concrete fix already underway. Example: 'Most of the misses were specificity gaps on wound codes'. Add what you changed already: double-checking laterality and stage before submitting every wound chart. Common mistake: blaming the charts, the training, or bad luck instead of naming a real pattern. Fix: identify the real error category and a specific habit change. Don't offer a vague promise to just 'be more careful'. Say this in the interview: name the real pattern and one concrete habit change already in motion.",
+    lookFor: [
+      "owns the result without blaming external factors",
+      "names a real, specific error pattern rather than staying vague",
+      "states a concrete, already-started fix, not a vague promise",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-mgr-002",
+    role: "home-health-coder",
+    topic: "managerial-round",
+    level: "mid",
+    question: "You disagree with a QA finding on your chart. How do you raise it?",
+    answer:
+      "Raise it with the specific documentation that supports your read, not just a feeling that you were right. Example: 'I'd like to walk through this one.' Point out that the visit note on page 2 documents the stage differently than the finding states. Common mistake: arguing on tone or seniority instead of pointing to the real chart. Fix: cite the exact documentation line, and stay open to being wrong once it's reviewed together. Say this in the interview: cite the specific documentation, and stay open to the outcome either way.",
+    lookFor: [
+      "raises the disagreement with specific documentation, not just a feeling",
+      "stays open to being wrong rather than arguing on tone alone",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "intermediate" },
+  },
+  {
+    id: "home-health-coder-mgr-003",
+    role: "home-health-coder",
+    topic: "managerial-round",
+    level: "senior",
+    question: "You missed your turnaround-time (TAT) target for three charts this week. How do you handle this with your manager?",
+    answer:
+      "Report it proactively, with the real reason, before it's noticed and raised to you first. Example: 'Three charts ran over TAT because each needed a documentation query that took longer than usual to resolve. Here's what I did to flag them early.' Common mistake: hoping it goes unnoticed, or waiting for the manager to bring it up. Fix: report misses proactively with the real cause, and show what you did in the moment. Say this in the interview: report proactively, name the real cause, show the action already taken.",
+    lookFor: [
+      "reports the miss proactively rather than waiting to be asked",
+      "names the real cause rather than a vague excuse",
+      "shows a concrete action already taken in response",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-mgr-004",
+    role: "home-health-coder",
+    topic: "managerial-round",
+    level: "senior",
+    question: "How would you train a new coder who keeps making the same specificity mistake, after already explaining the rule once?",
+    answer:
+      "Figure out if it's a knowledge gap or a workflow gap before re-explaining the same rule again. Example: say they understand the rule but forget to apply it under pressure. Then add a checklist step, instead of just repeating the lecture. Common mistake: assuming a repeated mistake always means the explanation needs to be louder or longer. Fix: diagnose which kind of gap it really is, then apply the matching fix for that gap. Say this in the interview: diagnose the real gap type first, then apply the matching fix, not a repeat lecture.",
+    lookFor: [
+      "distinguishes a knowledge gap from a workflow gap before choosing a fix",
+      "proposes a structural fix (checklist) for a workflow gap, not just re-explaining",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-mgr-005",
+    role: "home-health-coder",
+    topic: "managerial-round",
+    level: "senior",
+    question: "A referral source keeps sending incomplete documentation, and it's affecting your whole team's TAT. How do you escalate this?",
+    answer:
+      "Bring the pattern with real, specific examples, not a general complaint about one referral source. Example: '6 of 10 referrals from this source, over the last two weeks, were missing the face-to-face encounter note'. Bring the real list along with that number. Common mistake: escalating with a vague impression instead of counted, specific instances from real charts. Fix: track the real pattern first, then escalate it with numbers and examples attached. Say this in the interview: bring counted, specific examples, not a general impression of the problem.",
+    lookFor: [
+      "escalates with specific, counted examples rather than a vague complaint",
+      "tracks the real pattern before raising it, not just a one-off impression",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
+  {
+    id: "home-health-coder-mgr-006",
+    role: "home-health-coder",
+    topic: "managerial-round",
+    level: "senior",
+    question: "How would you handle a documentation issue that affects multiple already-submitted claims, not just one chart?",
+    answer:
+      "Treat it as a pattern needing a systemic fix, not a chart-by-chart correction done quietly one at a time. Example: 'I'd identify every affected claim first.' Then flag the pattern to your manager and compliance, and work through corrections together, not alone. Common mistake: quietly fixing charts one by one without ever naming the broader pattern to anyone. Fix: surface the pattern immediately, then correct systematically with the right people involved. Say this in the interview: name the pattern immediately, involve the right people, then correct systematically from there.",
+    lookFor: [
+      "treats a multi-claim issue as a pattern needing a systemic response",
+      "surfaces the pattern to the right people rather than quietly self-correcting",
+      "proposes a systematic correction process, not ad hoc fixes",
+    ],
+    lesson: { academy: "healthcare", technology: "home-health-coding", section: "advanced" },
+  },
 ];

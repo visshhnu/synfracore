@@ -398,6 +398,25 @@ for (const file of bankFiles) {
       }
     }
 
+    // IP-7 Part A: R53.81/R62.7 are the two codes CMS has disallowed as a
+    // hospice principal diagnosis since 1 Oct 2014 — they may still show up
+    // in hospice-basics content, but only in a question that actually
+    // teaches the restriction, not one that casually cites either code as
+    // if it were a normal, usable diagnosis.
+    if (q.topic === "hospice-basics") {
+      const wholeQuestionText = [q.question, q.answer, ...(Array.isArray(q.lookFor) ? q.lookFor : []), q.followUp, q.code]
+        .filter(Boolean)
+        .join(" ");
+      if (/\bR53\.81\b|\bR62\.7\b/.test(wholeQuestionText)) {
+        const answerText = q.answer ?? "";
+        if (!/\bnot\b/i.test(answerText) || !/\bprincipal\b/i.test(answerText)) {
+          failures.push(
+            `${file} [${q.id}]: mentions R53.81/R62.7 in hospice-basics but the answer doesn't contain both "not" and "principal" — it must teach the principal-diagnosis restriction, not just cite the code`
+          );
+        }
+      }
+    }
+
     const lookForLen = Array.isArray(q.lookFor) ? q.lookFor.length : 0;
     if (lookForLen < 2 || lookForLen > 4) {
       failures.push(`${file} [${q.id}]: lookFor has ${lookForLen} items, must be 2-4`);
