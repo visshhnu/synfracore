@@ -147,7 +147,7 @@ export default async function InterviewRolePage({ params }: Props) {
                         {renderInline(q.answer)}
                       </div>
                       {q.code && (
-                        <pre style={{ marginTop: "14px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", padding: "14px 16px", fontSize: "12.5px", lineHeight: 1.6, overflowX: "auto", color: "var(--text-2)", fontFamily: "'JetBrains Mono', monospace" }}>
+                        <pre style={{ marginTop: "14px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", padding: "14px 16px", fontSize: "12.5px", lineHeight: 1.6, whiteSpace: "pre-wrap", overflowWrap: "anywhere", overflowX: "auto", color: "var(--text-2)", fontFamily: "'JetBrains Mono', monospace" }}>
                           {q.code}
                         </pre>
                       )}

@@ -172,7 +172,7 @@ export default function SessionRunner({
                   {renderInline(session[index].answer)}
                 </div>
                 {session[index].code && (
-                  <pre style={{ marginBottom: "16px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", padding: "14px 16px", fontSize: "12.5px", lineHeight: 1.6, overflowX: "auto", color: "var(--text-2)", fontFamily: "'JetBrains Mono', monospace" }}>
+                  <pre style={{ marginBottom: "16px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", padding: "14px 16px", fontSize: "12.5px", lineHeight: 1.6, whiteSpace: "pre-wrap", overflowWrap: "anywhere", overflowX: "auto", color: "var(--text-2)", fontFamily: "'JetBrains Mono', monospace" }}>
                     {session[index].code}
                   </pre>
                 )}
