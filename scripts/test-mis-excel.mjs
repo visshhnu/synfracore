@@ -40,6 +40,11 @@ function parseCsv(name) {
 const rawSales = parseCsv("sales.csv");
 const reps = parseCsv("reps.csv");
 const targets = parseCsv("targets.csv");
+const incentiveSlabsRaw = parseCsv("incentive_slabs.csv");
+const incentiveSlabs = incentiveSlabsRaw.map((r) => ({
+  achievement_pct: parseFloat(r.achievement_pct),
+  incentive_rate: parseFloat(r.incentive_rate),
+}));
 
 // Same cleaning the bank teaches throughout: strip/cast qty and
 // unit_price, fill a blank region from the rep's own region, de-duplicate
@@ -242,6 +247,47 @@ function attritionRate(departures, startHc, endHc) {
   check("dom-hr-005: attrition arithmetic (2 departures, 20->18 headcount = 10.5%)", Math.abs(attritionRate(2, 20, 18) - 0.10526315789473684) < 1e-9, `got ${attritionRate(2, 20, 18)}`);
 }
 
+// ───────────────────────── mis-executive-bnk-001: incentive slab via XLOOKUP approximate match ─────────────────────────
+function incentiveRateXlookup(achievementPct) {
+  // =XLOOKUP(A2, IncentiveSlabs[achievement_pct], IncentiveSlabs[incentive_rate], 0, -1)
+  let best = 0;
+  for (const slab of incentiveSlabs) {
+    if (achievementPct >= slab.achievement_pct) best = slab.incentive_rate;
+  }
+  return best;
+}
+{
+  check("bnk-001: 95% achievement falls in the 80% slab (rate 1)", incentiveRateXlookup(95) === 1, `got ${incentiveRateXlookup(95)}`);
+  check("bnk-001: 105% achievement falls in the 100% slab (rate 2)", incentiveRateXlookup(105) === 2, `got ${incentiveRateXlookup(105)}`);
+  check("bnk-001: 150% achievement falls in the 120% slab (rate 3.5)", incentiveRateXlookup(150) === 3.5, `got ${incentiveRateXlookup(150)}`);
+  check("bnk-001: 50% achievement falls below every slab (rate 0)", incentiveRateXlookup(50) === 0, `got ${incentiveRateXlookup(50)}`);
+}
+
+// ───────────────────────── mis-executive-bnk-002: the same incentive-slab lookup via SUMPRODUCT + INDEX ─────────────────────────
+function incentiveRateSumproduct(achievementPct) {
+  // =INDEX(IncentiveSlabs[incentive_rate], SUMPRODUCT((A2>=IncentiveSlabs[achievement_pct])*1))
+  const slabsMet = incentiveSlabs.reduce((count, slab) => count + (achievementPct >= slab.achievement_pct ? 1 : 0), 0);
+  return incentiveSlabs[slabsMet - 1]?.incentive_rate ?? 0;
+}
+{
+  check("bnk-002: SUMPRODUCT+INDEX agrees with XLOOKUP at 95%", incentiveRateSumproduct(95) === incentiveRateXlookup(95), `got ${incentiveRateSumproduct(95)}`);
+  check("bnk-002: SUMPRODUCT+INDEX agrees with XLOOKUP at 105%", incentiveRateSumproduct(105) === incentiveRateXlookup(105), `got ${incentiveRateSumproduct(105)}`);
+  check("bnk-002: SUMPRODUCT+INDEX agrees with XLOOKUP at 150%", incentiveRateSumproduct(150) === incentiveRateXlookup(150), `got ${incentiveRateSumproduct(150)}`);
+  check("bnk-002: SUMPRODUCT+INDEX agrees with XLOOKUP at 50%", incentiveRateSumproduct(50) === incentiveRateXlookup(50), `got ${incentiveRateSumproduct(50)}`);
+}
+
+// ───────────────────────── mis-executive-bnk-003: goal-sheet % achievement with IFERROR on a zero target ─────────────────────────
+function pctAchievement(achieved, target) {
+  // =IFERROR(achieved/target, "No target set")
+  const result = achieved / target;
+  return Number.isFinite(result) ? result : "No target set";
+}
+{
+  check("bnk-003: real target produces a real percentage", pctAchievement(5817.5, 91895) > 0 && pctAchievement(5817.5, 91895) < 1, `got ${pctAchievement(5817.5, 91895)}`);
+  check("bnk-003: a zero target is caught by IFERROR, not a #DIV/0! crash", pctAchievement(5000, 0) === "No target set", `got "${pctAchievement(5000, 0)}"`);
+  console.log(`  [bnk-003] R001 2026-03 achievement: ${(pctAchievement(5817.5, 91895) * 100).toFixed(2)}% (real target); a 0 target correctly returns "No target set"`);
+}
+
 // ───────────────────────── Report: not machine-verifiable ─────────────────────────
 const UNVERIFIABLE = [
   ["mis-executive-gov-003", "VBA macro (RefreshAndSave) — no VBA host in this environment; answer makes no specific computed claim, kept to macro-behavior description"],
@@ -263,4 +309,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`\nMIS Excel/Sheets OK — 13 Excel/Sheets task(s) verified against the real dataset or independent arithmetic; ${UNVERIFIABLE.length} VBA/DAX/procedural task(s) reported as unverifiable above.`);
+console.log(`\nMIS Excel/Sheets OK — 16 Excel/Sheets task(s) verified against the real dataset or independent arithmetic; ${UNVERIFIABLE.length} VBA/DAX/procedural task(s) reported as unverifiable above.`);

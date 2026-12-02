@@ -193,7 +193,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
   "mis-executive": {
     title: "Senior MIS Executive",
     summary:
-      "119 original questions, built for real interview prep, across Excel (XLOOKUP, SUMIFS, dynamic arrays, Power Query, VBA), SQL (joins, window functions, CTEs, de-duplication), Power BI/DAX, Google Sheets, Python for MIS, reconciliation and KPI design, Sales/Finance/HR/Operations domain modules, governance at scale, senior responsibilities, and honest AI-assisted work — with 35 hands-on tasks carrying real, executable code, every SQL answer verified against this track's own practice dataset in SQLite.",
+      "166 original questions, built for real interview prep, across Excel (XLOOKUP, SUMIFS, dynamic arrays, Power Query, VBA, Power Pivot), SQL (joins, window functions, CTEs, de-duplication), Power BI/DAX, Tableau, Google Sheets, Python for MIS, ERP/CRM data cleanup (SAP, Tally Prime, CRM exports), banking MIS (incentive slabs, DPD buckets), reconciliation and KPI design, Sales/Finance/HR/Operations domain modules, presentations, governance at scale, senior responsibilities, honest AI-assisted work, and the screening-call and managerial-round questions a real hiring process asks — with hands-on tasks carrying real, executable code, every SQL answer verified against this track's own practice dataset in SQLite.",
     category: "industry",
     rubric: [
       {

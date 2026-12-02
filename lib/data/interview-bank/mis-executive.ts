@@ -1348,7 +1348,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "Why do many Indian employers run their MIS reporting in Google Sheets rather than Excel, and what does that mean for your own skill set as a candidate?",
     answer:
-      "Google Sheets is free, needs no license management across a whole team, and makes real-time multi-user collaboration native. Several people can edit the same sheet at once, without the file-locking conflicts Excel's shared-workbook features have historically struggled with. That matters a lot for a smaller company or team that doesn't want to manage Excel licenses and Office infrastructure for everyone. For a candidate, this means Excel fluency alone isn't a complete MIS skill set in a lot of real job markets. QUERY, IMPORTRANGE, and ARRAYFORMULA are Google Sheets' own equivalents to a lot of Excel's formula and Power Query functionality. Not knowing them at all can be a real, practical gap, depending on which employers you're interviewing with.",
+      "Cost and real-time multi-user editing are the two biggest draws, over Excel's licensing and file-locking limits. Example: a 10-person team edits the same budget sheet at once in Google Sheets, with no file-locking conflicts to work around. Common mistake: assuming Excel fluency alone covers every MIS job, and skipping Sheets entirely. Fix: learn QUERY, IMPORTRANGE, and ARRAYFORMULA too, Sheets' own equivalents to a lot of Excel's formula power. Say this in the interview: 'I know Excel and Sheets both, since a lot of real MIS jobs run on Sheets, not Excel.'",
     lookFor: [
       "names concrete reasons employers choose Sheets (cost, licensing, native real-time collaboration)",
       "frames this as a real, practical skill gap for a candidate who only knows Excel",
@@ -1366,7 +1366,7 @@ export const questions: InterviewQuestion[] = [
     type: "task",
     code: "=QUERY(Sales, \"SELECT * WHERE Col10 = 'Completed' AND Col3 = 'West' AND Col6*Col7 > 400 ORDER BY Col6*Col7 DESC\")",
     answer:
-      "QUERY uses a real SQL-like query language directly inside the formula. It references columns by position, Col1, Col2, and so on, not by header name by default. That's the single biggest adjustment coming from Excel or SQL, where columns are referenced by name. It is a different mental model, not just different syntax for the same idea. The WHERE clause filters on status, region, and the computed revenue threshold all at once. ORDER BY sorts the result the same way SQL would. That's exactly why QUERY feels immediately familiar to anyone who already knows SQL, once the column-by-position quirk is internalized.",
+      "QUERY uses a real SQL-like language directly inside the formula, filtering and sorting in one step. Example: WHERE filters on status, region, and the computed revenue threshold together, and ORDER BY sorts the result, the same way SQL would. Common mistake: expecting to reference columns by header name, the way SQL normally works. Fix: remember QUERY references columns by position, Col1, Col2, and so on, not by name by default. Say this in the interview: 'QUERY feels like SQL, but columns are Col1, Col2 by position, not by header name.'",
     lookFor: [
       "correctly writes the QUERY formula with the SQL-like WHERE and ORDER BY clauses",
       "explicitly calls out the column-by-position (Col1, Col2...) convention as the key adjustment from SQL/Excel",
@@ -1382,7 +1382,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "What does IMPORTRANGE do, and what's the real-world gotcha that trips up a first-time user?",
     answer:
-      "IMPORTRANGE pulls a range of cells from a different Google Sheets file into the current one. That's how a lot of real multi-team Google Sheets reporting works. One team's raw data sheet feeds several other teams' reports, without copying and pasting data around manually. The gotcha almost everyone hits the first time is this. IMPORTRANGE requires an explicit one-time authorization step connecting the two specific files, before it will pull any data. Until that authorization is granted, the formula shows a permission error that looks like the formula itself is broken. It's actually just waiting on that one-time access grant.",
+      "IMPORTRANGE pulls a range of cells from a different Google Sheets file, which is how most multi-team Sheets reporting works without copying data by hand. Example: one team's raw data sheet feeds several other teams' reports, pulled in live through IMPORTRANGE. Common mistake: panicking at the #REF! error IMPORTRANGE shows the very first time it runs, thinking the formula itself is broken. Fix: click the cell showing #REF! and use the 'Allow access' prompt it offers, a one-time step linking the two files. Say this in the interview: 'The first-run #REF! isn't a broken formula'. Add that it's Google asking for a one-time click on Allow access. One more real requirement worth naming: whoever's signed in needs at least view access to the source file. Without that, clicking Allow access still won't pull any data through.",
     lookFor: [
       "correctly describes IMPORTRANGE as pulling data from a different Sheets file",
       "names the real multi-team use case this supports",
@@ -1398,7 +1398,7 @@ export const questions: InterviewQuestion[] = [
     question:
       "When would building a small Apps Script automation make sense in Google Sheets, versus staying with formulas and manual steps?",
     answer:
-      "Formulas and manual steps cover a lot of ground. But Apps Script makes sense once the automation needs to do something formulas fundamentally can't. Sending an email when a condition is met. Running on a time-based trigger with nobody having the sheet open. Reaching out to an external API or another Google service. No formula alone can do any of that, no matter how clever it gets. The same caution that applies to VBA macros applies here too. Apps Script sending something externally, or writing data somewhere permanent, needs the same deliberate human-checkpoint thinking covered earlier. Don't give it blanket trust just because the automation is convenient and the code is short.",
+      "Apps Script earns its place once the job needs something no formula can do at all. Example: sending an email when a condition is met, or running on a schedule with nobody having the sheet open. Common mistake: reaching for Apps Script for something a formula could already handle, just because it feels more capable. Fix: check whether a formula really can't do it first, before writing any script at all. Say this in the interview: 'I'd only reach for Apps Script once a formula really can't do the job'. One more thing worth saying: a script that sends something externally, or writes data permanently, still needs the same human-checkpoint caution as a VBA macro. Don't give it blind trust just because the code is short.",
     lookFor: [
       "names the genuine limits of formulas that Apps Script is needed for (triggers, external actions, email)",
       "doesn't recommend Apps Script for something a formula could already do",
@@ -2049,5 +2049,727 @@ export const questions: InterviewQuestion[] = [
       "states the real, verified result and explicitly notes it came back healthy rather than only reporting problems",
     ],
     lesson: { academy: "data", technology: "sql", section: "advanced" },
+  },
+
+  // ───────────────────────── banking-mis (6: 2 fresher, 3 mid, 1 senior) ─────────────────────────
+  {
+    id: "mis-executive-bnk-001",
+    role: "mis-executive",
+    topic: "banking-mis",
+    level: "mid",
+    type: "task",
+    question:
+      "Write an approximate-match formula returning an RM's incentive rate from a slab table (0% achievement -> 0%, 80% -> 1%, 100% -> 2%, 120% -> 3.5%), given their achievement percentage in A2.",
+    code: "=XLOOKUP(A2, IncentiveSlabs[achievement_pct], IncentiveSlabs[incentive_rate], 0, -1)",
+    answer:
+      "The -1 match mode finds the highest slab the achievement percentage clears. Example: 95% clears the 80% slab but not the 100% one, so the rate is 1%. 105% clears 100%, so the rate is 2%. Common mistake: using exact match, which returns an error for any percentage that isn't exactly 0, 80, 100, or 120. Fix: match mode -1 always picks the band below, not an exact hit. Say this in the interview: 'I use -1 match mode because achievement rarely lands exactly on a slab boundary.'",
+    lookFor: [
+      "correctly uses XLOOKUP's -1 match mode for an approximate, band-based lookup",
+      "gives a concrete example of a percentage landing inside a band, not on a boundary",
+      "explains why exact match would fail for almost every real achievement number",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-bnk-002",
+    role: "mis-executive",
+    topic: "banking-mis",
+    level: "mid",
+    type: "task",
+    question: "Write the same incentive-slab lookup using SUMPRODUCT instead of XLOOKUP, for a version of Excel that doesn't have it.",
+    code: "=INDEX(IncentiveSlabs[incentive_rate], SUMPRODUCT((A2>=IncentiveSlabs[achievement_pct])*1))",
+    answer:
+      "SUMPRODUCT counts how many slab thresholds the achievement percentage clears, and INDEX uses that count as a row position. Example: at 105%, it clears 3 thresholds, 0, 80, and 100, so INDEX returns the 3rd rate, 2%. Common mistake: assuming SUMPRODUCT alone returns the rate, when it only returns the count. INDEX does the real retrieval. Fix: always pair SUMPRODUCT's count with INDEX to pull the matching rate. Say this in the interview: 'SUMPRODUCT counts matching slabs, INDEX turns that count into the real rate.'",
+    lookFor: [
+      "correctly uses SUMPRODUCT to count cleared thresholds, and INDEX to retrieve the rate",
+      "gives a concrete worked example (105% clearing 3 thresholds)",
+      "explains SUMPRODUCT alone only returns a count, not the final rate",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-bnk-003",
+    role: "mis-executive",
+    topic: "banking-mis",
+    level: "mid",
+    type: "task",
+    question: "Write a goal-sheet % achievement formula that doesn't crash when a rep's target is 0.",
+    code: '=IFERROR(C2/D2, "No target set")',
+    answer:
+      "Dividing by a zero target produces a #DIV/0! error, and IFERROR catches it with a clear message instead. Example: run against the real dataset, rep R001's March target was $91,895 against $5,817.50 completed. That's a real 6.33% achievement. A target of 0 instead correctly returns 'No target set'. Common mistake: leaving the formula unprotected, so one rep with no target set breaks the whole sheet with a visible error. Fix: wrap every target-based division in IFERROR with a specific message. Say this in the interview: 'A zero target shouldn't crash the sheet. IFERROR turns it into a clear, readable message.'",
+    lookFor: [
+      "correctly wraps the division in IFERROR with a specific, readable message",
+      "states the real, verified example from the dataset (R001, 6.33%)",
+      "explains why an unprotected formula would break the whole sheet on one bad row",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-bnk-004",
+    role: "mis-executive",
+    topic: "banking-mis",
+    level: "fresher",
+    question: "What's a DPD bucket, and why does a banking MIS report group accounts into buckets instead of just one overdue count?",
+    answer:
+      "DPD means days past due, and a bucket groups accounts by how overdue they are, as a reporting category. Example: a 1-30 DPD bucket and a 90+ DPD bucket represent very different risk levels. Both are technically 'overdue,' but that word alone hides a lot. Common mistake: reporting one combined overdue total, which hides how serious the overdue accounts really are. Fix: always break overdue accounts into buckets for reporting, not one flat number. Say this in the interview: 'DPD buckets show how overdue, not just whether overdue. That's what the business really needs to see.'",
+    lookFor: [
+      "correctly defines a DPD bucket as a days-overdue reporting category",
+      "explains why a single combined overdue total hides real risk differences",
+      "treats this purely as a reporting category, with no regulatory claim attached",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-bnk-005",
+    role: "mis-executive",
+    topic: "banking-mis",
+    level: "fresher",
+    question: "What's the difference between a branch-wise MIS report and an RM-wise (relationship manager) one?",
+    answer:
+      "Branch-wise groups numbers by physical branch location. RM-wise groups the same numbers by the individual relationship manager handling the account. Example: one branch might have five RMs, each with a very different individual performance hidden inside the branch's combined total. Common mistake: only building the branch-wise view, which can hide one underperforming RM behind four strong ones. Fix: build both views, since each answers a different real question. Say this in the interview: 'Branch-wise shows location performance. RM-wise shows individual performance. Neither view replaces the other.'",
+    lookFor: [
+      "correctly distinguishes branch-wise (location) from RM-wise (individual) grouping",
+      "explains how a branch total can hide individual RM variation",
+      "states both views are needed, since they answer different questions",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-bnk-006",
+    role: "mis-executive",
+    topic: "banking-mis",
+    level: "senior",
+    question: "A branch manager asks you to combine the DPD buckets into one simplified 'overdue' flag for a quick weekly summary. How do you respond?",
+    answer:
+      "Build the simplified view they asked for, but keep the real buckets available right alongside it, not replaced entirely. Example: a one-line 'overdue' flag for the weekly glance works well. Add a link, or a second tab, holding the real bucket breakdown for anyone who needs it. Common mistake: deleting the bucket detail entirely because the simplified version was requested. Fix: add a summary view, don't remove the underlying detail that real risk decisions still depend on. Say this in the interview: 'I'd add the simple view they asked for, but never delete the bucket detail underneath it.'",
+    lookFor: [
+      "builds the requested simplified view without removing the underlying bucket detail",
+      "explains why the detailed buckets still matter for real risk decisions",
+      "proposes a concrete way to keep both views available side by side",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "advanced" },
+  },
+
+  // ───────────────────────── erp-crm-data (8: 3 fresher, 3 mid, 2 senior) ─────────────────────────
+  {
+    id: "mis-executive-erp-001",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "fresher",
+    question: "In SAP, what's the practical difference between viewing a report through an ALV screen versus pulling the same table via SE16N?",
+    answer:
+      "An ALV screen shows a formatted, report-style view, often already filtered or summarized for a specific purpose. SE16N shows a raw table view, built for looking up records directly, not for a polished report layout. Example: a sales report might be viewed through its own ALV transaction. Checking one specific record's raw field values is more of an SE16N job. Common mistake: trying to export a raw table through an ALV-style report when SE16N is the simpler, more direct path. Fix: match the tool to the task, report layout versus raw lookup. Say this in the interview: 'ALV is for a formatted report. SE16N is for a raw table lookup.'",
+    lookFor: [
+      "correctly distinguishes ALV (formatted report view) from SE16N (raw table viewer)",
+      "gives a concrete example of when each is the right tool",
+      "avoids any specific feature claim beyond this generic distinction",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-erp-002",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "fresher",
+    question: "What's the Day Book in Tally Prime, and why would an MIS analyst pull from it rather than a single ledger?",
+    answer:
+      "The Day Book shows every voucher entry for a period in one chronological list, across all ledgers at once. A single ledger only shows entries for that one account. Example: reconciling a full day's transactions needs the Day Book's complete view, not one ledger at a time. Common mistake: pulling individual ledgers one by one to rebuild a full day's picture manually. Fix: start from the Day Book when the real question spans more than one ledger. Say this in the interview: 'Day Book gives me the full chronological picture. A single ledger only gives me one account's slice of it.'",
+    lookFor: [
+      "correctly describes the Day Book as a chronological, all-ledger view",
+      "explains why rebuilding a full-day view from individual ledgers is the wrong approach",
+      "makes no specific feature claim beyond this generic distinction",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-erp-003",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "fresher",
+    question: "What are GSTR-1 and GSTR-3B, as report names you might see referenced in Tally Prime exports?",
+    answer:
+      "They're two different GST return report names, each covering a different scope. Example: one tracks outward supplies in detail, the other is a summary return. An analyst pulling GST data needs to know which one a request is really asking for. Common mistake: treating the two report names as interchangeable just because both relate to GST. Fix: always confirm with the requester which specific report they mean before pulling data. Say this in the interview: 'I'd confirm which specific GST report is meant, since the two serve different purposes.'",
+    lookFor: [
+      "correctly names GSTR-1 and GSTR-3B as distinct GST return reports",
+      "explains why treating them as interchangeable is a real mistake",
+      "makes no claim about specific GST compliance rules, only the report names",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-erp-004",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "mid",
+    question: "A CRM export has obvious duplicate lead records. What's your real approach to de-duplicating it before analysis?",
+    answer:
+      "Pick a real matching key first, like email or phone, not just an exact full-row match. Example: two leads with the same email but a slightly different spelled name are still the same real person. An exact-row dedupe would miss that entirely. Common mistake: deduplicating only on perfectly identical rows, which misses near-duplicates with small formatting differences. Fix: normalize the key field first, trim whitespace, lowercase email, then dedupe on that cleaned key. Say this in the interview: 'I'd dedupe on a cleaned key field, not a perfect full-row match, since real-world data rarely matches perfectly.'",
+    lookFor: [
+      "proposes deduplicating on a real matching key (email/phone), not a perfect full-row match",
+      "gives a concrete example of a near-duplicate an exact match would miss",
+      "proposes cleaning the key field first before comparing",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-erp-005",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "mid",
+    question: "A CRM export has timestamps in UTC, but the sales team reports in IST. Why does this matter for a daily report?",
+    answer:
+      "A lead logged late at night IST can show up as the next calendar day once converted from UTC, or vice versa. Example: a lead at 11:45 PM IST on the 1st could appear as the 2nd in UTC, shifting which day's report it counts toward. Common mistake: running daily totals directly on the raw UTC timestamp without converting it first. Fix: convert every timestamp to the reporting time zone before grouping by day. Say this in the interview: 'I always convert to the real reporting time zone before grouping by date, or the daily totals drift.'",
+    lookFor: [
+      "explains how a time zone mismatch can shift which calendar day a record counts toward",
+      "gives a concrete example of a record crossing the day boundary",
+      "proposes converting time zones before any date-based grouping",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-erp-006",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "mid",
+    question: "A CRM picklist field (like 'Lead Status') shows several near-identical values, like 'Qualified' and 'qualified ' with a trailing space. How does this affect a report, and what's the fix?",
+    answer:
+      "A pivot or group-by sees these as different values entirely, splitting one real category into two or three smaller ones. Example: a status breakdown shows 'Qualified' at 40 and 'qualified ' at 12, when the real total is 52 leads in one category. Common mistake: reporting the split totals as if they were really different statuses. Fix: trim and standardize case on picklist fields before any grouping or reporting. Say this in the interview: 'I'd clean the picklist field first, since case and whitespace differences silently split one real category into several.'",
+    lookFor: [
+      "explains how whitespace/case differences silently split one category into several",
+      "gives a concrete example of the resulting undercount in a single category",
+      "proposes cleaning the picklist field before grouping",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-erp-007",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "senior",
+    question: "Finance's ERP-derived revenue number and your CRM-derived sales number don't match for the same month. How do you lead the reconciliation?",
+    answer:
+      "Get both sides' real definitions on the table before comparing numbers further. Example: finance might recognize revenue at invoice. The CRM counts a deal as 'closed-won' the moment it's marked that way, well before any invoice exists. Common mistake: assuming one system must be wrong, instead of checking whether they're measuring two really different moments. Fix: name the exact timing difference, then decide which one really answers the real question being asked. Say this in the interview: 'I'd check whether they're measuring the same event at different times, before assuming either number is simply wrong.'",
+    lookFor: [
+      "gets both sides' real definitions before comparing the numbers",
+      "names a concrete, realistic timing difference (invoice vs closed-won)",
+      "doesn't assume either system is simply wrong without checking definitions first",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "advanced" },
+  },
+  {
+    id: "mis-executive-erp-008",
+    role: "mis-executive",
+    topic: "erp-crm-data",
+    level: "senior",
+    question: "How would you build a repeatable monthly process for pulling and cleaning ERP/CRM exports, so it doesn't depend on you remembering every cleaning step by hand?",
+    answer:
+      "Write the cleaning steps down once, as a real, repeatable sequence, not something held only in memory. Example: a short written checklist, dedupe key, time zone conversion, picklist cleanup, in a fixed order every month. Common mistake: redoing the cleanup from memory each month, which drifts slightly every time someone new runs it. Fix: document the exact steps once, and treat any change to that process as a deliberate update, not a one-off improvisation. Say this in the interview: 'I'd write the steps down once, so the process doesn't quietly drift depending on who's running it that month.'",
+    lookFor: [
+      "proposes writing the cleaning steps down as a fixed, repeatable sequence",
+      "explains the real risk of redoing cleanup from memory each month",
+      "treats any process change as deliberate, not an improvised one-off",
+    ],
+    lesson: { academy: "data", technology: "excel", section: "advanced" },
+  },
+
+  // ───────────────────────── tableau (8: 2 fresher, 4 mid, 2 senior) ─────────────────────────
+  {
+    id: "mis-executive-tbl-001",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "fresher",
+    question: "Tableau auto-classifies a field as a dimension or a measure when you connect to data. When does that auto-classification go wrong for an MIS analyst?",
+    answer:
+      "It goes wrong on a numeric field that's really a label, not a quantity to sum. Example: a rep_id or a year column is numeric, but Tableau may still try to sum it by default, which produces a meaningless total. Common mistake: dragging a field onto a shelf and trusting the default aggregation without checking it first. Fix: manually convert a numeric-but-categorical field to a dimension before using it. Say this in the interview: 'I always check a numeric field's real role before trusting Tableau's default classification.'",
+    lookFor: [
+      "names a concrete field type Tableau misclassifies (numeric ID or year)",
+      "explains the real consequence (a meaningless sum on a label field)",
+      "commits to manually checking and converting the field's role",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-tbl-002",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "fresher",
+    question: "An MIS dashboard built on a live connection is slow for everyone opening it each morning. What's the first thing you'd check?",
+    answer:
+      "Whether it really needs to-the-minute freshness, or whether an extract refreshed once overnight would serve the same real purpose. Example: a daily sales dashboard checked once each morning doesn't need a live query running on every single open. Common mistake: assuming live is always 'better' because it sounds more current. Fix: switch to a scheduled extract wherever true live data isn't really required. Say this in the interview: 'I'd check whether live freshness is really needed before assuming a live connection is the right choice.'",
+    lookFor: [
+      "questions whether true live freshness is really needed for this use case",
+      "proposes a scheduled extract as the likely fix",
+      "rejects 'live is always better' as the default assumption",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-tbl-003",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "mid",
+    question: "Write an LOD expression returning each rep's total revenue, fixed at the rep level, regardless of what other filters a dashboard view applies.",
+    code: "{FIXED [Rep ID] : SUM([Revenue])}",
+    answer:
+      "FIXED computes its result at exactly the dimension named, here rep, ignoring whatever other filters or grouping the current view applies on top of it. Example: even if the view is also sliced by month, each rep's FIXED total still reflects their real full-period revenue, not just that month's slice. Common mistake: using a regular SUM(), which recalculates per visible row and changes as filters change. Fix: use FIXED when a number needs to stay anchored at one dimension, regardless of view-level filtering. Say this in the interview: 'FIXED anchors the calculation at one dimension, no matter what else the view filters by.'",
+    lookFor: [
+      "correctly writes the FIXED LOD expression at the rep level",
+      "explains FIXED ignores other view-level filtering/grouping",
+      "contrasts this with a regular SUM() that recalculates per visible row",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-tbl-004",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "mid",
+    question: "What's the real difference between an INCLUDE and an EXCLUDE level-of-detail expression?",
+    answer:
+      "INCLUDE adds a dimension's detail into the calculation beyond what the view shows. EXCLUDE removes a dimension's detail the view would otherwise include. Example: viewing revenue by region, an INCLUDE on rep computes something at the rep level first, then aggregates up to region. An EXCLUDE on month collapses month-level detail the view might otherwise be sliced by. Common mistake: treating INCLUDE and EXCLUDE as opposites of FIXED, rather than understanding what each really adds or removes. Fix: ask whether you need finer detail (INCLUDE) or coarser detail (EXCLUDE) than the view itself shows. Say this in the interview: 'INCLUDE adds detail the view doesn't show. EXCLUDE removes detail the view would otherwise have.'",
+    lookFor: [
+      "correctly distinguishes INCLUDE (adds finer detail) from EXCLUDE (removes detail)",
+      "gives a concrete example of each",
+      "frames the choice around needing finer or coarser detail than the current view",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-tbl-005",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "mid",
+    question: "A regular filter and a context filter both narrow a view. Why would an MIS analyst deliberately add one filter to context instead of leaving it as a regular filter?",
+    answer:
+      "Context filters run first, before any other filter or calculation, creating a smaller working set everything else then operates on. Example: filter to one region first, as a context filter, before a Top-5-reps calculation runs. The Top 5 is then computed only within that region, not across the whole dataset. Common mistake: leaving every filter as a regular filter and getting a Top N result that ignores an intended narrowing step entirely. Fix: move the narrowing filter into context whenever a later calculation depends on it running first. Say this in the interview: 'I'd use context when a later calculation needs an earlier filter already applied first.'",
+    lookFor: [
+      "explains context filters run first and create a smaller working set",
+      "gives a concrete example of an ordering dependency (region filter before Top N)",
+      "ties the decision to whether a later calculation depends on this ordering",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-tbl-006",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "mid",
+    question: "What's a dashboard action in Tableau, and how does it change the way a stakeholder really uses an MIS dashboard?",
+    answer:
+      "A dashboard action lets clicking or hovering on one view filter or highlight another view, without the stakeholder touching a separate filter control. Example: clicking a region on a map filters the revenue table below it to just that region automatically. Common mistake: building every interaction as a separate filter control, which clutters the dashboard with controls nobody needs to think about. Fix: use actions to make the dashboard feel direct, click what you care about, see the rest update. Say this in the interview: 'Actions let the dashboard respond to what someone clicks, not just what they manually filter.'",
+    lookFor: [
+      "correctly describes a dashboard action as click/hover-driven filtering or highlighting",
+      "gives a concrete example (clicking a map region filters a table)",
+      "explains why this reduces clutter versus a separate filter control for everything",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-tbl-007",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "senior",
+    question: "Your org already has Power BI licenses for everyone, but a new hire strongly prefers Tableau. How do you decide which tool a new MIS dashboard should use?",
+    answer:
+      "Weigh the real switching cost against the real benefit, not personal preference alone. Example: a new, standalone dashboard with no dependency on existing Power BI reports might reasonably use Tableau. One that needs to sit alongside an existing Power BI suite probably shouldn't. Common mistake: picking the tool based on who happens to prefer it, ignoring the cost of maintaining two separate BI tools long-term. Fix: weigh integration needs and long-term maintenance cost before personal preference. Say this in the interview: 'I'd weigh integration and maintenance cost first. Preference alone isn't enough reason to run two BI tools.'",
+    lookFor: [
+      "weighs integration needs and long-term maintenance cost, not just preference",
+      "gives a concrete example of when a second tool might still be reasonable",
+      "doesn't treat personal preference alone as sufficient justification",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "advanced" },
+  },
+  {
+    id: "mis-executive-tbl-008",
+    role: "mis-executive",
+    topic: "tableau",
+    level: "senior",
+    question: "A dashboard has grown to 8 filters and several dashboard actions, and stakeholders say they can no longer find the view they want. How would you redesign it?",
+    answer:
+      "Cut the filters down to the 2 or 3 that stakeholders really use regularly, and remove the rest, rather than just rearranging all 8. Example: tracking which filters really get changed in real use often shows most of the 8 are set once and never touched again. Common mistake: adding more structure, like grouping filters into collapsible sections, instead of removing the ones nobody really uses. Fix: measure real usage first, then cut, don't just reorganize clutter. Say this in the interview: 'I'd cut unused filters based on real usage data, not just reorganize the clutter into tidier sections.'",
+    lookFor: [
+      "proposes cutting unused filters based on real usage, not just reorganizing them",
+      "proposes measuring real filter usage before deciding what to cut",
+      "rejects adding more structure as a substitute for actually removing clutter",
+    ],
+    lesson: { academy: "data", technology: "tableau", section: "advanced" },
+  },
+
+  // ───────────────────────── power-pivot (5: 2 fresher, 2 mid, 1 senior) ─────────────────────────
+  {
+    id: "mis-executive-ppv-001",
+    role: "mis-executive",
+    topic: "power-pivot",
+    level: "fresher",
+    question: "What is Power Pivot, in plain terms, and how is it different from a regular Excel pivot table?",
+    answer:
+      "Power Pivot is Excel's own built-in data model. It lets several tables sit together with real relationships between them, instead of one flat range behind a regular pivot. Example: Sales, Reps, and Targets can live in the model as three related tables, instead of being merged into one wide sheet first with formulas. Common mistake: assuming Power Pivot is just a fancier pivot table, missing that the real difference is the relational model underneath it. Fix: think of it as a small database living inside Excel, not a pivot table feature. Say this in the interview: 'Power Pivot is a real data model inside Excel, not just a bigger pivot table.'",
+    lookFor: [
+      "correctly describes Power Pivot as a relational data model, not just a bigger pivot",
+      "gives a concrete example of related tables living in the model",
+      "frames it as a small database inside Excel, not a pivot table feature",
+    ],
+    lesson: { academy: "data", technology: "power-bi", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-ppv-002",
+    role: "mis-executive",
+    topic: "power-pivot",
+    level: "fresher",
+    question: "Why would you build a relationship between two tables in the data model, instead of using VLOOKUP or XLOOKUP to merge them into one sheet first?",
+    answer:
+      "A relationship keeps both tables separate but lets them work together, without duplicating every rep's name onto every single sales row. Example: a Sales table with 10,000 rows doesn't need Rep Name repeated 10,000 times once a real relationship links it to Reps. Common mistake: merging everything into one wide sheet first, out of habit, even when the model would handle it more cleanly. Fix: build the relationship instead of merging, once more than one related table is involved. Say this in the interview: 'A relationship avoids duplicating data across every row. A VLOOKUP merge doesn't.'",
+    lookFor: [
+      "explains a relationship avoids duplicating related data across every row",
+      "gives a concrete example (10,000 sales rows vs one small Reps table)",
+      "frames this as the real reason to prefer the model over a VLOOKUP merge",
+    ],
+    lesson: { academy: "data", technology: "power-bi", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-ppv-003",
+    role: "mis-executive",
+    topic: "power-pivot",
+    level: "mid",
+    question: "In Power Pivot, what's the real difference between a calculated column and a measure, and when would you reach for each?",
+    answer:
+      "A calculated column computes once per row and is stored in the model, like a regular column. A measure computes on the fly, based on whatever filters a pivot table currently applies. Example: a full name built from first and last name is a calculated column. A total revenue that should change as a region slicer is clicked is a measure. Common mistake: building a measure for something that's really a fixed per-row value, which adds needless recalculation. Fix: match the choice to whether the value should respond to filters or stay fixed per row. Say this in the interview: 'A calculated column is fixed per row. A measure responds to whatever the pivot is currently filtered by.'",
+    lookFor: [
+      "correctly distinguishes a stored, per-row calculated column from a dynamically computed measure",
+      "gives a concrete example of each",
+      "ties the choice to whether the value should respond to filters",
+    ],
+    lesson: { academy: "data", technology: "power-bi", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-ppv-004",
+    role: "mis-executive",
+    topic: "power-pivot",
+    level: "mid",
+    question: "Write a basic CALCULATE measure for total revenue in the North region only, that still shows up correctly no matter what a pivot table's own filters do.",
+    code: 'North Revenue = CALCULATE([Total Revenue], Sales[region] = "North")',
+    answer:
+      "CALCULATE modifies the filter context a measure runs in, here forcing region to North regardless of whatever else the pivot is sliced by. Example: even if the pivot is currently filtered to a different region entirely, this measure still shows North's number as a fixed reference point. Common mistake: expecting this measure to change when the pivot's own region filter changes, since CALCULATE is explicitly overriding that. Fix: use CALCULATE exactly when you need a fixed comparison point independent of the pivot's own filters. Say this in the interview: 'CALCULATE lets me pin one specific slice as a fixed reference, no matter what else the pivot filters by.'",
+    lookFor: [
+      "correctly writes the CALCULATE measure with the region condition",
+      "explains CALCULATE overrides the pivot's own filter context for this measure",
+      "gives the real use case: a fixed comparison point regardless of other filtering",
+    ],
+    lesson: { academy: "data", technology: "power-bi", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-ppv-005",
+    role: "mis-executive",
+    topic: "power-pivot",
+    level: "senior",
+    question: "How do you decide when a team should move from VLOOKUP-merging everything into one sheet, to building a real Power Pivot data model?",
+    answer:
+      "Watch for the real signs of outgrowing the merge-everything approach, not a fixed row-count rule. Example: formulas slowing down noticeably, or the same lookup repeated across many sheets. A new related table needing yet another round of merging every time it's added is another sign. Common mistake: waiting until the workbook is in real trouble before considering the model at all. Fix: move to the model once lookups are repeated across multiple sheets or reports, not just once performance visibly suffers. Say this in the interview: 'I'd watch for repeated lookups across sheets and growing merge complexity, not just wait for the workbook to slow down.'",
+    lookFor: [
+      "names concrete real signs of outgrowing the merge approach, not a fixed row-count rule",
+      "proposes moving to the model proactively, before performance visibly suffers",
+      "gives a concrete example of a growing-complexity signal",
+    ],
+    lesson: { academy: "data", technology: "power-bi", section: "advanced" },
+  },
+
+  // ───────────────────────── presentations (6: 2 fresher, 2 mid, 2 senior) ─────────────────────────
+  {
+    id: "mis-executive-pres-001",
+    role: "mis-executive",
+    topic: "presentations",
+    level: "fresher",
+    question: "Why does 'one message per slide' matter for an MIS review deck, beyond just looking cleaner?",
+    answer:
+      "A slide trying to carry three messages usually ends up with none of them landing clearly. Example: a slide showing revenue, headcount, and customer complaints together forces the viewer to guess which number really matters right now. Common mistake: cramming everything related onto one slide because it feels efficient to the builder. Fix: split it into separate slides, one clear takeaway each. Say this in the interview: 'One message per slide isn't about looking cleaner. It's about making sure the one thing that matters really lands.'",
+    lookFor: [
+      "explains why multiple messages on one slide usually means none land clearly",
+      "gives a concrete example of a slide trying to carry too much",
+      "frames this as a communication issue, not just a visual-design preference",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-pres-002",
+    role: "mis-executive",
+    topic: "presentations",
+    level: "fresher",
+    question: "You have a trend over 12 months and a comparison across 4 regions for the same deck. Why would you use two different chart types, not one for both?",
+    answer:
+      "A trend over time and a comparison across categories are two different visual tasks, and no single chart type is best at both. Example: a line chart suits the 12-month trend, while a bar chart suits comparing 4 regions side by side. Common mistake: forcing both into one chart type because it feels simpler to build just one. Fix: pick the chart shape that matches each specific task, not one default for everything. Say this in the interview: 'I pick the chart type based on the real task, trend versus comparison, not one default for both.'",
+    lookFor: [
+      "correctly identifies trend-over-time and category-comparison as different visual tasks",
+      "names the right chart type for each (line for trend, bar for comparison)",
+      "rejects forcing one chart type to serve both tasks",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-pres-003",
+    role: "mis-executive",
+    topic: "presentations",
+    level: "mid",
+    question: "What's a sensible structure for a monthly business review deck, beyond just 'put all the numbers in'?",
+    answer:
+      "Lead with the headline numbers and what they mean, then go into supporting detail, not the reverse order. Example: slide one shows revenue versus target and the one-line takeaway, with detailed breakdowns by region or product following after. Common mistake: opening with raw detail and making the audience wait for the real takeaway. Fix: put the conclusion first, then the evidence supporting it. Say this in the interview: 'I lead with the takeaway, then the supporting detail. Not the other way around.'",
+    lookFor: [
+      "proposes leading with headline numbers and the takeaway, not raw detail first",
+      "gives a concrete example of the right slide-one content",
+      "explains why opening with detail makes the audience wait too long for the point",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-pres-004",
+    role: "mis-executive",
+    topic: "presentations",
+    level: "mid",
+    question: "What goes into a one-slide executive summary, when leadership won't read the full 20-slide deck?",
+    answer:
+      "The 2 or 3 numbers that would really change what leadership does next, not a condensed version of every slide. Example: 'Revenue is 8% under target, driven mainly by one region. Here's the one action already underway.' Common mistake: trying to summarize all 20 slides into one, which just produces a smaller, equally dense slide. Fix: pick only what demands a decision or action, and leave the rest in the full deck. Say this in the interview: 'An executive summary isn't a shrink of everything. It's only what demands a decision.'",
+    lookFor: [
+      "focuses on the few numbers that would really change a decision, not a condensed everything",
+      "gives a concrete example of a tight, action-oriented summary",
+      "rejects compressing all 20 slides into one as the wrong approach",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-pres-005",
+    role: "mis-executive",
+    topic: "presentations",
+    level: "senior",
+    question: "You have to present a real miss, like revenue well below target, to senior leadership. How do you structure that slide without either hiding the number or sounding like you're making excuses?",
+    answer:
+      "State the real number plainly first, then the real cause, then what's already being done about it, in that order. Example: 'Revenue is 12% under target, driven by a slower-than-expected product launch. Here are the two changes already in motion.' Common mistake: leading with context and excuses before the number itself, which reads as avoidance. Fix: number first, cause second, action third, every time, with no exceptions. Say this in the interview: 'I lead with the real number, then the cause, then the action. Never bury the number in context first.'",
+    lookFor: [
+      "leads with the real number first, not context or excuses",
+      "follows with a real cause and a concrete action already underway",
+      "explains why leading with context instead reads as avoidance",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "advanced" },
+  },
+  {
+    id: "mis-executive-pres-006",
+    role: "mis-executive",
+    topic: "presentations",
+    level: "senior",
+    question: "A stakeholder asks you to make a chart 'look better' by removing a data point that makes the trend look worse. How do you handle this?",
+    answer:
+      "Push back on removing real data, but stay open to real improvements in presentation that don't hide anything. Example: offering a clearer chart type or adding context for an unusual month is fine. Deleting the inconvenient data point itself is not. Common mistake: quietly complying to avoid an uncomfortable conversation with a stakeholder. Fix: separate 'make it clearer' from 'make it look better by hiding something,' and only agree to the first. Say this in the interview: 'I'll improve clarity, but I won't remove real data just to make a trend look better than it is.'",
+    lookFor: [
+      "refuses to remove real data, even under pressure from a stakeholder",
+      "stays open to genuine clarity improvements that don't hide anything",
+      "clearly separates 'clearer presentation' from 'hiding inconvenient data'",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "advanced" },
+  },
+
+  // ───────────────────────── screening-call (8: 4 fresher, 3 mid, 1 senior) ─────────────────────────
+  {
+    id: "mis-executive-scr-001",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "fresher",
+    question: "What's your notice period, and could you start sooner if we needed you to?",
+    answer:
+      "Give the real number, and say plainly whether it's flexible at all. Example: 'My notice period is 30 days'. Add that you could discuss handing over early if that helps. Common mistake: being vague, like saying 'not too long,' which sounds evasive rather than direct. Fix: state the real number first, then add any flexibility right after it, in one short line. Say this in the interview: give the exact period, then one sentence on flexibility, nothing more than that.",
+    redFlags: ["gives a vague, non-numeric answer instead of the real notice period"],
+    lookFor: [
+      "gives a direct, specific answer rather than a vague one",
+      "states flexibility honestly rather than over-promising",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-scr-002",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "fresher",
+    question: "We'll give you a practical Excel test before the next round. Are you comfortable with that, and what would you want to know beforehand?",
+    answer:
+      "Say yes plainly, and ask one real clarifying question instead of just agreeing blindly to anything. Example: 'Yes, that's fine.' Ask whether it's a live test or a take-home file, and roughly how long to plan for it. Common mistake: agreeing without asking anything at all, then being caught off guard by the format. Fix: ask about format and time upfront, so you can prepare properly beforehand. Say this in the interview: accept plainly, then ask one real, useful clarifying question about it.",
+    redFlags: ["agrees without asking anything about format or time, then seems unprepared"],
+    lookFor: [
+      "accepts the test plainly and confidently",
+      "asks one real, useful clarifying question about format or timing",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-scr-003",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "fresher",
+    question: "How would you rate your SQL skills, honestly?",
+    answer:
+      "Give a real, specific self-rating tied to what you've really built, not a vague 'intermediate' label. Example: 'I'm comfortable with joins, GROUP BY, and basic window functions.' Add that you haven't worked much with CTEs yet, but understand the concept. Common mistake: inflating your level to sound stronger, then struggling visibly in the technical round. Fix: name specific things you can and can't yet do, honestly. Say this in the interview: name concrete skills you have, and one honest gap.",
+    redFlags: ["inflates their skill level, then struggles visibly once tested on it"],
+    lookFor: [
+      "gives specific, concrete skills rather than a vague label",
+      "honestly names at least one real gap instead of overstating ability",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-scr-004",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "fresher",
+    question: "Why MIS, rather than a pure data analyst or a pure finance role?",
+    answer:
+      "Give a real, specific reason, not a generic 'I like working with data' answer. Example: 'I like that MIS sits between the raw numbers and the people deciding things with them'. It's not just producing the number, and not just using it either. Common mistake: giving an answer that would apply equally to any data-adjacent job. Fix: name something specific about the MIS role itself that interests you. Say this in the interview: name one real thing about MIS, not a generic data-job answer.",
+    redFlags: ["gives a generic answer that would fit any data-related job equally"],
+    lookFor: [
+      "names something specific to MIS, not a generic data-job answer",
+      "shows real understanding of what makes MIS distinct from pure analytics or finance",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "fundamentals" },
+  },
+  {
+    id: "mis-executive-scr-005",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "mid",
+    question: "Walk me through your experience building and maintaining recurring reports.",
+    answer:
+      "Give a short, chronological summary: where, how long, what you really built and maintained. Example: '2 years building and maintaining a weekly sales MIS report'. Add the next real step too: automating part of the cleanup with Power Query. Common mistake: a long, unstructured answer that wanders without a clear timeline anyone can follow. Fix: keep it to tools, duration, and real responsibilities, in order. Say this in the interview: give a tight, chronological summary in well under a minute.",
+    redFlags: ["gives a long, unstructured answer with no clear timeline"],
+    lookFor: [
+      "gives a tight, chronological summary of real experience",
+      "names concrete tools and responsibilities, not vague descriptions",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-scr-006",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "mid",
+    question: "How many recurring reports do you currently own, and how do you keep them all on schedule?",
+    answer:
+      "Give the real number, and name one real habit that keeps them on track, not just 'I'm organized.' Example: 'I own 5 recurring reports'. Add that you keep a simple tracker with each one's schedule and last-run date. Common mistake: claiming to manage a large number of reports with no concrete system behind that claim. Fix: name a specific tracking habit, not just a general claim of being organized. Say this in the interview: give the real number, then one concrete tracking habit.",
+    redFlags: ["claims to manage many reports with no concrete system described"],
+    lookFor: [
+      "gives a real, specific number rather than a vague estimate",
+      "names a concrete tracking habit, not just a general claim of being organized",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-scr-007",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "mid",
+    question: "Tell me about a time a stakeholder asked for a number, and your own first calculation turned out wrong.",
+    answer:
+      "Give a real example, name what really went wrong, and say what you changed because of it. Example: 'I once summed a text-formatted price column and silently undercounted revenue. I now always check column types before summing.' Common mistake: claiming you've never made a real mistake, which sounds unbelievable rather than impressive. Fix: name one real mistake honestly, and the concrete habit it led to. Say this in the interview: name a real mistake, briefly, then the habit it created.",
+    redFlags: ["claims to have never made a real mistake, which sounds evasive"],
+    lookFor: [
+      "gives a real, specific example rather than deflecting the question",
+      "names a concrete habit the mistake led to, not just an apology",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-scr-008",
+    role: "mis-executive",
+    topic: "screening-call",
+    level: "senior",
+    question: "What are your salary expectations?",
+    answer:
+      "Give a real range you'd accept, based on your own research, not a specific number pulled from nowhere. Example: 'Based on what I've seen for this role, I'm looking at a range'. Add that you'd be glad to discuss it once you understand the full package offered. Common mistake: naming one exact figure with no flexibility, or dodging the question entirely instead of answering. Fix: give a reasoned range, and stay open to discussing the full package, not just the base number. Say this in the interview: give a reasoned range, tied to your own research, not a blind guess.",
+    redFlags: ["dodges the question entirely, or gives one rigid number with zero flexibility"],
+    lookFor: [
+      "gives a reasoned range rather than a rigid single figure or a dodge",
+      "ties the range to real research, not an arbitrary guess",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "advanced" },
+  },
+
+  // ───────────────────────── managerial-round (6: 2 mid, 4 senior) ─────────────────────────
+  {
+    id: "mis-executive-mgr-001",
+    role: "mis-executive",
+    topic: "managerial-round",
+    level: "mid",
+    question: "Two departments bring conflicting numbers for what should be the same metric into a meeting. How do you handle this in the room?",
+    answer:
+      "Name the likely category of discrepancy out loud if one is visible, and commit to a fast follow-up with the reconciled answer. Example: 'This looks like a gross-versus-net difference'. Add that you'll confirm and get back to both of them within the hour. Common mistake: picking a side on the spot without having really compared the two methodologies. Fix: avoid committing to one number as definitively correct until it's been checked. Say this in the interview: name the likely discrepancy category, then commit to a fast, specific follow-up.",
+    lookFor: [
+      "names a likely discrepancy category rather than staying silent or guessing a winner",
+      "commits to a fast, specific follow-up instead of a confident-sounding guess",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-mgr-002",
+    role: "mis-executive",
+    topic: "managerial-round",
+    level: "mid",
+    question: "You get an urgent ad-hoc request in the middle of your scheduled monthly reporting cycle. How do you triage it?",
+    answer:
+      "Check whether the request can really be answered correctly in the time given, not just agree to the deadline outright. Example: a simple lookup against already-clean data might be fine fast. A request needing the same cleaning discipline as any other number doesn't become safe to rush, though. Common mistake: quietly rushing through cleaning steps just because the request sounds urgent. Fix: push back on the timeline directly if it isn't realistic, rather than risking a wrong answer. Say this in the interview: assess whether the real timeline is realistic, and push back if it isn't.",
+    lookFor: [
+      "assesses whether the specific request can be answered correctly in the given time",
+      "refuses to skip cleaning steps just because the request is urgent",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "intermediate" },
+  },
+  {
+    id: "mis-executive-mgr-003",
+    role: "mis-executive",
+    topic: "managerial-round",
+    level: "senior",
+    question: "How would you decide whether to automate a manual report your team has been building by hand for years?",
+    answer:
+      "Weigh the real effort of automating against the real time it currently costs every single cycle, not just whether automation sounds like the modern choice. Example: a report taking 4 hours every week for years is worth real investment. A report run once a quarter may not justify the same automation effort. Common mistake: automating everything by default, even reports that rarely run or barely cost any time. Fix: calculate the real recurring cost first, then decide if automation pays for itself. Say this in the interview: weigh real recurring cost against real automation effort, not a default assumption either way.",
+    lookFor: [
+      "weighs the real recurring time cost against the real automation effort",
+      "rejects automating everything by default regardless of real frequency or cost",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "advanced" },
+  },
+  {
+    id: "mis-executive-mgr-004",
+    role: "mis-executive",
+    topic: "managerial-round",
+    level: "senior",
+    question: "A team member no longer has the data access they need after an IT change, and it's blocking a report due today. How do you handle this?",
+    answer:
+      "Escalate the access issue immediately through the right channel, and find a real, temporary workaround for today's deadline in parallel. Example: 'I'd raise the access ticket right away'. Add that you'd pull today's data yourself in the meantime, so the report still goes out on time. Common mistake: waiting on the access fix alone and missing today's deadline as a result. Fix: separate the urgent deadline from the real underlying access fix, and handle both at once. Say this in the interview: escalate the real fix, and find a temporary workaround for today, in parallel.",
+    lookFor: [
+      "escalates the access issue through the right channel immediately",
+      "finds a real, temporary workaround for today's deadline rather than just waiting",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "advanced" },
+  },
+  {
+    id: "mis-executive-mgr-005",
+    role: "mis-executive",
+    topic: "managerial-round",
+    level: "senior",
+    question: "You disagree with how a senior stakeholder wants a sensitive number presented. How do you raise it?",
+    answer:
+      "Raise the real concern directly and clearly, with the exact consequence you're worried about, while still being ready to follow their final call. Example: 'Presenting it this way could make the trend look better than it really is'. Add that you wanted to flag that before finalizing it. Common mistake: staying quiet to avoid friction, then feeling uncomfortable with how it was presented after the fact. Fix: raise the concern once, clearly, then respect their decision once it's made. Say this in the interview: raise the real concern once, clearly, then respect the final decision.",
+    lookFor: [
+      "raises the real concern directly and clearly, not vaguely",
+      "respects the stakeholder's final decision once it's made, rather than relitigating it",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "advanced" },
+  },
+  {
+    id: "mis-executive-mgr-006",
+    role: "mis-executive",
+    topic: "managerial-round",
+    level: "senior",
+    question: "How would you train a junior analyst who keeps producing technically correct numbers that stakeholders can't act on?",
+    answer:
+      "Separate the two real skills involved, correctness and communication, and treat the second as something that needs its own deliberate practice. Example: have them present the same correct number two ways, raw and plain-language, and compare which one a non-technical stakeholder could really use. Common mistake: assuming correctness alone is the whole job and communication will follow naturally over time. Fix: coach communication as its own skill, with real practice, not an assumed side effect of experience. Say this in the interview: treat communication as its own skill needing real practice, not an automatic side effect of correctness.",
+    lookFor: [
+      "separates correctness from communication as two distinct skills",
+      "proposes a concrete practice method, not just more time on the job",
+    ],
+    lesson: { academy: "data", technology: "dashboarding", section: "advanced" },
   },
 ];

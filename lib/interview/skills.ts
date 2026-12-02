@@ -391,19 +391,23 @@ export const skills: Skill[] = [
     label: "Power BI",
     aliases: [
       "power bi", "powerbi", "dax", "calculated column", "calculate function",
-      "star schema", "row-level security", "power bi gateway",
+      "star schema", "row-level security", "power bi gateway", "power pivot",
     ],
     targets: [
       { role: "data-analyst", topic: "power-bi" },
       { role: "mis-executive", topic: "power-bi-basics" },
       { role: "mis-executive", topic: "power-bi-depth" },
+      { role: "mis-executive", topic: "power-pivot" },
     ],
   },
   {
     id: "tableau",
     label: "Tableau",
-    aliases: ["tableau"],
-    targets: [{ role: "data-analyst", topic: "tableau" }],
+    aliases: ["tableau", "lod expression", "dashboard action"],
+    targets: [
+      { role: "data-analyst", topic: "tableau" },
+      { role: "mis-executive", topic: "tableau" },
+    ],
   },
   {
     id: "pandas",
@@ -747,13 +751,19 @@ export const skills: Skill[] = [
     id: "home-health-screening",
     label: "Home Health Screening Call Prep",
     aliases: ["screening call", "recruiter screen", "hr screening"],
-    targets: [{ role: "home-health-coder", topic: "screening-call" }],
+    targets: [
+      { role: "home-health-coder", topic: "screening-call" },
+      { role: "mis-executive", topic: "screening-call" },
+    ],
   },
   {
     id: "home-health-managerial",
-    label: "Home Health Managerial Round Prep",
-    aliases: ["managerial round", "audit score", "qa disagreement"],
-    targets: [{ role: "home-health-coder", topic: "managerial-round" }],
+    label: "Managerial Round Prep",
+    aliases: ["managerial round", "audit score", "qa disagreement", "conflicting numbers"],
+    targets: [
+      { role: "home-health-coder", topic: "managerial-round" },
+      { role: "mis-executive", topic: "managerial-round" },
+    ],
   },
   {
     id: "coding-compliance-queries",
@@ -871,6 +881,24 @@ export const skills: Skill[] = [
     label: "MIS Governance at Scale",
     aliases: ["data dictionary", "data governance", "access control reporting", "data model power pivot"],
     targets: [{ role: "mis-executive", topic: "governance-scale" }],
+  },
+  {
+    id: "erp-crm-data",
+    label: "ERP/CRM Data Cleanup",
+    aliases: ["sap", "tally prime", "crm export", "lead deduplication", "gstr-1", "gstr-3b"],
+    targets: [{ role: "mis-executive", topic: "erp-crm-data" }],
+  },
+  {
+    id: "mis-presentations",
+    label: "MIS Presentations & Reporting Decks",
+    aliases: ["executive summary", "business review deck", "monthly review deck", "chart choice"],
+    targets: [{ role: "mis-executive", topic: "presentations" }],
+  },
+  {
+    id: "banking-mis",
+    label: "Banking MIS",
+    aliases: ["banking mis", "incentive slab", "dpd bucket", "branch-wise mis", "rm-wise mis"],
+    targets: [{ role: "mis-executive", topic: "banking-mis" }],
   },
   {
     id: "mis-senior-responsibilities",
