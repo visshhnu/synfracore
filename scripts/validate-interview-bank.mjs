@@ -403,8 +403,8 @@ for (const file of bankFiles) {
       failures.push(`${file} [${q.id}]: lookFor has ${lookForLen} items, must be 2-4`);
     }
 
-    if (q.type === "task" && !q.code) {
-      failures.push(`${file} [${q.id}]: type is "task" but has no \`code\` field`);
+    if (q.type === "task" && !q.code && !(Array.isArray(q.steps) && q.steps.length > 0)) {
+      failures.push(`${file} [${q.id}]: type is "task" but has no \`code\` or \`steps\` field`);
     }
     if (q.redFlags !== undefined) {
       const redFlagsLen = Array.isArray(q.redFlags) ? q.redFlags.length : -1;

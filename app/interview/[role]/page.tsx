@@ -151,6 +151,13 @@ export default async function InterviewRolePage({ params }: Props) {
                           {q.code}
                         </pre>
                       )}
+                      {q.steps && q.steps.length > 0 && (
+                        <ol style={{ marginTop: "14px", paddingLeft: "22px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", padding: "14px 16px 14px 36px", fontSize: "13px", lineHeight: 1.7, color: "var(--text-2)" }}>
+                          {q.steps.map((step, i) => (
+                            <li key={i}>{renderInline(step)}</li>
+                          ))}
+                        </ol>
+                      )}
                       <div style={{ marginTop: "16px" }}>
                         <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-4)", textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: "8px" }}>
                           What interviewers look for

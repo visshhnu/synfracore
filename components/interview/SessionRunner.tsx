@@ -176,6 +176,13 @@ export default function SessionRunner({
                     {session[index].code}
                   </pre>
                 )}
+                {session[index].steps && session[index].steps.length > 0 && (
+                  <ol style={{ marginBottom: "16px", paddingLeft: "22px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", padding: "14px 16px 14px 36px", fontSize: "13px", lineHeight: 1.7, color: "var(--text-2)" }}>
+                    {session[index].steps!.map((step, i) => (
+                      <li key={i}>{renderInline(step)}</li>
+                    ))}
+                  </ol>
+                )}
                 <div style={{ marginBottom: "16px" }}>
                   <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-4)", textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: "8px" }}>
                     What interviewers look for

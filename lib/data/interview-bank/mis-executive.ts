@@ -419,7 +419,14 @@ export const questions: InterviewQuestion[] = [
     question:
       "How would you build a pivot table showing monthly revenue by region from the raw sales data, given the data-quality issues this dataset has?",
     type: "task",
-    code: 'Power Query steps: 1) Trim/clean unit_price and qty (strip $, trim whitespace, cast to number) 2) Merge with reps.csv on rep_id to get a fallback region 3) Add region_filled = if [region]="" then [reps.region] else [region] 4) Add line_total = [qty_clean] * [unit_price_clean] 5) Remove duplicate rows on order_id 6) Load to Data Model -> build pivot with region_filled in Rows, order_date grouped by Month in Columns, line_total in Values',
+    steps: [
+      "Trim/clean unit_price and qty: strip $, trim whitespace, cast to number.",
+      "Merge with reps.csv on rep_id to get a fallback region.",
+      'Add region_filled = if [region]="" then [reps.region] else [region].',
+      "Add line_total = [qty_clean] * [unit_price_clean].",
+      "Remove duplicate rows on order_id.",
+      "Load to Data Model, then build the pivot with region_filled in Rows, order_date grouped by Month in Columns, line_total in Values.",
+    ],
     answer:
       "Building the pivot directly on the raw data would misreport revenue three separate ways at once. Excel decides how to summarize a field by scanning the whole column. If even one cell in unit_price is text instead of a real number, it defaults the whole field to Count instead of Sum. That's not an error, not a partial sum, just the wrong aggregation silently applied to every row. Blank regions would also group into their own blank bucket, instead of the rep's real region. And duplicate rows would double-count whatever revenue they represent. Run the cleaning steps in Power Query first, as a repeatable query instead of one-off manual edits. Then every future refresh re-applies the exact same cleaning automatically. Grouping order_date by Month inside the pivot itself, right-click the date field, Group, is the one step fine to do directly in the pivot. That's because it's a display grouping, not a data-correctness fix.",
     lookFor: [
@@ -502,7 +509,12 @@ export const questions: InterviewQuestion[] = [
     question:
       "Write out the Power Query steps that would unpivot a wide `targets.csv` layout (one column per month) back into a tall rep_id/month/target_amount layout like the real file.",
     type: "task",
-    code: 'Select the rep_id column -> right-click -> "Unpivot Other Columns" -> rename the resulting "Attribute" column to month and "Value" column to target_amount',
+    steps: [
+      "Select the rep_id column.",
+      'Right-click it and choose "Unpivot Other Columns".',
+      'Rename the resulting "Attribute" column to month.',
+      'Rename the resulting "Value" column to target_amount.',
+    ],
     answer:
       "Unpivoting works by designating which column, or columns, should stay fixed. Here that's rep_id. Power Query takes every other column. It treats each one's header as a value in a new 'Attribute' column, and each cell's value as a value in a new 'Value' column. This produces exactly one row per original rep_id/month combination, instead of one row per rep_id with twelve month columns across it. This matters in practice because a tall, one-value-per-row layout is almost always what SQL, pivot tables, and most BI tools want to consume. A wide, one-column-per-period layout is friendlier for a human to eyeball directly, but much harder to aggregate or join against other tables cleanly.",
     lookFor: [
