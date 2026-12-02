@@ -221,6 +221,41 @@ const MIN_AI_ERA = 4;
 const WORD_MIN = 80;
 const WORD_MAX = 220;
 
+// IP-7 Part I — plain-English sentence-length check. Scoped to the files
+// this task's rewrite covers (and any new bank file written to the same
+// style going forward): long, clause-stacked sentences are exactly what
+// user feedback flagged as hard to read for a non-native-English reader
+// who knows the subject matter but not dense English prose. 25 words is a
+// hard per-sentence cap on `answer`/`lookFor` text; 120 words is a softer
+// whole-answer warning (printed, not failed) since a well-built 150-word
+// answer in short sentences is still fine — the cap is on sentence
+// length, not information density.
+const PLAIN_ENGLISH_FILES = new Set(["home-health-coder.ts", "mis-executive.ts", "data-analyst.ts", "communication-test.ts"]);
+const SENTENCE_WORD_MAX = 25;
+const ANSWER_WORD_WARN = 120;
+
+// Inline code spans (`like this`) are stripped before splitting into
+// sentences — a long formula or SQL fragment quoted inline shouldn't be
+// counted against the prose sentence it sits inside, and splitting on a
+// period inside a code span (e.g. a decimal) would also miscount sentences.
+function stripCodeSpans(text) {
+  return text.replace(/`[^`]*`/g, " ");
+}
+
+function checkSentenceLengths(text, label) {
+  const violations = [];
+  if (!text) return violations;
+  const stripped = stripCodeSpans(text);
+  const sentences = stripped.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+  for (const sentence of sentences) {
+    const wordCount = sentence.split(/\s+/).filter(Boolean).length;
+    if (wordCount > SENTENCE_WORD_MAX) {
+      violations.push(`${label} has a ${wordCount}-word sentence (max ${SENTENCE_WORD_MAX}): "${sentence.slice(0, 90)}${sentence.length > 90 ? "..." : ""}"`);
+    }
+  }
+  return violations;
+}
+
 // A letter's own name starts with a vowel sound for these: F("eff"),
 // H("aitch"), L("ell"), M("em"), N("en"), R("ar"), S("ess"), X("ex") — plus
 // the real vowels. An acronym (detected as starting with an uppercase
@@ -302,6 +337,7 @@ if (bankFiles.length === 0) {
 }
 
 const failures = [];
+const warnings = []; // non-fatal, printed but doesn't fail the build (IP-7 Part I's 120-word soft target)
 const seenIds = new Map(); // id -> [file, ...]
 let totalQuestions = 0;
 let instructionalNotesCodesChecked = 0;
@@ -350,6 +386,16 @@ for (const file of bankFiles) {
     const wordCount = (q.answer ?? "").trim().split(/\s+/).filter(Boolean).length;
     if (wordCount < WORD_MIN || wordCount > WORD_MAX) {
       failures.push(`${file} [${q.id}]: answer is ${wordCount} words, must be ${WORD_MIN}-${WORD_MAX}`);
+    }
+
+    if (PLAIN_ENGLISH_FILES.has(file)) {
+      for (const v of checkSentenceLengths(q.answer, "answer")) failures.push(`${file} [${q.id}]: ${v}`);
+      for (const item of Array.isArray(q.lookFor) ? q.lookFor : []) {
+        for (const v of checkSentenceLengths(item, "lookFor")) failures.push(`${file} [${q.id}]: ${v}`);
+      }
+      if (wordCount > ANSWER_WORD_WARN) {
+        warnings.push(`${file} [${q.id}]: answer is ${wordCount} words (over the ${ANSWER_WORD_WARN}-word soft target)`);
+      }
     }
 
     const lookForLen = Array.isArray(q.lookFor) ? q.lookFor.length : 0;
@@ -469,3 +515,7 @@ if (failures.length > 0) {
 
 console.log(`Interview bank OK — ${bankFiles.length} role file(s), ${totalQuestions} question(s) total.`);
 console.log(`Instructional-notes guard — ${instructionalNotesCodesChecked} code citation(s) in \`code\` fields checked against FY2027 use-additional-code/code-first notes.`);
+if (warnings.length > 0) {
+  console.log(`\nPlain-English soft-target warnings (${warnings.length}, non-fatal):`);
+  for (const w of warnings) console.log(`  - ${w}`);
+}
