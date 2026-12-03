@@ -81,6 +81,14 @@ const NAME_RE = /^[A-Z][a-zA-Z.'-]*(\s+[A-Z][a-zA-Z.'-]*){0,3}$/;
 // person's name essentially never does.
 const TITLE_RE = /^[A-Z][\w.'-]*(\s+(?:[A-Z][\w.'-]*|of|and|the|for|in|&))*$/;
 
+// A standalone "8+ Years Experience" badge-style tag, common right under
+// the name/title in the contact zone — dropped rather than treated as a
+// title/location/unsorted line, and its number compared against whatever
+// the summary itself claims (SUMMARY_YEARS_RE below) to flag a mismatch
+// rather than silently trusting whichever one was seen first.
+const HEADER_YEARS_TAG_RE = /^(\d+)\+?\s*years?\s*(of\s+)?experience$/i;
+const SUMMARY_YEARS_RE = /(\d+)\+?\s*years?\s*(of\s+)?experience/i;
+
 // ✓/✔/☑ are real bullet markers on templates that use a checkmark glyph
 // instead of a native Word bullet list — recognizing them here is what
 // stops a checkmarked line from being misread as a brand-new entry header
@@ -347,6 +355,11 @@ export interface ParseResult {
   // when this is true, rather than the text silently disappearing with no
   // explanation.
   declarationDropped: boolean;
+  // Set when a standalone "N+ Years Experience" header tag was found and
+  // dropped, and the summary separately states a different number of
+  // years — the UI shows a tip naming both numbers rather than silently
+  // picking one, since there's no way to know which is current.
+  experienceYearsConflict: { headerYears: number; summaryYears: number } | null;
 }
 
 export function parsePaste(raw: string): ParseResult {
@@ -360,6 +373,7 @@ export function parsePaste(raw: string): ParseResult {
   let activeSection: SectionId | { other: string } | "declaration" | null = null;
   let declarationDropped = false;
   let contactLinesSeen = false;
+  let headerYearsTag: number | null = null;
 
   for (const rawLine of lines) {
     const rawTrimmed = rawLine.trim();
@@ -430,6 +444,8 @@ export function parsePaste(raw: string): ParseResult {
       // first — a plain line with no separator just yields one segment,
       // which is exactly the old single-line behavior.
       for (const segment of splitHeaderSegments(trimmed)) {
+        const yearsTag = segment.match(HEADER_YEARS_TAG_RE);
+        if (yearsTag) { headerYearsTag = parseInt(yearsTag[1], 10); continue; }
         const email = segment.match(EMAIL_RE)?.[0];
         const phone = segment.match(PHONE_RE)?.[0];
         const linkedin = segment.match(LINKEDIN_RE)?.[0];
@@ -489,5 +505,13 @@ export function parsePaste(raw: string): ParseResult {
     certifications: data.certifications.length,
   };
 
-  return { data, sectionCounts, declarationDropped };
+  let experienceYearsConflict: ParseResult["experienceYearsConflict"] = null;
+  if (headerYearsTag !== null) {
+    const summaryYears = data.summary.match(SUMMARY_YEARS_RE)?.[1];
+    if (summaryYears !== undefined && parseInt(summaryYears, 10) !== headerYearsTag) {
+      experienceYearsConflict = { headerYears: headerYearsTag, summaryYears: parseInt(summaryYears, 10) };
+    }
+  }
+
+  return { data, sectionCounts, declarationDropped, experienceYearsConflict };
 }
