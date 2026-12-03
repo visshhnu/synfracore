@@ -1,10 +1,24 @@
-// Phase-B1 Part 1.3: proves lib/data/seoOverrides.ts changed exactly what
-// it was supposed to and nothing else:
-//   1. A page with NO override produces byte-identical Metadata to
-//      origin/main (before this task's seoOverrides wiring existed).
-//   2. A page WITH an override uses the new title/description, with every
-//      other Metadata field (canonical, OG image, robots, keywords)
-//      unchanged from what the un-overridden computation would have produced.
+// Phase-B1 Part 1.3 (made branch-independent in review round 2): proves
+// lib/data/seoOverrides.ts changed exactly what it was supposed to and
+// nothing else — WITHOUT comparing against origin/main, since main itself
+// carries the override wiring after this branch merges, which made the
+// original "current vs. origin/main" comparison trivially fail on main
+// (there's no difference left to detect).
+//
+// Instead, each page's generateMetadata() is bundled and called TWICE:
+// once normally (overrides on), and once with "@/lib/data/seoOverrides"
+// aliased to a stub that always returns no override (overrides off) —
+// i.e. exactly what that page would have computed before the override
+// layer existed, derived from the CURRENT page code, not a git ref. This
+// makes every assertion below true in this branch, after merge, and in
+// any future branch that adds more overrides.
+//
+//   1. A path with NO override: overrides-on and overrides-off produce
+//      byte-identical Metadata (the override layer is a no-op there).
+//   2. A path WITH an override: overrides-on's title/description equal
+//      lib/data/seoOverrides.ts's own values for that path (loaded for
+//      real, not hand-copied into this test); every other field
+//      (canonical, OG image, keywords) is unchanged from overrides-off.
 //
 // Each page's generateMetadata() is bundled and called directly (same
 // esbuild-bundle-and-require + stub-heavy-imports pattern as
@@ -14,7 +28,6 @@
 //
 // Run with: npm run test:seo-overrides
 
-import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -23,12 +36,6 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
-// node_modules resolution for bare package imports (lucide-react,
-// react/jsx-runtime) walks up from the entry file's own directory — fine
-// for the current working-tree entry point, but the `ref` (origin/main)
-// case writes its entry file into an unrelated OS temp dir with no
-// node_modules ancestor at all. Resolve those packages explicitly against
-// THIS repo's node_modules instead of relying on esbuild's default walk.
 const rootRequire = createRequire(join(ROOT, "package.json"));
 
 let failures = 0;
@@ -41,7 +48,7 @@ function check(name, condition, detail) {
   }
 }
 
-function makeStubs(tmpDir) {
+function makeStubs(tmpDir, { disableOverrides }) {
   const stubPath = join(tmpDir, "stub.tsx");
   writeFileSync(
     stubPath,
@@ -55,38 +62,34 @@ function makeStubs(tmpDir) {
   );
   const navStubPath = join(tmpDir, "navstub.tsx");
   writeFileSync(navStubPath, `export function redirect() {} export function notFound() {}`, "utf8");
-  return { stubPath, navStubPath };
+
+  // Only meaningfully different between the two calls: when disabled,
+  // getSeoOverride() always returns undefined, so every page computes
+  // exactly what it would have before the override layer existed — from
+  // the CURRENT page code, not a snapshot of an older git ref.
+  const seoOverridesStubPath = join(tmpDir, "seoOverridesStub.ts");
+  writeFileSync(seoOverridesStubPath, `export function getSeoOverride() { return undefined; }`, "utf8");
+
+  return { stubPath, navStubPath, seoOverridesStubPath, disableOverrides };
 }
 
-// Loads a page module's generateMetadata, either from the current working
-// tree (entryPoint is a real path) or from a specific git ref (entryPoint
-// text is checked out into a temp file first, then bundled from there so
-// its own relative/package imports still resolve against THIS repo's
-// node_modules and lib/ tree — only the page file itself differs).
-async function loadGenerateMetadata(relPath, ref) {
+// Loads a page module's generateMetadata from the CURRENT working tree,
+// with the real lib/data/seoOverrides.ts in play unless `disableOverrides`
+// is set, in which case it's swapped for a stub that never overrides
+// anything.
+async function loadGenerateMetadata(relPath, { disableOverrides = false } = {}) {
   const tmpDir = mkdtempSync(join(tmpdir(), "synfracore-seo-"));
-  const { stubPath, navStubPath } = makeStubs(tmpDir);
+  const { stubPath, navStubPath, seoOverridesStubPath } = makeStubs(tmpDir, { disableOverrides });
   try {
-    let entryPoint = join(ROOT, relPath);
-    if (ref) {
-      let text;
-      try {
-        text = execFileSync("git", ["show", `${ref}:${relPath.replace(/\\/g, "/")}`], { cwd: ROOT, encoding: "utf8" });
-      } catch {
-        return null; // page didn't exist at that ref
-      }
-      entryPoint = join(tmpDir, "page.tsx");
-      writeFileSync(entryPoint, text, "utf8");
-    }
     const result = await build({
-      entryPoints: [entryPoint],
+      entryPoints: [join(ROOT, relPath)],
       bundle: true,
       platform: "node",
       format: "cjs",
       write: false,
       jsx: "automatic",
       absWorkingDir: ROOT,
-      tsconfig: join(ROOT, "tsconfig.json"), // explicit: a temp-dir entryPoint (the `ref` case) won't find it by upward search otherwise, so "@/..." paths would fail to resolve
+      tsconfig: join(ROOT, "tsconfig.json"),
       alias: {
         "next/navigation": navStubPath,
         "next/link": stubPath,
@@ -103,6 +106,7 @@ async function loadGenerateMetadata(relPath, ref) {
         "lucide-react": rootRequire.resolve("lucide-react"),
         "react/jsx-runtime": rootRequire.resolve("react/jsx-runtime"),
         "react": rootRequire.resolve("react"),
+        ...(disableOverrides ? { "@/lib/data/seoOverrides": seoOverridesStubPath } : {}),
       },
     });
     const outFile = join(tmpDir, "mod.cjs");
@@ -118,74 +122,101 @@ function deepEqual(a, b) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+async function loadSeoOverrides() {
+  const tmpDir = mkdtempSync(join(tmpdir(), "synfracore-seo-map-"));
+  try {
+    const result = await build({
+      entryPoints: [join(ROOT, "lib/data/seoOverrides.ts")],
+      bundle: true,
+      platform: "node",
+      format: "cjs",
+      write: false,
+    });
+    const outFile = join(tmpDir, "mod.cjs");
+    writeFileSync(outFile, result.outputFiles[0].contents);
+    return require(outFile).seoOverrides;
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 async function main() {
   console.log("Testing SEO override wiring (lib/data/seoOverrides.ts)...\n");
 
-  // ── Academies section page ────────────────────────────────────────────
-  const currentAcademies = await loadGenerateMetadata("app/academies/[academy]/[technology]/[section]/page.tsx");
-  const baselineAcademies = await loadGenerateMetadata("app/academies/[academy]/[technology]/[section]/page.tsx", "origin/main");
+  const seoOverrides = await loadSeoOverrides();
 
-  // No override exists for this path — must be byte-identical to origin/main.
+  // ── Academies section page ────────────────────────────────────────────
+  const academiesOn = await loadGenerateMetadata("app/academies/[academy]/[technology]/[section]/page.tsx");
+  const academiesOff = await loadGenerateMetadata("app/academies/[academy]/[technology]/[section]/page.tsx", { disableOverrides: true });
+
+  // No override exists for this path — overrides on/off must be byte-identical.
   const noOverrideParams = { params: Promise.resolve({ academy: "devops", technology: "docker", section: "overview" }) };
-  const curNoOverride = await currentAcademies(noOverrideParams);
-  const baseNoOverride = await baselineAcademies(noOverrideParams);
+  const onNoOverride = await academiesOn(noOverrideParams);
+  const offNoOverride = await academiesOff(noOverrideParams);
   check(
-    "academies page, no override (devops/docker/overview): byte-identical to origin/main",
-    deepEqual(curNoOverride, baseNoOverride),
-    `current=${JSON.stringify(curNoOverride)}\n         origin/main=${JSON.stringify(baseNoOverride)}`
+    "academies page, no override (devops/docker/overview): overrides on/off are byte-identical",
+    deepEqual(onNoOverride, offNoOverride),
+    `on=${JSON.stringify(onNoOverride)}\n         off=${JSON.stringify(offNoOverride)}`
   );
 
   // An overridden path uses the new title/description, keeps everything else.
+  const overridePath = "/academies/devops/docker/certification";
   const overrideParams = { params: Promise.resolve({ academy: "devops", technology: "docker", section: "certification" }) };
-  const curOverride = await currentAcademies(overrideParams);
-  const baseOverride = await baselineAcademies(overrideParams);
-  check("academies page, overridden path: title changed", curOverride.title !== baseOverride.title);
-  check("academies page, overridden path: description changed", curOverride.description !== baseOverride.description);
+  const onOverride = await academiesOn(overrideParams);
+  const offOverride = await academiesOff(overrideParams);
   check(
-    "academies page, overridden path: canonical/OG image/keywords unchanged",
-    curOverride.alternates.canonical === baseOverride.alternates.canonical &&
-      curOverride.openGraph.images[0].url === baseOverride.openGraph.images[0].url &&
-      deepEqual(curOverride.keywords, baseOverride.keywords)
+    "academies page, overridden path: title/description match lib/data/seoOverrides.ts exactly",
+    onOverride.title === seoOverrides[overridePath].title && onOverride.description === seoOverrides[overridePath].description,
+    `got title=${JSON.stringify(onOverride.title)}, description=${JSON.stringify(onOverride.description)}\n         expected=${JSON.stringify(seoOverrides[overridePath])}`
   );
+  check("academies page, overridden path: title differs from the un-overridden computation", onOverride.title !== offOverride.title);
+  check("academies page, overridden path: description differs from the un-overridden computation", onOverride.description !== offOverride.description);
   check(
-    "academies page, overridden path: new title/description match lib/data/seoOverrides.ts",
-    curOverride.title === "Docker Certified Associate (DCA) 2026: Cost & Format" &&
-      curOverride.description.startsWith("The DCA is still offered")
+    "academies page, overridden path: canonical/OG image/keywords unchanged from the un-overridden computation",
+    onOverride.alternates.canonical === offOverride.alternates.canonical &&
+      onOverride.openGraph.images[0].url === offOverride.openGraph.images[0].url &&
+      deepEqual(onOverride.keywords, offOverride.keywords)
   );
 
   // ── /learn chapter page ────────────────────────────────────────────────
-  const currentLearn = await loadGenerateMetadata("app/learn/[board]/[subject]/[chapter]/page.tsx");
-  const baselineLearn = await loadGenerateMetadata("app/learn/[board]/[subject]/[chapter]/page.tsx", "origin/main");
+  const learnOn = await loadGenerateMetadata("app/learn/[board]/[subject]/[chapter]/page.tsx");
+  const learnOff = await loadGenerateMetadata("app/learn/[board]/[subject]/[chapter]/page.tsx", { disableOverrides: true });
 
   const learnNoOverrideParams = { params: Promise.resolve({ board: "class-10", subject: "maths", chapter: "real-numbers" }) };
-  const curLearnNoOverride = await currentLearn(learnNoOverrideParams);
-  const baseLearnNoOverride = await baselineLearn(learnNoOverrideParams);
+  const learnOnNoOverride = await learnOn(learnNoOverrideParams);
+  const learnOffNoOverride = await learnOff(learnNoOverrideParams);
   check(
-    "/learn page, no override (class-10/maths/real-numbers): byte-identical to origin/main",
-    deepEqual(curLearnNoOverride, baseLearnNoOverride),
-    `current=${JSON.stringify(curLearnNoOverride)}\n         origin/main=${JSON.stringify(baseLearnNoOverride)}`
+    "/learn page, no override (class-10/maths/real-numbers): overrides on/off are byte-identical",
+    deepEqual(learnOnNoOverride, learnOffNoOverride),
+    `on=${JSON.stringify(learnOnNoOverride)}\n         off=${JSON.stringify(learnOffNoOverride)}`
   );
 
+  const learnOverridePath = "/learn/class-12/maths/vectors-3d-geometry";
   const learnOverrideParams = { params: Promise.resolve({ board: "class-12", subject: "maths", chapter: "vectors-3d-geometry" }) };
-  const curLearnOverride = await currentLearn(learnOverrideParams);
-  const baseLearnOverride = await baselineLearn(learnOverrideParams);
-  check("/learn page, overridden path: title changed", curLearnOverride.title !== baseLearnOverride.title);
-  check("/learn page, overridden path: description changed", curLearnOverride.description !== baseLearnOverride.description);
+  const learnOnOverride = await learnOn(learnOverrideParams);
+  const learnOffOverride = await learnOff(learnOverrideParams);
   check(
-    "/learn page, overridden path: canonical unchanged",
-    curLearnOverride.alternates.canonical === baseLearnOverride.alternates.canonical
+    "/learn page, overridden path: title/description match lib/data/seoOverrides.ts exactly",
+    learnOnOverride.title === seoOverrides[learnOverridePath].title && learnOnOverride.description === seoOverrides[learnOverridePath].description,
+    `got title=${JSON.stringify(learnOnOverride.title)}, description=${JSON.stringify(learnOnOverride.description)}\n         expected=${JSON.stringify(seoOverrides[learnOverridePath])}`
+  );
+  check("/learn page, overridden path: title differs from the un-overridden computation", learnOnOverride.title !== learnOffOverride.title);
+  check("/learn page, overridden path: description differs from the un-overridden computation", learnOnOverride.description !== learnOffOverride.description);
+  check(
+    "/learn page, overridden path: canonical unchanged from the un-overridden computation",
+    learnOnOverride.alternates.canonical === learnOffOverride.alternates.canonical
   );
 
   // ── /certifications/[id] page (override layer wired, no overrides used by Part 2) ──
-  const currentCert = await loadGenerateMetadata("app/certifications/[id]/page.tsx");
-  const baselineCert = await loadGenerateMetadata("app/certifications/[id]/page.tsx", "origin/main");
+  const certOn = await loadGenerateMetadata("app/certifications/[id]/page.tsx");
+  const certOff = await loadGenerateMetadata("app/certifications/[id]/page.tsx", { disableOverrides: true });
   const certParams = { params: Promise.resolve({ id: "aws-ccp" }) };
-  const curCert = await currentCert(certParams);
-  const baseCert = await baselineCert(certParams);
+  const certOnResult = await certOn(certParams);
+  const certOffResult = await certOff(certParams);
   check(
-    "/certifications/[id] page, no override exists yet: byte-identical to origin/main",
-    deepEqual(curCert, baseCert),
-    `current=${JSON.stringify(curCert)}\n         origin/main=${JSON.stringify(baseCert)}`
+    "/certifications/[id] page, no override exists yet: overrides on/off are byte-identical",
+    deepEqual(certOnResult, certOffResult),
+    `on=${JSON.stringify(certOnResult)}\n         off=${JSON.stringify(certOffResult)}`
   );
 
   if (failures > 0) {
