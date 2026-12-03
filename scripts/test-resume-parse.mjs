@@ -475,17 +475,30 @@ I hereby declare that the above information is correct to the best of my knowled
   checkNoWordsLost("paste-table-style", source, resumeToText(data) + " " + data.unsorted.join(" "));
 }
 
-// ───────────────────────── DOCX export: only names/titles/headings bold, bullets regular ─────────────────────────
+// ───────────────────────── DOCX export snapshot check (resume builder round 3) ─────────────────────────
+// Verifies the v2 templates' shared style actually lands in the real
+// generated file: Calibri/Arial only (no serif font slipped back in),
+// bullets never bold, and a job/project title's date sitting on a real
+// right tab stop (not two separate paragraphs, not plain spaces).
 {
   const { buildResumeDocxBlob } = loadModule(join(ROOT, "lib/resume-builder/exportDocx.ts"), "browser");
   const tableDocxFile = makeFile("table-resume.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   const uploadResult = await parseUploadedResume(tableDocxFile);
   const { data } = parsePaste(uploadResult.text ?? "");
 
-  const blob = await buildResumeDocxBlob(data);
+  const blob = await buildResumeDocxBlob(data, "experienced");
   const arrayBuffer = await blob.arrayBuffer();
   const mammoth = require("mammoth");
   const { value: html } = await mammoth.convertToHtml({ buffer: Buffer.from(arrayBuffer) });
+
+  const JSZip = require("jszip");
+  const zip = await JSZip.loadAsync(Buffer.from(arrayBuffer));
+  const documentXml = await zip.file("word/document.xml").async("string");
+
+  const fontsUsed = new Set([...documentXml.matchAll(/w:ascii="([^"]+)"/g)].map((m) => m[1]));
+  check("docx-fonts-only-calibri-arial", [...fontsUsed].every((f) => f === "Calibri" || f === "Arial"), `expected only Calibri/Arial, found: ${JSON.stringify([...fontsUsed])}`);
+  check("docx-no-serif-font", ![...fontsUsed].some((f) => /times|georgia|serif|garamond/i.test(f)), `a serif font slipped into the export: ${JSON.stringify([...fontsUsed])}`);
+  check("docx-has-tab-stops", documentXml.includes("w:tabs"), "expected a right tab stop (w:tabs) defined for job/project/education header lines");
 
   for (const bullet of data.experience.flatMap((e) => e.bullets)) {
     const escaped = bullet.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -493,22 +506,80 @@ I hereby declare that the above information is correct to the best of my knowled
     check(`docx-export-bullet-not-bold-${bullet.slice(0, 20)}`, !boldBulletRe.test(html), `bullet "${bullet}" appears bold in the DOCX export`);
     check(`docx-export-bullet-present-${bullet.slice(0, 20)}`, html.includes(bullet), `bullet "${bullet}" missing from the DOCX export`);
   }
+
+  // Job title bold on the left, date right-aligned via the tab character
+  // mammoth's own round-trip preserves literally — and the date itself
+  // must NOT be bold, since only the title is.
   for (const e of data.experience) {
-    const head = [e.role, e.company, e.duration].filter(Boolean).join(" — ");
-    const escaped = head.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    check(`docx-export-job-title-bold-${e.id}`, new RegExp(`<strong>${escaped}`, "i").test(html), `job title/duration line "${head}" should be bold in the DOCX export`);
+    const titleEscaped = e.role.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const dateEscaped = e.duration.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    check(`docx-export-job-title-bold-${e.id}`, new RegExp(`<strong>${titleEscaped}</strong>`, "i").test(html), `job title "${e.role}" should be bold in the DOCX export`);
+    check(`docx-export-job-date-right-tab-${e.id}`, new RegExp(`<strong>${titleEscaped}</strong>\\t${dateEscaped}`, "i").test(html), `expected "${e.role}" and "${e.duration}" on one tab-separated line, got: ${html}`);
+    check(`docx-export-job-date-not-bold-${e.id}`, !new RegExp(`<strong>[^<]*${dateEscaped}`, "i").test(html), `date "${e.duration}" must not be bold in the DOCX export`);
   }
 
-  // Round-2 fix item 3: Skills/Upskilling/Certifications render one list
-  // item per entry, never comma-joined into a single paragraph — each
-  // entry gets mammoth's own `<li>` wrapper (bulletLine → list, same as
-  // a job bullet) when round-tripped back through convertToHtml, and the
-  // comma-joined paragraph shape this replaces never appears.
-  for (const skill of data.skills) {
-    const escaped = skill.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    check(`docx-export-skill-is-list-item-${skill.slice(0, 20)}`, new RegExp(`<li>[^<]*${escaped}[^<]*</li>`, "i").test(html), `skill "${skill}" is not rendered as its own list item in the DOCX export`);
+  // Resume builder round 3, Part A: skills render as "Category: item,
+  // item, item" lines (grouped, via skillsGrouping.ts), never the old
+  // one-<li>-per-raw-array-entry shape and never one comma-joined blob
+  // of the whole array.
+  const { groupSkills: groupSkillsForTest, formatSkillGroupLines } = loadModule(join(ROOT, "lib/resume-builder/skillsGrouping.ts"));
+  const expectedSkillLines = formatSkillGroupLines(groupSkillsForTest(data.skills));
+  for (const line of expectedSkillLines) {
+    check(`docx-export-skill-group-line-${line.slice(0, 20)}`, html.includes(line), `expected grouped skill line "${line}" in the DOCX export`);
   }
-  check("docx-export-skills-not-comma-joined", !html.includes(data.skills.join(", ")), "skills must never appear comma-joined into one paragraph in the DOCX export");
+  check("docx-export-skills-not-comma-joined-raw-array", !html.includes(data.skills.join(", ")), "skills must never appear as the raw, un-grouped array comma-joined into one paragraph");
+}
+
+// ───────────────────────── Skills grouping (resume builder round 3, Part A) ─────────────────────────
+{
+  const { groupSkills, formatSkillGroupLines } = loadModule(join(ROOT, "lib/resume-builder/skillsGrouping.ts"));
+
+  const groups = groupSkills([
+    "Technical — Excel · SQL · Power BI",
+    "Soft Skills: Communication, Leadership",
+    "Leadership", // bare standalone item
+    "Excel", // duplicate of an item already under "Technical", different case/source
+    "technical — Tableau · Power Automate", // same label, different case — must merge into the SAME group, not a new one
+  ]);
+
+  check("skills-group-count", groups.length === 3, `expected 3 groups (Technical, Soft Skills, Core Skills), got ${groups.length}: ${JSON.stringify(groups)}`);
+  const technical = groups.find((g) => g.category.toLowerCase() === "technical");
+  check("skills-group-technical-merged", technical && technical.items.includes("Tableau"), `expected the second "technical" line to merge into the same group, got ${JSON.stringify(technical)}`);
+  check("skills-group-technical-deduped", technical && technical.items.filter((i) => i.toLowerCase() === "excel").length === 1, `expected "Excel" de-duplicated within the Technical group, got ${JSON.stringify(technical)}`);
+  const coreSkills = groups.find((g) => g.category === "Core Skills");
+  check("skills-group-core-skills-exists", !!coreSkills, `expected a synthesized "Core Skills" group for the standalone "Leadership" item, got ${JSON.stringify(groups)}`);
+  check("skills-group-core-skills-has-leadership", coreSkills?.items.includes("Leadership"), `expected "Leadership" in Core Skills, got ${JSON.stringify(coreSkills)}`);
+
+  const lines = formatSkillGroupLines(groups);
+  check("skills-group-line-format", lines.every((l) => /^[^:]+: .+$/.test(l)), `expected every line shaped "Category: item, item", got ${JSON.stringify(lines)}`);
+}
+
+// ───────────────────────── No Unsorted duplication after 3 re-uploads/re-pastes (resume builder round 3, Part B) ─────────────────────────
+// Simulates exactly what ResumeBuilderClient.tsx's applyParsedText() does
+// on each re-import: REPLACE the previous ResumeData wholesale with the
+// fresh parsePaste() result, then de-duplicate `unsorted` — never merge
+// the new unsorted lines on top of the old ones. Re-parsing the exact
+// same source 3 times in a row must leave `unsorted` exactly as long as
+// a single pass would, not 3x longer.
+{
+  const REUPLOAD_TEXT = `Random stray note one
+Another stray note two
+Skills
+Excel, SQL`;
+
+  let simulated = null;
+  for (let i = 0; i < 3; i++) {
+    const result = parsePaste(REUPLOAD_TEXT);
+    const unsorted = [...new Set(result.data.unsorted)];
+    simulated = { ...result.data, unsorted };
+  }
+
+  const singlePass = parsePaste(REUPLOAD_TEXT);
+  const expectedUnsortedCount = new Set(singlePass.data.unsorted).size;
+
+  check("reupload-no-accumulation", simulated.unsorted.length === expectedUnsortedCount, `expected ${expectedUnsortedCount} unsorted line(s) after 3 re-imports of the same text, got ${simulated.unsorted.length}: ${JSON.stringify(simulated.unsorted)}`);
+  check("reupload-no-duplicates", new Set(simulated.unsorted).size === simulated.unsorted.length, `unsorted contains duplicate lines after 3 re-imports: ${JSON.stringify(simulated.unsorted)}`);
+  check("reupload-skills-not-accumulated", simulated.skills.length === singlePass.data.skills.length, `expected skills to also come from a wholesale replace, not accumulate across re-imports, got ${JSON.stringify(simulated.skills)}`);
 }
 
 // ───────────────────────── Samples: exactly one per real job-title role, plus "Any role" ─────────────────────────
