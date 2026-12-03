@@ -266,3 +266,5 @@ Using the PDGM Clinical Groupings table above:
 3. Both patients also have diabetes as a secondary diagnosis (OASIS M1023). Per the PDGM payment formula diagram above, does that secondary diagnosis affect payment at all, or does only the primary diagnosis matter?
 
 You should land on: MMTA – Respiratory for the COPD patient; Neuro/Stroke Rehabilitation for the stroke patient; and yes, the diabetes as a secondary diagnosis still matters — it feeds into the Comorbidity Adjustment factor, a separate multiplier in the payment formula from the primary-diagnosis-driven clinical group.
+
+**Practice:** [ICD-10-CM coding — 20 free questions →](/practice/home-health-icd10-practice) · [OASIS & Plan of Care — 20 free questions →](/practice/oasis-poc-practice)

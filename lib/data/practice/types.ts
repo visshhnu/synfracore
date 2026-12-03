@@ -1,0 +1,44 @@
+// Phase-B2 Part 1: static, free, no-login practice-question sets — a
+// separate system from the Supabase-backed /question-bank (which stays
+// completely untouched; see CLAUDE.md's "Challenges system" context and
+// this task's own "permanently off-limits for BCHHC exam-bank content"
+// rule). Reuses QuizQuestion from lib/data/quizzes.ts's shape rather than
+// inventing a parallel one.
+
+import type { QuizQuestion } from "@/lib/data/quizzes";
+
+// Every practice question is a QuizQuestion plus an optional `domain` tag
+// — free-text when a set has no official weighted domains, or one of
+// `officialDomains[].name` when it does (validated by
+// scripts/validate-practice.mjs, not enforced by the type system itself,
+// since that requires cross-referencing the owning PracticeSet).
+export type PracticeQuestion = QuizQuestion & {
+  domain?: string;
+};
+
+export type OfficialDomain = {
+  name: string;
+  weightPct: number;
+};
+
+export type PracticeSource = {
+  label: string;
+  url: string;
+};
+
+export type PracticeSet = {
+  slug: string;
+  /** ≤47 characters — " | SynfraCore" is appended by generateMetadata. */
+  title: string;
+  academy: string;
+  technology: string;
+  /** The real exam/credential name, when this set targets one (e.g. "Prometheus Certified Associate (PCA)"). Omitted for non-certification topic practice (e.g. plain TypeScript language practice). */
+  examName?: string;
+  /** Only present when the vendor publishes real percentage weights per domain — see each set file's own `sources` for where these were read. */
+  officialDomains?: OfficialDomain[];
+  level: "Beginner" | "Intermediate" | "Advanced";
+  questions: PracticeQuestion[];
+  sources: PracticeSource[];
+  /** ISO date (YYYY-MM-DD) this set's facts/domains were last checked against the sources above. */
+  lastVerified: string;
+};

@@ -4,6 +4,7 @@ import { roadmaps, certifications, techSections, nonTechSections, nonTechAcademy
 import { hasContent } from "@/lib/content";
 import { articles as blogArticles } from "@/lib/data/blogPosts";
 import { interviewRoles } from "@/lib/data/interview-bank";
+import { practiceSets } from "@/lib/data/practice";
 
 const BASE = "https://synfracore.com";
 
@@ -30,6 +31,7 @@ const staticPages = [
   { url: "/career",        priority: 0.7, freq: "weekly"  },
   { url: "/learn",         priority: 0.8, freq: "weekly"  },
   { url: "/resume-builder",priority: 0.7, freq: "monthly" },
+  { url: "/practice",      priority: 0.7, freq: "weekly"  },
   { url: "/search",        priority: 0.5, freq: "monthly" },
   { url: "/about",         priority: 0.5, freq: "monthly" },
   { url: "/contact",       priority: 0.4, freq: "monthly" },
@@ -112,6 +114,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 8. JD Match — a static page, but a prominent one (banner on the
   // interview hub), hence the higher-than-role-page priority.
   entries.push({ url: `${BASE}/interview/jd-match`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+
+  // 9. Every free, static practice set (Phase-B2) — /question-bank's
+  // Supabase-backed papers stay completely separate and are not listed here.
+  practiceSets.forEach((set) => {
+    entries.push({ url: `${BASE}/practice/${set.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  });
 
   return entries;
 }

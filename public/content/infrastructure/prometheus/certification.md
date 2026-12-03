@@ -171,3 +171,5 @@ SCALING: Federation (hierarchical) | Remote write to Thanos (long-term, HA)
 
 **Memory line:** PCA = Prometheus's own exam now. Grafana Associate and CKA/CKAD still test it too, just as part of something bigger.
 :::
+
+**Practice:** [25 free questions →](/practice/prometheus-pca-practice)

@@ -1,0 +1,118 @@
+"use client";
+import { useState } from "react";
+import { CheckCircle2, XCircle } from "lucide-react";
+import type { PracticeQuestion } from "@/lib/data/practice/types";
+
+type Props = {
+  questions: PracticeQuestion[];
+  accentColor?: string;
+};
+
+// Phase-B2 Part 1.3: the ONLY client-side piece of /practice/[slug] — no
+// login, no network call, no Supabase. Score and per-question "checked"
+// state live in memory only (component state), reset on page reload by
+// design; this is a free practice tool, not a tracked assessment (that's
+// what the Supabase-backed /question-bank is for, untouched by this task).
+//
+// The question/option TEXT itself is passed in as a prop already known at
+// build time (from the static PracticeSet data) and rendered directly by
+// this component — since every /practice/[slug] route is statically
+// generated (generateStaticParams, no runtime data dependency), this
+// component's initial render is embedded in the prerendered HTML output,
+// so the question text is there for a crawler before any JS runs; the
+// "use client" boundary only adds the interactive check/reveal behavior
+// on top once hydrated.
+export default function PracticeRunner({ questions, accentColor = "#8B5CF6" }: Props) {
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [selected, setSelected] = useState<Record<string, number>>({});
+
+  const checkedCount = Object.keys(checked).length;
+  const score = questions.reduce((s, q) => s + (checked[q.id] && selected[q.id] === q.correct ? 1 : 0), 0);
+
+  return (
+    <div>
+      <div
+        style={{
+          position: "sticky", top: "60px", zIndex: 5, marginBottom: "20px",
+          background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px",
+          padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center",
+          fontSize: "13px", fontWeight: 600, color: "var(--text-2)",
+        }}
+      >
+        <span>Score: {score} / {checkedCount} checked so far</span>
+        <span style={{ color: "var(--text-4)", fontWeight: 400 }}>{questions.length} question{questions.length === 1 ? "" : "s"} total</span>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        {questions.map((q, qi) => {
+          const isChecked = !!checked[q.id];
+          const sel = selected[q.id];
+          return (
+            <div key={q.id} style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px 20px" }}>
+              {q.domain && (
+                <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: accentColor, marginBottom: "6px" }}>
+                  {q.domain}
+                </div>
+              )}
+              <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-1)", marginBottom: "12px", lineHeight: 1.5 }}>
+                {qi + 1}. {q.question}
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                {q.options.map((opt, oi) => {
+                  const isSelected = sel === oi;
+                  const isCorrectOpt = oi === q.correct;
+                  let borderColor = "var(--border)";
+                  let bg = "var(--bg-1)";
+                  if (isChecked) {
+                    if (isCorrectOpt) { borderColor = "#10B981"; bg = "rgba(16,185,129,0.08)"; }
+                    else if (isSelected && !isCorrectOpt) { borderColor = "#EF4444"; bg = "rgba(239,68,68,0.08)"; }
+                  } else if (isSelected) {
+                    borderColor = accentColor;
+                    bg = `${accentColor}14`;
+                  }
+                  return (
+                    <button
+                      key={oi}
+                      type="button"
+                      disabled={isChecked}
+                      onClick={() => setSelected((s) => ({ ...s, [q.id]: oi }))}
+                      style={{
+                        display: "flex", alignItems: "center", gap: "8px", textAlign: "left", padding: "9px 12px",
+                        borderRadius: "8px", border: `1px solid ${borderColor}`, background: bg,
+                        color: "var(--text-2)", fontSize: "13px", cursor: isChecked ? "default" : "pointer", fontFamily: "inherit",
+                      }}
+                    >
+                      {isChecked && isCorrectOpt && <CheckCircle2 size={14} color="#10B981" />}
+                      {isChecked && isSelected && !isCorrectOpt && <XCircle size={14} color="#EF4444" />}
+                      <span>{opt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {!isChecked ? (
+                <button
+                  type="button"
+                  disabled={sel === undefined}
+                  onClick={() => setChecked((c) => ({ ...c, [q.id]: true }))}
+                  style={{
+                    marginTop: "12px", padding: "7px 16px", borderRadius: "8px", border: "none",
+                    background: sel === undefined ? "var(--border)" : accentColor,
+                    color: "#fff", fontSize: "13px", fontWeight: 600,
+                    cursor: sel === undefined ? "not-allowed" : "pointer", fontFamily: "inherit",
+                  }}
+                >
+                  Check answer
+                </button>
+              ) : (
+                <p style={{ fontSize: "12px", color: "var(--text-4)", marginTop: "10px", lineHeight: 1.6 }}>
+                  💡 {q.explanation}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

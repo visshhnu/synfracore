@@ -224,3 +224,5 @@ strace -c -p <pid>   # -c summarizes syscall counts/time, fast overview
 - [Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
 - [Linux Performance Tools (Brendan Gregg)](https://www.brendangregg.com/linuxperf.html)
 - [USE Method Reference](https://www.brendangregg.com/usemethod.html)
+
+**Practice:** [RHCSA (EX200) — 20 free questions →](/practice/rhcsa-ex200-practice)

@@ -1,0 +1,41 @@
+// Phase-B2 Part 1.2: index of every static practice set. Add a new set by
+// creating lib/data/practice/sets/<slug>.ts and listing it here — both
+// /practice (hub) and /practice/[slug] (generateStaticParams) read from
+// this single source of truth.
+import type { PracticeSet } from "./types";
+import { homeHealthIcd10Practice } from "./sets/home-health-icd10-practice";
+import { oasisPocPractice } from "./sets/oasis-poc-practice";
+import { prometheusPcaPractice } from "./sets/prometheus-pca-practice";
+import { argoCapaPractice } from "./sets/argo-capa-practice";
+import { dockerDcaPractice } from "./sets/docker-dca-practice";
+import { rhcsaEx200Practice } from "./sets/rhcsa-ex200-practice";
+import { typescriptPractice } from "./sets/typescript-practice";
+import { nodejsPractice } from "./sets/nodejs-practice";
+
+export const practiceSets: PracticeSet[] = [
+  homeHealthIcd10Practice,
+  oasisPocPractice,
+  prometheusPcaPractice,
+  argoCapaPractice,
+  dockerDcaPractice,
+  rhcsaEx200Practice,
+  typescriptPractice,
+  nodejsPractice,
+];
+
+export function getPracticeSet(slug: string): PracticeSet | undefined {
+  return practiceSets.find((s) => s.slug === slug);
+}
+
+export function getAllPracticeSlugs(): string[] {
+  return practiceSets.map((s) => s.slug);
+}
+
+export function getPracticeSetsByAcademy(): Map<string, PracticeSet[]> {
+  const map = new Map<string, PracticeSet[]>();
+  for (const set of practiceSets) {
+    if (!map.has(set.academy)) map.set(set.academy, []);
+    map.get(set.academy)!.push(set);
+  }
+  return map;
+}

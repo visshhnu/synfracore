@@ -217,3 +217,5 @@ greet({ name: "Alex", age: "twenty" }); // try this first
 ```
 
 Watch the editor underline `"twenty"` in red before you even run anything — `age` was typed as `number`, and a plain JavaScript version of this exact code would have run fine, silently producing `"you are twenty"` instead of catching the mistake. Now fix it to `age: 20` and watch the error disappear. That's the entire point of TypeScript in one example: the mistake was caught while writing the code, not after running it.
+
+**Practice:** [20 free questions →](/practice/typescript-practice)

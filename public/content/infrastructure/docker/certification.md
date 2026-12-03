@@ -162,3 +162,5 @@ Security: trivy scan | non-root | read-only | drop capabilities
 Networking: bridge (default) | host | none | custom named networks
 Volumes: named volumes (persistent) | bind mounts (dev) | tmpfs (temp)
 ```
+
+**Practice:** [20 free questions →](/practice/docker-dca-practice)

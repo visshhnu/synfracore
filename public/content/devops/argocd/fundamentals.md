@@ -244,3 +244,5 @@ Subscribing an Application to `on-sync-failed` and `on-health-degraded` specific
 
 **Memory line:** ArgoCD learning is free. CAPA is the real, official exam — but it covers all of Argo, not just CD.
 :::
+
+**Practice:** [22 free questions →](/practice/argo-capa-practice)

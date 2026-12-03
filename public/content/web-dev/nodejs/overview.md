@@ -220,3 +220,5 @@ server.listen(3000, () => {
 ```
 
 Run it with `node server.js`, then open `http://localhost:3000/` in a browser (or `curl http://localhost:3000/some-path`). No framework, no `npm install` — just Node's built-in `http` module handling a real network request. That's the entire point of this technology in one file: the same language you already know, now with access to the network and the file system instead of the DOM.
+
+**Practice:** [20 free questions →](/practice/nodejs-practice)

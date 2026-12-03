@@ -174,6 +174,26 @@ middleware runs on every visit and crawler hit to that page, burning Worker
 CPU for no reason — `/resume-builder` was added here for exactly this
 reason (IP-7 Part F review fix): it's a static shell around a fully
 client-side builder with no server-side auth check anywhere in its route.
+`/practice` (Phase-B2) was added for the same reason: every
+`/practice/[slug]` page is static (`generateStaticParams`, no
+Supabase/auth anywhere in the route) — its one client component
+(`components/practice/PracticeRunner.tsx`) only tracks in-memory
+check-answer/score state, no network call, no login.
+
+## Free Practice Questions (`/practice`)
+Static, no-login practice-question sets — a separate system from the
+Supabase-backed `/question-bank` (which stays untouched; its tables are
+permanently off-limits for BCHHC exam-bank content and aren't backed up —
+see the Challenges system section). Add a new set by creating
+`lib/data/practice/sets/<slug>.ts` (shape: `PracticeSet` in
+`lib/data/practice/types.ts`) and listing it in
+`lib/data/practice/index.ts`. Every question must be **original** —
+never copied from an exam dump, leaked exam, or vendor/course material —
+and run through `npm run validate:practice` (schema, answer-position
+balance, domain-weight coverage when `officialDomains` is set, ICD-10-CM
+validity for healthcare sets) and the overlap guard
+(`scripts/check-practice-overlap.mjs`, wired into predeploy) before
+shipping.
 
 ## Standard Resume Builder (`/resume-builder`)
 A free, rule-based resume builder — no AI, no network call, nothing

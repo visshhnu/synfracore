@@ -1,5 +1,40 @@
 [
   {
+    "file": "public/content/devops/argocd/fundamentals.md",
+    "new": "22",
+    "context": "**Practice:** [22 free questions →](/practice/argo-capa-practice)",
+    "source": "lib/data/practice/sets/argo-capa-practice.ts",
+    "note": "Phase-B2 Part 1.6: links the real, current question count of the Argo CAPA practice set added this task — a same-repo, checkable reference, not a vendor fact."
+  },
+  {
+    "file": "public/content/devops/linux/overview.md",
+    "new": "200",
+    "context": "**Practice:** [RHCSA (EX200) — 20 free questions →](/practice/rhcsa-ex200-practice)",
+    "source": "lib/data/practice/sets/rhcsa-ex200-practice.ts",
+    "note": "The '200' in 'EX200' (the real RHCSA exam code) is independently matched as a bare number by NUMBER_RE."
+  },
+  {
+    "file": "public/content/devops/linux/overview.md",
+    "new": "20",
+    "context": "**Practice:** [RHCSA (EX200) — 20 free questions →](/practice/rhcsa-ex200-practice)",
+    "source": "lib/data/practice/sets/rhcsa-ex200-practice.ts",
+    "note": "Phase-B2 Part 1.6: links the real, current question count of the RHCSA practice set added this task."
+  },
+  {
+    "file": "public/content/infrastructure/prometheus/certification.md",
+    "new": "25",
+    "context": "**Practice:** [25 free questions →](/practice/prometheus-pca-practice)",
+    "source": "lib/data/practice/sets/prometheus-pca-practice.ts",
+    "note": "Phase-B2 Part 1.6: links the real, current question count of the Prometheus PCA practice set added this task."
+  },
+  {
+    "file": "public/content/web-dev/nodejs/overview.md",
+    "new": "20",
+    "context": "**Practice:** [20 free questions →](/practice/nodejs-practice)",
+    "source": "lib/data/practice/sets/nodejs-practice.ts",
+    "note": "Phase-B2 Part 1.6: links the real, current question count of the Node.js practice set added this task."
+  },
+  {
     "file": "public/content/web-dev/nodejs/certification.md",
     "old": "$300",
     "context": "| **JSNAD** — OpenJS Node.js Application Developer | OpenJS Foundation | ~$300 | Proctored, hands-on/practical |",
