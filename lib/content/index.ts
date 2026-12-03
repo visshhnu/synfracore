@@ -1366,6 +1366,8 @@ const contentRegistry = new Map<string, string>([
   ["education/career/overview","education/career/overview"],
   ["education/career/placement/placement-training","education/career/placement/placement-training"],
   ["education/career/resume/resume-building","education/career/resume/resume-building"],
+  ["education/career/resume/resume-home-health-coder","education/career/resume/resume-home-health-coder"],
+  ["education/career/resume/resume-mis-executive","education/career/resume/resume-mis-executive"],
   ["education/class-10/english/a-letter-to-god","education/school/class-10/english/a-letter-to-god"],
   ["education/class-10/english/grammar-writing","education/school/class-10/english/grammar-writing"],
   ["education/class-10/english/nelson-mandela","education/school/class-10/english/nelson-mandela"],

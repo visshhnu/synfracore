@@ -374,6 +374,8 @@ export const careerSubjects = [
     description: "ATS-optimised resume writing, format, action verbs, and common mistakes",
     chapters: [
       { slug: "resume-building", title: "Resume Building", description: "ATS-optimised resume format, structure for fresher and experienced, quantification tips", topics: ["ATS Optimisation","Resume Format","Action Verbs","Quantification","Common Mistakes"], pyqYears: [] },
+      { slug: "resume-home-health-coder", title: "Resume Guide: Home Health Medical Coder", description: "Role-specific ATS keywords, 8 strong bullet examples, and 10 common mistakes for a home health medical coder resume", topics: ["ATS Keywords","Coding Resume Bullets","Common Mistakes"], pyqYears: [] },
+      { slug: "resume-mis-executive", title: "Resume Guide: Senior MIS Executive", description: "Role-specific ATS keywords, 8 strong bullet examples, and 10 common mistakes for a Senior MIS Executive resume", topics: ["ATS Keywords","MIS Resume Bullets","Common Mistakes"], pyqYears: [] },
     ],
   },
   {
