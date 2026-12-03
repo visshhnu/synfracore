@@ -198,11 +198,20 @@ browser's own `localStorage`.
 - **pdfjs's worker must only ever be served from this repo's own
   `/public/pdf-worker/pdf.worker.min.mjs`, never a CDN URL.** It's a
   committed static asset (copied once from
-  `node_modules/pdfjs-dist/build/pdf.worker.min.mjs` — re-copy it by hand
-  if `pdfjs-dist` is ever upgraded). `scripts/check-resume-offline.mjs`
+  `node_modules/pdfjs-dist/build/pdf.worker.min.mjs`). `pdfjs-dist` is
+  pinned to an exact version in `package.json` (no `^`) for exactly this
+  reason — the library and its worker must always match, and pdfjs
+  refuses to run at all when they don't. `scripts/check-resume-offline.mjs`
   enforces this (flags any CDN host reference, any `workerSrc`/
-  `PDF_WORKER_SRC` value that isn't that exact local path, and fails if
-  the file goes missing from `/public`).
+  `PDF_WORKER_SRC` value that isn't that exact local path, fails if the
+  file goes missing from `/public`, and fails if the version string
+  embedded in the worker file doesn't match `node_modules/pdfjs-dist/
+  package.json`'s version). **When upgrading `pdfjs-dist`, re-copy the
+  worker file to `/public/pdf-worker` (guarded by `check:resume-offline`)**
+  — bump the version, copy
+  `node_modules/pdfjs-dist/build/pdf.worker.min.mjs` over the committed
+  copy, then re-run `check:resume-offline` to confirm the versions match
+  before committing either change.
 - **JD keyword check** is 3 layers: Layer 1 exact-phrase ATS scan, Layer 2
   the existing skills-dictionary alias match (`lib/interview/skills.ts` /
   `lib/interview/jdMatch.ts`, same logic `/interview/jd-match` trusts), and

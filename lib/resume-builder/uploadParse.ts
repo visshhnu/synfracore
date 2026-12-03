@@ -98,7 +98,11 @@ async function extractPdfText(file: File, workerSrc: string): Promise<UploadPars
   pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
   const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  // isEvalSupported: false — pdfjs can otherwise use `new Function()` as a
+  // faster path for certain embedded PDF content (some font/colorspace
+  // handling); disabling it keeps this feature's CSP/eval posture clean
+  // and avoids executing any code embedded in an uploaded file.
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
 
   const pageLines: string[] = [];
   let sawAnyTextItem = false;

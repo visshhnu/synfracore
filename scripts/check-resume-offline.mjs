@@ -105,10 +105,36 @@ if (filesScanned === 0) {
   process.exit(1);
 }
 
+const WORKER_FILE_PATH = join(ROOT, "public", ...EXPECTED_WORKER_SRC.split("/").filter(Boolean));
+let workerFileSrc = null;
 try {
-  statSync(join(ROOT, "public", ...EXPECTED_WORKER_SRC.split("/").filter(Boolean)));
+  workerFileSrc = readFileSync(WORKER_FILE_PATH, "utf8");
 } catch {
   failures.push(`public${EXPECTED_WORKER_SRC}: expected local pdfjs worker file is missing from /public`);
+}
+
+// The committed worker file is a manual copy (see CLAUDE.md's "Standard
+// Resume Builder" section), not something `npm install` regenerates, so an
+// `npm install pdfjs-dist@<newer>` can silently leave the library at one
+// version while the worker it loads at runtime is still the old one —
+// pdfjs refuses to run at all when its API and worker versions don't
+// match. Catches that drift here, at check time, rather than only when a
+// real PDF upload fails for a user.
+if (workerFileSrc) {
+  let libraryVersion = null;
+  try {
+    libraryVersion = JSON.parse(readFileSync(join(ROOT, "node_modules/pdfjs-dist/package.json"), "utf8")).version;
+  } catch {
+    // pdfjs-dist isn't installed (e.g. a fresh checkout before `npm
+    // install`) — nothing to compare the worker file against yet.
+  }
+  if (libraryVersion) {
+    const workerVersionMatch = workerFileSrc.match(/"(\d+\.\d+\.\d+)"/);
+    const workerVersion = workerVersionMatch?.[1];
+    if (workerVersion !== libraryVersion) {
+      failures.push("pdf.js worker/library version mismatch: re-copy build/pdf.worker.min.mjs");
+    }
+  }
 }
 
 if (failures.length > 0) {
