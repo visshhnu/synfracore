@@ -57,6 +57,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { buildSync } from "esbuild";
 import { createRequire } from "node:module";
+import { loadIcd10Data, checkIcd10Codes as sharedCheckIcd10Codes, checkIcd10Descriptions as sharedCheckIcd10Descriptions, DOTTED_CODE_RE } from "./lib/icd10-check.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
@@ -86,61 +87,14 @@ const FILLER_PATTERNS = [
 // exactly, case- and whitespace-insensitive — catching a code cited
 // correctly but mislabeled with the wrong meaning, which the plain
 // code-exists check alone can't catch.
-const ICD10_DIR = join(ROOT, "data/icd10cm");
-
-function loadTsvMap(filename) {
-  const map = new Map();
-  for (const line of readFileSync(join(ICD10_DIR, filename), "utf8").trim().split("\n")) {
-    const tabIdx = line.indexOf("\t");
-    if (tabIdx === -1) continue;
-    map.set(line.slice(0, tabIdx), line.slice(tabIdx + 1));
-  }
-  return map;
-}
-
-const billableDescriptions = loadTsvMap("fy2027-billable-codes.tsv");
-const categoryDescriptions = loadTsvMap("fy2027-categories.tsv");
-const billableCodes = new Set(billableDescriptions.keys());
-const icd10Categories = new Set(categoryDescriptions.keys());
-const DOTTED_CODE_RE = /\b[A-Z]\d{2}\.\w{1,4}\b/g;
-const BARE_CATEGORY_RE = /\b[A-Z]\d{2}\b/g;
-// A line like "M1021: Z47.1 Aftercare following joint replacement
-// surgery" — captures the code and everything after it on the line as
-// the claimed description.
-const CODE_DESCRIPTION_LINE_RE = /^.+?:\s*([A-Z]\d{2}(?:\.\w{1,4})?)\s+(.+)$/;
-
-function normalizeDesc(s) {
-  return s.trim().toLowerCase().replace(/\s+/g, " ");
-}
+const { billableDescriptions, billableCodes, icd10Categories, instructionalNotes: loadedInstructionalNotes } = loadIcd10Data(ROOT);
 
 function checkIcd10Codes(text, label) {
-  const violations = [];
-  if (!text) return violations;
-  for (const m of text.matchAll(DOTTED_CODE_RE)) {
-    if (!billableCodes.has(m[0])) violations.push(`${label} cites "${m[0]}" — not a valid FY2027 billable ICD-10-CM code`);
-  }
-  for (const m of text.matchAll(BARE_CATEGORY_RE)) {
-    if (!icd10Categories.has(m[0])) violations.push(`${label} cites "${m[0]}" — not a valid FY2027 ICD-10-CM category`);
-  }
-  return violations;
+  return sharedCheckIcd10Codes(text, label, { billableCodes, icd10Categories });
 }
 
 function checkIcd10Descriptions(codeField, label) {
-  const violations = [];
-  if (!codeField) return violations;
-  for (const rawLine of codeField.split("\n")) {
-    const line = rawLine.trim();
-    if (!line) continue;
-    const m = line.match(CODE_DESCRIPTION_LINE_RE);
-    if (!m) continue;
-    const [, code, claimedDesc] = m;
-    const canonical = billableDescriptions.get(code);
-    if (canonical === undefined) continue; // not a billable code — checkIcd10Codes already flags this
-    if (normalizeDesc(claimedDesc) !== normalizeDesc(canonical)) {
-      violations.push(`${label} line "${line}" — description for ${code} doesn't match the official FY2027 description ("${canonical}")`);
-    }
-  }
-  return violations;
+  return sharedCheckIcd10Descriptions(codeField, label, { billableDescriptions });
 }
 
 // Instructional-notes check (IP-6 review round 3) — every code in a `code`
@@ -159,12 +113,7 @@ function checkIcd10Descriptions(codeField, label) {
 // 7th-character code (e.g. T81.40XA) isn't itself a tabular <diag> entry —
 // the tabular XML only lists the base code (T81.40) — so lookup falls back
 // to progressively shorter prefixes down to the 3-character category.
-let instructionalNotes = null;
-try {
-  instructionalNotes = JSON.parse(readFileSync(join(ICD10_DIR, "fy2027-instructional-notes.json"), "utf8"));
-} catch {
-  instructionalNotes = null;
-}
+const instructionalNotes = loadedInstructionalNotes;
 
 function lookupNotes(code) {
   if (!instructionalNotes) return null;

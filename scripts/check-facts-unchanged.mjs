@@ -1,0 +1,191 @@
+// PE-1 Part 2: facts-unchanged guard.
+//
+// Enrichment (adding a `:::simple` "In simple words" box) must never
+// change what a page actually teaches. This script compares every
+// public/content/**/*.md file that differs from origin/main against the
+// origin/main version, and fails if any "fact" — a number (including %,
+// ₹, $, decimals), an ICD-10/CPT/HCPCS-like code, inline code, a fenced
+// code block's exact text, a URL, an Excel function call, or a SQL
+// statement — from the old version is missing or changed in the new one.
+// Facts are extracted separately from inside vs. outside `:::simple`
+// blocks: a brand-new fact (one the old version didn't have at all) is
+// only allowed to appear inside a `:::simple` block — introducing a new
+// number/code/URL/etc. in the ordinary page body still fails, even if no
+// old fact was touched.
+//
+// Healthcare files (public/content/healthcare/**) get one more check:
+// every ICD-10-CM code cited inside a `:::simple` block must be a real
+// FY2027 billable code (or category) via the same data/checker
+// scripts/validate-interview-bank.mjs uses — reused from
+// scripts/lib/icd10-check.mjs, not re-parsed from the TSVs a second time.
+//
+// Passes trivially (prints and exits 0) when no public/content/**/*.md
+// file differs from origin/main. Wired into `npm run predeploy`.
+//
+// Run with: npm run check:facts
+
+import { readFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { loadIcd10Data, checkIcd10Codes, checkIcd10Descriptions, DOTTED_CODE_RE } from "./lib/icd10-check.mjs";
+
+const ROOT = process.cwd();
+
+function gitDiffNames() {
+  try {
+    const out = execFileSync("git", ["diff", "--name-only", "origin/main", "--", "public/content"], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    return out.split("\n").map((l) => l.trim()).filter((l) => l.endsWith(".md"));
+  } catch (err) {
+    console.error("check:facts — `git diff` against origin/main failed:", err.message);
+    process.exit(1);
+  }
+}
+
+function gitShowOldVersion(relPath) {
+  try {
+    return execFileSync("git", ["show", `origin/main:${relPath.replace(/\\/g, "/")}`], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+  } catch {
+    return null; // file didn't exist on origin/main — a brand-new file, no old facts to preserve
+  }
+}
+
+// ── :::simple block splitting ───────────────────────────────────────────
+
+function splitSimpleBlocks(text) {
+  const lines = text.split("\n");
+  const outsideLines = [];
+  const insideLines = [];
+  let inside = false;
+  for (const line of lines) {
+    if (!inside && /^:::simple\s*(.*)$/.test(line)) {
+      inside = true;
+      continue;
+    }
+    if (inside && line.trim() === ":::") {
+      inside = false;
+      continue;
+    }
+    (inside ? insideLines : outsideLines).push(line);
+  }
+  return { outside: outsideLines.join("\n"), inside: insideLines.join("\n") };
+}
+
+// ── fact extraction ─────────────────────────────────────────────────────
+
+const NUMBER_RE = /[₹$]?\d[\d,]*(?:\.\d+)?%?/g;
+const URL_RE = /https?:\/\/\S+/g;
+const INLINE_CODE_RE = /`[^`\n]+`/g;
+const FENCED_BLOCK_RE = /```[^\n]*\n[\s\S]*?```/g;
+const FUNCTION_CALL_RE = /\b[A-Z][A-Z0-9_.]{1,}\([^)\n]*\)/g; // Excel/SQL-style FUNC(args)
+// Case-sensitive (unlike everything else here) and deliberately excludes
+// bare "with"/"update"/"select" etc. as ordinary English words would be —
+// real inline SQL in this codebase's prose is written in caps, so
+// requiring exact-case keywords avoids flagging "with whatever you need"
+// as a SQL statement on every other page.
+const SQL_STATEMENT_RE = /\b(?:SELECT|INSERT INTO|UPDATE|DELETE FROM|CREATE TABLE|ALTER TABLE|WITH\s+\w+\s+AS\s*\()\b.*$/gm;
+const CPT_RE = /\b\d{5}\b/g; // CPT codes are 5 digits
+const HCPCS_RE = /\b[A-Z]\d{4}\b/g; // HCPCS: 1 letter + 4 digits
+
+function extractFacts(text) {
+  const facts = new Set();
+  const add = (re) => {
+    for (const m of text.matchAll(re)) facts.add(m[0]);
+  };
+  // Fenced blocks and inline code first — their contents would otherwise
+  // also get swept up by the other patterns, which is harmless (a fact
+  // appearing twice in the set is still just one set member) but fenced
+  // blocks are pulled out whole, verbatim, as their own single fact.
+  add(FENCED_BLOCK_RE);
+  add(INLINE_CODE_RE);
+  add(URL_RE);
+  add(DOTTED_CODE_RE);
+  add(CPT_RE);
+  add(HCPCS_RE);
+  add(FUNCTION_CALL_RE);
+  add(SQL_STATEMENT_RE);
+  add(NUMBER_RE);
+  return facts;
+}
+
+// ── main ─────────────────────────────────────────────────────────────
+
+function main() {
+  const changedFiles = gitDiffNames();
+  if (changedFiles.length === 0) {
+    console.log("check:facts — no public/content/**/*.md file differs from origin/main. Pass.");
+    return;
+  }
+
+  const { billableCodes, icd10Categories, billableDescriptions } = loadIcd10Data(ROOT);
+  let totalViolations = 0;
+
+  for (const relPath of changedFiles) {
+    const oldText = gitShowOldVersion(relPath);
+    const fullPath = `${ROOT}/${relPath}`;
+    const newText = existsSync(fullPath) ? readFileSync(fullPath, "utf8") : null;
+
+    if (newText === null) {
+      if (oldText !== null && oldText.trim() !== "") {
+        console.error(`FAIL ${relPath}: file was deleted — all its facts are now missing.`);
+        totalViolations++;
+      }
+      continue;
+    }
+
+    const { outside: newOutside, inside: newInside } = splitSimpleBlocks(newText);
+    const oldFacts = oldText === null ? new Set() : extractFacts(oldText);
+    const newOutsideFacts = extractFacts(newOutside);
+    const newInsideFacts = extractFacts(newInside);
+    const newAllFacts = new Set([...newOutsideFacts, ...newInsideFacts]);
+
+    const fileViolations = [];
+
+    // Rule 1: every old fact must still appear somewhere in the new version.
+    for (const fact of oldFacts) {
+      if (!newAllFacts.has(fact)) {
+        fileViolations.push(`missing/changed fact: ${JSON.stringify(fact.slice(0, 80))}`);
+      }
+    }
+
+    // Rule 2: a fact that's new (wasn't in the old version at all) may only
+    // appear inside a :::simple block, never in the ordinary page body.
+    for (const fact of newOutsideFacts) {
+      if (!oldFacts.has(fact)) {
+        fileViolations.push(`new fact introduced outside a :::simple block: ${JSON.stringify(fact.slice(0, 80))}`);
+      }
+    }
+
+    // Healthcare files: every ICD-10-CM code inside a :::simple block must
+    // be a real FY2027 billable code/category, and any "label: CODE desc"
+    // line must match the official description exactly.
+    if (relPath.startsWith("public/content/healthcare/") && newInside.trim()) {
+      for (const v of checkIcd10Codes(newInside, `${relPath} (:::simple box)`, { billableCodes, icd10Categories })) {
+        fileViolations.push(v);
+      }
+      for (const v of checkIcd10Descriptions(newInside, `${relPath} (:::simple box)`, { billableDescriptions })) {
+        fileViolations.push(v);
+      }
+    }
+
+    if (fileViolations.length > 0) {
+      console.error(`FAIL ${relPath}:`);
+      for (const v of fileViolations) console.error(`  - ${v}`);
+      totalViolations += fileViolations.length;
+    } else {
+      console.log(`ok   ${relPath}`);
+    }
+  }
+
+  if (totalViolations > 0) {
+    console.error(`\ncheck:facts — ${totalViolations} violation(s) across ${changedFiles.length} changed file(s).`);
+    process.exit(1);
+  }
+  console.log(`\ncheck:facts — ${changedFiles.length} changed file(s), all facts preserved.`);
+}
+
+main();
