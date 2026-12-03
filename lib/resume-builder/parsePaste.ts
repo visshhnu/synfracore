@@ -173,11 +173,14 @@ export function parsePaste(raw: string): ParseResult {
         contactLinesSeen = true;
         continue;
       }
-      if (!contactLinesSeen && !data.fullName && /^[A-Za-z][A-Za-z.'\s-]{1,60}$/.test(trimmed) && trimmed.split(/\s+/).length <= 5) {
+      if (!contactLinesSeen && !data.fullName && /^[A-Z][a-zA-Z.'-]*(\s+[A-Z][a-zA-Z.'-]*){0,3}$/.test(trimmed)) {
         // The very first plausible "name-shaped" line before any contact
         // info or header is treated as the candidate's name — a narrow,
-        // deliberately conservative heuristic (short, letters-only,
-        // title-case-ish) so it doesn't misfire on an actual summary line.
+        // deliberately conservative heuristic (1-4 words, every word
+        // starting with a capital letter) so it doesn't misfire on an
+        // actual sentence, which almost always has a lowercase-starting
+        // word somewhere ("Random note that belongs nowhere" fails this
+        // check on "note"/"that"/"belongs"/"nowhere").
         data.fullName = trimmed;
         contactLinesSeen = true;
         continue;
