@@ -17,10 +17,12 @@ const SCAN_DIRS = [
   join(ROOT, "app/resume-builder"),
 ];
 
-// `docx`'s own import is allowed — it's a local, bundled library that
-// builds the .docx file bytes entirely in-browser/in-process with no
-// network call of its own; this list is about *this feature's* code
-// calling out to a network or AI endpoint, not about using a local library.
+// `docx`, `mammoth`, and `pdfjs-dist` are all allowed as plain package
+// imports — they're local, bundled libraries that do their work entirely
+// in-browser/in-process with no network call of their own; this list is
+// about *this feature's* code calling out to a network or AI endpoint, or
+// pdfjs's worker being pointed at a remote host, not about using a local
+// library.
 const FORBIDDEN_PATTERNS = [
   { pattern: /\bfetch\s*\(/, label: "fetch(" },
   { pattern: /\bXMLHttpRequest\b/, label: "XMLHttpRequest" },
@@ -35,7 +37,35 @@ const FORBIDDEN_PATTERNS = [
   { pattern: /from\s+["']@clerk\//, label: "Clerk import — this feature must not depend on server-side auth" },
   { pattern: /["']\/api\//, label: "reference to a site API route (\"/api/...\")" },
   { pattern: /import\s*\(\s*["']http/, label: "dynamic import of an http(s) module/URL" },
+  { pattern: /cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.com/i, label: "reference to a third-party CDN host" },
 ];
+
+// pdfjs-dist's worker must only ever be pointed at this repo's own
+// /public/pdf-worker copy (see lib/resume-builder/uploadParse.ts and
+// CLAUDE.md's "Resume Builder" section) — never a CDN URL like
+// cdnjs.cloudflare.com/.../pdf.worker.min.js, which some pdfjs examples
+// default to. A `workerSrc` assignment that isn't this exact local path
+// is flagged, whatever the pattern list above already caught or missed.
+const EXPECTED_WORKER_SRC = "/pdf-worker/pdf.worker.min.mjs";
+// Matches both a direct `workerSrc = "..."` assignment and the named
+// constant uploadParse.ts actually assigns it from (PDF_WORKER_SRC = "...")
+// — the production code path uses the latter, with an optional
+// (test-only) override parameter threaded through as a plain identifier,
+// which this intentionally does NOT match: a non-literal `workerSrc =
+// workerSrc` assignment can't be checked statically, so the constant
+// definition itself is what this verifies instead.
+const WORKER_SRC_LINE_RE = /(?:workerSrc|PDF_WORKER_SRC)\s*=\s*["']([^"']+)["']/;
+
+function checkWorkerSrc(file, src) {
+  const issues = [];
+  for (const line of src.split("\n")) {
+    const m = line.match(WORKER_SRC_LINE_RE);
+    if (m && m[1] !== EXPECTED_WORKER_SRC) {
+      issues.push(`${file}: pdfjs workerSrc set to "${m[1]}" — must be the local path "${EXPECTED_WORKER_SRC}"`);
+    }
+  }
+  return issues;
+}
 
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir)) {
@@ -60,17 +90,25 @@ for (const dir of SCAN_DIRS) {
   for (const file of files) {
     filesScanned++;
     const src = readFileSync(file, "utf8");
+    const relFile = file.replace(ROOT + "\\", "").replace(ROOT + "/", "");
     for (const { pattern, label } of FORBIDDEN_PATTERNS) {
       if (pattern.test(src)) {
-        failures.push(`${file.replace(ROOT + "\\", "").replace(ROOT + "/", "")}: contains forbidden pattern "${label}"`);
+        failures.push(`${relFile}: contains forbidden pattern "${label}"`);
       }
     }
+    failures.push(...checkWorkerSrc(relFile, src));
   }
 }
 
 if (filesScanned === 0) {
   console.error("Resume-offline check found no files to scan — expected lib/resume-builder, components/resume-builder, and app/resume-builder to exist.");
   process.exit(1);
+}
+
+try {
+  statSync(join(ROOT, "public", ...EXPECTED_WORKER_SRC.split("/").filter(Boolean)));
+} catch {
+  failures.push(`public${EXPECTED_WORKER_SRC}: expected local pdfjs worker file is missing from /public`);
 }
 
 if (failures.length > 0) {

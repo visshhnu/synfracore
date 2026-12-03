@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, CheckCircle2, Download, FileText, Sparkles, Upload, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Download, FileText, FileUp, Sparkles, Upload, XCircle } from "lucide-react";
 import { emptyResumeData, type ResumeData, type ResumeExperience, type ResumeEducation, type ResumeProject, type TemplateId } from "@/lib/resume-builder/types";
 import { resumeSamples } from "@/lib/resume-builder/samples";
 import { resumeToText, resumeToJson } from "@/lib/resume-builder/exportText";
@@ -55,6 +55,7 @@ export default function ResumeBuilderClient() {
   const [template, setTemplate] = useState<TemplateId>("classic");
   const [pasteText, setPasteText] = useState("");
   const [parseSummary, setParseSummary] = useState<ParseResult["sectionCounts"] | null>(null);
+  const [uploadMessage, setUploadMessage] = useState<string | null>(null);
   const [jdText, setJdText] = useState("");
   const [jdReport, setJdReport] = useState<JdMatchReport | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -81,22 +82,43 @@ export default function ResumeBuilderClient() {
     if (s) setData(structuredClone(s.data));
   }
 
+  async function applyParsedText(text: string) {
+    const { parsePaste } = await import("@/lib/resume-builder/parsePaste");
+    const result = parsePaste(text);
+    setData((prev) => ({
+      ...result.data,
+      // A paste/upload import fills the structured sections directly;
+      // anything the candidate had already typed by hand into fields the
+      // parser doesn't touch (there are none left once import runs) would
+      // be lost here, so import is a deliberate "start fresh from this
+      // text" action, not a silent merge.
+      unsorted: [...prev.unsorted, ...result.data.unsorted],
+    }));
+    setParseSummary(result.sectionCounts);
+  }
+
   async function handleParsePaste() {
     if (!pasteText.trim()) return;
     setBusy("parsing");
     try {
-      const { parsePaste } = await import("@/lib/resume-builder/parsePaste");
-      const result = parsePaste(pasteText);
-      setData((prev) => ({
-        ...result.data,
-        // A paste import fills the structured sections directly; anything
-        // the candidate had already typed by hand into fields the parser
-        // doesn't touch (there are none left once import runs) would be
-        // lost here, so import is a deliberate "start fresh from this
-        // paste" action, not a silent merge.
-        unsorted: [...prev.unsorted, ...result.data.unsorted],
-      }));
-      setParseSummary(result.sectionCounts);
+      await applyParsedText(pasteText);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function handleUploadFile(file: File) {
+    setUploadMessage(null);
+    setBusy("uploading");
+    try {
+      const { parseUploadedResume } = await import("@/lib/resume-builder/uploadParse");
+      const result = await parseUploadedResume(file);
+      if (result.kind === "text") {
+        await applyParsedText(result.text);
+        setPasteText(result.text);
+      } else {
+        setUploadMessage(result.message);
+      }
     } finally {
       setBusy(null);
     }
@@ -194,6 +216,33 @@ export default function ResumeBuilderClient() {
               <option value="" disabled>Choose a role sample…</option>
               {resumeSamples.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
+          </div>
+
+          {/* Upload old resume */}
+          <div style={cardStyle}>
+            <div style={labelStyle}>Upload old resume</div>
+            <p style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "10px" }}>
+              .docx or .pdf, up to 5 MB. Nothing is uploaded to a server — the file is read and parsed entirely in your browser.
+            </p>
+            <label style={{ ...btnSecondary, cursor: busy === "uploading" ? "default" : "pointer", opacity: busy === "uploading" ? 0.7 : 1 }}>
+              <FileUp size={14} /> {busy === "uploading" ? "Reading file…" : "Choose file"}
+              <input
+                type="file"
+                accept=".docx,.pdf,.doc"
+                style={{ display: "none" }}
+                disabled={busy === "uploading"}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) handleUploadFile(file);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            {uploadMessage && (
+              <p style={{ fontSize: "12px", color: "#F59E0B", marginTop: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <AlertTriangle size={13} /> {uploadMessage}
+              </p>
+            )}
           </div>
 
           {/* Paste import */}
