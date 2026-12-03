@@ -146,13 +146,38 @@ const STALE_ALIAS_FIX_KEYS = new Set([
   "exams/gate-ece/overview",
 ]);
 
+// A key's own (academy, technology) must be a real, declared pair — app/
+// academies/[academy]/[technology]/[section]/page.tsx calls getTechnology
+// (academy, tech) and redirects to /academies when it isn't, so an entry
+// whose key isn't declared can never be reached regardless of what its
+// value resolves to. Found 2026-12-03 (Phase-A Part 1): 377 such rows had
+// survived indefinitely because Step 1 previously only checked that the
+// VALUE file still existed on disk, not that the KEY was still real — e.g.
+// "devops/cassandra/*" -> "infrastructure/cassandra/*" looks like a
+// legitimate ALIAS_ROOTS case, but "cassandra" was never actually declared
+// as a devops technology (it moved to "databases"); same pattern for
+// mongodb/mysql/postgresql/redis, plus ~30 security/* rows left over from
+// technologies (banking-exams, cn, coding-guidelines, cpt, dbms, dsa,
+// gate-cse, gate-ece, healthcare-admin, hcpcs, icd-10-cm, etc.) that moved
+// to healthcare/exams/education/essentials long ago. These rows were never
+// reachable, so dropping them changes no live URL.
+const declaredPairs = new Set(getAllTechnologies().map((t) => `${t.academy}/${t.slug}`));
+
 const registry = new Map();
 let droppedBroken = 0;
 let droppedStaleAlias = 0;
+let droppedUnreachable = 0;
 for (const [key, value] of existingEntries) {
   if (!fileExists(value)) {
     droppedBroken++;
     console.log(`  dropped (target missing): ${key} -> ${value}.md`);
+    continue;
+  }
+  const keyAcademy = key.split("/")[0];
+  const keyTech = key.split("/")[1];
+  if (!declaredPairs.has(`${keyAcademy}/${keyTech}`)) {
+    droppedUnreachable++;
+    console.log(`  dropped (key's academy/technology not declared — unreachable): ${key} -> ${value}.md`);
     continue;
   }
   if (value !== key && STALE_ALIAS_FIX_KEYS.has(key) && fileExists(key)) {
@@ -290,5 +315,6 @@ writeFileSync(REGISTRY_PATH, output);
 
 console.log(`\nDone. ${existingEntries.length} existing entries -> ${registry.size} final entries.`);
 console.log(`  Dropped (broken): ${droppedBroken}`);
+console.log(`  Dropped (key's academy/technology not declared — unreachable): ${droppedUnreachable}`);
 console.log(`  Dropped (stale alias, direct file now exists): ${droppedStaleAlias}`);
 console.log(`  Added (new direct matches): ${added}`);
