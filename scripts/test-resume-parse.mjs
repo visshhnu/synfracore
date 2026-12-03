@@ -120,6 +120,108 @@ MIS Executive | A distribution company | 2021 - Present
   check("jd-alias-only-match-reported", report.aliasOnlyMatches.includes("Kubernetes"), `expected "Kubernetes" in aliasOnlyMatches, got ${JSON.stringify(report.aliasOnlyMatches)}`);
 }
 
+// ───────────────────────── Layer 3 ("general keyword fallback"): 5 fictional non-tech JDs ─────────────────────────
+// None of these roles trip Layer 1's acronym/capitalized-term patterns or
+// Layer 2's (tech-focused) skills dictionary in any meaningful way, so
+// Layer 3 is the only layer that can surface their real must-have phrases.
+// Every JD/resume pair below is original and fictional — no real posting
+// text, no real company.
+
+const NON_TECH_CASES = [
+  {
+    label: "sales",
+    jd: `Sales Representative
+
+Responsibilities:
+- Lead generation and cold calling new prospects
+- Territory management across an assigned region
+- Closing deals and managing the sales pipeline
+
+Requirements:
+- 2+ years in a quota-carrying sales role
+- Strong negotiation skills
+- Comfortable with cold calling`,
+    resume: "Managed a sales pipeline and closed deals across an assigned region, carrying a monthly quota.",
+    keyPhrase: "lead generation",
+  },
+  {
+    label: "teacher",
+    jd: `Elementary School Teacher
+
+Responsibilities:
+- Lesson planning for grade 3 classrooms
+- Grading assignments and providing feedback
+- Classroom management and parent communication
+
+Requirements:
+- Bachelor's degree in Education
+- Strong communication skills
+- Experience with classroom technology`,
+    resume: "Experienced teacher skilled in classroom management and parent communication, with a degree in education.",
+    keyPhrase: "lesson planning",
+  },
+  {
+    label: "accountant",
+    jd: `Staff Accountant
+
+Responsibilities:
+- Inventory management and monthly reconciliation
+- Accounts payable processing
+- Preparing financial reporting for leadership
+
+Requirements:
+- Bachelor's degree in Accounting or Finance
+- Attention to detail
+- Experience with accounts payable`,
+    resume: "Staff accountant handling accounts payable processing and financial reporting for leadership.",
+    keyPhrase: "inventory management",
+  },
+  {
+    label: "nurse",
+    jd: `Registered Nurse
+
+Responsibilities:
+- Patient care across a busy medical-surgical unit
+- Medication administration per physician orders
+- Charting and care-plan documentation
+
+Requirements:
+- Active RN license
+- Strong clinical judgment
+- Experience with medication administration`,
+    resume: "Registered nurse experienced in medication administration and care-plan documentation on a busy unit.",
+    keyPhrase: "patient care",
+  },
+  {
+    label: "telecom field engineer",
+    jd: `Telecom Field Engineer
+
+Responsibilities:
+- Cable splicing and fiber termination at customer sites
+- Pole climbing and aerial installation work
+- Signal troubleshooting on live customer lines
+
+Requirements:
+- Valid driver's license
+- Comfortable with pole climbing
+- Experience with signal troubleshooting`,
+    resume: "Field engineer experienced in pole climbing, aerial installation, and signal troubleshooting at customer sites.",
+    keyPhrase: "cable splicing",
+  },
+];
+
+const NEVER_EXPECTED = ["the", "and", "experience", "team", "candidate", "requirements", "responsibilities", "strong", "excellent"];
+
+for (const { label, jd, resume, keyPhrase } of NON_TECH_CASES) {
+  const report = checkJdMatch(jd, resume);
+  const lowerMissing = report.generalMissing.map((p) => p.toLowerCase());
+  check(`layer3-${label}-key-phrase-present`, lowerMissing.includes(keyPhrase), `expected "${keyPhrase}" in generalMissing, got ${JSON.stringify(report.generalMissing)}`);
+  for (const word of NEVER_EXPECTED) {
+    check(`layer3-${label}-no-stopword-${word}`, !lowerMissing.includes(word), `stopword/generic word "${word}" leaked into generalMissing: ${JSON.stringify(report.generalMissing)}`);
+  }
+  check(`layer3-${label}-max-20`, report.generalMissing.length <= 20, `generalMissing exceeded the 20-item cap: ${report.generalMissing.length}`);
+}
+
 // ───────────────────────── Samples: exactly one per real job-title role, plus "Any role" ─────────────────────────
 {
   const jobRoleIds = ["devops-engineer", "sre-engineer", "platform-engineer", "cloud-architect", "ai-engineer", "full-stack-developer", "data-analyst", "data-engineer", "security-engineer", "database-engineer", "home-health-coder", "mis-executive"];

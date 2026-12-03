@@ -58,6 +58,7 @@ export default function ResumeBuilderClient() {
   const [jdText, setJdText] = useState("");
   const [jdReport, setJdReport] = useState<JdMatchReport | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [confirmingClear, setConfirmingClear] = useState(false);
   const loaded = useRef(false);
 
   // Restore autosaved state once on mount, then persist on every change
@@ -154,6 +155,21 @@ export default function ResumeBuilderClient() {
   }
   function updateProject(id: string, patch: Partial<ResumeProject>) {
     setData((prev) => ({ ...prev, projects: prev.projects.map((p) => (p.id === id ? { ...p, ...patch } : p)) }));
+  }
+
+  function handleClearAll() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Private-mode/storage-disabled browsers — nothing was persisted
+      // anyway, so there's nothing to remove.
+    }
+    setData(emptyResumeData());
+    setPasteText("");
+    setParseSummary(null);
+    setJdText("");
+    setJdReport(null);
+    setConfirmingClear(false);
   }
 
   return (
@@ -365,10 +381,18 @@ export default function ResumeBuilderClient() {
                   </div>
                 )}
                 {jdReport.aliasMissing.length > 0 && (
-                  <div>
+                  <div style={{ marginBottom: "10px" }}>
                     <strong>Skills the JD wants that your resume doesn&rsquo;t mention at all:</strong>
                     <ul style={{ margin: "6px 0 0", paddingLeft: "20px", color: "var(--text-3)" }}>
                       {jdReport.aliasMissing.map((p) => <li key={p}>{p}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {jdReport.generalMissing.length > 0 && (
+                  <div>
+                    <strong>Other important words in this job description:</strong>
+                    <ul style={{ margin: "6px 0 0", paddingLeft: "20px", color: "var(--text-3)" }}>
+                      {jdReport.generalMissing.map((p) => <li key={p}>{p}</li>)}
                     </ul>
                   </div>
                 )}
@@ -402,6 +426,28 @@ export default function ResumeBuilderClient() {
             <p style={{ fontSize: "11px", color: "var(--text-4)", marginTop: "10px" }}>
               Everything above runs in your browser only — nothing is uploaded, and your draft autosaves to this browser&rsquo;s local storage.
             </p>
+          </div>
+
+          <div style={cardStyle}>
+            {!confirmingClear ? (
+              <button type="button" onClick={() => setConfirmingClear(true)} style={{ ...btnSecondary, color: "#EF4444", width: "100%", justifyContent: "center" }}>
+                Clear all data
+              </button>
+            ) : (
+              <div>
+                <p style={{ fontSize: "13px", color: "var(--text-2)", marginBottom: "10px" }}>
+                  This erases everything in the form and your autosaved draft. This can&rsquo;t be undone — continue?
+                </p>
+                <div style={{ display: "flex", gap: "8px" }}>
+                  <button type="button" onClick={handleClearAll} style={{ ...btnSecondary, background: "#EF4444", color: "#fff", border: "none" }}>
+                    Yes, clear everything
+                  </button>
+                  <button type="button" onClick={() => setConfirmingClear(false)} style={btnSecondary}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

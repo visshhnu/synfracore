@@ -165,6 +165,16 @@ and `difficulty`. Always filter what's shown to a user by matching their
 average completed-lesson difficulty — never surface an advanced challenge
 to a beginner. Leaderboards must be filtered by tier, never global.
 
+## Middleware invariant — new fully-static public page
+Any new page that is fully public, prerendered at build time, and never
+calls `auth()`/`headers()`/`cookies()` server-side (auth/session state, if
+any, is handled entirely client-side) must be added to
+`PUBLIC_STATIC_PREFIXES` in `middleware.ts`. Without this, Clerk's
+middleware runs on every visit and crawler hit to that page, burning Worker
+CPU for no reason — `/resume-builder` was added here for exactly this
+reason (IP-7 Part F review fix): it's a static shell around a fully
+client-side builder with no server-side auth check anywhere in its route.
+
 ## Generated-file invariants
 `lib/content/index.ts` is regenerated in full by
 `scripts/generate-content-registry.mjs` on every `pages:build` — any edit to

@@ -31,6 +31,10 @@ const FORBIDDEN_PATTERNS = [
   { pattern: /\bopenai\b/i, label: "OpenAI reference" },
   { pattern: /env\.AI\b/, label: "Cloudflare Workers AI binding (env.AI)" },
   { pattern: /\/api\/ai\b/, label: "reference to the site's /api/ai endpoint" },
+  { pattern: /from\s+["']@supabase\//, label: "Supabase import — this feature must not read/write the database" },
+  { pattern: /from\s+["']@clerk\//, label: "Clerk import — this feature must not depend on server-side auth" },
+  { pattern: /["']\/api\//, label: "reference to a site API route (\"/api/...\")" },
+  { pattern: /import\s*\(\s*["']http/, label: "dynamic import of an http(s) module/URL" },
 ];
 
 function walk(dir, files = []) {
