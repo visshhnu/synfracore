@@ -40,7 +40,10 @@ function formatInline(text: string): string {
     .replace(/\*(.+?)\*/g, '<em class="md-em">$1</em>');
 }
 
-function renderMarkdown(content: string) {
+// Exported (in addition to being used internally) so scripts/test-simple-block.mjs
+// can exercise it directly against a bundled, stubbed-dependency copy of
+// this module without needing a full DOM/React-render environment.
+export function renderMarkdown(content: string) {
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
   let i = 0;
@@ -148,6 +151,32 @@ function renderMarkdown(content: string) {
             <code style={{ color: "var(--text-2)", fontSize: "13px", fontFamily: "monospace", lineHeight: 1.75 }}>{codeLines.join("\n")}</code>
           </pre>
         </div>
+      );
+    }
+
+    // ── "IN SIMPLE WORDS" BOX ── :::simple … ::: — collapsed by default,
+    // native <details>/<summary> (free keyboard toggle + visible focus
+    // ring, no JS). Reuses renderMarkdown() recursively for its body so
+    // it supports the same inline markdown, lists, tables and nested
+    // blocks the rest of the renderer supports, instead of the plain
+    // <p>-per-line treatment the older :::tip-style callouts use below.
+    else if (line.match(/^:::simple\s*(.*)$/)) {
+      flushTable(`simple-${i}`);
+      const simpleLines: string[] = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== ":::") {
+        simpleLines.push(lines[i]);
+        i++;
+      }
+      elements.push(
+        <details key={`simple-${i}`} style={{ margin: "20px 0", border: "1px solid var(--border)", borderRadius: "12px", background: "var(--bg-2)", overflow: "hidden" }}>
+          <summary style={{ cursor: "pointer", padding: "14px 20px", fontWeight: 700, fontSize: "14px", color: "var(--text-1)", fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
+            💡 In simple words
+          </summary>
+          <div style={{ padding: "0 20px 18px" }}>
+            {renderMarkdown(simpleLines.join("\n"))}
+          </div>
+        </details>
       );
     }
 

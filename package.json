@@ -23,6 +23,7 @@
     "test:resume-parse": "node scripts/test-resume-parse.mjs",
     "check:resume-offline": "node scripts/check-resume-offline.mjs",
     "audit:readability": "node scripts/audit-readability.mjs",
+    "test:simple-block": "node scripts/test-simple-block.mjs",
     "generate:content-registry": "node scripts/generate-content-registry.mjs",
     "generate:content-dates": "node scripts/generate-content-dates.mjs",
     "generate:labs-existence": "node scripts/generate-labs-existence.mjs",
