@@ -109,6 +109,25 @@ WHERE o.status = 'completed'
 ORDER BY o.created_at DESC;
 \`\`\`
 
+:::simple
+**One-line idea:** INNER JOIN only keeps rows that match in both tables; LEFT JOIN keeps every row from the left table no matter what.
+
+**Everyday comparison:** Like a school event attendance list — INNER JOIN only lists students who both signed up AND showed up; LEFT JOIN lists every enrolled student, marking "didn't show" for the ones who didn't attend.
+
+**The parts:**
+
+| Join type | Customers with 0 orders |
+|---|---|
+| INNER JOIN | Excluded entirely |
+| LEFT JOIN | Included, with an order count of 0 |
+
+**Try it in 2 minutes:** There are 3 customers — Asha has 2 orders, Vikram has 1 order, Neha has 0 orders. How many rows does `customers INNER JOIN orders` return? How many does `customers LEFT JOIN orders` return?
+
+**Common mistake + fix:** Expecting INNER JOIN to show every customer. Fix: INNER JOIN silently drops any customer with zero matching orders — use LEFT JOIN to keep them.
+
+**Memory line:** INNER = must match on both sides. LEFT = keep everything on the left, match if you can.
+:::
+
 ## Window Functions (Advanced)
 
 \`\`\`sql
@@ -143,6 +162,26 @@ SELECT
 FROM customer_spending;
 \`\`\`
 
+:::simple
+**One-line idea:** `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` numbers rows separately within each group, restarting at 1 for every group.
+
+**Everyday comparison:** Like ranking students separately within each classroom, not across the whole school — the top student in Classroom B is still rank 1 in their own room, even if Classroom A has a higher scorer.
+
+**The parts:**
+
+| Customer | Order total | Rank within that customer (DESC) |
+|---|---|---|
+| 1 | 200 | 1 |
+| 1 | 50 | 2 |
+| 2 | 80 | 1 |
+
+**Try it in 2 minutes:** Customer 1 has two orders — 200 and 50. Customer 2 has one order — 80. Using `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY total DESC)`, what rank does customer 1's 50 order get?
+
+**Common mistake + fix:** Assuming `ROW_NUMBER()` ranks across *all* rows together. Fix: `PARTITION BY` restarts the numbering separately for each group — customer 2's single order still gets rank 1, not rank 3.
+
+**Memory line:** `PARTITION BY` resets the count for every group.
+:::
+
 ## CTEs and Subqueries
 
 \`\`\`sql
@@ -169,6 +208,23 @@ SELECT
 FROM customer_details
 ORDER BY lifetime_value DESC;
 \`\`\`
+
+:::simple
+**One-line idea:** A CTE is a named, temporary result you can reuse later in the same query — like giving a subquery a name.
+
+**Everyday comparison:** Like saving a search and then running a second search on top of those saved results, instead of retyping the whole first search again.
+
+**The parts:**
+
+| CTE | What it holds |
+|---|---|
+| `high_value_customers` | Customers whose lifetime order value is over 5000 |
+| `customer_details` | Joins `customers` to `high_value_customers` by `customer_id` |
+
+**Try it in 2 minutes:** The query above defines `high_value_customers` first, then `customer_details`, which references `high_value_customers` by name. Could `customer_details` reference `high_value_customers` if it were written *before* `high_value_customers` was defined?
+
+**Memory line:** Define first, use after — same order the query is written in.
+:::
 
 ## DDL — Creating Tables
 

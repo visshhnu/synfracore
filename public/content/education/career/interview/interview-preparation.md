@@ -6,7 +6,7 @@ Interview performance determines your salary, offer, and career. Whether it is a
 ## Types of Interviews
 
 **Technical Interview:** Coding, system design, domain knowledge questions.
-**HR Interview:** Behavioural questions, fit assessment, salary negotiation.
+**HR (Human Resources) Interview:** Behavioural questions, fit assessment, salary negotiation.
 **Case Interview:** Business problem-solving (consulting, management roles).
 **Competency-Based:** "Tell me about a time when..." (STAR method essential).
 **Panel Interview:** Multiple interviewers at once.
@@ -24,6 +24,27 @@ S: "In my internship at XYZ, our team had to deliver a critical API integration 
 T: "As the backend developer, I was responsible for the API endpoints."
 A: "I worked 12-hour shifts, broke the work into 4-hour sprints, and automated the testing to speed up validation."
 R: "We delivered on time. The integration handled 500 requests/second with zero errors in the first week."
+
+:::simple
+**One-line idea:** STAR gives every behavioural answer the same reliable shape, so you never ramble or forget the result.
+
+**Everyday comparison:** Like narrating a cricket match highlight — what was the situation (score, overs left), what needed to happen, what the player actually did, and what the outcome was. Skip any one part and the story falls apart.
+
+**The parts:**
+
+| Letter | Answers |
+|---|---|
+| S — Situation | What was the context? |
+| T — Task | What was your responsibility? |
+| A — Action | What did *you* specifically do? |
+| R — Result | What happened? Quantify it. |
+
+**Try it in 2 minutes:** Pick any real group project you've done. In one sentence each, write your Situation, Task, Action, and Result.
+
+**Common mistake + fix:** Spending most of the answer on the Situation and rushing the Result. Fix: keep Situation to 1-2 sentences — the Action and Result are what the interviewer actually wants to hear.
+
+**Memory line:** Set the scene fast, spend your time on what you did and what happened.
+:::
 
 ## Common HR Questions with Framework Answers
 
@@ -56,13 +77,13 @@ Domain-specific: AWS/DevOps/ML depending on role
 Language proficiency: code in preferred language but explain logic clearly
 
 **For Banking roles:**
-Financial concepts: GDP, inflation, banking terms, RBI policy
+Financial concepts: GDP, inflation, banking terms, RBI (Reserve Bank of India) policy
 Current affairs: last 6 months
 Banking products: types of loans, accounts, services
 
 ## Salary Negotiation
 
-**When asked "What is your expected CTC?"**
+**When asked "What is your expected CTC (Cost to Company — your total annual pay, including base salary and all benefits)?"**
 Never be the first to give a number. Respond: "I am flexible. What is the budgeted range for this role?"
 If pressed: Research market rate (LinkedIn Salary, Glassdoor, AmbitionBox). Quote 20-30% above your target — leaves room to negotiate.
 

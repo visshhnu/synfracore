@@ -288,6 +288,29 @@ function pctAchievement(achieved, target) {
   console.log(`  [bnk-003] R001 2026-03 achievement: ${(pctAchievement(5817.5, 91895) * 100).toFixed(2)}% (real target); a 0 target correctly returns "No target set"`);
 }
 
+// ───────────────────────── PE-1 Wave 1: /academies/data/mis-executive/fundamentals ─────────────────────────
+// Verifies the three real-data "Try it in 2 minutes" numbers used in that
+// page's :::simple boxes (blank-region join, $-prefixed text-number
+// revenue, duplicate-row overstatement), against the real CSVs — not
+// hand-picked/invented numbers.
+{
+  const ord5 = rawSales.find((r) => r.order_id === "ORD00005");
+  check("pe1-fundamentals: ORD00005 has a blank region in sales.csv", ord5 && ord5.region.trim() === "", `got region "${ord5 && ord5.region}"`);
+  check("pe1-fundamentals: ORD00005's rep (R003) resolves to East via reps.csv", lookupRepRegion("R003") === "East", `got "${lookupRepRegion("R003")}"`);
+
+  const ord14 = rawSales.find((r) => r.order_id === "ORD00014");
+  check("pe1-fundamentals: ORD00014's unit_price is stored with a leading $", ord14 && ord14.unit_price.trim().startsWith("$"), `got "${ord14 && ord14.unit_price}"`);
+  const ord14Qty = parseInt(ord14.qty.trim(), 10);
+  const ord14Price = parseFloat(ord14.unit_price.trim().replace("$", ""));
+  const ord14Revenue = ord14Qty * ord14Price;
+  check("pe1-fundamentals: ORD00014 revenue (qty × unit_price with $ stripped) is 2733.00", ord14Revenue === 2733, `got ${ord14Revenue} (qty=${ord14Qty}, price=${ord14Price})`);
+
+  const ord10Raw = rawSales.filter((r) => r.order_id === "ORD00010");
+  check("pe1-fundamentals: ORD00010 is a full-row duplicate in sales.csv (appears twice)", ord10Raw.length === 2, `found ${ord10Raw.length} row(s)`);
+  const ord10Revenue = parseInt(ord10Raw[0].qty.trim(), 10) * parseFloat(ord10Raw[0].unit_price.trim().replace("$", ""));
+  check("pe1-fundamentals: ORD00010's per-row revenue (the overstatement amount) is 163.50", ord10Revenue === 163.5, `got ${ord10Revenue}`);
+}
+
 // ───────────────────────── Report: not machine-verifiable ─────────────────────────
 const UNVERIFIABLE = [
   ["mis-executive-gov-003", "VBA macro (RefreshAndSave) — no VBA host in this environment; answer makes no specific computed claim, kept to macro-behavior description"],

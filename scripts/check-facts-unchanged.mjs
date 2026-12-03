@@ -43,12 +43,22 @@ function gitDiffNames() {
   }
 }
 
+// Normalizes CRLF -> LF. git itself normalizes line endings in `git show`
+// output, but a file checked out on Windows with core.autocrlf on can
+// have real CRLFs in the working tree — without this, every fenced code
+// block's "exact text" fact would mismatch on line endings alone, with
+// no actual content change.
+function normalizeNewlines(text) {
+  return text.replace(/\r\n/g, "\n");
+}
+
 function gitShowOldVersion(relPath) {
   try {
-    return execFileSync("git", ["show", `origin/main:${relPath.replace(/\\/g, "/")}`], {
+    const text = execFileSync("git", ["show", `origin/main:${relPath.replace(/\\/g, "/")}`], {
       cwd: ROOT,
       encoding: "utf8",
     });
+    return normalizeNewlines(text);
   } catch {
     return null; // file didn't exist on origin/main — a brand-new file, no old facts to preserve
   }
@@ -77,7 +87,12 @@ function splitSimpleBlocks(text) {
 
 // ── fact extraction ─────────────────────────────────────────────────────
 
-const NUMBER_RE = /[₹$]?\d[\d,]*(?:\.\d+)?%?/g;
+// Thousands-separator commas only count as part of the number when they
+// sit between digit groups (1,20,000) — a trailing comma after a number
+// in ordinary prose ("for question 3, the answer...") is punctuation, not
+// part of the fact, and treating it as one caused false "missing fact"
+// hits on sentences that were only re-punctuated, not changed in meaning.
+const NUMBER_RE = /[₹$]?\d{1,3}(?:,\d{2,3})+(?:\.\d+)?%?|[₹$]?\d+(?:\.\d+)?%?/g;
 const URL_RE = /https?:\/\/\S+/g;
 const INLINE_CODE_RE = /`[^`\n]+`/g;
 const FENCED_BLOCK_RE = /```[^\n]*\n[\s\S]*?```/g;
@@ -127,7 +142,7 @@ function main() {
   for (const relPath of changedFiles) {
     const oldText = gitShowOldVersion(relPath);
     const fullPath = `${ROOT}/${relPath}`;
-    const newText = existsSync(fullPath) ? readFileSync(fullPath, "utf8") : null;
+    const newText = existsSync(fullPath) ? normalizeNewlines(readFileSync(fullPath, "utf8")) : null;
 
     if (newText === null) {
       if (oldText !== null && oldText.trim() !== "") {

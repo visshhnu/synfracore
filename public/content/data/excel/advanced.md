@@ -6,9 +6,60 @@ VBA (Visual Basic for Applications) is the programming language built into Excel
 
 - **`Alt+F11`** opens the VBA editor (a separate window from the spreadsheet itself). **`Alt+F8`** opens a dialog to run any macro by name without leaving the spreadsheet.
 - A **`Sub`** is a named block of VBA code that performs an action (as opposed to a `Function`, which returns a value you can use in a formula). `Sub FormatMonthlyReport() ... End Sub` below is one complete, runnable macro — everything between those two lines executes when you run it.
+
+:::simple
+**One-line idea:** A `Sub` *does* something (formats cells, shows a message); a `Function` *returns* something you can use elsewhere, like in a formula.
+
+**Everyday comparison:** Like the difference between an instruction ("water the plant") and a question with an answer ("how much water does the plant need?") — one is an action, the other hands back a value.
+
+**The parts:**
+
+| Type | What it does |
+|---|---|
+| `Sub` | Performs an action, no value handed back |
+| `Function` | Calculates and returns a value you can use in a formula |
+
+**Memory line:** `Sub` acts. `Function` answers.
+:::
 - **`Dim`** declares a variable and its type (`Dim lastRow As Long` — a variable named `lastRow` that holds a whole number). **`Set`** assigns an *object* (a worksheet, a range) to a variable — plain `=` is for values, `Set` is specifically for objects, and using the wrong one is a very common first-week VBA error.
+
+:::simple
+**One-line idea:** `Dim` creates a labelled box to hold a value; `Set` is the special way to put an *object* (not a plain value) into that box.
+
+**Everyday comparison:** Like the difference between writing a number on a sticky note (`=`, for a plain value) and physically handing someone a whole folder (`Set`, for an object like a worksheet or range) — you can't just write "folder" on a sticky note and expect it to work.
+
+**The parts:**
+
+| Keyword | What it's for |
+|---|---|
+| `Dim lastRow As Long` | Creates a variable that holds a whole number |
+| `lastRow = 5` | Assigns a plain value with `=` |
+| `Set ws = ThisWorkbook.Sheets("Data")` | Assigns an object (a worksheet) with `Set` |
+
+**Common mistake + fix:** Writing `ws = ThisWorkbook.Sheets("Data")` without `Set`. Fix: any time the right-hand side is an object (a worksheet, a range), it needs `Set` — plain `=` is only for values like numbers or text.
+
+**Memory line:** Values get `=`. Objects get `Set`.
+:::
 - **`.Cells(ws.Rows.Count, "A").End(xlUp).Row`** is the standard VBA idiom for "find the last row that actually has data in column A" — it starts from the very bottom of the sheet and works upward until it hits the first non-empty cell, which is more reliable than a hardcoded row number that breaks the moment the data grows or shrinks.
-- **`With ... End With`** lets you set multiple properties on the same object (here, a range) without repeating its name each time — `With ws.Range("A1:F1")` followed by `.Font.Bold = True` is shorthand for `ws.Range("A1:F1").Font.Bold = True`, `ws.Range("A1:F1").Interior.Color = ...`, and so on.
+
+:::simple
+**One-line idea:** This line finds the last row with real data by starting at the very bottom of the sheet and walking upward until it hits something.
+
+**Everyday comparison:** Like flipping through a mostly-empty notebook from the last page backward, until you find the last page that actually has writing on it.
+
+**The parts:**
+
+| Part | What it does |
+|---|---|
+| `ws.Rows.Count` | The sheet's absolute last row number (over a million) |
+| `.End(xlUp)` | Jump upward until the first non-empty cell |
+| `.Row` | Read that cell's row number |
+
+**Common mistake + fix:** Hardcoding a row number like `100` for "the last row." Fix: data grows and shrinks, so a hardcoded number eventually becomes wrong — this idiom always finds the real last row.
+
+**Memory line:** Start at the bottom, walk up until something's there.
+:::
+- **`With ... End With`** lets you set multiple properties on the same object (here, a range) without repeating its name each time. `With ws.Range("A1:F1")` followed by `.Font.Bold = True` is shorthand for `ws.Range("A1:F1").Font.Bold = True`, `ws.Range("A1:F1").Interior.Color = ...`, and so on.
 
 The easiest way to write your first macro without memorizing syntax: **Developer tab → Record Macro**, perform the actions manually in the spreadsheet (format some cells, apply a filter), then stop recording and open the result in the VBA editor (`Alt+F11`) to see the actual code Excel generated. Reading recorded-macro output is a genuinely good way to learn the object model (`Range`, `Worksheet`, `Font`, `Interior`) before writing VBA from scratch.
 

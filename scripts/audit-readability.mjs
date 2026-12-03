@@ -202,7 +202,9 @@ const NON_ACRONYM_TOKENS = new Set([
   "SET", "DELETE", "CREATE", "TABLE", "ALTER", "DROP", "AS", "AND", "OR",
   "IN", "LIKE", "LIMIT", "DISTINCT", "COUNT", "SUM", "AVG", "MIN", "MAX",
   "WITH", "CASE", "WHEN", "THEN", "ELSE", "END", "LEFT", "RIGHT", "INNER",
-  "OUTER", "UNION", "ALL",
+  "OUTER", "UNION", "ALL", "IS", "SERIAL", "PRIMARY", "KEY", "REFERENCES",
+  "DEFAULT", "UNIQUE", "VARCHAR", "INTEGER", "TIMESTAMP", "OVER", "LAG",
+  "LEAD", "NTILE", "ROW", "NUMBER",
   // Excel/Sheets function names
   "SUMIFS", "SUMIF", "SORT", "FILTER", "IFS", "VLOOKUP", "HLOOKUP",
   "XLOOKUP", "INDEX", "MATCH", "COUNTIF", "COUNTIFS", "AVERAGEIF",
