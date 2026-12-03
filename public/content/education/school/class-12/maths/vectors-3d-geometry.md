@@ -113,3 +113,24 @@ PLANE: r⃗·n̂=d | ax+by+cz=d
 Angle between planes: use dot product of normals
 Distance point to plane: |ax₁+by₁+cz₁+d|/√(a²+b²+c²)
 ```
+
+:::simple
+**One-line idea:** A vector is just "how far, which way" — and 3D geometry is just using vectors to describe lines and flat surfaces in space.
+
+**Everyday comparison:** Giving someone directions. "Walk 5 steps, turn, walk 3 more" is a vector (magnitude + direction). A wall in a room is a plane; the edge where two walls meet is a line.
+
+| Tool | What it answers |
+|---|---|
+| Dot product (a⃗·b⃗) | Are these two directions pointing the same way, opposite, or at 90°? |
+| Cross product (a⃗×b⃗) | What direction is perpendicular to both, and how big is the parallelogram they form? |
+| Equation of a line | Where is every point on this straight path? |
+| Equation of a plane | Where is every point on this flat surface? |
+
+**Try it in 2 minutes:** Two vectors point in exactly opposite directions. What does a⃗·b⃗ work out to, in terms of their magnitudes?
+
+**Answer:** a⃗·b⃗ = -\|a⃗\|\|b⃗\| — opposite directions mean θ=180°, and cos(180°) = -1, so the dot product is the negative of the two magnitudes multiplied together.
+
+**Common mistake + fix:** Mixing up when to use dot product (gives a number) versus cross product (gives a vector). Fix: dot product answers "how aligned," cross product answers "what's perpendicular to both, and how big."
+
+**Memory line:** Dot = a number (alignment). Cross = a vector (perpendicular direction).
+:::

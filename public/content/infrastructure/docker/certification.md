@@ -1,17 +1,19 @@
 # Docker Certification Guide
 
+_Last verified: 3 Dec 2026 against official sources._
+
 ## Certifications Available
 
-**Docker Certified Associate (DCA)** — retired 2023. Focus has shifted to Kubernetes.
+**Docker Certified Associate (DCA)** is still offered — it did not retire. Docker Inc. sold its enterprise business to **Mirantis** in 2019, and Mirantis now runs the DCA program. As of March 2026 the exam costs $199, has 55 questions, and runs 90 minutes. Docker Inc. itself has no other official certification.
 
-Best current options for container professionals:
 | Cert | Focus | Best For |
 |------|-------|---------|
+| **DCA** (Mirantis) | Docker itself — images, containers, orchestration, security | Container specialists, roles that screen for it by name |
 | **CKA/CKAD** (CNCF) | Kubernetes (runs Docker containers) | DevOps/Platform engineers |
 | **AWS DevOps Pro** | Containers on AWS (ECS/EKS) | AWS professionals |
 | **AZ-204** | Containers on Azure | Azure developers |
 
-Docker knowledge is now tested *within* Kubernetes and cloud certifications.
+Docker-specific knowledge is *also* tested within Kubernetes and cloud certifications — so CKA/CKAD stay worth it even for someone who takes the DCA too.
 
 ---
 
@@ -122,10 +124,34 @@ SUPPLY CHAIN:
 **Week 2**: Container security (image scanning, non-root, capabilities)
 **Week 3-onwards**: Move to CKA/CKAD curriculum
 
+:::simple
+**Should you get this certification?** Worth considering if a job posting names it specifically — otherwise CKA/CKAD covers more ground.
+
+**One-line idea:** Docker's own certification never went away — it just changed owners.
+
+**Everyday comparison:** Like a shop that got bought out and renamed its loyalty card — same card, different company stamping it now.
+
+| Question | Answer (verified Mar 2026) |
+|---|---|
+| Is DCA retired? | No |
+| Who runs it now? | Mirantis, not Docker Inc. |
+| Cost | $199 |
+| Format | 55 questions, 90 minutes |
+| Should I do DCA or CKA/CKAD? | Do CKA/CKAD regardless — most teams run Docker containers on Kubernetes, and DCA alone won't cover that |
+
+**Try it in 2 minutes:** You see a job posting asking for "DCA or equivalent." Is that a dead requirement?
+
+**Answer:** No — DCA is live and bookable through Mirantis today, so the requirement is current, not outdated.
+
+**Common mistake + fix:** Assuming "I read somewhere DCA was retired" without checking a current source. Fix: certifications change owners and pricing often — re-verify at the vendor's own page before telling someone a cert doesn't exist.
+
+**Memory line:** DCA didn't retire — it got a new owner (Mirantis) and a new price tag ($199).
+:::
+
 ## Revision Notes
 ```
-Docker DCA retired 2023 — get CKA/CKAD instead
-Docker skills tested IN Kubernetes and cloud provider exams
+Docker DCA — still offered, now run by Mirantis ($199, 55 questions, 90 min)
+Docker skills also tested IN Kubernetes and cloud provider exams
 
 KEY DOCKERFILE RULES:
   Specific base image version | Non-root USER | .dockerignore

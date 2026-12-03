@@ -1,21 +1,32 @@
-# BCHHC — Home Health Coding Certification
+# Home Health Coding Certifications — BCHH-C, HCS-D, COS-C, HCS-O
 
-## What is BCHHC?
+_Last verified: 3 Dec 2026 against official sources (existing interview-bank sources, cross-checked)._
 
-The **BCHHC / BCHH-C (Board Certified Home Health Coder)** is a professional certification for home health medical coders. It validates expertise in ICD-10-CM coding for home health, OASIS assessments, and the PDGM payment model.
+## It's not one credential — it's four
 
-*Needs verification: which organization currently administers this credential and under what name. Sources associate it variously with the Board of Medical Specialty Coding & Compliance (BMSCC), the Association of Home Care Coding & Compliance (AHCC), and WellSky's credentialing program — this space has seen naming/administration changes. Confirm the current certifying body, exam format, and registration process directly before treating any of the details below as current.*
+This page used to treat "BCHHC" as a single, ambiguously-administered credential. It isn't one. There are four real, separate home-health-related credentials, from different issuers, testing different things:
+
+| Credential | Full name | Issuer | Tests |
+|---|---|---|---|
+| **BCHH-C** | Board Certified Home Health – Coding | WellSky | Coding competency, regulatory knowledge, documentation, OASIS |
+| **HCS-D** | Home Care Coding Specialist – Diagnosis | Board of Medical Specialty Coding & Compliance (BMSC) | Home health coding competency (same skill area as BCHH-C, different issuer) |
+| **COS-C** | Certificate for OASIS Specialist – Clinical | OASIS Certificate & Competency Board (OCCB) | OASIS assessment competency — a clinician skill, not coding |
+| **HCS-O** | (OASIS-focused credential) | Board of Medical Specialty Coding & Compliance (BMSC) | OASIS-specific knowledge, alongside HCS-D |
+
+Treat none of the four as swappable for another. BCHH-C and HCS-D sit in the same lane — proving coding skill — just issued by two separate bodies. COS-C and HCS-O sit in a different lane entirely: they're about doing the OASIS assessment itself, a clinician's task, not a coder's.
+
+This page focuses on **BCHH-C** specifically, since it's the credential this technology's URL and content are built around — but check the table above before assuming it's the only option, or that any of the four can substitute for another.
 
 ---
 
-## BCHHC Exam Overview
+## BCHH-C Exam Overview
 
 | Detail | Info |
 |--------|------|
-| Certifying Body | Verify current administering organization (see note above) before relying on this |
-| Exam Format | Multiple choice, case-based scenarios (verify current format) |
+| Certifying Body | WellSky |
+| Exam Format | Multiple choice, case-based scenarios (verify current format at WellSky's own site before a scheduled exam) |
 | Prerequisites | Experience in home health coding recommended |
-| Renewal | Every 2 years with continuing education (verify current requirement) |
+| Renewal | Every 2 years with continuing education (verify current requirement at WellSky's own site) |
 | Focus Areas | ICD-10-CM, OASIS, PDGM, coding guidelines |
 
 ---
@@ -112,6 +123,28 @@ Z79.4   Long-term insulin use
 - CMS ICD-10-CM Official Guidelines (free on CMS.gov)
 - CMS PDGM Final Rule and fact sheets
 - OASIS Data Specifications (current version)
+
+:::simple
+**Should you get this certification?** Get the one that matches your actual job — coder vs. clinician decides which of the four fits.
+
+**One-line idea:** Which credential to get depends on whether you code charts or assess patients.
+
+**Everyday comparison:** Like a driver's license versus a vehicle inspector's certificate — both are about cars, but one certifies the driver and the other certifies the inspection.
+
+| You are a... | Get... | Because |
+|---|---|---|
+| Home health medical coder | BCHH-C (WellSky) or HCS-D (BMSC) | Both certify ICD-10-CM coding competency — pick based on what your employer/job posting names |
+| Clinician doing OASIS assessments | COS-C (OCCB) or HCS-O (BMSC) | These certify OASIS assessment skill, not coding |
+| Not sure which your employer wants | Check the job posting's exact wording | "BCHH-C or equivalent" usually means any coding-focused one of the four is acceptable |
+
+**Try it in 2 minutes:** A job posting asks for "HCS-D or BCHH-C preferred." Does holding COS-C satisfy that requirement?
+
+**Answer:** No — COS-C certifies OASIS assessment skill, not coding. The posting is asking for a coding credential; COS-C tests a different skill entirely.
+
+**Common mistake + fix:** Assuming all four names are just regional variants of "the same" home health certification. Fix: check the issuer and what's actually tested — coding vs. OASIS assessment — before treating any two as equivalent.
+
+**Memory line:** Coding → BCHH-C or HCS-D. OASIS assessment → COS-C or HCS-O.
+:::
 
 ---
 

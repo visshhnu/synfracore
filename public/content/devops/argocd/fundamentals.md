@@ -223,3 +223,24 @@ metadata:
     notifications.argoproj.io/subscribe.on-health-degraded.slack: payment-alerts
 ```
 Subscribing an Application to `on-sync-failed` and `on-health-degraded` specifically (rather than every event) is a reasonable default — routing every successful sync to Slack too quickly becomes noise nobody reads.
+
+:::simple
+**One-line idea:** Everything on this page is free — ArgoCD itself, the docs, and this course. There's also a real, official certification if you want one.
+
+**Everyday comparison:** Like learning to drive with a free instructor, then optionally taking the official test when you're ready — the test isn't required to drive well, it's just proof for someone else.
+
+| Question | Answer (verified Dec 2026) |
+|---|---|
+| Is ArgoCD itself free? | Yes — it's an open-source CNCF project, no license cost |
+| Is there a free way to learn it? | Yes — official docs, this course, and running it yourself on a free local cluster (kind/minikube) |
+| Is there an official certification? | Yes — **CAPA** (Certified Argo Project Associate), from the Linux Foundation |
+| What does CAPA cover? | Argo CD (34%), Argo Workflows (36%), Argo Rollouts (18%), Argo Events (12%) |
+
+**Try it in 2 minutes:** You've only used Argo CD, never Argo Workflows/Rollouts/Events. Are you exam-ready for CAPA?
+
+**Answer:** Not yet — CAPA tests all four Argo projects, and Argo CD is only about a third of it. You'd need to learn the other three Argo projects first.
+
+**Common mistake + fix:** Assuming "ArgoCD certification" and "CAPA" are the same scope. Fix: CAPA covers the whole Argo Project family, not just Argo CD.
+
+**Memory line:** ArgoCD learning is free. CAPA is the real, official exam — but it covers all of Argo, not just CD.
+:::

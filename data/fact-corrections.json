@@ -1,0 +1,205 @@
+[
+  {
+    "file": "public/content/web-dev/typescript/certification.md",
+    "old": null,
+    "new": "3",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "The '_Last verified: 3 Dec 2026_' annotation line added to every certification page in this batch introduces '3' and '2026' as new bare-number facts outside any :::simple block. Not a factual correction in the narrow sense — a required house-style annotation."
+  },
+  {
+    "file": "public/content/web-dev/typescript/certification.md",
+    "old": null,
+    "new": "2026",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "See the '3' entry above for this file — same annotation line."
+  },
+  {
+    "file": "public/content/web-dev/nodejs/certification.md",
+    "old": "$300",
+    "new": null,
+    "source": "https://github.com/nodejs/nodejs.org/issues/8355",
+    "note": "JSNAD/JSNSD registration has ended (Node.js project removed the link) — removed the stale ~$300 pricing claim rather than assert a price for an exam that currently can't be registered for."
+  },
+  {
+    "file": "public/content/web-dev/nodejs/certification.md",
+    "old": null,
+    "new": "3",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "'_Last verified_' annotation line — see the typescript/certification.md entry for the general note."
+  },
+  {
+    "file": "public/content/web-dev/nodejs/certification.md",
+    "old": null,
+    "new": "2026",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "'_Last verified_' annotation line."
+  },
+  {
+    "file": "public/content/web-dev/nodejs/certification.md",
+    "old": null,
+    "new": "8355",
+    "source": "https://github.com/nodejs/nodejs.org/issues/8355",
+    "note": "Citing the exact GitHub issue number that tracks JSNAD/JSNSD registration being removed, so the claim is independently checkable."
+  },
+  {
+    "file": "public/content/infrastructure/docker/certification.md",
+    "old": "2023",
+    "new": null,
+    "source": "https://open-exam-prep.com/practice/dca",
+    "note": "DCA was never retired — it's run by Mirantis now. Removed the false '2023 retirement' claim (appeared twice: intro paragraph and Revision Notes)."
+  },
+  {
+    "file": "public/content/infrastructure/docker/certification.md",
+    "old": null,
+    "new": "$199",
+    "source": "https://open-exam-prep.com/practice/dca",
+    "note": "Current DCA exam cost as of Mar 2026 (cross-check mirantis.com training page)."
+  },
+  {
+    "file": "public/content/infrastructure/docker/certification.md",
+    "old": null,
+    "new": "55",
+    "source": "https://open-exam-prep.com/practice/dca",
+    "note": "Current DCA question count."
+  },
+  {
+    "file": "public/content/infrastructure/docker/certification.md",
+    "old": null,
+    "new": "90",
+    "source": "https://open-exam-prep.com/practice/dca",
+    "note": "Current DCA exam duration in minutes."
+  },
+  {
+    "file": "public/content/infrastructure/docker/certification.md",
+    "old": null,
+    "new": "2019",
+    "source": "https://open-exam-prep.com/practice/dca",
+    "note": "Year Docker Inc. sold its enterprise business to Mirantis — context for why Mirantis now runs DCA."
+  },
+  {
+    "file": "public/content/infrastructure/docker/certification.md",
+    "old": null,
+    "new": "2026",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "'_Last verified_' annotation line."
+  },
+  {
+    "file": "public/content/infrastructure/docker/certification.md",
+    "old": "```\nDocker DCA retired 2023 — get CKA/CKAD instead\nDocker skills tested IN Kubernetes and cloud provider exams\n\nKEY DOCKERFILE RULES:\n  Specific base image version | Non-root USER | .dockerignore\n  Multi-stage builds | Copy deps first (cache) | EXPOSE documents port\n\nMUST KNOW: build/run/push/pull/exec/logs/stats/compose\nSecurity: trivy scan | non-root | read-only | drop capabilities\nNetworking: bridge (default) | host | none | custom named networks\nVolumes: named volumes (persistent) | bind mounts (dev) | tmpfs (temp)\n```",
+    "new": "```\nDocker DCA — still offered, now run by Mirantis ($199, 55 questions, 90 min)\nDocker skills also tested IN Kubernetes and cloud provider exams\n\nKEY DOCKERFILE RULES:\n  Specific base image version | Non-root USER | .dockerignore\n  Multi-stage builds | Copy deps first (cache) | EXPOSE documents port\n\nMUST KNOW: build/run/push/pull/exec/logs/stats/compose\nSecurity: trivy scan | non-root | read-only | drop capabilities\nNetworking: bridge (default) | host | none | custom named networks\nVolumes: named volumes (persistent) | bind mounts (dev) | tmpfs (temp)\n```",
+    "source": "https://open-exam-prep.com/practice/dca",
+    "note": "The whole Revision Notes fenced block is matched as one fact (FENCED_BLOCK_RE) — its first line changed from the false retirement claim to the corrected Mirantis/$199/55/90 facts, everything else in the block is unchanged."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": "$200",
+    "new": null,
+    "source": "https://redis.io/legal/redis-certification-program-terms-and-conditions/",
+    "note": "Old Redis Certified Developer/Administrator exams (both $200) were deprecated June 2024."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": null,
+    "new": "$175",
+    "source": "https://redis.io/certifications/developer/",
+    "note": "Current cost of both new Redis Associate certifications (Developer and Software Operator)."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": null,
+    "new": "65",
+    "source": "https://redis.io/certifications/developer/",
+    "note": "Redis Associate Developer: question count."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": null,
+    "new": "60",
+    "source": "https://redis.io/certifications/associate-software-operator/",
+    "note": "Redis Associate Software Operator: question count."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": null,
+    "new": "70%",
+    "source": "https://redis.io/certifications",
+    "note": "Passing score for both new Redis Associate exams."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": null,
+    "new": "90",
+    "source": "https://redis.io/certifications",
+    "note": "Exam duration in minutes for both new Redis Associate exams."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": null,
+    "new": "2024",
+    "source": "https://redis.io/legal/redis-certification-program-terms-and-conditions/",
+    "note": "Year the old Redis certifications were deprecated."
+  },
+  {
+    "file": "public/content/databases/redis/certification.md",
+    "old": null,
+    "new": "2026",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "'_Last verified_' annotation line."
+  },
+  {
+    "file": "public/content/healthcare/home-health-coding/certification.md",
+    "old": null,
+    "new": "2026",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "'_Last verified_' annotation line."
+  },
+  {
+    "file": "public/content/infrastructure/prometheus/certification.md",
+    "old": null,
+    "new": "90",
+    "source": "https://training.linuxfoundation.org/certification/prometheus-certified-associate/",
+    "note": "Prometheus Certified Associate (PCA) exam duration in minutes."
+  },
+  {
+    "file": "public/content/infrastructure/prometheus/certification.md",
+    "old": null,
+    "new": "3",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "'_Last verified_' annotation line."
+  },
+  {
+    "file": "public/content/infrastructure/prometheus/certification.md",
+    "old": null,
+    "new": "2026",
+    "source": "internal: Phase-B1 verification pass, 3 Dec 2026",
+    "note": "'_Last verified_' annotation line."
+  },
+  {
+    "file": "public/content/infrastructure/helm/roadmap.md",
+    "old": null,
+    "new": "$79",
+    "source": "https://training.linuxfoundation.org/skillcred/helm/",
+    "note": "Cost of the Linux Foundation's 'Developing Helm Charts' (SC104) SkillCred — not a full certification, mentioned only to avoid implying none exists at all."
+  },
+  {
+    "file": "public/content/infrastructure/helm/roadmap.md",
+    "old": null,
+    "new": "45",
+    "source": "https://training.linuxfoundation.org/skillcred/helm/",
+    "note": "SC104 SkillCred exam duration in minutes."
+  },
+  {
+    "file": "public/content/infrastructure/helm/roadmap.md",
+    "old": null,
+    "new": "104",
+    "source": "https://training.linuxfoundation.org/skillcred/helm/",
+    "note": "The '104' in the SkillCred's code name (SC104) is independently matched as a bare number by NUMBER_RE."
+  },
+  {
+    "file": "public/content/infrastructure/helm/roadmap.md",
+    "old": null,
+    "new": "`(needs verification — SkillCred details and pricing change on the Linux Foundation's side; confirm current values at training.linuxfoundation.org before treating this as current)`",
+    "source": "https://training.linuxfoundation.org/skillcred/helm/",
+    "note": "The backtick-wrapped verification caveat is matched whole as an inline-code fact (INLINE_CODE_RE)."
+  }
+]

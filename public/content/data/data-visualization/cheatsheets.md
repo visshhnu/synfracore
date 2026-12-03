@@ -77,3 +77,24 @@ ax.spines['right'].set_visible(False)
 [ ] Key inflection points annotated with the "why"
 [ ] Readable at a glance (3-second test) — not requiring explanation
 ```
+
+:::simple
+**One-line idea:** Pick the chart by what QUESTION you're answering, not by what looks nice.
+
+**Everyday comparison:** Like picking a tool from a toolbox — a hammer and a screwdriver can both "fix" something, but only one is right for the actual job.
+
+| If your question is... | Use... |
+|---|---|
+| "How did this change over time?" | Line chart |
+| "How do these groups compare?" | Bar chart |
+| "Is A related to B?" | Scatter plot |
+| "What's the breakdown of a whole?" (few slices only) | Pie/donut |
+
+**Try it in 2 minutes:** You have monthly revenue for 12 months and want to show the trend. Someone suggests a pie chart with 12 slices. What's wrong with that?
+
+**Answer:** A pie chart shows part-of-a-whole, not change over time — 12 slices is also already too many to read at a glance. A line chart is the right tool here.
+
+**Common mistake + fix:** Picking a chart because it looks impressive (3D, lots of colors). Fix: ask "what question am I answering?" first — the chart type follows from the question, not the other way round.
+
+**Memory line:** Time → line. Compare → bar. Relationship → scatter. Part-of-whole (few slices) → pie.
+:::

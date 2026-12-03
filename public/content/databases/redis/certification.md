@@ -1,16 +1,18 @@
 # Redis Certification Guide
 
+_Last verified: 3 Dec 2026 against official sources._
+
 ## Certifications Available
+
+The old **Redis Certified Developer** and **Redis Certified Administrator** exams were deprecated in June 2024. Redis replaced them with two new certifications, delivered through Kryterion, each valid for 2 years:
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **Redis Certified Developer** | Redis | $200 | MCQ + practical |
-| **Redis Certified Administrator** | Redis | $200 | MCQ + practical |
+| **Redis Associate Developer** | Redis (via Kryterion) | $175 | Online proctored, 65 questions, 90 minutes, 70% to pass |
+| **Redis Associate Software Operator** | Redis (via Kryterion) | $175 | Online proctored, 60 questions, 90 minutes, 70% to pass |
 | **Redis University free courses** | Redis | Free | Self-paced with badges |
 
-Redis University at university.redis.com offers free learning paths and paid certification exams.
-
-*(needs verification — exam pricing and format change on Redis's side; confirm current values at university.redis.com before treating any of the above as current)*
+Redis University at university.redis.com offers the free learning paths; register for either paid exam at redis.io/certifications.
 
 ---
 
@@ -102,9 +104,32 @@ COMMON USE CASES:
 ## Study Resources
 
 - **Redis University** (university.redis.com) — free courses and certification prep
+- **Redis Certifications** (redis.io/certifications) — official exam registration, current pricing, and exam details for both new certs
 - **Redis Docs** (redis.io/docs) — full command reference and architecture guides
 - **TryRedis** (try.redis.io) — interactive browser-based playground
 - **Redis Insight** — free GUI tool for exploring and profiling Redis data
+
+:::simple
+**Should you get this certification?** Only the new names — Redis Associate Developer/Software Operator. The old names aren't issued anymore.
+
+**One-line idea:** Redis swapped its old two certifications for two new ones with different names — the old ones don't exist anymore.
+
+**Everyday comparison:** Like a driving test that changed its name and syllabus — passing the old one doesn't count for the new one.
+
+| Old (deprecated June 2024) | New (current) |
+|---|---|
+| Redis Certified Developer | Redis Associate Developer |
+| Redis Certified Administrator | Redis Associate Software Operator |
+| Issued by Redis directly | Delivered via Kryterion |
+
+**Try it in 2 minutes:** A resume lists "Redis Certified Developer, 2023." Is that credential still something Redis currently issues?
+
+**Answer:** No — it's a real credential the person earned, but Redis stopped issuing it in June 2024. It's still valid as a past achievement, just not something a new candidate can go get today under that name.
+
+**Common mistake + fix:** Telling someone to "go get Redis Certified Developer" today. Fix: point them to Redis Associate Developer instead — that's the current name for roughly the same skill area.
+
+**Memory line:** Certified Developer/Administrator = old names. Associate Developer/Software Operator = what Redis sells today.
+:::
 
 ## Revision Notes
 ```

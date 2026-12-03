@@ -48,6 +48,7 @@
 ## Target Certifications
 
 - CKAD covers Helm deployment tasks
+- No dedicated CNCF "Helm Certified" credential exists. The Linux Foundation does offer a smaller **SkillCred** (not a full certification) called "Developing Helm Charts" (SC104) — a 45-minute proctored exam, $79, non-expiring. `(needs verification — SkillCred details and pricing change on the Linux Foundation's side; confirm current values at training.linuxfoundation.org before treating this as current)`
 
 ## How to Use This Roadmap
 
@@ -68,3 +69,22 @@ Daily practice more effective than weekend marathons
 Build real things — theory alone not enough for these tools
 Join communities: CNCF Slack, relevant subreddits, Discord servers
 ```
+
+:::simple
+**One-line idea:** Helm itself doesn't have its own big certification — you learn it on the way to a Kubernetes one.
+
+**Everyday comparison:** Like learning to use a specific wrench as part of getting your mechanic's license, rather than getting a separate "wrench license."
+
+| Question | Answer (verified Dec 2026) |
+|---|---|
+| Is there a full "Helm Certified" exam? | No dedicated CNCF certification exists |
+| Is there anything official at all? | A smaller Linux Foundation SkillCred: "Developing Helm Charts" (SC104) |
+| Where does Helm get tested seriously? | Inside CKAD (Kubernetes Application Developer) |
+| What should most learners target? | CKAD — it's the widely-recognized credential that includes Helm tasks |
+
+**Try it in 2 minutes:** A job posting asks for "Helm certified." Is there one specific exam that phrase points to?
+
+**Answer:** Not clearly — there's no single widely-recognized "Helm Certified" exam. Ask the employer whether they mean CKAD (most likely) or the smaller SkillCred.
+
+**Memory line:** No big Helm cert — Helm rides inside CKAD.
+:::

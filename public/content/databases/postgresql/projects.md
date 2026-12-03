@@ -165,3 +165,21 @@ services:
 - [ ] Indexes documented: what was added and measured impact
 - [ ] README answers: "Why NUMERIC not FLOAT for prices?"
 - [ ] All constraints implemented: NOT NULL, CHECK, UNIQUE, FK
+
+:::simple
+**One-line idea:** Pick one project based on what you want a recruiter to see first — schema design, performance, or production operations.
+
+**Everyday comparison:** Like choosing which room to show first on a house tour — the kitchen (schema/design), the view (performance/analytics), or the foundation (reliability/ops).
+
+| Project | Shows you can... | Good fit if you want... |
+|---|---|---|
+| E-Commerce Schema | Design a real schema, write solid SQL, use indexes correctly | A backend/full-stack role |
+| TimescaleDB IoT Analytics | Handle time-series data at scale, measure real speedups | A data engineering role |
+| HA PostgreSQL + pgBouncer | Run Postgres in production — replication, pooling, failover | A platform/DBA/SRE role |
+
+**Try it in 2 minutes:** You have one weekend. Which project finishes fastest and still proves something concrete to a reviewer?
+
+**Answer:** The E-Commerce Schema project (2 days, beginner level) — it's scoped tightly enough to actually finish, and "15 optimized queries, 5+ using window functions" is a concrete, checkable claim on a resume.
+
+**Memory line:** Schema project = fastest proof. IoT project = data-engineering proof. HA project = ops proof.
+:::

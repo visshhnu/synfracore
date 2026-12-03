@@ -1,11 +1,14 @@
 # Prometheus Certification Guide
 
+_Last verified: 3 Dec 2026 against official sources (training.linuxfoundation.org)._
+
 ## Certifications Available
 
-No official Prometheus-specific certification exists. Prometheus knowledge tested in:
+A dedicated **Prometheus Certified Associate (PCA)** exists, run by **the Linux Foundation**: an online, proctored, multiple-choice exam, 90 minutes, valid for 2 years, with one retake included. Prometheus knowledge is also tested inside broader certifications:
 
 | Cert | Coverage | Provider |
 |------|----------|----------|
+| **Prometheus Certified Associate (PCA)** | Prometheus itself — PromQL, architecture, alerting, service discovery | The Linux Foundation |
 | **Grafana Associate** | Prometheus + PromQL + Grafana | Grafana Labs |
 | **CKA/CKAD** | Prometheus as cluster monitoring tool | CNCF |
 | **AWS/GCP/Azure DevOps** | Managed monitoring equivalents | Cloud vendors |
@@ -145,3 +148,26 @@ ALERTMANAGER:
 
 SCALING: Federation (hierarchical) | Remote write to Thanos (long-term, HA)
 ```
+
+:::simple
+**Should you get this certification?** Consider PCA if you want Prometheus credentialed on its own — otherwise Grafana Associate/CKA/CKAD already cover it.
+
+**One-line idea:** Prometheus does have its own exam now — you just didn't need to go through Grafana or Kubernetes to prove you know it.
+
+**Everyday comparison:** Like a car having its own standalone driving test, instead of only being tested as part of a "drive a delivery van" test.
+
+| Question | Answer (verified Dec 2026) |
+|---|---|
+| Is there a Prometheus-only certification? | Yes — PCA, from the Linux Foundation |
+| Format | Online proctored, multiple choice |
+| Duration | 90 minutes |
+| Validity | 2 years |
+
+**Try it in 2 minutes:** You already know PromQL well from the Grafana Associate path. Do you need the Grafana cert AND the PCA, or does one cover the other?
+
+**Answer:** They test overlapping PromQL skill but different surrounding material (Grafana dashboards vs. Prometheus architecture/alerting) — treat them as complementary, not redundant, if a job specifically names one.
+
+**Common mistake + fix:** Assuming "Prometheus has no dedicated cert" because that used to be true. Fix: re-check training.linuxfoundation.org before repeating that claim — it changed.
+
+**Memory line:** PCA = Prometheus's own exam now. Grafana Associate and CKA/CKAD still test it too, just as part of something bigger.
+:::

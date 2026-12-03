@@ -1,5 +1,7 @@
 # TypeScript Certification Guide
 
+_Last verified: 3 Dec 2026 against official sources._
+
 ## Certifications Available
 
 Unlike Docker (Docker Certified Associate) or several cloud platforms, TypeScript does not have one dominant, widely-recognized proctored certification the way those ecosystems do. TypeScript skill in the real hiring market is overwhelmingly validated through broader "Front End Developer" / "Full Stack Developer" certifications, coding assessments during interviews, and portfolio/GitHub work — not a TypeScript-specific exam that employers commonly reference by name.
@@ -94,3 +96,25 @@ UTILITY TYPES: Partial/Pick/Omit/Record -- derived types that stay in sync with 
 NARROWING: typeof / instanceof / discriminated union tag field
 STRICT MODE: bundles strictNullChecks + noImplicitAny + others -- enable from day one
 ```
+
+:::simple
+**Should you get this certification?** There isn't one to get — so the real question is what to do instead.
+
+**One-line idea:** There's no official TypeScript exam to study for, so your "certificate" is the code you can show someone.
+
+**Everyday comparison:** Like a carpenter applying for a job — nobody asks for a "wood-cutting certificate." They ask to see a finished table.
+
+| Instead of a cert | What it proves | Where to put it |
+|---|---|---|
+| A real project using generics + discriminated unions | You can design types, not just annotate them | GitHub, linked from your resume |
+| A migration (plain JS file → typed) | You can retrofit types onto messy real code | A before/after writeup in the repo README |
+| Mock interview answers (Interview tab) | You can explain *why*, out loud, under pressure | Practice out loud, not just silently in your head |
+
+**Try it in 2 minutes:** Open any JS file you've written before. Pick one function. Add parameter and return types to it by hand, without `any`.
+
+**Answer:** If you got stuck deciding a type, that's the exact skill interviewers are checking for — not whether you memorized syntax.
+
+**Common mistake + fix:** Spending a weekend hunting for a "TypeScript certification exam" that doesn't exist. Fix: spend that weekend on one real project instead — it carries more hiring signal.
+
+**Memory line:** No official exam — your repo is the exam.
+:::

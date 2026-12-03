@@ -89,6 +89,26 @@ npm create vite@latest my-app -- --template react-ts
 
 In both cases, the framework's own dev server and build pipeline handle compiling TypeScript for you — you write `.ts`/`.tsx`, save, and the framework's own toolchain (not a manual `tsc` step you run yourself) takes care of the rest. Knowing the manual path above is still worth it for the moment a type error message doesn't make sense and you need to understand what the framework's tooling is actually doing underneath.
 
+:::simple
+**One-line idea:** Installing TypeScript just means adding one tool (`tsc`) that checks your JS-like code for type mistakes before you run it.
+
+**Everyday comparison:** Like a spell-checker for code. You still write the document; the checker just flags mistakes before you send it.
+
+| Step | Command | What it does |
+|---|---|---|
+| 1. Install | `npm install -D typescript` | Adds the `tsc` compiler to your project |
+| 2. Configure | `npx tsc --init` | Creates `tsconfig.json`, the checker's rulebook |
+| 3. Check/compile | `npx tsc` or `npx tsc --noEmit` | Finds type errors (and optionally compiles to `.js`) |
+
+**Try it in 2 minutes:** Run `npx tsc --noEmit` in a project that already has a `tsconfig.json`. If it prints nothing and exits, what does that mean?
+
+**Answer:** No output and a clean exit means zero type errors were found — `--noEmit` only checks, it doesn't write any `.js` file.
+
+**Common mistake + fix:** Forgetting `-D` and installing TypeScript as a normal dependency. Fix: use `-D` (dev dependency) — your users' browsers never run `tsc`, only you do, during development.
+
+**Memory line:** Install once, `tsc --init` once, then just run `tsc` (or let your framework run it for you).
+:::
+
 ## Next Steps
 
 TypeScript is compiling. Go to **Fundamentals** to start writing real typed code — basic types, interfaces, and inference.
