@@ -160,12 +160,30 @@ async function writeTableResumeDocx() {
       // with every ✓ removed, plus "Workflow" as its own entry — never
       // one blob.
       new TableRow({ children: [cell("Workflow", 30), cell("✓ Excel — ✓ SQL — ✓ Power BI", 70)] }),
+      // Round-3 review fix (a): a dash-labelled line whose trailing list
+      // is itself comma-separated ("Excel — PSU reports monthly, daily,
+      // quarterly, half-yearly and FY") must stay inside the Excel line
+      // — "daily"/"quarterly" must never end up as their own skill or
+      // inside Core Skills.
+      oneColumnTableRow("Excel — PSU reports monthly, daily, quarterly, half-yearly and FY"),
     ],
+  });
+
+  // Round-3 review fix (b): each language in its own table cell, next to
+  // a globe icon in its own cell — must still map to Languages, exactly
+  // [Telugu, Hindi, English], never left in Unsorted just because the
+  // row-join puts " — " between cells instead of a comma/pipe.
+  const languagesTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [new TableRow({ children: [cell("🌐", 15), cell("Telugu", 28), cell("Hindi", 28), cell("English", 29)] })],
   });
 
   const educationTable = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
-    rows: [oneColumnTableRow("B.Com, A regional commerce college, 2019")],
+    // Round-3 review fix (c): the grade ("67%") must land in `details`,
+    // never mistaken for the institution when popped off the end of the
+    // comma list, so it renders on the SAME line as the degree.
+    rows: [oneColumnTableRow("BBA, Krishna University, Andhra Pradesh, 67%, 2021")],
   });
 
   const jobHeaderRow1 = new Table({
@@ -182,10 +200,7 @@ async function writeTableResumeDocx() {
       {
         children: [
           headerTable,
-          // Round-2 fix item 6: a globe-icon languages row with no
-          // "Languages" heading of its own — must map directly to the
-          // Languages otherSection, never fall into Unsorted.
-          new Paragraph({ text: "🌐 Telugu | Marathi" }),
+          languagesTable,
           new Paragraph({ text: "" }),
           new Paragraph({ children: [new TextRun({ text: "Core Competencies", bold: true })] }),
           skillsTable,
@@ -215,9 +230,6 @@ async function writeTableResumeDocx() {
           // right after Education — must still be recognized and
           // dropped, not squashed into the education entry's details.
           new Paragraph({ text: "I hereby declare that all academic details mentioned above are accurate." }),
-          new Paragraph({ children: [new TextRun({ text: "Languages", bold: true })] }),
-          new Paragraph({ text: "✓ English" }),
-          new Paragraph({ text: "✓ Hindi" }),
           new Paragraph({ children: [new TextRun({ text: "Declaration", bold: true })] }),
           new Paragraph({ text: "I hereby declare that the information provided above is true to the best of my knowledge." }),
         ],

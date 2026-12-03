@@ -90,6 +90,19 @@ function sublineItalic(text: string): Paragraph {
   return new Paragraph({ children: [new TextRun({ text, italics: true, font: FONT, size: BODY_SIZE })], spacing: { after: 40 } });
 }
 
+// Same right tab stop as jobHeaderLine, but neither side bold — used for
+// an education entry, where the degree/institution/grade all stay on one
+// plain line with only the year right-aligned (round-3 review fix (c)).
+function plainTabLine(left: string, right: string): Paragraph {
+  const children = [new TextRun({ text: left, font: FONT, size: BODY_SIZE })];
+  if (right) children.push(new TextRun({ text: `\t${right}`, font: FONT, size: BODY_SIZE }));
+  return new Paragraph({
+    children,
+    tabStops: [{ type: TabStopType.RIGHT, position: TAB_RIGHT_TWIP }],
+    spacing: { before: 100, after: 0 },
+  });
+}
+
 function experienceEntry(e: ResumeExperience): Paragraph[] {
   const out = [jobHeaderLine(e.role, e.duration)];
   if (e.company) out.push(sublineItalic(e.company));
@@ -105,10 +118,8 @@ function projectEntry(p: ResumeProject): Paragraph[] {
 }
 
 function educationEntry(e: ResumeEducation): Paragraph[] {
-  const out = [jobHeaderLine(e.degree, e.year)];
-  if (e.institution) out.push(sublineItalic(e.institution));
-  if (e.details) out.push(bodyLine(e.details));
-  return out;
+  const left = [e.degree, e.institution].filter(Boolean).join(", ") + (e.details ? ` | ${e.details}` : "");
+  return [plainTabLine(left, e.year)];
 }
 
 function renderSection(key: SectionKey, data: ResumeData): Paragraph[] {

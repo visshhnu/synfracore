@@ -81,15 +81,19 @@ function ProjectEntry({ p }: { p: ResumeProject }) {
   );
 }
 
+// Degree, institution, and any grade/location detail all stay on ONE
+// line ("BBA, Krishna University, Andhra Pradesh | 67%"), year
+// right-aligned — no separate italic institution line. An education
+// entry is short enough, and its pieces interdependent enough (a bare
+// "67%" means nothing without the degree it belongs to), that splitting
+// it across lines the way an experience entry's role/company do just
+// wastes space without adding clarity.
 function EducationEntry({ e }: { e: ResumeEducation }) {
+  const left = [e.degree, e.institution].filter(Boolean).join(", ") + (e.details ? ` | ${e.details}` : "");
   return (
-    <div key={e.id} style={{ marginTop: "4pt" }}>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <span style={{ fontWeight: 700 }}>{e.degree}</span>
-        <span>{e.year}</span>
-      </div>
-      {e.institution && <div style={{ fontStyle: "italic" }}>{e.institution}</div>}
-      {e.details && <div style={{ color: "#333" }}>{e.details}</div>}
+    <div key={e.id} style={{ marginTop: "4pt", display: "flex", justifyContent: "space-between" }}>
+      <span>{left}</span>
+      <span>{e.year}</span>
     </div>
   );
 }

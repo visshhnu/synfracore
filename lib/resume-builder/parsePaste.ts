@@ -161,11 +161,48 @@ function stripEmoji(line: string): string {
 const DECLARATION_SENTENCE_RE = /^i\s*(,[^,]*,\s*)?hereby\s+declare\b/i;
 
 // A globe icon (🌐, specifically — not any decorative emoji, which would
-// also catch a "📧 contact-line") followed by a pipe/comma-separated list
-// is a languages row with no "Languages" heading of its own (common right
-// under the header table) — recognized directly, by content, rather than
-// by relying on a heading this kind of row doesn't have.
-const GLOBE_LANGUAGES_RE = /^\u{1F310}️?\s*(.+)$/u;
+// also catch a "📧 contact-line") marks a languages row with no
+// "Languages" heading of its own (common right under the header table).
+const GLOBE_RE = /\u{1F310}️?/u;
+
+// In-repo known-language list (round-3 fix): lets a lone language name
+// land in Languages even with no globe icon and no heading at all — the
+// case a table template splits into "put each language in its own
+// cell" produces, since the table-row join (docxHtml.ts) then joins
+// those cells with " — ", not a comma/pipe the old globe-only regex
+// recognized. Deliberately a flat, generous list, not exhaustive — add
+// to it rather than build a full locale database for this.
+const KNOWN_LANGUAGES = new Set([
+  "english", "hindi", "telugu", "tamil", "kannada", "malayalam", "marathi",
+  "bengali", "gujarati", "punjabi", "urdu", "odia", "oriya", "assamese",
+  "sanskrit", "konkani", "sindhi", "kashmiri", "bhojpuri", "maithili",
+  "arabic", "french", "german", "spanish", "portuguese", "italian",
+  "russian", "chinese", "mandarin", "japanese", "korean", "dutch",
+  "swedish", "turkish", "persian", "nepali", "sinhala", "burmese", "thai",
+  "vietnamese", "indonesian", "malay", "swahili", "polish", "greek",
+  "hebrew",
+]);
+
+function isKnownLanguage(s: string): boolean {
+  return KNOWN_LANGUAGES.has(s.trim().toLowerCase());
+}
+
+// Splits a (possibly table-row-joined, possibly globe-prefixed) line into
+// language names — returns null when the line doesn't look like a
+// languages row at all, so callers can fall through to normal processing.
+// A globe icon on the line makes every non-empty segment count (the icon
+// itself is the real signal); with no globe, every segment must
+// independently be a known language, so an unrelated dash/pipe-joined
+// line is never misread as languages just because one word happens to
+// match.
+function extractLanguageNames(line: string): string[] | null {
+  const hasGlobe = GLOBE_RE.test(line);
+  const withoutGlobe = line.replace(GLOBE_RE, "");
+  const segments = withoutGlobe.split(/\s*[|,–—]\s*/).map((s) => stripEmoji(s)).filter(Boolean);
+  if (segments.length === 0) return null;
+  if (hasGlobe) return segments;
+  return segments.every(isKnownLanguage) ? segments : null;
+}
 
 // Accepts a heading with a trailing qualifier after "—", "-", "|" or "/"
 // ("CERTIFICATIONS — PLANNED / IN PROGRESS") by testing the exact heading
@@ -237,6 +274,13 @@ function splitHeaderSegments(line: string): string[] {
 // comma-separated paste line (falls back to splitting on commas only when
 // there's no pipe/dash at all, so a comma inside an already-pipe-split
 // segment — e.g. "B.Tech, Computer Science" as one segment — stays intact).
+// A grade/percentage/CGPA token ("67%", "8.5 CGPA") is pulled out
+// separately from the institution/location segments, so it never gets
+// mistaken for the institution when popped as "whatever's last" — a
+// trailing "67%" is a grade, not a place name, regardless of where in
+// the comma list it happens to land.
+const GRADE_RE = /^\d{1,3}(\.\d+)?\s*%$|^\d(\.\d+)?\s*(cgpa|gpa)$/i;
+
 function parseEducationLine(line: string, id: string): ResumeEducation {
   const dashSegments = splitHeaderSegments(line);
   const parts = dashSegments.length > 1 ? dashSegments : line.split(/\s*,\s*/).map((p) => p.trim()).filter(Boolean);
@@ -247,9 +291,15 @@ function parseEducationLine(line: string, id: string): ResumeEducation {
     year = parts[yearIdx];
     parts.splice(yearIdx, 1);
   }
+  let grade = "";
+  const gradeIdx = parts.findIndex((p) => GRADE_RE.test(p.trim()));
+  if (gradeIdx !== -1) {
+    grade = parts[gradeIdx];
+    parts.splice(gradeIdx, 1);
+  }
   const institution = parts.length > 1 ? (parts.pop() as string) : "";
   const degree = parts.join(", ");
-  return { id, degree, institution, year, details: "" };
+  return { id, degree, institution, year, details: grade };
 }
 
 function splitEducation(lines: string[]): ResumeEducation[] {
@@ -328,19 +378,34 @@ function splitProjects(lines: string[]): ResumeProject[] {
   );
 }
 
-// A "Label: items" skills line (e.g. "Technical: Excel, SQL, Power BI")
-// is kept as one categorized entry rather than exploded into bare,
+// A "Label: items" or "Label — items" skills line (e.g. "Technical:
+// Excel, SQL, Power BI" or "Excel — PSU reports monthly, daily,
+// quarterly, half-yearly and FY") is kept as ONE categorized entry,
+// trailing comma list and all, rather than exploded into bare,
 // decontextualized tokens — the fix for skill categories flattening into
-// one undifferentiated comma blob. A bare comma/pipe list with no label
-// still splits into individual tokens, same as before.
-const LABELLED_SKILL_RE = /^([\w][\w\s/&-]{1,40}):\s*(.+)$/;
+// one undifferentiated comma blob, and specifically for a trailing list
+// like "monthly, daily, quarterly" getting shattered into separate
+// "skills" that were never meant to stand alone. A bare comma/pipe list
+// with no label still splits into individual tokens, same as before.
+//
+// The dash form requires a comma somewhere in the items portion (not
+// just "·", which was this fix's first, overly narrow attempt — real
+// resumes use plain commas, not middle dots) and requires real
+// whitespace around the dash, so a hyphenated skill/phrase with no
+// surrounding spaces ("Full-stack development") never gets misread as a
+// label. Label text itself can't contain a hyphen for the same reason —
+// it has to end where the real separator starts.
+const COLON_LABELLED_SKILL_RE = /^([\w][\w\s/&-]{1,40}):\s*(.+)$/;
+const DASH_LABELLED_SKILL_RE = /^([\w][\w\s/&]{1,40})\s+[-–—]\s+(.*,.*)$/;
 
 function buildSkills(lines: string[]): string[] {
   return lines.flatMap((raw) => {
     const line = stripBullet(raw);
     if (!line) return [];
-    const labelled = line.match(LABELLED_SKILL_RE);
-    if (labelled) return [`${labelled[1].trim()}: ${labelled[2].trim()}`];
+    const colonMatch = line.match(COLON_LABELLED_SKILL_RE);
+    if (colonMatch) return [`${colonMatch[1].trim()}: ${colonMatch[2].trim()}`];
+    const dashMatch = line.match(DASH_LABELLED_SKILL_RE);
+    if (dashMatch) return [`${dashMatch[1].trim()}: ${dashMatch[2].trim()}`];
     return line.split(/[,|]/).map((s) => s.trim()).filter(Boolean);
   });
 }
@@ -388,19 +453,18 @@ export function parsePaste(raw: string): ParseResult {
       continue;
     }
 
-    // A globe-icon languages row ("🌐 Telugu | Hindi | English") is
-    // recognized by its own content before the globe gets stripped as
-    // decoration, and regardless of whatever section is currently
-    // active, since this row doesn't carry a "Languages" heading of its
-    // own on this kind of template.
-    const globeMatch = rawTrimmed.match(GLOBE_LANGUAGES_RE);
-    if (globeMatch) {
-      const languages = globeMatch[1].split(/\s*[|,]\s*/).map((s) => stripEmoji(s)).filter(Boolean);
-      if (languages.length > 0) {
-        if (!otherBuffers.has("Languages")) otherBuffers.set("Languages", []);
-        otherBuffers.get("Languages")!.push(...languages);
-        continue;
-      }
+    // A languages row — "🌐 Telugu | Hindi | English" on one line, each
+    // language in its own table cell joined by docxHtml.ts's row-join
+    // into "🌐 — Telugu — Hindi — English", or even a single lone cell
+    // that's just "Telugu" with no icon and no heading at all — is
+    // recognized directly by content, regardless of whatever section is
+    // currently active, since none of these carry a "Languages" heading
+    // of their own on this kind of template.
+    const languageNames = extractLanguageNames(rawTrimmed);
+    if (languageNames && languageNames.length > 0) {
+      if (!otherBuffers.has("Languages")) otherBuffers.set("Languages", []);
+      otherBuffers.get("Languages")!.push(...languageNames);
+      continue;
     }
 
     // Emoji stripped next, before any header/content classification —

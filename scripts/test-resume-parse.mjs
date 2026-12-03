@@ -373,9 +373,7 @@ function checkDateOrder(label, entries) {
   check("table-docx-duration-0", data.experience[0]?.duration === "Nov 2023 – Present", `got duration "${data.experience[0]?.duration}"`);
   check("table-docx-duration-1", data.experience[1]?.duration === "Apr 2021 – Sep 2023", `got duration "${data.experience[1]?.duration}"`);
   check("table-docx-currently-upskilling-not-swallowed", data.otherSections.some((s) => s.heading === "Currently Upskilling" && s.items.includes("Advanced Excel certification in progress")), `Currently Upskilling section missing/wrong: ${JSON.stringify(data.otherSections)}`);
-  check("table-docx-languages-not-lost", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("English") && s.items.includes("Hindi")), `Languages section missing/wrong: ${JSON.stringify(data.otherSections)}`);
   check("table-docx-certifications-not-swallowed", data.certifications.includes("Tally Prime Certified"), `certification line missing, got ${JSON.stringify(data.certifications)}`);
-  check("table-docx-education-not-squashed", data.education[0]?.degree === "B.Com" && data.education[0]?.institution === "A regional commerce college" && data.education[0]?.year === "2019", `education fields squashed: ${JSON.stringify(data.education)}`);
   check("table-docx-declaration-dropped", declarationDropped === true, "expected declarationDropped to be true for a resume with a Declaration section");
   check("table-docx-declaration-text-absent", !resumeToText(data).toLowerCase().includes("hereby declare"), "the dropped Declaration sentence must not appear anywhere in the exported text");
 
@@ -396,19 +394,44 @@ function checkDateOrder(label, entries) {
   // Round-2 fix item 5: a declaration sentence with no heading of its
   // own, leaked right after the Education table, must still be dropped
   // rather than squashed into that education entry's details.
-  check("table-docx-education-details-clean", data.education[0]?.details === "", `expected empty education details, the leaked declaration sentence must not land there: "${data.education[0]?.details}"`);
+  check("table-docx-education-details-clean", data.education[0]?.details === "67%", `expected education details to hold only the grade ("67%"), not the leaked declaration sentence: "${data.education[0]?.details}"`);
   check("table-docx-leaked-declaration-text-absent", !resumeToText(data).toLowerCase().includes("academic details mentioned above"), "the leaked (headerless) Declaration sentence must not appear anywhere in the exported text");
 
-  // Round-2 fix item 6: a globe-icon row with no "Languages" heading of
-  // its own still lands in the Languages otherSection, merged with the
-  // heading-based entries, never in Unsorted.
-  check("table-docx-globe-languages", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("Telugu") && s.items.includes("Marathi")), `globe-icon languages missing, got ${JSON.stringify(data.otherSections)}`);
-  check("table-docx-globe-languages-not-unsorted", !data.unsorted.some((u) => u.includes("Telugu") || u.includes("Marathi")), `globe-icon languages leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+  // Round-3 review fix (b): each language in its OWN table cell, next
+  // to a globe icon in its own cell — row-joined by docxHtml.ts into
+  // "🌐 — Telugu — Hindi — English" — must map to Languages as EXACTLY
+  // [Telugu, Hindi, English], never left in Unsorted.
+  const languagesSection = data.otherSections.find((s) => s.heading === "Languages");
+  check("table-docx-languages-exact", JSON.stringify(languagesSection?.items) === JSON.stringify(["Telugu", "Hindi", "English"]), `expected Languages = [Telugu, Hindi, English] exactly, got ${JSON.stringify(languagesSection)}`);
+  check("table-docx-languages-not-unsorted", !data.unsorted.some((u) => ["Telugu", "Hindi", "English"].includes(u)), `a per-cell language leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+
+  // Round-3 review fix (a): "Excel — PSU reports monthly, daily,
+  // quarterly, half-yearly and FY" must survive as ONE skill entry —
+  // "daily"/"quarterly" must never appear as their own skill, nor inside
+  // the synthesized "Core Skills" group.
+  check("table-docx-trailing-list-kept-intact", data.skills.includes("Excel: PSU reports monthly, daily, quarterly, half-yearly and FY"), `expected the trailing comma list kept inside one Excel skill line, got ${JSON.stringify(data.skills)}`);
+  check("table-docx-no-standalone-daily", !data.skills.includes("daily") && !data.skills.includes("quarterly"), `"daily"/"quarterly" leaked out as standalone skills: ${JSON.stringify(data.skills)}`);
+  {
+    const { groupSkills } = loadModule(join(ROOT, "lib/resume-builder/skillsGrouping.ts"));
+    const groups = groupSkills(data.skills);
+    const coreSkills = groups.find((g) => g.category === "Core Skills");
+    check("table-docx-no-daily-in-core-skills", !(coreSkills?.items.includes("daily") || coreSkills?.items.includes("quarterly")), `"daily"/"quarterly" leaked into Core Skills: ${JSON.stringify(coreSkills)}`);
+    const excelGroup = groups.find((g) => g.category === "Excel");
+    check("table-docx-excel-group-has-trailing-list", excelGroup?.items.includes("daily") && excelGroup?.items.includes("quarterly"), `expected "daily"/"quarterly" inside the Excel group (not lost, not elsewhere), got ${JSON.stringify(excelGroup)}`);
+  }
+
+  // Round-3 review fix (c): the grade lands in `details`, not mistaken
+  // for the institution, and renders on the SAME line as the degree
+  // (separated by " | "), with the year right-aligned — no separate
+  // italic institution line.
+  check("table-docx-education-grade-not-institution", data.education[0]?.institution === "Andhra Pradesh", `expected institution "Andhra Pradesh", the grade must not have been popped into it instead, got ${JSON.stringify(data.education[0])}`);
+  check("table-docx-education-grade-in-details", data.education[0]?.details === "67%", `expected the grade "67%" in details, got ${JSON.stringify(data.education[0])}`);
+  check("table-docx-education-year", data.education[0]?.year === "2021", `got year "${data.education[0]?.year}"`);
 
   checkNoDuplicateHeaders("table-docx", data.experience);
   checkDateOrder("table-docx", data.experience);
 
-  const source = "Fictional MIS Candidate Senior MIS Executive Pune India fictional mis example com Telugu Marathi Technical Excel SQL Power BI Soft Skills Communication Leadership Teamwork Tools Power Query Tableau Workflow Streamlined the process export cleaning delivery Reconciled vendor data monthly across two systems Maintained Excel based MIS dashboards for the sales team Supported month end closing with reconciliation reports Advanced Excel certification in progress Planned Progress Tally Prime Certified Com regional commerce college English Hindi";
+  const source = "Fictional MIS Candidate Senior MIS Executive Pune India fictional mis example com Telugu Hindi English Technical Excel SQL Power BI Soft Skills Communication Leadership Teamwork Tools Power Query Tableau Workflow Streamlined the process export cleaning delivery Reconciled vendor data monthly across two systems Maintained Excel based MIS dashboards for the sales team Supported month end closing with reconciliation reports Advanced Excel certification in progress Planned Progress Tally Prime Certified PSU reports monthly daily quarterly half yearly and FY BBA Krishna University Andhra Pradesh";
   checkNoWordsLost("table-docx", source, resumeToText(data) + " " + data.unsorted.join(" "));
 }
 
@@ -421,11 +444,12 @@ function checkDateOrder(label, entries) {
 // extraction layer.
 const TABLE_STYLE_PASTE = `Fictional Accountant Candidate — Mumbai, India
 Senior Accountant — fictional.accountant@example.com
-🌐 Kannada | Tamil
+🌐 — Kannada — Tamil — Malayalam
 Core Competencies
 Technical: Tally, SAP, Excel
 Soft Skills: Attention to Detail, Communication
 Workflow — ✓ Invoicing — ✓ Reconciliation
+Excel — PSU reports monthly, daily, quarterly, half-yearly and FY
 Experience
 Senior Accountant — Jan 2022 – Present
 ✓ Automated the close: collection → review → filing
@@ -438,7 +462,7 @@ Training
 Certifications — Renewed Annually
 ✓ Tally Certified Professional
 Education
-B.Com, A regional commerce college, 2018
+BBA, Krishna University, Andhra Pradesh, 71%, 2018
 I hereby declare that the education details above are accurate.
 Languages
 ✓ English
@@ -456,22 +480,37 @@ I hereby declare that the above information is correct to the best of my knowled
   check("paste-table-style-duration-0", data.experience[0]?.duration === "Jan 2022 – Present", `got duration "${data.experience[0]?.duration}"`);
   check("paste-table-style-duration-1", data.experience[1]?.duration === "Jun 2019 – Dec 2021", `got duration "${data.experience[1]?.duration}"`);
   check("paste-table-style-training-not-swallowed", data.otherSections.some((s) => s.heading === "Training" && s.items.includes("GST compliance workshop completed")), `Training section missing/wrong: ${JSON.stringify(data.otherSections)}`);
-  check("paste-table-style-languages", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("English") && s.items.includes("Marathi")), `Languages section missing/wrong: ${JSON.stringify(data.otherSections)}`);
   check("paste-table-style-declaration-dropped", declarationDropped === true, "expected declarationDropped to be true");
 
   check("paste-table-style-arrow-to-comma", data.experience[0]?.bullets[0] === "Automated the close: collection, review, filing", `got bullet "${data.experience[0]?.bullets[0]}"`);
   check("paste-table-style-skills-checkmark-split", ["Workflow", "Invoicing", "Reconciliation"].every((s) => data.skills.includes(s)), `expected Workflow/Invoicing/Reconciliation as separate skills, got ${JSON.stringify(data.skills)}`);
   check("paste-table-style-skills-no-leftover-checkmark", !data.skills.some((s) => /[✓✔☑]/.test(s)), `a skill entry still contains a checkmark character: ${JSON.stringify(data.skills)}`);
   check("paste-table-style-heading-suffix-kept", data.certifications.includes("Renewed Annually"), `expected the heading's suffix text to survive as a certification line, got ${JSON.stringify(data.certifications)}`);
-  check("paste-table-style-education-details-clean", data.education[0]?.details === "", `expected empty education details, the leaked declaration sentence must not land there: "${data.education[0]?.details}"`);
   check("paste-table-style-leaked-declaration-text-absent", !resumeToText(data).toLowerCase().includes("education details above"), "the leaked (headerless) Declaration sentence must not appear anywhere in the exported text");
-  check("paste-table-style-globe-languages", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("Kannada") && s.items.includes("Tamil")), `globe-icon languages missing, got ${JSON.stringify(data.otherSections)}`);
-  check("paste-table-style-globe-languages-not-unsorted", !data.unsorted.some((u) => u.includes("Kannada") || u.includes("Tamil")), `globe-icon languages leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+
+  // Round-3 review fix (b): a globe-prefixed, EM-DASH-joined languages
+  // line (the shape a per-cell table row becomes after docxHtml.ts's
+  // row-join) must still extract every language, in order, never left
+  // in Unsorted.
+  const languagesSection = data.otherSections.find((s) => s.heading === "Languages");
+  check("paste-table-style-globe-dash-languages", JSON.stringify(languagesSection?.items.slice(0, 3)) === JSON.stringify(["Kannada", "Tamil", "Malayalam"]), `expected Kannada/Tamil/Malayalam from the dash-joined globe line, got ${JSON.stringify(languagesSection)}`);
+  check("paste-table-style-languages-heading-merged", languagesSection?.items.includes("English") && languagesSection?.items.includes("Marathi"), `expected the heading-based English/Marathi merged into the same Languages section, got ${JSON.stringify(languagesSection)}`);
+  check("paste-table-style-globe-languages-not-unsorted", !data.unsorted.some((u) => ["Kannada", "Tamil", "Malayalam"].includes(u)), `globe-icon languages leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+
+  // Round-3 review fix (a): the trailing comma list stays inside the
+  // Excel skill line — "daily"/"quarterly" must never stand alone.
+  check("paste-table-style-trailing-list-kept-intact", data.skills.includes("Excel: PSU reports monthly, daily, quarterly, half-yearly and FY"), `expected the trailing comma list kept inside one Excel skill line, got ${JSON.stringify(data.skills)}`);
+  check("paste-table-style-no-standalone-daily", !data.skills.includes("daily") && !data.skills.includes("quarterly"), `"daily"/"quarterly" leaked out as standalone skills: ${JSON.stringify(data.skills)}`);
+
+  // Round-3 review fix (c): the grade lands in `details`, not mistaken
+  // for the institution.
+  check("paste-table-style-education-grade-not-institution", data.education[0]?.institution === "Andhra Pradesh", `expected institution "Andhra Pradesh", got ${JSON.stringify(data.education[0])}`);
+  check("paste-table-style-education-grade-in-details", data.education[0]?.details === "71%", `expected grade "71%" in details, got ${JSON.stringify(data.education[0])}`);
 
   checkNoDuplicateHeaders("paste-table-style", data.experience);
   checkDateOrder("paste-table-style", data.experience);
 
-  const source = "Fictional Accountant Candidate Senior Accountant Mumbai India fictional accountant example com Kannada Tamil Technical Tally SAP Excel Soft Skills Attention Detail Communication Workflow Invoicing Reconciliation Automated the close collection review filing Reconciled bank statements monthly across three accounts Prepared monthly financial reporting for leadership Supported year end audit documentation GST compliance workshop completed Renewed Annually Tally Certified Professional Com regional commerce college English Marathi";
+  const source = "Fictional Accountant Candidate Senior Accountant Mumbai India fictional accountant example com Kannada Tamil Malayalam Technical Tally SAP Excel Soft Skills Attention Detail Communication Workflow Invoicing Reconciliation PSU reports monthly daily quarterly half yearly and FY Automated the close collection review filing Reconciled bank statements monthly across three accounts Prepared monthly financial reporting for leadership Supported year end audit documentation GST compliance workshop completed Renewed Annually Tally Certified Professional BBA Krishna University Andhra Pradesh English Marathi";
   checkNoWordsLost("paste-table-style", source, resumeToText(data) + " " + data.unsorted.join(" "));
 }
 
@@ -528,6 +567,14 @@ I hereby declare that the above information is correct to the best of my knowled
     check(`docx-export-skill-group-line-${line.slice(0, 20)}`, html.includes(line), `expected grouped skill line "${line}" in the DOCX export`);
   }
   check("docx-export-skills-not-comma-joined-raw-array", !html.includes(data.skills.join(", ")), "skills must never appear as the raw, un-grouped array comma-joined into one paragraph");
+
+  // Round-3 review fix (c): degree, institution, and grade all on ONE
+  // line separated by " | ", with the year on a real right tab stop —
+  // no separate italic institution paragraph.
+  const edu = data.education[0];
+  const expectedEduLeft = `${edu.degree}, ${edu.institution} | ${edu.details}`;
+  check("docx-export-education-one-line", new RegExp(`${expectedEduLeft.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\t${edu.year}`).test(html), `expected education on one tab-separated line "${expectedEduLeft}\\t${edu.year}", got: ${html}`);
+  check("docx-export-education-no-separate-italic-line", !new RegExp(`<em>${edu.institution}</em>`).test(html), `institution must not render as a separate italic line, got: ${html}`);
 }
 
 // ───────────────────────── Skills grouping (resume builder round 3, Part A) ─────────────────────────
