@@ -111,6 +111,24 @@ export default function InterviewPage() {
         </span>
       </Link>
 
+      {/* Resume Builder banner */}
+      <Link
+        href="/resume-builder"
+        className="hover-link"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px",
+          background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "16px", padding: "18px 24px",
+          marginBottom: "40px", textDecoration: "none",
+        }}
+      >
+        <span style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-1)" }}>
+          Need a resume for this role? No AI, nothing uploaded — build it in your browser.
+        </span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#3B82F6", fontSize: "14px", fontWeight: 700, flexShrink: 0 }}>
+          Standard Resume Builder <ArrowRight size={14} />
+        </span>
+      </Link>
+
       {/* Header */}
       <div style={{ marginBottom: "64px", textAlign: "center" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.2)", borderRadius: "20px", padding: "6px 16px", fontSize: "13px", color: "#3B82F6", fontWeight: 600, marginBottom: "20px" }}>

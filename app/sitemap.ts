@@ -29,6 +29,7 @@ const staticPages = [
   { url: "/projects",      priority: 0.7, freq: "weekly"  },
   { url: "/career",        priority: 0.7, freq: "weekly"  },
   { url: "/learn",         priority: 0.8, freq: "weekly"  },
+  { url: "/resume-builder",priority: 0.7, freq: "monthly" },
   { url: "/search",        priority: 0.5, freq: "monthly" },
   { url: "/about",         priority: 0.5, freq: "monthly" },
   { url: "/contact",       priority: 0.4, freq: "monthly" },
@@ -95,10 +96,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: `${BASE}/blog/${slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   });
 
-  // 7. Every role that has an interview bank (lib/data/interview-bank)
-  Object.keys(interviewRoles).forEach((role) => {
+  // 7. Every role that has an interview bank (lib/data/interview-bank),
+  // plus its journey page for the roles that actually define one (checked
+  // via the same `journey` field app/interview/[role]/journey/page.tsx's
+  // generateStaticParams filters on, so this never lists a journey URL
+  // that wouldn't actually prerender).
+  Object.entries(interviewRoles).forEach(([role, r]) => {
     entries.push({ url: `${BASE}/interview/${role}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
     entries.push({ url: `${BASE}/interview/${role}/practice`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+    if (r.journey && r.journey.length > 0) {
+      entries.push({ url: `${BASE}/interview/${role}/journey`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+    }
   });
 
   // 8. JD Match — a static page, but a prominent one (banner on the
