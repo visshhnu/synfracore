@@ -23,6 +23,12 @@ function bodyLine(text: string): Paragraph {
   return new Paragraph({ children: [new TextRun(text)], spacing: { after: 60 } });
 }
 
+// Bold is reserved for the name/title header, section headings, and a
+// job/project entry's own title line (`head` below) — never a bullet.
+// `bulletLine` below must never set `bold`; if every bullet in an export
+// turns up bold, that's a sign upstream parsing created a bogus "entry"
+// out of what should have been a bullet (see parsePaste.ts's file header
+// for the exact bug this was), not a bug in this export function itself.
 function bulletLine(text: string): Paragraph {
   return new Paragraph({ text, bullet: { level: 0 }, spacing: { after: 40 } });
 }
@@ -85,6 +91,12 @@ export async function buildResumeDocxBlob(data: ResumeData): Promise<Blob> {
   if (data.certifications.length) {
     children.push(heading("Certifications"));
     children.push(bodyLine(data.certifications.join(", ")));
+  }
+
+  for (const other of data.otherSections) {
+    if (other.items.length === 0) continue;
+    children.push(heading(other.heading));
+    children.push(bodyLine(other.items.join(", ")));
   }
 
   const doc = new Document({ sections: [{ children }] });

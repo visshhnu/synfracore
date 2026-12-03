@@ -27,6 +27,18 @@ export interface ResumeProject {
   bullets: string[];
 }
 
+// A recognized heading with no dedicated field of its own (Currently
+// Upskilling, Training, Languages, or any future heading like them) —
+// kept generic rather than adding a one-off field per heading, since the
+// point is the same for all of them: recognize the heading so its content
+// stops being swallowed into whatever section came before it, without
+// requiring a new ResumeData field every time a resume template invents
+// another section name.
+export interface ResumeOtherSection {
+  heading: string;
+  items: string[];
+}
+
 export interface ResumeData {
   fullName: string;
   title: string;
@@ -41,6 +53,7 @@ export interface ResumeData {
   education: ResumeEducation[];
   projects: ResumeProject[];
   certifications: string[];
+  otherSections: ResumeOtherSection[];
   // Lines a paste-import couldn't confidently sort into any section above
   // — shown in the builder's "Unsorted" box so the candidate can move each
   // one into the right place by hand, rather than the parser guessing
@@ -66,6 +79,7 @@ export function emptyResumeData(): ResumeData {
     education: [],
     projects: [],
     certifications: [],
+    otherSections: [],
     unsorted: [],
   };
 }

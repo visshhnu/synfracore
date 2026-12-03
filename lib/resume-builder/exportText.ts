@@ -49,6 +49,9 @@ export function resumeToText(data: ResumeData): string {
     parts.push(section("Education", body));
   }
   if (data.certifications.length) parts.push(section("Certifications", data.certifications.join(", ")));
+  for (const other of data.otherSections) {
+    if (other.items.length) parts.push(section(other.heading, other.items.join(", ")));
+  }
 
   return [...lines, ...parts].join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }
@@ -71,6 +74,7 @@ export function resumeToJson(data: ResumeData): string {
     education: data.education,
     projects: data.projects,
     certifications: data.certifications,
+    otherSections: data.otherSections,
   };
   return JSON.stringify(exportable, null, 2);
 }

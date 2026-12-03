@@ -291,6 +291,177 @@ function makeFile(relPath, mimeType) {
   check("upload-oversized-rejected", result.kind === "error" && result.message.includes("5 MB"), `expected a 5 MB size rejection, got ${JSON.stringify(result)}`);
 }
 
+// ───────────────────────── Table-based .docx bug fix (real-resume report, reproduced fictionally) ─────────────────────────
+// scripts/fixtures/resume-builder/table-resume.docx is a FICTIONAL
+// replica of the structure that broke parsing on a real resume: tables
+// for the header/skills/education blocks, a 2-column header row (job
+// title in one cell, date range in the next), emoji icons, checkmark (✓)
+// bullets typed as plain characters, and Currently Upskilling/
+// Certifications/Languages/Declaration placed after Experience. Before
+// the fix in this same commit, running this fixture through the pipeline
+// reproduced every reported symptom exactly: every bullet duplicated as
+// "X — X", the job title duplicated the same way, dates garbled into
+// three joined tokens ("Present — Present — Nov 2023"), the location/
+// headline-title/one certification/Languages content lost, Currently
+// Upskilling and Certifications swallowed as bullets of the previous job,
+// Core Competencies merged into the summary, and skill categories
+// flattened into one comma blob.
+
+// Every non-trivial word (3+ letters, so "a"/"of"/"in" noise doesn't
+// inflate false failures) from `source` must appear somewhere in
+// `haystack` — the general "nothing silently disappeared" check this task
+// asks for, applied below to both the upload path and the plain-paste
+// path. The Declaration sentence is deliberately excluded by the caller
+// (passed as `excludeWords`), since dropping it is an intentional,
+// surfaced choice (see `declarationDropped`), not data loss.
+function wordsOf(text) {
+  return (text.match(/[A-Za-z]{3,}/g) ?? []).map((w) => w.toLowerCase());
+}
+
+function checkNoWordsLost(label, source, haystack, excludeWords = new Set()) {
+  const haystackWords = new Set(wordsOf(haystack));
+  const missing = [...new Set(wordsOf(source))].filter((w) => !excludeWords.has(w) && !haystackWords.has(w));
+  check(`${label}-no-words-lost`, missing.length === 0, `word(s) present in the source text but missing from the parsed output + Unsorted: ${JSON.stringify(missing)}`);
+}
+
+// No experience/project entry's role should ever equal its own company —
+// the exact shape of the duplicate-title bug ("Senior MIS Executive —
+// Senior MIS Executive"), and the same duplication showing up as a
+// bullet-turned-into-an-entry ("✓ Automated weekly reporting..." — "✓
+// Automated weekly reporting...").
+function checkNoDuplicateHeaders(label, entries) {
+  for (const e of entries) {
+    const role = e.role ?? e.name ?? "";
+    const other = e.company ?? e.stack ?? "";
+    check(`${label}-no-duplicate-header-${e.id}`, !(role && other && role === other), `entry "${e.id}" has role/company (or name/stack) both equal to "${role}" — the duplicate-title bug`);
+  }
+  // No two consecutive identical bullets within the same entry either.
+  for (const e of entries) {
+    for (let i = 1; i < e.bullets.length; i++) {
+      check(`${label}-no-duplicate-bullet-${e.id}-${i}`, e.bullets[i] !== e.bullets[i - 1], `entry "${e.id}" has the same bullet text twice in a row: "${e.bullets[i]}"`);
+    }
+  }
+}
+
+// A real date range ("Nov 2023 – Present") carries exactly one internal
+// dash — three-dash garbling ("Present — Present — Nov 2023") is the
+// literal symptom reported, so a duration string splitting into more than
+// 2 pieces on a dash is itself the bug, regardless of what the pieces say.
+function checkDateOrder(label, entries) {
+  for (const e of entries) {
+    if (!e.duration) continue;
+    const pieces = e.duration.split(/\s*[-–—]\s*/).filter(Boolean);
+    check(`${label}-date-order-${e.id}`, pieces.length <= 2, `duration "${e.duration}" split into ${pieces.length} pieces, expected at most 2 (start, end): ${JSON.stringify(pieces)}`);
+  }
+}
+
+{
+  const tableDocxFile = makeFile("table-resume.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  const uploadResult = await parseUploadedResume(tableDocxFile);
+  check("table-docx-kind", uploadResult.kind === "text", `expected kind "text", got ${JSON.stringify(uploadResult)}`);
+
+  const { data, declarationDropped } = parsePaste(uploadResult.text ?? "");
+
+  check("table-docx-name", data.fullName === "Fictional MIS Candidate", `got fullName "${data.fullName}"`);
+  check("table-docx-title", data.title === "Senior MIS Executive", `got title "${data.title}" — the headline title must not be lost`);
+  check("table-docx-location", data.location === "Pune, India", `got location "${data.location}" — must not be lost`);
+  check("table-docx-email", data.email === "fictional.mis@example.com", `got email "${data.email}"`);
+  check("table-docx-core-competencies-not-in-summary", data.summary === "", `Core Competencies content leaked into summary: "${data.summary}"`);
+  check("table-docx-skills-labelled", data.skills.includes("Technical: Excel, SQL, Power BI"), `expected a labelled skills line to survive intact, got ${JSON.stringify(data.skills)}`);
+  check("table-docx-experience-count", data.experience.length === 2, `expected 2 experience entries (not bullets/sections misparsed as entries), got ${data.experience.length}: ${JSON.stringify(data.experience.map((e) => e.role))}`);
+  check("table-docx-bullets-not-lost", data.experience[0]?.bullets.length === 2 && data.experience[1]?.bullets.length === 2, `expected 2 bullets per job, got ${JSON.stringify(data.experience.map((e) => e.bullets.length))}`);
+  check("table-docx-duration-0", data.experience[0]?.duration === "Nov 2023 – Present", `got duration "${data.experience[0]?.duration}"`);
+  check("table-docx-duration-1", data.experience[1]?.duration === "Apr 2021 – Sep 2023", `got duration "${data.experience[1]?.duration}"`);
+  check("table-docx-currently-upskilling-not-swallowed", data.otherSections.some((s) => s.heading === "Currently Upskilling" && s.items.includes("Advanced Excel certification in progress")), `Currently Upskilling section missing/wrong: ${JSON.stringify(data.otherSections)}`);
+  check("table-docx-languages-not-lost", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("English") && s.items.includes("Hindi")), `Languages section missing/wrong: ${JSON.stringify(data.otherSections)}`);
+  check("table-docx-certifications-not-swallowed", data.certifications.includes("Tally Prime Certified"), `certification line missing, got ${JSON.stringify(data.certifications)}`);
+  check("table-docx-education-not-squashed", data.education[0]?.degree === "B.Com" && data.education[0]?.institution === "A regional commerce college" && data.education[0]?.year === "2019", `education fields squashed: ${JSON.stringify(data.education)}`);
+  check("table-docx-declaration-dropped", declarationDropped === true, "expected declarationDropped to be true for a resume with a Declaration section");
+  check("table-docx-declaration-text-absent", !resumeToText(data).toLowerCase().includes("hereby declare"), "the dropped Declaration sentence must not appear anywhere in the exported text");
+
+  checkNoDuplicateHeaders("table-docx", data.experience);
+  checkDateOrder("table-docx", data.experience);
+
+  const source = "Fictional MIS Candidate Senior MIS Executive Pune India fictional mis example com Technical Excel SQL Power BI Soft Skills Communication Leadership Teamwork Tools Power Query Tableau Automated weekly reporting using Power Query cutting prep time Reconciled vendor data monthly across two systems Maintained Excel based MIS dashboards for the sales team Supported month end closing with reconciliation reports Advanced Excel certification in progress Tally Prime Certified Com regional commerce college English Hindi";
+  checkNoWordsLost("table-docx", source, resumeToText(data) + " " + data.unsorted.join(" "));
+}
+
+// ───────────────────────── Same bug class, exercised through the plain-paste path ─────────────────────────
+// A pasted equivalent of the table-walked text above (what parsePaste.ts
+// itself receives, regardless of whether it came from a paste or an
+// upload) — this is the fix applied directly to parsePaste.ts's own
+// logic (date-range extraction, never duplicating role/company, ✓
+// bullet recognition, the new headings), independent of the docx/HTML
+// extraction layer.
+const TABLE_STYLE_PASTE = `Fictional Accountant Candidate — Mumbai, India
+Senior Accountant — fictional.accountant@example.com
+Core Competencies
+Technical: Tally, SAP, Excel
+Soft Skills: Attention to Detail, Communication
+Experience
+Senior Accountant — Jan 2022 – Present
+✓ Managed accounts payable for a 40-vendor portfolio
+✓ Reconciled bank statements monthly across three accounts
+Accountant — Jun 2019 – Dec 2021
+✓ Prepared monthly financial reporting for leadership
+✓ Supported year-end audit documentation
+Training
+✓ GST compliance workshop completed
+Certifications
+✓ Tally Certified Professional
+Education
+B.Com, A regional commerce college, 2018
+Languages
+✓ English
+✓ Marathi
+Declaration
+I hereby declare that the above information is correct to the best of my knowledge.`;
+
+{
+  const { data, declarationDropped } = parsePaste(TABLE_STYLE_PASTE);
+
+  check("paste-table-style-name", data.fullName === "Fictional Accountant Candidate", `got fullName "${data.fullName}"`);
+  check("paste-table-style-title", data.title === "Senior Accountant", `got title "${data.title}"`);
+  check("paste-table-style-location", data.location === "Mumbai, India", `got location "${data.location}"`);
+  check("paste-table-style-experience-count", data.experience.length === 2, `expected 2 experience entries, got ${data.experience.length}`);
+  check("paste-table-style-duration-0", data.experience[0]?.duration === "Jan 2022 – Present", `got duration "${data.experience[0]?.duration}"`);
+  check("paste-table-style-duration-1", data.experience[1]?.duration === "Jun 2019 – Dec 2021", `got duration "${data.experience[1]?.duration}"`);
+  check("paste-table-style-training-not-swallowed", data.otherSections.some((s) => s.heading === "Training" && s.items.includes("GST compliance workshop completed")), `Training section missing/wrong: ${JSON.stringify(data.otherSections)}`);
+  check("paste-table-style-languages", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("English") && s.items.includes("Marathi")), `Languages section missing/wrong: ${JSON.stringify(data.otherSections)}`);
+  check("paste-table-style-declaration-dropped", declarationDropped === true, "expected declarationDropped to be true");
+
+  checkNoDuplicateHeaders("paste-table-style", data.experience);
+  checkDateOrder("paste-table-style", data.experience);
+
+  const source = "Fictional Accountant Candidate Senior Accountant Mumbai India fictional accountant example com Technical Tally SAP Excel Soft Skills Attention Detail Communication Managed accounts payable for vendor portfolio Reconciled bank statements monthly across three accounts Prepared monthly financial reporting for leadership Supported year end audit documentation GST compliance workshop completed Tally Certified Professional Com regional commerce college English Marathi";
+  checkNoWordsLost("paste-table-style", source, resumeToText(data) + " " + data.unsorted.join(" "));
+}
+
+// ───────────────────────── DOCX export: only names/titles/headings bold, bullets regular ─────────────────────────
+{
+  const { buildResumeDocxBlob } = loadModule(join(ROOT, "lib/resume-builder/exportDocx.ts"), "browser");
+  const tableDocxFile = makeFile("table-resume.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  const uploadResult = await parseUploadedResume(tableDocxFile);
+  const { data } = parsePaste(uploadResult.text ?? "");
+
+  const blob = await buildResumeDocxBlob(data);
+  const arrayBuffer = await blob.arrayBuffer();
+  const mammoth = require("mammoth");
+  const { value: html } = await mammoth.convertToHtml({ buffer: Buffer.from(arrayBuffer) });
+
+  for (const bullet of data.experience.flatMap((e) => e.bullets)) {
+    const escaped = bullet.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const boldBulletRe = new RegExp(`<strong>[^<]*${escaped}`, "i");
+    check(`docx-export-bullet-not-bold-${bullet.slice(0, 20)}`, !boldBulletRe.test(html), `bullet "${bullet}" appears bold in the DOCX export`);
+    check(`docx-export-bullet-present-${bullet.slice(0, 20)}`, html.includes(bullet), `bullet "${bullet}" missing from the DOCX export`);
+  }
+  for (const e of data.experience) {
+    const head = [e.role, e.company, e.duration].filter(Boolean).join(" — ");
+    const escaped = head.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    check(`docx-export-job-title-bold-${e.id}`, new RegExp(`<strong>${escaped}`, "i").test(html), `job title/duration line "${head}" should be bold in the DOCX export`);
+  }
+}
+
 // ───────────────────────── Samples: exactly one per real job-title role, plus "Any role" ─────────────────────────
 {
   const jobRoleIds = ["devops-engineer", "sre-engineer", "platform-engineer", "cloud-architect", "ai-engineer", "full-stack-developer", "data-analyst", "data-engineer", "security-engineer", "database-engineer", "home-health-coder", "mis-executive"];

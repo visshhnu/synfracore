@@ -49,10 +49,18 @@ export async function parseUploadedResume(file: File, options: ParseUploadOption
 }
 
 async function extractDocxText(file: File): Promise<UploadParseResult> {
+  // convertToHtml, not extractRawText — mammoth's raw-text mode flattens
+  // every paragraph (including table cells) into a sequence of lines with
+  // no indication of which cells belonged to the same table row, which is
+  // exactly what fed parsePaste.ts's duplicate-title/duplicate-bullet bug
+  // for table-based resumes (see docxHtml.ts's file header for the full
+  // explanation). The HTML output keeps real <table><tr><td> structure,
+  // which docxHtml.ts's htmlToLines() walks row-by-row.
   const mammoth = await import("mammoth");
+  const { htmlToLines } = await import("./docxHtml");
   const arrayBuffer = await file.arrayBuffer();
-  const result = await mammoth.extractRawText({ arrayBuffer });
-  const text = result.value.trim();
+  const result = await mammoth.convertToHtml({ arrayBuffer });
+  const text = htmlToLines(result.value).join("\n").trim();
   if (!text) return { kind: "error", message: "Couldn't find any text in this .docx file." };
   return { kind: "text", text };
 }

@@ -114,6 +114,14 @@ export default function ResumeTemplate({ data, template }: { data: ResumeData; t
           <p style={{ margin: 0 }}>{data.certifications.join(", ")}</p>
         </Section>
       )}
+
+      {data.otherSections.map((other) => (
+        other.items.length > 0 && (
+          <Section key={other.heading} title={other.heading}>
+            <p style={{ margin: 0 }}>{other.items.join(", ")}</p>
+          </Section>
+        )
+      ))}
     </div>
   );
 }

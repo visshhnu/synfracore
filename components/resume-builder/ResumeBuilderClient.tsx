@@ -55,6 +55,7 @@ export default function ResumeBuilderClient() {
   const [template, setTemplate] = useState<TemplateId>("classic");
   const [pasteText, setPasteText] = useState("");
   const [parseSummary, setParseSummary] = useState<ParseResult["sectionCounts"] | null>(null);
+  const [declarationDropped, setDeclarationDropped] = useState(false);
   const [uploadMessage, setUploadMessage] = useState<string | null>(null);
   const [jdText, setJdText] = useState("");
   const [jdReport, setJdReport] = useState<JdMatchReport | null>(null);
@@ -95,6 +96,7 @@ export default function ResumeBuilderClient() {
       unsorted: [...prev.unsorted, ...result.data.unsorted],
     }));
     setParseSummary(result.sectionCounts);
+    setDeclarationDropped(result.declarationDropped);
   }
 
   async function handleParsePaste() {
@@ -262,6 +264,12 @@ export default function ResumeBuilderClient() {
               <p style={{ fontSize: "12px", color: "var(--text-4)", marginTop: "10px" }}>
                 Found: {parseSummary.experience} experience entr{parseSummary.experience === 1 ? "y" : "ies"}, {parseSummary.education} education entr{parseSummary.education === 1 ? "y" : "ies"}, {parseSummary.projects} project(s), {parseSummary.skills} skill(s), {parseSummary.certifications} certification(s).
                 {data.unsorted.length > 0 && ` ${data.unsorted.length} line(s) need manual sorting below.`}
+              </p>
+            )}
+            {declarationDropped && (
+              <p style={{ fontSize: "12px", color: "#3B82F6", marginTop: "8px", display: "flex", alignItems: "flex-start", gap: "6px" }}>
+                <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: "1px" }} />
+                A Declaration section was found and left out — it&rsquo;s not needed for private-sector jobs.
               </p>
             )}
           </div>
