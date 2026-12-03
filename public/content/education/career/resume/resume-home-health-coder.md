@@ -55,4 +55,4 @@ Each follows action + scope + result. Replace the bracketed details with your ow
 
 Pair this resume guide with the [Home Health Medical Coder interview question bank](/interview/home-health-coder) — the keywords above are drawn directly from questions real interviewers ask, so practicing those questions doubles as resume-keyword research.
 
-A dedicated resume builder tool for this role is planned but not yet available on SynfraCore — until then, use this guide's bullet patterns and keyword list directly.
+Build your resume directly with the [Standard Resume Builder](/resume-builder) — it has a Home Health Medical Coder starter sample, a paste importer if you already have a draft, and a keyword check against any job description you paste in.

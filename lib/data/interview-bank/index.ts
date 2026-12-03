@@ -206,7 +206,10 @@ export const interviewRoles: Record<string, InterviewRole> = {
         title: "Application & ATS screen",
         whatItTests: "Whether your resume names the right certifications (CPC/CCS/COC) and keywords (ICD-10-CM, OASIS, PDGM) an ATS and a recruiter both scan for.",
         howToPrepare: "Match the job posting's exact terms, and lead with your certification — don't bury it in a paragraph.",
-        links: [{ label: "Resume guide for this role", href: "/learn/career/resume/resume-home-health-coder" }],
+        links: [
+          { label: "Resume guide for this role", href: "/learn/career/resume/resume-home-health-coder" },
+          { label: "Resume builder", href: "/resume-builder" },
+        ],
       },
       {
         id: "recruiter-screen",
@@ -309,7 +312,10 @@ export const interviewRoles: Record<string, InterviewRole> = {
         title: "Application & ATS screen",
         whatItTests: "Whether your resume names specific tools and techniques (XLOOKUP, Power Query, window functions) an ATS and a hiring manager both scan for.",
         howToPrepare: "Name the exact Excel/SQL features you use, not just 'Excel' or 'SQL' as bare skills.",
-        links: [{ label: "Resume guide for this role", href: "/learn/career/resume/resume-mis-executive" }],
+        links: [
+          { label: "Resume guide for this role", href: "/learn/career/resume/resume-mis-executive" },
+          { label: "Resume builder", href: "/resume-builder" },
+        ],
       },
       {
         id: "recruiter-screen",
