@@ -62,7 +62,11 @@ export interface ResumeData {
   unsorted: string[];
 }
 
-export type TemplateId = "classic" | "modern";
+// Both templates share one visual style (fonts, sizes, spacing, rules) —
+// see components/resume-builder/ResumeTemplate.tsx and
+// lib/resume-builder/exportDocx.ts — and differ only in section order,
+// defined in lib/resume-builder/templateConfig.ts.
+export type TemplateId = "experienced" | "fresher";
 
 export function emptyResumeData(): ResumeData {
   return {

@@ -5,6 +5,7 @@
 // Blob/URL.createObjectURL) stay thin wrappers around logic tested here.
 
 import type { ResumeData } from "./types";
+import { groupSkills, formatSkillGroupLines } from "./skillsGrouping";
 
 function section(title: string, body: string): string {
   return body.trim() ? `${title.toUpperCase()}\n${"-".repeat(title.length)}\n${body.trim()}\n` : "";
@@ -31,7 +32,9 @@ export function resumeToText(data: ResumeData): string {
   }
 
   if (data.summary) parts.push(section("Summary", data.summary));
-  listSection("Skills", data.skills);
+  // "Category: item, item, item" lines, one per group — see
+  // skillsGrouping.ts for why this is re-grouped here at export time.
+  listSection("Skills", formatSkillGroupLines(groupSkills(data.skills)));
   if (data.experience.length) {
     const body = data.experience
       .map((e) => {
