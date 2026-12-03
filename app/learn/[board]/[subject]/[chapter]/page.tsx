@@ -6,6 +6,7 @@ import { hasContent, fetchContentEdge } from "@/lib/content";
 import SectionContent from "@/components/tech/SectionContent";
 import SectionQuiz from "@/components/quiz/SectionQuiz";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { getSeoOverride } from "@/lib/data/seoOverrides";
 
 type Props = { params: Promise<{ board: string; subject: string; chapter: string }> };
 
@@ -22,9 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const subject = getSubject(bSlug, sSlug);
   const chapter = getChapter(bSlug, sSlug, cSlug);
   if (!board || !subject || !chapter) return pageMetadata({ title: "Learn", description: "Chapter not found.", path: `/learn/${bSlug}/${sSlug}/${cSlug}` });
+
+  // Phase-B1 Part 1: see lib/data/seoOverrides.ts — exact-path override only,
+  // everything else below (keywords, path, ogImageParams) stays as today.
+  const override = getSeoOverride(`/learn/${bSlug}/${sSlug}/${cSlug}`);
+
   return pageMetadata({
-    title: `${chapter.title} — ${subject.name} | ${board.shortName}`,
-    description: `${chapter.description}. Topics: ${chapter.topics.join(", ")}. Free study material with PYQs, MCQs, and revision notes.`,
+    title: override?.title ?? `${chapter.title} — ${subject.name} | ${board.shortName}`,
+    description: override?.description ?? `${chapter.description}. Topics: ${chapter.topics.join(", ")}. Free study material with PYQs, MCQs, and revision notes.`,
     keywords: [chapter.title, subject.name, board.shortName, "CBSE", "Class 10", "JEE", "GATE", "SynfraCore"],
     path: `/learn/${bSlug}/${sSlug}/${cSlug}`,
     ogImageParams: { title: chapter.title, subtitle: `${subject.name} · ${board.shortName}` },

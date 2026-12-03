@@ -2,6 +2,7 @@ import { certifications, certificationExamTypeMap } from "@/lib/data/navigation"
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { getSeoOverride } from "@/lib/data/seoOverrides";
 import { getFirstPublicPaperByExamType } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ id: string }> };
@@ -285,9 +286,14 @@ export async function generateMetadata({ params }: Props) {
   const cert = certifications.find((c) => c.id === id);
   if (!cert) return pageMetadata({ title: "Certification", description: "Certification not found.", path: `/certifications/${id}` });
   const detail = certDetail[id];
+
+  // Phase-B1 Part 1: see lib/data/seoOverrides.ts — exact-path override only,
+  // everything else below (path) stays as today.
+  const override = getSeoOverride(`/certifications/${id}`);
+
   return pageMetadata({
-    title: `${cert.name} (${cert.code}) Study Guide`,
-    description: `Complete ${cert.name} exam guide: ${detail?.domains?.[0]?.name ?? "exam domains"}, study plan, practice questions, and tips. Pass on your first attempt.`,
+    title: override?.title ?? `${cert.name} (${cert.code}) Study Guide`,
+    description: override?.description ?? `Complete ${cert.name} exam guide: ${detail?.domains?.[0]?.name ?? "exam domains"}, study plan, practice questions, and tips. Pass on your first attempt.`,
     path: `/certifications/${id}`,
   });
 }

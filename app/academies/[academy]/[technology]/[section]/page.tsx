@@ -18,6 +18,7 @@ import ProgressTracker from "@/components/tech/ProgressTracker";
 import QuickQuiz from "@/components/tech/QuickQuiz";
 import SectionQuiz from "@/components/quiz/SectionQuiz";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { getSeoOverride } from "@/lib/data/seoOverrides";
 import { CourseJsonLd, BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo/JsonLd";
 import { parseFaqMarkdown } from "@/lib/seo/parseFaq";
 
@@ -119,9 +120,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = `${techName} ${sectionLabel}`;
 
+  // Phase-B1 Part 1: exact-path SEO override for pages whose auto-generated
+  // title/description underperforms in Search Console (ranking well, 0
+  // clicks) or no longer matches a corrected fact — see lib/data/seoOverrides.ts.
+  // Everything else (keywords, path, ogImageParams, robots below) is
+  // untouched; a page with no override is byte-identical to before.
+  const override = getSeoOverride(`/academies/${aSlug}/${tSlug}/${section}`);
+
   const meta = pageMetadata({
-    title,
-    description,
+    title: override?.title ?? title,
+    description: override?.description ?? description,
     keywords: [techName, sectionLabel, `learn ${techName}`, `${techName} tutorial`, `${techName} course`, "DevOps", "SynfraCore"],
     path: `/academies/${aSlug}/${tSlug}/${section}`,
     ogImageParams: { academy: aSlug, title: techName, section: sectionLabel },
