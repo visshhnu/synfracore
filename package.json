@@ -26,6 +26,7 @@
     "check:icd10-sitewide": "node scripts/check-icd10-codes-sitewide.mjs",
     "audit:readability": "node scripts/audit-readability.mjs",
     "check:academy-mapping": "node scripts/check-academy-mapping.mjs",
+    "report:worker-size": "node scripts/report-worker-size.mjs",
     "test:simple-block": "node scripts/test-simple-block.mjs",
     "generate:content-registry": "node scripts/generate-content-registry.mjs",
     "generate:content-dates": "node scripts/generate-content-dates.mjs",
