@@ -87,19 +87,99 @@ const TITLE_RE = /^[A-Z][\w.'-]*(\s+(?:[A-Z][\w.'-]*|of|and|the|for|in|&))*$/;
 // (the root cause of the duplicate-title/duplicate-bullet bug: see the
 // file header comment).
 const BULLET_PREFIX_RE = /^[-*•●▪➤>✓✔☑]\s*/;
+const CHECKMARK_RE = /[✓✔☑]/g;
 
-// Common pictograph/symbol ranges used as decorative resume icons
-// (📞📧🎓👤📍 etc.) — deliberately excludes U+2611/2713/2714 (☑✓✔), which
-// are handled as bullet markers above, not stripped as decoration.
-const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{2610}\u{2612}-\u{2712}\u{2715}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu;
-
-function stripEmoji(line: string): string {
-  return line.replace(EMOJI_RE, "").replace(/[ \t]{2,}/g, " ").trim();
+// Any line with more than one checkmark, or exactly one that ISN'T the
+// line's own leading bullet marker, is a table cell where ✓ was used as an
+// inline item separator rather than a bullet ("A — ✓ B — ✓ C") — split on
+// every checkmark into separate lines BEFORE anything else runs, so each
+// item becomes its own line (and, for skills, its own entry) with the ✓
+// gone. A single leading checkmark is left alone; that's a real bullet
+// line and stays intact for BULLET_PREFIX_RE to recognize later.
+function expandInlineCheckmarks(lines: string[]): string[] {
+  const out: string[] = [];
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    const marks = [...trimmed.matchAll(CHECKMARK_RE)];
+    const isSingleLeadingBullet = marks.length === 1 && BULLET_PREFIX_RE.test(trimmed);
+    if (marks.length > 0 && !isSingleLeadingBullet) {
+      const pieces = trimmed
+        .split(CHECKMARK_RE)
+        .map((p) => p.trim().replace(/^[|–—]\s*/, "").replace(/[|–—]\s*$/, "").trim())
+        .filter(Boolean);
+      out.push(...pieces);
+    } else {
+      out.push(raw);
+    }
+  }
+  return out;
 }
 
-function detectHeader(line: string): SectionId | null {
+// Extended_Pictographic covers the vast majority of real emoji/pictograph
+// icons used as resume decoration (📧📱📍🌐🎓🏆 etc.); U+2713 (✓) is the
+// one common checkmark variant it does NOT cover (✔/☑ already are), added
+// explicitly. → ➜ ⇒ are deliberately NOT part of this set — they're
+// meaningful punctuation on a resume ("export → cleaning → delivery") and
+// get converted to ", " instead of silently vanishing, which simple emoji
+// stripping would otherwise do to them along with everything else in the
+// arrow/symbol Unicode blocks.
+const EMOJI_RE = /\p{Extended_Pictographic}|[\u{2713}\u{FE0F}]/gu;
+const ARROW_TO_COMMA_RE = /\s*[→➜⇒]\s*/g;
+
+function stripEmojiChars(s: string): string {
+  return s.replace(ARROW_TO_COMMA_RE, ", ").replace(EMOJI_RE, "").replace(/[ \t]{2,}/g, " ").trim();
+}
+
+// A recognized leading bullet marker (any of BULLET_PREFIX_RE's
+// characters, checkmarks included) is protected from the general emoji
+// strip below — stripping it here, before splitBlocks ever sees the line,
+// would make a real checkmark-bulleted line indistinguishable from a
+// brand-new entry header again, undoing the fix this whole file exists
+// for. Everything else in the line still gets the full emoji/arrow
+// treatment.
+function stripEmoji(line: string): string {
+  const bulletMatch = line.match(BULLET_PREFIX_RE);
+  if (bulletMatch) {
+    return bulletMatch[0] + stripEmojiChars(line.slice(bulletMatch[0].length));
+  }
+  return stripEmojiChars(line);
+}
+
+// "I hereby declare ..." (or "I, <name>, hereby declare ...") is the
+// standard declaration sentence — recognized and dropped wherever it
+// shows up, not just under a "Declaration" heading, since on the real
+// resume that prompted this fix it had leaked into the end of the
+// Education section with no heading of its own.
+const DECLARATION_SENTENCE_RE = /^i\s*(,[^,]*,\s*)?hereby\s+declare\b/i;
+
+// A globe icon (🌐, specifically — not any decorative emoji, which would
+// also catch a "📧 contact-line") followed by a pipe/comma-separated list
+// is a languages row with no "Languages" heading of its own (common right
+// under the header table) — recognized directly, by content, rather than
+// by relying on a heading this kind of row doesn't have.
+const GLOBE_LANGUAGES_RE = /^\u{1F310}️?\s*(.+)$/u;
+
+// Accepts a heading with a trailing qualifier after "—", "-", "|" or "/"
+// ("CERTIFICATIONS — PLANNED / IN PROGRESS") by testing the exact heading
+// regex against the text before the FIRST such separator, and returns
+// whatever follows as `suffix` — content that belongs to the section, not
+// a second, unrelated line, so it's fed back in as that section's first
+// line rather than discarded.
+const HEADING_SUFFIX_RE = /^(.+?)\s*[-–—|/]\s*(.+)$/;
+
+function matchHeading(line: string, re: RegExp): { matched: boolean; label: string; suffix: string } {
+  if (re.test(line)) return { matched: true, label: line.replace(/:?\s*$/, "").trim(), suffix: "" };
+  const m = line.match(HEADING_SUFFIX_RE);
+  if (m && re.test(m[1].trim())) {
+    return { matched: true, label: m[1].trim().replace(/:?\s*$/, "").trim(), suffix: m[2].trim() };
+  }
+  return { matched: false, label: "", suffix: "" };
+}
+
+function detectHeader(line: string): { id: SectionId; suffix: string } | null {
   for (const [id, re] of Object.entries(SECTION_HEADERS) as [SectionId, RegExp][]) {
-    if (re.test(line)) return id;
+    const r = matchHeading(line, re);
+    if (r.matched) return { id, suffix: r.suffix };
   }
   return null;
 }
@@ -271,7 +351,7 @@ export interface ParseResult {
 
 export function parsePaste(raw: string): ParseResult {
   const data = emptyResumeData();
-  const lines = raw.replace(/\r\n/g, "\n").split("\n");
+  const lines = expandInlineCheckmarks(raw.replace(/\r\n/g, "\n").split("\n"));
 
   const buffers: Record<SectionId, string[]> = {
     summary: [], skills: [], experience: [], education: [], projects: [], certifications: [],
@@ -282,27 +362,56 @@ export function parsePaste(raw: string): ParseResult {
   let contactLinesSeen = false;
 
   for (const rawLine of lines) {
-    // Emoji stripped first, before any header/content classification —
+    const rawTrimmed = rawLine.trim();
+    if (!rawTrimmed) continue;
+
+    // A declaration SENTENCE is dropped wherever it appears, not just
+    // under a "Declaration" heading — on the real resume that prompted
+    // this fix, it had leaked into the end of a different section with
+    // no heading of its own announcing it.
+    if (DECLARATION_SENTENCE_RE.test(rawTrimmed)) {
+      declarationDropped = true;
+      continue;
+    }
+
+    // A globe-icon languages row ("🌐 Telugu | Hindi | English") is
+    // recognized by its own content before the globe gets stripped as
+    // decoration, and regardless of whatever section is currently
+    // active, since this row doesn't carry a "Languages" heading of its
+    // own on this kind of template.
+    const globeMatch = rawTrimmed.match(GLOBE_LANGUAGES_RE);
+    if (globeMatch) {
+      const languages = globeMatch[1].split(/\s*[|,]\s*/).map((s) => stripEmoji(s)).filter(Boolean);
+      if (languages.length > 0) {
+        if (!otherBuffers.has("Languages")) otherBuffers.set("Languages", []);
+        otherBuffers.get("Languages")!.push(...languages);
+        continue;
+      }
+    }
+
+    // Emoji stripped next, before any header/content classification —
     // otherwise a decorative-icon-prefixed heading like "🏆 Certifications"
     // never matches SECTION_HEADERS' `^` anchor and its content silently
     // falls through into whatever section came before it (the exact
     // "sections turned into bullets of the previous job" bug).
-    const trimmed = stripEmoji(rawLine);
+    const trimmed = stripEmoji(rawTrimmed);
     if (!trimmed) continue;
 
     const header = detectHeader(trimmed);
     if (header) {
-      activeSection = header;
+      activeSection = header.id;
+      if (header.suffix) buffers[header.id].push(header.suffix);
       continue;
     }
-    const otherMatch = trimmed.match(OTHER_SECTION_HEADER_RE);
-    if (otherMatch) {
-      const label = trimmed.replace(/:?\s*$/, "");
-      if (!otherBuffers.has(label)) otherBuffers.set(label, []);
-      activeSection = { other: label };
+    const otherMatch = matchHeading(trimmed, OTHER_SECTION_HEADER_RE);
+    if (otherMatch.matched) {
+      if (!otherBuffers.has(otherMatch.label)) otherBuffers.set(otherMatch.label, []);
+      activeSection = { other: otherMatch.label };
+      if (otherMatch.suffix) otherBuffers.get(otherMatch.label)!.push(otherMatch.suffix);
       continue;
     }
-    if (DECLARATION_HEADER_RE.test(trimmed)) {
+    const declMatch = matchHeading(trimmed, DECLARATION_HEADER_RE);
+    if (declMatch.matched) {
       activeSection = "declaration";
       declarationDropped = true;
       continue;

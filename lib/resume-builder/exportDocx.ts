@@ -56,9 +56,13 @@ export async function buildResumeDocxBlob(data: ResumeData): Promise<Blob> {
     children.push(bodyLine(data.summary));
   }
 
+  // One bulletLine() per item — never one bodyLine() with the whole list
+  // comma-joined — for Skills, Certifications, and the other-sections
+  // list below, same reasoning as exportText.ts's listSection(): a
+  // categorized "Label: items" line is itself one item, not a sentence.
   if (data.skills.length) {
     children.push(heading("Skills"));
-    children.push(bodyLine(data.skills.join(", ")));
+    for (const s of data.skills) children.push(bulletLine(s));
   }
 
   if (data.experience.length) {
@@ -90,13 +94,13 @@ export async function buildResumeDocxBlob(data: ResumeData): Promise<Blob> {
 
   if (data.certifications.length) {
     children.push(heading("Certifications"));
-    children.push(bodyLine(data.certifications.join(", ")));
+    for (const c of data.certifications) children.push(bulletLine(c));
   }
 
   for (const other of data.otherSections) {
     if (other.items.length === 0) continue;
     children.push(heading(other.heading));
-    children.push(bodyLine(other.items.join(", ")));
+    for (const item of other.items) children.push(bulletLine(item));
   }
 
   const doc = new Document({ sections: [{ children }] });

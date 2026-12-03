@@ -20,8 +20,18 @@ export function resumeToText(data: ResumeData): string {
   if (header || contact) lines.push("");
 
   const parts: string[] = [];
+
+  // Skills, Upskilling/Training/Languages, and Certifications are each a
+  // list of discrete items, not prose — one per line, never comma-joined
+  // into a single paragraph (that's what flattened "Technical: Excel,
+  // SQL" and "Soft Skills: Communication" into one undifferentiated blob
+  // on the real resume that prompted this).
+  function listSection(title: string, items: string[]): void {
+    if (items.length) parts.push(section(title, items.join("\n")));
+  }
+
   if (data.summary) parts.push(section("Summary", data.summary));
-  if (data.skills.length) parts.push(section("Skills", data.skills.join(", ")));
+  listSection("Skills", data.skills);
   if (data.experience.length) {
     const body = data.experience
       .map((e) => {
@@ -48,10 +58,8 @@ export function resumeToText(data: ResumeData): string {
       .join("\n");
     parts.push(section("Education", body));
   }
-  if (data.certifications.length) parts.push(section("Certifications", data.certifications.join(", ")));
-  for (const other of data.otherSections) {
-    if (other.items.length) parts.push(section(other.heading, other.items.join(", ")));
-  }
+  listSection("Certifications", data.certifications);
+  for (const other of data.otherSections) listSection(other.heading, other.items);
 
   return [...lines, ...parts].join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }

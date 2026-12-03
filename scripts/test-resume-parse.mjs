@@ -379,10 +379,36 @@ function checkDateOrder(label, entries) {
   check("table-docx-declaration-dropped", declarationDropped === true, "expected declarationDropped to be true for a resume with a Declaration section");
   check("table-docx-declaration-text-absent", !resumeToText(data).toLowerCase().includes("hereby declare"), "the dropped Declaration sentence must not appear anywhere in the exported text");
 
+  // Round-2 fix item 1: arrows become ", ", never get stripped like
+  // decorative emoji.
+  check("table-docx-arrow-to-comma", data.experience[0]?.bullets[0] === "Streamlined the process: export, cleaning, delivery", `got bullet "${data.experience[0]?.bullets[0]}"`);
+
+  // Round-2 fix item 2: "Workflow — ✓ Excel — ✓ SQL — ✓ Power BI" splits
+  // into 4 separate skill entries with every ✓ removed, not one entry
+  // shaped like "A — ✓ B — ✓ C".
+  check("table-docx-skills-checkmark-split", ["Workflow", "Excel", "SQL", "Power BI"].every((s) => data.skills.includes(s)), `expected Workflow/Excel/SQL/Power BI as separate skills, got ${JSON.stringify(data.skills)}`);
+  check("table-docx-skills-no-leftover-checkmark", !data.skills.some((s) => /[✓✔☑]/.test(s)), `a skill entry still contains a checkmark character: ${JSON.stringify(data.skills)}`);
+
+  // Round-2 fix item 4: "Certifications — Planned / In Progress" still
+  // maps to Certifications, with the suffix kept as its first line.
+  check("table-docx-heading-suffix-kept", data.certifications.includes("Planned / In Progress"), `expected the heading's suffix text to survive as a certification line, got ${JSON.stringify(data.certifications)}`);
+
+  // Round-2 fix item 5: a declaration sentence with no heading of its
+  // own, leaked right after the Education table, must still be dropped
+  // rather than squashed into that education entry's details.
+  check("table-docx-education-details-clean", data.education[0]?.details === "", `expected empty education details, the leaked declaration sentence must not land there: "${data.education[0]?.details}"`);
+  check("table-docx-leaked-declaration-text-absent", !resumeToText(data).toLowerCase().includes("academic details mentioned above"), "the leaked (headerless) Declaration sentence must not appear anywhere in the exported text");
+
+  // Round-2 fix item 6: a globe-icon row with no "Languages" heading of
+  // its own still lands in the Languages otherSection, merged with the
+  // heading-based entries, never in Unsorted.
+  check("table-docx-globe-languages", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("Telugu") && s.items.includes("Marathi")), `globe-icon languages missing, got ${JSON.stringify(data.otherSections)}`);
+  check("table-docx-globe-languages-not-unsorted", !data.unsorted.some((u) => u.includes("Telugu") || u.includes("Marathi")), `globe-icon languages leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+
   checkNoDuplicateHeaders("table-docx", data.experience);
   checkDateOrder("table-docx", data.experience);
 
-  const source = "Fictional MIS Candidate Senior MIS Executive Pune India fictional mis example com Technical Excel SQL Power BI Soft Skills Communication Leadership Teamwork Tools Power Query Tableau Automated weekly reporting using Power Query cutting prep time Reconciled vendor data monthly across two systems Maintained Excel based MIS dashboards for the sales team Supported month end closing with reconciliation reports Advanced Excel certification in progress Tally Prime Certified Com regional commerce college English Hindi";
+  const source = "Fictional MIS Candidate Senior MIS Executive Pune India fictional mis example com Telugu Marathi Technical Excel SQL Power BI Soft Skills Communication Leadership Teamwork Tools Power Query Tableau Workflow Streamlined the process export cleaning delivery Reconciled vendor data monthly across two systems Maintained Excel based MIS dashboards for the sales team Supported month end closing with reconciliation reports Advanced Excel certification in progress Planned Progress Tally Prime Certified Com regional commerce college English Hindi";
   checkNoWordsLost("table-docx", source, resumeToText(data) + " " + data.unsorted.join(" "));
 }
 
@@ -395,22 +421,25 @@ function checkDateOrder(label, entries) {
 // extraction layer.
 const TABLE_STYLE_PASTE = `Fictional Accountant Candidate — Mumbai, India
 Senior Accountant — fictional.accountant@example.com
+🌐 Kannada | Tamil
 Core Competencies
 Technical: Tally, SAP, Excel
 Soft Skills: Attention to Detail, Communication
+Workflow — ✓ Invoicing — ✓ Reconciliation
 Experience
 Senior Accountant — Jan 2022 – Present
-✓ Managed accounts payable for a 40-vendor portfolio
+✓ Automated the close: collection → review → filing
 ✓ Reconciled bank statements monthly across three accounts
 Accountant — Jun 2019 – Dec 2021
 ✓ Prepared monthly financial reporting for leadership
 ✓ Supported year-end audit documentation
 Training
 ✓ GST compliance workshop completed
-Certifications
+Certifications — Renewed Annually
 ✓ Tally Certified Professional
 Education
 B.Com, A regional commerce college, 2018
+I hereby declare that the education details above are accurate.
 Languages
 ✓ English
 ✓ Marathi
@@ -430,10 +459,19 @@ I hereby declare that the above information is correct to the best of my knowled
   check("paste-table-style-languages", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("English") && s.items.includes("Marathi")), `Languages section missing/wrong: ${JSON.stringify(data.otherSections)}`);
   check("paste-table-style-declaration-dropped", declarationDropped === true, "expected declarationDropped to be true");
 
+  check("paste-table-style-arrow-to-comma", data.experience[0]?.bullets[0] === "Automated the close: collection, review, filing", `got bullet "${data.experience[0]?.bullets[0]}"`);
+  check("paste-table-style-skills-checkmark-split", ["Workflow", "Invoicing", "Reconciliation"].every((s) => data.skills.includes(s)), `expected Workflow/Invoicing/Reconciliation as separate skills, got ${JSON.stringify(data.skills)}`);
+  check("paste-table-style-skills-no-leftover-checkmark", !data.skills.some((s) => /[✓✔☑]/.test(s)), `a skill entry still contains a checkmark character: ${JSON.stringify(data.skills)}`);
+  check("paste-table-style-heading-suffix-kept", data.certifications.includes("Renewed Annually"), `expected the heading's suffix text to survive as a certification line, got ${JSON.stringify(data.certifications)}`);
+  check("paste-table-style-education-details-clean", data.education[0]?.details === "", `expected empty education details, the leaked declaration sentence must not land there: "${data.education[0]?.details}"`);
+  check("paste-table-style-leaked-declaration-text-absent", !resumeToText(data).toLowerCase().includes("education details above"), "the leaked (headerless) Declaration sentence must not appear anywhere in the exported text");
+  check("paste-table-style-globe-languages", data.otherSections.some((s) => s.heading === "Languages" && s.items.includes("Kannada") && s.items.includes("Tamil")), `globe-icon languages missing, got ${JSON.stringify(data.otherSections)}`);
+  check("paste-table-style-globe-languages-not-unsorted", !data.unsorted.some((u) => u.includes("Kannada") || u.includes("Tamil")), `globe-icon languages leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+
   checkNoDuplicateHeaders("paste-table-style", data.experience);
   checkDateOrder("paste-table-style", data.experience);
 
-  const source = "Fictional Accountant Candidate Senior Accountant Mumbai India fictional accountant example com Technical Tally SAP Excel Soft Skills Attention Detail Communication Managed accounts payable for vendor portfolio Reconciled bank statements monthly across three accounts Prepared monthly financial reporting for leadership Supported year end audit documentation GST compliance workshop completed Tally Certified Professional Com regional commerce college English Marathi";
+  const source = "Fictional Accountant Candidate Senior Accountant Mumbai India fictional accountant example com Kannada Tamil Technical Tally SAP Excel Soft Skills Attention Detail Communication Workflow Invoicing Reconciliation Automated the close collection review filing Reconciled bank statements monthly across three accounts Prepared monthly financial reporting for leadership Supported year end audit documentation GST compliance workshop completed Renewed Annually Tally Certified Professional Com regional commerce college English Marathi";
   checkNoWordsLost("paste-table-style", source, resumeToText(data) + " " + data.unsorted.join(" "));
 }
 
@@ -460,6 +498,17 @@ I hereby declare that the above information is correct to the best of my knowled
     const escaped = head.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     check(`docx-export-job-title-bold-${e.id}`, new RegExp(`<strong>${escaped}`, "i").test(html), `job title/duration line "${head}" should be bold in the DOCX export`);
   }
+
+  // Round-2 fix item 3: Skills/Upskilling/Certifications render one list
+  // item per entry, never comma-joined into a single paragraph — each
+  // entry gets mammoth's own `<li>` wrapper (bulletLine → list, same as
+  // a job bullet) when round-tripped back through convertToHtml, and the
+  // comma-joined paragraph shape this replaces never appears.
+  for (const skill of data.skills) {
+    const escaped = skill.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    check(`docx-export-skill-is-list-item-${skill.slice(0, 20)}`, new RegExp(`<li>[^<]*${escaped}[^<]*</li>`, "i").test(html), `skill "${skill}" is not rendered as its own list item in the DOCX export`);
+  }
+  check("docx-export-skills-not-comma-joined", !html.includes(data.skills.join(", ")), "skills must never appear comma-joined into one paragraph in the DOCX export");
 }
 
 // ───────────────────────── Samples: exactly one per real job-title role, plus "Any role" ─────────────────────────

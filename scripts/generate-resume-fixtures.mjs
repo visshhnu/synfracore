@@ -153,6 +153,13 @@ async function writeTableResumeDocx() {
       oneColumnTableRow("Technical: Excel, SQL, Power BI"),
       oneColumnTableRow("Soft Skills: Communication, Leadership, Teamwork"),
       oneColumnTableRow("Tools: Power Query, Tableau"),
+      // A 2-cell row whose second cell packs several "✓ item" chunks
+      // together (round-2 fix item 2) — once row-joined with " — ", this
+      // becomes "Workflow — ✓ Excel — ✓ SQL — ✓ Power BI", which must
+      // split into 3 separate skill entries ("Excel", "SQL", "Power BI")
+      // with every ✓ removed, plus "Workflow" as its own entry — never
+      // one blob.
+      new TableRow({ children: [cell("Workflow", 30), cell("✓ Excel — ✓ SQL — ✓ Power BI", 70)] }),
     ],
   });
 
@@ -175,13 +182,19 @@ async function writeTableResumeDocx() {
       {
         children: [
           headerTable,
+          // Round-2 fix item 6: a globe-icon languages row with no
+          // "Languages" heading of its own — must map directly to the
+          // Languages otherSection, never fall into Unsorted.
+          new Paragraph({ text: "🌐 Telugu | Marathi" }),
           new Paragraph({ text: "" }),
           new Paragraph({ children: [new TextRun({ text: "Core Competencies", bold: true })] }),
           skillsTable,
           new Paragraph({ text: "" }),
           new Paragraph({ children: [new TextRun({ text: "Experience", bold: true })] }),
           jobHeaderRow1,
-          new Paragraph({ text: "✓ Automated weekly reporting using Power Query, cutting prep time by 80%" }),
+          // Round-2 fix item 1: arrows inside a bullet must become ", ",
+          // never get stripped as if they were decorative emoji.
+          new Paragraph({ text: "✓ Streamlined the process: export → cleaning → delivery" }),
           new Paragraph({ text: "✓ Reconciled vendor data monthly across two systems" }),
           new Paragraph({ text: "" }),
           jobHeaderRow2,
@@ -190,10 +203,18 @@ async function writeTableResumeDocx() {
           new Paragraph({ text: "" }),
           new Paragraph({ children: [new TextRun({ text: "Currently Upskilling", bold: true })] }),
           new Paragraph({ text: "✓ Advanced Excel certification in progress" }),
-          new Paragraph({ children: [new TextRun({ text: "Certifications", bold: true })] }),
+          // Round-2 fix item 4: a heading with a trailing qualifier after
+          // "—" must still match Certifications, with the qualifier kept
+          // as that section's first line rather than discarded.
+          new Paragraph({ children: [new TextRun({ text: "Certifications — Planned / In Progress", bold: true })] }),
           new Paragraph({ text: "✓ Tally Prime Certified" }),
           new Paragraph({ children: [new TextRun({ text: "Education", bold: true })] }),
           educationTable,
+          // Round-2 fix item 5: a declaration SENTENCE with no
+          // "Declaration" heading of its own, leaked into the section
+          // right after Education — must still be recognized and
+          // dropped, not squashed into the education entry's details.
+          new Paragraph({ text: "I hereby declare that all academic details mentioned above are accurate." }),
           new Paragraph({ children: [new TextRun({ text: "Languages", bold: true })] }),
           new Paragraph({ text: "✓ English" }),
           new Paragraph({ text: "✓ Hindi" }),

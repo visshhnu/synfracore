@@ -29,6 +29,19 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+// Skills, Certifications, and the other-sections list below are each
+// discrete items, not prose — rendered one per line, never joined with
+// commas into a single paragraph (that's what flattened "Technical:
+// Excel, SQL" and "Soft Skills: Communication" into one undifferentiated
+// blob on the real resume that prompted this).
+function ItemList({ items }: { items: string[] }) {
+  return (
+    <ul style={{ margin: 0, paddingLeft: "18px" }}>
+      {items.map((item, i) => <li key={i}>{item}</li>)}
+    </ul>
+  );
+}
+
 export default function ResumeTemplate({ data, template }: { data: ResumeData; template: TemplateId }) {
   const rootStyle: CSSProperties = {
     fontFamily: FONT_STACKS[template],
@@ -61,7 +74,7 @@ export default function ResumeTemplate({ data, template }: { data: ResumeData; t
 
       {data.skills.length > 0 && (
         <Section title="Skills">
-          <p style={{ margin: 0 }}>{data.skills.join(", ")}</p>
+          <ItemList items={data.skills} />
         </Section>
       )}
 
@@ -111,14 +124,14 @@ export default function ResumeTemplate({ data, template }: { data: ResumeData; t
 
       {data.certifications.length > 0 && (
         <Section title="Certifications">
-          <p style={{ margin: 0 }}>{data.certifications.join(", ")}</p>
+          <ItemList items={data.certifications} />
         </Section>
       )}
 
       {data.otherSections.map((other) => (
         other.items.length > 0 && (
           <Section key={other.heading} title={other.heading}>
-            <p style={{ margin: 0 }}>{other.items.join(", ")}</p>
+            <ItemList items={other.items} />
           </Section>
         )
       ))}
