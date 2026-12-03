@@ -41,6 +41,8 @@ R: "We delivered on time. The integration handled 500 requests/second with zero 
 
 **Try it in 2 minutes:** Pick any real group project you've done. In one sentence each, write your Situation, Task, Action, and Result.
 
+**Answer:** There's no single right answer here — check your four sentences against the worked example above: a brief Situation, a clear Task, an Action written with "I" (not "we"), and a Result that's quantified if at all possible.
+
 **Common mistake + fix:** Spending most of the answer on the Situation and rushing the Result. Fix: keep Situation to 1-2 sentences — the Action and Result are what the interviewer actually wants to hear.
 
 **Memory line:** Set the scene fast, spend your time on what you did and what happened.

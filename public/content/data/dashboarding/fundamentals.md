@@ -29,6 +29,8 @@ A dashboard built by exploring available data first ("we have this data, let's v
 
 **Try it in 2 minutes:** Someone asks for "a sales dashboard." Before opening any BI tool, what's the very first question you should ask them back?
 
+**Answer:** "Who is the user, specifically?" — a named role, not just "the team." That's the first of the four questions that determine everything downstream.
+
 **Memory line:** Data-first builds clutter. Question-first builds focus.
 :::
 
@@ -56,6 +58,8 @@ Building a strategic-type dashboard (few headline KPIs, daily refresh) for an op
 | Strategic | C-suite, leadership | Daily/weekly |
 
 **Try it in 2 minutes:** A floor manager needs to react to problems within the hour, but gets a dashboard that refreshes once a day with just 3 headline numbers. What type of mismatch is this?
+
+**Answer:** A strategic-type dashboard (few headline KPIs, daily refresh) built for an operational audience that actually needs real-time, granular, day-to-day visibility.
 
 **Memory line:** Match the refresh speed and detail level to how the audience actually uses it, not to what's easiest to build.
 :::
@@ -90,6 +94,8 @@ Eye-tracking research on how people scan a screen shows a consistent pattern —
 | Bottom-right | Easiest to miss on a quick glance |
 
 **Try it in 2 minutes:** A dashboard's single most important number is placed in the bottom-right corner. On a quick glance, is a viewer more or less likely to see it than if it were top-left?
+
+**Answer:** Less likely. People scan top-left first, then across, then down, so a number in the bottom-right is the one most often missed on a quick glance.
 
 **Memory line:** Top-left gets seen first — put your hero metric there.
 :::

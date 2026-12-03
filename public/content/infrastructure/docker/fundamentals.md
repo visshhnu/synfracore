@@ -2,7 +2,7 @@
 
 ## Installation
 
-\`\`\`bash
+```bash
 # Ubuntu - official method
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
@@ -12,11 +12,11 @@ newgrp docker   # Apply group without logout
 # Verify
 docker --version
 docker run hello-world
-\`\`\`
+```
 
 ## Essential Commands
 
-\`\`\`bash
+```bash
 # Images
 docker pull nginx              # Pull from Docker Hub
 docker pull nginx:1.25         # Specific version
@@ -52,11 +52,11 @@ docker exec mynginx nginx -t   # Run command in container
 docker inspect mynginx         # Full container details (JSON)
 docker stats                   # Live resource usage
 docker top mynginx             # Processes in container
-\`\`\`
+```
 
 ## Writing Dockerfiles
 
-\`\`\`dockerfile
+```dockerfile
 # Example: Node.js application
 
 # Base image - always use specific versions in production
@@ -88,9 +88,9 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 
 # Command to run
 CMD ["node", "server.js"]
-\`\`\`
+```
 
-\`\`\`bash
+```bash
 # Build the image
 docker build -t myapp:1.0 .
 docker build -t myapp:latest -f Dockerfile.prod .
@@ -98,11 +98,11 @@ docker build -t myapp:latest -f Dockerfile.prod .
 # Tag and push
 docker tag myapp:1.0 myregistry.io/myapp:1.0
 docker push myregistry.io/myapp:1.0
-\`\`\`
+```
 
 ## Docker Volumes
 
-\`\`\`bash
+```bash
 # Named volumes (managed by Docker, best for databases)
 docker volume create dbdata
 docker run -d -v dbdata:/var/lib/mysql mysql:8
@@ -119,11 +119,11 @@ docker volume ls
 docker volume inspect dbdata
 docker volume rm dbdata
 docker volume prune         # Remove unused volumes
-\`\`\`
+```
 
 ## Docker Networks
 
-\`\`\`bash
+```bash
 # Network types
 # bridge  - default, containers communicate via IP
 # host    - container uses host network (no isolation)
@@ -144,4 +144,4 @@ docker network ls
 docker network inspect mynet
 docker network connect mynet existing-container
 docker network disconnect mynet existing-container
-\`\`\`
+```

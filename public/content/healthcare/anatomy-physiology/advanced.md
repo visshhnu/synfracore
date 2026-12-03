@@ -20,9 +20,9 @@ relationship, not two independently coded conditions.
 Here's the coding consequence of not understanding this pathway. A coder who codes "Type 2 diabetes" and "chronic kidney disease" as two separate codes, when documentation supports diabetes as the cause, has failed to capture the correct combination code. That also potentially affects reimbursement accuracy, since combination codes often carry different clinical/severity weight than the sum of two separate, seemingly-unrelated diagnoses would suggest.
 
 :::simple
-**One-line idea:** When one condition physically causes another, ICD-10-CM wants one combination code, not two separate ones.
+**One-line idea:** ICD-10-CM assumes diabetes and its listed complications are linked just from the word "with" — the coder doesn't need separate proof of cause.
 
-**Everyday comparison:** Like a single insurance claim for "accident-related hospital stay" instead of filing the car accident and the hospital bill as two unrelated claims.
+**Everyday comparison:** Like a standard warranty clause that assumes a cracked screen is covered unless the shop specifically notes it was from an unrelated drop — the link is presumed by default, not something that has to be separately proven each time.
 
 **The parts:**
 
@@ -32,16 +32,18 @@ Here's the coding consequence of not understanding this pathway. A coder who cod
 | Kidney filtering units | Diabetic nephropathy → CKD |
 | Peripheral nerves | Diabetic neuropathy |
 
-**Try it in 2 minutes:** A chart says "Type 2 diabetes" and, separately, "chronic kidney disease," and documentation says the diabetes caused it. Should a coder use two separate codes, or one combination code?
+**Try it in 2 minutes:** A chart says "Type 2 diabetes with chronic kidney disease," and doesn't say anything about the two being unrelated. Should a coder use two separate codes, or one combination code — and what else does the code E11.22 still need alongside it?
 
-**Common mistake + fix:** Coding the two conditions separately because they're written as two lines in the chart. Fix: if the documentation supports a causal link, use the single combination code (e.g., E11.22) — that's what the causal relationship, not the chart's line breaks, determines.
+**Answer:** One combination code: E11.22. ICD-10-CM's "with" convention (Guideline I.A.15) presumes diabetes and CKD are causally linked whenever documentation uses a linking term like "with," unless the provider specifically documents they're unrelated — the coder doesn't need separate proof of causation. E11.22 still needs an additional code for the documented CKD stage (N18.1-N18.6) — the combination code alone doesn't capture the stage.
 
-**Memory line:** One cause, one effect, one combination code.
+**Common mistake + fix:** Coding the two conditions separately, waiting for the chart to spell out "caused by." Fix: the "with" convention means the link is assumed by default — only code them separately if the provider documents they're unrelated.
+
+**Memory line:** "With" means linked by default — code E11.22 plus the CKD stage, not two separate diagnoses.
 :::
 
 ## CKD staging: physiology (GFR) directly determining code selection
 
-Chronic Kidney Disease is staged 1 through 5 based on Glomerular Filtration Rate (GFR) — a direct physiological measurement of how well the kidneys are actually filtering blood — and each stage maps to a distinct, specific ICD-10-CM code:
+Chronic Kidney Disease is staged 1 through 5 based on Glomerular Filtration Rate (GFR) — a direct physiological measurement of how well the kidneys are actually filtering blood — and each stage maps to a distinct, specific ICD-10-CM code. This is how clinicians determine the stage (background for a coder to understand documentation, not a calculation a coder performs independently):
 
 ```
 Stage 1: GFR ≥ 90  (kidney damage present, but normal/high filtration)
@@ -50,26 +52,28 @@ Stage 3: GFR 30-59 (moderate reduction — split into 3a and 3b)
 Stage 4: GFR 15-29 (severe reduction)
 Stage 5: GFR < 15  (kidney failure — often requiring dialysis)
 ```
-A coder cannot correctly stage CKD from a diagnosis statement alone ("chronic kidney disease") without either the documented GFR value or the physician's own documented stage. This is a case where physiology knowledge matters directly: understanding that GFR is the actual measurement driving stage, not a symptom or a general severity impression, is what lets a coder recognize when documentation is genuinely insufficient for accurate staging. In that situation a physician query is required. Defaulting to an "unspecified stage" code instead under-reflects the patient's actual documented condition, if the GFR value was present in the chart but not explicitly connected to a stage by the coder.
+A coder cannot correctly stage CKD from a diagnosis statement alone ("chronic kidney disease") without the physician's own documented stage — clinical staging is a provider determination, not a value the coder calculates from a GFR number directly. This is a case where physiology knowledge matters, but in a specific, bounded way: understanding that GFR is the measurement driving stage is what lets a coder recognize when documentation is genuinely insufficient for accurate staging — not what lets a coder assign the stage themselves. If the chart has a GFR value but no documented stage, the correct action is a physician query, the same boundary this page's final section describes. Defaulting to an "unspecified stage" code without first querying also under-reflects the patient's actual documented condition.
 
 :::simple
-**One-line idea:** CKD's stage isn't a guess — it comes directly from one lab number, GFR.
+**One-line idea:** CKD's stage comes from the provider's documentation, not from a coder reading the GFR lab value and calculating it themselves.
 
-**Everyday comparison:** Like a fuel gauge — the needle position (GFR) tells you exactly which zone (stage) the tank is in, not a general impression of "low" or "high."
+**Everyday comparison:** Like a fuel gauge reading versus the mechanic's official inspection report — the gauge (GFR) tells you roughly where things stand, but the report (the provider's documented stage) is the one you actually file.
 
 **The parts:**
 
-| Stage | GFR range | What it means |
+| Stage | GFR range (clinician reference) | What it means |
 |---|---|---|
 | 1 | ≥ 90 | Kidney damage present, filtration still normal/high |
 | 3 | 30-59 | Moderate reduction |
 | 5 | < 15 | Kidney failure — often needs dialysis |
 
-**Try it in 2 minutes:** A chart documents "chronic kidney disease" with a GFR of 45, but the physician never wrote a stage number. Can a coder confidently assign Stage 3 from the GFR alone, or does something else need to happen first?
+**Try it in 2 minutes:** A chart documents "chronic kidney disease" with a GFR of 45, but the physician never wrote a stage number. Can a coder assign Stage 3 themselves from the GFR alone, or does something else need to happen first?
 
-**Common mistake + fix:** Assigning "unspecified stage" just because the physician didn't write the stage number. Fix: if the GFR value is in the chart, use it — don't default to unspecified when the staging detail was there all along.
+**Answer:** No. Staging is the provider's determination, not the coder's calculation — even though GFR 45 falls in the Stage 3 range, the coder must query the physician for the documented stage rather than assigning one from the lab value directly.
 
-**Memory line:** GFR number in the chart = the stage is already there, just not yet written down as one.
+**Common mistake + fix:** Assigning a stage from the GFR value because it falls neatly into one of the ranges above. Fix: query the provider for the documented stage — the GFR range is background knowledge for recognizing the gap, not authority to fill it yourself.
+
+**Memory line:** Stage comes from the provider, not the lab report.
 :::
 
 ## Sequela coding: physiology of "late effect," not just a documentation formality
@@ -101,6 +105,8 @@ Inpatient DRG (Diagnosis-Related Group — the payment classification for an inp
 | MCC | Major Complication or Comorbidity — a more severe one |
 
 **Try it in 2 minutes:** A chart mentions a patient's old, unrelated skin tag alongside their main reason for admission. Should that skin tag be credited as a CC?
+
+**Answer:** No. An incidental, unrelated diagnosis that doesn't affect resource use or care complexity for this stay doesn't qualify as a CC, even though it's mentioned in the chart.
 
 **Common mistake + fix:** Crediting every secondary diagnosis mentioned in the chart as a CC/MCC. Fix: only count ones that genuinely affected resource use and care complexity for this stay.
 

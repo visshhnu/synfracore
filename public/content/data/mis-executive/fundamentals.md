@@ -35,6 +35,8 @@ Every MIS (Management Information Systems) course teaches SUMIFS on a spotless 2
 
 **Try it in 2 minutes:** `sales.csv` row `ORD00005` has a blank `region` but `rep_id` = `R003`. Look up `R003` in `reps.csv` — what region should `ORD00005` actually be counted under?
 
+**Answer:** East. `R003`'s region in `reps.csv` is East, so `ORD00005` should be counted under East once joined, not left out of every region's count.
+
 **Common mistake + fix:** Filtering out every row with a blank region. Fix: join to `reps.csv` and fill the region in — filtering drops real revenue, it doesn't fix the gap.
 
 **Memory line:** Missing in one column ≠ missing from the data — check the row's other columns before deleting anything.
@@ -55,6 +57,8 @@ Every MIS (Management Information Systems) course teaches SUMIFS on a spotless 2
 | `$455.50` (stored as text) | No — silently skipped |
 
 **Try it in 2 minutes:** Row `ORD00014` has `qty` = 6 and `unit_price` = `$455.50`. What's the real revenue for that one row (qty × unit_price), once the `$` is stripped and it's treated as a number?
+
+**Answer:** 2733.00 (6 × 455.50). A plain `=SUM(unit_price)` would skip this row entirely since it's stored as text.
 
 **Common mistake + fix:** Trusting `=SUM(unit_price)` because it returns a number with no error. Fix: a wrong-but-plausible total is worse than a visible error — always strip the `$` and cast to a number first.
 
@@ -78,6 +82,8 @@ Every MIS (Management Information Systems) course teaches SUMIFS on a spotless 2
 | Revenue is overstated | Revenue matches finance's number |
 
 **Try it in 2 minutes:** `sales.csv` has a full duplicate of order `ORD00010` (qty 3, unit_price 54.50 — revenue 163.50 for that row). If a report counts both copies, by how much is total revenue overstated?
+
+**Answer:** 163.50 — exactly the duplicated row's own revenue, since the one real order is being counted twice.
 
 **Common mistake + fix:** Assuming a mismatched revenue number means the formula is wrong. Fix: check for duplicate rows first — the formula can be completely correct and still double-count duplicated input.
 

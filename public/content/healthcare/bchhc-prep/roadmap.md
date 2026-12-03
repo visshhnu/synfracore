@@ -32,7 +32,7 @@
 | Wound coding | L89/L97/T81 each need the right 7th character (A/D/S) |
 | CVA sequela | Code the *leftover effect*, from the I69 sequela series, never the old acute stroke code |
 | HTN combination | I11/I12/I13 already bundle hypertension with heart/kidney disease |
-| Diabetes | Needs a complication code plus Z79.4 if the patient is on insulin |
+| Diabetes | Code documented complications (E11.9 if none); add Z79.4 for insulin, plus Z79.84 if also on oral hypoglycemics |
 
 **Common mistake + fix:** Coding an old stroke with an acute stroke code because the patient "had a CVA." Fix: once it's in the past and only the after-effects remain, it's a sequela code from the I69 series, not the acute code.
 
@@ -89,7 +89,7 @@
 | Functional level | Low/Medium/High, from OASIS functional items |
 | Comorbidity | Extra conditions that raise resource needs |
 
-**Common mistake + fix:** Treating LUPA as a penalty for "too few visits" in general. Fix: it's specific to each clinical group's own visit-count threshold — the same visit count can trigger LUPA in one group and not another.
+**Common mistake + fix:** Treating LUPA as a single fixed "too few visits" number. Fix: the threshold differs by payment group (clinical group + functional level + comorbidity), so the same visit count can be LUPA in one group and not another.
 
 **Memory line:** Five factors in, one payment group out.
 :::

@@ -47,14 +47,16 @@ ALL four must be met simultaneously:
 |---|---|
 | NEC | Doctor's note was specific, but no exact code exists — pick the closest "not elsewhere classified" code |
 | NOS | Doctor's note was vague — use the general "not otherwise specified" code |
-| Excludes1 | Never code both together — they can't happen at the same time |
+| Excludes1 | Never code both together — they can't happen at the same time. Exception: can code both if the two conditions are unrelated (Guideline I.A.12.a) |
 | Excludes2 | Can code both — they're separate conditions that can coexist |
 
 **Try it in 2 minutes:** A chart says "diabetes with foot ulcer." The ICD-10-CM entry for the foot ulcer code carries a "code first" note pointing at diabetes. Which code goes first on the claim?
 
-**Common mistake + fix:** Treating Excludes1 and Excludes2 as the same "don't code together" rule. Fix: Excludes1 means never together; Excludes2 means together is fine.
+**Answer:** Diabetes goes first. A "code first" note means the underlying condition (diabetes) is sequenced before the manifestation (the foot ulcer).
 
-**Memory line:** Excludes1 = pick one. Excludes2 = both are fine.
+**Common mistake + fix:** Treating Excludes1 and Excludes2 as the same "don't code together" rule. Fix: Excludes1 means never together (unless the conditions are genuinely unrelated); Excludes2 means together is fine.
+
+**Memory line:** Excludes1 = normally pick one; Excludes2 = both are fine.
 :::
 
 ## Primary Diagnosis Selection (Home Health)
@@ -112,6 +114,8 @@ These do not break homebound status if documented appropriately.
 
 **Try it in 2 minutes:** A patient goes to a grandchild's birthday party once. Does that one outing, by itself, break homebound status?
 
+**Answer:** No. An infrequent, short-duration outing like a family event doesn't break homebound status, as long as it's documented appropriately.
+
 **Common mistake + fix:** Assuming any outing at all disqualifies a patient. Fix: infrequent, short outings like a family event don't break homebound status if documented properly.
 
 **Memory line:** Rare, short outings are fine — homebound is about effort, not isolation.
@@ -148,6 +152,8 @@ The first X fills position 4, the second X fills position 5.
 | 7 | Encounter type/laterality extension — needs an "X" filler if positions before it are unused |
 
 **Try it in 2 minutes:** Take the placeholder example above: it has real characters at positions 1-3 and at positions 6-7, but nothing meaningful at positions 4 and 5. Which two positions get filled with "X," and why?
+
+**Answer:** Positions 4 and 5. They're filled with "X" because the code needs a 7th character but has nothing meaningful to put at positions 4 and 5, so those positions are held with placeholders rather than skipped.
 
 **Common mistake + fix:** Dropping the "X" placeholders and writing the 7th character right after position 4. Fix: every unused position before the 7th character must be filled with "X" — never skipped.
 

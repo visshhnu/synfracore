@@ -469,7 +469,7 @@ data,cloud-data-warehouses,overview,/academies/data/cloud-data-warehouses/overvi
 data,cloud-data-warehouses,troubleshooting,/academies/data/cloud-data-warehouses/troubleshooting,false,691,40.6,11,20.6,4.1,2,JSON|SQL,3,0,false,58.1
 data,dashboarding,advanced,/academies/data/dashboarding/advanced,false,610,40.7,10,4,7,2,BI|UI,1,1,false,61.3
 data,dashboarding,cheatsheets,/academies/data/dashboarding/cheatsheets,false,46,4.6,0,34.8,0,3,BI|LY|DAX,0,0,true,19
-data,dashboarding,fundamentals,/academies/data/dashboarding/fundamentals,false,841,19.6,6,46.8,5,2,KPI|ONE,0,0,true,23
+data,dashboarding,fundamentals,/academies/data/dashboarding/fundamentals,false,913,19.4,6,46.8,5,2,KPI|ONE,0,0,true,22.3
 data,dashboarding,intermediate,/academies/data/dashboarding/intermediate,false,618,34.3,11,16.2,7.3,3,BI|LY|YTD,0,0,false,52.8
 data,dashboarding,interview,/academies/data/dashboarding/interview,false,779,28.9,11,33.8,6,2,DAX|RLS,2,0,false,49.2
 data,dashboarding,notes,/academies/data/dashboarding/notes,false,479,21.8,7,26.1,9,1,DAX,0,0,false,35.9
@@ -491,7 +491,7 @@ data,dbt,interview,/academies/data/dbt/interview,false,777,31.1,11,32,6,3,CI|SQL
 data,dbt,notes,/academies/data/dbt/notes,false,495,22.5,6,37.2,6.3,1,SQL,0,0,false,30.9
 data,dbt,overview,/academies/data/dbt/overview,false,404,22.4,4,37.7,5.9,0,,0,0,true,25.8
 data,dbt,troubleshooting,/academies/data/dbt/troubleshooting,false,733,43.1,11,16.6,5.6,2,CI|SQL,5,1,false,68.8
-data,excel,advanced,/academies/data/excel/advanced,false,599,31.5,9,45.2,3,0,,0,0,true,39.4
+data,excel,advanced,/academies/data/excel/advanced,false,599,21.4,8,55.5,3,0,,0,0,true,26
 data,excel,certification,/academies/data/excel/certification,false,85,21.3,2,11.1,5.9,4,MOS|MO|VBA|EXAM,0,0,true,55.8
 data,excel,cheatsheets,/academies/data/excel/cheatsheets,false,2,2,0,35.6,0,0,,0,0,false,12.9
 data,excel,fundamentals,/academies/data/excel/fundamentals,false,17,2.8,0,4.9,0,1,SQL,0,0,false,21
@@ -501,7 +501,7 @@ data,excel,overview,/academies/data/excel/overview,false,927,18.9,6,46.1,3.1,3,B
 data,excel,projects,/academies/data/excel/projects,false,1098,31.4,10,33.4,4.2,2,VBA|CSV,3,0,false,36.8
 data,excel,roadmap,/academies/data/excel/roadmap,false,257,13.5,3,33.1,7.4,0,,0,0,true,22.8
 data,mis-executive,cheatsheets,/academies/data/mis-executive/cheatsheets,false,116,10.5,1,61.9,2.6,0,,0,0,true,13.1
-data,mis-executive,fundamentals,/academies/data/mis-executive/fundamentals,false,931,18.3,9,58.6,2.8,2,SQL|PIN,1,1,true,31.3
+data,mis-executive,fundamentals,/academies/data/mis-executive/fundamentals,false,982,17.5,9,60.2,2.7,2,SQL|PIN,1,1,true,30
 data,mis-executive,intermediate,/academies/data/mis-executive/intermediate,false,401,15.4,5,59.3,2.2,0,,0,0,false,19.7
 data,mis-executive,interview,/academies/data/mis-executive/interview,false,118,39.3,2,17.8,5.9,1,MIS,0,0,false,48.4
 data,mis-executive,labs,/academies/data/mis-executive/labs,false,293,18.3,3,53.7,3.8,2,SQL|VP,1,0,true,28.8
@@ -550,7 +550,7 @@ data,spark,troubleshooting,/academies/data/spark/troubleshooting,false,544,24.7,
 data,sql,advanced,/academies/data/sql/advanced,false,12,3,0,55.7,0,3,SQL|ROWS|CTE,0,0,false,14.9
 data,sql,certification,/academies/data/sql/certification,false,49,7,0,11.5,12.2,1,SQL,0,0,true,19.7
 data,sql,cheatsheets,/academies/data/sql/cheatsheets,false,2,2,0,77.9,0,0,,0,0,false,4.4
-data,sql,fundamentals,/academies/data/sql/fundamentals,false,939,17.1,9,42,6.5,0,,0,1,true,25.2
+data,sql,fundamentals,/academies/data/sql/fundamentals,false,446,11.7,2,63.1,2.5,0,,0,0,true,10.5
 data,sql,intermediate,/academies/data/sql/intermediate,false,12,2,0,21.5,0,3,ROWS|CTE|EXCEPT,0,0,false,21.7
 data,sql,interview,/academies/data/sql/interview,false,76,8.4,1,54.7,2.6,1,FULL,0,0,false,17.7
 data,sql,overview,/academies/data/sql/overview,false,355,22.2,5,46.3,3.4,3,GRANT|REVOKE|COMMIT,0,1,true,40
@@ -1191,7 +1191,7 @@ education,c-programming,overview,/academies/education/c-programming/overview,fal
 education,c-programming,projects,/academies/education/c-programming/projects,false,583,18.8,5,38.3,5.5,0,,0,0,false,22
 education,c-programming,roadmap,/academies/education/c-programming/roadmap,false,581,27.7,7,29.2,5.2,1,GATE,1,0,true,37.6
 education,career,aptitude/aptitude-fundamentals,/academies/education/career/aptitude/aptitude-fundamentals,true,484,8.3,2,52.4,3.9,1,SSC,0,0,false,13.6
-education,career,interview/interview-preparation,/academies/education/career/interview/interview-preparation,true,753,13.9,4,51.2,4.4,3,STAR|XYZ|API,0,0,true,20.2
+education,career,interview/interview-preparation,/academies/education/career/interview/interview-preparation,true,791,14.4,5,51.7,4.2,3,STAR|XYZ|API,0,0,true,21.1
 education,career,overview,/academies/education/career/overview,false,509,16.4,5,30.6,6.1,0,,0,0,true,23.6
 education,career,placement/placement-training,/academies/education/career/placement/placement-training,true,605,8.9,0,36,5.8,6,GD|HR|DBMS|OS|DSA|OOP,0,0,false,24.8
 education,career,resume/resume-building,/academies/education/career/resume/resume-building,true,366,11.4,2,33,4.9,3,AWS|API|JD,0,0,false,23.2
@@ -1893,10 +1893,10 @@ finance,sebi-nism,fundamentals,/academies/finance/sebi-nism/fundamentals,false,2
 finance,sebi-nism,intermediate,/academies/finance/sebi-nism/intermediate,false,175,8.8,0,34.1,5.1,2,NISM|SEBI,0,0,true,17.2
 finance,sebi-nism,interview,/academies/finance/sebi-nism/interview,false,487,16.2,3,17,12.5,2,FPI|FDI,0,0,false,26.6
 finance,sebi-nism,overview,/academies/finance/sebi-nism/overview,false,621,18.8,7,26,7.6,4,NISM|MARKET|AMC|MF,0,1,true,37.4
-healthcare,anatomy-physiology,advanced,/academies/healthcare/anatomy-physiology/advanced,false,1106,20.9,10,30.4,7.1,3,CC|CKD|ICD,2,0,true,33.2
+healthcare,anatomy-physiology,advanced,/academies/healthcare/anatomy-physiology/advanced,false,1324,22.1,15,32.4,6.5,3,CKD|CC|ICD,3,0,true,37.2
 healthcare,anatomy-physiology,cheatsheets,/academies/healthcare/anatomy-physiology/cheatsheets,false,42,5.3,0,28.3,0,2,CKD|GFR,0,0,true,18.3
 healthcare,anatomy-physiology,faq,/academies/healthcare/anatomy-physiology/faq,false,545,23.7,6,21.7,9.5,1,CKD,0,0,false,33.3
-healthcare,anatomy-physiology,fundamentals,/academies/healthcare/anatomy-physiology/fundamentals,false,1124,21.2,11,31.3,5.9,3,ICD|COPD|GFR,1,0,true,33.1
+healthcare,anatomy-physiology,fundamentals,/academies/healthcare/anatomy-physiology/fundamentals,false,1207,20.8,12,32.4,5.7,3,ICD|COPD|GFR,1,0,true,32.8
 healthcare,anatomy-physiology,intermediate,/academies/healthcare/anatomy-physiology/intermediate,false,527,35.1,6,0,8.7,3,CKD|ICD|CM,0,0,false,50
 healthcare,anatomy-physiology,interview,/academies/healthcare/anatomy-physiology/interview,false,760,30.4,13,20.4,8.6,1,ICD,2,0,false,55.4
 healthcare,anatomy-physiology,notes,/academies/healthcare/anatomy-physiology/notes,false,470,19.6,4,11.8,10.2,3,ICD|CKD|DRG,1,0,false,35.9
@@ -1904,12 +1904,12 @@ healthcare,anatomy-physiology,overview,/academies/healthcare/anatomy-physiology/
 healthcare,anatomy-physiology,pyq,/academies/healthcare/anatomy-physiology/pyq,false,739,20.5,9,30,8,5,GFR|CKD|ICD|CM|TBSA,0,0,false,39
 healthcare,bchhc-prep,advanced,/academies/healthcare/bchhc-prep/advanced,false,188,26.9,2,29.7,4.8,7,CKD|HTN|HF|ICD|CM|VAC|ESRD,0,0,true,45.2
 healthcare,bchhc-prep,cheatsheets,/academies/healthcare/bchhc-prep/cheatsheets,false,64,6.4,0,25.9,12.5,6,HTN|CKD|OASIS|HF|PDGM|ESRD,0,0,true,26.8
-healthcare,bchhc-prep,fundamentals,/academies/healthcare/bchhc-prep/fundamentals,false,970,23.7,8,34,5.8,7,SLP|ICD|CM|ST|NEC|NOS|PIN,0,0,true,38.9
+healthcare,bchhc-prep,fundamentals,/academies/healthcare/bchhc-prep/fundamentals,false,1051,22.8,8,35,5.8,7,SLP|ICD|CM|ST|NEC|NOS|PIN,0,0,true,37.4
 healthcare,bchhc-prep,intermediate,/academies/healthcare/bchhc-prep/intermediate,false,516,12.6,3,37.5,6.2,2,LUPA|PDGM,0,1,true,22.5
 healthcare,bchhc-prep,interview,/academies/healthcare/bchhc-prep/interview,false,1119,14.2,4,44,6.1,10,PDGM|OASIS|CKD|ICD|CM|BCHHC|SLP|CMS|CVA|VAC,0,0,false,34.2
 healthcare,bchhc-prep,overview,/academies/healthcare/bchhc-prep/overview,false,630,23.3,6,30.1,5.6,8,PDGM|BCHHC|ICD|CM|SOC|ROC|HIM|CMS,0,0,true,43.3
 healthcare,bchhc-prep,projects,/academies/healthcare/bchhc-prep/projects,false,585,15.4,5,35.5,7.2,10,CKD|PDGM|CHF|OT|HTN|PT|SN|SOC|BCHHC|ST,0,0,false,40.8
-healthcare,bchhc-prep,roadmap,/academies/healthcare/bchhc-prep/roadmap,false,596,25.9,9,34.8,5,6,BCHHC|ICD|CM|DM|NEC|NOS,0,0,true,48.5
+healthcare,bchhc-prep,roadmap,/academies/healthcare/bchhc-prep/roadmap,false,598,26,9,34.6,5.2,6,BCHHC|ICD|CM|DM|NEC|NOS,0,0,true,48.6
 healthcare,ccs,advanced,/academies/healthcare/ccs/advanced,false,655,21.8,7,26.7,6.6,9,POA|CMS|CPT|CCS|ICD|MS|UTI|HAC|HCPCS,0,0,false,46.7
 healthcare,ccs,certification,/academies/healthcare/ccs/certification,false,345,24.6,4,10.9,11,5,AHIMA|ICD|PCS|CPT|MCQ,0,0,true,45
 healthcare,ccs,cheatsheets,/academies/healthcare/ccs/cheatsheets,false,43,4.3,0,33.3,0,9,ICD|PCS|UHDDS|POA|DRG|CCS|CM|CPT|PLACE,0,0,false,31.3
@@ -1927,7 +1927,7 @@ healthcare,coding-guidelines,intermediate,/academies/healthcare/coding-guideline
 healthcare,coding-guidelines,interview,/academies/healthcare/coding-guidelines/interview,false,403,13.4,0,46.5,5.2,6,ICD|CPT|CM|PCS|AAPC|AHIMA,0,0,false,22.7
 healthcare,coding-guidelines,overview,/academies/healthcare/coding-guidelines/overview,false,818,18.2,9,34.5,2.7,10,HIV|BMI|ICD|CM|HCC|CPT|MI|NEVER|RAF|CDC,1,1,true,47.3
 healthcare,coding-guidelines,projects,/academies/healthcare/coding-guidelines/projects,false,556,42.8,5,-1.2,6.1,3,ICD|CM|OGCR,0,0,false,49.1
-healthcare,coding-guidelines,roadmap,/academies/healthcare/coding-guidelines/roadmap,false,906,37.8,9,15.2,4.5,4,ICD|CM|AAPC|AHIMA,2,0,true,49.5
+healthcare,coding-guidelines,roadmap,/academies/healthcare/coding-guidelines/roadmap,false,982,33.9,9,19.9,4.2,4,ICD|CM|AAPC|AHIMA,2,0,true,44.5
 healthcare,cpt,advanced,/academies/healthcare/cpt/advanced,false,48,12,1,30.7,4.2,4,CPT|NCCI|CMS|AMA,0,0,false,36.9
 healthcare,cpt,certification,/academies/healthcare/cpt/certification,false,79,15.8,1,44.1,2.5,3,CPT|AAPC|MCQ,0,0,true,29.2
 healthcare,cpt,cheatsheets,/academies/healthcare/cpt/cheatsheets,false,287,22.1,1,28.5,6.6,2,CPT|MCQ,1,0,true,25.2
@@ -2042,7 +2042,7 @@ infrastructure,datadog,overview,/academies/infrastructure/datadog/overview,false
 infrastructure,docker,advanced,/academies/devops/docker/advanced,false,347,19.3,5,41.2,4.6,1,DNS,0,0,true,30.4
 infrastructure,docker,certification,/academies/devops/docker/certification,false,90,6.9,0,34.4,4.4,7,CKAD|COPY|CKA|DCA|RUN|EXPOSE|CMD,0,0,true,27.1
 infrastructure,docker,cheatsheets,/academies/infrastructure/docker/cheatsheets,false,24,3,0,6.4,0,4,COPY|RUN|CMD|EXPOSE,0,0,false,26.7
-infrastructure,docker,fundamentals,/academies/infrastructure/docker/fundamentals,false,509,15.9,3,43.4,1.8,2,COPY|CMD,0,1,false,25.4
+infrastructure,docker,fundamentals,/academies/infrastructure/docker/fundamentals,false,11,1.8,0,-18.1,0,2,COPY|CMD,0,0,false,24
 infrastructure,docker,installation,/academies/devops/docker/installation,false,181,11.3,2,39.2,6.1,2,USER|EOF,0,0,false,23.7
 infrastructure,docker,intermediate,/academies/infrastructure/docker/intermediate,false,165,10.3,0,49.2,1.8,10,COPY|CMD|EXPOSE|LABEL|ENV|VOLUME|ARG|AWS|WAR|EKS,0,0,false,30.2
 infrastructure,docker,interview,/academies/infrastructure/docker/interview,false,411,12.5,3,39.8,4.1,8,CMD|COPY|RUN|ENV|VM|ARG|EXPOSE|DCT,0,0,true,33.5
@@ -2111,7 +2111,7 @@ infrastructure,jenkins,roadmap,/academies/devops/jenkins/roadmap,false,193,8.8,1
 infrastructure,kubernetes,advanced,/academies/infrastructure/kubernetes/advanced,false,275,7.4,1,37.5,3.3,6,HA|AZ|DR|VPA|RBAC|GCS,0,0,true,26.1
 infrastructure,kubernetes,certification,/academies/devops/kubernetes/certification,false,149,9.9,2,22.4,8.1,5,CKA|RBAC|CKAD|CKS|EXAM,0,0,true,33.5
 infrastructure,kubernetes,cheatsheets,/academies/infrastructure/kubernetes/cheatsheets,false,10,2.5,0,18.2,0,0,,0,0,false,16.4
-infrastructure,kubernetes,fundamentals,/academies/infrastructure/kubernetes/fundamentals,false,475,22.6,6,23.2,7.8,0,,0,1,false,37
+infrastructure,kubernetes,fundamentals,/academies/infrastructure/kubernetes/fundamentals,false,12,2,0,21.5,0,0,,0,0,false,15.7
 infrastructure,kubernetes,installation,/academies/devops/kubernetes/installation,false,86,6.1,0,62.9,1.2,1,LO,0,0,false,9.4
 infrastructure,kubernetes,intermediate,/academies/infrastructure/kubernetes/intermediate,false,260,26,3,25.2,5,6,AWS|GCP|LB|NAME|TCP|CPU,0,0,true,45
 infrastructure,kubernetes,interview,/academies/infrastructure/kubernetes/interview,false,907,12.4,7,36.5,5.5,9,AWS|CPU|API|IP|DNS|GCP|RW|SA|KEDA,0,0,true,36.5
@@ -2120,7 +2120,7 @@ infrastructure,kubernetes,overview,/academies/infrastructure/kubernetes/overview
 infrastructure,kubernetes,prerequisites,/academies/devops/kubernetes/prerequisites,false,231,9.6,1,63.4,2.6,2,YAML|CKA,0,0,false,13.8
 infrastructure,kubernetes,projects,/academies/devops/kubernetes/projects,false,272,13.6,4,41.9,3.7,1,HPA,0,0,false,25.6
 infrastructure,kubernetes,roadmap,/academies/devops/kubernetes/roadmap,false,176,8,1,41.1,7.4,1,CKA,0,0,false,16.5
-infrastructure,kubernetes,troubleshooting,/academies/devops/kubernetes/troubleshooting,false,425,11.8,3,46,4.2,0,,0,0,false,15.8
+infrastructure,kubernetes,troubleshooting,/academies/devops/kubernetes/troubleshooting,false,188,8.2,1,39.2,5.9,0,,0,0,false,14.8
 infrastructure,linux,advanced,/academies/devops/linux/advanced,false,33,2.8,0,42.5,0,6,PATH|LSU|NI|HOME|PID|RHEL,0,0,false,23.5
 infrastructure,linux,certification,/academies/devops/linux/certification,false,27,3.9,0,43.1,0,4,LFCS|RHEL|SUID|SGID,0,0,true,19.4
 infrastructure,linux,projects,/academies/devops/linux/projects,false,427,9.7,4,36.9,10.1,2,CI|README,0,0,false,22.1
@@ -2214,7 +2214,7 @@ infrastructure,shell-scripting,projects,/academies/devops/shell-scripting/projec
 infrastructure,shell-scripting,pyq,/academies/devops/shell-scripting/pyq,false,832,26.8,11,43.6,2.8,10,AWS|LFCS|ENTRY|SIGHUP|CLI|ERROR|CPU|EOF|FT|TZ,0,0,false,52.6
 infrastructure,shell-scripting,real-world-scenarios,/academies/devops/shell-scripting/real-world-scenarios,false,711,20.3,6,48.9,3.4,6,LATEST|ROWS|LVM|DB|POST|FAIL,0,0,false,32.5
 infrastructure,shell-scripting,roadmap,/academies/devops/shell-scripting/roadmap,false,256,13.5,3,33.5,7.4,0,,0,0,true,22.8
-infrastructure,terraform,advanced,/academies/devops/terraform/advanced,false,233,12.3,1,50.6,1.7,4,AWS|CI|CD|OIDC,0,1,false,24.3
+infrastructure,terraform,advanced,/academies/devops/terraform/advanced,false,236,12.4,1,51.2,1.7,4,AWS|CI|CD|OIDC,0,1,false,24.1
 infrastructure,terraform,certification,/academies/devops/terraform/certification,false,66,6,0,4.6,6.1,2,HCL|EXAM,0,0,true,23.1
 infrastructure,terraform,cheatsheets,/academies/devops/terraform/cheatsheets,false,8,2.7,0,-7.4,0,0,,0,0,false,20
 infrastructure,terraform,fundamentals,/academies/devops/terraform/fundamentals,false,170,13.1,1,64.2,2.9,4,VPC|ID|AWS|AMI,0,0,false,19.8

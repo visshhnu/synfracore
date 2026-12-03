@@ -19,6 +19,11 @@
 // scripts/validate-interview-bank.mjs uses — reused from
 // scripts/lib/icd10-check.mjs, not re-parsed from the TSVs a second time.
 //
+// Every `:::simple` block, in any file, that poses a "**Try it...**"
+// question must also contain its own "**Answer:**" line — added after a
+// review found boxes asking a question with no stated answer, leaving a
+// reader with no way to check whether they got it right.
+//
 // Passes trivially (prints and exits 0) when no public/content/**/*.md
 // file differs from origin/main. Wired into `npm run predeploy`.
 //
@@ -52,13 +57,26 @@ function normalizeNewlines(text) {
   return text.replace(/\r\n/g, "\n");
 }
 
+// Normalizes a backslash-escaped fence marker ("\`\`\`") to a real one
+// ("```"). Some pages had this literal-backslash typo pre-dating any
+// enrichment work — fixing it (a markup/rendering fix, not a teaching
+// change) makes the fenced block newly matchable by FENCED_BLOCK_RE,
+// which without this normalization reads as a brand-new "fact" on both
+// sides of the diff even though the actual code text inside didn't
+// change at all. Applied to both old and new text so a plain fence fix
+// is invisible to fact comparison, while a real content change inside
+// that same block still isn't.
+function normalizeEscapedFences(text) {
+  return text.split(String.fromCharCode(92, 96, 92, 96, 92, 96)).join("```");
+}
+
 function gitShowOldVersion(relPath) {
   try {
     const text = execFileSync("git", ["show", `origin/main:${relPath.replace(/\\/g, "/")}`], {
       cwd: ROOT,
       encoding: "utf8",
     });
-    return normalizeNewlines(text);
+    return normalizeEscapedFences(normalizeNewlines(text));
   } catch {
     return null; // file didn't exist on origin/main — a brand-new file, no old facts to preserve
   }
@@ -83,6 +101,44 @@ function splitSimpleBlocks(text) {
     (inside ? insideLines : outsideLines).push(line);
   }
   return { outside: outsideLines.join("\n"), inside: insideLines.join("\n") };
+}
+
+// Unlike splitSimpleBlocks (which merges every :::simple block's body into
+// one combined "inside" string for fact extraction), this keeps each
+// block separate, for the Part-5-review rule: a box that asks a "Try it"
+// question must also give its own "Answer" — readers shouldn't be left
+// to guess whether they got a medical/technical question right.
+function extractSimpleBlocks(text) {
+  const lines = text.split("\n");
+  const blocks = [];
+  let current = null;
+  for (const line of lines) {
+    if (current === null && /^:::simple\s*(.*)$/.test(line)) {
+      current = [];
+      continue;
+    }
+    if (current !== null && line.trim() === ":::") {
+      blocks.push(current.join("\n"));
+      current = null;
+      continue;
+    }
+    if (current !== null) current.push(line);
+  }
+  return blocks;
+}
+
+const TRY_IT_RE = /\*\*Try it[^*]*\*\*/i;
+const ANSWER_RE = /\*\*Answer:?\*\*/i;
+
+function checkSimpleBoxAnswers(newText, label) {
+  const violations = [];
+  for (const block of extractSimpleBlocks(newText)) {
+    if (TRY_IT_RE.test(block) && !ANSWER_RE.test(block)) {
+      const snippet = block.match(TRY_IT_RE)[0];
+      violations.push(`${label}: a :::simple box has a "${snippet}" prompt with no "**Answer:**" line`);
+    }
+  }
+  return violations;
 }
 
 // ── fact extraction ─────────────────────────────────────────────────────
@@ -142,7 +198,7 @@ function main() {
   for (const relPath of changedFiles) {
     const oldText = gitShowOldVersion(relPath);
     const fullPath = `${ROOT}/${relPath}`;
-    const newText = existsSync(fullPath) ? normalizeNewlines(readFileSync(fullPath, "utf8")) : null;
+    const newText = existsSync(fullPath) ? normalizeEscapedFences(normalizeNewlines(readFileSync(fullPath, "utf8"))) : null;
 
     if (newText === null) {
       if (oldText !== null && oldText.trim() !== "") {
@@ -185,6 +241,12 @@ function main() {
       for (const v of checkIcd10Descriptions(newInside, `${relPath} (:::simple box)`, { billableDescriptions })) {
         fileViolations.push(v);
       }
+    }
+
+    // Every :::simple box that poses a "Try it" question must also give
+    // its own "Answer" — see extractSimpleBlocks's comment above.
+    for (const v of checkSimpleBoxAnswers(newText, relPath)) {
+      fileViolations.push(v);
     }
 
     if (fileViolations.length > 0) {

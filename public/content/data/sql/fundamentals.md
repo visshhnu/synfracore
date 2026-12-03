@@ -2,7 +2,7 @@
 
 ## Basic Queries
 
-\`\`\`sql
+```sql
 -- SELECT: retrieve data
 SELECT * FROM customers;                    -- All columns
 SELECT name, email FROM customers;          -- Specific columns
@@ -40,11 +40,11 @@ SELECT * FROM users ORDER BY last_name ASC, first_name ASC;
 -- LIMIT / OFFSET (pagination)
 SELECT * FROM products ORDER BY created_at DESC LIMIT 20;
 SELECT * FROM products ORDER BY created_at DESC LIMIT 20 OFFSET 40;  -- Page 3
-\`\`\`
+```
 
 ## Aggregate Functions
 
-\`\`\`sql
+```sql
 -- Basic aggregates
 SELECT COUNT(*) FROM orders;                    -- Total rows
 SELECT COUNT(DISTINCT customer_id) FROM orders; -- Unique customers
@@ -71,11 +71,11 @@ FROM orders
 GROUP BY customer_id
 HAVING total_spent > 1000         -- Only high-value customers
 ORDER BY total_spent DESC;
-\`\`\`
+```
 
 ## JOINs
 
-\`\`\`sql
+```sql
 -- INNER JOIN: only matching rows from both tables
 SELECT 
     o.id AS order_id,
@@ -107,7 +107,7 @@ JOIN order_items oi ON o.id = oi.order_id
 JOIN products p ON oi.product_id = p.id
 WHERE o.status = 'completed'
 ORDER BY o.created_at DESC;
-\`\`\`
+```
 
 :::simple
 **One-line idea:** INNER JOIN only keeps rows that match in both tables; LEFT JOIN keeps every row from the left table no matter what.
@@ -121,7 +121,9 @@ ORDER BY o.created_at DESC;
 | INNER JOIN | Excluded entirely |
 | LEFT JOIN | Included, with an order count of 0 |
 
-**Try it in 2 minutes:** There are 3 customers — Asha has 2 orders, Vikram has 1 order, Neha has 0 orders. How many rows does `customers INNER JOIN orders` return? How many does `customers LEFT JOIN orders` return?
+**Try it in 2 minutes:** There are 3 customers — Asha has 2 orders, Vikram has 1 order, Neha has 0 orders. A plain `customers INNER JOIN orders` (one row per matching order) returns how many rows? A `customers LEFT JOIN orders` grouped per customer (like the `GROUP BY c.id, c.name` example above) returns how many customer rows, and what does Neha's row show?
+
+**Answer:** The plain INNER JOIN returns 3 rows (Asha's 2 orders plus Vikram's 1; Neha has no matching order, so she contributes none). The grouped LEFT JOIN returns 3 customer rows — Asha, Vikram, and Neha all included — with Neha's row showing an order_count of 0.
 
 **Common mistake + fix:** Expecting INNER JOIN to show every customer. Fix: INNER JOIN silently drops any customer with zero matching orders — use LEFT JOIN to keep them.
 
@@ -130,7 +132,7 @@ ORDER BY o.created_at DESC;
 
 ## Window Functions (Advanced)
 
-\`\`\`sql
+```sql
 -- ROW_NUMBER: rank rows within partition
 SELECT 
     customer_id,
@@ -160,7 +162,7 @@ SELECT
     total_spent,
     NTILE(4) OVER (ORDER BY total_spent) AS quartile
 FROM customer_spending;
-\`\`\`
+```
 
 :::simple
 **One-line idea:** `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` numbers rows separately within each group, restarting at 1 for every group.
@@ -177,6 +179,8 @@ FROM customer_spending;
 
 **Try it in 2 minutes:** Customer 1 has two orders — 200 and 50. Customer 2 has one order — 80. Using `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY total DESC)`, what rank does customer 1's 50 order get?
 
+**Answer:** Rank 2. Within customer 1's own partition, 200 ranks 1st and 50 ranks 2nd — customer 2's order doesn't affect this, since `PARTITION BY` keeps each customer's ranking separate.
+
 **Common mistake + fix:** Assuming `ROW_NUMBER()` ranks across *all* rows together. Fix: `PARTITION BY` restarts the numbering separately for each group — customer 2's single order still gets rank 1, not rank 3.
 
 **Memory line:** `PARTITION BY` resets the count for every group.
@@ -184,7 +188,7 @@ FROM customer_spending;
 
 ## CTEs and Subqueries
 
-\`\`\`sql
+```sql
 -- CTE (Common Table Expression) - more readable than subqueries
 WITH high_value_customers AS (
     SELECT 
@@ -207,7 +211,7 @@ SELECT
     country
 FROM customer_details
 ORDER BY lifetime_value DESC;
-\`\`\`
+```
 
 :::simple
 **One-line idea:** A CTE is a named, temporary result you can reuse later in the same query — like giving a subquery a name.
@@ -223,12 +227,14 @@ ORDER BY lifetime_value DESC;
 
 **Try it in 2 minutes:** The query above defines `high_value_customers` first, then `customer_details`, which references `high_value_customers` by name. Could `customer_details` reference `high_value_customers` if it were written *before* `high_value_customers` was defined?
 
+**Answer:** No. A CTE has to be defined before it's referenced — writing `customer_details` first would leave `high_value_customers` undefined at that point in the query.
+
 **Memory line:** Define first, use after — same order the query is written in.
 :::
 
 ## DDL — Creating Tables
 
-\`\`\`sql
+```sql
 CREATE TABLE users (
     id          SERIAL PRIMARY KEY,
     email       VARCHAR(255) UNIQUE NOT NULL,
@@ -251,4 +257,4 @@ CREATE TABLE orders (
 CREATE INDEX idx_orders_customer_id ON orders(customer_id);
 CREATE INDEX idx_orders_status ON orders(status);
 CREATE INDEX idx_users_email ON users(email);
-\`\`\`
+```

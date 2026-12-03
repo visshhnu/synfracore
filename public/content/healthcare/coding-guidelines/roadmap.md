@@ -20,12 +20,14 @@
 
 | Note | What it allows |
 |---|---|
-| Excludes1 | Never code both — mutually exclusive |
+| Excludes1 | Never code both — mutually exclusive. Exception: can code both if the two conditions are unrelated (Guideline I.A.12.a) |
 | Excludes2 | Can code both — they're separate, coexisting conditions |
 
 **Try it in 2 minutes:** A chart documents two conditions, and the code for one has an Excludes2 note referencing the other's category. Can a coder report both codes?
 
-**Memory line:** Excludes1 = pick one. Excludes2 = both are fine.
+**Answer:** Yes. Excludes2 means the two conditions are separate and can coexist, so both codes can be reported.
+
+**Memory line:** Excludes1 = normally pick one; Excludes2 = both are fine.
 :::
 
 ## Phase 2: General Coding Guidelines (Week 2-4)
@@ -49,6 +51,8 @@
 | Outpatient | Coded to the highest degree of certainty actually known — never as if confirmed |
 
 **Try it in 2 minutes:** A patient is admitted as an inpatient with "pneumonia, rule out," and it's never ruled out before discharge. Is it coded as confirmed pneumonia, or as uncertain?
+
+**Answer:** Confirmed pneumonia. Inpatient coding treats an uncertain diagnosis as if confirmed when it isn't ruled out by discharge — unlike outpatient coding, which never assumes.
 
 **Memory line:** Inpatient can confirm by default; outpatient never assumes.
 :::
@@ -74,6 +78,8 @@
 | Outpatient | First-listed diagnosis — coded to the highest degree of certainty known, never as if confirmed |
 
 **Try it in 2 minutes:** "Probable pneumonia" is written on both an inpatient chart and a same-day outpatient visit note for two different patients. Which chart can code it as pneumonia?
+
+**Answer:** Only the inpatient chart. Inpatient coding can treat "probable" as confirmed if supported after study; outpatient coding must stay with the highest degree of certainty actually known, never as if confirmed.
 
 **Memory line:** Inpatient = whole stay to confirm. Outpatient = one visit, stay with what's actually known.
 :::

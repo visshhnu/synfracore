@@ -21,6 +21,8 @@ A physician's note says "acute exacerbation of chronic obstructive bronchitis wi
 
 **Try it in 2 minutes:** A note says "acute exacerbation of chronic obstructive bronchitis." If a coder just codes it as plain "bronchitis," what detail gets lost?
 
+**Answer:** The fact that it's specifically the chronic, obstructive, currently-exacerbated form — coding plain "bronchitis" produces a wrong code even though "bronchitis" alone isn't technically false.
+
 **Memory line:** Every qualifying word in a diagnosis is a clue the coder can't skip.
 :::
 
@@ -50,6 +52,8 @@ A note saying "fractured wrist" is anatomically imprecise for coding purposes. "
 | Laterality | Left, right, or unspecified |
 
 **Try it in 2 minutes:** A note says "fractured wrist." Which of the three things in the table above is still genuinely missing from just that phrase?
+
+**Answer:** All three — the actual bone, the site along the bone, and laterality. "Wrist" alone names none of them.
 
 **Common mistake + fix:** Coding straight to "unspecified" because the note is vague. Fix: "unspecified" should reflect what the documentation actually says, not skip the step of checking if the detail was there all along.
 
@@ -99,6 +103,8 @@ Recognizing this distinction as a physiological fact about how the body's condit
 | Acute-on-chronic | Both at once — a real, codable combination |
 
 **Try it in 2 minutes:** A chart says the patient has long-standing kidney disease that just suddenly got worse this week. Is that acute, chronic, or both?
+
+**Answer:** Both — this is acute-on-chronic. The chronic kidney disease is long-standing and progressive, and the sudden worsening this week is a separate acute event on top of it; documentation needs to specify both, and coding needs to reflect both.
 
 **Memory line:** Same body part, different timeline, different code.
 :::

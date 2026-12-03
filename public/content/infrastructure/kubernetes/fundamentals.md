@@ -2,7 +2,7 @@
 
 ## kubectl — The CLI
 
-\`\`\`bash
+```bash
 # Context management
 kubectl config get-contexts          # List clusters/contexts
 kubectl config use-context prod      # Switch cluster
@@ -37,11 +37,11 @@ kubectl apply -f manifest.yaml       # Create/update from file
 kubectl delete -f manifest.yaml      # Delete from file
 kubectl delete pod mypod             # Delete by name
 kubectl delete pod mypod --grace-period=0  # Force delete
-\`\`\`
+```
 
 ## Pod Manifest
 
-\`\`\`yaml
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -91,11 +91,11 @@ spec:
         port: 3000
       initialDelaySeconds: 5
       periodSeconds: 5
-\`\`\`
+```
 
 ## Deployment
 
-\`\`\`yaml
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -130,9 +130,9 @@ spec:
           limits:
             memory: "256Mi"
             cpu: "500m"
-\`\`\`
+```
 
-\`\`\`bash
+```bash
 # Deployment operations
 kubectl rollout status deployment/myapp    # Watch rollout progress
 kubectl rollout history deployment/myapp   # Rollout history
@@ -140,11 +140,11 @@ kubectl rollout undo deployment/myapp      # Rollback
 kubectl rollout undo deployment/myapp --to-revision=2
 kubectl scale deployment myapp --replicas=5
 kubectl set image deployment/myapp myapp=myapp:2.0  # Update image
-\`\`\`
+```
 
 ## Services
 
-\`\`\`yaml
+```yaml
 # ClusterIP - internal only (default)
 apiVersion: v1
 kind: Service
@@ -171,11 +171,11 @@ spec:
   - port: 80
     targetPort: 3000
   type: LoadBalancer
-\`\`\`
+```
 
 ## ConfigMaps and Secrets
 
-\`\`\`bash
+```bash
 # Create ConfigMap
 kubectl create configmap app-config \
   --from-literal=LOG_LEVEL=info \
@@ -188,9 +188,9 @@ kubectl create secret generic db-secret \
 
 # View (secrets are base64 encoded)
 kubectl get secret db-secret -o jsonpath='{.data.password}' | base64 -d
-\`\`\`
+```
 
-\`\`\`yaml
+```yaml
 # Use in Pod
 spec:
   containers:
@@ -205,4 +205,4 @@ spec:
   - name: config-volume
     configMap:
       name: app-config
-\`\`\`
+```
