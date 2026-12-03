@@ -906,4 +906,30 @@ export const skills: Skill[] = [
     aliases: ["sop writing", "request intake", "mis leadership", "reviewing junior analysts"],
     targets: [{ role: "mis-executive", topic: "senior-responsibilities" }],
   },
+
+  // ───────────────────────── Communication test prep (IP-7 Part C) ─────────────────────────
+  {
+    id: "communication-test-formats",
+    label: "Spoken/Written English Test Formats",
+    aliases: ["sentence repeat", "sentence build", "spoken english assessment", "versant"],
+    targets: [{ role: "communication-test", topic: "test-formats" }],
+  },
+  {
+    id: "communication-retell",
+    label: "Passage Retelling Practice",
+    aliases: ["passage retelling", "retell practice"],
+    targets: [{ role: "communication-test", topic: "retell-practice" }],
+  },
+  {
+    id: "communication-email-writing",
+    label: "Workplace Email Writing",
+    aliases: ["email writing test", "workplace email"],
+    targets: [{ role: "communication-test", topic: "email-writing" }],
+  },
+  {
+    id: "communication-pacing",
+    label: "Pacing & Pronunciation for Spoken Tests",
+    aliases: ["pacing", "pronunciation", "fluency score"],
+    targets: [{ role: "communication-test", topic: "pacing-pronunciation" }],
+  },
 ];

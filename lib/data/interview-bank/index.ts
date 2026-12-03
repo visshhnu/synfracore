@@ -13,6 +13,7 @@ import { questions as hrBehaviouralQuestions } from "./hr-behavioural";
 import { questions as campusPlacementQuestions } from "./campus-placement";
 import { questions as homeHealthCoderQuestions } from "./home-health-coder";
 import { questions as misExecutiveQuestions } from "./mis-executive";
+import { questions as communicationTestQuestions } from "./communication-test";
 
 // Server-side only — pulls in every role's full question bank (answers,
 // lookFor bullets, everything), which is fine for a build-time prerendered
@@ -234,5 +235,12 @@ export const interviewRoles: Record<string, InterviewRole> = {
       },
     ],
     questions: misExecutiveQuestions,
+  },
+  "communication-test": {
+    title: "Communication Test Prep",
+    summary:
+      "40 original questions preparing for the spoken/written English assessment many Indian BPO/KPO employers run before or alongside the technical interview — sentence repeat and build tasks, short answers, passage retelling (with 5 original practice passages), email writing (with 5 original practice tasks), pacing and pronunciation, and honest AI use while preparing. No score bands or pass marks, since those vary by employer and assessment vendor.",
+    category: "common",
+    questions: communicationTestQuestions,
   },
 };
