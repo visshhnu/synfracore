@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Mail, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, Mail, Map, Zap } from "lucide-react";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import type { InterviewQuestion, Level, QuestionType } from "@/lib/data/interview-bank/types";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -78,6 +78,22 @@ export default async function InterviewRolePage({ params }: Props) {
         >
           <Zap size={15} /> Start mock interview <ArrowRight size={14} />
         </Link>
+        {r.journey && r.journey.length > 0 && (
+          <Link
+            href={`/interview/${role}/journey`}
+            style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--bg-1)", border: "1px solid var(--border)", color: "var(--text-1)", padding: "12px 22px", borderRadius: "10px", fontSize: "14px", fontWeight: 700, textDecoration: "none" }}
+          >
+            <Map size={15} /> Your interview journey <ArrowRight size={14} />
+          </Link>
+        )}
+        {role !== "hr-behavioural" && (
+          <Link
+            href="/interview/hr-behavioural"
+            style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--bg-1)", border: "1px solid var(--border)", color: "var(--text-1)", padding: "12px 22px", borderRadius: "10px", fontSize: "14px", fontWeight: 700, textDecoration: "none" }}
+          >
+            HR round <ArrowRight size={14} />
+          </Link>
+        )}
       </div>
 
       {r.rubric && r.rubric.length > 0 && (

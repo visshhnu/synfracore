@@ -47,6 +47,17 @@ export interface InterviewRole {
   // not a disclaimer every role needs, just the ones where "this was
   // accurate as of when it was written" genuinely matters.
   disclaimer?: string;
+  // Optional, ordered map of the real hiring-process stages this role's
+  // candidates typically go through (IP-7 Part D). Only roles with a
+  // dedicated journey get one — app/interview/[role]/journey/page.tsx only
+  // statically generates for roles where this is present and non-empty.
+  journey?: {
+    id: string;
+    title: string;
+    whatItTests: string;
+    howToPrepare: string;
+    links: { label: string; href: string }[];
+  }[];
   questions: InterviewQuestion[];
 }
 
@@ -189,6 +200,64 @@ export const interviewRoles: Record<string, InterviewRole> = {
         five: "verifies AI suggestions against documentation and conventions the tool is likely to miss (e.g. overridden presumptions), and never puts PHI into an unauthorized tool",
       },
     ],
+    journey: [
+      {
+        id: "application-ats",
+        title: "Application & ATS screen",
+        whatItTests: "Whether your resume names the right certifications (CPC/CCS/COC) and keywords (ICD-10-CM, OASIS, PDGM) an ATS and a recruiter both scan for.",
+        howToPrepare: "Match the job posting's exact terms, and lead with your certification — don't bury it in a paragraph.",
+        links: [{ label: "Resume guide for this role", href: "/learn/career/resume/resume-home-health-coder" }],
+      },
+      {
+        id: "recruiter-screen",
+        title: "Recruiter screen",
+        whatItTests: "Basic fit: certification status, shift availability, and whether you can describe your coding experience in plain terms.",
+        howToPrepare: "Have your certification, years of experience, and chart volume ready to state in one sentence each.",
+        links: [{ label: "Communication test prep", href: "/interview/communication-test" }],
+      },
+      {
+        id: "screening-call",
+        title: "Coding screening call",
+        whatItTests: "A short set of real coding scenarios, often over the phone or a video call, to confirm you can apply guidelines under light time pressure.",
+        howToPrepare: "Practice the screening-call topic in the question bank below — it's built for exactly this stage.",
+        links: [{ label: "Screening-call questions", href: "/interview/home-health-coder#home-health-coder-scr-001" }],
+      },
+      {
+        id: "communication-test",
+        title: "Spoken/written English assessment",
+        whatItTests: "Sentence repeat/build, passage retelling, and email writing — common at BPO/KPO-style coding employers.",
+        howToPrepare: "Run through the retell passages and email tasks in the communication test bank out loud, not just silently.",
+        links: [{ label: "Communication test prep", href: "/interview/communication-test" }],
+      },
+      {
+        id: "technical-operations-interview",
+        title: "Technical/operations interview",
+        whatItTests: "The core of this role: ICD-10-CM conventions, sequencing, OASIS/POC consistency, audits, and documentation queries.",
+        howToPrepare: "Work through every level of the main question bank, not just your current level — interviewers often probe one level up.",
+        links: [{ label: "Full question bank", href: "/interview/home-health-coder" }],
+      },
+      {
+        id: "client-round",
+        title: "Client round",
+        whatItTests: "For agency-facing or BPO-model employers, a client or client-facing manager re-checks communication and domain depth together.",
+        howToPrepare: "Treat it like the technical interview and the communication assessment combined — don't relax on either.",
+        links: [{ label: "Full question bank", href: "/interview/home-health-coder" }, { label: "Communication test prep", href: "/interview/communication-test" }],
+      },
+      {
+        id: "hr-round",
+        title: "HR round, offer, and background verification",
+        whatItTests: "Behavioural fit, salary expectations, notice period, and standard BGV document checks.",
+        howToPrepare: "Prepare STAR-method answers for conflict/failure/pressure questions ahead of time.",
+        links: [{ label: "HR & behavioural question bank", href: "/interview/hr-behavioural" }],
+      },
+      {
+        id: "training-nesting",
+        title: "Training / nesting",
+        whatItTests: "Nothing scored — this is onboarding, shadowing real charts under supervision before going solo.",
+        howToPrepare: "Keep notes on agency-specific policy differences from general guidelines; every agency has some.",
+        links: [{ label: "Full question bank", href: "/interview/home-health-coder" }],
+      },
+    ],
     questions: homeHealthCoderQuestions,
   },
   "mis-executive": {
@@ -232,6 +301,50 @@ export const interviewRoles: Record<string, InterviewRole> = {
         one: "trusts an AI-generated formula/query because it runs without error",
         three: "reviews AI output but can't articulate a specific, predictable failure mode to check for",
         five: "validates AI output against this dataset's specific known issues and an independent cross-check, and never pastes confidential data into an unapproved tool",
+      },
+    ],
+    journey: [
+      {
+        id: "application-ats",
+        title: "Application & ATS screen",
+        whatItTests: "Whether your resume names specific tools and techniques (XLOOKUP, Power Query, window functions) an ATS and a hiring manager both scan for.",
+        howToPrepare: "Name the exact Excel/SQL features you use, not just 'Excel' or 'SQL' as bare skills.",
+        links: [{ label: "Resume guide for this role", href: "/learn/career/resume/resume-mis-executive" }],
+      },
+      {
+        id: "recruiter-screen",
+        title: "Recruiter screen",
+        whatItTests: "Basic fit: which tools you've used, report volume, and whether you can describe your role in plain terms.",
+        howToPrepare: "Have your tool stack and a one-line summary of your biggest reporting win ready.",
+        links: [{ label: "Communication test prep", href: "/interview/communication-test" }],
+      },
+      {
+        id: "practical-excel-test",
+        title: "Practical Excel test",
+        whatItTests: "A hands-on Excel task, often a live spreadsheet with dirty data to clean and a result to compute.",
+        howToPrepare: "Practice the Excel/Google Sheets tasks in the question bank below with a real spreadsheet open, not just reading the answer.",
+        links: [{ label: "Excel/Sheets questions", href: "/interview/mis-executive" }],
+      },
+      {
+        id: "sql-technical-round",
+        title: "SQL / technical round",
+        whatItTests: "Joins, window functions, CTEs, and de-duplication — usually against a sample schema similar to this track's own dataset.",
+        howToPrepare: "Work through the SQL questions and actually run them, since every answer here is verified against a real dataset.",
+        links: [{ label: "Full question bank", href: "/interview/mis-executive" }],
+      },
+      {
+        id: "managerial-round",
+        title: "Managerial round",
+        whatItTests: "Tool judgment, reconciliation discipline, and how you'd handle a disputed number or a stakeholder pushing back.",
+        howToPrepare: "Review the managerial-round topic specifically — it's built around exactly these scenarios.",
+        links: [{ label: "Managerial-round questions", href: "/interview/mis-executive#mis-executive-mgr-001" }],
+      },
+      {
+        id: "hr-round",
+        title: "HR round, offer, and background verification",
+        whatItTests: "Behavioural fit, salary expectations, notice period, and standard BGV document checks.",
+        howToPrepare: "Prepare STAR-method answers for conflict/failure/pressure questions ahead of time.",
+        links: [{ label: "HR & behavioural question bank", href: "/interview/hr-behavioural" }],
       },
     ],
     questions: misExecutiveQuestions,
