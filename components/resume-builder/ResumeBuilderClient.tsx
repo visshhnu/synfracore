@@ -5,9 +5,25 @@ import { AlertTriangle, CheckCircle2, Download, FileText, FileUp, Sparkles, Uplo
 import { emptyResumeData, type ResumeData, type ResumeExperience, type ResumeEducation, type ResumeProject, type TemplateId } from "@/lib/resume-builder/types";
 import { resumeSamples } from "@/lib/resume-builder/samples";
 import { resumeToText, resumeToJson } from "@/lib/resume-builder/exportText";
+import { buildPageHint } from "@/lib/resume-builder/pageEstimate";
+import { TEMPLATE_LABELS } from "@/lib/resume-builder/templateConfig";
 import type { ParseResult } from "@/lib/resume-builder/parsePaste";
 import type { JdMatchReport } from "@/lib/resume-builder/jdMatch";
 import ResumeTemplate from "./ResumeTemplate";
+
+type MoveTarget = "header-title" | "header-location" | "summary" | "skills" | "experience" | "education" | "certifications" | "languages" | "discard";
+
+const MOVE_TARGET_LABELS: Record<MoveTarget, string> = {
+  "header-title": "Header: Title",
+  "header-location": "Header: Location",
+  summary: "Summary",
+  skills: "Skills",
+  experience: "Experience",
+  education: "Education",
+  certifications: "Certifications",
+  languages: "Languages",
+  discard: "Discard",
+};
 
 const STORAGE_KEY = "synfracore-resume-builder-v1";
 
@@ -50,12 +66,51 @@ const cardStyle: React.CSSProperties = { background: "var(--bg-1)", border: "1px
 const btnPrimary: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: "6px", background: "linear-gradient(135deg, #3B82F6, #8B5CF6)", color: "#fff", padding: "9px 16px", borderRadius: "8px", fontSize: "13px", fontWeight: 700, border: "none", cursor: "pointer" };
 const btnSecondary: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: "6px", background: "var(--bg-2)", border: "1px solid var(--border)", color: "var(--text-1)", padding: "9px 16px", borderRadius: "8px", fontSize: "13px", fontWeight: 700, cursor: "pointer" };
 
+// One Unsorted line, with its own pending target (and, for "Experience",
+// which entry to attach it to as a new bullet) — a single click only
+// moves a LAST-CHOSEN target, so a two-step choice (target, then entry)
+// needs its own local state per row rather than firing on the first
+// select's onChange.
+function UnsortedRow({ line, experience, onResolve }: { line: string; experience: ResumeExperience[]; onResolve: (target: MoveTarget, experienceEntryId?: string) => void }) {
+  const [target, setTarget] = useState<MoveTarget>("discard");
+  const [entryId, setEntryId] = useState(experience[0]?.id ?? "");
+
+  return (
+    <div style={{ background: "var(--bg-2)", borderRadius: "8px", padding: "8px 10px" }}>
+      <div style={{ fontSize: "13px", marginBottom: "6px" }}>{line}</div>
+      <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center" }}>
+        <select value={target} onChange={(e) => setTarget(e.target.value as MoveTarget)} style={{ ...inputStyle, width: "auto", padding: "4px 8px", fontSize: "11px" }}>
+          {(Object.keys(MOVE_TARGET_LABELS) as MoveTarget[]).map((t) => (
+            <option key={t} value={t}>{MOVE_TARGET_LABELS[t]}</option>
+          ))}
+        </select>
+        {target === "experience" && experience.length > 0 && (
+          <select value={entryId} onChange={(e) => setEntryId(e.target.value)} style={{ ...inputStyle, width: "auto", padding: "4px 8px", fontSize: "11px" }}>
+            {experience.map((e) => (
+              <option key={e.id} value={e.id}>{e.role || "(untitled entry)"}</option>
+            ))}
+          </select>
+        )}
+        <button
+          type="button"
+          onClick={() => onResolve(target, target === "experience" ? entryId : undefined)}
+          disabled={target === "experience" && experience.length === 0}
+          style={{ ...btnSecondary, padding: "4px 10px", fontSize: "11px", color: target === "discard" ? "#EF4444" : undefined }}
+        >
+          Move
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function ResumeBuilderClient() {
   const [data, setData] = useState<ResumeData>(emptyResumeData());
-  const [template, setTemplate] = useState<TemplateId>("classic");
+  const [template, setTemplate] = useState<TemplateId>("experienced");
   const [pasteText, setPasteText] = useState("");
   const [parseSummary, setParseSummary] = useState<ParseResult["sectionCounts"] | null>(null);
   const [declarationDropped, setDeclarationDropped] = useState(false);
+  const [yearsConflict, setYearsConflict] = useState<ParseResult["experienceYearsConflict"]>(null);
   const [uploadMessage, setUploadMessage] = useState<string | null>(null);
   const [jdText, setJdText] = useState("");
   const [jdReport, setJdReport] = useState<JdMatchReport | null>(null);
@@ -86,17 +141,18 @@ export default function ResumeBuilderClient() {
   async function applyParsedText(text: string) {
     const { parsePaste } = await import("@/lib/resume-builder/parsePaste");
     const result = parsePaste(text);
-    setData((prev) => ({
-      ...result.data,
-      // A paste/upload import fills the structured sections directly;
-      // anything the candidate had already typed by hand into fields the
-      // parser doesn't touch (there are none left once import runs) would
-      // be lost here, so import is a deliberate "start fresh from this
-      // text" action, not a silent merge.
-      unsorted: [...prev.unsorted, ...result.data.unsorted],
-    }));
+    // A re-upload or re-paste REPLACES the import state wholesale — it
+    // does NOT merge with whatever was there before, including Unsorted.
+    // Accumulating across imports was the previous bug: re-uploading the
+    // same (or a lightly edited) file kept piling the same unsorted lines
+    // up again on top of the old ones. Lines are also de-duplicated,
+    // since the same stray line can legitimately reappear verbatim across
+    // re-imports of a resume that didn't change much.
+    const unsorted = [...new Set(result.data.unsorted)];
+    setData({ ...result.data, unsorted });
     setParseSummary(result.sectionCounts);
     setDeclarationDropped(result.declarationDropped);
+    setYearsConflict(result.experienceYearsConflict);
   }
 
   async function handleParsePaste() {
@@ -126,14 +182,48 @@ export default function ResumeBuilderClient() {
     }
   }
 
-  function resolveUnsorted(index: number, action: "summary" | "skills" | "certifications" | "discard") {
+  function resolveUnsorted(index: number, target: MoveTarget, experienceEntryId?: string) {
     setData((prev) => {
       const line = prev.unsorted[index];
       const unsorted = prev.unsorted.filter((_, i) => i !== index);
-      if (action === "discard") return { ...prev, unsorted };
-      if (action === "summary") return { ...prev, unsorted, summary: prev.summary ? `${prev.summary} ${line}` : line };
-      if (action === "skills") return { ...prev, unsorted, skills: [...prev.skills, line] };
-      return { ...prev, unsorted, certifications: [...prev.certifications, line] };
+      switch (target) {
+        case "discard":
+          return { ...prev, unsorted };
+        case "header-title":
+          return { ...prev, unsorted, title: line };
+        case "header-location":
+          return { ...prev, unsorted, location: line };
+        case "summary":
+          return { ...prev, unsorted, summary: prev.summary ? `${prev.summary} ${line}` : line };
+        case "skills":
+          return { ...prev, unsorted, skills: [...prev.skills, line] };
+        case "certifications":
+          return { ...prev, unsorted, certifications: [...prev.certifications, line] };
+        case "languages": {
+          const existing = prev.otherSections.find((s) => s.heading === "Languages");
+          const otherSections = existing
+            ? prev.otherSections.map((s) => (s.heading === "Languages" ? { ...s, items: [...s.items, line] } : s))
+            : [...prev.otherSections, { heading: "Languages", items: [line] }];
+          return { ...prev, unsorted, otherSections };
+        }
+        case "education": {
+          if (prev.education.length === 0) {
+            return { ...prev, unsorted, education: [{ id: `edu-${Date.now()}`, degree: line, institution: "", year: "", details: "" }] };
+          }
+          const [first, ...rest] = prev.education;
+          return { ...prev, unsorted, education: [{ ...first, details: first.details ? `${first.details} ${line}` : line }, ...rest] };
+        }
+        case "experience": {
+          if (!experienceEntryId || prev.experience.length === 0) return prev;
+          return {
+            ...prev,
+            unsorted,
+            experience: prev.experience.map((e) => (e.id === experienceEntryId ? { ...e, bullets: [...e.bullets, line] } : e)),
+          };
+        }
+        default:
+          return prev;
+      }
     });
   }
 
@@ -160,7 +250,7 @@ export default function ResumeBuilderClient() {
     setBusy("docx");
     try {
       const { buildResumeDocxBlob } = await import("@/lib/resume-builder/exportDocx");
-      const blob = await buildResumeDocxBlob(data);
+      const blob = await buildResumeDocxBlob(data, template);
       downloadBlob(blob, "resume.docx");
     } finally {
       setBusy(null);
@@ -191,6 +281,8 @@ export default function ResumeBuilderClient() {
     setData(emptyResumeData());
     setPasteText("");
     setParseSummary(null);
+    setDeclarationDropped(false);
+    setYearsConflict(null);
     setJdText("");
     setJdReport(null);
     setConfirmingClear(false);
@@ -272,6 +364,12 @@ export default function ResumeBuilderClient() {
                 A Declaration section was found and left out — it&rsquo;s not needed for private-sector jobs.
               </p>
             )}
+            {yearsConflict && (
+              <p style={{ fontSize: "12px", color: "#F59E0B", marginTop: "8px", display: "flex", alignItems: "flex-start", gap: "6px" }}>
+                <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: "1px" }} />
+                Found a &ldquo;{yearsConflict.headerYears}+ Years Experience&rdquo; tag (dropped), but the summary says {yearsConflict.summaryYears} years — worth checking which is current.
+              </p>
+            )}
           </div>
 
           {/* Unsorted box */}
@@ -281,19 +379,11 @@ export default function ResumeBuilderClient() {
                 <AlertTriangle size={13} /> Unsorted ({data.unsorted.length})
               </div>
               <p style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "10px" }}>
-                These lines couldn&rsquo;t be confidently placed into a section. Send each one where it belongs, or discard it.
+                These lines couldn&rsquo;t be confidently placed into a section. Choose where each one belongs, or discard it.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 {data.unsorted.map((line, i) => (
-                  <div key={i} style={{ background: "var(--bg-2)", borderRadius: "8px", padding: "8px 10px" }}>
-                    <div style={{ fontSize: "13px", marginBottom: "6px" }}>{line}</div>
-                    <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-                      <button type="button" onClick={() => resolveUnsorted(i, "summary")} style={{ ...btnSecondary, padding: "4px 8px", fontSize: "11px" }}>→ Summary</button>
-                      <button type="button" onClick={() => resolveUnsorted(i, "skills")} style={{ ...btnSecondary, padding: "4px 8px", fontSize: "11px" }}>→ Skills</button>
-                      <button type="button" onClick={() => resolveUnsorted(i, "certifications")} style={{ ...btnSecondary, padding: "4px 8px", fontSize: "11px" }}>→ Certifications</button>
-                      <button type="button" onClick={() => resolveUnsorted(i, "discard")} style={{ ...btnSecondary, padding: "4px 8px", fontSize: "11px", color: "#EF4444" }}>Discard</button>
-                    </div>
-                  </div>
+                  <UnsortedRow key={`${i}-${line}`} line={line} experience={data.experience} onResolve={(target, experienceEntryId) => resolveUnsorted(i, target, experienceEntryId)} />
                 ))}
               </div>
             </div>
@@ -462,15 +552,23 @@ export default function ResumeBuilderClient() {
         <div style={{ position: "sticky", top: "20px" }}>
           <div style={cardStyle}>
             <div style={labelStyle}>Template</div>
+            <p style={{ fontSize: "11px", color: "var(--text-4)", marginBottom: "8px" }}>
+              Same ATS-safe style for both — only the section order differs.
+            </p>
             <div style={{ display: "flex", gap: "8px", marginBottom: "4px" }}>
-              <button type="button" onClick={() => setTemplate("classic")} style={template === "classic" ? btnPrimary : btnSecondary}>Classic (serif)</button>
-              <button type="button" onClick={() => setTemplate("modern")} style={template === "modern" ? btnPrimary : btnSecondary}>Modern (sans)</button>
+              {(Object.keys(TEMPLATE_LABELS) as TemplateId[]).map((t) => (
+                <button key={t} type="button" onClick={() => setTemplate(t)} style={template === t ? btnPrimary : btnSecondary}>{TEMPLATE_LABELS[t]}</button>
+              ))}
             </div>
           </div>
 
           <div style={{ ...cardStyle, maxHeight: "60vh", overflowY: "auto" }}>
             <ResumeTemplate data={data} template={template} />
           </div>
+
+          <p style={{ fontSize: "12px", color: "var(--text-4)", margin: "-8px 0 16px", textAlign: "center" }}>
+            {buildPageHint(data)}
+          </p>
 
           <div style={cardStyle}>
             <div style={labelStyle}>Export</div>
