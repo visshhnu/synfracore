@@ -1,6 +1,6 @@
 # Home Health Coding Certifications — BCHH-C, HCS-D, COS-C, HCS-O
 
-_Last verified: 3 Dec 2026 against official sources (existing interview-bank sources, cross-checked)._
+_Last verified: 3 Dec 2026 against official sources._
 
 ## It's not one credential — it's four
 

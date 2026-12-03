@@ -1956,7 +1956,7 @@ healthcare,healthcare-admin,overview,false,healthcare/healthcare-admin/overview,
 healthcare,healthcare-admin,projects,false,healthcare/healthcare-admin/projects,/academies/healthcare/healthcare-admin/projects,false,524,43.7,5,-3.8,10.9,2,AR|RCM,0,0,false,49
 healthcare,healthcare-admin,roadmap,false,healthcare/healthcare-admin/roadmap,/academies/healthcare/healthcare-admin/roadmap,false,516,103.2,5,-68.1,10.5,3,RCM|AR|AAPC,0,0,false,56
 healthcare,home-health-coding,advanced,false,healthcare/home-health-coding/advanced,/academies/healthcare/home-health-coding/advanced,false,328,20.5,6,17.9,8.8,7,HTN|HF|PDGM|LUPA|CKD|VAC|ESRD,0,0,true,52.9
-healthcare,home-health-coding,certification,false,healthcare/home-health-coding/certification,/academies/healthcare/home-health-coding/certification,false,793,17.2,5,38.1,6.6,10,HCS|BCHH|CKD|COS|ICD|CM|MMTA|PDGM|OT|CMS,0,1,true,40.3
+healthcare,home-health-coding,certification,false,healthcare/home-health-coding/certification,/academies/healthcare/home-health-coding/certification,false,789,17.2,5,38.5,6.5,10,HCS|BCHH|CKD|COS|ICD|CM|MMTA|PDGM|OT|CMS,0,1,true,40.2
 healthcare,home-health-coding,cheatsheets,false,healthcare/home-health-coding/cheatsheets,/academies/healthcare/home-health-coding/cheatsheets,false,76,9.5,0,13.5,14.5,5,HTN|PDGM|HF|CKD|ESRD,0,0,true,27.3
 healthcare,home-health-coding,fundamentals,false,healthcare/home-health-coding/fundamentals,/academies/healthcare/home-health-coding/fundamentals,false,286,17.9,3,44.9,4.5,1,CMS,0,0,false,24.3
 healthcare,home-health-coding,intermediate,false,healthcare/home-health-coding/intermediate,/academies/healthcare/home-health-coding/intermediate,false,52,13,1,40.7,7.7,3,OASIS|ICD|FOR,0,0,false,32.9
@@ -2173,7 +2173,7 @@ devops,nginx,roadmap,false,infrastructure/nginx/roadmap,/academies/devops/nginx/
 (orphan — unreachable),postgresql,interview,true,infrastructure/postgresql/interview,/academies/infrastructure/postgresql/interview,false,157,10.5,1,44.3,3.8,5,VACUUM|JSONB|USING|RANK|AI,0,0,false,25.1
 (orphan — unreachable),postgresql,overview,true,infrastructure/postgresql/overview,/academies/infrastructure/postgresql/overview,false,402,12.6,1,49.1,5,9,JSONB|TEXT|FULL|ACID|SQL|USING|NEW|ARRAY|OS,0,1,false,32.9
 devops,prometheus,advanced,false,infrastructure/prometheus/advanced,/academies/devops/prometheus/advanced,false,10,2.5,0,-58,0,1,API,0,0,false,22
-devops,prometheus,certification,false,infrastructure/prometheus/certification,/academies/devops/prometheus/certification,false,239,11.4,0,43.4,3.3,5,PCA|CKA|CKAD|RPS|CPU,0,0,true,21.3
+devops,prometheus,certification,false,infrastructure/prometheus/certification,/academies/devops/prometheus/certification,false,236,11.2,0,44.5,3,5,PCA|CKA|CKAD|RPS|CPU,0,0,true,21.1
 devops,prometheus,cheatsheets,false,infrastructure/prometheus/cheatsheets,/academies/devops/prometheus/cheatsheets,false,9,2.3,0,-2.2,11.1,0,,0,0,false,20
 devops,prometheus,fundamentals,false,infrastructure/prometheus/fundamentals,/academies/devops/prometheus/fundamentals,false,199,15.3,2,51,1.5,2,HTTP|GET,0,0,false,23
 devops,prometheus,installation,false,infrastructure/prometheus/installation,/academies/devops/prometheus/installation,false,88,7.3,0,51.3,2.3,2,EOF|API,0,0,false,13.7

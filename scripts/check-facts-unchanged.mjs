@@ -32,47 +32,15 @@
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { loadIcd10Data, checkIcd10Codes, checkIcd10Descriptions, DOTTED_CODE_RE } from "./lib/icd10-check.mjs";
+import {
+  loadFactCorrections,
+  isOldFactApproved,
+  isNewFactApproved,
+  stripAllowedAnnotationLines,
+} from "./lib/fact-corrections.mjs";
 
 const ROOT = process.cwd();
-
-// Phase-B1 Part 2: data/fact-corrections.json is the audit trail for a
-// DELIBERATE fact correction (an outdated/wrong fact replaced with a
-// verified one), as opposed to an accidental drift this guard exists to
-// catch. Each entry names the file, the exact old fact string being
-// removed/changed (null if it's a pure addition), the exact new fact
-// string being introduced (null if it's a pure removal), and a source URL
-// — every entry MUST have a non-empty source, or the guard refuses to
-// trust it and treats it as if it didn't exist (fail closed, not open).
-// A correction only ever widens Rule 1/Rule 2 for the SPECIFIC file it
-// names — it is never a global allowlist for that fact string everywhere.
 const FACT_CORRECTIONS_PATH = `${ROOT}/data/fact-corrections.json`;
-
-function loadFactCorrections() {
-  let raw;
-  try {
-    raw = readFileSync(FACT_CORRECTIONS_PATH, "utf8");
-  } catch {
-    return { approvedOld: new Map(), approvedNew: new Map() };
-  }
-  const entries = JSON.parse(raw);
-  const approvedOld = new Map(); // file -> Set of old-fact strings allowed to go missing/change
-  const approvedNew = new Map(); // file -> Set of new-fact strings allowed outside :::simple
-  for (const entry of entries) {
-    if (!entry.file || !entry.source || typeof entry.source !== "string" || entry.source.trim() === "") {
-      console.error(`FAIL data/fact-corrections.json: entry missing a non-empty "file" or "source" — ${JSON.stringify(entry)}`);
-      process.exit(1);
-    }
-    if (entry.old != null) {
-      if (!approvedOld.has(entry.file)) approvedOld.set(entry.file, new Set());
-      approvedOld.get(entry.file).add(entry.old);
-    }
-    if (entry.new != null) {
-      if (!approvedNew.has(entry.file)) approvedNew.set(entry.file, new Set());
-      approvedNew.get(entry.file).add(entry.new);
-    }
-  }
-  return { approvedOld, approvedNew };
-}
 
 function gitDiffNames() {
   try {
@@ -267,7 +235,7 @@ function main() {
   }
 
   const { billableCodes, icd10Categories, billableDescriptions } = loadIcd10Data(ROOT);
-  const { approvedOld, approvedNew } = loadFactCorrections();
+  const corrections = loadFactCorrections(FACT_CORRECTIONS_PATH);
   let totalViolations = 0;
 
   for (const relPath of changedFiles) {
@@ -285,19 +253,27 @@ function main() {
 
     const { outside: newOutside, inside: newInside } = splitSimpleBlocks(newText);
     const oldFacts = oldText === null ? new Set() : extractFacts(oldText);
-    const newOutsideFacts = extractFacts(newOutside);
+    // The "_Last verified: <d> <Mon> <yyyy> against official sources._" line
+    // every certification page carries is a verification DATE, not a fact
+    // sourced from a vendor — there's no external URL to cite for it, so it
+    // never goes through data/fact-corrections.json. It's allowed by this
+    // narrow, exact line-pattern match instead (certification pages only),
+    // stripped before extracting what counts as a "new fact outside
+    // :::simple" so its own digits never need a correction entry at all.
+    const newOutsideForExtraction = stripAllowedAnnotationLines(newOutside, relPath);
+    const newOutsideFacts = extractFacts(newOutsideForExtraction);
     const newInsideFacts = extractFacts(newInside);
-    const newAllFacts = new Set([...newOutsideFacts, ...newInsideFacts]);
+    const newAllFacts = new Set([...extractFacts(newOutside), ...newInsideFacts]);
 
     const fileViolations = [];
-    const fileApprovedOld = approvedOld.get(relPath) ?? new Set();
-    const fileApprovedNew = approvedNew.get(relPath) ?? new Set();
 
     // Rule 1: every old fact must still appear somewhere in the new version
     // — UNLESS it's a deliberate, sourced correction recorded in
-    // data/fact-corrections.json for this exact file.
+    // data/fact-corrections.json for this exact file, with its context
+    // (the real surrounding line) verbatim present in the OLD text — a
+    // correction never approves by bare value alone.
     for (const fact of oldFacts) {
-      if (!newAllFacts.has(fact) && !fileApprovedOld.has(fact)) {
+      if (!newAllFacts.has(fact) && !isOldFactApproved(corrections, relPath, fact, oldText)) {
         fileViolations.push(`missing/changed fact: ${JSON.stringify(fact.slice(0, 80))}`);
       }
     }
@@ -305,9 +281,13 @@ function main() {
     // Rule 2: a fact that's new (wasn't in the old version at all) may only
     // appear inside a :::simple block, never in the ordinary page body —
     // UNLESS it's a deliberate, sourced correction recorded in
-    // data/fact-corrections.json for this exact file.
+    // data/fact-corrections.json for this exact file, with its context
+    // verbatim present in the NEW "outside" text — a correction never
+    // approves by bare value alone, so an unrelated later edit that
+    // happens to introduce the same bare value elsewhere in the same file
+    // is still caught (see scripts/test-fact-corrections.mjs).
     for (const fact of newOutsideFacts) {
-      if (!oldFacts.has(fact) && !fileApprovedNew.has(fact)) {
+      if (!oldFacts.has(fact) && !isNewFactApproved(corrections, relPath, fact, newOutsideForExtraction)) {
         fileViolations.push(`new fact introduced outside a :::simple block: ${JSON.stringify(fact.slice(0, 80))}`);
       }
     }

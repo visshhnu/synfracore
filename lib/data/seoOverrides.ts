@@ -26,7 +26,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
   },
   "/academies/web-dev/nodejs/certification": {
     title: "Node.js Certification (JSNAD/JSNSD): Current Status",
-    description: "OpenJS Foundation's Node.js certifications exist, but exam registration has paused. What that means for you, and how to check current status.",
+    description: "OpenJS Foundation's Node.js certifications exist, but exam registration has closed. What that means for you, and how to check current status.",
   },
   "/academies/web-dev/typescript/installation": {
     title: "How to Install TypeScript: npm, npx tsc, tsconfig",
@@ -42,7 +42,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
   },
   "/academies/databases/redis/certification": {
     title: "Redis Certification 2026: Associate Developer & Operator",
-    description: "Redis replaced its old certification in 2024. Here's what the new Redis Associate Developer and Software Operator exams actually cover.",
+    description: "Redis retired its old certification in 2024 and launched new Associate exams in 2026. Here's what they cover.",
   },
   "/academies/devops/prometheus/certification": {
     title: "Prometheus Certified Associate (PCA): Worth It?",

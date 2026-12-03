@@ -1,6 +1,6 @@
 # Prometheus Certification Guide
 
-_Last verified: 3 Dec 2026 against official sources (training.linuxfoundation.org)._
+_Last verified: 3 Dec 2026 against official sources._
 
 ## Certifications Available
 
