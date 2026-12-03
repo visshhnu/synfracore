@@ -32,11 +32,11 @@ Here's the coding consequence of not understanding this pathway. A coder who cod
 | Kidney filtering units | Diabetic nephropathy → CKD |
 | Peripheral nerves | Diabetic neuropathy |
 
-**Try it in 2 minutes:** A chart says "Type 2 diabetes with chronic kidney disease," and doesn't say anything about the two being unrelated. Should a coder use two separate codes, or one combination code — and what else does the code E11.22 still need alongside it?
+**Try it in 2 minutes:** A chart lists "Type 2 diabetes" and, separately, "chronic kidney disease" as two lines — no linking word, and nothing saying they're unrelated. Should a coder use two separate codes, or one combination code — and what else does the code E11.22 still need alongside it?
 
-**Answer:** One combination code: E11.22. ICD-10-CM's "with" convention (Guideline I.A.15) presumes diabetes and CKD are causally linked whenever documentation uses a linking term like "with," unless the provider specifically documents they're unrelated — the coder doesn't need separate proof of causation. E11.22 still needs an additional code for the documented CKD stage (N18.1-N18.6) — the combination code alone doesn't capture the stage.
+**Answer:** One combination code: E11.22. The link is presumed even when the provider just lists both conditions, because "with" in the Alphabetic Index links them (Guideline I.A.15) — the coder doesn't need the documentation to spell out "caused by." It doesn't apply only if the provider documents they're unrelated. E11.22 still needs an additional code for the documented CKD stage (N18.1-N18.6) — the combination code alone doesn't capture the stage.
 
-**Common mistake + fix:** Coding the two conditions separately, waiting for the chart to spell out "caused by." Fix: the "with" convention means the link is assumed by default — only code them separately if the provider documents they're unrelated.
+**Common mistake + fix:** Coding the two conditions separately, waiting for the chart to spell out "caused by" or "with." Fix: the Alphabetic Index's "with" convention links them by default even if the documentation never uses that word — only code them separately if the provider documents they're unrelated.
 
 **Memory line:** "With" means linked by default — code E11.22 plus the CKD stage, not two separate diagnoses.
 :::

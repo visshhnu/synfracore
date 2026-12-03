@@ -52,7 +52,7 @@
 
 **Try it in 2 minutes:** A patient is admitted as an inpatient with "pneumonia, rule out," and it's never ruled out before discharge. Is it coded as confirmed pneumonia, or as uncertain?
 
-**Answer:** Confirmed pneumonia. Inpatient coding treats an uncertain diagnosis as if confirmed when it isn't ruled out by discharge — unlike outpatient coding, which never assumes.
+**Answer:** Confirmed pneumonia. Inpatient coding treats an uncertain diagnosis as if confirmed when it isn't ruled out by discharge — unlike outpatient coding, which never assumes. Home health follows the outpatient rule: never code uncertain diagnoses; code the signs/symptoms.
 
 **Memory line:** Inpatient can confirm by default; outpatient never assumes.
 :::
@@ -79,7 +79,7 @@
 
 **Try it in 2 minutes:** "Probable pneumonia" is written on both an inpatient chart and a same-day outpatient visit note for two different patients. Which chart can code it as pneumonia?
 
-**Answer:** Only the inpatient chart. Inpatient coding can treat "probable" as confirmed if supported after study; outpatient coding must stay with the highest degree of certainty actually known, never as if confirmed.
+**Answer:** Only the inpatient chart. Inpatient coding can treat "probable" as confirmed if supported after study; outpatient coding must stay with the highest degree of certainty actually known, never as if confirmed. Home health follows the outpatient rule: never code uncertain diagnoses; code the signs/symptoms.
 
 **Memory line:** Inpatient = whole stay to confirm. Outpatient = one visit, stay with what's actually known.
 :::

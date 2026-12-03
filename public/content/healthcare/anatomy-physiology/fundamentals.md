@@ -104,7 +104,7 @@ Recognizing this distinction as a physiological fact about how the body's condit
 
 **Try it in 2 minutes:** A chart says the patient has long-standing kidney disease that just suddenly got worse this week. Is that acute, chronic, or both?
 
-**Answer:** Both — this is acute-on-chronic. The chronic kidney disease is long-standing and progressive, and the sudden worsening this week is a separate acute event on top of it; documentation needs to specify both, and coding needs to reflect both.
+**Answer:** Code the acute part only if the provider documents acute kidney injury or failure — N17.9 first, then N18.1-N18.6 for the documented stage (Guideline I.B.8). "Suddenly worse" alone isn't a diagnosis, so query if the chart doesn't document it as acute kidney injury or failure.
 
 **Memory line:** Same body part, different timeline, different code.
 :::

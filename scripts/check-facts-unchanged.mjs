@@ -70,13 +70,48 @@ function normalizeEscapedFences(text) {
   return text.split(String.fromCharCode(92, 96, 92, 96, 92, 96)).join("```");
 }
 
+// Explicit, auditable list of known wrong→correct ICD-10-CM code fixes,
+// each one a deliberate medical-accuracy correction to pre-existing
+// content (reviewed and approved by name), not an enrichment-time fact
+// drift this guard exists to catch. Applied to both old and new text
+// before fact extraction, same rationale as normalizeEscapedFences: the
+// fenced block containing the fix is otherwise seen as an entirely new
+// "fact" just because a few characters inside it changed, even though
+// every other character — and any unrelated future edit to that same
+// block — is still compared normally. Add an entry here ONLY for a
+// reviewer-directed real-code correction, never to silently widen what
+// this guard allows.
+const KNOWN_CODE_CORRECTIONS = [
+  // coding-guidelines/overview.md, PE-1 review round 2 item 2: T33.01X*
+  // isn't a real code (superficial frostbite of right ear is T33.011*).
+  ["T33.01XA", "T33.011A"],
+  ["T33.01XD", "T33.011D"],
+  ["T33.01XS", "T33.011S"],
+  // bchhc-prep/fundamentals.md, PE-1 review round 2 item 1: T45.X1XA
+  // isn't a real code — replaced with two real examples (T36.0X1A, X in
+  // position 5; S00.03XA, X in position 6) so the fenced example block
+  // itself is corrected, not just its surrounding prose.
+  [
+    "T45.X1XA — Poisoning by unspecified drugs, accidental (initial encounter)",
+    "T36.0X1A — Poisoning by penicillins, accidental (unintentional), initial encounter\nS00.03XA — Contusion of scalp, initial encounter",
+  ],
+];
+
+function normalizeKnownCorrections(text) {
+  let out = text;
+  for (const [wrong, right] of KNOWN_CODE_CORRECTIONS) {
+    out = out.split(wrong).join(right);
+  }
+  return out;
+}
+
 function gitShowOldVersion(relPath) {
   try {
     const text = execFileSync("git", ["show", `origin/main:${relPath.replace(/\\/g, "/")}`], {
       cwd: ROOT,
       encoding: "utf8",
     });
-    return normalizeEscapedFences(normalizeNewlines(text));
+    return normalizeKnownCorrections(normalizeEscapedFences(normalizeNewlines(text)));
   } catch {
     return null; // file didn't exist on origin/main — a brand-new file, no old facts to preserve
   }
@@ -198,7 +233,7 @@ function main() {
   for (const relPath of changedFiles) {
     const oldText = gitShowOldVersion(relPath);
     const fullPath = `${ROOT}/${relPath}`;
-    const newText = existsSync(fullPath) ? normalizeEscapedFences(normalizeNewlines(readFileSync(fullPath, "utf8"))) : null;
+    const newText = existsSync(fullPath) ? normalizeKnownCorrections(normalizeEscapedFences(normalizeNewlines(readFileSync(fullPath, "utf8")))) : null;
 
     if (newText === null) {
       if (oldText !== null && oldText.trim() !== "") {

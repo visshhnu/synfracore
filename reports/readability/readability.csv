@@ -1893,10 +1893,10 @@ finance,sebi-nism,fundamentals,/academies/finance/sebi-nism/fundamentals,false,2
 finance,sebi-nism,intermediate,/academies/finance/sebi-nism/intermediate,false,175,8.8,0,34.1,5.1,2,NISM|SEBI,0,0,true,17.2
 finance,sebi-nism,interview,/academies/finance/sebi-nism/interview,false,487,16.2,3,17,12.5,2,FPI|FDI,0,0,false,26.6
 finance,sebi-nism,overview,/academies/finance/sebi-nism/overview,false,621,18.8,7,26,7.6,4,NISM|MARKET|AMC|MF,0,1,true,37.4
-healthcare,anatomy-physiology,advanced,/academies/healthcare/anatomy-physiology/advanced,false,1324,22.1,15,32.4,6.5,3,CKD|CC|ICD,3,0,true,37.2
+healthcare,anatomy-physiology,advanced,/academies/healthcare/anatomy-physiology/advanced,false,1343,22.4,15,32.5,6.6,3,CKD|CC|ICD,3,0,true,37.1
 healthcare,anatomy-physiology,cheatsheets,/academies/healthcare/anatomy-physiology/cheatsheets,false,42,5.3,0,28.3,0,2,CKD|GFR,0,0,true,18.3
 healthcare,anatomy-physiology,faq,/academies/healthcare/anatomy-physiology/faq,false,545,23.7,6,21.7,9.5,1,CKD,0,0,false,33.3
-healthcare,anatomy-physiology,fundamentals,/academies/healthcare/anatomy-physiology/fundamentals,false,1207,20.8,12,32.4,5.7,3,ICD|COPD|GFR,1,0,true,32.8
+healthcare,anatomy-physiology,fundamentals,/academies/healthcare/anatomy-physiology/fundamentals,false,1215,20.9,11,32.5,5.7,3,ICD|COPD|GFR,1,0,true,31.7
 healthcare,anatomy-physiology,intermediate,/academies/healthcare/anatomy-physiology/intermediate,false,527,35.1,6,0,8.7,3,CKD|ICD|CM,0,0,false,50
 healthcare,anatomy-physiology,interview,/academies/healthcare/anatomy-physiology/interview,false,760,30.4,13,20.4,8.6,1,ICD,2,0,false,55.4
 healthcare,anatomy-physiology,notes,/academies/healthcare/anatomy-physiology/notes,false,470,19.6,4,11.8,10.2,3,ICD|CKD|DRG,1,0,false,35.9
@@ -1904,7 +1904,7 @@ healthcare,anatomy-physiology,overview,/academies/healthcare/anatomy-physiology/
 healthcare,anatomy-physiology,pyq,/academies/healthcare/anatomy-physiology/pyq,false,739,20.5,9,30,8,5,GFR|CKD|ICD|CM|TBSA,0,0,false,39
 healthcare,bchhc-prep,advanced,/academies/healthcare/bchhc-prep/advanced,false,188,26.9,2,29.7,4.8,7,CKD|HTN|HF|ICD|CM|VAC|ESRD,0,0,true,45.2
 healthcare,bchhc-prep,cheatsheets,/academies/healthcare/bchhc-prep/cheatsheets,false,64,6.4,0,25.9,12.5,6,HTN|CKD|OASIS|HF|PDGM|ESRD,0,0,true,26.8
-healthcare,bchhc-prep,fundamentals,/academies/healthcare/bchhc-prep/fundamentals,false,1051,22.8,8,35,5.8,7,SLP|ICD|CM|ST|NEC|NOS|PIN,0,0,true,37.4
+healthcare,bchhc-prep,fundamentals,/academies/healthcare/bchhc-prep/fundamentals,false,1129,24,11,35.7,5.2,7,SLP|ICD|CM|ST|NEC|NOS|PIN,0,0,true,40.9
 healthcare,bchhc-prep,intermediate,/academies/healthcare/bchhc-prep/intermediate,false,516,12.6,3,37.5,6.2,2,LUPA|PDGM,0,1,true,22.5
 healthcare,bchhc-prep,interview,/academies/healthcare/bchhc-prep/interview,false,1119,14.2,4,44,6.1,10,PDGM|OASIS|CKD|ICD|CM|BCHHC|SLP|CMS|CVA|VAC,0,0,false,34.2
 healthcare,bchhc-prep,overview,/academies/healthcare/bchhc-prep/overview,false,630,23.3,6,30.1,5.6,8,PDGM|BCHHC|ICD|CM|SOC|ROC|HIM|CMS,0,0,true,43.3
@@ -1927,7 +1927,7 @@ healthcare,coding-guidelines,intermediate,/academies/healthcare/coding-guideline
 healthcare,coding-guidelines,interview,/academies/healthcare/coding-guidelines/interview,false,403,13.4,0,46.5,5.2,6,ICD|CPT|CM|PCS|AAPC|AHIMA,0,0,false,22.7
 healthcare,coding-guidelines,overview,/academies/healthcare/coding-guidelines/overview,false,818,18.2,9,34.5,2.7,10,HIV|BMI|ICD|CM|HCC|CPT|MI|NEVER|RAF|CDC,1,1,true,47.3
 healthcare,coding-guidelines,projects,/academies/healthcare/coding-guidelines/projects,false,556,42.8,5,-1.2,6.1,3,ICD|CM|OGCR,0,0,false,49.1
-healthcare,coding-guidelines,roadmap,/academies/healthcare/coding-guidelines/roadmap,false,982,33.9,9,19.9,4.2,4,ICD|CM|AAPC|AHIMA,2,0,true,44.5
+healthcare,coding-guidelines,roadmap,/academies/healthcare/coding-guidelines/roadmap,false,1010,34.8,9,19.3,4.1,4,ICD|CM|AAPC|AHIMA,2,0,true,44.6
 healthcare,cpt,advanced,/academies/healthcare/cpt/advanced,false,48,12,1,30.7,4.2,4,CPT|NCCI|CMS|AMA,0,0,false,36.9
 healthcare,cpt,certification,/academies/healthcare/cpt/certification,false,79,15.8,1,44.1,2.5,3,CPT|AAPC|MCQ,0,0,true,29.2
 healthcare,cpt,cheatsheets,/academies/healthcare/cpt/cheatsheets,false,287,22.1,1,28.5,6.6,2,CPT|MCQ,1,0,true,25.2

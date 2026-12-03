@@ -131,33 +131,33 @@ These do not break homebound status if documented appropriately.
 - Position 7: 7th character extensions (encounter type, laterality)
 
 ### Placeholder X
-When a code requires a 7th character but has fewer than 6 characters, the letter X fills empty positions:
+When a code requires a 7th character but has fewer than 6 meaningful characters before it, the letter X fills every empty position up to the 6th:
 ```
-T45.X1XA — Poisoning by unspecified drugs, accidental (initial encounter)
+T36.0X1A — Poisoning by penicillins, accidental (unintentional), initial encounter
+S00.03XA — Contusion of scalp, initial encounter
 ```
-The first X fills position 4, the second X fills position 5.
+In T36.0X1A, position 5 has nothing meaningful to record, so it's filled with X. In S00.03XA, positions 4 and 5 already carry real detail — position 6 is the one with nothing meaningful to record, so that's the one filled with X instead.
 
 :::simple
-**One-line idea:** An ICD-10-CM code works like a PIN code — each position has its own fixed meaning.
+**One-line idea:** An ICD-10-CM code works like a PIN code — each position has its own fixed meaning, and the 7th position needs every position before it filled in, even with a placeholder.
 
-**Everyday comparison:** Like a 6-digit PIN code, where the first digits are the region and the later digits narrow it down to the exact locality.
+**Everyday comparison:** Like a 7-digit PIN code where the last digit is a checksum — if the digits before it are shorter than expected, the gap still has to be filled with a zero, not left blank, before the checksum digit.
 
 **The parts:**
 
 | Position | Meaning |
 |---|---|
 | 1-3 | Category (e.g., I50 = Heart failure) |
-| 4 | Etiology or body part |
-| 5 | Severity or laterality |
-| 7 | Encounter type/laterality extension — needs an "X" filler if positions before it are unused |
+| 4-6 | Detail — etiology, site, severity, laterality, whichever apply |
+| 7 | Extension (encounter type: A/D/S and similar — not laterality) |
 
-**Try it in 2 minutes:** Take the placeholder example above: it has real characters at positions 1-3 and at positions 6-7, but nothing meaningful at positions 4 and 5. Which two positions get filled with "X," and why?
+**Try it in 2 minutes:** S00.03XA has real characters at positions 1-3, 4, and 5, but nothing meaningful at position 6. Which position gets filled with "X," and why?
 
-**Answer:** Positions 4 and 5. They're filled with "X" because the code needs a 7th character but has nothing meaningful to put at positions 4 and 5, so those positions are held with placeholders rather than skipped.
+**Answer:** Position 6. Positions 4 and 5 already carry real detail (0 and 3), but the code still needs a 7th-character extension (A) — so the one remaining empty position before it, position 6, is held with "X" rather than skipped.
 
-**Common mistake + fix:** Dropping the "X" placeholders and writing the 7th character right after position 4. Fix: every unused position before the 7th character must be filled with "X" — never skipped.
+**Common mistake + fix:** Dropping the "X" placeholder and jumping straight from the last meaningful digit to the 7th character. Fix: every empty position up to the 6th must be filled with "X" — never skipped, regardless of how many positions that actually is.
 
-**Memory line:** No skipping positions — "X" holds the empty seat.
+**Memory line:** No skipping positions — "X" holds every empty seat up to the 6th.
 :::
 
 ## Try It (2 Minutes)

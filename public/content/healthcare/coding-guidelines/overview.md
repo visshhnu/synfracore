@@ -64,9 +64,9 @@ T14.90XA  Injury, unspecified — initial encounter
           ↑
           X is placeholder for position 6
 
-T33.01XA  Superficial frostbite of right ear, initial
-T33.01XD  same code, subsequent encounter
-T33.01XS  same code, sequela
+T33.011A  Superficial frostbite of right ear, initial
+T33.011D  same code, subsequent encounter
+T33.011S  same code, sequela
 
 Rules:
 - X has no meaning by itself
