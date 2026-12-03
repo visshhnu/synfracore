@@ -9,7 +9,7 @@ The [general resume-building chapter](/learn/career/resume/resume-building) cove
 Home health coding resumes get filtered by ATS software before a human reads them, same as any other role. Two things matter most here:
 
 - **Match the job posting's own terms.** If the posting says "ICD-10-CM," "OASIS," or "PDGM," use those exact terms somewhere in your resume — not just a close synonym.
-- **Don't bury your credential.** A certification like CPC, CCS, or COC should be visible near your name or in a dedicated "Certifications" line, not mentioned once in a paragraph. ATS systems and human reviewers both scan for it first.
+- **Don't bury your credential.** Lead with the home-health-specific credentials: HCS-D (BMSC) or BCHH-C (WellSky), plus COS-C or HCS-O as an OASIS-specific plus. CPC/CCS/COC are general credentials. List them too if you hold them. Any of these should be visible near your name or in a dedicated "Certifications" line, not mentioned once in a paragraph. ATS systems and human reviewers both scan for it first.
 
 ## Keyword List, Grouped by Area
 
@@ -17,7 +17,7 @@ Pull from this list based on what you've actually done — never list a term you
 
 **Coding systems and conventions:** ICD-10-CM, Excludes1/Excludes2, uncertain-diagnosis rule, sequencing, combination codes, laterality.
 
-**Home health specific:** OASIS, Plan of Care (POC), PDGM, face-to-face encounter, homebound status, recertification, ROC (Resumption of Care).
+**Home health specific:** OASIS, Plan of Care (POC), PDGM, face-to-face encounter, homebound status, recertification, ROC (Resumption of Care), HCS-D, BCHH-C, COS-C, HCS-O.
 
 **Compliance and audit:** ADR (Additional Documentation Request), RCD (Review Choice Demonstration), TPE (Targeted Probe and Educate), physician query, documentation integrity.
 
