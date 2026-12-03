@@ -521,7 +521,7 @@ ${noExampleRows}
 
 ## Orphan content (not served by any live route)
 
-${orphanRows.length} file(s) under \`public/content/\` are not reachable through any registry entry in \`lib/content/index.ts\` whose (academy, technology) is actually declared in \`lib/data/academies.ts\` — visiting its would-be URL redirects to \`/academies\` (see \`scripts/check-academy-mapping.mjs\`, added in Phase-A Part 1). Grouped by their physical folder, since that's the only thing distinguishing them:
+${orphanRows.length} file(s) under \`public/content/\` have no entry in \`lib/content/index.ts\` at all — the registry generator (\`scripts/generate-content-registry.mjs\`) already drops any entry whose (academy, technology) isn't declared in \`lib/data/academies.ts\` (3-segment routes) or \`lib/data/education.ts\` (4-segment \`/learn\` routes); these files were never even written to the registry, so visiting their would-be URL 404s or redirects (see \`scripts/check-academy-mapping.mjs\`, added in Phase-A Part 1). Grouped by their physical folder, since that's the only thing distinguishing them:
 
 | Physical folder | File count |
 |---|---|

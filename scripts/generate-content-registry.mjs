@@ -50,6 +50,7 @@ function loadModule(entryPoint) {
 
 const { getAllTechnologies } = loadModule(join(ROOT, "lib/data/academies.ts"));
 const { techSections, nonTechSections, nonTechAcademyIds } = loadModule(join(ROOT, "lib/data/navigation.ts"));
+const { educationBoards } = loadModule(join(ROOT, "lib/data/education.ts"));
 
 // ── Step 1: parse existing registry entries, keep only those whose value
 // file still exists on disk. ─────────────────────────────────────────────
@@ -161,7 +162,26 @@ const STALE_ALIAS_FIX_KEYS = new Set([
 // gate-cse, gate-ece, healthcare-admin, hcpcs, icd-10-cm, etc.) that moved
 // to healthcare/exams/education/essentials long ago. These rows were never
 // reachable, so dropping them changes no live URL.
+//
+// REGRESSION FIX (2026-12-03): the check above is only valid for keys
+// shaped "academy/technology/section" (3 segments, single-segment
+// technology) — which is how app/academies/[academy]/[technology]/
+// [section]/page.tsx + lib/data/academies.ts work. But
+// app/learn/[board]/[subject]/[chapter]/page.tsx serves content via
+// registry keys shaped "education/<board>/<subject>/<chapter>" (4
+// segments — technology is really "<board>/<subject>" combined), declared
+// in lib/data/education.ts, NOT academies.ts. Testing those keys against
+// `declaredPairs` (which only knows academies.ts) wrongly treated every
+// "education/*" key as unreachable and dropped ~185 real, live /learn
+// entries. Education content is checked against its own exact-key set
+// instead, built from every board/subject/chapter triple education.ts
+// actually declares.
 const declaredPairs = new Set(getAllTechnologies().map((t) => `${t.academy}/${t.slug}`));
+const declaredEducationKeys = new Set(
+  educationBoards.flatMap((b) =>
+    b.subjects.flatMap((s) => s.chapters.map((c) => `education/${b.slug}/${s.slug}/${c.slug}`))
+  )
+);
 
 const registry = new Map();
 let droppedBroken = 0;
@@ -173,9 +193,18 @@ for (const [key, value] of existingEntries) {
     console.log(`  dropped (target missing): ${key} -> ${value}.md`);
     continue;
   }
-  const keyAcademy = key.split("/")[0];
-  const keyTech = key.split("/")[1];
-  if (!declaredPairs.has(`${keyAcademy}/${keyTech}`)) {
+  const keySegments = key.split("/");
+  const keyAcademy = keySegments[0];
+  const keyTech = keySegments[1];
+  // "education/" is ambiguous: academies.ts ALSO declares a real
+  // "education" academy (java, cpp, hr-interview, ...) using the normal
+  // 3-segment academy/tech/section shape, distinct from lib/data/
+  // education.ts's 4-segment academy/board/subject/chapter shape used by
+  // /learn. Only the 4-segment form is checked against declaredEducationKeys.
+  const reachable = keyAcademy === "education" && keySegments.length === 4
+    ? declaredEducationKeys.has(key)
+    : declaredPairs.has(`${keyAcademy}/${keyTech}`);
+  if (!reachable) {
     droppedUnreachable++;
     console.log(`  dropped (key's academy/technology not declared — unreachable): ${key} -> ${value}.md`);
     continue;

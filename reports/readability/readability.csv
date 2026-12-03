@@ -1158,28 +1158,28 @@ economics,micro-economics,overview,false,economics/micro-economics/overview,/aca
 economics,rbi-monetary-policy,fundamentals,false,economics/rbi-monetary-policy/fundamentals,/academies/economics/rbi-monetary-policy/fundamentals,false,548,18.3,8,33.9,5.5,5,RBI|LAF|OMO|MPC|MCLR,0,0,true,39.2
 economics,rbi-monetary-policy,intermediate,false,economics/rbi-monetary-policy/intermediate,/academies/economics/rbi-monetary-policy/intermediate,false,232,13.6,3,26.7,6,6,RBI|US|MOSPI|FDI|FPI|COVID,0,0,true,37.2
 economics,rbi-monetary-policy,overview,false,economics/rbi-monetary-policy/overview,/academies/economics/rbi-monetary-policy/overview,false,735,17.9,9,43,3.9,5,RBI|GDP|INR|CPI|CRR,0,1,true,37.4
-(orphan — unreachable),banking,awareness/banking-basics,true,education/banking/awareness/banking-basics,/academies/education/banking/awareness/banking-basics,true,697,10.4,4,46.5,6,10,IBPS|SBI|NABARD|SIDBI|BASEL|PNB|HDFC|ICICI|AU|EXIM,0,0,true,34.3
-(orphan — unreachable),banking,awareness/current-affairs,true,education/banking/awareness/current-affairs,/academies/education/banking/awareness/current-affairs,true,559,18,5,40.1,3,9,RBI|PO|CRR|SLR|SEBI|IMF|GDP|HDI|ISRO,0,0,false,39.7
-(orphan — unreachable),banking,awareness/financial-awareness,true,education/banking/awareness/financial-awareness,/academies/education/banking/awareness/financial-awareness,true,568,12.1,3,37.4,5.3,10,SEBI|IRDAI|PFRDA|MSME|PM|SC|ST|NHB|NABARD|SIDBI,0,0,true,36.3
-(orphan — unreachable),banking,english/cloze-test,true,education/banking/english/cloze-test,/academies/education/banking/english/cloze-test,true,530,15.6,3,43.2,4.7,1,TO,0,0,false,18.7
-(orphan — unreachable),banking,english/error-detection,true,education/banking/english/error-detection,/academies/education/banking/english/error-detection,true,652,21,9,46.5,2.6,4,HAS|WAS|PO|IBPS,0,0,true,36.1
-(orphan — unreachable),banking,english/reading-comprehension,true,education/banking/english/reading-comprehension,/academies/education/banking/english/reading-comprehension,true,592,12.3,3,57.1,3,3,PO|IBPS|SBI,0,0,false,18.3
-(orphan — unreachable),banking,english/sentence-improvement,true,education/banking/english/sentence-improvement,/academies/education/banking/english/sentence-improvement,true,672,18.2,7,43.6,2.4,3,RBI|PO|IBPS,0,0,false,28.6
+education,banking,awareness/banking-basics,false,education/banking/awareness/banking-basics,/academies/education/banking/awareness/banking-basics,true,697,10.4,4,46.5,6,10,IBPS|SBI|NABARD|SIDBI|BASEL|PNB|HDFC|ICICI|AU|EXIM,0,0,true,34.3
+education,banking,awareness/current-affairs,false,education/banking/awareness/current-affairs,/academies/education/banking/awareness/current-affairs,true,559,18,5,40.1,3,9,RBI|PO|CRR|SLR|SEBI|IMF|GDP|HDI|ISRO,0,0,false,39.7
+education,banking,awareness/financial-awareness,false,education/banking/awareness/financial-awareness,/academies/education/banking/awareness/financial-awareness,true,568,12.1,3,37.4,5.3,10,SEBI|IRDAI|PFRDA|MSME|PM|SC|ST|NHB|NABARD|SIDBI,0,0,true,36.3
+education,banking,english/cloze-test,false,education/banking/english/cloze-test,/academies/education/banking/english/cloze-test,true,530,15.6,3,43.2,4.7,1,TO,0,0,false,18.7
+education,banking,english/error-detection,false,education/banking/english/error-detection,/academies/education/banking/english/error-detection,true,652,21,9,46.5,2.6,4,HAS|WAS|PO|IBPS,0,0,true,36.1
+education,banking,english/reading-comprehension,false,education/banking/english/reading-comprehension,/academies/education/banking/english/reading-comprehension,true,592,12.3,3,57.1,3,3,PO|IBPS|SBI,0,0,false,18.3
+education,banking,english/sentence-improvement,false,education/banking/english/sentence-improvement,/academies/education/banking/english/sentence-improvement,true,672,18.2,7,43.6,2.4,3,RBI|PO|IBPS,0,0,false,28.6
 (orphan — unreachable),banking,overview,true,education/banking/overview,/academies/education/banking/overview,false,607,24.3,8,38.8,4.9,6,PO|IBPS|MCQ|SBI|RBI|SSC,0,1,true,47.2
-(orphan — unreachable),banking,quant/data-interpretation,true,education/banking/quant/data-interpretation,/academies/education/banking/quant/data-interpretation,true,522,8.6,1,64.1,3.4,0,,0,0,false,8.2
-(orphan — unreachable),banking,quant/number-system,true,education/banking/quant/number-system,/academies/education/banking/quant/number-system,true,516,8.5,2,72.5,4.5,4,PO|IBPS|SBI|RRB,0,0,false,15.5
-(orphan — unreachable),banking,quant/percentage,true,education/banking/quant/percentage,/academies/education/banking/quant/percentage,true,308,8.1,2,73.1,2.6,0,,0,0,false,8.5
-(orphan — unreachable),banking,quant/profit-loss,true,education/banking/quant/profit-loss,/academies/education/banking/quant/profit-loss,true,346,7.7,2,80.4,1.7,1,MP,0,0,false,8.6
-(orphan — unreachable),banking,quant/series-sequence,true,education/banking/quant/series-sequence,/academies/education/banking/quant/series-sequence,true,383,5.7,1,68.9,1.6,0,,0,0,false,7.1
-(orphan — unreachable),banking,quant/simple-compound-interest,true,education/banking/quant/simple-compound-interest,/academies/education/banking/quant/simple-compound-interest,true,316,10.2,2,73.1,1.9,3,SI|CI|RT,0,0,false,15.3
-(orphan — unreachable),banking,quant/time-speed-distance,true,education/banking/quant/time-speed-distance,/academies/education/banking/quant/time-speed-distance,true,426,8.2,2,79.4,1.4,2,DS|US,0,0,false,10.4
-(orphan — unreachable),banking,quant/time-work,true,education/banking/quant/time-work,/academies/education/banking/quant/time-work,true,488,9,2,81.7,1.6,0,,0,0,false,5.9
-(orphan — unreachable),banking,reasoning/blood-relations,true,education/banking/reasoning/blood-relations,/academies/education/banking/reasoning/blood-relations,true,558,13,4,65.9,2.3,0,,0,0,false,12.4
-(orphan — unreachable),banking,reasoning/coding-decoding,true,education/banking/reasoning/coding-decoding,/academies/education/banking/reasoning/coding-decoding,true,574,10.8,3,72.6,1.9,3,CODING|CAT|DOG,0,1,false,17.1
-(orphan — unreachable),banking,reasoning/direction-distance,true,education/banking/reasoning/direction-distance,/academies/education/banking/reasoning/direction-distance,true,516,9.4,1,72.1,1.6,0,,0,0,false,6.7
-(orphan — unreachable),banking,reasoning/inequality,true,education/banking/reasoning/inequality,/academies/education/banking/reasoning/inequality,true,388,15.5,4,77.7,1,0,,2,0,false,22.6
-(orphan — unreachable),banking,reasoning/puzzles-seating,true,education/banking/reasoning/puzzles-seating,/academies/education/banking/reasoning/puzzles-seating,true,712,8.9,2,65.1,2.5,3,PO|IBPS|SBI,1,0,false,15.8
-(orphan — unreachable),banking,reasoning/syllogism,true,education/banking/reasoning/syllogism,/academies/education/banking/reasoning/syllogism,true,663,12.8,7,57.1,3.2,3,II|CAN|DOES,0,1,true,24.7
+education,banking,quant/data-interpretation,false,education/banking/quant/data-interpretation,/academies/education/banking/quant/data-interpretation,true,522,8.6,1,64.1,3.4,0,,0,0,false,8.2
+education,banking,quant/number-system,false,education/banking/quant/number-system,/academies/education/banking/quant/number-system,true,516,8.5,2,72.5,4.5,4,PO|IBPS|SBI|RRB,0,0,false,15.5
+education,banking,quant/percentage,false,education/banking/quant/percentage,/academies/education/banking/quant/percentage,true,308,8.1,2,73.1,2.6,0,,0,0,false,8.5
+education,banking,quant/profit-loss,false,education/banking/quant/profit-loss,/academies/education/banking/quant/profit-loss,true,346,7.7,2,80.4,1.7,1,MP,0,0,false,8.6
+education,banking,quant/series-sequence,false,education/banking/quant/series-sequence,/academies/education/banking/quant/series-sequence,true,383,5.7,1,68.9,1.6,0,,0,0,false,7.1
+education,banking,quant/simple-compound-interest,false,education/banking/quant/simple-compound-interest,/academies/education/banking/quant/simple-compound-interest,true,316,10.2,2,73.1,1.9,3,SI|CI|RT,0,0,false,15.3
+education,banking,quant/time-speed-distance,false,education/banking/quant/time-speed-distance,/academies/education/banking/quant/time-speed-distance,true,426,8.2,2,79.4,1.4,2,DS|US,0,0,false,10.4
+education,banking,quant/time-work,false,education/banking/quant/time-work,/academies/education/banking/quant/time-work,true,488,9,2,81.7,1.6,0,,0,0,false,5.9
+education,banking,reasoning/blood-relations,false,education/banking/reasoning/blood-relations,/academies/education/banking/reasoning/blood-relations,true,558,13,4,65.9,2.3,0,,0,0,false,12.4
+education,banking,reasoning/coding-decoding,false,education/banking/reasoning/coding-decoding,/academies/education/banking/reasoning/coding-decoding,true,574,10.8,3,72.6,1.9,3,CODING|CAT|DOG,0,1,false,17.1
+education,banking,reasoning/direction-distance,false,education/banking/reasoning/direction-distance,/academies/education/banking/reasoning/direction-distance,true,516,9.4,1,72.1,1.6,0,,0,0,false,6.7
+education,banking,reasoning/inequality,false,education/banking/reasoning/inequality,/academies/education/banking/reasoning/inequality,true,388,15.5,4,77.7,1,0,,2,0,false,22.6
+education,banking,reasoning/puzzles-seating,false,education/banking/reasoning/puzzles-seating,/academies/education/banking/reasoning/puzzles-seating,true,712,8.9,2,65.1,2.5,3,PO|IBPS|SBI,1,0,false,15.8
+education,banking,reasoning/syllogism,false,education/banking/reasoning/syllogism,/academies/education/banking/reasoning/syllogism,true,663,12.8,7,57.1,3.2,3,II|CAN|DOES,0,1,true,24.7
 education,c-programming,advanced,false,education/c-programming/advanced,/academies/education/c-programming/advanced,false,125,9.6,1,50.2,4,0,,0,0,false,14.6
 education,c-programming,certification,false,education/c-programming/certification,/academies/education/c-programming/certification,false,65,8.1,1,37.2,6.2,9,GATE|MEMORY|CS|FILE|NPTEL|MCQ|IBM|IIT|FOCUS,0,0,true,38.1
 education,c-programming,cheatsheets,false,education/c-programming/cheatsheets,/academies/education/c-programming/cheatsheets,false,3,3,0,34.6,0,0,,0,0,false,13.1
@@ -1190,13 +1190,13 @@ education,c-programming,labs,false,education/c-programming/labs,/academies/educa
 education,c-programming,overview,false,education/c-programming/overview,/academies/education/c-programming/overview,false,789,25.5,10,34.7,7.5,5,GATE|CPU|CS|OOP|OS,0,1,true,44.9
 education,c-programming,projects,false,education/c-programming/projects,/academies/education/c-programming/projects,false,583,18.8,5,38.3,5.5,0,,0,0,false,22
 education,c-programming,roadmap,false,education/c-programming/roadmap,/academies/education/c-programming/roadmap,false,581,27.7,7,29.2,5.2,1,GATE,1,0,true,37.6
-(orphan — unreachable),career,aptitude/aptitude-fundamentals,true,education/career/aptitude/aptitude-fundamentals,/academies/education/career/aptitude/aptitude-fundamentals,true,484,8.3,2,52.4,3.9,1,SSC,0,0,false,13.6
-(orphan — unreachable),career,interview/interview-preparation,true,education/career/interview/interview-preparation,/academies/education/career/interview/interview-preparation,true,791,14.4,5,51.7,4.2,3,STAR|XYZ|API,0,0,true,21.1
+education,career,aptitude/aptitude-fundamentals,false,education/career/aptitude/aptitude-fundamentals,/academies/education/career/aptitude/aptitude-fundamentals,true,484,8.3,2,52.4,3.9,1,SSC,0,0,false,13.6
+education,career,interview/interview-preparation,false,education/career/interview/interview-preparation,/academies/education/career/interview/interview-preparation,true,791,14.4,5,51.7,4.2,3,STAR|XYZ|API,0,0,true,21.1
 (orphan — unreachable),career,overview,true,education/career/overview,/academies/education/career/overview,false,509,16.4,5,30.6,6.1,0,,0,0,true,23.6
-(orphan — unreachable),career,placement/placement-training,true,education/career/placement/placement-training,/academies/education/career/placement/placement-training,true,605,8.9,0,36,5.8,6,GD|HR|DBMS|OS|DSA|OOP,0,0,false,24.8
-(orphan — unreachable),career,resume/resume-building,true,education/career/resume/resume-building,/academies/education/career/resume/resume-building,true,366,11.4,2,33,4.9,3,AWS|API|JD,0,0,false,23.2
-(orphan — unreachable),career,resume/resume-home-health-coder,true,education/career/resume/resume-home-health-coder,/academies/education/career/resume/resume-home-health-coder,true,720,15.7,3,47,5.7,10,ATS|OASIS|PDGM|AI|HCS|ICD|CM|EMR|BCHH|COS,2,0,false,37.4
-(orphan — unreachable),career,resume/resume-mis-executive,true,education/career/resume/resume-mis-executive,/academies/education/career/resume/resume-mis-executive,true,689,16.8,3,44,4.2,8,SQL|ATS|BI|CRM|AI|VBA|ERP|SAP,2,0,false,34.4
+education,career,placement/placement-training,false,education/career/placement/placement-training,/academies/education/career/placement/placement-training,true,605,8.9,0,36,5.8,6,GD|HR|DBMS|OS|DSA|OOP,0,0,false,24.8
+education,career,resume/resume-building,false,education/career/resume/resume-building,/academies/education/career/resume/resume-building,true,366,11.4,2,33,4.9,3,AWS|API|JD,0,0,false,23.2
+education,career,resume/resume-home-health-coder,false,education/career/resume/resume-home-health-coder,/academies/education/career/resume/resume-home-health-coder,true,720,15.7,3,47,5.7,10,ATS|OASIS|PDGM|AI|HCS|ICD|CM|EMR|BCHH|COS,2,0,false,37.4
+education,career,resume/resume-mis-executive,false,education/career/resume/resume-mis-executive,/academies/education/career/resume/resume-mis-executive,true,689,16.8,3,44,4.2,8,SQL|ATS|BI|CRM|AI|VBA|ERP|SAP,2,0,false,34.4
 education,cn,advanced,false,education/cn/advanced,/academies/education/cn/advanced,false,153,17,2,11,6.5,6,RTT|TCP|BDP|XOR|MSS|GATE,0,0,false,43.1
 education,cn,certification,false,education/cn/certification,/academies/education/cn/certification,false,43,7.2,1,10.7,9.3,10,HTTP|DNS|SYN|MCQ|DHCP|GATE|NAT|NPTEL|OSI|SMTP,0,0,true,47.9
 education,cn,cheatsheets,false,education/cn/cheatsheets,/academies/education/cn/cheatsheets,false,313,24.1,1,28.1,6.1,3,TCP|IP|MCQ,1,1,true,30.1
@@ -1234,9 +1234,9 @@ education,dbms,interview,false,education/dbms/interview,/academies/education/dbm
 education,dbms,overview,false,education/dbms/overview,/academies/education/dbms/overview,false,361,19,5,44.6,3.3,8,GATE|FD|SQL|ACID|INT|READ|COLUMN|DB,0,1,true,46.1
 education,dbms,projects,false,education/dbms/projects,/academies/education/dbms/projects,false,699,22.5,6,25.4,8.9,2,ER|ACID,0,0,false,30.5
 education,dbms,roadmap,false,education/dbms/roadmap,/academies/education/dbms/roadmap,false,510,24.3,7,15.6,7.3,2,GATE|ACID,0,0,true,40.9
-(orphan — unreachable),defence,cds/cds-exam,true,education/defence/cds/cds-exam,/academies/education/defence/cds/cds-exam,true,678,13.8,4,29.1,6.2,10,INS|CSA|SI|GK|IMA|INA|AFA|ICBM|TSA|PRT,0,0,false,39.1
-(orphan — unreachable),defence,nda/general-ability,true,education/defence/nda/general-ability,/academies/education/defence/nda/general-ability,true,673,16.4,5,25,6.1,3,GK|CDS|INS,0,0,false,28.3
-(orphan — unreachable),defence,nda/mathematics,true,education/defence/nda/mathematics,/academies/education/defence/nda/mathematics,true,385,11,3,73.3,3.4,3,NDA|GP|AP,0,0,false,16.5
+education,defence,cds/cds-exam,false,education/defence/cds/cds-exam,/academies/education/defence/cds/cds-exam,true,678,13.8,4,29.1,6.2,10,INS|CSA|SI|GK|IMA|INA|AFA|ICBM|TSA|PRT,0,0,false,39.1
+education,defence,nda/general-ability,false,education/defence/nda/general-ability,/academies/education/defence/nda/general-ability,true,673,16.4,5,25,6.1,3,GK|CDS|INS,0,0,false,28.3
+education,defence,nda/mathematics,false,education/defence/nda/mathematics,/academies/education/defence/nda/mathematics,true,385,11,3,73.3,3.4,3,NDA|GP|AP,0,0,false,16.5
 (orphan — unreachable),defence,overview,true,education/defence/overview,/academies/education/defence/overview,false,501,16.2,5,32,6,4,NDA|CDS|AFCAT|MNS,0,0,true,31.3
 education,dsa,advanced,false,education/dsa/advanced,/academies/education/dsa/advanced,false,600,23.1,9,42.4,6.3,1,DP,0,0,false,34.3
 education,dsa,certification,false,education/dsa/certification,/academies/education/dsa/certification,false,45,6.4,0,8.6,6.7,3,DSA|BST|DP,0,0,true,24.3
@@ -1247,28 +1247,28 @@ education,dsa,interview,false,education/dsa/interview,/academies/education/dsa/i
 education,dsa,overview,false,education/dsa/overview,/academies/education/dsa/overview,false,907,24.5,12,44.8,4.1,0,,0,1,true,34.2
 education,dsa,projects,false,education/dsa/projects,/academies/education/dsa/projects,false,724,21.3,8,32.3,8.6,0,,0,0,false,27.7
 education,dsa,roadmap,false,education/dsa/roadmap,/academies/education/dsa/roadmap,false,634,30.2,9,23.5,6.5,0,,1,0,true,42.4
-(orphan — unreachable),finance,accounting/accounting-basics,true,education/finance/accounting/accounting-basics,/academies/education/finance/accounting/accounting-basics,true,468,8.2,0,39.1,3.2,1,COGS,0,0,false,14.2
-(orphan — unreachable),finance,banking-finance/investment-basics,true,education/finance/banking-finance/investment-basics,/academies/education/finance/banking-finance/investment-basics,true,330,4.9,0,42.1,6.4,10,CASA|IMPS|UPI|NPCI|LTCG|IRDAI|CIBIL|NEFT|RTGS|VPA,0,0,false,31.6
-(orphan — unreachable),finance,economics/macro-economics,true,education/finance/economics/macro-economics,/academies/education/finance/economics/macro-economics,true,548,9.3,0,33.9,5.7,4,RBI|NNP|OMO|CAD,0,0,false,21.2
+education,finance,accounting/accounting-basics,false,education/finance/accounting/accounting-basics,/academies/education/finance/accounting/accounting-basics,true,468,8.2,0,39.1,3.2,1,COGS,0,0,false,14.2
+education,finance,banking-finance/investment-basics,false,education/finance/banking-finance/investment-basics,/academies/education/finance/banking-finance/investment-basics,true,330,4.9,0,42.1,6.4,10,CASA|IMPS|UPI|NPCI|LTCG|IRDAI|CIBIL|NEFT|RTGS|VPA,0,0,false,31.6
+education,finance,economics/macro-economics,false,education/finance/economics/macro-economics,/academies/education/finance/economics/macro-economics,true,548,9.3,0,33.9,5.7,4,RBI|NNP|OMO|CAD,0,0,false,21.2
 (orphan — unreachable),finance,overview,true,education/finance/overview,/academies/education/finance/overview,false,522,16.8,5,35.1,4.8,5,GST|TDS|CA|CS|CMA,0,0,true,32.7
-(orphan — unreachable),finance,stock-market/stock-market-basics,true,education/finance/stock-market/stock-market-basics,/academies/education/finance/stock-market/stock-market-basics,true,487,7.9,0,48.6,5.5,5,MA|NIFTY|VIX|NSDL|CDSL,0,0,false,20.3
+education,finance,stock-market/stock-market-basics,false,education/finance/stock-market/stock-market-basics,/academies/education/finance/stock-market/stock-market-basics,true,487,7.9,0,48.6,5.5,5,MA|NIFTY|VIX|NSDL|CDSL,0,0,false,20.3
 (orphan — unreachable),finance,taxation/taxation-gst,true,education/finance/taxation/taxation-gst,/academies/education/finance/taxation/taxation-gst,true,403,8.6,0,58.7,2.5,7,FY|GTI|GSTR|AY|VAT|CGST|GSTIN,0,0,true,22.3
-(orphan — unreachable),gate,cse/arrays-strings,true,education/gate/cse/arrays-strings,/academies/education/gate/cse/arrays-strings,true,671,11.2,2,57.6,3,2,GATE|CSE,0,0,true,14.5
-(orphan — unreachable),gate,cse/dbms/er-model,true,education/gate/cse/dbms/er-model,/academies/education/gate/cse/dbms/er-model,true,307,8.5,1,40.8,5.9,7,PK|FK|ER|GATE|COURSE|NAME|EID,0,0,false,27.5
-(orphan — unreachable),gate,cse/dbms/normalisation,true,education/gate/cse/dbms/normalisation,/academies/education/gate/cse/dbms/normalisation,true,498,8.4,0,61.7,2.8,3,FD|GATE|CK,0,1,false,16.2
-(orphan — unreachable),gate,cse/dbms/relational-algebra,true,education/gate/cse/dbms/relational-algebra,/academies/education/gate/cse/dbms/relational-algebra,true,344,9.1,1,65.3,2.6,4,GATE|RA|SID|CID,0,0,false,16.5
-(orphan — unreachable),gate,cse/dbms/sql,true,education/gate/cse/dbms/sql,/academies/education/gate/cse/dbms/sql,true,332,10.4,3,69.7,0.6,5,GATE|EXISTS|BEFORE|AFTER|FULL,0,0,false,21.7
-(orphan — unreachable),gate,cse/dbms/transactions,true,education/gate/cse/dbms/transactions,/academies/education/gate/cse/dbms/transactions,true,295,7.8,0,43.8,2.4,3,GATE|ACID|DB,0,0,false,17.2
-(orphan — unreachable),gate,cse/dynamic-programming,true,education/gate/cse/dynamic-programming,/academies/education/gate/cse/dynamic-programming,true,638,8.4,1,63.2,2.5,2,GATE|NP,0,0,false,12.2
-(orphan — unreachable),gate,cse/graphs,true,education/gate/cse/graphs,/academies/education/gate/cse/graphs,true,861,12,6,65.6,1.5,5,GATE|DAG|CSE|PQ|VE,0,0,false,21.9
-(orphan — unreachable),gate,cse/linked-lists,true,education/gate/cse/linked-lists,/academies/education/gate/cse/linked-lists,true,304,8.4,0,78.3,1,2,GATE|LL,0,0,true,8.3
-(orphan — unreachable),gate,cse/os/file-systems,true,education/gate/cse/os/file-systems,/academies/education/gate/cse/os/file-systems,true,306,6.4,0,54.9,1.3,3,GATE|FCFS|LOOK,0,0,false,15
-(orphan — unreachable),gate,cse/os/memory-management,true,education/gate/cse/os/memory-management,/academies/education/gate/cse/os/memory-management,true,337,7.8,0,56.3,1.5,4,GATE|EAT|FIFO|OPT,0,0,false,16.7
-(orphan — unreachable),gate,cse/os/process-management,true,education/gate/cse/os/process-management,/academies/education/gate/cse/os/process-management,true,328,6.7,0,70,3,6,BT|CPU|AT|TAT|GATE|CT,0,0,false,18
-(orphan — unreachable),gate,cse/os/synchronisation,true,education/gate/cse/os/synchronisation,/academies/education/gate/cse/os/synchronisation,true,355,10.4,3,49.7,1.4,2,GATE|CS,0,0,false,19.4
-(orphan — unreachable),gate,cse/sorting,true,education/gate/cse/sorting,/academies/education/gate/cse/sorting,true,239,9.2,0,53.1,4.2,3,GATE|YES|NO,0,0,true,15.4
-(orphan — unreachable),gate,cse/stacks-queues,true,education/gate/cse/stacks-queues,/academies/education/gate/cse/stacks-queues,true,316,8.5,1,57.1,2.8,3,GATE|LIFO|FIFO,0,0,false,16.2
-(orphan — unreachable),gate,cse/trees,true,education/gate/cse/trees,/academies/education/gate/cse/trees,true,370,11.6,3,74.6,1.4,7,BST|AVL|GATE|LR|RL|LL|RR,0,0,false,24.7
+education,gate-cse,dsa/arrays-strings,false,education/gate/cse/arrays-strings,/academies/education/gate-cse/dsa/arrays-strings,true,671,11.2,2,57.6,3,2,GATE|CSE,0,0,true,14.5
+education,gate-cse,dbms/er-model,false,education/gate/cse/dbms/er-model,/academies/education/gate-cse/dbms/er-model,true,307,8.5,1,40.8,5.9,7,PK|FK|ER|GATE|COURSE|NAME|EID,0,0,false,27.5
+education,gate-cse,dbms/normalisation,false,education/gate/cse/dbms/normalisation,/academies/education/gate-cse/dbms/normalisation,true,498,8.4,0,61.7,2.8,3,FD|GATE|CK,0,1,false,16.2
+education,gate-cse,dbms/relational-algebra,false,education/gate/cse/dbms/relational-algebra,/academies/education/gate-cse/dbms/relational-algebra,true,344,9.1,1,65.3,2.6,4,GATE|RA|SID|CID,0,0,false,16.5
+education,gate-cse,dbms/sql,false,education/gate/cse/dbms/sql,/academies/education/gate-cse/dbms/sql,true,332,10.4,3,69.7,0.6,5,GATE|EXISTS|BEFORE|AFTER|FULL,0,0,false,21.7
+education,gate-cse,dbms/transactions,false,education/gate/cse/dbms/transactions,/academies/education/gate-cse/dbms/transactions,true,295,7.8,0,43.8,2.4,3,GATE|ACID|DB,0,0,false,17.2
+education,gate-cse,dsa/dynamic-programming,false,education/gate/cse/dynamic-programming,/academies/education/gate-cse/dsa/dynamic-programming,true,638,8.4,1,63.2,2.5,2,GATE|NP,0,0,false,12.2
+education,gate-cse,dsa/graphs,false,education/gate/cse/graphs,/academies/education/gate-cse/dsa/graphs,true,861,12,6,65.6,1.5,5,GATE|DAG|CSE|PQ|VE,0,0,false,21.9
+education,gate-cse,dsa/linked-lists,false,education/gate/cse/linked-lists,/academies/education/gate-cse/dsa/linked-lists,true,304,8.4,0,78.3,1,2,GATE|LL,0,0,true,8.3
+education,gate-cse,os/file-systems,false,education/gate/cse/os/file-systems,/academies/education/gate-cse/os/file-systems,true,306,6.4,0,54.9,1.3,3,GATE|FCFS|LOOK,0,0,false,15
+education,gate-cse,os/memory-management,false,education/gate/cse/os/memory-management,/academies/education/gate-cse/os/memory-management,true,337,7.8,0,56.3,1.5,4,GATE|EAT|FIFO|OPT,0,0,false,16.7
+education,gate-cse,os/process-management,false,education/gate/cse/os/process-management,/academies/education/gate-cse/os/process-management,true,328,6.7,0,70,3,6,BT|CPU|AT|TAT|GATE|CT,0,0,false,18
+education,gate-cse,os/synchronisation,false,education/gate/cse/os/synchronisation,/academies/education/gate-cse/os/synchronisation,true,355,10.4,3,49.7,1.4,2,GATE|CS,0,0,false,19.4
+education,gate-cse,dsa/sorting,false,education/gate/cse/sorting,/academies/education/gate-cse/dsa/sorting,true,239,9.2,0,53.1,4.2,3,GATE|YES|NO,0,0,true,15.4
+education,gate-cse,dsa/stacks-queues,false,education/gate/cse/stacks-queues,/academies/education/gate-cse/dsa/stacks-queues,true,316,8.5,1,57.1,2.8,3,GATE|LIFO|FIFO,0,0,false,16.2
+education,gate-cse,dsa/trees,false,education/gate/cse/trees,/academies/education/gate-cse/dsa/trees,true,370,11.6,3,74.6,1.4,7,BST|AVL|GATE|LR|RL|LL|RR,0,0,false,24.7
 (orphan — unreachable),gate,overview,true,education/gate/overview,/academies/education/gate/overview,false,520,16.8,5,32.8,6.2,3,GATE|CSE|PSU,0,0,true,29.1
 education,hr-interview,cheatsheets,false,education/hr-interview/cheatsheets,/academies/education/hr-interview/cheatsheets,false,4,4,0,-8.7,0,2,STAR|YOU,0,0,false,24
 education,hr-interview,fundamentals,false,education/hr-interview/fundamentals,/academies/education/hr-interview/fundamentals,false,713,21,3,55.3,2.4,1,STAR,0,0,false,16.2
@@ -1285,39 +1285,39 @@ education,java,labs,false,education/java/labs,/academies/education/java/labs,fal
 education,java,overview,false,education/java/overview,/academies/education/java/overview,false,805,26,9,34.3,5.5,1,DSA,1,1,true,36.4
 education,java,projects,false,education/java/projects,/academies/education/java/projects,false,566,17.2,7,45.6,5.5,2,REST|README,0,0,false,27.6
 education,java,roadmap,false,education/java/roadmap,/academies/education/java/roadmap,false,562,26.8,7,28.4,5.7,4,DSA|REST|JVM|API,1,0,true,43.8
-(orphan — unreachable),jee,chemistry/atomic-structure,true,education/jee/chemistry/atomic-structure,/academies/education/jee/chemistry/atomic-structure,true,340,12.6,2,52,2.9,0,,0,0,false,14
-(orphan — unreachable),jee,chemistry/carbonyl-compounds,true,education/jee/chemistry/carbonyl-compounds,/academies/education/jee/chemistry/carbonyl-compounds,true,409,12,2,41.8,6.1,10,RCHO|RCOOH|CO|RCOO|JEE|RCOR|HCN|KOH|NH|EWG,0,0,false,35.2
-(orphan — unreachable),jee,chemistry/chemical-bonding,true,education/jee/chemistry/chemical-bonding,/academies/education/jee/chemistry/chemical-bonding,true,308,8.1,0,52.8,1.6,7,BO|NH|VSEPR|BF|CH|MO|CO,0,0,true,23.4
-(orphan — unreachable),jee,chemistry/equilibrium,true,education/jee/chemistry/equilibrium,/academies/education/jee/chemistry/equilibrium,true,196,8.9,1,74.3,2,4,HA|RT|OH|HI,0,0,true,15.9
-(orphan — unreachable),jee,chemistry/hydrocarbons,true,education/jee/chemistry/hydrocarbons,/academies/education/jee/chemistry/hydrocarbons,true,366,12.6,2,42.4,6,10,CH|SO|OH|HC|NH|CO|HX|EAS|NO|CN,0,0,false,35.7
-(orphan — unreachable),jee,chemistry/organic-basic,true,education/jee/chemistry/organic-basic,/academies/education/jee/chemistry/organic-basic,true,401,9.5,0,24.6,8,7,CH|NO|NH|COOH|GOC|OH|CHO,0,0,false,29.1
-(orphan — unreachable),jee,chemistry/periodic-table,true,education/jee/chemistry/periodic-table,/academies/education/jee/chemistry/periodic-table,true,490,10.7,4,56,5.5,4,IE|EA|NO|SO,0,0,false,22
-(orphan — unreachable),jee,chemistry/thermodynamics-chem,true,education/jee/chemistry/thermodynamics-chem,/academies/education/jee/chemistry/thermodynamics-chem,true,326,14.8,1,51.4,2.1,2,JEE|LAW,0,0,true,16.4
-(orphan — unreachable),jee,maths/applications-derivatives,true,education/jee/maths/applications-derivatives,/academies/education/jee/maths/applications-derivatives,true,432,12.7,3,71.9,3.2,2,LMVT|LOCAL,0,0,false,14.9
-(orphan — unreachable),jee,maths/binomial-theorem,true,education/jee/maths/binomial-theorem,/academies/education/jee/maths/binomial-theorem,true,299,10.7,0,87.9,0,0,,0,0,false,2.4
-(orphan — unreachable),jee,maths/complex-numbers,true,education/jee/maths/complex-numbers,/academies/education/jee/maths/complex-numbers,true,396,11.6,1,58.5,2.3,1,JEE,0,0,false,12.1
-(orphan — unreachable),jee,maths/coordinate-geometry,true,education/jee/maths/coordinate-geometry,/academies/education/jee/maths/coordinate-geometry,true,543,12.3,2,72.2,1.3,1,JEE,0,0,false,10.3
-(orphan — unreachable),jee,maths/integrals,true,education/jee/maths/integrals,/academies/education/jee/maths/integrals,true,547,21,3,70.9,0.5,1,ILATE,1,0,false,16.2
-(orphan — unreachable),jee,maths/limits-derivatives,true,education/jee/maths/limits-derivatives,/academies/education/jee/maths/limits-derivatives,true,463,17.1,3,84.9,1.7,4,LHL|RHL|LHD|RHD,0,0,false,17.7
-(orphan — unreachable),jee,maths/matrices-determinants,true,education/jee/maths/matrices-determinants,/academies/education/jee/maths/matrices-determinants,true,381,12.7,4,73.8,2.4,2,AB|AX,0,0,false,17.2
-(orphan — unreachable),jee,maths/permutation-combination,true,education/jee/maths/permutation-combination,/academies/education/jee/maths/permutation-combination,true,352,9.5,0,73.9,2.6,1,RR,0,0,false,7.2
-(orphan — unreachable),jee,maths/probability,true,education/jee/maths/probability,/academies/education/jee/maths/probability,true,180,5.3,0,83.5,1.7,1,JEE,0,0,false,5.3
-(orphan — unreachable),jee,maths/sequences-series,true,education/jee/maths/sequences-series,/academies/education/jee/maths/sequences-series,true,319,10.3,3,89,0.6,4,AM|HP|AGP|TRICK,0,0,false,16
-(orphan — unreachable),jee,maths/sets-relations,true,education/jee/maths/sets-relations,/academies/education/jee/maths/sets-relations,true,385,8.2,2,71.5,2.3,0,,0,0,false,8.3
-(orphan — unreachable),jee,maths/statistics,true,education/jee/maths/statistics,/academies/education/jee/maths/statistics,true,232,6.6,1,75.4,0.9,2,SD|JEE,0,0,false,10.6
-(orphan — unreachable),jee,maths/vectors-3d,true,education/jee/maths/vectors-3d,/academies/education/jee/maths/vectors-3d,true,394,15.2,4,77.9,1,0,,0,0,false,13.7
+education,jee,chemistry/atomic-structure,false,education/jee/chemistry/atomic-structure,/academies/education/jee/chemistry/atomic-structure,true,340,12.6,2,52,2.9,0,,0,0,false,14
+education,jee,chemistry/carbonyl-compounds,false,education/jee/chemistry/carbonyl-compounds,/academies/education/jee/chemistry/carbonyl-compounds,true,409,12,2,41.8,6.1,10,RCHO|RCOOH|CO|RCOO|JEE|RCOR|HCN|KOH|NH|EWG,0,0,false,35.2
+education,jee,chemistry/chemical-bonding,false,education/jee/chemistry/chemical-bonding,/academies/education/jee/chemistry/chemical-bonding,true,308,8.1,0,52.8,1.6,7,BO|NH|VSEPR|BF|CH|MO|CO,0,0,true,23.4
+education,jee,chemistry/equilibrium,false,education/jee/chemistry/equilibrium,/academies/education/jee/chemistry/equilibrium,true,196,8.9,1,74.3,2,4,HA|RT|OH|HI,0,0,true,15.9
+education,jee,chemistry/hydrocarbons,false,education/jee/chemistry/hydrocarbons,/academies/education/jee/chemistry/hydrocarbons,true,366,12.6,2,42.4,6,10,CH|SO|OH|HC|NH|CO|HX|EAS|NO|CN,0,0,false,35.7
+education,jee,chemistry/organic-basic,false,education/jee/chemistry/organic-basic,/academies/education/jee/chemistry/organic-basic,true,401,9.5,0,24.6,8,7,CH|NO|NH|COOH|GOC|OH|CHO,0,0,false,29.1
+education,jee,chemistry/periodic-table,false,education/jee/chemistry/periodic-table,/academies/education/jee/chemistry/periodic-table,true,490,10.7,4,56,5.5,4,IE|EA|NO|SO,0,0,false,22
+education,jee,chemistry/thermodynamics-chem,false,education/jee/chemistry/thermodynamics-chem,/academies/education/jee/chemistry/thermodynamics-chem,true,326,14.8,1,51.4,2.1,2,JEE|LAW,0,0,true,16.4
+education,jee,maths/applications-derivatives,false,education/jee/maths/applications-derivatives,/academies/education/jee/maths/applications-derivatives,true,432,12.7,3,71.9,3.2,2,LMVT|LOCAL,0,0,false,14.9
+education,jee,maths/binomial-theorem,false,education/jee/maths/binomial-theorem,/academies/education/jee/maths/binomial-theorem,true,299,10.7,0,87.9,0,0,,0,0,false,2.4
+education,jee,maths/complex-numbers,false,education/jee/maths/complex-numbers,/academies/education/jee/maths/complex-numbers,true,396,11.6,1,58.5,2.3,1,JEE,0,0,false,12.1
+education,jee,maths/coordinate-geometry,false,education/jee/maths/coordinate-geometry,/academies/education/jee/maths/coordinate-geometry,true,543,12.3,2,72.2,1.3,1,JEE,0,0,false,10.3
+education,jee,maths/integrals,false,education/jee/maths/integrals,/academies/education/jee/maths/integrals,true,547,21,3,70.9,0.5,1,ILATE,1,0,false,16.2
+education,jee,maths/limits-derivatives,false,education/jee/maths/limits-derivatives,/academies/education/jee/maths/limits-derivatives,true,463,17.1,3,84.9,1.7,4,LHL|RHL|LHD|RHD,0,0,false,17.7
+education,jee,maths/matrices-determinants,false,education/jee/maths/matrices-determinants,/academies/education/jee/maths/matrices-determinants,true,381,12.7,4,73.8,2.4,2,AB|AX,0,0,false,17.2
+education,jee,maths/permutation-combination,false,education/jee/maths/permutation-combination,/academies/education/jee/maths/permutation-combination,true,352,9.5,0,73.9,2.6,1,RR,0,0,false,7.2
+education,jee,maths/probability,false,education/jee/maths/probability,/academies/education/jee/maths/probability,true,180,5.3,0,83.5,1.7,1,JEE,0,0,false,5.3
+education,jee,maths/sequences-series,false,education/jee/maths/sequences-series,/academies/education/jee/maths/sequences-series,true,319,10.3,3,89,0.6,4,AM|HP|AGP|TRICK,0,0,false,16
+education,jee,maths/sets-relations,false,education/jee/maths/sets-relations,/academies/education/jee/maths/sets-relations,true,385,8.2,2,71.5,2.3,0,,0,0,false,8.3
+education,jee,maths/statistics,false,education/jee/maths/statistics,/academies/education/jee/maths/statistics,true,232,6.6,1,75.4,0.9,2,SD|JEE,0,0,false,10.6
+education,jee,maths/vectors-3d,false,education/jee/maths/vectors-3d,/academies/education/jee/maths/vectors-3d,true,394,15.2,4,77.9,1,0,,0,0,false,13.7
 (orphan — unreachable),jee,overview,true,education/jee/overview,/academies/education/jee/overview,false,499,16.1,5,31.1,6.2,3,JEE|NIT|IIIT,0,0,true,29.5
-(orphan — unreachable),jee,physics/current-electricity,true,education/jee/physics/current-electricity,/academies/education/jee/physics/current-electricity,true,145,6.6,0,48.4,0.7,0,,0,0,false,10.3
-(orphan — unreachable),jee,physics/electrostatics,true,education/jee/physics/electrostatics,/academies/education/jee/physics/electrostatics,true,463,8.4,2,70.9,3.7,1,CV,0,0,false,10
-(orphan — unreachable),jee,physics/gravitation,true,education/jee/physics/gravitation,/academies/education/jee/physics/gravitation,true,301,13.7,1,61.7,1.3,1,KE,0,0,false,12.4
-(orphan — unreachable),jee,physics/kinematics,true,education/jee/physics/kinematics,/academies/education/jee/physics/kinematics,true,475,11,5,66.5,2.1,1,JEE,0,0,false,15.7
-(orphan — unreachable),jee,physics/laws-of-motion,true,education/jee/physics/laws-of-motion,/academies/education/jee/physics/laws-of-motion,true,486,9.5,1,71,3.5,0,,0,0,false,7
-(orphan — unreachable),jee,physics/magnetic-effects,true,education/jee/physics/magnetic-effects,/academies/education/jee/physics/magnetic-effects,true,391,13,3,64.9,2.3,2,IL|BIL,0,0,false,17
-(orphan — unreachable),jee,physics/modern-physics,true,education/jee/physics/modern-physics,/academies/education/jee/physics/modern-physics,true,372,10.9,1,46.5,4.3,3,UV|IR|BE,0,0,false,18.5
-(orphan — unreachable),jee,physics/rotation,true,education/jee/physics/rotation,/academies/education/jee/physics/rotation,true,328,13.1,2,60.9,1.8,3,KE|MR|ML,0,0,true,18.6
-(orphan — unreachable),jee,physics/thermodynamics,true,education/jee/physics/thermodynamics,/academies/education/jee/physics/thermodynamics,true,485,11,0,61.3,3.1,2,PV|RT,0,0,false,11.7
-(orphan — unreachable),jee,physics/units-dimensions,true,education/jee/physics/units-dimensions,/academies/education/jee/physics/units-dimensions,true,488,12.5,4,65.8,1.6,5,ML|MLT|SI|LT|ADD,0,0,true,23
-(orphan — unreachable),jee,physics/work-energy,true,education/jee/physics/work-energy,/academies/education/jee/physics/work-energy,true,473,9.7,0,65.6,2.3,2,KE|PE,0,0,false,10.9
+education,jee,physics/current-electricity,false,education/jee/physics/current-electricity,/academies/education/jee/physics/current-electricity,true,145,6.6,0,48.4,0.7,0,,0,0,false,10.3
+education,jee,physics/electrostatics,false,education/jee/physics/electrostatics,/academies/education/jee/physics/electrostatics,true,463,8.4,2,70.9,3.7,1,CV,0,0,false,10
+education,jee,physics/gravitation,false,education/jee/physics/gravitation,/academies/education/jee/physics/gravitation,true,301,13.7,1,61.7,1.3,1,KE,0,0,false,12.4
+education,jee,physics/kinematics,false,education/jee/physics/kinematics,/academies/education/jee/physics/kinematics,true,475,11,5,66.5,2.1,1,JEE,0,0,false,15.7
+education,jee,physics/laws-of-motion,false,education/jee/physics/laws-of-motion,/academies/education/jee/physics/laws-of-motion,true,486,9.5,1,71,3.5,0,,0,0,false,7
+education,jee,physics/magnetic-effects,false,education/jee/physics/magnetic-effects,/academies/education/jee/physics/magnetic-effects,true,391,13,3,64.9,2.3,2,IL|BIL,0,0,false,17
+education,jee,physics/modern-physics,false,education/jee/physics/modern-physics,/academies/education/jee/physics/modern-physics,true,372,10.9,1,46.5,4.3,3,UV|IR|BE,0,0,false,18.5
+education,jee,physics/rotation,false,education/jee/physics/rotation,/academies/education/jee/physics/rotation,true,328,13.1,2,60.9,1.8,3,KE|MR|ML,0,0,true,18.6
+education,jee,physics/thermodynamics,false,education/jee/physics/thermodynamics,/academies/education/jee/physics/thermodynamics,true,485,11,0,61.3,3.1,2,PV|RT,0,0,false,11.7
+education,jee,physics/units-dimensions,false,education/jee/physics/units-dimensions,/academies/education/jee/physics/units-dimensions,true,488,12.5,4,65.8,1.6,5,ML|MLT|SI|LT|ADD,0,0,true,23
+education,jee,physics/work-energy,false,education/jee/physics/work-energy,/academies/education/jee/physics/work-energy,true,473,9.7,0,65.6,2.3,2,KE|PE,0,0,false,10.9
 education,maths,advanced,false,education/maths/advanced,/academies/education/maths/advanced,false,46,11.5,1,3.9,4.3,1,GATE,0,0,false,36.2
 education,maths,certification,false,education/maths/certification,/academies/education/maths/certification,false,11,2.8,0,-65.1,0,7,GATE|IIT|MCQ|NAT|NPTEL|MIT|LINEAR,0,0,true,34
 education,maths,cheatsheets,false,education/maths/cheatsheets,/academies/education/maths/cheatsheets,false,283,21.8,1,19.4,8.1,1,MCQ,1,0,true,25
@@ -1327,23 +1327,23 @@ education,maths,interview,false,education/maths/interview,/academies/education/m
 education,maths,overview,false,education/maths/overview,/academies/education/maths/overview,false,371,11.6,4,52.5,2.7,4,AP|CBSE|LCM|NCERT,0,1,true,26.2
 education,maths,projects,false,education/maths/projects,/academies/education/maths/projects,false,549,17.2,9,48.4,5.1,3,JEE|RMO|INMO,0,0,false,33.2
 education,maths,roadmap,false,education/maths/roadmap,/academies/education/maths/roadmap,false,481,26.7,8,31.1,5,2,JEE|NCERT,0,0,true,44.4
-(orphan — unreachable),neet,biology/biomolecules,true,education/neet/biology/biomolecules,/academies/education/neet/biology/biomolecules,true,729,13.5,6,23.1,10,4,NEET|NH|RT|ATP,0,0,true,30
-(orphan — unreachable),neet,biology/cell-biology,true,education/neet/biology/cell-biology,/academies/education/neet/biology/cell-biology,true,750,12.9,5,32,6.3,1,NEET,0,0,true,20.8
-(orphan — unreachable),neet,biology/ecology,true,education/neet/biology/ecology,/academies/education/neet/biology/ecology,true,583,12.1,2,8.5,9.9,4,NEET|GPP|CO|NPP,0,0,true,28.8
-(orphan — unreachable),neet,biology/genetics-principles,true,education/neet/biology/genetics-principles,/academies/education/neet/biology/genetics-principles,true,809,10.2,5,46.7,4.1,8,NEET|XX|ABO|XY|ZW|ZZ|ONE|SEX,0,0,false,30.5
-(orphan — unreachable),neet,biology/human-physiology,true,education/neet/biology/human-physiology,/academies/education/neet/biology/human-physiology,true,693,11.6,3,28.8,9.2,10,CO|NEET|ERV|RV|TV|IRV|VC|CNS|HCO|PCT,0,0,true,37.2
-(orphan — unreachable),neet,biology/plant-kingdom,true,education/neet/biology/plant-kingdom,/academies/education/neet/biology/plant-kingdom,true,477,8.5,1,20.3,7.5,1,NEET,0,0,true,19
-(orphan — unreachable),neet,biology/plant-physiology,true,education/neet/biology/plant-physiology,/academies/education/neet/biology/plant-physiology,true,606,12.1,4,30.6,5.9,4,NO|NEET|NH|CO,0,1,true,29.2
-(orphan — unreachable),neet,chemistry/chemical-bonding,true,education/neet/chemistry/chemical-bonding,/academies/education/neet/chemistry/chemical-bonding,true,291,8.6,0,38.5,3.8,9,BO|NH|NEET|VSEPR|BF|SF|HF|CH|LP,0,0,true,30.3
-(orphan — unreachable),neet,chemistry/equilibrium,true,education/neet/chemistry/equilibrium,/academies/education/neet/chemistry/equilibrium,true,249,13.1,2,65.1,2.4,3,NEET|RT|OH,0,0,false,19.3
-(orphan — unreachable),neet,chemistry/organic-reaction-mechanisms,true,education/neet/chemistry/organic-reaction-mechanisms,/academies/education/neet/chemistry/organic-reaction-mechanisms,true,529,8.5,1,33.1,8.3,10,NEET|OH|CO|RCONH|RNH|EAS|HCHO|KOH|BF|NH,0,1,true,36.8
-(orphan — unreachable),neet,chemistry/solutions-electrochemistry,true,education/neet/chemistry/solutions-electrochemistry,/academies/education/neet/chemistry/solutions-electrochemistry,true,338,12.5,1,47.5,5,4,NEET|RT|EMF|MRT,0,0,false,20.7
+education,neet,biology/biomolecules,false,education/neet/biology/biomolecules,/academies/education/neet/biology/biomolecules,true,729,13.5,6,23.1,10,4,NEET|NH|RT|ATP,0,0,true,30
+education,neet,biology/cell-biology,false,education/neet/biology/cell-biology,/academies/education/neet/biology/cell-biology,true,750,12.9,5,32,6.3,1,NEET,0,0,true,20.8
+education,neet,biology/ecology,false,education/neet/biology/ecology,/academies/education/neet/biology/ecology,true,583,12.1,2,8.5,9.9,4,NEET|GPP|CO|NPP,0,0,true,28.8
+education,neet,biology/genetics-principles,false,education/neet/biology/genetics-principles,/academies/education/neet/biology/genetics-principles,true,809,10.2,5,46.7,4.1,8,NEET|XX|ABO|XY|ZW|ZZ|ONE|SEX,0,0,false,30.5
+education,neet,biology/human-physiology,false,education/neet/biology/human-physiology,/academies/education/neet/biology/human-physiology,true,693,11.6,3,28.8,9.2,10,CO|NEET|ERV|RV|TV|IRV|VC|CNS|HCO|PCT,0,0,true,37.2
+education,neet,biology/plant-kingdom,false,education/neet/biology/plant-kingdom,/academies/education/neet/biology/plant-kingdom,true,477,8.5,1,20.3,7.5,1,NEET,0,0,true,19
+education,neet,biology/plant-physiology,false,education/neet/biology/plant-physiology,/academies/education/neet/biology/plant-physiology,true,606,12.1,4,30.6,5.9,4,NO|NEET|NH|CO,0,1,true,29.2
+education,neet,chemistry/chemical-bonding,false,education/neet/chemistry/chemical-bonding,/academies/education/neet/chemistry/chemical-bonding,true,291,8.6,0,38.5,3.8,9,BO|NH|NEET|VSEPR|BF|SF|HF|CH|LP,0,0,true,30.3
+education,neet,chemistry/equilibrium,false,education/neet/chemistry/equilibrium,/academies/education/neet/chemistry/equilibrium,true,249,13.1,2,65.1,2.4,3,NEET|RT|OH,0,0,false,19.3
+education,neet,chemistry/organic-reaction-mechanisms,false,education/neet/chemistry/organic-reaction-mechanisms,/academies/education/neet/chemistry/organic-reaction-mechanisms,true,529,8.5,1,33.1,8.3,10,NEET|OH|CO|RCONH|RNH|EAS|HCHO|KOH|BF|NH,0,1,true,36.8
+education,neet,chemistry/solutions-electrochemistry,false,education/neet/chemistry/solutions-electrochemistry,/academies/education/neet/chemistry/solutions-electrochemistry,true,338,12.5,1,47.5,5,4,NEET|RT|EMF|MRT,0,0,false,20.7
 (orphan — unreachable),neet,overview,true,education/neet/overview,/academies/education/neet/overview,false,504,16.3,5,31.7,5.8,1,NEET,0,0,true,25.3
-(orphan — unreachable),neet,physics/electrostatics-magnetism,true,education/neet/physics/electrostatics-magnetism,/academies/education/neet/physics/electrostatics-magnetism,true,367,11.1,1,65.5,1.9,3,NEET|CV|AC,0,0,false,14.7
-(orphan — unreachable),neet,physics/gravitation,true,education/neet/physics/gravitation,/academies/education/neet/physics/gravitation,true,44,8.8,1,47.9,0,3,NEET|KE|PE,0,0,false,28.4
-(orphan — unreachable),neet,physics/laws-of-motion,true,education/neet/physics/laws-of-motion,/academies/education/neet/physics/laws-of-motion,true,54,9,1,58.3,3.7,3,NEET|TYPES|COMMON,0,0,false,24.3
-(orphan — unreachable),neet,physics/optics,true,education/neet/physics/optics,/academies/education/neet/physics/optics,true,402,10.9,1,60.5,3.2,3,NEET|YDSE|TIR,0,0,false,15.5
-(orphan — unreachable),neet,physics/thermodynamics,true,education/neet/physics/thermodynamics,/academies/education/neet/physics/thermodynamics,true,246,11.7,1,59.1,3.7,2,NEET|PV,0,0,false,15
+education,neet,physics/electrostatics-magnetism,false,education/neet/physics/electrostatics-magnetism,/academies/education/neet/physics/electrostatics-magnetism,true,367,11.1,1,65.5,1.9,3,NEET|CV|AC,0,0,false,14.7
+education,neet,physics/gravitation,false,education/neet/physics/gravitation,/academies/education/neet/physics/gravitation,true,44,8.8,1,47.9,0,3,NEET|KE|PE,0,0,false,28.4
+education,neet,physics/laws-of-motion,false,education/neet/physics/laws-of-motion,/academies/education/neet/physics/laws-of-motion,true,54,9,1,58.3,3.7,3,NEET|TYPES|COMMON,0,0,false,24.3
+education,neet,physics/optics,false,education/neet/physics/optics,/academies/education/neet/physics/optics,true,402,10.9,1,60.5,3.2,3,NEET|YDSE|TIR,0,0,false,15.5
+education,neet,physics/thermodynamics,false,education/neet/physics/thermodynamics,/academies/education/neet/physics/thermodynamics,true,246,11.7,1,59.1,3.7,2,NEET|PV,0,0,false,15
 education,os,advanced,false,education/os/advanced,/academies/education/os/advanced,false,148,16.4,2,20.9,8.1,4,CPU|GATE|OS|RMS,0,0,false,37.1
 education,os,certification,false,education/os/certification,/academies/education/os/certification,false,50,8.3,1,10.6,6,10,OS|NPTEL|MCQ|GATE|IIT|MOOC|THREAD|PCB|CPU|MEMORY,0,0,true,47.9
 education,os,cheatsheets,false,education/os/cheatsheets,/academies/education/os/cheatsheets,false,283,21.8,1,24.2,7.4,1,MCQ,1,0,true,24.1
@@ -1362,66 +1362,66 @@ education,placement-prep,interview,false,education/placement-prep/interview,/aca
 education,placement-prep,overview,false,education/placement-prep/overview,/academies/education/placement-prep/overview,false,355,18.7,3,48.5,2.3,8,HR|ATS|CS|DP|TCS|REST|CPU|JD,0,1,true,38.6
 education,placement-prep,projects,false,education/placement-prep/projects,/academies/education/placement-prep/projects,false,854,20.8,10,46.4,4.3,1,ATS,1,1,false,29.9
 education,placement-prep,roadmap,false,education/placement-prep/roadmap,/academies/education/placement-prep/roadmap,false,653,29.7,8,17.1,7.7,7,HR|DSA|CS|OOP|FAANG|ATS|STAR,0,0,true,52.4
-(orphan — unreachable),school,class-10/english/a-letter-to-god,true,education/school/class-10/english/a-letter-to-god,/learn/class-10/english/a-letter-to-god,true,984,11.1,4,68.1,2.2,0,,0,2,false,13.2
-(orphan — unreachable),school,class-10/english/grammar-writing,true,education/school/class-10/english/grammar-writing,/learn/class-10/english/grammar-writing,true,561,13.7,4,56.3,2.7,2,NOTICE|PM,0,0,false,18.6
-(orphan — unreachable),school,class-10/english/nelson-mandela,true,education/school/class-10/english/nelson-mandela,/learn/class-10/english/nelson-mandela,true,994,12.1,2,51.2,4.5,0,,0,3,false,19.7
-(orphan — unreachable),school,class-10/english/two-stories-flying,true,education/school/class-10/english/two-stories-flying,/learn/class-10/english/two-stories-flying,true,1038,11.9,2,68.8,2.9,0,,0,2,false,11.4
-(orphan — unreachable),school,class-10/maths/areas-related-circles,true,education/school/class-10/maths/areas-related-circles,/learn/class-10/maths/areas-related-circles,true,508,9.4,0,69.7,1.2,0,,0,0,true,6.1
-(orphan — unreachable),school,class-10/maths/arithmetic-progressions,true,education/school/class-10/maths/arithmetic-progressions,/learn/class-10/maths/arithmetic-progressions,true,630,11.3,3,84.6,1.3,0,,0,0,false,6.3
-(orphan — unreachable),school,class-10/maths/circles,true,education/school/class-10/maths/circles,/learn/class-10/maths/circles,true,693,11.7,2,72.7,1.7,10,OAP|AC|OQ|PB|APB|RHS|OPA|OPQ|AP|OQP,0,0,false,27.5
-(orphan — unreachable),school,class-10/maths/constructions,true,education/school/class-10/maths/constructions,/learn/class-10/maths/constructions,true,534,14.8,4,61.7,4.1,8,AB|BC|ABC|PR|CA|AX|BA|OQP,0,0,false,30.3
-(orphan — unreachable),school,class-10/maths/coordinate-geometry,true,education/school/class-10/maths/coordinate-geometry,/learn/class-10/maths/coordinate-geometry,true,510,9.1,1,73.8,2.4,2,AB|BC,0,0,false,10.3
-(orphan — unreachable),school,class-10/maths/heights-distances,true,education/school/class-10/maths/heights-distances,/learn/class-10/maths/heights-distances,true,745,12.2,4,76.1,1.2,6,ED|AB|UP|DOWN|CD|BC,0,0,false,20.7
-(orphan — unreachable),school,class-10/maths/linear-equations,true,education/school/class-10/maths/linear-equations,/learn/class-10/maths/linear-equations,true,517,9.2,1,66.1,2.3,0,,0,0,true,7.9
-(orphan — unreachable),school,class-10/maths/polynomials,true,education/school/class-10/maths/polynomials,/learn/class-10/maths/polynomials,true,895,9.9,1,68.4,1.3,0,,0,0,true,7
-(orphan — unreachable),school,class-10/maths/probability,true,education/school/class-10/maths/probability,/learn/class-10/maths/probability,true,553,8.5,1,74.7,1.8,2,HT|TH,0,0,true,10
-(orphan — unreachable),school,class-10/maths/quadratic-equations,true,education/school/class-10/maths/quadratic-equations,/learn/class-10/maths/quadratic-equations,true,573,10.4,3,78.3,1,3,MCQ|JEE|ALWAYS,0,0,true,13.6
-(orphan — unreachable),school,class-10/maths/real-numbers,true,education/school/class-10/maths/real-numbers,/learn/class-10/maths/real-numbers,true,1085,9,3,64.9,1.1,2,JEE|GATE,0,1,true,13.2
-(orphan — unreachable),school,class-10/maths/statistics,true,education/school/class-10/maths/statistics,/learn/class-10/maths/statistics,true,575,10.6,2,70.8,0.7,2,BEFORE|AFTER,0,0,true,12.1
-(orphan — unreachable),school,class-10/maths/surface-areas-volumes,true,education/school/class-10/maths/surface-areas-volumes,/learn/class-10/maths/surface-areas-volumes,true,649,9.7,2,72.5,1.8,1,TSA,0,0,true,9.3
-(orphan — unreachable),school,class-10/maths/triangles,true,education/school/class-10/maths/triangles,/learn/class-10/maths/triangles,true,729,11.6,2,69.4,1.5,10,BC|AB|AD|DE|BPT|DB|EC|PQR|AE|EF,0,0,false,28
-(orphan — unreachable),school,class-10/maths/trigonometry,true,education/school/class-10/maths/trigonometry,/learn/class-10/maths/trigonometry,true,421,8.3,0,56.6,3.6,2,LHS|RHS,0,0,true,12.7
-(orphan — unreachable),school,class-10/science/acids-bases-salts,true,education/school/class-10/science/acids-bases-salts,/learn/class-10/science/acids-bases-salts,true,483,9.7,0,70,1.9,1,OH,0,0,false,8
-(orphan — unreachable),school,class-10/science/carbon-compounds,true,education/school/class-10/science/carbon-compounds,/learn/class-10/science/carbon-compounds,true,491,9.8,2,54.4,3.3,2,IUPAC|CH,0,0,false,15.5
-(orphan — unreachable),school,class-10/science/chemical-reactions,true,education/school/class-10/science/chemical-reactions,/learn/class-10/science/chemical-reactions,true,494,9.7,3,57.3,2.8,1,AB,0,0,false,14.1
-(orphan — unreachable),school,class-10/science/control-coordination,true,education/school/class-10/science/control-coordination,/learn/class-10/science/control-coordination,true,569,12.1,5,44.8,3.9,1,CNS,0,0,true,19.4
-(orphan — unreachable),school,class-10/science/electricity,true,education/school/class-10/science/electricity,/learn/class-10/science/electricity,true,487,7.5,0,62.3,4.9,2,VI|SI,0,0,false,11.5
-(orphan — unreachable),school,class-10/science/environment,true,education/school/class-10/science/environment,/learn/class-10/science/environment,true,775,10.1,1,34.6,7.4,2,WRONG|CFC,0,0,true,17.9
-(orphan — unreachable),school,class-10/science/heredity-evolution,true,education/school/class-10/science/heredity-evolution,/learn/class-10/science/heredity-evolution,true,765,12,4,37.6,6,2,DNA|WRONG,0,0,true,20.2
-(orphan — unreachable),school,class-10/science/human-eye,true,education/school/class-10/science/human-eye,/learn/class-10/science/human-eye,true,878,12.2,7,53.2,2.1,0,,0,0,true,15.2
-(orphan — unreachable),school,class-10/science/life-processes,true,education/school/class-10/science/life-processes,/learn/class-10/science/life-processes,true,467,10.2,2,32.6,5.4,1,WRONG,0,0,false,18.1
-(orphan — unreachable),school,class-10/science/light,true,education/school/class-10/science/light,/learn/class-10/science/light,true,716,11.9,4,59,2,0,,0,0,true,12.2
-(orphan — unreachable),school,class-10/science/magnetic-effects,true,education/school/class-10/science/magnetic-effects,/learn/class-10/science/magnetic-effects,true,651,8,0,41.7,2.8,5,AC|DC|EMF|FBI|HAND,0,0,false,21.7
-(orphan — unreachable),school,class-10/science/metals-nonmetals,true,education/school/class-10/science/metals-nonmetals,/learn/class-10/science/metals-nonmetals,true,501,11.7,3,57.9,1.8,1,METALS,0,0,false,14.6
-(orphan — unreachable),school,class-10/science/periodic-classification,true,education/school/class-10/science/periodic-classification,/learn/class-10/science/periodic-classification,true,516,11.5,2,42.1,2.9,1,ATOMIC,0,0,true,16.3
-(orphan — unreachable),school,class-10/science/reproduction,true,education/school/class-10/science/reproduction,/learn/class-10/science/reproduction,true,737,11.2,3,23.5,4.9,1,WRONG,0,0,true,20
-(orphan — unreachable),school,class-10/social/development,true,education/school/class-10/social/development,/learn/class-10/social/development,true,727,10.7,1,41.1,4.5,1,GDP,0,0,true,14.7
-(orphan — unreachable),school,class-10/social/money-credit,true,education/school/class-10/social/money-credit,/learn/class-10/social/money-credit,true,735,10.7,2,53.4,3.5,1,RBI,0,1,true,15.3
-(orphan — unreachable),school,class-10/social/nationalism-india,true,education/school/class-10/social/nationalism-india,/learn/class-10/social/nationalism-india,true,912,10.4,3,48.5,3.5,0,,0,1,false,14
-(orphan — unreachable),school,class-10/social/power-sharing,true,education/school/class-10/social/power-sharing,/learn/class-10/social/power-sharing,true,775,12.1,2,30.4,7.4,1,POWER,0,0,false,17.8
-(orphan — unreachable),school,class-10/social/resources-development,true,education/school/class-10/social/resources-development,/learn/class-10/social/resources-development,true,673,12.9,5,38.7,6.1,1,MP,0,1,true,22.3
-(orphan — unreachable),school,class-10/social/rise-of-nationalism,true,education/school/class-10/social/rise-of-nationalism,/learn/class-10/social/rise-of-nationalism,true,815,12.9,2,30.9,6.1,0,,0,1,false,17.2
-(orphan — unreachable),school,class-12/biology/biotechnology,true,education/school/class-12/biology/biotechnology,/learn/class-12/biology/biotechnology,true,597,8.7,0,35.9,6.7,5,CBSE|II|GAATTC|MCS|UV,0,0,false,22.8
-(orphan — unreachable),school,class-12/biology/genetics-evolution,true,education/school/class-12/biology/genetics-evolution,/learn/class-12/biology/genetics-evolution,true,588,8.2,1,30.8,7,7,DNA|RNA|AUG|CBSE|UAA|UAG|UGA,0,1,false,31.2
-(orphan — unreachable),school,class-12/biology/human-health-disease,true,education/school/class-12/biology/human-health-disease,/learn/class-12/biology/human-health-disease,true,446,5.5,0,14.4,9,2,MALT|AIDS,0,0,true,21.1
-(orphan — unreachable),school,class-12/biology/reproduction,true,education/school/class-12/biology/reproduction,/learn/class-12/biology/reproduction,true,505,7.9,0,12.2,10.5,3,CBSE|FSH|LH,0,0,false,23.6
-(orphan — unreachable),school,class-12/chemistry/coordination-compounds,true,education/school/class-12/chemistry/coordination-compounds,/learn/class-12/chemistry/coordination-compounds,true,512,10,0,40.5,4.3,10,NH|CN|NO|OH|CBSE|III|II|EDTA|SO|CFT,0,0,false,31.9
-(orphan — unreachable),school,class-12/chemistry/electrochemistry-board,true,education/school/class-12/chemistry/electrochemistry-board,/learn/class-12/chemistry/electrochemistry-board,true,317,7,0,53.7,4.1,1,RT,0,0,false,11.3
-(orphan — unreachable),school,class-12/chemistry/organic-nitrogen-compounds,true,education/school/class-12/chemistry/organic-nitrogen-compounds,/learn/class-12/chemistry/organic-nitrogen-compounds,true,447,8.8,0,56.2,2.9,9,RNH|NH|CBSE|CH|ONLY|PO|BF|KOH|RCONH,0,0,false,26.8
-(orphan — unreachable),school,class-12/chemistry/polymers-biomolecules,true,education/school/class-12/chemistry/polymers-biomolecules,/learn/class-12/chemistry/polymers-biomolecules,true,442,6.9,0,23.5,9.7,5,CBSE|LDPE|DNA|PVC|HDPE,0,0,true,25.3
-(orphan — unreachable),school,class-12/maths/calculus-derivatives,true,education/school/class-12/maths/calculus-derivatives,/learn/class-12/maths/calculus-derivatives,true,385,13.8,1,64.6,1.6,1,CBSE,0,0,false,11.2
-(orphan — unreachable),school,class-12/maths/differential-equations,true,education/school/class-12/maths/differential-equations,/learn/class-12/maths/differential-equations,true,465,9.7,1,79.3,1.5,1,CBSE,0,0,false,7.4
-(orphan — unreachable),school,class-12/maths/integration,true,education/school/class-12/maths/integration,/learn/class-12/maths/integration,true,523,11.9,2,85.4,1.5,2,ILATE|CBSE,0,0,false,9.6
-(orphan — unreachable),school,class-12/maths/linear-programming,true,education/school/class-12/maths/linear-programming,/learn/class-12/maths/linear-programming,true,463,6.9,0,61.3,3,2,CBSE|LPP,0,0,false,11.7
-(orphan — unreachable),school,class-12/maths/matrices-determinants,true,education/school/class-12/maths/matrices-determinants,/learn/class-12/maths/matrices-determinants,true,379,7.4,0,73.8,2.6,3,AB|CBSE|AX,0,0,false,11.2
-(orphan — unreachable),school,class-12/maths/probability,true,education/school/class-12/maths/probability,/learn/class-12/maths/probability,true,376,9.6,1,75.8,1.1,2,CBSE|II,0,0,false,10.4
-(orphan — unreachable),school,class-12/maths/relations-functions,true,education/school/class-12/maths/relations-functions,/learn/class-12/maths/relations-functions,true,466,9.3,3,77,1.5,2,CBSE|TYPES,0,0,false,12.2
-(orphan — unreachable),school,class-12/maths/vectors-3d-geometry,true,education/school/class-12/maths/vectors-3d-geometry,/learn/class-12/maths/vectors-3d-geometry,true,507,13.7,3,79.8,0.8,2,CBSE|OP,0,0,false,12.9
-(orphan — unreachable),school,class-12/physics/current-electricity-board,true,education/school/class-12/physics/current-electricity-board,/learn/class-12/physics/current-electricity-board,true,405,6.8,0,56.5,3.2,2,EMF|CBSE,0,0,false,12.7
-(orphan — unreachable),school,class-12/physics/electric-charges-fields,true,education/school/class-12/physics/electric-charges-fields,/learn/class-12/physics/electric-charges-fields,true,449,8.3,0,75,2.2,1,CBSE,0,0,false,7
-(orphan — unreachable),school,class-12/physics/magnetic-effects-board,true,education/school/class-12/physics/magnetic-effects-board,/learn/class-12/physics/magnetic-effects-board,true,435,8.4,0,61.2,2.8,5,CBSE|NIAB|NIA|MB|FORCE,0,0,false,17.8
-(orphan — unreachable),school,class-12/physics/semiconductor-devices,true,education/school/class-12/physics/semiconductor-devices,/learn/class-12/physics/semiconductor-devices,true,479,6.8,0,58.1,2.3,5,AB|CBSE|NOR|OFF|XOR,0,0,true,18.4
-(orphan — unreachable),school,class-12/physics/wave-optics,true,education/school/class-12/physics/wave-optics,/learn/class-12/physics/wave-optics,true,416,7.7,0,65,2.6,3,TIR|CBSE|YDSE,0,0,false,13
+education,class-10,english/a-letter-to-god,false,education/school/class-10/english/a-letter-to-god,/academies/education/class-10/english/a-letter-to-god,true,984,11.1,4,68.1,2.2,0,,0,2,false,13.2
+education,class-10,english/grammar-writing,false,education/school/class-10/english/grammar-writing,/academies/education/class-10/english/grammar-writing,true,561,13.7,4,56.3,2.7,2,NOTICE|PM,0,0,false,18.6
+education,class-10,english/nelson-mandela,false,education/school/class-10/english/nelson-mandela,/academies/education/class-10/english/nelson-mandela,true,994,12.1,2,51.2,4.5,0,,0,3,false,19.7
+education,class-10,english/two-stories-flying,false,education/school/class-10/english/two-stories-flying,/academies/education/class-10/english/two-stories-flying,true,1038,11.9,2,68.8,2.9,0,,0,2,false,11.4
+education,class-10,maths/areas-related-circles,false,education/school/class-10/maths/areas-related-circles,/academies/education/class-10/maths/areas-related-circles,true,508,9.4,0,69.7,1.2,0,,0,0,true,6.1
+education,class-10,maths/arithmetic-progressions,false,education/school/class-10/maths/arithmetic-progressions,/academies/education/class-10/maths/arithmetic-progressions,true,630,11.3,3,84.6,1.3,0,,0,0,false,6.3
+education,class-10,maths/circles,false,education/school/class-10/maths/circles,/academies/education/class-10/maths/circles,true,693,11.7,2,72.7,1.7,10,OAP|AC|OQ|PB|APB|RHS|OPA|OPQ|AP|OQP,0,0,false,27.5
+education,class-10,maths/constructions,false,education/school/class-10/maths/constructions,/academies/education/class-10/maths/constructions,true,534,14.8,4,61.7,4.1,8,AB|BC|ABC|PR|CA|AX|BA|OQP,0,0,false,30.3
+education,class-10,maths/coordinate-geometry,false,education/school/class-10/maths/coordinate-geometry,/academies/education/class-10/maths/coordinate-geometry,true,510,9.1,1,73.8,2.4,2,AB|BC,0,0,false,10.3
+education,class-10,maths/heights-distances,false,education/school/class-10/maths/heights-distances,/academies/education/class-10/maths/heights-distances,true,745,12.2,4,76.1,1.2,6,ED|AB|UP|DOWN|CD|BC,0,0,false,20.7
+education,class-10,maths/linear-equations,false,education/school/class-10/maths/linear-equations,/academies/education/class-10/maths/linear-equations,true,517,9.2,1,66.1,2.3,0,,0,0,true,7.9
+education,class-10,maths/polynomials,false,education/school/class-10/maths/polynomials,/academies/education/class-10/maths/polynomials,true,895,9.9,1,68.4,1.3,0,,0,0,true,7
+education,class-10,maths/probability,false,education/school/class-10/maths/probability,/academies/education/class-10/maths/probability,true,553,8.5,1,74.7,1.8,2,HT|TH,0,0,true,10
+education,class-10,maths/quadratic-equations,false,education/school/class-10/maths/quadratic-equations,/academies/education/class-10/maths/quadratic-equations,true,573,10.4,3,78.3,1,3,MCQ|JEE|ALWAYS,0,0,true,13.6
+education,class-10,maths/real-numbers,false,education/school/class-10/maths/real-numbers,/academies/education/class-10/maths/real-numbers,true,1085,9,3,64.9,1.1,2,JEE|GATE,0,1,true,13.2
+education,class-10,maths/statistics,false,education/school/class-10/maths/statistics,/academies/education/class-10/maths/statistics,true,575,10.6,2,70.8,0.7,2,BEFORE|AFTER,0,0,true,12.1
+education,class-10,maths/surface-areas-volumes,false,education/school/class-10/maths/surface-areas-volumes,/academies/education/class-10/maths/surface-areas-volumes,true,649,9.7,2,72.5,1.8,1,TSA,0,0,true,9.3
+education,class-10,maths/triangles,false,education/school/class-10/maths/triangles,/academies/education/class-10/maths/triangles,true,729,11.6,2,69.4,1.5,10,BC|AB|AD|DE|BPT|DB|EC|PQR|AE|EF,0,0,false,28
+education,class-10,maths/trigonometry,false,education/school/class-10/maths/trigonometry,/academies/education/class-10/maths/trigonometry,true,421,8.3,0,56.6,3.6,2,LHS|RHS,0,0,true,12.7
+education,class-10,science/acids-bases-salts,false,education/school/class-10/science/acids-bases-salts,/academies/education/class-10/science/acids-bases-salts,true,483,9.7,0,70,1.9,1,OH,0,0,false,8
+education,class-10,science/carbon-compounds,false,education/school/class-10/science/carbon-compounds,/academies/education/class-10/science/carbon-compounds,true,491,9.8,2,54.4,3.3,2,IUPAC|CH,0,0,false,15.5
+education,class-10,science/chemical-reactions,false,education/school/class-10/science/chemical-reactions,/academies/education/class-10/science/chemical-reactions,true,494,9.7,3,57.3,2.8,1,AB,0,0,false,14.1
+education,class-10,science/control-coordination,false,education/school/class-10/science/control-coordination,/academies/education/class-10/science/control-coordination,true,569,12.1,5,44.8,3.9,1,CNS,0,0,true,19.4
+education,class-10,science/electricity,false,education/school/class-10/science/electricity,/academies/education/class-10/science/electricity,true,487,7.5,0,62.3,4.9,2,VI|SI,0,0,false,11.5
+education,class-10,science/environment,false,education/school/class-10/science/environment,/academies/education/class-10/science/environment,true,775,10.1,1,34.6,7.4,2,WRONG|CFC,0,0,true,17.9
+education,class-10,science/heredity-evolution,false,education/school/class-10/science/heredity-evolution,/academies/education/class-10/science/heredity-evolution,true,765,12,4,37.6,6,2,DNA|WRONG,0,0,true,20.2
+education,class-10,science/human-eye,false,education/school/class-10/science/human-eye,/academies/education/class-10/science/human-eye,true,878,12.2,7,53.2,2.1,0,,0,0,true,15.2
+education,class-10,science/life-processes,false,education/school/class-10/science/life-processes,/academies/education/class-10/science/life-processes,true,467,10.2,2,32.6,5.4,1,WRONG,0,0,false,18.1
+education,class-10,science/light,false,education/school/class-10/science/light,/academies/education/class-10/science/light,true,716,11.9,4,59,2,0,,0,0,true,12.2
+education,class-10,science/magnetic-effects,false,education/school/class-10/science/magnetic-effects,/academies/education/class-10/science/magnetic-effects,true,651,8,0,41.7,2.8,5,AC|DC|EMF|FBI|HAND,0,0,false,21.7
+education,class-10,science/metals-nonmetals,false,education/school/class-10/science/metals-nonmetals,/academies/education/class-10/science/metals-nonmetals,true,501,11.7,3,57.9,1.8,1,METALS,0,0,false,14.6
+education,class-10,science/periodic-classification,false,education/school/class-10/science/periodic-classification,/academies/education/class-10/science/periodic-classification,true,516,11.5,2,42.1,2.9,1,ATOMIC,0,0,true,16.3
+education,class-10,science/reproduction,false,education/school/class-10/science/reproduction,/academies/education/class-10/science/reproduction,true,737,11.2,3,23.5,4.9,1,WRONG,0,0,true,20
+education,class-10,social/development,false,education/school/class-10/social/development,/academies/education/class-10/social/development,true,727,10.7,1,41.1,4.5,1,GDP,0,0,true,14.7
+education,class-10,social/money-credit,false,education/school/class-10/social/money-credit,/academies/education/class-10/social/money-credit,true,735,10.7,2,53.4,3.5,1,RBI,0,1,true,15.3
+education,class-10,social/nationalism-india,false,education/school/class-10/social/nationalism-india,/academies/education/class-10/social/nationalism-india,true,912,10.4,3,48.5,3.5,0,,0,1,false,14
+education,class-10,social/power-sharing,false,education/school/class-10/social/power-sharing,/academies/education/class-10/social/power-sharing,true,775,12.1,2,30.4,7.4,1,POWER,0,0,false,17.8
+education,class-10,social/resources-development,false,education/school/class-10/social/resources-development,/academies/education/class-10/social/resources-development,true,673,12.9,5,38.7,6.1,1,MP,0,1,true,22.3
+education,class-10,social/rise-of-nationalism,false,education/school/class-10/social/rise-of-nationalism,/academies/education/class-10/social/rise-of-nationalism,true,815,12.9,2,30.9,6.1,0,,0,1,false,17.2
+education,class-12,biology/biotechnology,false,education/school/class-12/biology/biotechnology,/academies/education/class-12/biology/biotechnology,true,597,8.7,0,35.9,6.7,5,CBSE|II|GAATTC|MCS|UV,0,0,false,22.8
+education,class-12,biology/genetics-evolution,false,education/school/class-12/biology/genetics-evolution,/academies/education/class-12/biology/genetics-evolution,true,588,8.2,1,30.8,7,7,DNA|RNA|AUG|CBSE|UAA|UAG|UGA,0,1,false,31.2
+education,class-12,biology/human-health-disease,false,education/school/class-12/biology/human-health-disease,/academies/education/class-12/biology/human-health-disease,true,446,5.5,0,14.4,9,2,MALT|AIDS,0,0,true,21.1
+education,class-12,biology/reproduction,false,education/school/class-12/biology/reproduction,/academies/education/class-12/biology/reproduction,true,505,7.9,0,12.2,10.5,3,CBSE|FSH|LH,0,0,false,23.6
+education,class-12,chemistry/coordination-compounds,false,education/school/class-12/chemistry/coordination-compounds,/academies/education/class-12/chemistry/coordination-compounds,true,512,10,0,40.5,4.3,10,NH|CN|NO|OH|CBSE|III|II|EDTA|SO|CFT,0,0,false,31.9
+education,class-12,chemistry/electrochemistry-board,false,education/school/class-12/chemistry/electrochemistry-board,/academies/education/class-12/chemistry/electrochemistry-board,true,317,7,0,53.7,4.1,1,RT,0,0,false,11.3
+education,class-12,chemistry/organic-nitrogen-compounds,false,education/school/class-12/chemistry/organic-nitrogen-compounds,/academies/education/class-12/chemistry/organic-nitrogen-compounds,true,447,8.8,0,56.2,2.9,9,RNH|NH|CBSE|CH|ONLY|PO|BF|KOH|RCONH,0,0,false,26.8
+education,class-12,chemistry/polymers-biomolecules,false,education/school/class-12/chemistry/polymers-biomolecules,/academies/education/class-12/chemistry/polymers-biomolecules,true,442,6.9,0,23.5,9.7,5,CBSE|LDPE|DNA|PVC|HDPE,0,0,true,25.3
+education,class-12,maths/calculus-derivatives,false,education/school/class-12/maths/calculus-derivatives,/academies/education/class-12/maths/calculus-derivatives,true,385,13.8,1,64.6,1.6,1,CBSE,0,0,false,11.2
+education,class-12,maths/differential-equations,false,education/school/class-12/maths/differential-equations,/academies/education/class-12/maths/differential-equations,true,465,9.7,1,79.3,1.5,1,CBSE,0,0,false,7.4
+education,class-12,maths/integration,false,education/school/class-12/maths/integration,/academies/education/class-12/maths/integration,true,523,11.9,2,85.4,1.5,2,ILATE|CBSE,0,0,false,9.6
+education,class-12,maths/linear-programming,false,education/school/class-12/maths/linear-programming,/academies/education/class-12/maths/linear-programming,true,463,6.9,0,61.3,3,2,CBSE|LPP,0,0,false,11.7
+education,class-12,maths/matrices-determinants,false,education/school/class-12/maths/matrices-determinants,/academies/education/class-12/maths/matrices-determinants,true,379,7.4,0,73.8,2.6,3,AB|CBSE|AX,0,0,false,11.2
+education,class-12,maths/probability,false,education/school/class-12/maths/probability,/academies/education/class-12/maths/probability,true,376,9.6,1,75.8,1.1,2,CBSE|II,0,0,false,10.4
+education,class-12,maths/relations-functions,false,education/school/class-12/maths/relations-functions,/academies/education/class-12/maths/relations-functions,true,466,9.3,3,77,1.5,2,CBSE|TYPES,0,0,false,12.2
+education,class-12,maths/vectors-3d-geometry,false,education/school/class-12/maths/vectors-3d-geometry,/academies/education/class-12/maths/vectors-3d-geometry,true,507,13.7,3,79.8,0.8,2,CBSE|OP,0,0,false,12.9
+education,class-12,physics/current-electricity-board,false,education/school/class-12/physics/current-electricity-board,/academies/education/class-12/physics/current-electricity-board,true,405,6.8,0,56.5,3.2,2,EMF|CBSE,0,0,false,12.7
+education,class-12,physics/electric-charges-fields,false,education/school/class-12/physics/electric-charges-fields,/academies/education/class-12/physics/electric-charges-fields,true,449,8.3,0,75,2.2,1,CBSE,0,0,false,7
+education,class-12,physics/magnetic-effects-board,false,education/school/class-12/physics/magnetic-effects-board,/academies/education/class-12/physics/magnetic-effects-board,true,435,8.4,0,61.2,2.8,5,CBSE|NIAB|NIA|MB|FORCE,0,0,false,17.8
+education,class-12,physics/semiconductor-devices,false,education/school/class-12/physics/semiconductor-devices,/academies/education/class-12/physics/semiconductor-devices,true,479,6.8,0,58.1,2.3,5,AB|CBSE|NOR|OFF|XOR,0,0,true,18.4
+education,class-12,physics/wave-optics,false,education/school/class-12/physics/wave-optics,/academies/education/class-12/physics/wave-optics,true,416,7.7,0,65,2.6,3,TIR|CBSE|YDSE,0,0,false,13
 (orphan — unreachable),school,overview,true,education/school/overview,/academies/education/school/overview,false,511,16.5,5,36.3,4.9,2,CBSE|ICSE,0,0,true,26.4
 education,science,advanced,false,education/science/advanced,/academies/education/science/advanced,false,43,8.6,1,26.9,7,1,XY,0,0,false,28.6
 education,science,certification,false,education/science/certification,/academies/education/science/certification,false,16,3.2,0,34.4,0,4,UNIT|CBSE|MCQ|OF,0,0,true,21.1
@@ -1432,19 +1432,19 @@ education,science,interview,false,education/science/interview,/academies/educati
 education,science,overview,false,education/science/overview,/academies/education/science/overview,false,398,11.7,4,43.8,5.3,10,KE|CO|DNA|EMF|CH|NH|CBSE|PE|MP|BP,0,1,true,39.4
 education,science,projects,false,education/science/projects,/academies/education/science/projects,false,578,17.5,7,34.2,5.5,0,,0,0,false,25.9
 education,science,roadmap,false,education/science/roadmap,/academies/education/science/roadmap,false,589,32.7,8,16.8,6.3,3,JEE|NEET|NCERT,1,0,true,51
-(orphan — unreachable),ssc,english/reading-comprehension-cloze,true,education/ssc/english/reading-comprehension-cloze,/academies/education/ssc/english/reading-comprehension-cloze,true,767,16,7,42.3,6.1,4,SSC|RC|FOR|CGL,0,0,false,28.3
-(orphan — unreachable),ssc,english/vocabulary-grammar,true,education/ssc/english/vocabulary-grammar,/academies/education/ssc/english/vocabulary-grammar,true,350,15.2,2,43.7,3.4,3,SSC|TO|SOUND,0,0,true,22.5
-(orphan — unreachable),ssc,gk/general-awareness,true,education/ssc/gk/general-awareness,/academies/education/ssc/gk/general-awareness,true,875,7.2,2,41.6,6.6,7,SSC|CGL|GA|AB|RBI|PM|UT,0,0,false,26.7
+education,ssc,english/reading-comprehension-cloze,false,education/ssc/english/reading-comprehension-cloze,/academies/education/ssc/english/reading-comprehension-cloze,true,767,16,7,42.3,6.1,4,SSC|RC|FOR|CGL,0,0,false,28.3
+education,ssc,english/vocabulary-grammar,false,education/ssc/english/vocabulary-grammar,/academies/education/ssc/english/vocabulary-grammar,true,350,15.2,2,43.7,3.4,3,SSC|TO|SOUND,0,0,true,22.5
+education,ssc,gk/general-awareness,false,education/ssc/gk/general-awareness,/academies/education/ssc/gk/general-awareness,true,875,7.2,2,41.6,6.6,7,SSC|CGL|GA|AB|RBI|PM|UT,0,0,false,26.7
 (orphan — unreachable),ssc,overview,true,education/ssc/overview,/academies/education/ssc/overview,false,611,23.5,6,42.2,4.4,4,SSC|CGL|JSO|AAO,0,1,true,37.2
-(orphan — unreachable),ssc,quant/data-interpretation,true,education/ssc/quant/data-interpretation,/academies/education/ssc/quant/data-interpretation,true,423,8.8,2,67.5,2.8,3,DI|SSC|CGL,0,0,true,15
-(orphan — unreachable),ssc,quant/number-system-hcf-lcm,true,education/ssc/quant/number-system-hcf-lcm,/academies/education/ssc/quant/number-system-hcf-lcm,true,702,9.1,4,67.7,2.8,3,SSC|CGL|AM,0,0,false,15.6
-(orphan — unreachable),ssc,quant/percentage-profit-loss,true,education/ssc/quant/percentage-profit-loss,/academies/education/ssc/quant/percentage-profit-loss,true,376,7.8,1,79.6,0.5,5,SP|MP|SSC|LOSS|CGL,0,0,false,15.3
-(orphan — unreachable),ssc,quant/simple-compound-interest,true,education/ssc/quant/simple-compound-interest,/academies/education/ssc/quant/simple-compound-interest,true,434,10.1,1,77.7,2.8,4,SSC|CGL|CHSL|PRT,0,0,false,13.9
-(orphan — unreachable),ssc,quant/speed-distance-time,true,education/ssc/quant/speed-distance-time,/academies/education/ssc/quant/speed-distance-time,true,628,12.1,5,76.6,0.6,2,SSC|CGL,1,1,false,17.6
-(orphan — unreachable),ssc,quant/time-work-pipes,true,education/ssc/quant/time-work-pipes,/academies/education/ssc/quant/time-work-pipes,true,614,9.3,2,84.4,1,3,SSC|CGL|CHSL,0,0,false,10.9
-(orphan — unreachable),ssc,reasoning/classification-matrix,true,education/ssc/reasoning/classification-matrix,/academies/education/ssc/reasoning/classification-matrix,true,627,9.5,5,65.5,1.6,4,SSC|MOQS|FJOU|CGL,0,0,false,19.4
-(orphan — unreachable),ssc,reasoning/logical-venn-diagram,true,education/ssc/reasoning/logical-venn-diagram,/academies/education/ssc/reasoning/logical-venn-diagram,true,753,9.7,5,55.9,5,2,II|SSC,0,0,false,16.7
-(orphan — unreachable),ssc,reasoning/series-analogy,true,education/ssc/reasoning/series-analogy,/academies/education/ssc/reasoning/series-analogy,true,472,8.7,2,52.6,4.9,2,SSC|CGL,0,0,false,15.7
+education,ssc,quant/data-interpretation,false,education/ssc/quant/data-interpretation,/academies/education/ssc/quant/data-interpretation,true,423,8.8,2,67.5,2.8,3,DI|SSC|CGL,0,0,true,15
+education,ssc,quant/number-system-hcf-lcm,false,education/ssc/quant/number-system-hcf-lcm,/academies/education/ssc/quant/number-system-hcf-lcm,true,702,9.1,4,67.7,2.8,3,SSC|CGL|AM,0,0,false,15.6
+education,ssc,quant/percentage-profit-loss,false,education/ssc/quant/percentage-profit-loss,/academies/education/ssc/quant/percentage-profit-loss,true,376,7.8,1,79.6,0.5,5,SP|MP|SSC|LOSS|CGL,0,0,false,15.3
+education,ssc,quant/simple-compound-interest,false,education/ssc/quant/simple-compound-interest,/academies/education/ssc/quant/simple-compound-interest,true,434,10.1,1,77.7,2.8,4,SSC|CGL|CHSL|PRT,0,0,false,13.9
+education,ssc,quant/speed-distance-time,false,education/ssc/quant/speed-distance-time,/academies/education/ssc/quant/speed-distance-time,true,628,12.1,5,76.6,0.6,2,SSC|CGL,1,1,false,17.6
+education,ssc,quant/time-work-pipes,false,education/ssc/quant/time-work-pipes,/academies/education/ssc/quant/time-work-pipes,true,614,9.3,2,84.4,1,3,SSC|CGL|CHSL,0,0,false,10.9
+education,ssc,reasoning/classification-matrix,false,education/ssc/reasoning/classification-matrix,/academies/education/ssc/reasoning/classification-matrix,true,627,9.5,5,65.5,1.6,4,SSC|MOQS|FJOU|CGL,0,0,false,19.4
+education,ssc,reasoning/logical-venn-diagram,false,education/ssc/reasoning/logical-venn-diagram,/academies/education/ssc/reasoning/logical-venn-diagram,true,753,9.7,5,55.9,5,2,II|SSC,0,0,false,16.7
+education,ssc,reasoning/series-analogy,false,education/ssc/reasoning/series-analogy,/academies/education/ssc/reasoning/series-analogy,true,472,8.7,2,52.6,4.9,2,SSC|CGL,0,0,false,15.7
 education,system-design,advanced,false,education/system-design/advanced,/academies/education/system-design/advanced,false,153,17,2,29.8,2.6,1,OS,0,0,false,29.4
 education,system-design,certification,false,education/system-design/certification,/academies/education/system-design/certification,false,67,8.4,1,11.5,9,8,AWS|API|CAP|DAU|MCQ|SQL|ACID|SQS,0,0,true,41.2
 education,system-design,cheatsheets,false,education/system-design/cheatsheets,/academies/education/system-design/cheatsheets,false,297,22.8,1,25,7.7,1,MCQ,1,1,true,26.7
@@ -1455,10 +1455,10 @@ education,system-design,overview,false,education/system-design/overview,/academi
 education,system-design,projects,false,education/system-design/projects,/academies/education/system-design/projects,false,853,26.7,12,29.2,7.5,1,URL,1,1,false,41.4
 education,system-design,roadmap,false,education/system-design/roadmap,/academies/education/system-design/roadmap,false,607,28.9,8,18.7,5.3,2,URL|CAP,1,0,true,44.5
 (orphan — unreachable),upsc,overview,true,education/upsc/overview,/academies/education/upsc/overview,false,538,17.4,5,32.4,6.3,4,GS|IAS|IPS|CSAT,0,0,true,31.2
-(orphan — unreachable),upsc,prelims/economy-science,true,education/upsc/prelims/economy-science,/academies/education/upsc/prelims/economy-science,true,1133,8,0,30.4,6.1,10,GDP|RBI|PM|GSLV|GNP|MPC|CRR|UPSC|NNP|FY,0,0,false,33.9
-(orphan — unreachable),upsc,prelims/geography-environment,true,education/upsc/prelims/geography-environment,/academies/education/upsc/prelims/geography-environment,true,994,6.6,1,32.3,6,4,SW|NE|UPSC|HP,0,3,false,29.4
-(orphan — unreachable),upsc,prelims/gs-paper1,true,education/upsc/prelims/gs-paper1,/academies/education/upsc/prelims/gs-paper1,true,813,16.3,10,13.8,8.6,7,UPSC|GS|BCE|RBI|GNP|PM|UNESCO,0,1,false,45.5
-(orphan — unreachable),upsc,prelims/history-polity,true,education/upsc/prelims/history-polity,/academies/education/upsc/prelims/history-polity,true,1157,9.9,3,23.8,8.8,10,BCE|UPSC|INC|FR|EIC|CDM|INA|PM|IV|DATES,2,3,false,45.7
+education,upsc,prelims/economy-science,false,education/upsc/prelims/economy-science,/academies/education/upsc/prelims/economy-science,true,1133,8,0,30.4,6.1,10,GDP|RBI|PM|GSLV|GNP|MPC|CRR|UPSC|NNP|FY,0,0,false,33.9
+education,upsc,prelims/geography-environment,false,education/upsc/prelims/geography-environment,/academies/education/upsc/prelims/geography-environment,true,994,6.6,1,32.3,6,4,SW|NE|UPSC|HP,0,3,false,29.4
+education,upsc,prelims/gs-paper1,false,education/upsc/prelims/gs-paper1,/academies/education/upsc/prelims/gs-paper1,true,813,16.3,10,13.8,8.6,7,UPSC|GS|BCE|RBI|GNP|PM|UNESCO,0,1,false,45.5
+education,upsc,prelims/history-polity,false,education/upsc/prelims/history-polity,/academies/education/upsc/prelims/history-polity,true,1157,9.9,3,23.8,8.8,10,BCE|UPSC|INC|FR|EIC|CDM|INA|PM|IV|DATES,2,3,false,45.7
 entrepreneurship,dairy-agri-processing-business,advanced,false,entrepreneurship/dairy-agri-processing-business/advanced,/academies/entrepreneurship/dairy-agri-processing-business/advanced,false,493,21.4,6,12.4,8.5,1,AHIDF,1,0,false,37.5
 entrepreneurship,dairy-agri-processing-business,fundamentals,false,entrepreneurship/dairy-agri-processing-business/fundamentals,/academies/entrepreneurship/dairy-agri-processing-business/fundamentals,false,488,19.5,7,25.5,7.4,2,MSME|FSSAI,0,0,false,35.7
 entrepreneurship,dairy-agri-processing-business,overview,false,entrepreneurship/dairy-agri-processing-business/overview,/academies/entrepreneurship/dairy-agri-processing-business/overview,false,452,23.8,7,14.1,10.2,1,AHIDF,0,1,true,45.8

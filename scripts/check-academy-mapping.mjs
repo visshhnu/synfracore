@@ -51,6 +51,7 @@ import { buildSync } from "esbuild";
 import { createRequire } from "node:module";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
@@ -88,6 +89,20 @@ function loadModule(entryPoint) {
 
 const { getAllTechnologies } = loadModule(join(ROOT, "lib/data/academies.ts"));
 const technologies = getAllTechnologies();
+const { educationBoards } = loadModule(join(ROOT, "lib/data/education.ts"));
+const { techSections, nonTechSections, nonTechAcademyIds } = loadModule(join(ROOT, "lib/data/navigation.ts"));
+
+// lib/data/education.ts's board/subject/chapter triples, each mapped to the
+// 4-segment registry key app/learn/[board]/[subject]/[chapter]/page.tsx
+// actually looks up (hasContent("education", `${board}/${subject}`, chapter)).
+// Distinct from academies.ts's OWN "education" academy (java, cpp,
+// hr-interview, ...), which uses the normal 3-segment academy/tech/section
+// shape — "education/" is genuinely ambiguous between the two systems.
+const declaredEducationKeys = new Set(
+  educationBoards.flatMap((b) =>
+    b.subjects.flatMap((s) => s.chapters.map((c) => `education/${b.slug}/${s.slug}/${c.slug}`))
+  )
+);
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -127,9 +142,13 @@ const declaredPairs = new Set(technologies.map((t) => `${t.academy}/${t.slug}`))
 // the old devops-side registry row was left behind). ───────────────────────
 const staleRegistryEntries = [];
 for (const [key, value] of registryEntries) {
-  const keyAcademy = key.split("/")[0];
-  const keyTech = key.split("/")[1];
-  if (declaredPairs.has(`${keyAcademy}/${keyTech}`)) continue;
+  const keySegments = key.split("/");
+  const keyAcademy = keySegments[0];
+  const keyTech = keySegments[1];
+  const reachable = keyAcademy === "education" && keySegments.length === 4
+    ? declaredEducationKeys.has(key)
+    : declaredPairs.has(`${keyAcademy}/${keyTech}`);
+  if (reachable) continue;
   const valueAcademy = value.split("/")[0];
   staleRegistryEntries.push({ key, value, keyAcademy, valueAcademy });
 }
@@ -175,6 +194,86 @@ const duplicateSlugs = [...slugToAcademies.entries()]
   .filter(([slug, academySet]) => academySet.size > 1 && !SHARED_TECH_ALLOWLIST.has(slug))
   .map(([slug, academySet]) => ({ slug, academies: [...academySet] }));
 
+// ── Check 4: live-route content regression guard ───────────────────────────
+// A hard guard against repeating the exact class of bug this script was
+// built to catch (see generate-content-registry.mjs's 2026-12-03 comment):
+// a registry-generation change that silently empties content for routes
+// that worked on origin/main. Checks ONLY routes whose (academy,
+// technology[,section]) shape is declared identically in both origin/main
+// and the current working tree (a route added/removed/renamed on purpose
+// is not a regression and is intentionally excluded) — for each such route,
+// did it have real content on origin/main that is now missing?
+function tryLoadBaseline() {
+  let worktreeDir;
+  try {
+    worktreeDir = mkdtempSync(join(tmpdir(), "synfracore-baseline-"));
+    rmSync(worktreeDir, { recursive: true, force: true }); // worktree add needs a non-existent target dir
+    execFileSync("git", ["worktree", "add", "--detach", worktreeDir, "origin/main"], { cwd: ROOT, stdio: "pipe" });
+    const baseTechnologies = loadModule(join(worktreeDir, "lib/data/academies.ts")).getAllTechnologies();
+    const baseEducationBoards = loadModule(join(worktreeDir, "lib/data/education.ts")).educationBoards;
+    const baseRegistrySrc = readFileSync(join(worktreeDir, "lib/content/index.ts"), "utf8");
+    const baseKeys = new Set([...baseRegistrySrc.matchAll(/\["([^"]+)","([^"]+)"\]/g)].map((m) => m[1]));
+    return { baseTechnologies, baseEducationBoards, baseKeys, worktreeDir };
+  } catch (err) {
+    console.log(`── Check 4: live-route content regression guard ──`);
+    console.log(`  SKIPPED — could not load the origin/main baseline (${err.message.split("\n")[0]}).\n`);
+    return null;
+  } finally {
+    if (worktreeDir) {
+      try { execFileSync("git", ["worktree", "remove", "--force", worktreeDir], { cwd: ROOT, stdio: "pipe" }); } catch { /* best-effort cleanup */ }
+    }
+  }
+}
+
+const baseline = tryLoadBaseline();
+let regressions = [];
+let beforeCount = 0;
+let afterCount = 0;
+if (baseline) {
+  const { baseTechnologies, baseEducationBoards, baseKeys } = baseline;
+  const currentKeys = new Set(registryEntries.map(([k]) => k));
+
+  // academies.ts-declared routes present (same academy+tech pair) in BOTH baseline and current
+  const basePairs = new Set(baseTechnologies.map((t) => `${t.academy}/${t.slug}`));
+  const commonPairs = [...declaredPairs].filter((p) => basePairs.has(p));
+  for (const pair of commonPairs) {
+    const [academy, tech] = pair.split("/");
+    const sections = nonTechAcademyIds.includes(academy) ? nonTechSections : techSections;
+    for (const s of sections) {
+      const key = `${academy}/${tech}/${s.slug}`;
+      const hadContent = baseKeys.has(key);
+      const hasContentNow = currentKeys.has(key);
+      if (hadContent) beforeCount++;
+      if (hadContent && hasContentNow) afterCount++;
+      if (hadContent && !hasContentNow) regressions.push(key);
+    }
+  }
+
+  // education.ts-declared routes present (same board/subject/chapter triple) in BOTH baseline and current
+  const baseEduKeys = new Set(
+    baseEducationBoards.flatMap((b) => b.subjects.flatMap((s) => s.chapters.map((c) => `education/${b.slug}/${s.slug}/${c.slug}`)))
+  );
+  const commonEduKeys = [...declaredEducationKeys].filter((k) => baseEduKeys.has(k));
+  for (const key of commonEduKeys) {
+    const hadContent = baseKeys.has(key);
+    const hasContentNow = currentKeys.has(key);
+    if (hadContent) beforeCount++;
+    if (hadContent && hasContentNow) afterCount++;
+    if (hadContent && !hasContentNow) regressions.push(key);
+  }
+
+  console.log(`── Check 4: live-route content regression guard (vs. origin/main) ──`);
+  console.log(`  Live routes with content — before (origin/main): ${beforeCount}, after (working tree): ${afterCount}`);
+  if (regressions.length === 0) {
+    console.log("  none — no route that had content on origin/main lost it\n");
+  } else {
+    console.log(`  ${regressions.length} REGRESSION(S) — had content on origin/main, missing now:`);
+    for (const key of regressions.slice(0, 50)) console.log(`    ${key}`);
+    if (regressions.length > 50) console.log(`    ... and ${regressions.length - 50} more`);
+    console.log();
+  }
+}
+
 // ── Report ───────────────────────────────────────────────────────────────
 let exitCode = 0;
 
@@ -207,6 +306,10 @@ if (duplicateSlugs.length === 0) {
     console.log(`  "${d.slug}" declared under: ${d.academies.join(", ")}`);
   }
   console.log();
+  exitCode = 1;
+}
+
+if (regressions.length > 0) {
   exitCode = 1;
 }
 
