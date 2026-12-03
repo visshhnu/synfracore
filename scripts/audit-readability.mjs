@@ -191,11 +191,31 @@ function headingWhitelist(rawText) {
   return whitelist;
 }
 
+// PE-1 Part 3: SQL keywords, TRUE/FALSE, and Excel function names read as
+// 2-6 capital letters too, but they're language syntax, not an undefined
+// domain acronym a reader needs explained — flagging them just added
+// noise to every page with a code/formula example.
+const NON_ACRONYM_TOKENS = new Set([
+  // SQL keywords
+  "SELECT", "FROM", "WHERE", "GROUP", "BY", "ORDER", "JOIN", "ON", "NOT",
+  "NULL", "DESC", "ASC", "HAVING", "INSERT", "UPDATE", "INTO", "VALUES",
+  "SET", "DELETE", "CREATE", "TABLE", "ALTER", "DROP", "AS", "AND", "OR",
+  "IN", "LIKE", "LIMIT", "DISTINCT", "COUNT", "SUM", "AVG", "MIN", "MAX",
+  "WITH", "CASE", "WHEN", "THEN", "ELSE", "END", "LEFT", "RIGHT", "INNER",
+  "OUTER", "UNION", "ALL",
+  // Excel/Sheets function names
+  "SUMIFS", "SUMIF", "SORT", "FILTER", "IFS", "VLOOKUP", "HLOOKUP",
+  "XLOOKUP", "INDEX", "MATCH", "COUNTIF", "COUNTIFS", "AVERAGEIF",
+  "AVERAGEIFS", "IFERROR", "ISNA", "ISBLANK", "CONCAT", "CONCATENATE",
+  "TEXTJOIN", "PIVOT", "TRUE", "FALSE", "IF",
+]);
+
 function findUndefinedAcronyms(rawText) {
   const acronymRe = /\b[A-Z]{2,6}\b/g;
   const counts = new Map();
   let m;
   while ((m = acronymRe.exec(rawText))) {
+    if (NON_ACRONYM_TOKENS.has(m[0])) continue;
     counts.set(m[0], (counts.get(m[0]) || 0) + 1);
   }
   const undefined_ = [];
