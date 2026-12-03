@@ -183,25 +183,57 @@ const KNOWN_LANGUAGES = new Set([
   "hebrew",
 ]);
 
-function isKnownLanguage(s: string): boolean {
-  return KNOWN_LANGUAGES.has(s.trim().toLowerCase());
+// Round-4 fix: a segment only ever counts as a language when it's an
+// exact match against KNOWN_LANGUAGES — never "whatever sits next to a
+// globe icon," which is what let a real resume's header row ("📧 email |
+// 📱 phone | 📍 City | 🌐 Telugu | Hindi | English," all one table row)
+// dump its email/phone/city into Languages too. "@"/digit checks are
+// redundant against a list with neither, but kept explicit since that's
+// exactly the shape of value (an email, a phone number) this must never
+// accept, and a segment that already matches one of this line's own
+// contact fields is rejected on principle even if it somehow collided
+// with a language name.
+function isKnownLanguage(s: string, contactValues: Set<string>): boolean {
+  const t = s.trim().toLowerCase();
+  if (!t || /[@\d]/.test(t)) return false;
+  if (contactValues.has(t)) return false;
+  return KNOWN_LANGUAGES.has(t);
+}
+
+export interface LanguageExtraction {
+  languages: string[];
+  // Whatever's left after pulling the known languages out — fed back
+  // into normal line processing (contact zone, section buffer) rather
+  // than silently dropped, so "📧 email | 📱 phone | 📍 City | 🌐 Telugu
+  // | Hindi | English" still populates email/phone/location normally in
+  // addition to Languages.
+  remainder: string[];
 }
 
 // Splits a (possibly table-row-joined, possibly globe-prefixed) line into
 // language names — returns null when the line doesn't look like a
-// languages row at all, so callers can fall through to normal processing.
-// A globe icon on the line makes every non-empty segment count (the icon
-// itself is the real signal); with no globe, every segment must
-// independently be a known language, so an unrelated dash/pipe-joined
-// line is never misread as languages just because one word happens to
-// match.
-function extractLanguageNames(line: string): string[] | null {
+// languages row at all, so callers can fall through to normal processing
+// unchanged. With no globe icon present, every segment must
+// independently be a known language (the lone-cell case, "Telugu" with
+// nothing else on its line) — a mixed line with no globe is left alone
+// entirely, so an unrelated dash/pipe-joined line is never misread as
+// languages just because one word happens to match. With a globe icon,
+// only the segments that are themselves known languages are pulled out;
+// everything else on that row is returned as `remainder` for normal
+// processing, never discarded and never accepted into Languages just for
+// sitting next to the icon.
+function extractLanguageNames(line: string, contactValues: Set<string>): LanguageExtraction | null {
   const hasGlobe = GLOBE_RE.test(line);
   const withoutGlobe = line.replace(GLOBE_RE, "");
   const segments = withoutGlobe.split(/\s*[|,–—]\s*/).map((s) => stripEmoji(s)).filter(Boolean);
   if (segments.length === 0) return null;
-  if (hasGlobe) return segments;
-  return segments.every(isKnownLanguage) ? segments : null;
+  if (hasGlobe) {
+    const languages = segments.filter((s) => isKnownLanguage(s, contactValues));
+    if (languages.length === 0) return null;
+    const remainder = segments.filter((s) => !isKnownLanguage(s, contactValues));
+    return { languages, remainder };
+  }
+  return segments.every((s) => isKnownLanguage(s, contactValues)) ? { languages: segments, remainder: [] } : null;
 }
 
 // Accepts a heading with a trailing qualifier after "—", "-", "|" or "/"
@@ -388,15 +420,18 @@ function splitProjects(lines: string[]): ResumeProject[] {
 // "skills" that were never meant to stand alone. A bare comma/pipe list
 // with no label still splits into individual tokens, same as before.
 //
-// The dash form requires a comma somewhere in the items portion (not
-// just "·", which was this fix's first, overly narrow attempt — real
-// resumes use plain commas, not middle dots) and requires real
-// whitespace around the dash, so a hyphenated skill/phrase with no
-// surrounding spaces ("Full-stack development") never gets misread as a
-// label. Label text itself can't contain a hyphen for the same reason —
-// it has to end where the real separator starts.
-const COLON_LABELLED_SKILL_RE = /^([\w][\w\s/&-]{1,40}):\s*(.+)$/;
-const DASH_LABELLED_SKILL_RE = /^([\w][\w\s/&]{1,40})\s+[-–—]\s+(.*,.*)$/;
+// Deliberately narrow about what counts as a label, round-4 fix: the
+// label is 1-3 plain words (letters/digits/underscore, "/", "&" — never
+// a hyphen), and the separator is EITHER an em-dash (—, never a plain
+// hyphen "-" or en-dash "–") or a colon. This is what stops a plain
+// hyphen inside an ordinary token — "INDEX-MATCH", "end-to-end",
+// "half-yearly" — from ever being misread as a label/items separator:
+// none of those match `WORD_LABEL` (a hyphen inside a word isn't a word
+// boundary this pattern accepts), so the line falls straight through to
+// the plain comma/pipe split below, same as any other unlabelled skill.
+const WORD_LABEL = "[\\w/&]+(?:\\s+[\\w/&]+){0,2}";
+const COLON_LABELLED_SKILL_RE = new RegExp(`^(${WORD_LABEL})\\s*:\\s*(.+)$`);
+const DASH_LABELLED_SKILL_RE = new RegExp(`^(${WORD_LABEL})\\s+—\\s+(.*,.*)$`);
 
 function buildSkills(lines: string[]): string[] {
   return lines.flatMap((raw) => {
@@ -441,7 +476,7 @@ export function parsePaste(raw: string): ParseResult {
   let headerYearsTag: number | null = null;
 
   for (const rawLine of lines) {
-    const rawTrimmed = rawLine.trim();
+    let rawTrimmed = rawLine.trim();
     if (!rawTrimmed) continue;
 
     // A declaration SENTENCE is dropped wherever it appears, not just
@@ -459,12 +494,22 @@ export function parsePaste(raw: string): ParseResult {
     // that's just "Telugu" with no icon and no heading at all — is
     // recognized directly by content, regardless of whatever section is
     // currently active, since none of these carry a "Languages" heading
-    // of their own on this kind of template.
-    const languageNames = extractLanguageNames(rawTrimmed);
-    if (languageNames && languageNames.length > 0) {
+    // of their own on this kind of template. Only the segments that are
+    // themselves known languages ever get pulled out (round-4 fix) —
+    // email/phone/location sitting in the same row next to a globe icon
+    // stay out of Languages and flow into the rest of this line's normal
+    // processing below as `remainder`.
+    const contactValues = new Set(
+      [data.email, data.phone, data.location, data.linkedin, data.github]
+        .filter(Boolean)
+        .map((v) => v.toLowerCase())
+    );
+    const languageResult = extractLanguageNames(rawTrimmed, contactValues);
+    if (languageResult) {
       if (!otherBuffers.has("Languages")) otherBuffers.set("Languages", []);
-      otherBuffers.get("Languages")!.push(...languageNames);
-      continue;
+      otherBuffers.get("Languages")!.push(...languageResult.languages);
+      if (languageResult.remainder.length === 0) continue;
+      rawTrimmed = languageResult.remainder.join(" | ");
     }
 
     // Emoji stripped next, before any header/content classification —

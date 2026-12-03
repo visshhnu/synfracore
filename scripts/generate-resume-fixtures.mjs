@@ -166,16 +166,30 @@ async function writeTableResumeDocx() {
       // — "daily"/"quarterly" must never end up as their own skill or
       // inside Core Skills.
       oneColumnTableRow("Excel — PSU reports monthly, daily, quarterly, half-yearly and FY"),
+      // Round-4 fix 2: a bare comma list where every token's OWN hyphen
+      // must survive exactly — none of these has a label/separator at
+      // all (no colon, no em-dash), so "INDEX-MATCH" and "end-to-end"
+      // must come out completely untouched, never split on their
+      // internal plain hyphen.
+      oneColumnTableRow("INDEX-MATCH, VLOOKUP, end-to-end testing"),
     ],
   });
 
-  // Round-3 review fix (b): each language in its own table cell, next to
-  // a globe icon in its own cell — must still map to Languages, exactly
-  // [Telugu, Hindi, English], never left in Unsorted just because the
-  // row-join puts " — " between cells instead of a comma/pipe.
+  // Round-3 review fix (b) + round-4 fix 1: each language in its own
+  // table cell, next to a globe icon in its own cell, in the SAME row as
+  // contact fields in their own cells ("📧 email | 📱 phone | 📍 City |
+  // 🌐 Telugu | Hindi | English," all one table row — the exact shape
+  // found on the real resume this was reported from). Only the
+  // known-language cells may land in Languages, exactly [Telugu, Hindi,
+  // English] — email/phone/location must stay out of it entirely and
+  // flow into the normal contact fields instead.
   const languagesTable = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
-    rows: [new TableRow({ children: [cell("🌐", 15), cell("Telugu", 28), cell("Hindi", 28), cell("English", 29)] })],
+    rows: [
+      new TableRow({
+        children: [cell("📧 email", 20), cell("📱 phone", 20), cell("📍 City", 20), cell("🌐 Telugu", 13), cell("Hindi", 13), cell("English", 14)],
+      }),
+    ],
   });
 
   const educationTable = new Table({

@@ -397,13 +397,18 @@ function checkDateOrder(label, entries) {
   check("table-docx-education-details-clean", data.education[0]?.details === "67%", `expected education details to hold only the grade ("67%"), not the leaked declaration sentence: "${data.education[0]?.details}"`);
   check("table-docx-leaked-declaration-text-absent", !resumeToText(data).toLowerCase().includes("academic details mentioned above"), "the leaked (headerless) Declaration sentence must not appear anywhere in the exported text");
 
-  // Round-3 review fix (b): each language in its OWN table cell, next
-  // to a globe icon in its own cell — row-joined by docxHtml.ts into
-  // "🌐 — Telugu — Hindi — English" — must map to Languages as EXACTLY
-  // [Telugu, Hindi, English], never left in Unsorted.
+  // Round-3 review fix (b) + round-4 fix 1: a row with email/phone/
+  // location AND globe+languages cells all mixed together (the exact
+  // shape reported from a real resume) must put ONLY the known
+  // languages in Languages — exactly [Telugu, Hindi, English] — and must
+  // NOT touch the already-set real contact fields (set by the earlier,
+  // genuine header row) with the literal "email"/"phone"/"City" cell text.
   const languagesSection = data.otherSections.find((s) => s.heading === "Languages");
   check("table-docx-languages-exact", JSON.stringify(languagesSection?.items) === JSON.stringify(["Telugu", "Hindi", "English"]), `expected Languages = [Telugu, Hindi, English] exactly, got ${JSON.stringify(languagesSection)}`);
   check("table-docx-languages-not-unsorted", !data.unsorted.some((u) => ["Telugu", "Hindi", "English"].includes(u)), `a per-cell language leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+  check("table-docx-contact-unchanged-email", data.email === "fictional.mis@example.com", `email field was corrupted by the mixed languages row, got "${data.email}"`);
+  check("table-docx-contact-unchanged-location", data.location === "Pune, India", `location field was corrupted by the mixed languages row, got "${data.location}"`);
+  check("table-docx-contact-placeholder-words-not-languages", !["email", "phone", "City"].some((w) => languagesSection?.items.includes(w)), `a contact placeholder word leaked into Languages: ${JSON.stringify(languagesSection)}`);
 
   // Round-3 review fix (a): "Excel — PSU reports monthly, daily,
   // quarterly, half-yearly and FY" must survive as ONE skill entry —
@@ -411,11 +416,19 @@ function checkDateOrder(label, entries) {
   // the synthesized "Core Skills" group.
   check("table-docx-trailing-list-kept-intact", data.skills.includes("Excel: PSU reports monthly, daily, quarterly, half-yearly and FY"), `expected the trailing comma list kept inside one Excel skill line, got ${JSON.stringify(data.skills)}`);
   check("table-docx-no-standalone-daily", !data.skills.includes("daily") && !data.skills.includes("quarterly"), `"daily"/"quarterly" leaked out as standalone skills: ${JSON.stringify(data.skills)}`);
+
+  // Round-4 fix 2: a plain hyphen inside an ordinary token is never
+  // treated as a label separator — "INDEX-MATCH" and "end-to-end" must
+  // survive exactly, as their own distinct skills.
+  check("table-docx-index-match-survives", data.skills.includes("INDEX-MATCH"), `expected "INDEX-MATCH" to survive exactly, got ${JSON.stringify(data.skills)}`);
+  check("table-docx-end-to-end-survives", data.skills.includes("end-to-end testing"), `expected "end-to-end testing" to survive exactly, got ${JSON.stringify(data.skills)}`);
+
   {
     const { groupSkills } = loadModule(join(ROOT, "lib/resume-builder/skillsGrouping.ts"));
     const groups = groupSkills(data.skills);
     const coreSkills = groups.find((g) => g.category === "Core Skills");
     check("table-docx-no-daily-in-core-skills", !(coreSkills?.items.includes("daily") || coreSkills?.items.includes("quarterly")), `"daily"/"quarterly" leaked into Core Skills: ${JSON.stringify(coreSkills)}`);
+    check("table-docx-index-match-in-core-skills", coreSkills?.items.includes("INDEX-MATCH"), `expected "INDEX-MATCH" in Core Skills unsplit, got ${JSON.stringify(coreSkills)}`);
     const excelGroup = groups.find((g) => g.category === "Excel");
     check("table-docx-excel-group-has-trailing-list", excelGroup?.items.includes("daily") && excelGroup?.items.includes("quarterly"), `expected "daily"/"quarterly" inside the Excel group (not lost, not elsewhere), got ${JSON.stringify(excelGroup)}`);
   }
@@ -431,7 +444,7 @@ function checkDateOrder(label, entries) {
   checkNoDuplicateHeaders("table-docx", data.experience);
   checkDateOrder("table-docx", data.experience);
 
-  const source = "Fictional MIS Candidate Senior MIS Executive Pune India fictional mis example com Telugu Hindi English Technical Excel SQL Power BI Soft Skills Communication Leadership Teamwork Tools Power Query Tableau Workflow Streamlined the process export cleaning delivery Reconciled vendor data monthly across two systems Maintained Excel based MIS dashboards for the sales team Supported month end closing with reconciliation reports Advanced Excel certification in progress Planned Progress Tally Prime Certified PSU reports monthly daily quarterly half yearly and FY BBA Krishna University Andhra Pradesh";
+  const source = "Fictional MIS Candidate Senior MIS Executive Pune India fictional mis example com email phone City Telugu Hindi English Technical Excel SQL Power BI Soft Skills Communication Leadership Teamwork Tools Power Query Tableau Workflow INDEX MATCH VLOOKUP end to end testing Streamlined the process export cleaning delivery Reconciled vendor data monthly across two systems Maintained Excel based MIS dashboards for the sales team Supported month end closing with reconciliation reports Advanced Excel certification in progress Planned Progress Tally Prime Certified PSU reports monthly daily quarterly half yearly and FY BBA Krishna University Andhra Pradesh";
   checkNoWordsLost("table-docx", source, resumeToText(data) + " " + data.unsorted.join(" "));
 }
 
@@ -444,12 +457,13 @@ function checkDateOrder(label, entries) {
 // extraction layer.
 const TABLE_STYLE_PASTE = `Fictional Accountant Candidate — Mumbai, India
 Senior Accountant — fictional.accountant@example.com
-🌐 — Kannada — Tamil — Malayalam
+📧 email — 📱 phone — 📍 City — 🌐 Kannada — Tamil — Malayalam
 Core Competencies
 Technical: Tally, SAP, Excel
 Soft Skills: Attention to Detail, Communication
 Workflow — ✓ Invoicing — ✓ Reconciliation
 Excel — PSU reports monthly, daily, quarterly, half-yearly and FY
+INDEX-MATCH, VLOOKUP, end-to-end testing
 Experience
 Senior Accountant — Jan 2022 – Present
 ✓ Automated the close: collection → review → filing
@@ -488,19 +502,27 @@ I hereby declare that the above information is correct to the best of my knowled
   check("paste-table-style-heading-suffix-kept", data.certifications.includes("Renewed Annually"), `expected the heading's suffix text to survive as a certification line, got ${JSON.stringify(data.certifications)}`);
   check("paste-table-style-leaked-declaration-text-absent", !resumeToText(data).toLowerCase().includes("education details above"), "the leaked (headerless) Declaration sentence must not appear anywhere in the exported text");
 
-  // Round-3 review fix (b): a globe-prefixed, EM-DASH-joined languages
-  // line (the shape a per-cell table row becomes after docxHtml.ts's
-  // row-join) must still extract every language, in order, never left
-  // in Unsorted.
+  // Round-3 review fix (b) + round-4 fix 1: a dash-joined row mixing
+  // email/phone/location cells with globe+languages cells (the exact
+  // shape reported from a real resume) must put ONLY the known
+  // languages in Languages, never the contact placeholder words, and
+  // must not corrupt the real contact fields already set above.
   const languagesSection = data.otherSections.find((s) => s.heading === "Languages");
   check("paste-table-style-globe-dash-languages", JSON.stringify(languagesSection?.items.slice(0, 3)) === JSON.stringify(["Kannada", "Tamil", "Malayalam"]), `expected Kannada/Tamil/Malayalam from the dash-joined globe line, got ${JSON.stringify(languagesSection)}`);
   check("paste-table-style-languages-heading-merged", languagesSection?.items.includes("English") && languagesSection?.items.includes("Marathi"), `expected the heading-based English/Marathi merged into the same Languages section, got ${JSON.stringify(languagesSection)}`);
   check("paste-table-style-globe-languages-not-unsorted", !data.unsorted.some((u) => ["Kannada", "Tamil", "Malayalam"].includes(u)), `globe-icon languages leaked into Unsorted: ${JSON.stringify(data.unsorted)}`);
+  check("paste-table-style-contact-unchanged-email", data.email === "fictional.accountant@example.com", `email field was corrupted by the mixed languages row, got "${data.email}"`);
+  check("paste-table-style-contact-placeholder-words-not-languages", !["email", "phone", "City"].some((w) => languagesSection?.items.includes(w)), `a contact placeholder word leaked into Languages: ${JSON.stringify(languagesSection)}`);
 
   // Round-3 review fix (a): the trailing comma list stays inside the
   // Excel skill line — "daily"/"quarterly" must never stand alone.
   check("paste-table-style-trailing-list-kept-intact", data.skills.includes("Excel: PSU reports monthly, daily, quarterly, half-yearly and FY"), `expected the trailing comma list kept inside one Excel skill line, got ${JSON.stringify(data.skills)}`);
   check("paste-table-style-no-standalone-daily", !data.skills.includes("daily") && !data.skills.includes("quarterly"), `"daily"/"quarterly" leaked out as standalone skills: ${JSON.stringify(data.skills)}`);
+
+  // Round-4 fix 2: a plain hyphen inside an ordinary token is never a
+  // label separator — "INDEX-MATCH"/"end-to-end" survive exactly.
+  check("paste-table-style-index-match-survives", data.skills.includes("INDEX-MATCH"), `expected "INDEX-MATCH" to survive exactly, got ${JSON.stringify(data.skills)}`);
+  check("paste-table-style-end-to-end-survives", data.skills.includes("end-to-end testing"), `expected "end-to-end testing" to survive exactly, got ${JSON.stringify(data.skills)}`);
 
   // Round-3 review fix (c): the grade lands in `details`, not mistaken
   // for the institution.
@@ -510,7 +532,7 @@ I hereby declare that the above information is correct to the best of my knowled
   checkNoDuplicateHeaders("paste-table-style", data.experience);
   checkDateOrder("paste-table-style", data.experience);
 
-  const source = "Fictional Accountant Candidate Senior Accountant Mumbai India fictional accountant example com Kannada Tamil Malayalam Technical Tally SAP Excel Soft Skills Attention Detail Communication Workflow Invoicing Reconciliation PSU reports monthly daily quarterly half yearly and FY Automated the close collection review filing Reconciled bank statements monthly across three accounts Prepared monthly financial reporting for leadership Supported year end audit documentation GST compliance workshop completed Renewed Annually Tally Certified Professional BBA Krishna University Andhra Pradesh English Marathi";
+  const source = "Fictional Accountant Candidate Senior Accountant Mumbai India fictional accountant example com email phone City Kannada Tamil Malayalam Technical Tally SAP Excel Soft Skills Attention Detail Communication Workflow Invoicing Reconciliation INDEX MATCH VLOOKUP end to end testing PSU reports monthly daily quarterly half yearly and FY Automated the close collection review filing Reconciled bank statements monthly across three accounts Prepared monthly financial reporting for leadership Supported year end audit documentation GST compliance workshop completed Renewed Annually Tally Certified Professional BBA Krishna University Andhra Pradesh English Marathi";
   checkNoWordsLost("paste-table-style", source, resumeToText(data) + " " + data.unsorted.join(" "));
 }
 
@@ -599,6 +621,19 @@ I hereby declare that the above information is correct to the best of my knowled
 
   const lines = formatSkillGroupLines(groups);
   check("skills-group-line-format", lines.every((l) => /^[^:]+: .+$/.test(l)), `expected every line shaped "Category: item, item", got ${JSON.stringify(lines)}`);
+
+  // Round-4 fix 2: a plain hyphen (not an em-dash) inside an ordinary
+  // token is never a label separator, regardless of label word count —
+  // "INDEX-MATCH" and "Full-Stack Developer" both survive exactly,
+  // landing in Core Skills, not split into a bogus label/items pair.
+  const hyphenGroups = groupSkills(["INDEX-MATCH", "Full-Stack Developer", "end-to-end testing"]);
+  const hyphenCore = hyphenGroups.find((g) => g.category === "Core Skills");
+  check("skills-group-hyphen-not-separator", ["INDEX-MATCH", "Full-Stack Developer", "end-to-end testing"].every((s) => hyphenCore?.items.includes(s)), `a plain hyphen was misread as a label separator, got ${JSON.stringify(hyphenGroups)}`);
+
+  // Separators (·, comma, semicolon) all normalize to ", " once inside a category.
+  const mixedSepGroups = groupSkills(["Tools — Excel · SQL; Power BI, Tableau"]);
+  check("skills-group-mixed-separators-normalized", JSON.stringify(mixedSepGroups[0]?.items) === JSON.stringify(["Excel", "SQL", "Power BI", "Tableau"]), `expected ·/;/, all split uniformly, got ${JSON.stringify(mixedSepGroups)}`);
+  check("skills-group-mixed-separators-display", formatSkillGroupLines(mixedSepGroups)[0] === "Tools: Excel, SQL, Power BI, Tableau", `expected a single ", "-joined line, got ${JSON.stringify(formatSkillGroupLines(mixedSepGroups))}`);
 }
 
 // ───────────────────────── No Unsorted duplication after 3 re-uploads/re-pastes (resume builder round 3, Part B) ─────────────────────────
