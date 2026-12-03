@@ -14,7 +14,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { Document, Packer, Paragraph, TextRun } from "docx";
+import { Document, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
 import PDFDocument from "pdfkit";
 
 const OUT_DIR = join(process.cwd(), "scripts/fixtures/resume-builder");
@@ -106,6 +106,109 @@ function writeScannedPdf() {
   });
 }
 
+// ───────────────────────── table-resume.docx — table-based layout (IP-7 Part F2 bug fix) ─────────────────────────
+// Replicates the real-world bug report's structure, built entirely
+// fictional: tables for the header/skills/education blocks, a 2-column
+// header row (title cell + date cell on the same row), emoji icons,
+// checkmark (✓) bullets typed as plain characters rather than native Word
+// list numbering, and Currently Upskilling / Certifications / Languages /
+// Declaration sections placed after Experience. This exists so the bug
+// (bullets and titles duplicated, dates garbled, sections swallowed into
+// the previous job, skill categories flattened) can be reproduced against
+// a committed fixture instead of the real resume that triggered it, which
+// must never be committed to this repo.
+function cell(text, widthPct) {
+  return new TableCell({
+    width: { size: widthPct, type: WidthType.PERCENTAGE },
+    children: [new Paragraph({ text })],
+  });
+}
+
+function oneColumnTableRow(text) {
+  return new TableRow({ children: [new TableCell({ children: [new Paragraph({ text })] })] });
+}
+
+async function writeTableResumeDocx() {
+  const headerTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [
+      new TableRow({
+        children: [
+          cell("👤 Fictional MIS Candidate", 60),
+          cell("📍 Pune, India", 40),
+        ],
+      }),
+      new TableRow({
+        children: [
+          cell("Senior MIS Executive", 60),
+          cell("📧 fictional.mis@example.com", 40),
+        ],
+      }),
+    ],
+  });
+
+  const skillsTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [
+      oneColumnTableRow("Technical: Excel, SQL, Power BI"),
+      oneColumnTableRow("Soft Skills: Communication, Leadership, Teamwork"),
+      oneColumnTableRow("Tools: Power Query, Tableau"),
+    ],
+  });
+
+  const educationTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [oneColumnTableRow("B.Com, A regional commerce college, 2019")],
+  });
+
+  const jobHeaderRow1 = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [new TableRow({ children: [cell("Senior MIS Executive", 70), cell("Nov 2023 – Present", 30)] })],
+  });
+  const jobHeaderRow2 = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [new TableRow({ children: [cell("MIS Executive", 70), cell("Apr 2021 – Sep 2023", 30)] })],
+  });
+
+  const doc = new Document({
+    sections: [
+      {
+        children: [
+          headerTable,
+          new Paragraph({ text: "" }),
+          new Paragraph({ children: [new TextRun({ text: "Core Competencies", bold: true })] }),
+          skillsTable,
+          new Paragraph({ text: "" }),
+          new Paragraph({ children: [new TextRun({ text: "Experience", bold: true })] }),
+          jobHeaderRow1,
+          new Paragraph({ text: "✓ Automated weekly reporting using Power Query, cutting prep time by 80%" }),
+          new Paragraph({ text: "✓ Reconciled vendor data monthly across two systems" }),
+          new Paragraph({ text: "" }),
+          jobHeaderRow2,
+          new Paragraph({ text: "✓ Maintained Excel-based MIS dashboards for the sales team" }),
+          new Paragraph({ text: "✓ Supported month-end closing with reconciliation reports" }),
+          new Paragraph({ text: "" }),
+          new Paragraph({ children: [new TextRun({ text: "Currently Upskilling", bold: true })] }),
+          new Paragraph({ text: "✓ Advanced Excel certification in progress" }),
+          new Paragraph({ children: [new TextRun({ text: "Certifications", bold: true })] }),
+          new Paragraph({ text: "✓ Tally Prime Certified" }),
+          new Paragraph({ children: [new TextRun({ text: "Education", bold: true })] }),
+          educationTable,
+          new Paragraph({ children: [new TextRun({ text: "Languages", bold: true })] }),
+          new Paragraph({ text: "✓ English" }),
+          new Paragraph({ text: "✓ Hindi" }),
+          new Paragraph({ children: [new TextRun({ text: "Declaration", bold: true })] }),
+          new Paragraph({ text: "I hereby declare that the information provided above is true to the best of my knowledge." }),
+        ],
+      },
+    ],
+  });
+  const buffer = await Packer.toBuffer(doc);
+  writeFileSync(join(OUT_DIR, "table-resume.docx"), buffer);
+  console.log("Wrote scripts/fixtures/resume-builder/table-resume.docx");
+}
+
 await writeSampleDocx();
+await writeTableResumeDocx();
 await writeSamplePdf();
 await writeScannedPdf();
