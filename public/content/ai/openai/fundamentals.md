@@ -3,6 +3,8 @@
 ## Chat Completions API
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from openai import OpenAI
 import json
 
@@ -10,7 +12,7 @@ client = OpenAI()
 
 # Structured output with JSON mode
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     response_format={"type": "json_object"},
     messages=[
         {"role": "system", "content": "Extract info as JSON. Schema: {name, age, skills: []}"},
@@ -38,7 +40,7 @@ tools = [{
 }]
 
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     messages=[{"role": "user", "content": "What's the weather in Bangalore?"}],
     tools=tools,
     tool_choice="auto"
@@ -57,7 +59,7 @@ if response.choices[0].finish_reason == "tool_calls":
         response.choices[0].message,  # Assistant message with tool call
         {"role": "tool", "tool_call_id": tool_call.id, "content": weather}
     ]
-    final = client.chat.completions.create(model="gpt-4o", messages=messages)
+    final = client.chat.completions.create(model=OPENAI_MODEL, messages=messages)
     print(final.choices[0].message.content)
 ```
 

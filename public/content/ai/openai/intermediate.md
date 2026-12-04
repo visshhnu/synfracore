@@ -1,14 +1,18 @@
 # OpenAI — Intermediate
 
-## Assistants API (Persistent Threads)
+## Assistants API (Persistent Threads) — Legacy
+
+**OpenAI has marked the Assistants API as legacy, with the Responses API as its replacement** (built-in state via `previous_response_id`, plus hosted tools like file search and code interpreter). `(needs verification — confirm the Assistants API's current retirement/sunset timeline and the exact current Responses API call shape against OpenAI's own docs before relying on either for new code)`. The pattern below (threads, runs, polling) is kept here only because a lot of existing code still uses it — for anything new, start with the Responses API instead.
 
 ```python
-# Assistants API: stateful conversations, file upload, code interpreter
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
+# Assistants API (legacy): stateful conversations, file upload, code interpreter
 
 # Create an assistant (once, reuse)
 assistant = client.beta.assistants.create(
     name="DevOps Expert",
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     instructions="You are an expert DevOps engineer. Analyze configs, write scripts, explain concepts.",
     tools=[
         {"type": "code_interpreter"},  # Can run Python code
@@ -45,6 +49,8 @@ if run.status == "completed":
 ## Vision and Multimodal
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 import base64
 
 # Analyze an image
@@ -52,7 +58,7 @@ with open("architecture-diagram.png", "rb") as f:
     image_data = base64.b64encode(f.read()).decode("utf-8")
 
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     messages=[{
         "role": "user",
         "content": [
@@ -75,7 +81,7 @@ print(response.choices[0].message.content)
 
 # From URL (public images)
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     messages=[{
         "role": "user",
         "content": [

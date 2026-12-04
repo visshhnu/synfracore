@@ -3,6 +3,8 @@
 ## Fine-Tuning
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 # Fine-tune GPT-3.5 or GPT-4o-mini on your data
 # Use when: consistent style/format, specialized domain, Claude/GPT differences
 
@@ -29,7 +31,7 @@ file = client.files.create(file=open("training.jsonl", "rb"), purpose="fine-tune
 # 3. Create fine-tuning job
 job = client.fine_tuning.jobs.create(
     training_file=file.id,
-    model="gpt-4o-mini-2024-07-18",
+    model=OPENAI_MODEL,
     hyperparameters={"n_epochs": 3}
 )
 
@@ -53,11 +55,10 @@ response = client.chat.completions.create(
 
 ```python
 # ── MODELS QUICK REFERENCE ────────────────────────────────
-# gpt-4o:       Best multimodal, vision, fast
-# gpt-4o-mini:  Cheap, fast, most tasks (recommended default)
-# o1:           Slow but strong multi-step reasoning
-# o1-mini:      Cheaper o1, STEM tasks
-# gpt-3.5-turbo: Legacy, cheapest, use gpt-4o-mini instead
+# OpenAI generally offers a few model families that trade off speed/cost
+# against reasoning depth and multimodal capability. Check your provider's
+# current model list and benchmarks before picking one — names, pricing,
+# and which model is "recommended default" all change over time.
 
 # ── API PATTERNS ──────────────────────────────────────────
 # Temperature: 0=deterministic, 0.7=balanced, 1=creative

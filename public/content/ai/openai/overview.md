@@ -12,7 +12,7 @@ Training a model like GPT-4o from scratch costs many millions of dollars and req
 
 **Analogy** — Think of the OpenAI API like an electricity grid instead of owning a power plant. Building and running a power plant (training a foundation model) is enormous, specialized infrastructure that almost nobody needs to own directly. Instead, you plug into the grid (call the API) and pay for exactly what you consume (tokens), and the utility company (OpenAI) handles generation, maintenance, and keeping the lights on at massive scale.
 
-**Try it (2 minutes)** — Reason through the cost math without writing any code: a typical support-ticket classification call might send 200 input tokens and receive 20 output tokens. Using the pricing table below, roughly compare the cost of running that on `gpt-4o` versus `gpt-4o-mini`. At 10,000 requests a day, does that difference matter enough to justify testing whether the cheaper model is accurate enough for the task first?
+**Try it (2 minutes)** — Reason through the cost math without writing any code: a typical support-ticket classification call might send 200 input tokens and receive 20 output tokens. Look up your provider's current per-token price for a flagship model versus its smaller/cheaper variant, and roughly compare the cost of running that call on each. At 10,000 requests a day, does that difference matter enough to justify testing whether the cheaper model is accurate enough for the task first?
 
 ## Available Models
 
@@ -37,7 +37,7 @@ CHAT / TEXT GENERATION:
 
 EMBEDDINGS:
   text-embedding-3-small  — 1536 dims, cheapest, good quality
-  text-embedding-3-large  — 3072 dims, best quality
+  text-embedding-3-large  — 3072 dims, higher-dimensional
   text-embedding-ada-002  — legacy (still widely used)
 
 IMAGE GENERATION:
@@ -56,12 +56,14 @@ MODERATION:
 ## Core API Usage
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from openai import OpenAI
 client = OpenAI()  # reads OPENAI_API_KEY from environment
 
 # Chat completion
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Explain quantum entanglement simply."}
@@ -77,7 +79,7 @@ print(f"Tokens used: {response.usage.total_tokens}")
 
 # Streaming
 stream = client.chat.completions.create(
-    model="gpt-4o", messages=[{"role": "user", "content": "Tell me a story"}],
+    model=OPENAI_MODEL, messages=[{"role": "user", "content": "Tell me a story"}],
     stream=True
 )
 for chunk in stream:
@@ -108,7 +110,7 @@ tools = [{
     }
 }]
 response = client.chat.completions.create(
-    model="gpt-4o", messages=[{"role": "user", "content": "What's the weather in London?"}],
+    model=OPENAI_MODEL, messages=[{"role": "user", "content": "What's the weather in London?"}],
     tools=tools, tool_choice="auto"
 )
 # Check if model wants to call a tool
@@ -118,7 +120,7 @@ if response.choices[0].finish_reason == "tool_calls":
 
 # Vision (multimodal)
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     messages=[{"role": "user", "content": [
         {"type": "text", "text": "What is in this image?"},
         {"type": "image_url", "image_url": {"url": "https://example.com/image.jpg"}}
@@ -128,24 +130,20 @@ response = client.chat.completions.create(
 
 ## Pricing and Cost Management
 
-```
-PRICING (approximate, check platform.openai.com for current):
-  gpt-4o:         $2.50/M input tokens | $10/M output tokens
-  gpt-4o-mini:    $0.15/M input | $0.60/M output
-  o1:             $15/M input | $60/M output
-  text-embedding-3-small: $0.02/M tokens
+Pricing, rate limits, and context-window sizes all change as providers ship new models — check `platform.openai.com` for the current numbers rather than memorising any of them.
 
-COST OPTIMIZATION:
-  Use 4o-mini for simple tasks (10-20x cheaper than 4o)
-  Prompt caching: repeated system prompts cached at 50% cost
-  Batch API: asynchronous processing at 50% cost for non-real-time
+```
+COST OPTIMIZATION (concepts, not fixed numbers):
+  Route simple tasks to a smaller/cheaper model instead of the flagship one
+  Prompt caching: repeated system prompts can be cached at a reduced cost
+  Batch API: asynchronous processing, usually discounted, for non-real-time work
   Set max_tokens to limit output length
   Stream responses to improve perceived latency
 
 LIMITS:
-  Rate limits: tier-based (TPM and RPM); check usage page
-  Context window: 128K tokens for GPT-4o and GPT-4o-mini
-  Max output: 4096 tokens (default), 16384 tokens (gpt-4o max)
+  Rate limits: tier-based (TPM and RPM) — check your account's usage page
+  Context window and max output length: both vary by model — check the
+  model's own page in your provider's current docs before assuming either
 ```
 
 ## Study Resources

@@ -1,21 +1,21 @@
 # OpenAI — Cheatsheet
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from openai import OpenAI
 import json, base64
 
 client = OpenAI()  # OPENAI_API_KEY env var
 
 # ── MODELS ────────────────────────────────────────────────
-# gpt-4o:        $2.50/$10 per 1M  — multimodal, balanced
-# gpt-4o-mini:   $0.15/$0.60       — cheap, fast, most tasks  ← default
-# o1:            $15/$60           — multi-step reasoning, slow
-# o1-mini:       $3/$12            — cheaper o1 for STEM
-# gpt-3.5-turbo: legacy, use gpt-4o-mini instead
+# Check your provider's current docs for available models, pricing, and
+# which one fits a given task (speed/cost vs. reasoning depth) — this
+# changes often enough that it's not worth memorising specific numbers.
 
 # ── CHAT COMPLETION ───────────────────────────────────────
 r = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user",   "content": "What is Docker?"}
@@ -31,14 +31,14 @@ tokens = r.usage.total_tokens
 
 # Streaming
 for chunk in client.chat.completions.create(
-    model="gpt-4o-mini", stream=True,
+    model=OPENAI_MODEL, stream=True,
     messages=[{"role": "user", "content": "Write an essay"}]
 ):
     print(chunk.choices[0].delta.content or "", end="", flush=True)
 
 # JSON mode
 r = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     response_format={"type": "json_object"},
     messages=[
         {"role": "system", "content": "Respond only with JSON."},
@@ -55,7 +55,7 @@ tools = [{"type": "function", "function": {
         "properties": {"symbol": {"type": "string"}},
         "required": ["symbol"]}
 }}]
-r = client.chat.completions.create(model="gpt-4o", messages=[...], tools=tools, tool_choice="auto")
+r = client.chat.completions.create(model=OPENAI_MODEL, messages=[...], tools=tools, tool_choice="auto")
 
 # ── EMBEDDINGS ────────────────────────────────────────────
 r = client.embeddings.create(model="text-embedding-3-small", input=["Hello world"])
@@ -69,7 +69,7 @@ embeddings = [item.embedding for item in r.data]
 # ── VISION ────────────────────────────────────────────────
 img = base64.b64encode(open("image.png","rb").read()).decode()
 r = client.chat.completions.create(
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     messages=[{"role": "user", "content": [
         {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img}"}},
         {"type": "text", "text": "Describe this image"}

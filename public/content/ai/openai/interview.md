@@ -5,11 +5,13 @@
 **Q: Chat completions API**
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",    # gpt-4o (best) | gpt-4o-mini (33x cheaper) | o1 (reasoning)
+    model=OPENAI_MODEL,    # gpt-4o (best) | gpt-4o-mini (33x cheaper) | o1 (reasoning)
     messages=[
         {"role": "system", "content": "You are a DevOps expert."},
         {"role": "user", "content": "Explain Kubernetes pods"}
@@ -24,25 +26,29 @@ print(response.usage)  # prompt_tokens, completion_tokens, total_tokens
 **Q: Function calling**
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 tools = [{"type": "function", "function": {
     "name": "get_weather", "description": "Get weather for a city",
     "parameters": {"type": "object",
         "properties": {"city": {"type": "string"}}, "required": ["city"]}}}]
 
 # Round 1: LLM decides to call function
-resp = client.chat.completions.create(model="gpt-4o-mini", messages=msgs, tools=tools)
+resp = client.chat.completions.create(model=OPENAI_MODEL, messages=msgs, tools=tools)
 tool_call = resp.choices[0].message.tool_calls[0]
 result = get_weather(json.loads(tool_call.function.arguments)["city"])
 
 # Round 2: provide result, get final answer
 msgs += [resp.choices[0].message,
     {"role": "tool", "tool_call_id": tool_call.id, "content": json.dumps(result)}]
-final = client.chat.completions.create(model="gpt-4o-mini", messages=msgs)
+final = client.chat.completions.create(model=OPENAI_MODEL, messages=msgs)
 ```
 
 **Q: Structured output and embeddings**
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from pydantic import BaseModel
 
 class Info(BaseModel):
@@ -50,8 +56,10 @@ class Info(BaseModel):
     technologies: list[str]
 
 # Guaranteed JSON matching Pydantic schema
-resp = client.beta.chat.completions.parse(
-    model="gpt-4o-mini", messages=[...], response_format=Info)
+# `.parse()` moved out of `beta` in the OpenAI SDK — `(needs verification —
+# confirm the current method path against OpenAI's current API reference)`
+resp = client.chat.completions.parse(
+    model=OPENAI_MODEL, messages=[...], response_format=Info)
 data = resp.choices[0].message.parsed
 
 # Embeddings for RAG
@@ -85,7 +93,7 @@ text-embedding-3-small (1536d) | text-embedding-3-large (3072d, higher quality)
 CHAT: messages=[system/user/assistant/tool] | temperature | max_tokens
 JSON MODE: response_format={"type":"json_object"}
 FUNCTION CALLING: tools list -> LLM calls -> execute -> append result -> final
-STRUCTURED OUTPUT: beta.chat.completions.parse + Pydantic model (guaranteed schema)
+STRUCTURED OUTPUT: chat.completions.parse + Pydantic model (guaranteed schema; `.parse()` moved out of `beta` — verify current path)
 EMBEDDINGS: .embeddings.create -> vector -> cosine similarity -> RAG
 
 PRODUCTION:
