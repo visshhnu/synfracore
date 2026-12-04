@@ -27,6 +27,17 @@
 // Passes trivially (prints and exits 0) when no public/content/**/*.md
 // file differs from origin/main. Wired into `npm run predeploy`.
 //
+// Phase-C1: data/content-expansion.json is a narrow EXPANSION allow-list —
+// distinct from data/fact-corrections.json. A file listed there is
+// expected to grow substantially (depth passes on thin pages), so Rule 2
+// (new fact must stay inside :::simple) is suspended entirely for it: a
+// new fact may appear anywhere in the page body, not just inside a box.
+// Rule 1 still applies in full on a listed file — an EXISTING fact going
+// missing or changing still fails unless it's logged in
+// fact-corrections.json with a source, exactly as for any other file.
+// Expansion is a one-way door for ADDING, never a way to quietly edit or
+// delete what was already there.
+//
 // Run with: npm run check:facts
 
 import { readFileSync, existsSync } from "node:fs";
@@ -41,6 +52,16 @@ import {
 
 const ROOT = process.cwd();
 const FACT_CORRECTIONS_PATH = `${ROOT}/data/fact-corrections.json`;
+const CONTENT_EXPANSION_PATH = `${ROOT}/data/content-expansion.json`;
+
+function loadContentExpansionAllowlist() {
+  try {
+    const list = JSON.parse(readFileSync(CONTENT_EXPANSION_PATH, "utf8"));
+    return new Set(list.map((p) => p.replace(/\\/g, "/")));
+  } catch {
+    return new Set();
+  }
+}
 
 function gitDiffNames() {
   try {
@@ -236,6 +257,7 @@ function main() {
 
   const { billableCodes, icd10Categories, billableDescriptions } = loadIcd10Data(ROOT);
   const corrections = loadFactCorrections(FACT_CORRECTIONS_PATH);
+  const expansionAllowlist = loadContentExpansionAllowlist();
   let totalViolations = 0;
 
   for (const relPath of changedFiles) {
@@ -285,10 +307,15 @@ function main() {
     // verbatim present in the NEW "outside" text — a correction never
     // approves by bare value alone, so an unrelated later edit that
     // happens to introduce the same bare value elsewhere in the same file
-    // is still caught (see scripts/test-fact-corrections.mjs).
-    for (const fact of newOutsideFacts) {
-      if (!oldFacts.has(fact) && !isNewFactApproved(corrections, relPath, fact, newOutsideForExtraction)) {
-        fileViolations.push(`new fact introduced outside a :::simple block: ${JSON.stringify(fact.slice(0, 80))}`);
+    // is still caught (see scripts/test-fact-corrections.mjs). Suspended
+    // entirely for a file on the content-expansion allow-list (see header
+    // comment) — Rule 1 below still applies in full either way.
+    const isExpansionFile = expansionAllowlist.has(relPath.replace(/\\/g, "/"));
+    if (!isExpansionFile) {
+      for (const fact of newOutsideFacts) {
+        if (!oldFacts.has(fact) && !isNewFactApproved(corrections, relPath, fact, newOutsideForExtraction)) {
+          fileViolations.push(`new fact introduced outside a :::simple block: ${JSON.stringify(fact.slice(0, 80))}`);
+        }
       }
     }
 
