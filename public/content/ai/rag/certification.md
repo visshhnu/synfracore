@@ -19,6 +19,7 @@ RAG is a technique, not a certification track — no vendor currently issues a s
 ## RAG Pipeline — Complete Code
 
 ```python
+import os
 from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
@@ -26,6 +27,8 @@ from langchain_community.vectorstores import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 # STEP 1: LOAD
 loader = DirectoryLoader("./docs", glob="**/*.pdf", loader_cls=PyPDFLoader)
@@ -41,7 +44,11 @@ chunks = splitter.split_documents(documents)
 
 # STEP 3: EMBED AND STORE
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-vectorstore = Chroma.from_documents(chunks, embeddings, persist_directory="./db")
+# Explicit distance function — keeps any later similarity threshold well-defined
+vectorstore = Chroma.from_documents(
+    chunks, embeddings, persist_directory="./db",
+    collection_metadata={"hnsw:space": "cosine"},
+)
 
 # STEP 4: RETRIEVE
 retriever = vectorstore.as_retriever(
@@ -50,7 +57,7 @@ retriever = vectorstore.as_retriever(
 )
 
 # STEP 5: GENERATE
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(model=MODEL)
 prompt = ChatPromptTemplate.from_template("""
 Answer using ONLY the context. If unsure, say you do not have that information.
 
@@ -75,7 +82,9 @@ answer = rag_chain.invoke("What are the main requirements?")
 ```python
 # HYBRID SEARCH (dense + sparse BM25)
 from langchain_community.retrievers import BM25Retriever
-from langchain.retrievers import EnsembleRetriever
+# EnsembleRetriever/MultiQueryRetriever moved to langchain_classic in the
+# LangChain v1 reorganization (pip install langchain-classic).
+from langchain_classic.retrievers import EnsembleRetriever
 
 bm25 = BM25Retriever.from_documents(chunks)
 bm25.k = 4
@@ -85,7 +94,7 @@ ensemble = EnsembleRetriever(
 )
 
 # MULTI-QUERY RETRIEVAL
-from langchain.retrievers.multi_query import MultiQueryRetriever
+from langchain_classic.retrievers.multi_query import MultiQueryRetriever
 multi_retriever = MultiQueryRetriever.from_llm(
     retriever=vectorstore.as_retriever(), llm=llm
 )

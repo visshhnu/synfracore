@@ -51,10 +51,12 @@ The rest of this track builds on the architecture above in order: Fundamentals c
 The most common pattern. The model alternates between thinking and acting.
 
 ```python
+import os
 from anthropic import Anthropic
 import json
 
 client = Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 SYSTEM = """You are a DevOps agent that helps diagnose Kubernetes issues.
 You have access to tools. Use them to gather information before answering.
@@ -78,7 +80,7 @@ def run_agent(user_question: str, max_turns: int = 10):
 
     for turn in range(max_turns):
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=MODEL,
             max_tokens=1000,
             system=SYSTEM,
             messages=messages
@@ -126,9 +128,11 @@ def execute_tool(text: str) -> str:
 ### Tool Use with Anthropic API
 
 ```python
+import os
 import anthropic
 
 client = anthropic.Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 # Define tools
 tools = [
@@ -172,7 +176,7 @@ def run_agent_loop(user_message: str):
 
     while True:
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=MODEL,
             max_tokens=4096,
             tools=tools,
             messages=messages
@@ -206,9 +210,11 @@ def run_agent_loop(user_message: str):
 
 ```python
 # Orchestrator + Specialist agents
+import os
 import anthropic
 
 client = anthropic.Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 class DevOpsAgent:
     def __init__(self, name: str, specialty: str, system_prompt: str):
@@ -218,7 +224,7 @@ class DevOpsAgent:
 
     def run(self, task: str) -> str:
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=MODEL,
             max_tokens=2000,
             system=self.system_prompt,
             messages=[{"role": "user", "content": task}]
@@ -254,7 +260,7 @@ class OrchestratorAgent:
     def route_task(self, user_request: str) -> str:
         # Use LLM to decide which specialist to call
         routing_response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=MODEL,
             max_tokens=100,
             system=f"""Route this request to the right specialist.
             Available: {list(self.specialists.keys())}
@@ -276,9 +282,12 @@ result = orchestrator.route_task("My pods keep getting OOMKilled")
 ## Memory Systems for Agents
 
 ```python
+import os
 from dataclasses import dataclass, field
 from typing import List, Dict
 import json
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 @dataclass
 class AgentMemory:
@@ -311,7 +320,7 @@ class AgentMemory:
 
         to_summarize = self.conversation[:-10]  # Keep last 10
         summary_response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=MODEL,
             max_tokens=300,
             messages=[{
                 "role": "user",
@@ -327,6 +336,10 @@ class AgentMemory:
 ## Production Agent Patterns
 
 ```python
+import os
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+
 # Pattern 1: Retry with reflection
 def agent_with_retry(task: str, max_attempts: int = 3) -> str:
     attempts = []
@@ -340,7 +353,7 @@ def agent_with_retry(task: str, max_attempts: int = 3) -> str:
 
         # Reflect on failure
         reflection = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=MODEL,
             max_tokens=200,
             messages=[{
                 "role": "user",

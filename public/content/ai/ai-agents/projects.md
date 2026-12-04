@@ -9,10 +9,12 @@ Build these projects to demonstrate real skills to employers. Each project is de
 An agent that triages IT support tickets (password resets, access requests, software installs) and can actually perform the fix — but pauses for human approval before anything risky (granting access, resetting a password) actually runs.
 
 ```python
+import os
 from anthropic import Anthropic
 import json
 
 client = Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 RISKY_TOOLS = {"grant_access", "reset_password"}
 
@@ -64,7 +66,7 @@ def run_helpdesk_agent(ticket_text: str, auto_approve_risky: bool = False) -> st
     messages = [{"role": "user", "content": ticket_text}]
     for _ in range(10):
         response = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=MODEL,
             max_tokens=2048,
             tools=tools,
             system="You are an IT helpdesk agent. Resolve the ticket using the available tools.",

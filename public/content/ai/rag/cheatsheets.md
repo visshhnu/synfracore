@@ -6,14 +6,18 @@ A single-page reference: a minimal working pipeline, then quick-lookup tables fo
 # ── MINIMAL RAG SETUP ─────────────────────────────────────
 # pip install chromadb sentence-transformers anthropic
 
+import os
 import chromadb
 from sentence_transformers import SentenceTransformer
 import anthropic
 
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+
 # Setup
 model = SentenceTransformer('all-MiniLM-L6-v2')
 chroma = chromadb.PersistentClient(path="./rag_db")
-collection = chroma.get_or_create_collection("docs")
+# Explicit distance function — keeps any similarity threshold well-defined
+collection = chroma.get_or_create_collection("docs", metadata={"hnsw:space": "cosine"})
 
 # Index documents
 def index_docs(docs: list[dict]):
@@ -36,7 +40,7 @@ def rag_query(question: str, k: int = 5) -> str:
     
     client = anthropic.Anthropic()
     r = client.messages.create(
-        model="claude-sonnet-4-6", max_tokens=1024,
+        model=MODEL, max_tokens=1024,
         messages=[{"role": "user", "content": 
             f"Context:\n{context}\n\nQuestion: {question}\n\n"
             "Answer based only on the context above."}]
@@ -57,7 +61,8 @@ def rag_query(question: str, k: int = 5) -> str:
 # Free:    all-MiniLM-L6-v2 (fast, 384-dim, good general quality)
 #          all-mpnet-base-v2 (better quality, 768-dim)
 # API:     text-embedding-3-small ($0.02/1M tokens, 1536-dim)
-#          text-embedding-3-large (best quality, 3072-dim, more expensive)
+#          text-embedding-3-large (higher-dim, 3072-dim, more expensive)
+# Compare current options on the MTEB leaderboard or your provider's docs
 
 # ── RETRIEVAL STRATEGIES ──────────────────────────────────
 # Dense only:   Fast, semantic understanding

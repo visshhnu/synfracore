@@ -14,11 +14,12 @@ Internal knowledge base Q&A -- upload company policy PDFs, get accurate answers 
 import os
 from anthropic import Anthropic
 from langchain_community.document_loaders import DirectoryLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import OllamaEmbeddings
 
 client = Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 
 class KnowledgeBase:
@@ -28,8 +29,11 @@ class KnowledgeBase:
             chunk_size=500, chunk_overlap=50
         ).split_documents(docs)
 
+        # Explicit distance function (cosine) — the score < 0.8 threshold
+        # below is only meaningful for this specific metric/embedding model
         self.vectorstore = Chroma.from_documents(
-            chunks, OllamaEmbeddings(model="nomic-embed-text")
+            chunks, OllamaEmbeddings(model="nomic-embed-text"),
+            collection_metadata={"hnsw:space": "cosine"},
         )
         print(f"Indexed {len(chunks)} chunks from {len(docs)} documents")
 
@@ -42,7 +46,7 @@ class KnowledgeBase:
         )
 
         response = client.messages.create(
-            model="claude-haiku-4-5-20251001",
+            model=MODEL,
             max_tokens=1000,
             system="""Answer based ONLY on the context provided.
 Always cite which document your answer comes from.
@@ -88,7 +92,7 @@ print("Sources:", result["sources"])
 RAG system that searches across web + internal docs + uploaded files simultaneously.
 
 ```python
-from langchain.tools import DuckDuckGoSearchResults
+from langchain_community.tools import DuckDuckGoSearchResults
 from langchain_community.document_loaders import PyPDFLoader
 
 def research(question: str, uploaded_files: list = None):
@@ -136,7 +140,9 @@ A product search tool that combines exact matching (SKU codes, model numbers) wi
 ```python
 from langchain_community.vectorstores import Chroma
 from langchain_community.retrievers import BM25Retriever
-from langchain.retrievers import EnsembleRetriever
+# EnsembleRetriever moved to langchain_classic in the LangChain v1
+# reorganization (pip install langchain-classic).
+from langchain_classic.retrievers import EnsembleRetriever
 from langchain_openai import OpenAIEmbeddings
 
 

@@ -38,7 +38,9 @@ results = vectorstore.similarity_search(
 
 from langchain_community.vectorstores import Chroma
 from langchain_community.retrievers import BM25Retriever
-from langchain.retrievers import EnsembleRetriever
+# EnsembleRetriever moved out of the core `langchain` package in the
+# LangChain v1 reorganization — pip install langchain-classic to use it.
+from langchain_classic.retrievers import EnsembleRetriever
 from langchain_openai import OpenAIEmbeddings
 
 # Load your documents
@@ -107,6 +109,8 @@ def retrieve_and_rerank(query: str, k_retrieve: int = 50, k_final: int = 5) -> l
 This "lost in the middle" effect is one of RAG's most counterintuitive failure modes: a model can genuinely have the right answer sitting in its context window and still miss it, simply because that chunk landed in the middle of a long block of text rather than near the start or end. The fix isn't more context — it's less, better-chosen context, assembled deliberately within a token budget instead of dumped in wholesale.
 
 ```python
+import os
+
 # Smart context: include only the most relevant chunks
 # Don't just stuff everything into the context window
 
@@ -129,11 +133,13 @@ def build_rag_context(query: str, max_tokens: int = 3000) -> str:
 
     return "\n\n---\n\n".join(context_parts)
 
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+
 def answer_with_rag(question: str) -> dict:
     context = build_rag_context(question)
 
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=MODEL,
         max_tokens=1024,
         system="""Answer questions based on the provided context.
 If the answer isn't in the context, say "I couldn't find this in the documentation."

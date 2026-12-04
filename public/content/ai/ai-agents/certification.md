@@ -19,8 +19,15 @@ No dedicated "AI Agents" certification exists yet. Most relevant paths:
 ## Agent Architecture — Core Concepts
 
 ```python
+import os
+
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
+
 # REACT AGENT (Reason + Act + Observe)
-from langchain.agents import create_react_agent, AgentExecutor
+# create_agent is the LangChain v1 API. AgentExecutor + create_react_agent
+# is the legacy pre-v1 way to build the same thing — still present for
+# backward compatibility, but create_agent is the current entry point.
+from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
 
@@ -34,15 +41,13 @@ def run_python(code: str) -> str:
     """Execute Python code and return the output or error."""
     return execute_in_sandbox(code)
 
-llm = ChatOpenAI(model="gpt-4o")
-executor = AgentExecutor(
-    agent=create_react_agent(llm, [search_web, run_python], prompt),
+llm = ChatOpenAI(model=OPENAI_MODEL)
+agent = create_agent(
+    model=llm,
     tools=[search_web, run_python],
-    verbose=True,
-    max_iterations=10,    # prevent infinite loops
-    handle_parsing_errors=True,
+    system_prompt="You are a research agent. Use the available tools, then summarise what you find.",
 )
-result = executor.invoke({"input": "Find latest AI news and summarise"})
+result = agent.invoke({"messages": [{"role": "user", "content": "Find latest AI news and summarise"}]})
 
 # LANGGRAPH — stateful agents with explicit flow control
 from langgraph.graph import StateGraph, END
@@ -54,7 +59,7 @@ import operator
 class State(TypedDict):
     messages: Annotated[list[BaseMessage], operator.add]
 
-llm_with_tools = ChatOpenAI(model="gpt-4o").bind_tools([search_web])
+llm_with_tools = ChatOpenAI(model=OPENAI_MODEL).bind_tools([search_web])
 
 def call_model(state: State):
     return {"messages": [llm_with_tools.invoke(state["messages"])]}

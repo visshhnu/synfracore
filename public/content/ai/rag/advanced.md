@@ -139,7 +139,7 @@ A quick-reference summary of everything on the Fundamentals and Intermediate pag
 
 ```python
 # ── CHUNKING STRATEGIES ───────────────────────────────────
-from langchain.text_splitter import (
+from langchain_text_splitters import (
     RecursiveCharacterTextSplitter,  # Best general purpose
     MarkdownHeaderTextSplitter,      # Markdown documents
     PythonCodeTextSplitter,          # Python code
@@ -156,7 +156,9 @@ splitter = RecursiveCharacterTextSplitter(
 # ChromaDB (local dev):
 import chromadb
 client = chromadb.PersistentClient(path="./chroma_db")
-collection = client.get_or_create_collection("docs")
+# Set the distance function explicitly — any similarity threshold you
+# filter on later only makes sense for the specific metric you chose here.
+collection = client.get_or_create_collection("docs", metadata={"hnsw:space": "cosine"})
 collection.add(documents=texts, embeddings=embeddings, ids=ids)
 results = collection.query(query_embeddings=[q_emb], n_results=5)
 

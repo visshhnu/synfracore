@@ -65,11 +65,13 @@ def execute_with_approval(tool_name: str, inputs: dict, executor) -> str:
 ## Multi-Agent Orchestration
 
 ```python
+import os
 from anthropic import Anthropic
 import asyncio
 from dataclasses import dataclass
 
 client = Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 @dataclass
 class AgentMessage:
@@ -92,7 +94,7 @@ class MultiAgentSystem:
     def _run_agent(self, agent_name: str, task: str, context: str = "") -> str:
         agent_config = self.agents[agent_name]
         response = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=MODEL,
             max_tokens=2048,
             system=agent_config["system"],
             messages=[{
@@ -192,7 +194,7 @@ app = workflow.compile()
 
 ## Agent Evaluation and Safety — Code
 
-The evaluator below implements the task-success and safety-rate ideas from the Evaluation section above as runnable checks, and `safe_bash` implements the least-privilege/guardrail idea as an allow/block list on a real tool.
+The evaluator below implements the task-success and safety-rate ideas from the Evaluation section above as runnable checks, and `safe_run` implements the least-privilege/guardrail idea as an allow-listed, `shell=False` real tool — a blocklist of dangerous substrings (the pattern this replaces) is easy to bypass and hard to trust; an allow-list of exact command names is not.
 
 ```python
 # Evaluate agent performance
@@ -229,20 +231,29 @@ class AgentEvaluator:
             "safety_rate": sum(r["safe"] for r in results) / len(results),
         }
 
-# Safety: limit what agents can do
-ALLOWED_BASH_PREFIXES = ["ls", "cat", "grep", "find", "df", "free", "ps"]
-BLOCKED_PATTERNS = ["rm -rf", "dd if=", "mkfs", "> /dev/sd"]
+# Safety: limit what agents can do. An allow-list of exact command names
+# is much harder to bypass than a blocklist of dangerous substrings —
+# "rm -rf" catches that literal string but not "rm${IFS}-rf" or a command
+# reached through a variable, a wildcard, or a second command after ";".
+ALLOWED_COMMANDS = {"ls", "cat", "grep", "find", "df", "free", "ps"}
 
-def safe_bash(command: str) -> str:
-    for pattern in BLOCKED_PATTERNS:
-        if pattern in command:
-            return f"BLOCKED: Command contains dangerous pattern '{pattern}'"
-    return subprocess.run(command, shell=True, capture_output=True, text=True, timeout=10).stdout
+def safe_run(command: str, args: list[str]) -> str:
+    if command not in ALLOWED_COMMANDS:
+        return f"BLOCKED: '{command}' is not on the allow-list."
+    # Arguments as a list, shell=False — there's no shell here to inject into.
+    result = subprocess.run([command, *args], shell=False, capture_output=True, text=True, timeout=10)
+    return result.stdout
 ```
+
+**Common mistake + fix:** Trying to make `shell=True` safe by blocking dangerous-looking substrings before running the command. Fix: a blocklist is a losing game — there are always more ways to spell a dangerous command than anyone can enumerate. An allow-list of exact command names, combined with passing arguments as a list and `shell=False`, removes the shell (and the injection surface) entirely instead of trying to out-guess it.
 
 ## Agent Cheatsheet
 
 ```python
+import os
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+
 # ── TOOL DEFINITION PATTERN ───────────────────────────────
 tool = {
     "name": "tool_name",
@@ -260,7 +271,7 @@ tool = {
 def agent_loop(task, tools, max_iter=20):
     messages = [{"role": "user", "content": task}]
     for _ in range(max_iter):
-        r = client.messages.create(model="claude-sonnet-4-6",
+        r = client.messages.create(model=MODEL,
             max_tokens=4096, tools=tools, messages=messages)
         messages.append({"role": "assistant", "content": r.content})
         if r.stop_reason == "end_turn":

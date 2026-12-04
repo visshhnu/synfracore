@@ -48,7 +48,7 @@ LLMs are expensive to fine-tune and have training cutoffs. RAG is cheaper, more 
 How you split documents dramatically affects RAG quality.
 
 ```python
-from langchain.text_splitter import (
+from langchain_text_splitters import (
     RecursiveCharacterTextSplitter,
     MarkdownHeaderTextSplitter,
     TokenTextSplitter,
@@ -96,12 +96,14 @@ from langchain_openai import OpenAIEmbeddings
 
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
-# Create and persist
+# Create and persist — set the distance function explicitly so any
+# similarity threshold used later (score_threshold, etc.) is well-defined
 vectorstore = Chroma.from_documents(
     documents=chunks,
     embedding=embeddings,
     persist_directory="./chroma_db",
-    collection_name="company_docs"
+    collection_name="company_docs",
+    collection_metadata={"hnsw:space": "cosine"}
 )
 
 # Load existing
@@ -117,7 +119,9 @@ results = vectorstore.similarity_search(
     k=5  # Return top 5 most relevant chunks
 )
 
-# Search with scores
+# Search with scores — the 0.7 threshold is only meaningful for the
+# distance metric and embedding model this collection was built with;
+# re-tune it if either changes
 results = vectorstore.similarity_search_with_relevance_scores(
     "deployment policy",
     k=5,
@@ -155,19 +159,22 @@ from langchain_community.vectorstores import Chroma
 from langchain_community.document_loaders import (
     PyPDFLoader, WebBaseLoader, ConfluenceLoader
 )
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 from typing import List
 import logging
+import os
 
 logger = logging.getLogger(__name__)
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 class RAGPipeline:
     def __init__(self, persist_dir: str = "./vectorstore"):
         self.embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-        self.llm = ChatOpenAI(model="gpt-4o", temperature=0)
+        self.llm = ChatOpenAI(model=MODEL, temperature=0)
         self.persist_dir = persist_dir
         self.vectorstore = None
 
@@ -199,11 +206,12 @@ class RAGPipeline:
         chunks = splitter.split_documents(all_docs)
         logger.info(f"Created {len(chunks)} chunks from {len(all_docs)} documents")
 
-        # Create vector store
+        # Create vector store (explicit distance function — see Fundamentals)
         self.vectorstore = Chroma.from_documents(
             documents=chunks,
             embedding=self.embeddings,
             persist_directory=self.persist_dir,
+            collection_metadata={"hnsw:space": "cosine"},
         )
         logger.info("Ingestion complete")
 
@@ -291,7 +299,11 @@ print(answer)
 
 ```python
 # 1. Hybrid Search — combine semantic + keyword
-from langchain.retrievers import EnsembleRetriever, BM25Retriever
+# BM25Retriever lives in langchain_community; EnsembleRetriever moved to
+# langchain_classic in the LangChain v1 reorganization (pip install
+# langchain-classic).
+from langchain_community.retrievers import BM25Retriever
+from langchain_classic.retrievers import EnsembleRetriever
 
 bm25_retriever = BM25Retriever.from_documents(chunks)
 bm25_retriever.k = 5
@@ -305,7 +317,9 @@ hybrid_retriever = EnsembleRetriever(
 )
 
 # 2. Re-ranking — reorder retrieved docs by relevance
-from langchain.retrievers.contextual_compression import ContextualCompressionRetriever
+# ContextualCompressionRetriever also moved to langchain_classic in the
+# LangChain v1 reorganization.
+from langchain_classic.retrievers.contextual_compression import ContextualCompressionRetriever
 from langchain_cohere import CohereRerank
 
 reranker = CohereRerank(top_n=3)  # Keep top 3 after reranking

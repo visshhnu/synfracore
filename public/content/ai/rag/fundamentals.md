@@ -40,13 +40,18 @@ A PDF exported from a design tool, an HTML page with navigation menus and ads, o
 
 ```python
 from pathlib import Path
+from pypdf import PdfReader
 
 
 def load_and_clean(path: str) -> str:
-    """Load a text-like file and strip the noise that hurts retrieval."""
-    raw = Path(path).read_text(encoding="utf-8", errors="ignore")
+    """Load a text or PDF file and strip the noise that hurts retrieval."""
+    if path.lower().endswith(".pdf"):
+        reader = PdfReader(path)
+        raw = "\n".join(page.extract_text() or "" for page in reader.pages)
+    else:
+        raw = Path(path).read_text(encoding="utf-8", errors="ignore")
 
-    # Collapse repeated whitespace/newlines left over from PDF extraction
+    # Collapse repeated whitespace/newlines left over from extraction
     cleaned = " ".join(raw.split())
 
     # Drop common boilerplate lines (headers, footers, nav text) —
@@ -69,16 +74,24 @@ print(f"Loaded {len(text)} characters")
 ## Building a RAG Pipeline
 
 ```python
+import os
 from anthropic import Anthropic
 import chromadb
 from chromadb.utils import embedding_functions
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 # 1. Setup embedding model and vector DB
 ef = embedding_functions.SentenceTransformerEmbeddingFunction(
     model_name="all-MiniLM-L6-v2"  # Fast, good quality, free
 )
 chroma = chromadb.Client()
-collection = chroma.create_collection("docs", embedding_function=ef)
+# Setting the distance function explicitly matters: a threshold like the
+# dist < 0.8 filter below is only meaningful for the specific metric
+# (here, cosine) and embedding model it was tuned against.
+collection = chroma.create_collection(
+    "docs", embedding_function=ef, metadata={"hnsw:space": "cosine"}
+)
 
 # 2. Ingest documents (chunk and embed)
 def ingest_document(text: str, doc_id: str, metadata: dict):
@@ -134,7 +147,7 @@ def rag_query(question: str, n_results: int = 5) -> str:
 
     # Generate answer
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=MODEL,
         max_tokens=1024,
         system="""You are a helpful assistant. Answer questions based ONLY on the provided context.
 If the context doesn't contain enough information, say so clearly.
@@ -147,7 +160,7 @@ Always cite which source document you used.""",
     return response.content[0].text
 ```
 
-**Common mistake + fix:** Forgetting the `dist < 0.8` similarity-threshold filter and feeding the model whatever came back, even when nothing retrieved was actually relevant. Fix: always have a "nothing relevant found" path — an LLM handed irrelevant context will often still try to answer from it, which looks like a wrong answer, not a missing one.
+**Common mistake + fix:** Forgetting the `dist < 0.8` similarity-threshold filter and feeding the model whatever came back, even when nothing retrieved was actually relevant. Fix: always have a "nothing relevant found" path — an LLM handed irrelevant context will often still try to answer from it, which looks like a wrong answer, not a missing one. The `0.8` cutoff itself isn't portable: it has to be re-tuned any time the distance metric or embedding model changes, since cosine distance, Euclidean distance, and different embedding models all produce numbers on different scales.
 
 ## Chunking Strategies
 
@@ -183,7 +196,7 @@ def fixed_size_chunks(text, chunk_size=500, overlap=50):
     return chunks
 
 # 2. Recursive character splitting (better)
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=500,
     chunk_overlap=50,
@@ -212,20 +225,25 @@ Strategy 4, document-aware (also called **structure-aware**) chunking, deserves 
 **Everyday comparison:** Think of plotting every book in a library on a map, where books about similar topics end up near each other geographically, even if their titles share no words at all. A search for "canine training" would land near a book titled "Raising a Puppy," because they're close on the meaning-map — not because any word matches.
 
 ```python
-# Free / Open Source
-# all-MiniLM-L6-v2: Fast, 384 dims, great for most uses
-# all-mpnet-base-v2: Better quality, 768 dims, slower
-# BAAI/bge-m3: Multilingual, state-of-the-art
+# Free / Open Source (example models — compare current options on the
+# MTEB leaderboard or your provider's docs before picking one)
+# all-MiniLM-L6-v2: Fast, 384 dims
+# all-mpnet-base-v2: Larger, 768 dims, slower
+# BAAI/bge-m3: Multilingual
 
-# API-based (paid)
+# API-based (paid, example models)
 # OpenAI text-embedding-3-small: Cheap, 1536 dims
-# OpenAI text-embedding-3-large: Best quality, 3072 dims
-# Cohere embed-v3: Strong multilingual
+# OpenAI text-embedding-3-large: Higher dimensional, 3072 dims
+# Cohere embed-v3: Multilingual
 
 import openai
+
+EMBEDDING_MODEL = "text-embedding-3-small"  # example only — compare current options
+                                             # on the MTEB leaderboard / provider docs
+
 def embed(texts: list[str]) -> list[list[float]]:
     response = openai.embeddings.create(
-        model="text-embedding-3-small",
+        model=EMBEDDING_MODEL,
         input=texts
     )
     return [item.embedding for item in response.data]
@@ -267,7 +285,13 @@ CREATE TABLE documents (
     embedding vector(1536),  -- dimension matches your model
     metadata JSONB
 );
-CREATE INDEX ON documents USING ivfflat (embedding vector_cosine_ops);
+-- HNSW is the default choice for most new pgvector setups — unlike IVFFlat,
+-- it doesn't need existing data in the table before you build it.
+CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);
+-- IVFFlat is still a reasonable option for very large tables where HNSW's
+-- build time/memory is too high, but it must be built AFTER the table
+-- already has representative data loaded, or its clusters are badly tuned:
+-- CREATE INDEX ON documents USING ivfflat (embedding vector_cosine_ops);
 
 -- Similarity search
 SELECT content, metadata,

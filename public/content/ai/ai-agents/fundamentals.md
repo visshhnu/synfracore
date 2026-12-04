@@ -54,22 +54,33 @@ ReAct pattern (Reasoning + Acting):
 ## Tool Use with Claude
 
 ```python
+import os
+import subprocess
 from anthropic import Anthropic
-import subprocess, json
 
 client = Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
-# Define tools
+# Read-only diagnostics run immediately. systemctl can change service state,
+# so it's allowed but still gated behind the approval check in execute_tool.
+ALLOWED_READONLY = {"df", "du", "ls", "cat", "ps", "free"}
+ALLOWED_RISKY = {"systemctl"}
+
+# Define tools — note there is no free-form "shell command" field. The model
+# picks one allow-listed command name and passes arguments as a list, never
+# as a single string the shell would have to parse.
 tools = [
     {
-        "name": "run_bash",
-        "description": "Execute a bash command on the server. Use for checking system status, files, running scripts.",
+        "name": "run_command",
+        "description": "Run one allow-listed diagnostic command (df, du, ls, cat, ps, free, systemctl).",
         "input_schema": {
             "type": "object",
             "properties": {
-                "command": {
-                    "type": "string",
-                    "description": "Bash command to execute"
+                "command": {"type": "string", "enum": sorted(ALLOWED_READONLY | ALLOWED_RISKY)},
+                "args": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Arguments, each its own list item — never a shell string"
                 }
             },
             "required": ["command"]
@@ -89,10 +100,16 @@ tools = [
 ]
 
 # Tool execution
-def execute_tool(name: str, inputs: dict) -> str:
-    if name == "run_bash":
+def execute_tool(name: str, inputs: dict, approve_risky: bool = False) -> str:
+    if name == "run_command":
+        command = inputs["command"]
+        args = inputs.get("args", [])
+        if command in ALLOWED_RISKY and not approve_risky:
+            return f"APPROVAL NEEDED before running: {command} {' '.join(args)}"
+        if command not in ALLOWED_READONLY and command not in ALLOWED_RISKY:
+            return f"BLOCKED: '{command}' is not on the allow-list."
         result = subprocess.run(
-            inputs["command"], shell=True,
+            [command, *args], shell=False,
             capture_output=True, text=True, timeout=30
         )
         return result.stdout + result.stderr
@@ -109,7 +126,7 @@ def run_agent(user_message: str) -> str:
 
     while True:
         response = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=MODEL,
             max_tokens=4096,
             tools=tools,
             messages=messages
@@ -140,6 +157,8 @@ def run_agent(user_message: str) -> str:
 answer = run_agent("Check disk usage and tell me if any partitions are above 80%")
 print(answer)
 ```
+
+**Common mistake + fix:** Passing a model-supplied string straight into `subprocess.run(..., shell=True)` — a model that gets tricked (or just goes wrong) into producing something like `df -h; rm -rf /` has the shell execute all of it, semicolons and all. Fix: never run model-supplied text through a shell. Restrict the tool to an allow-list of command names, pass arguments as a list (never a single string), and run with `shell=False` so there's no shell to inject into in the first place.
 
 Notice this loop has no `max_iterations` limit — intentionally left out here to keep the example minimal, but a real agent always needs one (see the earlier `run_agent` example on Overview, which uses `max_turns`). Without a limit, a model that keeps deciding "I need one more piece of information" has no forced exit, and can loop indefinitely, burning API calls the whole time.
 

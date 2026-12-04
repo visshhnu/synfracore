@@ -104,16 +104,25 @@ import anthropic
 import subprocess, requests, json, os
 
 client = anthropic.Anthropic()
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
-# Define a rich tool set
+ALLOWED_COMMANDS = {"df", "du", "ls", "cat", "ps", "free", "grep", "find"}  # read-only diagnostics only
+
+# Define a rich tool set — note "run_diagnostic" takes an allow-listed
+# command name plus a list of arguments, never a single shell string.
 tools = [
     {
-        "name": "bash",
-        "description": "Execute bash commands. Use for: checking system state, running scripts, file operations.",
+        "name": "run_diagnostic",
+        "description": "Run one allow-listed, read-only diagnostic command (df, du, ls, cat, ps, free, grep, find).",
         "input_schema": {
             "type": "object",
             "properties": {
-                "command": {"type": "string", "description": "The bash command to execute"},
+                "command": {"type": "string", "enum": sorted(ALLOWED_COMMANDS)},
+                "args": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Arguments, each its own list item — never a shell string"
+                },
                 "timeout": {"type": "integer", "description": "Timeout in seconds", "default": 30}
             },
             "required": ["command"]
@@ -156,12 +165,15 @@ tools = [
     }
 ]
 
-def execute_tool(name: str, inputs: dict) -> str:
+def execute_tool(name: str, inputs: dict, approve_risky: bool = False) -> str:
     try:
-        if name == "bash":
+        if name == "run_diagnostic":
+            command = inputs["command"]
+            if command not in ALLOWED_COMMANDS:
+                return f"BLOCKED: '{command}' is not on the allow-list."
             result = subprocess.run(
-                inputs["command"], shell=True, capture_output=True,
-                text=True, timeout=inputs.get("timeout", 30)
+                [command, *inputs.get("args", [])], shell=False,
+                capture_output=True, text=True, timeout=inputs.get("timeout", 30)
             )
             output = result.stdout + result.stderr
             return output[:5000] if output else "(no output)"
@@ -171,12 +183,18 @@ def execute_tool(name: str, inputs: dict) -> str:
                 return f.read()
 
         elif name == "write_file":
+            # Writing is a side effect — never run without approval.
+            if not approve_risky:
+                return f"APPROVAL NEEDED before writing to: {inputs['path']}"
             os.makedirs(os.path.dirname(inputs["path"]) or ".", exist_ok=True)
             with open(inputs["path"], "w") as f:
                 f.write(inputs["content"])
             return f"Written to {inputs['path']}"
 
         elif name == "http_request":
+            # GET is read-only; anything that can change remote state needs approval.
+            if inputs["method"] != "GET" and not approve_risky:
+                return f"APPROVAL NEEDED before {inputs['method']} to: {inputs['url']}"
             r = requests.request(
                 method=inputs["method"],
                 url=inputs["url"],
@@ -195,7 +213,7 @@ def run_agent(task: str, max_iterations: int = 20) -> str:
     
     for i in range(max_iterations):
         response = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=MODEL,
             max_tokens=4096,
             tools=tools,
             system="""You are an autonomous agent. Complete tasks by using the available tools.
@@ -231,6 +249,8 @@ find the largest files and create a report at /tmp/disk-report.txt
 """)
 print(result)
 ```
+
+**Common mistake + fix:** Passing a model-supplied string straight into `subprocess.run(..., shell=True)` — a malformed or adversarial command (`df -h; rm -rf /tmp`) gets executed in full, semicolons and all, because the shell parses it. Fix: never feed model-supplied text to a shell. An allow-list of command names, arguments passed as a list, and `shell=False` together remove the shell from the equation entirely, so there's nothing for an injected command to run inside.
 
 ## Memory Systems
 
