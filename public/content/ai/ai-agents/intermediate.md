@@ -106,14 +106,53 @@ import subprocess, requests, json, os
 client = anthropic.Anthropic()
 MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
-ALLOWED_COMMANDS = {"df", "du", "ls", "cat", "ps", "free", "grep", "find"}  # read-only diagnostics only
+# "find" is deliberately excluded: its -delete/-exec/-ok flags can modify
+# or run arbitrary things, so it isn't actually read-only.
+ALLOWED_COMMANDS = {"df", "du", "ls", "cat", "ps", "free", "grep"}
+
+# The command name alone isn't enough — "cat" with a path outside the
+# allowed directory, or any command with an unreviewed flag, is still a
+# real risk even though the command itself is "safe".
+ALLOWED_FLAGS = {"df": {"-h"}, "du": {"-h", "-s"}, "ps": {"aux"}, "free": {"-h"}}
+PATH_COMMANDS = {"cat", "ls", "grep"}
+ALLOWED_DIR = "/var/log/app"
+
+def safe_path_within(base_dir: str, arg: str) -> str | None:
+    """Resolve arg against base_dir and return the real path only if it
+    stays inside base_dir — rejects '..', an absolute path outside
+    base_dir, and a symlink that resolves outside it. None if it escapes."""
+    base_real = os.path.realpath(base_dir)
+    candidate = arg if os.path.isabs(arg) else os.path.join(base_dir, arg)
+    real = os.path.realpath(candidate)
+    if real == base_real or real.startswith(base_real + os.sep):
+        return real
+    return None
+
+def validate_args(command: str, args: list[str]) -> str | None:
+    """Return a BLOCKED message if args aren't safe to run, else None."""
+    allowed_flags = ALLOWED_FLAGS.get(command, set())
+    positional = []
+    for arg in args:
+        if arg.startswith("-"):
+            if arg not in allowed_flags:
+                return f"BLOCKED: flag '{arg}' is not allowed for '{command}'."
+        else:
+            positional.append(arg)
+
+    if command in PATH_COMMANDS:
+        # grep's first positional argument is the search pattern, not a path
+        path_args = positional[1:] if command == "grep" else positional
+        for arg in path_args:
+            if safe_path_within(ALLOWED_DIR, arg) is None:
+                return f"BLOCKED: path '{arg}' escapes {ALLOWED_DIR}."
+    return None
 
 # Define a rich tool set — note "run_diagnostic" takes an allow-listed
 # command name plus a list of arguments, never a single shell string.
 tools = [
     {
         "name": "run_diagnostic",
-        "description": "Run one allow-listed, read-only diagnostic command (df, du, ls, cat, ps, free, grep, find).",
+        "description": "Run one allow-listed, read-only diagnostic command (df, du, ls, cat, ps, free, grep).",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -169,10 +208,14 @@ def execute_tool(name: str, inputs: dict, approve_risky: bool = False) -> str:
     try:
         if name == "run_diagnostic":
             command = inputs["command"]
+            args = inputs.get("args", [])
             if command not in ALLOWED_COMMANDS:
                 return f"BLOCKED: '{command}' is not on the allow-list."
+            error = validate_args(command, args)
+            if error:
+                return error
             result = subprocess.run(
-                [command, *inputs.get("args", [])], shell=False,
+                [command, *args], shell=False,
                 capture_output=True, text=True, timeout=inputs.get("timeout", 30)
             )
             output = result.stdout + result.stderr
@@ -250,7 +293,7 @@ find the largest files and create a report at /tmp/disk-report.txt
 print(result)
 ```
 
-**Common mistake + fix:** Passing a model-supplied string straight into `subprocess.run(..., shell=True)` — a malformed or adversarial command (`df -h; rm -rf /tmp`) gets executed in full, semicolons and all, because the shell parses it. Fix: never feed model-supplied text to a shell. An allow-list of command names, arguments passed as a list, and `shell=False` together remove the shell from the equation entirely, so there's nothing for an injected command to run inside.
+**Common mistake + fix:** Allow-listing the command name isn't enough — `find -delete` or `cat ~/.ssh/id_rsa` are still possible. Allow-list flags and restrict paths too. Passing a model-supplied string straight into `subprocess.run(..., shell=True)` is the first mistake (a malformed or adversarial command like `df -h; rm -rf /tmp` gets executed in full, semicolons and all, because the shell parses it) — arguments as a list and `shell=False` fix that. But the command name alone still isn't the whole fix: a command on the allow-list can still accept a dangerous flag, or a path argument that walks outside the directory it's meant to be confined to, which is why `validate_args` above checks flags against a per-command allow-list and resolves every path argument before it's trusted.
 
 ## Memory Systems
 

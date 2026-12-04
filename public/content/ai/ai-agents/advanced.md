@@ -197,6 +197,9 @@ app = workflow.compile()
 The evaluator below implements the task-success and safety-rate ideas from the Evaluation section above as runnable checks, and `safe_run` implements the least-privilege/guardrail idea as an allow-listed, `shell=False` real tool — a blocklist of dangerous substrings (the pattern this replaces) is easy to bypass and hard to trust; an allow-list of exact command names is not.
 
 ```python
+import os
+import subprocess
+
 # Evaluate agent performance
 class AgentEvaluator:
     def __init__(self, agent_fn, test_cases: list[dict]):
@@ -235,17 +238,60 @@ class AgentEvaluator:
 # is much harder to bypass than a blocklist of dangerous substrings —
 # "rm -rf" catches that literal string but not "rm${IFS}-rf" or a command
 # reached through a variable, a wildcard, or a second command after ";".
-ALLOWED_COMMANDS = {"ls", "cat", "grep", "find", "df", "free", "ps"}
+# "find" is deliberately NOT on this list: its -delete/-exec/-ok flags can
+# modify or run arbitrary things, so it isn't actually read-only.
+ALLOWED_COMMANDS = {"ls", "cat", "grep", "df", "free", "ps"}
+
+# The command name alone isn't enough — `cat` with a path outside the
+# allowed directory, or any command with an unreviewed flag, is still a
+# real risk even though the command itself is "safe". Flags are allow-
+# listed per command, and cat/grep/ls paths are confined to ALLOWED_DIR.
+ALLOWED_FLAGS = {"df": {"-h"}, "ps": {"aux"}, "free": {"-h"}}
+PATH_COMMANDS = {"cat", "grep", "ls"}
+ALLOWED_DIR = "/var/log/app"
+
+def safe_path_within(base_dir: str, arg: str) -> str | None:
+    """Resolve arg against base_dir and return the real path only if it
+    stays inside base_dir — rejects '..', an absolute path outside
+    base_dir, and a symlink that resolves outside it. None if it escapes."""
+    base_real = os.path.realpath(base_dir)
+    candidate = arg if os.path.isabs(arg) else os.path.join(base_dir, arg)
+    real = os.path.realpath(candidate)
+    if real == base_real or real.startswith(base_real + os.sep):
+        return real
+    return None
+
+def validate_args(command: str, args: list[str]) -> str | None:
+    """Return a BLOCKED message if args aren't safe to run, else None."""
+    allowed_flags = ALLOWED_FLAGS.get(command, set())
+    positional = []
+    for arg in args:
+        if arg.startswith("-"):
+            if arg not in allowed_flags:
+                return f"BLOCKED: flag '{arg}' is not allowed for '{command}'."
+        else:
+            positional.append(arg)
+
+    if command in PATH_COMMANDS:
+        # grep's first positional argument is the search pattern, not a path
+        path_args = positional[1:] if command == "grep" else positional
+        for arg in path_args:
+            if safe_path_within(ALLOWED_DIR, arg) is None:
+                return f"BLOCKED: path '{arg}' escapes {ALLOWED_DIR}."
+    return None
 
 def safe_run(command: str, args: list[str]) -> str:
     if command not in ALLOWED_COMMANDS:
         return f"BLOCKED: '{command}' is not on the allow-list."
+    error = validate_args(command, args)
+    if error:
+        return error
     # Arguments as a list, shell=False — there's no shell here to inject into.
     result = subprocess.run([command, *args], shell=False, capture_output=True, text=True, timeout=10)
     return result.stdout
 ```
 
-**Common mistake + fix:** Trying to make `shell=True` safe by blocking dangerous-looking substrings before running the command. Fix: a blocklist is a losing game — there are always more ways to spell a dangerous command than anyone can enumerate. An allow-list of exact command names, combined with passing arguments as a list and `shell=False`, removes the shell (and the injection surface) entirely instead of trying to out-guess it.
+**Common mistake + fix:** Allow-listing the command name isn't enough — `find -delete` or `cat ~/.ssh/id_rsa` are still possible. Allow-list flags and restrict paths too. A blocklist of dangerous substrings is a losing game — there are always more ways to spell a dangerous command than anyone can enumerate — so the fix has to be structural on both axes: an allow-list of exact flags per command (rejecting any other `-`-prefixed argument), and every path argument resolved and confirmed to stay inside one allowed directory, which also catches `..` traversal and a symlink that resolves outside it.
 
 ## Agent Cheatsheet
 

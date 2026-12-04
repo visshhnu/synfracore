@@ -318,15 +318,15 @@ export const aiRagAgentsPractice: PracticeSet = {
     {
       id: "raga-24",
       domain: "Safety",
-      question: "Why does logging every tool call, its inputs, and its result matter for a deployed agent, beyond just logging the final answer?",
+      question: "A shell-running tool only accepts allow-listed command names like 'find' and 'cat', with arguments passed as a list (never a single shell string). Is the tool now safe from a malicious or careless model?",
       options: [
-        "It is required to make the agent run faster",
-        "It replaces the need for any approval gates",
-        "It lets a bad outcome be tracked down to the specific step responsible for it",
-        "It only matters for agents that never call any tools",
+        "Yes — allow-listing the command name removes all risk",
+        "No, but only because 'shell=False' alone is never enough on its own",
+        "Not necessarily — 'find -delete', or 'cat' pointed at a sensitive path, can still cause damage even though the command name itself is allowed",
+        "No — allow-listing commands is pointless and provides no security benefit at all",
       ],
       correct: 2,
-      explanation: "If only the final answer is recorded, a bad outcome can't be diagnosed. A full record of each call and its result makes the failure easy to pinpoint afterward.",
+      explanation: "Allow-listing the command name blocks an entirely different command from running, but a safe-looking command can still accept a dangerous flag or an out-of-bounds path. Flags need their own per-command allow-list, and path arguments need to be resolved and confirmed to stay inside one allowed directory.",
     },
     {
       id: "raga-25",
