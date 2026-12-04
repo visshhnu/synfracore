@@ -27,6 +27,8 @@ which python   # should point to venv/bin/python
 3. Copy the key (starts with `sk-ant-...`)
 
 ```bash
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Set as environment variable (don't hardcode in code!)
 export ANTHROPIC_API_KEY="sk-ant-your-key-here"
 
@@ -39,7 +41,7 @@ python3 -c "
 import anthropic
 client = anthropic.Anthropic()
 msg = client.messages.create(
-    model='claude-haiku-4-5-20251001',
+    model=MODEL,
     max_tokens=100,
     messages=[{'role': 'user', 'content': 'Say hello!'}]
 )
@@ -82,6 +84,8 @@ pip freeze > requirements.txt
 ## Step 4: Test Everything Works
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # test_setup.py
 import anthropic
 import langchain
@@ -90,7 +94,7 @@ print("All imports successful!")
 
 client = anthropic.Anthropic()
 response = client.messages.create(
-    model="claude-haiku-4-5-20251001",
+    model=MODEL,
     max_tokens=50,
     messages=[{"role": "user", "content": "What is 2+2?"}]
 )

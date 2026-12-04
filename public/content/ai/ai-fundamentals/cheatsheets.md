@@ -1,6 +1,9 @@
 # AI Fundamentals — Cheatsheet
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 # ── ANTHROPIC CLAUDE ──────────────────────────────────────
 import anthropic
 client = anthropic.Anthropic()  # ANTHROPIC_API_KEY env var
@@ -12,7 +15,7 @@ client = anthropic.Anthropic()  # ANTHROPIC_API_KEY env var
 
 # Basic call
 r = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=MODEL,
     max_tokens=1024,
     system="You are a helpful assistant.",
     messages=[{"role": "user", "content": "Hello"}]
@@ -26,11 +29,11 @@ messages = [
     {"role": "assistant", "content": "Docker is a containerization platform..."},
     {"role": "user", "content": "How does it compare to VMs?"}
 ]
-r = client.messages.create(model="claude-sonnet-4-6", max_tokens=1024, messages=messages)
+r = client.messages.create(model=MODEL, max_tokens=1024, messages=messages)
 
 # Streaming
 with client.messages.stream(
-    model="claude-sonnet-4-6", max_tokens=1024,
+    model=MODEL, max_tokens=1024,
     messages=[{"role": "user", "content": "Write a long essay"}]
 ) as stream:
     for chunk in stream.text_stream:
@@ -40,7 +43,7 @@ with client.messages.stream(
 import base64
 img = base64.b64encode(open("image.png","rb").read()).decode()
 r = client.messages.create(
-    model="claude-sonnet-4-6", max_tokens=1024,
+    model=MODEL, max_tokens=1024,
     messages=[{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": img}},
         {"type": "text", "text": "Describe this image"}
@@ -50,7 +53,7 @@ r = client.messages.create(
 # Tool use
 tools = [{"name": "search", "description": "Search the web",
           "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}]
-r = client.messages.create(model="claude-sonnet-4-6", max_tokens=1024, tools=tools,
+r = client.messages.create(model=MODEL, max_tokens=1024, tools=tools,
     messages=[{"role": "user", "content": "What is the latest Kubernetes version?"}])
 
 # ── OPENAI ────────────────────────────────────────────────
@@ -59,7 +62,7 @@ client = OpenAI()  # OPENAI_API_KEY env var
 
 # Models: gpt-4o ($2.50/$10), gpt-4o-mini ($0.15/$0.60), o1 ($15/$60)
 r = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[{"role": "user", "content": "Hello"}],
     temperature=0.7,
     max_tokens=500
@@ -68,7 +71,7 @@ text = r.choices[0].message.content
 
 # JSON mode
 r = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     response_format={"type": "json_object"},
     messages=[{"role": "system", "content": "Respond with JSON"},
               {"role": "user", "content": "List top 3 programming languages as JSON"}]

@@ -3,6 +3,8 @@
 ## Prompt Caching and Cost Optimization
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 import anthropic
 
 client = anthropic.Anthropic()
@@ -13,7 +15,7 @@ client = anthropic.Anthropic()
 
 # First call: WRITE to cache (small surcharge)
 response = client.messages.create(
-    model="claude-opus-4-6",
+    model=MODEL,
     max_tokens=1024,
     system=[
         {
@@ -32,7 +34,7 @@ response = client.messages.create(
 
 # Subsequent calls: READ from cache (90% cheaper!)
 response2 = client.messages.create(
-    model="claude-opus-4-6",
+    model=MODEL,
     max_tokens=1024,
     system=[
         {
@@ -56,6 +58,8 @@ print(f"Cache write tokens: {response2.usage.cache_creation_input_tokens}")
 ## Multi-Turn Conversations
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 class ConversationManager:
     def __init__(self, system_prompt: str, max_turns: int = 20):
         self.client = anthropic.Anthropic()
@@ -72,7 +76,7 @@ class ConversationManager:
             self.messages = self.messages[:2] + self.messages[-(self.max_turns * 2 - 2):]
 
         response = self.client.messages.create(
-            model="claude-sonnet-4-6",
+            model=MODEL,
             max_tokens=2048,
             system=self.system,
             messages=self.messages
@@ -95,6 +99,8 @@ print(bot.chat("Give me a production deployment checklist"))
 ## Structured Output with Tool Use
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Force structured JSON output using tool use
 # More reliable than asking "respond in JSON"
 
@@ -120,7 +126,7 @@ tools = [{
 
 def extract_job_data(job_text: str) -> dict:
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=MODEL,
         max_tokens=1000,
         tools=tools,
         tool_choice={"type": "tool", "name": "extract_job_info"},  # Force this tool

@@ -6,9 +6,12 @@
 # Evals = automated tests for LLM outputs
 # Critical for: catching regressions when you change prompts or models
 
+import os
 import anthropic
 from dataclasses import dataclass
 import json
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 @dataclass
 class EvalCase:
@@ -17,7 +20,7 @@ class EvalCase:
     expected_format: str = None
     min_score: float = 0.8
 
-def run_evals(test_cases: list[EvalCase], model: str = "claude-sonnet-4-6"):
+def run_evals(test_cases: list[EvalCase], model: str = MODEL):
     client = anthropic.Anthropic()
     results = []
 
@@ -74,9 +77,16 @@ run_evals(test_cases)
 ```python
 # Production patterns: retry, fallback, circuit breaker
 
+import os
+import json
 import anthropic
 import time
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+# A fallback chain of models, most to least preferred — set via env/config,
+# not hard-coded, since model names and availability change over time.
+FALLBACK_MODELS = json.loads(os.environ.get("LLM_FALLBACK_MODELS_JSON", f'["{MODEL}"]'))
 
 client = anthropic.Anthropic()
 
@@ -85,7 +95,7 @@ client = anthropic.Anthropic()
     wait=wait_exponential(multiplier=1, min=4, max=10),
     retry=retry_if_exception_type((anthropic.RateLimitError, anthropic.APIConnectionError))
 )
-def call_claude_with_retry(messages: list, model: str = "claude-sonnet-4-6") -> str:
+def call_claude_with_retry(messages: list, model: str = MODEL) -> str:
     response = client.messages.create(
         model=model,
         max_tokens=1024,
@@ -95,8 +105,7 @@ def call_claude_with_retry(messages: list, model: str = "claude-sonnet-4-6") -> 
 
 # Model fallback chain
 def call_with_fallback(messages: list) -> str:
-    models = ["claude-opus-4-6", "claude-sonnet-4-6"]
-    for model in models:
+    for model in FALLBACK_MODELS:
         try:
             return call_claude_with_retry(messages, model=model)
         except anthropic.APIStatusError as e:
@@ -105,7 +114,11 @@ def call_with_fallback(messages: list) -> str:
             raise
     raise Exception("All models unavailable")
 
-# Cost tracking
+# Cost tracking — rates change over time and by model; load them from your
+# own config/env rather than hard-coding them (see your provider's current
+# pricing page for today's numbers)
+PRICES_PER_1M = json.loads(os.environ.get("LLM_PRICING_JSON", '{"input": 0, "output": 0}'))
+
 class TrackedClient:
     def __init__(self):
         self.client = anthropic.Anthropic()
@@ -120,20 +133,24 @@ class TrackedClient:
 
     @property
     def estimated_cost_usd(self) -> float:
-        # Claude Sonnet 4.6: $3/1M input, $15/1M output
-        return (self.total_input_tokens * 3 + self.total_output_tokens * 15) / 1_000_000
+        return (
+            self.total_input_tokens * PRICES_PER_1M["input"]
+            + self.total_output_tokens * PRICES_PER_1M["output"]
+        ) / 1_000_000
 ```
 
 ## AI Fundamentals Cheatsheet
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # ── ANTHROPIC API ─────────────────────────────────────────
 import anthropic
 client = anthropic.Anthropic()  # ANTHROPIC_API_KEY from env
 
 # Basic completion
 r = client.messages.create(
-    model="claude-sonnet-4-6",    # or claude-opus-4-6, claude-haiku-4-5-20251001
+    model=MODEL,    # see your provider's current docs for available model options
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}]
 )
@@ -142,7 +159,7 @@ tokens_used = r.usage.input_tokens + r.usage.output_tokens
 
 # Streaming
 with client.messages.stream(
-    model="claude-sonnet-4-6", max_tokens=1024,
+    model=MODEL, max_tokens=1024,
     messages=[{"role": "user", "content": "Write a long essay"}]
 ) as stream:
     for text in stream.text_stream:
@@ -150,7 +167,7 @@ with client.messages.stream(
 
 # System prompt
 r = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=MODEL,
     max_tokens=1024,
     system="You are a DevOps expert. Be concise.",
     messages=[{"role": "user", "content": "Explain Helm"}]
@@ -162,7 +179,7 @@ with open("diagram.png", "rb") as f:
     img_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
 r = client.messages.create(
-    model="claude-sonnet-4-6", max_tokens=1024,
+    model=MODEL, max_tokens=1024,
     messages=[{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": img_data}},
         {"type": "text", "text": "Describe this architecture diagram"}
@@ -170,10 +187,10 @@ r = client.messages.create(
 )
 
 # ── MODELS AND PRICING ────────────────────────────────────
-# claude-opus-4-6:    $15/$75 per 1M tokens  — most capable
-# claude-sonnet-4-6:  $3/$15 per 1M tokens   — balanced (recommended)
-# claude-haiku-4-5:   $0.25/$1.25 per 1M    — fastest, cheapest
+# Model names, capabilities, and pricing all change over time — check
+# your provider's current docs/pricing page rather than hard-coding any
+# of this. As a rough rule of thumb across providers: a smaller/faster
+# model costs and does less per token than a larger/slower one.
 
-# 1 token ≈ 4 chars ≈ 0.75 words
-# 1000-word essay ≈ 1,333 tokens ≈ $0.004 with Sonnet
+# 1 token ≈ 4 chars ≈ 0.75 words (rough estimate, varies by tokenizer)
 ```

@@ -118,13 +118,15 @@ Video:                    Text → Video
 ## API Basics
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 import anthropic
 
 client = anthropic.Anthropic(api_key="your-key")
 
 # Basic completion
 message = client.messages.create(
-    model="claude-opus-4-6",
+    model=MODEL,
     max_tokens=1024,
     messages=[{"role": "user", "content": "Explain transformer attention"}]
 )
@@ -138,7 +140,7 @@ print(message.content[0].text)
 
 # Streaming response
 with client.messages.stream(
-    model="claude-sonnet-4-6",
+    model=MODEL,
     max_tokens=1024,
     messages=[{"role": "user", "content": "Write a haiku about Kubernetes"}]
 ) as stream:

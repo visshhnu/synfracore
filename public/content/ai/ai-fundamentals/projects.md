@@ -12,6 +12,8 @@ Three projects from basic API integration to production RAG. Demonstrate real LL
 
 ### Core implementation
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 import anthropic
 import streamlit as st
 
@@ -25,7 +27,7 @@ Keep answers concise but complete."""
 
 def chat(messages: list) -> str:
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=MODEL,
         max_tokens=1000,
         system=SYSTEM_PROMPT,
         messages=messages
@@ -71,9 +73,11 @@ if prompt := st.chat_input("Ask about Docker, Kubernetes, AWS..."):
 
 ### Complete pipeline
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 from anthropic import Anthropic
-from langchain.document_loaders import PyPDFLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import OllamaEmbeddings
 from langchain_community.vectorstores import Chroma
 
@@ -94,20 +98,13 @@ class DocumentQA:
 
     def answer(self, question: str) -> dict:
         relevant_docs = self.vectorstore.similarity_search(question, k=4)
-        context = "
-
----
-
-".join(d.page_content for d in relevant_docs)
+        context = "\n\n---\n\n".join(d.page_content for d in relevant_docs)
 
         response = client.messages.create(
-            model="claude-haiku-4-5-20251001",
+            model=MODEL,
             max_tokens=800,
             system="Answer questions based ONLY on the provided context. Say you do not have that information if it is not in the context.",
-            messages=[{"role": "user", "content": f"Context:
-{context}
-
-Question: {question}"}]
+            messages=[{"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}]
         )
 
         return {
@@ -135,39 +132,61 @@ Question: {question}"}]
 
 ### Agent implementation
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 import anthropic, subprocess
 client = anthropic.Anthropic()
 
+# Allow-listed, read-only diagnostics only — no free-form shell string,
+# and no "find" (its -delete/-exec/-ok flags aren't read-only).
+ALLOWED_COMMANDS = {"ls", "cat", "df", "free", "ps"}
+ALLOWED_FLAGS = {"df": {"-h"}, "ps": {"aux"}, "free": {"-h"}}
+ALLOWED_RESOURCES = {"pods", "deployments", "events"}
+
 tools = [
     {"name": "run_command",
-     "description": "Run a bash diagnostic command and return output",
+     "description": "Run one allow-listed diagnostic command (ls, cat, df, free, ps)",
      "input_schema": {"type": "object",
-         "properties": {"cmd": {"type": "string"}},
-         "required": ["cmd"]}},
+         "properties": {
+             "command": {"type": "string", "enum": sorted(ALLOWED_COMMANDS)},
+             "args": {"type": "array", "items": {"type": "string"}}},
+         "required": ["command"]}},
     {"name": "check_kubernetes",
      "description": "Get Kubernetes resource status",
      "input_schema": {"type": "object",
          "properties": {
-             "resource": {"type": "string", "enum": ["pods","deployments","events"]},
+             "resource": {"type": "string", "enum": sorted(ALLOWED_RESOURCES)},
              "namespace": {"type": "string", "default": "default"}},
          "required": ["resource"]}}
 ]
 
 def execute_tool(name, inputs):
     if name == "run_command":
-        r = subprocess.run(inputs["cmd"], shell=True,
+        command, args = inputs["command"], inputs.get("args", [])
+        if command not in ALLOWED_COMMANDS:
+            return f"BLOCKED: '{command}' is not on the allow-list."
+        allowed_flags = ALLOWED_FLAGS.get(command, set())
+        for arg in args:
+            if arg.startswith("-") and arg not in allowed_flags:
+                return f"BLOCKED: flag '{arg}' is not allowed for '{command}'."
+        r = subprocess.run([command, *args], shell=False,
                           capture_output=True, text=True, timeout=30)
         return r.stdout[:2000] + r.stderr[:500]
     if name == "check_kubernetes":
+        resource = inputs["resource"]
+        if resource not in ALLOWED_RESOURCES:
+            return f"BLOCKED: '{resource}' is not on the allow-list."
+        # namespace is still model-supplied — pass as a separate argv item,
+        # never interpolated into a shell string, so it can't inject flags
         r = subprocess.run(
-            f"kubectl get {inputs['resource']} -n {inputs.get('namespace','default')}",
-            shell=True, capture_output=True, text=True)
+            ["kubectl", "get", resource, "-n", inputs.get("namespace", "default")],
+            shell=False, capture_output=True, text=True)
         return r.stdout + r.stderr
 
 def agent(task: str, max_steps: int = 10) -> str:
     messages = [{"role": "user", "content": task}]
     for _ in range(max_steps):
-        r = client.messages.create(model="claude-sonnet-4-6",
+        r = client.messages.create(model=MODEL,
             max_tokens=4096, tools=tools, messages=messages,
             system="You are a DevOps expert. Use tools to investigate issues. Think step by step.")
         messages.append({"role": "assistant", "content": r.content})
@@ -187,7 +206,7 @@ print(agent("The payment service pods are crashing. Diagnose the issue."))
 1. Build single-tool agent first (just run_command)
 2. Add more tools incrementally
 3. Test on real diagnostic scenarios (pod crashes, high CPU)
-4. Add safety filter: block destructive commands (rm -rf, DROP TABLE)
+4. Keep `run_command` allow-listed by exact command name and flag (shown above) rather than trying to blocklist destructive patterns like `rm -rf` after the fact
 5. Add structured incident report output at the end
 6. Log all tool calls for debugging
 7. Measure: how many steps does the agent need for common issues?
