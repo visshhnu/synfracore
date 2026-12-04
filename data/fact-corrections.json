@@ -236,5 +236,33 @@
     "context": "```python\nimport anthropic, json, subprocess\nclient = anthropic.Anthropic()\n\n# ── DEFINE TOOLS ──────────────────────────────────────────\ntools = [\n    {\"name\":\"bash\",\"description\":\"Run a bash command\",\n     \"input_schema\":{\"type\":\"object\",\"properties\":{\"cmd\":{\"type\":\"string\"}},\"required\":[\"cmd\"]}},\n    {\"name\":\"write_file\",\"description\":\"Write content to a file\",\n     \"input_schema\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"content\":{\"type\":\"string\"}},\"required\":[\"path\",\"content\"]}},\n]\n\ndef execute_tool(name, inputs):\n    if name == \"bash\":\n        r = subprocess.run(inputs[\"cmd\"],shell=True,capture_output=True,text=True,timeout=30)\n        return r.stdout[:2000] + r.stderr[:500] or \"(no output)\"\n    if name == \"write_file\":\n        open(inputs[\"path\"],\"w\").write(inputs[\"content\"])\n        return f\"Written {len(inputs['content'])} bytes to {inputs['path']}\"\n\n# ── AGENT LOOP ────────────────────────────────────────────\ndef agent(task, system=\"You are a helpful DevOps assistant. Use tools to complete tasks.\", max_steps=10):\n    messages = [{\"role\":\"user\",\"content\":task}]\n    for step in range(max_steps):\n        r = client.messages.create(model=\"claude-sonnet-4-6\",max_tokens=4096,\n            system=system,tools=tools,messages=messages)\n        messages.append({\"role\":\"assistant\",\"content\":r.content})\n        if r.stop_reason == \"end_turn\":\n            return next((b.text for b in r.content if hasattr(b,\"text\")),\"Done\")\n        if r.stop_reason == \"tool_use\":\n            results = [{\"type\":\"tool_result\",\"tool_use_id\":b.id,\n                        \"content\":execute_tool(b.name,b.input)}\n                       for b in r.content if b.type==\"tool_use\"]\n            messages.append({\"role\":\"user\",\"content\":results})\n    return \"Max steps reached\"\n\nresult = agent(\"Check disk usage and list top 5 largest files in /tmp\")\nprint(result)\n\n# ── OPENAI FUNCTION CALLING ───────────────────────────────\nfrom openai import OpenAI\noai = OpenAI()\n\ndef oai_agent(task, tools_def, executor, max_steps=10):\n    messages = [{\"role\":\"user\",\"content\":task}]\n    for _ in range(max_steps):\n        r = oai.chat.completions.create(model=\"gpt-4o-mini\",messages=messages,tools=tools_def,tool_choice=\"auto\")\n        msg = r.choices[0].message\n        messages.append(msg)\n        if r.choices[0].finish_reason == \"stop\": return msg.content\n        if r.choices[0].finish_reason == \"tool_calls\":\n            for tc in msg.tool_calls:\n                result = executor(tc.function.name, json.loads(tc.function.arguments))\n                messages.append({\"role\":\"tool\",\"tool_call_id\":tc.id,\"content\":str(result)})\n\n# ── MULTI-AGENT PATTERN ───────────────────────────────────\ndef orchestrator(task):\n    plan_agent = agent(f\"Break this into 3-5 steps: {task}\", max_steps=3)\n    steps = [s.strip() for s in plan_agent.split(\"\\n\") if s.strip() and s[0].isdigit()]\n    results = []\n    for step in steps:\n        result = agent(step, max_steps=5)\n        results.append(result)\n    return \"\\n\".join(results)\n```",
     "source": "https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals",
     "note": "Phase-C1: the corrected orchestrator() fenced block."
+  },
+  {
+    "file": "public/content/ai/ai-agents/projects.md",
+    "old": "`ai-agents-chatbot`",
+    "context": "### GitHub Repo Name\n\n`ai-agents-chatbot`",
+    "source": "public/content/ai/ai-agents/projects.md (Phase-C1 rewrite)",
+    "note": "Phase-C1: replaced the generic templated Project 1 ('AI-Powered AI Agents Chatbot') with the task-specified 'IT Helpdesk Agent with an Approval Step' — the old placeholder repo-name slug no longer applies."
+  },
+  {
+    "file": "public/content/ai/ai-agents/projects.md",
+    "old": "`ai-agents-document-qa`",
+    "context": "### GitHub Repo Name\n\n`ai-agents-document-qa`",
+    "source": "public/content/ai/ai-agents/projects.md (Phase-C1 rewrite)",
+    "note": "Phase-C1: replaced the generic templated Project 2 with the task-specified 'Research Agent with Citations' — the old placeholder repo-name slug no longer applies; the RAG-flavored project duplicated ai/rag's own project set."
+  },
+  {
+    "file": "public/content/ai/ai-agents/projects.md",
+    "old": "`ai-agents-autonomous-agent`",
+    "context": "### GitHub Repo Name\n\n`ai-agents-autonomous-agent`",
+    "source": "public/content/ai/ai-agents/projects.md (Phase-C1 rewrite)",
+    "note": "Phase-C1: replaced the generic templated Project 3 with the task-specified 'Data-Cleaning Agent with Tool Validation' — the old placeholder repo-name slug no longer applies."
+  },
+  {
+    "file": "public/content/ai/ai-agents/projects.md",
+    "old": "7",
+    "context": "7. Write a detailed blog post about your approach",
+    "source": "public/content/ai/ai-agents/projects.md (Phase-C1 rewrite)",
+    "note": "Phase-C1: old Project 3's 7-step generic list was replaced by the task-specified Data-Cleaning Agent's own 4-step list; the bare numeral '7' from the old list no longer appears."
   }
 ]
