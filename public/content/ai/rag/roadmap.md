@@ -1,5 +1,7 @@
 # RAG Systems — Learning Roadmap
 
+RAG shows up in almost every Indian AI Engineer posting as of December 2026, usually alongside agents and LLM APIs — it's the single most practical skill to demonstrate with a real, measured project rather than just a tutorial completion.
+
 ## Estimated Time to Job-Ready
 **6-10 weeks** of consistent learning (2-3 hours/day)
 

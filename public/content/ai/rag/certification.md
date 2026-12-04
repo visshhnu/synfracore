@@ -1,8 +1,10 @@
 # RAG (Retrieval-Augmented Generation) Certification Guide
 
+_Last verified: 3 Dec 2026 against official sources._
+
 ## Certifications Available
 
-RAG is a technique, not a certification track. Learn it through:
+RAG is a technique, not a certification track — no vendor currently issues a standalone "RAG Certified" credential the way they do for, say, a cloud platform. What's actually useful to employers is demonstrated skill: a working RAG project with measured retrieval quality speaks louder than any course completion badge. Learn the skill itself through:
 
 | Course / Cert | Provider | Cost | Focus |
 |---------------|----------|------|-------|

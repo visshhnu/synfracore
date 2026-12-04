@@ -179,15 +179,15 @@ ai,python-for-ai,projects,false,ai/python-for-ai/projects,/academies/ai/python-f
 ai,python-for-ai,real-world-scenarios,false,ai/python-for-ai/real-world-scenarios,/academies/ai/python-for-ai/real-world-scenarios,false,539,35.9,7,21.9,6.7,2,AI|API,0,0,false,47.6
 ai,python-for-ai,roadmap,false,ai/python-for-ai/roadmap,/academies/ai/python-for-ai/roadmap,false,411,17.9,2,51.6,6.3,4,AI|API|JSON|RAG,0,0,false,22.9
 ai,python-for-ai,troubleshooting,false,ai/python-for-ai/troubleshooting,/academies/ai/python-for-ai/troubleshooting,false,546,21.8,10,45.4,4,1,API,0,0,false,36.9
-ai,rag,advanced,false,ai/rag/advanced,/academies/ai/rag/advanced,false,6,2,0,63.8,0,1,RAG,0,0,false,9.2
-ai,rag,certification,false,ai/rag/certification,/academies/ai/rag/certification,false,30,3.8,0,19.7,0,5,STEP|AI|AWS|ML|RAGAS,0,0,true,26.1
-ai,rag,cheatsheets,false,ai/rag/cheatsheets,/academies/ai/rag/cheatsheets,false,3,3,0,62.8,0,1,RAG,0,0,false,9.4
-ai,rag,fundamentals,false,ai/rag/fundamentals,/academies/ai/rag/fundamentals,false,16,2.7,0,34.9,0,3,RAG|DB|API,0,0,false,19
-ai,rag,intermediate,false,ai/rag/intermediate,/academies/ai/rag/intermediate,false,10,2.5,0,-32.6,0,0,,0,0,false,20
-ai,rag,interview,false,ai/rag/interview,/academies/ai/rag/interview,false,388,7.9,2,38.8,2.8,5,LLM|RAGAS|PDF|HTML|HNSW,0,0,true,24.7
-ai,rag,overview,false,ai/rag/overview,/academies/ai/rag/overview,false,657,15.3,5,47.9,3.8,1,LLM,0,2,true,24.4
-ai,rag,projects,false,ai/rag/projects,/academies/ai/rag/projects,false,109,10.9,1,36.7,6.4,1,RAG,0,0,false,20.7
-ai,rag,roadmap,false,ai/rag/roadmap,/academies/ai/rag/roadmap,false,256,13.5,3,33.5,7.4,0,,0,0,true,22.8
+ai,rag,advanced,false,ai/rag/advanced,/academies/ai/rag/advanced,false,875,23.6,11,41.4,3.3,2,API|BEFORE,0,0,false,33.6
+ai,rag,certification,false,ai/rag/certification,/academies/ai/rag/certification,false,79,7.9,0,39.3,0,5,STEP|AI|AWS|ML|RAGAS,0,0,true,22.1
+ai,rag,cheatsheets,false,ai/rag/cheatsheets,/academies/ai/rag/cheatsheets,false,31,10.3,0,24.4,9.7,1,RAG,0,0,false,17.1
+ai,rag,fundamentals,false,ai/rag/fundamentals,/academies/ai/rag/fundamentals,false,1261,19.4,12,54.3,3,4,PDF|DB|LLM|API,0,0,true,28.2
+ai,rag,intermediate,false,ai/rag/intermediate,/academies/ai/rag/intermediate,false,1197,19.3,7,49.5,3.8,2,LLM|RAG,0,0,true,20.9
+ai,rag,interview,false,ai/rag/interview,/academies/ai/rag/interview,false,1597,27.5,25,38.2,2.9,4,LLM|RAGAS|BEFORE|HNSW,5,0,true,51.4
+ai,rag,overview,false,ai/rag/overview,/academies/ai/rag/overview,false,886,15,5,50.8,2.7,1,LLM,0,2,true,21.4
+ai,rag,projects,false,ai/rag/projects,/academies/ai/rag/projects,false,524,27.6,7,36,4.2,3,SKU|RAG|PDF,0,0,false,40.9
+ai,rag,roadmap,false,ai/rag/roadmap,/academies/ai/rag/roadmap,false,294,14.7,4,34.2,6.5,1,RAG,0,0,true,27.2
 central-exams,ctet-paper1,advanced,false,central-exams/ctet-paper1/advanced,/academies/central-exams/ctet-paper1/advanced,false,424,30.3,7,-7.9,13.2,4,CTET|CDP|EVS|II,0,0,false,58
 central-exams,ctet-paper1,cheatsheets,false,central-exams/ctet-paper1/cheatsheets,/academies/central-exams/ctet-paper1/cheatsheets,false,34,3.8,0,18.9,5.9,3,CTET|II|CBSE,0,0,true,22.2
 central-exams,ctet-paper1,fundamentals,false,central-exams/ctet-paper1/fundamentals,/academies/central-exams/ctet-paper1/fundamentals,false,507,26.7,6,8.7,12.6,2,CTET|ZPD,0,0,false,41.2
@@ -682,11 +682,11 @@ databases,postgresql,intermediate,false,databases/postgresql/intermediate,/acade
 databases,postgresql,interview,false,databases/postgresql/interview,/academies/databases/postgresql/interview,false,157,10.5,1,44.3,3.8,5,VACUUM|JSONB|USING|RANK|AI,0,0,false,25.1
 databases,postgresql,overview,false,databases/postgresql/overview,/academies/databases/postgresql/overview,false,315,16.6,3,49.8,4.8,5,JSON|JSONB|ACID|TEXT|GIN,0,1,true,34
 databases,postgresql,prerequisites,false,databases/postgresql/prerequisites,/academies/databases/postgresql/prerequisites,false,300,15.8,3,43.6,7.3,1,JSONB,0,0,false,22.8
-databases,postgresql,projects,false,databases/postgresql/projects,/academies/databases/postgresql/projects,false,393,24.6,4,24.1,4.6,4,TEXT|SQL|README|HA,0,0,true,38.2
+databases,postgresql,projects,false,databases/postgresql/projects,/academies/databases/postgresql/projects,false,393,14,4,34.8,4.6,4,TEXT|SQL|README|HA,0,0,true,29.6
 databases,postgresql,roadmap,false,databases/postgresql/roadmap,/academies/databases/postgresql/roadmap,false,756,108,5,-49.8,6.3,5,JSONB|GIN|VACUUM|SQL|FULL,0,0,false,60
 databases,postgresql,troubleshooting,false,databases/postgresql/troubleshooting,/academies/databases/postgresql/troubleshooting,false,122,4.9,0,45.2,1.6,1,WAL,0,0,false,13
 databases,redis,advanced,false,databases/redis/advanced,/academies/databases/redis/advanced,false,11,3.7,0,-4.5,0,3,MGET|AOF|RDB,0,0,false,26
-databases,redis,certification,false,databases/redis/certification,/academies/databases/redis/certification,false,288,16.9,2,31.3,6.9,10,EX|TTL|INCR|RPUSH|HSET|ZADD|ZRANGE|NX|GET|LPOP,0,0,true,40.8
+databases,redis,certification,false,databases/redis/certification,/academies/databases/redis/certification,false,288,12.5,1,35.8,6.9,10,EX|TTL|INCR|RPUSH|HSET|ZADD|ZRANGE|NX|GET|LPOP,0,0,true,35.4
 databases,redis,cheatsheets,false,databases/redis/cheatsheets,/academies/databases/redis/cheatsheets,false,2,2,0,35.6,0,9,INFO|GET|TTL|NX|LPOP|SETS|ZADD|ZRANGE|CONFIG,0,0,false,30.9
 databases,redis,fundamentals,false,databases/redis/fundamentals,/academies/databases/redis/fundamentals,false,14,2.8,0,16.7,0,2,INCR|ARGV,0,0,false,20.7
 databases,redis,installation,false,databases/redis/installation,/academies/databases/redis/installation,false,46,4.2,0,55.5,2.2,3,EOF|PONG|TTL,0,0,false,14.9
@@ -726,7 +726,7 @@ devops,argo-rollouts,troubleshooting,false,devops/argo-rollouts/troubleshooting,
 (orphan — unreachable),argocd,advanced,true,devops/argocd/advanced,/academies/devops/argocd/advanced,false,633,24.3,10,31.6,4.6,2,API|PR,0,0,false,40.8
 (orphan — unreachable),argocd,cheatsheets,true,devops/argocd/cheatsheets,/academies/devops/argocd/cheatsheets,false,3,3,0,34.6,0,0,,0,0,false,13.1
 devops,argocd,faq,false,devops/argocd/faq,/academies/devops/argocd/faq,false,695,24,9,35.2,5,1,CI,0,0,false,33.6
-(orphan — unreachable),argocd,fundamentals,true,devops/argocd/fundamentals,/academies/devops/argocd/fundamentals,false,440,12.6,1,47,4.8,1,YAML,0,0,true,14.3
+(orphan — unreachable),argocd,fundamentals,true,devops/argocd/fundamentals,/academies/devops/argocd/fundamentals,false,443,12.3,1,47.3,4.7,1,YAML,0,0,true,14.2
 (orphan — unreachable),argocd,intermediate,true,devops/argocd/intermediate,/academies/devops/argocd/intermediate,false,542,23.6,8,34,5.9,0,,0,0,false,34.1
 (orphan — unreachable),argocd,interview,true,devops/argocd/interview,/academies/devops/argocd/interview,false,1164,23.3,15,41.1,3.5,4,UI|CI|CLI|SOPS,5,0,false,45.7
 devops,argocd,notes,false,devops/argocd/notes,/academies/devops/argocd/notes,false,39,4.3,0,22.4,7.7,3,CI|API|UI,0,0,false,21.5
@@ -977,7 +977,7 @@ devops,linux,installation,false,devops/linux/installation,/academies/devops/linu
 devops,linux,intermediate,false,devops/linux/intermediate,/academies/devops/linux/intermediate,false,772,30.9,14,30.7,4.4,7,OS|OOM|USE|WAIT|ERROR|BEFORE|SSH,0,0,false,57.9
 devops,linux,interview,false,devops/linux/interview,/academies/devops/linux/interview,false,387,17.6,4,57.6,3.1,4,UEFI|MBR|GPT|AM,1,0,false,29.7
 devops,linux,notes,false,devops/linux/notes,/academies/devops/linux/notes,false,91,6.1,0,12.9,2.2,8,CPU|RHEL|REAL|ANY|BOTH|OOM|AM|LFCS,0,0,false,33.4
-devops,linux,overview,false,devops/linux/overview,/academies/devops/linux/overview,false,1716,17,17,39.2,5.4,9,OS|USE|OOM|SSH|SUID|SSL|CLOSE|WAIT|RHEL,0,0,true,40.3
+devops,linux,overview,false,devops/linux/overview,/academies/devops/linux/overview,false,1721,17,17,39.2,5.3,9,OS|USE|OOM|SSH|SUID|SSL|CLOSE|WAIT|RHEL,0,0,true,40.3
 devops,linux,prerequisites,false,devops/linux/prerequisites,/academies/devops/linux/prerequisites,false,648,49.8,8,13.2,4.5,2,AWS|VM,1,0,false,53.2
 devops,linux,pyq,false,devops/linux/pyq,/academies/devops/linux/pyq,false,832,26.8,11,43.6,2.8,10,AWS|LFCS|ENTRY|SIGHUP|CLI|ERROR|CPU|EOF|FT|TZ,0,0,false,52.6
 devops,linux,real-world-scenarios,false,devops/linux/real-world-scenarios,/academies/devops/linux/real-world-scenarios,false,1037,43.2,19,20.9,6.1,2,CPU|OS,3,0,false,55.1
@@ -1956,13 +1956,13 @@ healthcare,healthcare-admin,overview,false,healthcare/healthcare-admin/overview,
 healthcare,healthcare-admin,projects,false,healthcare/healthcare-admin/projects,/academies/healthcare/healthcare-admin/projects,false,524,43.7,5,-3.8,10.9,2,AR|RCM,0,0,false,49
 healthcare,healthcare-admin,roadmap,false,healthcare/healthcare-admin/roadmap,/academies/healthcare/healthcare-admin/roadmap,false,516,103.2,5,-68.1,10.5,3,RCM|AR|AAPC,0,0,false,56
 healthcare,home-health-coding,advanced,false,healthcare/home-health-coding/advanced,/academies/healthcare/home-health-coding/advanced,false,328,20.5,6,17.9,8.8,7,HTN|HF|PDGM|LUPA|CKD|VAC|ESRD,0,0,true,52.9
-healthcare,home-health-coding,certification,false,healthcare/home-health-coding/certification,/academies/healthcare/home-health-coding/certification,false,789,17.2,5,38.5,6.5,10,HCS|BCHH|CKD|COS|ICD|CM|MMTA|PDGM|OT|CMS,0,1,true,40.2
+healthcare,home-health-coding,certification,false,healthcare/home-health-coding/certification,/academies/healthcare/home-health-coding/certification,false,789,12.5,7,43.2,6.5,10,HCS|BCHH|CKD|COS|ICD|CM|MMTA|PDGM|OT|CMS,0,1,true,39.4
 healthcare,home-health-coding,cheatsheets,false,healthcare/home-health-coding/cheatsheets,/academies/healthcare/home-health-coding/cheatsheets,false,76,9.5,0,13.5,14.5,5,HTN|PDGM|HF|CKD|ESRD,0,0,true,27.3
 healthcare,home-health-coding,fundamentals,false,healthcare/home-health-coding/fundamentals,/academies/healthcare/home-health-coding/fundamentals,false,286,17.9,3,44.9,4.5,1,CMS,0,0,false,24.3
 healthcare,home-health-coding,intermediate,false,healthcare/home-health-coding/intermediate,/academies/healthcare/home-health-coding/intermediate,false,52,13,1,40.7,7.7,3,OASIS|ICD|FOR,0,0,false,32.9
 healthcare,home-health-coding,interview,false,healthcare/home-health-coding/interview,/academies/healthcare/home-health-coding/interview,false,902,11.1,2,43.6,7.4,10,CKD|OASIS|DM|HTN|CHF|NOS|VAC|NEC|BCHHC|HH,0,2,false,44
 healthcare,home-health-coding,labs,false,healthcare/home-health-coding/labs,/academies/healthcare/home-health-coding/labs,false,516,19.8,2,25.7,11.4,5,COPD|PT|CKD|UTI|CVA,2,0,true,38
-healthcare,home-health-coding,overview,false,healthcare/home-health-coding/overview,/academies/healthcare/home-health-coding/overview,false,644,17.9,6,36.3,3.4,9,MMTA|COPD|PPS|ADL|CMS|SOC|ROC|REC|DC,0,1,true,42.8
+healthcare,home-health-coding,overview,false,healthcare/home-health-coding/overview,/academies/healthcare/home-health-coding/overview,false,656,13.7,5,41.2,3.4,9,MMTA|COPD|PPS|ADL|CMS|SOC|ROC|REC|DC,0,1,true,38.1
 healthcare,home-health-coding,projects,false,healthcare/home-health-coding/projects,/academies/healthcare/home-health-coding/projects,false,565,43.5,5,8.2,6.9,6,PDGM|OASIS|ICD|CM|CMS|HIPPS,0,0,false,53.4
 healthcare,home-health-coding,roadmap,false,healthcare/home-health-coding/roadmap,/academies/healthcare/home-health-coding/roadmap,false,587,117.4,5,-71.6,5.6,3,PDGM|ICD|CM,0,0,false,56
 healthcare,icd-10-cm,advanced,false,healthcare/icd-10-cm/advanced,/academies/healthcare/icd-10-cm/advanced,false,48,12,1,32.5,4.2,4,HIV|ICD|CM|AAPC,0,0,false,36.5
@@ -2040,7 +2040,7 @@ devops,datadog,cheatsheets,false,infrastructure/datadog/cheatsheets,/academies/d
 (orphan — unreachable),datadog,interview,true,infrastructure/datadog/interview,/academies/infrastructure/datadog/interview,false,325,10.2,1,25,6.5,4,CPU|DD|SLO|JSON,0,0,false,24.9
 (orphan — unreachable),datadog,overview,true,infrastructure/datadog/overview,/academies/infrastructure/datadog/overview,false,243,10.1,0,36.1,6.2,3,API|ID|DD,0,1,true,21
 devops,docker,advanced,false,infrastructure/docker/advanced,/academies/devops/docker/advanced,false,347,19.3,5,41.2,4.6,1,DNS,0,0,true,30.4
-devops,docker,certification,false,infrastructure/docker/certification,/academies/devops/docker/certification,false,280,11.7,0,49.7,4.3,6,CKAD|CKA|COPY|RUN|EXPOSE|CMD,0,0,true,22.1
+devops,docker,certification,false,infrastructure/docker/certification,/academies/devops/docker/certification,false,283,11.3,0,50.1,4.2,6,CKAD|CKA|COPY|RUN|EXPOSE|CMD,0,0,true,22
 (orphan — unreachable),docker,cheatsheets,true,infrastructure/docker/cheatsheets,/academies/infrastructure/docker/cheatsheets,false,24,3,0,6.4,0,4,COPY|RUN|CMD|EXPOSE,0,0,false,26.7
 (orphan — unreachable),docker,fundamentals,true,infrastructure/docker/fundamentals,/academies/infrastructure/docker/fundamentals,false,11,1.8,0,-18.1,0,2,COPY|CMD,0,0,false,24
 devops,docker,installation,false,infrastructure/docker/installation,/academies/devops/docker/installation,false,181,11.3,2,39.2,6.1,2,USER|EOF,0,0,false,23.7
@@ -2173,7 +2173,7 @@ devops,nginx,roadmap,false,infrastructure/nginx/roadmap,/academies/devops/nginx/
 (orphan — unreachable),postgresql,interview,true,infrastructure/postgresql/interview,/academies/infrastructure/postgresql/interview,false,157,10.5,1,44.3,3.8,5,VACUUM|JSONB|USING|RANK|AI,0,0,false,25.1
 (orphan — unreachable),postgresql,overview,true,infrastructure/postgresql/overview,/academies/infrastructure/postgresql/overview,false,402,12.6,1,49.1,5,9,JSONB|TEXT|FULL|ACID|SQL|USING|NEW|ARRAY|OS,0,1,false,32.9
 devops,prometheus,advanced,false,infrastructure/prometheus/advanced,/academies/devops/prometheus/advanced,false,10,2.5,0,-58,0,1,API,0,0,false,22
-devops,prometheus,certification,false,infrastructure/prometheus/certification,/academies/devops/prometheus/certification,false,236,11.2,0,44.5,3,5,PCA|CKA|CKAD|RPS|CPU,0,0,true,21.1
+devops,prometheus,certification,false,infrastructure/prometheus/certification,/academies/devops/prometheus/certification,false,239,10.9,0,45,2.9,5,PCA|CKA|CKAD|RPS|CPU,0,0,true,21
 devops,prometheus,cheatsheets,false,infrastructure/prometheus/cheatsheets,/academies/devops/prometheus/cheatsheets,false,9,2.3,0,-2.2,11.1,0,,0,0,false,20
 devops,prometheus,fundamentals,false,infrastructure/prometheus/fundamentals,/academies/devops/prometheus/fundamentals,false,199,15.3,2,51,1.5,2,HTTP|GET,0,0,false,23
 devops,prometheus,installation,false,infrastructure/prometheus/installation,/academies/devops/prometheus/installation,false,88,7.3,0,51.3,2.3,2,EOF|API,0,0,false,13.7
@@ -2816,7 +2816,7 @@ web-dev,nodejs,installation,false,web-dev/nodejs/installation,/academies/web-dev
 web-dev,nodejs,intermediate,false,web-dev/nodejs/intermediate,/academies/web-dev/nodejs/intermediate,false,648,23.1,6,44.4,2.8,3,HTTP|CI|PORT,0,0,true,30
 web-dev,nodejs,interview,false,web-dev/nodejs/interview,/academies/web-dev/nodejs/interview,false,1380,30.7,18,39.9,4.1,4,CPU|ES|JS|JSON,6,0,false,50
 web-dev,nodejs,notes,false,web-dev/nodejs/notes,/academies/web-dev/nodejs/notes,false,582,20.8,8,42.8,4.6,2,JS|CPU,0,0,false,32.6
-web-dev,nodejs,overview,false,web-dev/nodejs/overview,/academies/web-dev/nodejs/overview,false,2264,22.2,33,45.7,3.9,8,CPU|DOM|OS|ES|HTTP|DNS|API|JSON,4,2,true,52.2
+web-dev,nodejs,overview,false,web-dev/nodejs/overview,/academies/web-dev/nodejs/overview,false,2267,22,33,45.9,3.9,8,CPU|DOM|OS|ES|HTTP|DNS|API|JSON,4,2,true,52
 web-dev,nodejs,prerequisites,false,web-dev/nodejs/prerequisites,/academies/web-dev/nodejs/prerequisites,false,334,15.9,3,50.9,6,0,,0,0,false,18.4
 web-dev,nodejs,projects,false,web-dev/nodejs/projects,/academies/web-dev/nodejs/projects,false,293,16.3,2,48.8,4.8,6,JSON|POST|REST|PUT|HTTP|GET,0,0,false,28.9
 web-dev,nodejs,pyq,false,web-dev/nodejs/pyq,/academies/web-dev/nodejs/pyq,false,1179,23.6,13,45.3,3.8,4,CPU|JS|HTTP|API,0,0,false,34.5
@@ -2864,7 +2864,7 @@ web-dev,typescript,installation,false,web-dev/typescript/installation,/academies
 web-dev,typescript,intermediate,false,web-dev/typescript/intermediate,/academies/web-dev/typescript/intermediate,false,328,21.9,6,35.6,3.4,0,,0,0,true,36.9
 web-dev,typescript,interview,false,web-dev/typescript/interview,/academies/web-dev/typescript/interview,false,980,27.2,12,42,4.8,1,API,0,0,false,33.6
 web-dev,typescript,notes,false,web-dev/typescript/notes,/academies/web-dev/typescript/notes,false,480,26.7,5,20.8,7.9,1,JS,0,0,false,34.5
-web-dev,typescript,overview,false,web-dev/typescript/overview,/academies/web-dev/typescript/overview,false,1988,21.4,24,43.6,4.4,1,API,1,1,true,31.3
+web-dev,typescript,overview,false,web-dev/typescript/overview,/academies/web-dev/typescript/overview,false,1991,21.2,24,43.8,4.4,1,API,1,1,true,31.1
 web-dev,typescript,prerequisites,false,web-dev/typescript/prerequisites,/academies/web-dev/typescript/prerequisites,false,319,18.8,5,37.7,5.3,0,,0,0,false,30.1
 web-dev,typescript,projects,false,web-dev/typescript/projects,/academies/web-dev/typescript/projects,false,223,17.2,2,35,7.2,0,,0,0,false,22.2
 web-dev,typescript,pyq,false,web-dev/typescript/pyq,/academies/web-dev/typescript/pyq,false,1137,29.9,17,28.2,4.8,1,API,0,0,false,43.2

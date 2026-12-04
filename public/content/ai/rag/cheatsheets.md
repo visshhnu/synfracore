@@ -1,5 +1,7 @@
 # RAG Systems — Cheatsheet
 
+A single-page reference: a minimal working pipeline, then quick-lookup tables for chunking, embeddings, retrieval, and evaluation. See Fundamentals and Intermediate for the full explanations behind each line here.
+
 ```python
 # ── MINIMAL RAG SETUP ─────────────────────────────────────
 # pip install chromadb sentence-transformers anthropic

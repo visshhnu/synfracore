@@ -360,6 +360,32 @@ results = evaluate(eval_data, metrics=[
 print(results)
 ```
 
+## RAG vs. Fine-Tuning: When Each One Actually Fits
+
+**One-line idea:** RAG changes what the model KNOWS at the moment of answering; fine-tuning changes how the model BEHAVES, permanently.
+
+**Everyday comparison:** Giving an employee a reference binder to consult (RAG) is different from sending them to a training course that changes their habits going forward (fine-tuning). Need them to know this quarter's numbers? Hand them the binder — update it any time. Need them to always respond in a specific tone or format? That's training, not a binder.
+
+:::simple
+**One-line idea:** Pick RAG for facts that change; pick fine-tuning for behavior that should stay consistent.
+
+| Need | Reach for |
+|---|---|
+| Answer questions using documents that update often | RAG |
+| Cite sources for every claim | RAG |
+| Always respond in a specific JSON format or house style | Fine-tuning |
+| Teach domain-specific reasoning patterns the base model doesn't have | Fine-tuning |
+| Both — current facts AND a consistent response style | Both together: a fine-tuned model that also uses RAG |
+
+**Try it in 2 minutes:** A support team wants their bot to (a) always reply in a specific three-part format, and (b) know about products launched last week. Does this need RAG, fine-tuning, or both?
+
+**Answer:** Both — fine-tuning (or careful prompting) locks in the three-part format consistently, while RAG keeps the product knowledge current without needing to retrain every time a product launches.
+
+**Common mistake + fix:** Reaching for fine-tuning to "teach" a model new facts. Fix: fine-tuning is a poor tool for fact injection — it's slow, expensive to update, and the model can still get facts wrong even after training on them. RAG is almost always the better tool for that specific job.
+
+**Memory line:** RAG = what the model knows right now. Fine-tuning = how the model always behaves.
+:::
+
 ## Interview Questions
 
 **What is the difference between RAG and fine-tuning?**
