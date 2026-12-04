@@ -137,7 +137,7 @@ When answering:
 
 ### Structured Output Prompting
 
-```python
+````python
 PROMPT = """
 Analyze this Kubernetes deployment manifest and return a JSON object.
 
@@ -160,7 +160,7 @@ Return ONLY valid JSON with this exact structure (no other text):
   "summary": "one sentence summary"
 }}
 """
-```
+````
 
 ### Negative Prompting — What NOT to Do
 
@@ -178,6 +178,8 @@ Rules:
 ### Self-Consistency
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # For high-stakes decisions, ask the model multiple times
 # and take the majority answer
 
@@ -189,7 +191,7 @@ def reliable_answer(question: str, n: int = 5) -> str:
 
     for _ in range(n):
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=MODEL,
             max_tokens=100,
             messages=[{
                 "role": "user",
@@ -225,7 +227,7 @@ Question: The payment service is down. Debug and find the root cause.
 
 ## Prompt Templates for DevOps
 
-```python
+````python
 # Code Review
 CODE_REVIEW = """
 Review this {language} code for a production {context} system.
@@ -278,7 +280,7 @@ Evaluate against:
 
 Rate each 1-10 with specific justification.
 """
-```
+````
 
 ## System Prompts for Production Apps
 
@@ -324,6 +326,8 @@ When writing code:
 ## Measuring Prompt Quality
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Evaluate prompts systematically
 test_cases = [
     {
@@ -334,7 +338,7 @@ test_cases = [
     }
 ]
 
-def evaluate_prompt(prompt_template, test_cases, model="claude-sonnet-4-20250514"):
+def evaluate_prompt(prompt_template, test_cases, model=MODEL):
     client = anthropic.Anthropic()
     scores = []
 

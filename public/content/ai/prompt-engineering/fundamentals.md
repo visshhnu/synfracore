@@ -15,12 +15,14 @@ It will hallucinate if it doesn't know the answer.
 ## Zero-Shot vs Few-Shot
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 import anthropic
 client = anthropic.Anthropic()
 
 # Zero-shot — just describe the task
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
+    model=MODEL,
     max_tokens=1000,
     messages=[{
         "role": "user",
@@ -31,7 +33,7 @@ response = client.messages.create(
 
 # Few-shot — provide examples (much more reliable)
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
+    model=MODEL,
     max_tokens=100,
     messages=[{
         "role": "user",
@@ -49,9 +51,11 @@ Review: "The product arrived on time but the quality was poor." →"""
 ## System Prompts
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # System prompt sets the context, persona, and constraints
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
+    model=MODEL,
     max_tokens=2048,
     system="""You are a senior DevOps engineer with 10 years of experience.
     
@@ -75,9 +79,11 @@ When giving code, always include:
 ## Structured Output
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Request JSON output explicitly
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
+    model=MODEL,
     max_tokens=1000,
     system="You are a data extraction assistant. Always respond with valid JSON only. No explanation.",
     messages=[{
@@ -101,11 +107,13 @@ data = json.loads(response.content[0].text)
 ## Chain of Thought (CoT)
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Tell the model to reason step-by-step before answering
 # Dramatically improves accuracy on complex problems
 
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
+    model=MODEL,
     max_tokens=2000,
     messages=[{
         "role": "user",
@@ -130,6 +138,8 @@ Will this deployment succeed? Think through this step by step."""
 ## ReAct Pattern (Reasoning + Acting)
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Give the model tools and let it decide when to use them
 tools = [
     {
@@ -157,7 +167,7 @@ tools = [
 ]
 
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
+    model=MODEL,
     max_tokens=4096,
     tools=tools,
     messages=[{
@@ -172,7 +182,7 @@ response = client.messages.create(
 
 ## Prompt Templates
 
-```python
+````python
 from string import Template
 
 # Reusable prompt templates
@@ -194,5 +204,5 @@ prompt = CODE_REVIEW_TEMPLATE.substitute(
 )
 
 # For production: use proper templating with validation
-# Libraries: jinja2, langchain.prompts, promptflow
-```
+# Libraries: jinja2, langchain-core prompt templates, promptflow
+````

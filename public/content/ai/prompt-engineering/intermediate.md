@@ -72,6 +72,8 @@ Show your thinking for each step before writing code."""
 ## Constitutional AI (Self-Critique)
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Self-critique loop — model reviews and improves its own output
 
 def generate_with_critique(task: str, iterations: int = 2) -> str:
@@ -80,7 +82,7 @@ def generate_with_critique(task: str, iterations: int = 2) -> str:
     for i in range(iterations):
         # Generate response
         response = client.messages.create(
-            model="claude-sonnet-4-6", max_tokens=2000,
+            model=MODEL, max_tokens=2000,
             messages=messages
         )
         output = response.content[0].text
