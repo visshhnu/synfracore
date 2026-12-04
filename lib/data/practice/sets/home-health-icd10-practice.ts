@@ -15,7 +15,8 @@ export const homeHealthIcd10Practice: PracticeSet = {
   lastVerified: "2026-12-03",
   sources: [
     { label: "CMS ICD-10-CM Official Guidelines for Coding and Reporting", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes" },
-    { label: "ICD-10-CM Guidelines I.A.15 — 'with' convention (presumed causal relationship, e.g. hypertension)", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes" },
+    { label: "ICD-10-CM Guidelines I.A.12.a — Excludes1, exception when the two conditions are unrelated", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes" },
+    { label: "ICD-10-CM Guidelines I.A.15 — 'with' convention (presumed causal relationship, e.g. diabetes with CKD)", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes" },
     { label: "ICD-10-CM Guidelines I.C.9.a — hypertension with heart disease and/or chronic kidney disease", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes" },
     { label: "This platform's own FY2027 billable-code dataset", url: "https://www.cms.gov/files/document/fy-2027-icd-10-cm-code-tables-and-index.zip" },
   ],
@@ -47,7 +48,7 @@ export const homeHealthIcd10Practice: PracticeSet = {
         "Pick whichever the clinician mentions first in the note",
       ],
       correct: 2,
-      explanation: "Excludes1 marks two conditions that normally can't exist together, so both codes together is normally wrong on one claim. The one real exception is when the official guidelines confirm the two conditions are actually unrelated to each other.",
+      explanation: "Excludes1 marks two conditions that normally can't exist together, so both codes together is normally wrong on one claim. The one real exception is when the two conditions are unrelated to each other (Guideline I.A.12.a).",
     },
     {
       id: "hh-icd10-04",
@@ -203,13 +204,13 @@ export const homeHealthIcd10Practice: PracticeSet = {
       domain: "ICD-10-CM Guidelines",
       question: "A coder is unsure whether two conditions on a chart are related or coincidental. What's the safest next step per the guidelines?",
       options: [
-        "Check whether ICD-10-CM's own guidelines already presume the link — like the 'with' convention (I.A.15) for hypertension — before assuming explicit documentation is required",
+        "Check whether ICD-10-CM's own guidelines already presume the link first — the 'with' convention (I.A.15) for diabetes and CKD, or the hypertension presumption (I.C.9.a)",
         "Always assume they're related and combine them",
         "Always assume they're unrelated and code separately",
         "Ask the patient directly",
       ],
       correct: 0,
-      explanation: "Guideline I.A.15's 'with' convention presumes a causal link for certain pairs, like hypertension and CKD, by default. The coder doesn't need to find the word 'related' in the chart. Query the provider only when nothing presumes a link AND the chart itself is unclear.",
+      explanation: "Guideline I.A.15's 'with' convention presumes a link for pairs like diabetes and CKD by default; I.C.9.a does the same for hypertension with heart/kidney disease. The coder doesn't need 'related' in the chart. Query the provider only when nothing presumes a link and the chart is unclear.",
     },
     {
       id: "hh-icd10-18",
@@ -222,7 +223,7 @@ export const homeHealthIcd10Practice: PracticeSet = {
         "Primary diagnosis is always the first condition listed in the patient's history",
       ],
       correct: 1,
-      explanation: "Home health primary diagnosis selection tracks what's actually driving THIS episode's skilled service — here, the ulcer. Since it's documented as non-diabetic, it's a plain venous ulcer code (L97.-), not a diabetic-ulcer combination code. The stable diabetes doesn't outrank it either way.",
+      explanation: "Home health primary diagnosis selection tracks what's actually driving THIS episode's skilled service — here, the ulcer. Since it's documented as non-diabetic, it's coded as I87.2 (venous insufficiency) plus L97.- for site and severity. Category I83 applies instead if varicose veins are specifically documented. Either way, it isn't a diabetic-ulcer combination code, and the stable diabetes doesn't outrank it.",
     },
     {
       id: "hh-icd10-19",
