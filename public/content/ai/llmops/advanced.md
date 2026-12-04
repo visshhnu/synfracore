@@ -2,6 +2,8 @@
 
 ## Guardrails and Safety
 
+**One-line idea:** Guardrails are checks that run around a model call, independent of what the model itself decided to do — on the way in (should this request even reach the model) and on the way out (is this response safe to show) — see `ai/llm-engineering`'s Intermediate page for the fuller treatment of this pattern.
+
 ```python
 import os
 MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
@@ -73,6 +75,67 @@ def safe_complete(user_input: str, system: str = "") -> str:
     
     return output
 ```
+
+**Common mistake + fix:** Relying on the system prompt alone to prevent prompt injection and policy violations. Fix: a system-prompt instruction is a request a model can still get talked out of; the code-level check above (and in `check_input`/`check_output`) is what actually enforces the boundary regardless of what the model decides.
+
+## Rollout Strategies: Shadow and Canary
+
+**One-line idea:** Rolling out a new prompt/model version to 100% of traffic at once means any undetected problem affects every user simultaneously; a staged rollout limits that exposure on purpose.
+
+:::simple
+**One-line idea:** Shadow and canary deployments both reduce risk, but at different stages and in different ways — knowing which one fits the situation matters.
+
+| Strategy | How it works | Catches |
+|---|---|---|
+| Shadow deployment | The new version runs on real traffic in parallel, but its output is never shown to users — only logged and compared against the live version | Behavioral differences, before any real user is exposed |
+| Canary deployment | The new version is shown to a small, real percentage of traffic | Real user-facing problems, on a small enough slice that a bad outcome affects few people before it's caught |
+
+**Try it in 2 minutes:** A new prompt version passed the golden set and looks safe, but the team wants real-world confidence before any user sees it. Which strategy fits first?
+
+**Answer:** Shadow deployment — running it on real traffic without showing the output to anyone lets you compare it against the live version's actual behavior with zero user-facing risk, before even a canary percentage sees it.
+
+**Common mistake + fix:** Jumping straight to 100% rollout once the golden set passes. Fix: shadow first (compare against live behavior, no exposure), then canary a small percentage (real exposure, small blast radius), then expand gradually — each stage catches something the previous one couldn't.
+
+**Memory line:** Shadow = real traffic, no exposure. Canary = real traffic, small exposure. Full rollout only after both have looked clean.
+:::
+
+## Incident Runbook for an LLM Feature
+
+**One-line idea:** An incident runbook for an LLM feature needs the same structure as any other production incident runbook — detect, triage, mitigate, resolve, review — with a few LLM-specific checks folded into each step.
+
+```python
+def triage_llm_incident(symptoms: dict) -> dict:
+    """symptoms = {"error_rate": float, "latency_p95_ms": float,
+                    "cost_spike": bool, "quality_complaints": int}"""
+    likely_causes = []
+    if symptoms["error_rate"] > 0.05:
+        likely_causes.append("provider outage or rate limiting — check provider status page")
+    if symptoms["latency_p95_ms"] > 5000:
+        likely_causes.append("provider-side slowdown or a retrieval/tool step stuck — check per-span traces")
+    if symptoms["cost_spike"]:
+        likely_causes.append("a retry loop without a cap, or a routing bug sending simple tasks to an expensive model")
+    if symptoms["quality_complaints"] > 10:
+        likely_causes.append("provider-side model update, or a stale/corrupted retrieval index — re-run the golden set")
+    return {"likely_causes": likely_causes, "immediate_mitigation": "roll back to the last known-good prompt/model version while investigating"}
+```
+
+The immediate mitigation is almost always the same regardless of root cause: roll back to the last known-good version (which prompt versioning, see Fundamentals, makes possible) while the actual cause gets investigated — don't try to diagnose and fix forward during an active incident if a rollback is available.
+
+**Try it in 2 minutes:** Cost has spiked 4x in the last hour with no deploy on your end, and quality complaints haven't increased. Using the runbook above, what's the likely cause, and what's the immediate step?
+
+**Answer:** A retry loop without a cap, or a routing bug sending simple requests to an expensive model, is the likely cause when cost spikes without a corresponding quality or error-rate change — that pattern specifically points at something consuming more tokens per request, not a correctness problem. The immediate step is still the same: roll back the most recent change (even an infrastructure or routing change, not just a prompt) while investigating, since diagnosing live while the spend keeps climbing is strictly worse than stopping the bleeding first.
+
+A full write-up after the incident — what happened, what the actual root cause was, what monitoring would have caught it sooner — is what turns one incident into a permanent improvement (an added alert threshold, a new eval case, a rate limit that didn't exist before) rather than just a story everyone remembers until it happens again.
+
+**Memory line:** Mitigate first (roll back), diagnose second, and write it down — an incident without a review is a lesson the system never actually learns.
+
+## Putting It Together: An Operational Maturity Checklist
+
+A production LLM feature's operational maturity shows up across several independent dimensions, and missing any one of them leaves a real, specific gap: prompt versioning (Fundamentals) means a regression can be rolled back instantly instead of requiring someone to remember what the old prompt said; cost tracking broken down by user and feature (Fundamentals) means a spend spike points at its actual source instead of just the total; tracing with per-span metrics (Fundamentals, Intermediate) means a slow or wrong response can be traced to the specific step that caused it; eval-gated deployment (Intermediate) means a regression gets caught before it reaches any real user; ongoing drift monitoring (Intermediate) means a silent provider-side change or a slowly degrading retrieval index gets caught even when nothing on your end changed; data privacy and retention (Fundamentals, Intermediate) means trace logs don't quietly become a compliance liability; staged rollout via shadow and canary (above) means a bad change affects the smallest possible number of users before being caught; and a clear incident runbook (above) means the team already knows the mitigation step instead of improvising one under pressure.
+
+**Common mistake + fix:** Treating any single one of these as sufficient on its own — a team with excellent cost tracking but no eval gate, or excellent tracing but no rollback plan, still has a real gap a specific kind of incident will eventually find. Fix: audit against all of them together, the same way a security review checks multiple independent controls rather than declaring one strong control "enough."
+
+**Memory line:** Operational maturity for an LLM feature isn't one strong practice — it's several independent ones, each closing a gap the others don't.
 
 ## LLMOps Cheatsheet + Interview
 

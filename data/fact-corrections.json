@@ -2959,5 +2959,68 @@
     "context": "| OpenAI Batch API | 50% on large workloads |",
     "source": "https://platform.openai.com/docs/pricing",
     "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"50%\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llmops/projects.md",
+    "old": "`llmops-chatbot`",
+    "context": "`llmops-chatbot`",
+    "source": "public/content/ai/llmops/projects.md (Phase-C2 Part 2 rewrite)",
+    "note": "Phase-C2 Part 2: replaced the generic templated 3-project list (shared boilerplate with other technologies before their own rewrites) with LLMOps-specific projects: eval-gated prompt registry, traced RAG cost/latency dashboard, and a staged-rollout/incident-runbook pipeline."
+  },
+  {
+    "file": "public/content/ai/llmops/projects.md",
+    "old": "`llmops-document-qa`",
+    "context": "`llmops-document-qa`",
+    "source": "public/content/ai/llmops/projects.md (Phase-C2 Part 2 rewrite)",
+    "note": "Phase-C2 Part 2: replaced the generic templated 3-project list (shared boilerplate with other technologies before their own rewrites) with LLMOps-specific projects: eval-gated prompt registry, traced RAG cost/latency dashboard, and a staged-rollout/incident-runbook pipeline."
+  },
+  {
+    "file": "public/content/ai/llmops/projects.md",
+    "old": "`llmops-autonomous-agent`",
+    "context": "`llmops-autonomous-agent`",
+    "source": "public/content/ai/llmops/projects.md (Phase-C2 Part 2 rewrite)",
+    "note": "Phase-C2 Part 2: replaced the generic templated 3-project list (shared boilerplate with other technologies before their own rewrites) with LLMOps-specific projects: eval-gated prompt registry, traced RAG cost/latency dashboard, and a staged-rollout/incident-runbook pipeline."
+  },
+  {
+    "file": "public/content/ai/llmops/projects.md",
+    "old": "5",
+    "context": "5. Build a simple web interface with Streamlit or Gradio",
+    "source": "public/content/ai/llmops/projects.md (Phase-C2 Part 2 rewrite)",
+    "note": "Phase-C2 Part 2: replaced the generic templated 3-project list (shared boilerplate with other technologies before their own rewrites) with LLMOps-specific projects: eval-gated prompt registry, traced RAG cost/latency dashboard, and a staged-rollout/incident-runbook pipeline."
+  },
+  {
+    "file": "public/content/ai/llmops/projects.md",
+    "old": "6",
+    "context": "6. Deploy to cloud and share the link",
+    "source": "public/content/ai/llmops/projects.md (Phase-C2 Part 2 rewrite)",
+    "note": "Phase-C2 Part 2: replaced the generic templated 3-project list (shared boilerplate with other technologies before their own rewrites) with LLMOps-specific projects: eval-gated prompt registry, traced RAG cost/latency dashboard, and a staged-rollout/incident-runbook pipeline."
+  },
+  {
+    "file": "public/content/ai/llmops/projects.md",
+    "old": "7",
+    "context": "7. Write a detailed blog post about your approach",
+    "source": "public/content/ai/llmops/projects.md (Phase-C2 Part 2 rewrite)",
+    "note": "Phase-C2 Part 2: replaced the generic templated 3-project list (shared boilerplate with other technologies before their own rewrites) with LLMOps-specific projects: eval-gated prompt registry, traced RAG cost/latency dashboard, and a staged-rollout/incident-runbook pipeline."
+  },
+  {
+    "file": "public/content/ai/llmops/projects.md",
+    "old": "10",
+    "context": "**Iterate publicly.** Make commits regularly. Employers look at commit history. 10 commits over a week shows real work; 1 commit with everything shows you copied it.",
+    "source": "public/content/ai/llmops/projects.md (Phase-C2 Part 2 rewrite)",
+    "note": "Phase-C2 Part 2: replaced the generic templated 3-project list (shared boilerplate with other technologies before their own rewrites) with LLMOps-specific projects: eval-gated prompt registry, traced RAG cost/latency dashboard, and a staged-rollout/incident-runbook pipeline."
+  },
+  {
+    "file": "public/content/ai/llmops/interview.md",
+    "old": "```bash\n# vLLM — open-source models, production grade\npython -m vllm.entrypoints.openai.api_server \\\n  --model meta-llama/Meta-Llama-3-8B-Instruct \\\n  --tensor-parallel-size 2\n# PagedAttention: 2-4x throughput vs naive serving\n\n# Managed: OpenAI API, Anthropic, AWS Bedrock, Azure OpenAI\n# Local dev: Ollama (quantised models on CPU)\n```",
+    "context": "```bash\n# vLLM — open-source models, production grade\npython -m vllm.entrypoints.openai.api_server \\\n  --model meta-llama/Meta-Llama-3-8B-Instruct \\\n  --tensor-parallel-size 2\n# PagedAttention: 2-4x throughput vs naive serving\n\n# Managed: OpenAI API, Anthropic, AWS Bedrock, Azure OpenAI\n# Local dev: Ollama (quantised models on CPU)\n```",
+    "source": "https://docs.vllm.ai/",
+    "note": "Phase-C2 Part 2: removed the \"2-4x throughput\" benchmark claim per this phase's no-benchmark-numbers rule, pointing to vLLM's own current benchmarks instead. Self-context: whole fenced block (old)."
+  },
+  {
+    "file": "public/content/ai/llmops/interview.md",
+    "new": "```bash\n# vLLM — open-source models, production grade\npython -m vllm.entrypoints.openai.api_server \\\n  --model meta-llama/Meta-Llama-3-8B-Instruct \\\n  --tensor-parallel-size 2\n# PagedAttention improves throughput over naive serving — check vLLM's\n# current benchmarks for actual numbers, since they shift across releases\n\n# Managed: OpenAI API, Anthropic, AWS Bedrock, Azure OpenAI\n# Local dev: Ollama (quantised models on CPU)\n```",
+    "context": "```bash\n# vLLM — open-source models, production grade\npython -m vllm.entrypoints.openai.api_server \\\n  --model meta-llama/Meta-Llama-3-8B-Instruct \\\n  --tensor-parallel-size 2\n# PagedAttention improves throughput over naive serving — check vLLM's\n# current benchmarks for actual numbers, since they shift across releases\n\n# Managed: OpenAI API, Anthropic, AWS Bedrock, Azure OpenAI\n# Local dev: Ollama (quantised models on CPU)\n```",
+    "source": "https://docs.vllm.ai/",
+    "note": "Phase-C2 Part 2: the corrected block. Self-context: whole fenced block (new)."
   }
 ]

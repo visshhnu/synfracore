@@ -1,5 +1,7 @@
 # LLMOps — Cheatsheet
 
+A single-page reference covering cost tracking, tracing setup, retry/fallback, caching, LLM-as-judge, and the key metrics to monitor. See Fundamentals, Intermediate, and Advanced for the full reasoning behind each line here.
+
 ```python
 import os
 MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
@@ -16,8 +18,8 @@ def estimate_cost(input_tokens: int, output_tokens: int, model: str = MODEL) -> 
     return (input_tokens * p["in"] + output_tokens * p["out"]) / 1_000_000
 
 # ── LANGSMITH SETUP ───────────────────────────────────────
-import os
-os.environ["LANGCHAIN_API_KEY"] = "your-key"
+# Set LANGCHAIN_API_KEY/LANGCHAIN_PROJECT in the environment (never
+# hard-code a key) — tracing reads them automatically.
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
 os.environ["LANGCHAIN_PROJECT"] = "production"
 # All LangChain calls auto-traced in LangSmith dashboard
@@ -52,7 +54,7 @@ class ResponseCache:
 
 # ── EVALUATION TEMPLATE ───────────────────────────────────
 def llm_as_judge(question: str, answer: str, rubric: str = "accuracy,helpfulness,conciseness") -> dict:
-    """Use GPT-4o-mini to score another model's output."""
+    """Use a smaller/cheaper model to score another model's output."""
     from openai import OpenAI
     r = OpenAI().chat.completions.create(
         model=OPENAI_MODEL,

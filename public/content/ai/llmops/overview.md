@@ -91,6 +91,8 @@ EXPERIMENT TRACK:  MLflow, Weights & Biases, CometML
 DEPLOYMENT:        FastAPI + Docker + Kubernetes (or Cloud Run, Lambda)
 ```
 
+**Practice:** [25 free Evals & LLMOps questions →](/practice/ai-evals-llmops-practice)
+
 ## Study Resources
 - **LLMOps course** (Deeplearning.ai) — free short courses on LLMOps
 - **LangSmith documentation** — tracing and evaluation for LangChain apps

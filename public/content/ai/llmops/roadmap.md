@@ -1,5 +1,7 @@
 # LLMOps — Learning Roadmap
 
+LLMOps shows up in postings alongside AI Evals and LLM Engineering as of December 2026 — the strongest signal is a project that demonstrates an actual eval-gated deployment pipeline or incident runbook, not just a working chatbot.
+
 ## Estimated Time to Job-Ready
 **6-10 weeks** of consistent learning (2-3 hours/day)
 
