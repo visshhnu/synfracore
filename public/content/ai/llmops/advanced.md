@@ -3,6 +3,8 @@
 ## Guardrails and Safety
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # Input/output validation for production LLM apps
 import re
 from anthropic import Anthropic
@@ -58,7 +60,7 @@ def safe_complete(user_input: str, system: str = "") -> str:
         return f"I can't process that request: {reason}"
     
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=MODEL,
         max_tokens=1024,
         system=system,
         messages=[{"role": "user", "content": user_input}]

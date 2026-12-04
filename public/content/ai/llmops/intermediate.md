@@ -3,10 +3,11 @@
 ## LangSmith Tracing
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 # LangSmith: observability platform for LLM apps
 # pip install langsmith
 
-import os
 os.environ["LANGCHAIN_API_KEY"] = "your-key"
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
 os.environ["LANGCHAIN_PROJECT"] = "my-rag-app"
@@ -22,7 +23,7 @@ client = Client()
 @traceable(run_type="llm", name="my-claude-call")
 def call_claude(prompt: str) -> str:
     response = anthropic_client.messages.create(
-        model="claude-sonnet-4-6",
+        model=MODEL,
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}]
     )

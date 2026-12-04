@@ -52,7 +52,7 @@ registry.save("qa-bot", "v2.1",
 ## Cost Tracking and Budget Controls
 
 ```python
-import time
+import os, json, time
 from dataclasses import dataclass, field
 from collections import defaultdict
 
@@ -63,16 +63,16 @@ class UsageTracker:
     
     _usage: dict = field(default_factory=lambda: defaultdict(float))
     
-    # Pricing per 1M tokens (Claude Sonnet 4.6)
-    PRICES = {
-        "claude-sonnet-4-6": {"input": 3.0, "output": 15.0},
-        "claude-opus-4-6": {"input": 15.0, "output": 75.0},
-        "claude-haiku-4-5-20251001": {"input": 0.25, "output": 1.25},
-    }
+    # Pricing changes over time and by provider — load current per-1M-token
+    # rates from your own config/env instead of hard-coding them here; see
+    # your provider's current pricing page for today's numbers.
+    PRICES: dict = field(default_factory=lambda: json.loads(
+        os.environ.get("LLM_PRICING_JSON", '{"default": {"input": 0, "output": 0}}')
+    ))
     
     def record(self, model: str, input_tokens: int, output_tokens: int, 
                user_id: str = "default", feature: str = "default"):
-        prices = self.PRICES.get(model, {"input": 3.0, "output": 15.0})
+        prices = self.PRICES.get(model, self.PRICES.get("default", {"input": 0, "output": 0}))
         cost = (input_tokens * prices["input"] + output_tokens * prices["output"]) / 1_000_000
         
         today = time.strftime("%Y-%m-%d")
