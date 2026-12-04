@@ -40,6 +40,10 @@ A plain LLM call is a single round trip: you send text, it sends text back, and 
 
 A simple LLM call is just: `User input → LLM → Text output` — no loop, no tools, no memory beyond one exchange.
 
+**One-line idea:** Not every task that touches an LLM needs an agent — the right call depends on whether the next step genuinely depends on what a previous step discovered, or is already known in advance.
+
+The rest of this track builds on the architecture above in order: Fundamentals covers what an agent is, when NOT to use one, and tool-calling schemas/validation/retries; Intermediate covers the agent patterns beyond ReAct (planner-executor, router, multi-agent hand-off, graph-based orchestration) and context engineering; Advanced covers MCP as a standard tool interface, safety guardrails, and how to actually evaluate whether an agent is working. **Practice:** [25 free RAG & AI Agents questions →](/practice/ai-rag-agents-practice).
+
 ## Agent Architectures
 
 ### ReAct — Reason + Act

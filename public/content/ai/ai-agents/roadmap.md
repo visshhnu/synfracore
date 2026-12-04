@@ -1,5 +1,7 @@
 # AI Agents — Learning Roadmap
 
+Agents show up alongside RAG and LLM APIs in almost every Indian AI Engineer posting as of December 2026 — the fastest way to stand out is a project with real guardrails and an evaluation write-up, not just a working tool-calling loop.
+
 ## Estimated Time to Job-Ready
 **6-10 weeks** of consistent learning (2-3 hours/day)
 

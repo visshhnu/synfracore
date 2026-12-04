@@ -1,5 +1,7 @@
 # AI Agents Certification Guide
 
+No dedicated "AI Agents" certification exists yet, and what employers actually check for is a working, evaluated agent project — the same way RAG skill is best demonstrated through a measured project rather than a course badge (see `ai/rag/certification.md`). Learn the underlying skill through:
+
 ## Certifications Available
 
 No dedicated "AI Agents" certification exists yet. Most relevant paths:
