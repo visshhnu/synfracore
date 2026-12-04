@@ -61,7 +61,14 @@ export default async function InterviewRolePage({ params }: Props) {
       {r.disclaimer && (
         <p style={{ color: "var(--text-4)", fontSize: "13px", fontStyle: "italic", marginBottom: "16px" }}>{r.disclaimer}</p>
       )}
-      <p style={{ color: "var(--text-4)", fontSize: "17px", lineHeight: 1.7, marginBottom: "24px" }}>{r.summary}</p>
+      <p style={{ color: "var(--text-4)", fontSize: "17px", lineHeight: 1.7, marginBottom: r.relatedLink ? "8px" : "24px" }}>{r.summary}</p>
+      {r.relatedLink && (
+        <p style={{ marginBottom: "24px" }}>
+          <Link href={r.relatedLink.href} style={{ fontSize: "14px", color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>
+            Related: {r.relatedLink.label}
+          </Link>
+        </p>
+      )}
 
       <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
         {LEVEL_ORDER.map((level) => (

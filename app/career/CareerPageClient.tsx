@@ -87,6 +87,11 @@ export default function CareerPageClient() {
         <p style={{ color: "var(--text-4)", fontSize: "17px", maxWidth: "640px", margin: "0 auto", lineHeight: 1.6 }}>
           Every career cluster, every domain. Find where you want to go, then follow the roadmap to get there.
         </p>
+        <p style={{ marginTop: "12px" }}>
+          <Link href="/academies/ai/ai-at-work/overview" style={{ fontSize: "14px", color: "#6366F1", textDecoration: "none", fontWeight: 600 }}>
+            Related: AI at Work — using AI tools safely in any of these roles →
+          </Link>
+        </p>
       </div>
 
       {CAREER_CLUSTERS.map(cluster => (
