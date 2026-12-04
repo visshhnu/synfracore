@@ -4,12 +4,14 @@
 
 ### OpenAI
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from openai import OpenAI
 client = OpenAI()
 
 # Chat
 resp = client.chat.completions.create(
-    model="gpt-4o",           # gpt-4o-mini for cheap, o1 for reasoning
+    model=OPENAI_MODEL,           # gpt-4o-mini for cheap, o1 for reasoning
     messages=[{"role": "system", "content": "..."}, {"role": "user", "content": "..."}],
     temperature=0.3, max_tokens=1000
 )

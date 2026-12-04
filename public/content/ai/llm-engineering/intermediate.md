@@ -46,8 +46,10 @@ top_5 = sorted(zip(candidates, scores), key=lambda x: x[1], reverse=True)[:5]
 
 ## Streaming Responses
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 with client.chat.completions.stream(
-    model="gpt-4o",
+    model=OPENAI_MODEL,
     messages=messages
 ) as stream:
     for chunk in stream:
@@ -66,12 +68,14 @@ with client.chat.completions.stream(
 | OpenAI Batch API | 50% on large workloads |
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 import hashlib, json
 import redis
 
 r = redis.Redis()
 
-def cached_llm(prompt, model="gpt-4o-mini", ttl=3600):
+def cached_llm(prompt, model=OPENAI_MODEL, ttl=3600):
     key = "llm:" + hashlib.sha256(f"{model}:{prompt}".encode()).hexdigest()
     cached = r.get(key)
     if cached:

@@ -56,8 +56,8 @@ Answer (grounded in retrieved documents)
 
 **Embedding model**: Converts text/data into dense numerical vectors where semantic similarity = vector proximity.
 
-```python
-# Example: Sentence embeddings
+```
+# Example: Sentence embeddings (illustrative, not real Python)
 "Dog barks"          → [0.2, -0.1, 0.8, ...]  # 1536-dim vector
 "Cat meows"          → [0.2, -0.1, 0.7, ...]  # Similar vector
 "Stock market drops" → [-0.5, 0.3, -0.2, ...] # Very different vector
@@ -111,11 +111,13 @@ LangChain is a framework for building LLM applications — chains of components 
 
 **Core abstractions:**
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 # Basic chain
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(model=OPENAI_MODEL)
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a helpful assistant."),
     ("human", "{input}")
@@ -123,9 +125,11 @@ prompt = ChatPromptTemplate.from_messages([
 chain = prompt | llm  # Pipe operator chains components
 result = chain.invoke({"input": "What is RAG?"})
 
-# RAG chain
+# RAG chain — RetrievalQA is legacy pre-v1 (an LCEL runnable, retriever |
+# prompt | llm, is the current approach); shown via langchain_classic
+# since existing code still uses it (pip install langchain-classic)
 from langchain_community.vectorstores import Qdrant
-from langchain.chains import RetrievalQA
+from langchain_classic.chains import RetrievalQA
 
 vectorstore = Qdrant.from_texts(texts, embedding_model)
 retriever = vectorstore.as_retriever(search_kwargs={"k": 4})

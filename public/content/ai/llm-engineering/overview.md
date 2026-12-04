@@ -85,12 +85,14 @@ This is why LLMs "hallucinate": there's no database lookup happening — every w
 Below the SynfraCore platform's own "Generate AI Content" assistant (branded **SynfraAI**, built on Claude), every LLM application ultimately calls a real provider's API directly, like this:
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 import anthropic
 
 client = anthropic.Anthropic()  # Uses ANTHROPIC_API_KEY env var
 
 message = client.messages.create(
-    model="claude-opus-4-6",
+    model=MODEL,
     max_tokens=1024,
     messages=[{"role": "user", "content": "Explain Docker in 3 sentences."}]
 )

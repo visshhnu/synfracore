@@ -5,11 +5,13 @@ LLM engineers build production applications on top of Large Language Models. The
 
 ## Core API Interaction Pattern
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Explain PDGM home health coding in 3 bullet points."}
@@ -33,8 +35,11 @@ cost_output = response.usage.completion_tokens / 1e6 * 0.60
 ## Tokens — What They Are
 One token is roughly 0.75 words. Pricing is per token. Count tokens before sending:
 ```python
+import os
 import tiktoken
-enc = tiktoken.encoding_for_model("gpt-4o")
+
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
+enc = tiktoken.encoding_for_model(OPENAI_MODEL)
 count = len(enc.encode(your_text))
 ```
 
@@ -62,6 +67,8 @@ User question → Embed question → Search vector DB → Retrieve top-K chunks
 ```
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 # Simple RAG example
 from openai import OpenAI
 client = OpenAI()
@@ -74,12 +81,10 @@ def embed(text):
 def rag_query(question, vectordb):
     q_emb = embed(question)
     chunks = vectordb.search(q_emb, top_k=5)
-    context = "
-
-".join(c.text for c in chunks)
+    context = "\n\n".join(c.text for c in chunks)
     prompt = build_prompt(context, question)
     return client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=OPENAI_MODEL,
         messages=[{"role": "user", "content": prompt}]
     ).choices[0].message.content
 ```
@@ -105,15 +110,12 @@ def check_faithfulness(answer, context, llm):
 How you split documents affects RAG quality significantly.
 
 ```python
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=512,        # tokens per chunk
     chunk_overlap=50,      # overlap to preserve context
-    separators=["
-
-", "
-", ".", " "]
+    separators=["\n\n", "\n", ".", " "]
 )
 chunks = splitter.split_documents(documents)
 ```
