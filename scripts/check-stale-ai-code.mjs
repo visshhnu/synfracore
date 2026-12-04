@@ -1,17 +1,17 @@
-// Phase-C1 review round: catches two classes of "this code example will
-// mislead someone copying it today" staleness inside fenced code blocks —
-// (1) hard-coded chat model ids (gpt-4o, claude-sonnet-4-6, etc.) that will
+// Phase-C1/C2: catches two classes of "this code example will mislead
+// someone copying it today" staleness inside fenced code blocks — (1)
+// hard-coded chat model ids (gpt-4o, claude-sonnet-4-6, etc.) that will
 // eventually be deprecated, where the house style is
 // `MODEL = os.environ["LLM_MODEL"]` instead, and (2) pre-v1 LangChain
 // import paths that the LangChain v1 migration moved to a different
 // package (see https://docs.langchain.com/oss/python/migrate/langchain-v1).
 //
-// Scope: FAILS on both classes inside public/content/ai/rag/** and
-// public/content/ai/ai-agents/** (this task's production-safety boundary —
-// see data/content-expansion.json). For the rest of public/content/**, it
-// only WARNS with a count — fixing those sitewide is Phase-C2's job, not
-// this one's; failing predeploy on content this task has no mandate to
-// touch would block unrelated work for the wrong reason.
+// Scope: Phase-C1 FAILED only inside ai/rag/** and ai/ai-agents/**, after
+// Phase-C2 cleaned every other AI academy technology, this now FAILS on
+// the whole public/content/ai/** tree (0 is the expected steady state).
+// For every other academy (devops, web-dev, etc. — never audited or
+// cleaned by this task), it only REPORTS a count; those are a separate,
+// not-yet-scheduled cleanup, not something this check should block.
 //
 // Run with: npm run check:stale-ai-code
 
@@ -20,10 +20,7 @@ import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
 const CONTENT_ROOT = join(ROOT, "public/content");
-const STRICT_DIRS = [
-  join(ROOT, "public/content/ai/rag"),
-  join(ROOT, "public/content/ai/ai-agents"),
-];
+const STRICT_DIRS = [join(ROOT, "public/content/ai")];
 
 const FENCED_BLOCK_RE = /```[^\n]*\n[\s\S]*?```/g;
 
@@ -39,7 +36,8 @@ const LEGACY_IMPORT_PATTERNS = [
   { re: /from\s+langchain\.text_splitter\b/g, label: "langchain.text_splitter (moved to langchain_text_splitters)" },
   { re: /from\s+langchain\.retrievers\b/g, label: "langchain.retrievers (moved to langchain_classic.retrievers)" },
   { re: /from\s+langchain\.tools\b/g, label: "langchain.tools (moved to langchain_community.tools)" },
-  { re: /from\s+langchain\.agents\s+import\s+[^\n]*\b(?:AgentExecutor|create_react_agent)\b/g, label: "AgentExecutor/create_react_agent (legacy — use langchain.agents.create_agent)" },
+  { re: /from\s+langchain\.agents\s+import\s+[^\n]*\b(?:AgentExecutor|create_react_agent|create_tool_calling_agent)\b/g, label: "AgentExecutor/create_react_agent/create_tool_calling_agent (legacy — use langchain.agents.create_agent)" },
+  { re: /from\s+langchain\.(?:prompts|schema|chains|memory|document_loaders|output_parsers|callbacks)\b/g, label: "legacy langchain.* submodule (moved to langchain_core/langchain_community/langchain_classic — see the v1 migration guide)" },
 ];
 
 function walkMd(dir, out = []) {
@@ -93,19 +91,19 @@ function main() {
   }
 
   if (warnCount > 0) {
-    console.log(`check:stale-ai-code — WARN: ${warnCount} stale-AI-code hit(s) across ${warnByFile.length} file(s) outside ai/rag and ai/ai-agents (not blocking — in scope for a future phase):`);
+    console.log(`check:stale-ai-code — REPORT ONLY: ${warnCount} stale-AI-code hit(s) across ${warnByFile.length} file(s) outside public/content/ai/** (not blocking — no academy outside ai/ has been audited yet):`);
     for (const line of warnByFile) console.log(`  - ${line}`);
   } else {
-    console.log("check:stale-ai-code — 0 warnings outside ai/rag and ai/ai-agents.");
+    console.log("check:stale-ai-code — 0 hits outside public/content/ai/**.");
   }
 
   if (failures.length > 0) {
-    console.error(`\ncheck:stale-ai-code — FAIL: ${failures.length} hit(s) inside ai/rag or ai/ai-agents:`);
+    console.error(`\ncheck:stale-ai-code — FAIL: ${failures.length} hit(s) inside public/content/ai/**:`);
     for (const f of failures) console.error(`  - ${f}`);
     process.exit(1);
   }
 
-  console.log("check:stale-ai-code — ai/rag and ai/ai-agents are clean. Pass.");
+  console.log("check:stale-ai-code — public/content/ai/** is clean. Pass.");
 }
 
 main();
