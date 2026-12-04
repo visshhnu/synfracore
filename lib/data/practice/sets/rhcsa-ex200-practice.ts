@@ -34,15 +34,15 @@ export const rhcsaEx200Practice: PracticeSet = {
     {
       id: "rhcsa-02",
       domain: "Understand and use essential tools",
-      question: "What does redirecting with `command 2>&1 file.log` accomplish that `command > file.log` alone doesn't?",
+      question: "What does `command > file.log 2>&1` accomplish that `command > file.log` alone doesn't?",
       options: [
         "It redirects standard output only",
-        "It redirects standard error (stderr) to the same place standard output (stdout) is already going, capturing both",
+        "It redirects standard error (stderr) to the same place standard output (stdout) is already going, capturing both in file.log",
         "It runs the command twice",
         "It makes the command run in the background",
       ],
       correct: 1,
-      explanation: "`2>&1` redirects file descriptor 2 (stderr) to wherever file descriptor 1 (stdout) currently points. Without it, error messages would still print to the terminal even while normal output goes to the file.",
+      explanation: "Order matters: `> file.log` must redirect stdout first, then `2>&1` points stderr at wherever stdout now goes. Without the `2>&1`, error messages would still print to the terminal even while normal output goes to the file.",
     },
     {
       id: "rhcsa-03",

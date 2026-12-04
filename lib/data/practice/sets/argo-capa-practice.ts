@@ -172,12 +172,12 @@ export const argoCapaPractice: PracticeSet = {
       question: "What are the three main custom resources in Argo Events, and what does each do?",
       options: [
         "Application, AppProject, ApplicationSet — all from Argo CD",
-        "EventSource (listens for events), Sensor (defines trigger logic/conditions), and Trigger (the action taken) — EventSource and Trigger are usually configured together inside a Sensor",
+        "EventSource (listens for events), Sensor (watches EventSources, defines trigger logic), and EventBus (the messaging backbone between them). The trigger action lives inside the Sensor, not as its own resource",
         "Only one resource, EventBus, handles everything",
         "Workflow, WorkflowTemplate, CronWorkflow",
       ],
       correct: 1,
-      explanation: "EventSource defines where events come from (a webhook, Kafka topic, etc.). A Sensor subscribes to one or more EventSources and defines the dependency/trigger conditions, with the Trigger itself (e.g. submit a Workflow) specified as part of that Sensor configuration.",
+      explanation: "EventSource defines where events come from (a webhook, Kafka topic, etc.). EventBus is the messaging layer EventSources and Sensors communicate through. A Sensor subscribes via the EventBus and defines trigger conditions — the trigger action itself is configured inside the Sensor, not as a separate CRD.",
     },
     {
       id: "capa-13",

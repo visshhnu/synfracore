@@ -62,10 +62,10 @@ export const nodejsPractice: PracticeSet = {
         "They are fully interchangeable with zero configuration needed",
         "ES Modules can only be used in the browser, never in Node.js",
         "CommonJS was removed from recent Node.js versions",
-        "CommonJS loads modules synchronously via `require()`. ES Modules use static `import`/`export` syntax, needing explicit config (\"type\": \"module\", or .mjs) to be recognized",
+        "CommonJS loads modules synchronously via `require()`. ES Modules use static `import`/`export` syntax. Explicit config (\"type\": \"module\", or .mjs) is the reliable way to mark a file as ESM; recent Node versions can also detect ESM syntax automatically",
       ],
       correct: 3,
-      explanation: "They're genuinely two different module systems with different loading semantics. A project has to explicitly signal which one a file uses — package.json's \"type\" field, or the .mjs/.cjs extension. Mixing them without that signal causes confusing errors.",
+      explanation: "They're genuinely two different module systems with different loading semantics. Explicit config — package.json's \"type\" field, or the .mjs/.cjs extension — remains the reliable signal. Recent Node versions can detect ESM syntax on their own, but relying on that instead of explicit config can still cause confusing errors.",
     },
     {
       id: "node-05",
