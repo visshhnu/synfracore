@@ -60,7 +60,7 @@ result = app.invoke({"query": "What is the LUPA threshold for PDGM wound care?"}
 | Real-time data | YES | No |
 | Reduce prompt length | No | YES |
 
-**Common mistake + fix:** Reaching for fine-tuning to teach a model new facts it doesn't currently know. Fix: fine-tuning is slow and expensive to update and the model can still get facts wrong even after training on them — RAG is almost always the better tool for fact injection specifically; reserve fine-tuning for consistent style, tone, or domain-specific reasoning patterns that prompting alone struggles to achieve reliably.
+**Common mistake + fix:** Trying to bake new factual knowledge into a model permanently through fine-tuning. Fix: fine-tuning is slow and expensive to update and the model can still get facts wrong even after training on them — RAG is almost always the better tool for fact injection specifically; reserve fine-tuning for consistent style, tone, or domain-specific reasoning patterns that prompting alone struggles to achieve reliably.
 
 ## Observability Setup
 

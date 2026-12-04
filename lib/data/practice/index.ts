@@ -12,6 +12,7 @@ import { rhcsaEx200Practice } from "./sets/rhcsa-ex200-practice";
 import { typescriptPractice } from "./sets/typescript-practice";
 import { nodejsPractice } from "./sets/nodejs-practice";
 import { aiRagAgentsPractice } from "./sets/ai-rag-agents-practice";
+import { aiEvalsLlmopsPractice } from "./sets/ai-evals-llmops-practice";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -23,6 +24,7 @@ export const practiceSets: PracticeSet[] = [
   typescriptPractice,
   nodejsPractice,
   aiRagAgentsPractice,
+  aiEvalsLlmopsPractice,
 ];
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {
