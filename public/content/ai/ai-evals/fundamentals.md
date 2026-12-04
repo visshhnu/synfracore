@@ -1,5 +1,13 @@
 # AI Evals — Fundamentals
 
+## Vibes vs. evidence
+
+**One-line idea:** "It felt better when I tried it" is an opinion about one sample; an eval is a repeatable measurement across many samples — and only one of those two actually tells you whether a change helped.
+
+**Everyday comparison:** Tasting one spoonful of a soup and declaring the whole pot seasoned correctly is exactly how a kitchen ships an inconsistent dish — the spoonful you tasted isn't the spoonful the customer gets. An eval is tasting a measured sample from every batch, the same way, every time, so "better" means something a different person could check and get the same answer.
+
+**Memory line:** A vibe is one data point with no record of what was tested. An eval is a record you can re-run and compare.
+
 ## What a golden set actually needs to contain
 
 A golden set is a fixed collection of inputs, run the same way every time a system changes, used to compare versions against each other. A useful one has three characteristics: it's representative of real usage (not just invented happy-path examples), it includes known-hard cases the system has struggled with before, and it's large enough to catch a regression affecting a meaningful slice of traffic without being so large that running it becomes impractical.
@@ -27,6 +35,50 @@ A weak golden set:          A stronger golden set:
   ]
 }
 ```
+
+A fourth option sits between exact match and LLM-as-judge: **regex / pattern matching** (does the output contain a required phrase, match a required format) and **semantic similarity** (does the output's meaning land close to a reference answer, even with different wording). Both are checkable in code, no model call needed for scoring itself:
+
+```python
+import re
+from difflib import SequenceMatcher
+
+def regex_match(output: str, pattern: str) -> bool:
+    """Exact-match's more flexible cousin — checks structure, not exact text."""
+    return re.search(pattern, output) is not None
+
+def semantic_similarity(output: str, reference: str, embed_fn) -> float:
+    """Cosine similarity between two embedded texts — catches a correct
+    answer phrased differently, which exact match would wrongly fail."""
+    import numpy as np
+    a, b = embed_fn(output), embed_fn(reference)
+    return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
+
+def rough_overlap(output: str, reference: str) -> float:
+    """A dependency-free fallback when no embedding model is available."""
+    return SequenceMatcher(None, output.lower(), reference.lower()).ratio()
+```
+
+**Common mistake + fix:** Using exact match on a task where the correct answer can legitimately be phrased several ways ("yes, that's correct" vs. "correct"). Fix: exact match belongs on genuinely closed-form outputs (a label, a number, a structured field) — anything with legitimate phrasing variation needs semantic similarity, a rubric, or an LLM judge instead.
+
+:::simple
+**One-line idea:** An LLM judge doesn't just inherit blind spots from what it was trained on — it also has specific, well-documented biases in HOW it compares two responses, not just what it thinks is good.
+
+**Everyday comparison:** A judge at a cooking competition who always prefers the plate presented last, or always picks the fancier-looking dish regardless of taste, isn't evaluating fairly — even if each individual verdict sounds reasonable when explained. LLM judges have measurable versions of both failures.
+
+| Bias | What it looks like |
+|---|---|
+| Position bias | The judge favors whichever response was shown first (or last) in the prompt, regardless of actual quality |
+| Verbosity bias | The judge favors the longer, more detailed-sounding response, even when it isn't more correct |
+| Self-preference | A model judging its own family's outputs rates them higher than an equally good response from a different model |
+
+**Try it in 2 minutes:** You're comparing two prompt versions by having an LLM judge pick the better response from each pair, always showing version A first. The judge picks "first response" 80% of the time. Is version A actually better?
+
+**Answer:** Not necessarily — that lopsided a split is a strong signal of position bias, not evidence that A is better. Fix: randomize which response is shown first/second across judged pairs, and check whether the preference rate changes.
+
+**Common mistake + fix:** Trusting a single LLM-as-judge comparison without checking for these biases. Fix: randomize response order, and periodically calibrate the judge's verdicts against a small human-labeled sample (see Intermediate) before trusting it at scale.
+
+**Memory line:** An LLM judge can be wrong about WHAT is good (blind spots) and also wrong about HOW it compares two things (position/verbosity bias) — check for both.
+:::
 
 ## A minimal eval loop, concretely
 

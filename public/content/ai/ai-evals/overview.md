@@ -112,6 +112,8 @@ A golden set run once at release time catches a regression introduced by that sp
 # traffic mix may not have appeared during the staged rollout at all
 ```
 
+**Practice:** [25 free Evals & LLMOps questions →](/practice/ai-evals-llmops-practice)
+
 ## Interview Prep
 
 **Frame it as the problem you hit, what you did about it, and the outcome** — aim for about a minute each.
