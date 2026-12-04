@@ -39,5 +39,13 @@
   "public/content/ai/llmops/interview.md",
   "public/content/ai/llmops/projects.md",
   "public/content/ai/llmops/certification.md",
-  "public/content/ai/llmops/roadmap.md"
+  "public/content/ai/llmops/roadmap.md",
+  "public/content/ai/ai-at-work/overview.md",
+  "public/content/ai/ai-at-work/fundamentals.md",
+  "public/content/ai/ai-at-work/intermediate.md",
+  "public/content/ai/ai-at-work/advanced.md",
+  "public/content/ai/ai-at-work/cheatsheets.md",
+  "public/content/ai/ai-at-work/roadmap.md",
+  "public/content/ai/ai-at-work/interview.md",
+  "public/content/ai/ai-at-work/projects.md"
 ]

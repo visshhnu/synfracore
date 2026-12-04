@@ -13,6 +13,7 @@ import { typescriptPractice } from "./sets/typescript-practice";
 import { nodejsPractice } from "./sets/nodejs-practice";
 import { aiRagAgentsPractice } from "./sets/ai-rag-agents-practice";
 import { aiEvalsLlmopsPractice } from "./sets/ai-evals-llmops-practice";
+import { aiAtWorkPractice } from "./sets/ai-at-work-practice";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -25,6 +26,7 @@ export const practiceSets: PracticeSet[] = [
   nodejsPractice,
   aiRagAgentsPractice,
   aiEvalsLlmopsPractice,
+  aiAtWorkPractice,
 ];
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {

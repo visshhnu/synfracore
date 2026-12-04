@@ -368,6 +368,11 @@ const aiAcademy: Academy = {
         { slug: "ai-fundamentals", name: "AI Fundamentals", icon: "🧠", description: "ML concepts, neural networks, model types — from zero to AI-ready", level: "Beginner", tags: ["ML", "Neural Networks", "Concepts"] },
         { slug: "python-for-ai", name: "Python Foundations for AI", icon: "🐍", description: "Python for AI/ML work — data types, functions, OOP, working with JSON/APIs, intro to numpy. Not infra scripting.", level: "Beginner", tags: ["Python", "AI", "Foundations"] },
         { slug: "prompt-engineering", name: "Prompt Engineering", icon: "✍️", description: "Zero-shot, few-shot, CoT, ReAct, system prompts — master LLM communication", level: "Beginner", tags: ["Prompts", "LLMs", "Techniques"] },
+        // Phase-C3: using AI tools safely and well at work, for non-engineer
+        // roles (MIS, medical coding, HR, support, teaching, govt-exam prep,
+        // sales) — not an AI-engineering technology, deliberately placed in
+        // Foundations since it's the entry point for non-tech AI use.
+        { slug: "ai-at-work", name: "AI at Work", icon: "🧑‍💼", description: "Using AI tools safely and well in non-tech jobs — asking well, checking the answer, protecting data, and owning the result", level: "Beginner", tags: ["AI at Work", "Prompting", "Data Privacy"] },
       ],
     },
     {
