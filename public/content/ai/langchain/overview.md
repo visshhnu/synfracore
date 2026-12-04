@@ -51,10 +51,12 @@ LangChain is an open-source framework that helps you:
 ## LangChain vs. Raw API
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 # Without LangChain
 import openai
 response = openai.chat.completions.create(
-    model="gpt-4",
+    model=OPENAI_MODEL,
     messages=[{"role": "user", "content": f"Answer: {question}"}]
 )
 # Need to handle: retries, streaming, output parsing, memory, tools...
@@ -63,7 +65,7 @@ response = openai.chat.completions.create(
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
-llm = ChatOpenAI(model="gpt-4")
+llm = ChatOpenAI(model=OPENAI_MODEL)
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a helpful assistant."),
     ("user", "{question}")

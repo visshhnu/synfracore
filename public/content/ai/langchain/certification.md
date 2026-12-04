@@ -14,13 +14,15 @@
 ## LangChain Core — Must-Know Code
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
 # BASIC CHAIN (LCEL pipe syntax)
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=OPENAI_MODEL, temperature=0)
 prompt = ChatPromptTemplate.from_template("Translate to French: {text}")
 chain = prompt | llm | StrOutputParser()
 result = chain.invoke({"text": "Hello world"})
@@ -95,6 +97,8 @@ chain_with_memory = RunnableWithMessageHistory(chain, get_history)
 ## LangGraph — Stateful Agents
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
 from typing import TypedDict, Annotated
@@ -104,7 +108,7 @@ import operator
 class State(TypedDict):
     messages: Annotated[list[BaseMessage], operator.add]
 
-llm_with_tools = ChatOpenAI(model="gpt-4o").bind_tools(tools)
+llm_with_tools = ChatOpenAI(model=OPENAI_MODEL).bind_tools(tools)
 
 def call_model(state: State):
     return {"messages": [llm_with_tools.invoke(state["messages"])]}
@@ -148,7 +152,8 @@ RAG STEPS (must memorise):
   → Retrieve (as_retriever) → Generate (prompt | llm | parser)
 
 LANGGRAPH vs LANGCHAIN AGENTS:
-  LangChain AgentExecutor: simpler, less control
+  langchain.agents.create_agent (v1): current entry point, simpler to start with
+  AgentExecutor (legacy, pre-v1): still works, kept for backward compatibility
   LangGraph StateGraph: explicit state, conditional routing, more robust
 
 LANGSMITH: tracing (see every call) + datasets (test cases) + evals

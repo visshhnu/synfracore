@@ -75,17 +75,20 @@ chain = RunnablePassthrough() | llm    # PassThrough: forward input unchanged
 chain = {"a": chain1, "b": chain2}    # Dict: run multiple chains
 
 # ── COMMON COMPONENTS ─────────────────────────────────────
-from langchain.prompts import (
+from langchain_core.prompts import (
     ChatPromptTemplate,                 # Multi-turn prompt
     PromptTemplate,                     # Simple string template
     FewShotPromptTemplate,              # With examples
 )
-from langchain.schema.output_parser import (
+from langchain_core.output_parsers import (
     StrOutputParser,                    # Raw text
     JsonOutputParser,                   # Parse JSON
     CommaSeparatedListOutputParser,     # List
 )
-from langchain.callbacks import get_openai_callback  # Token counting
+# `(needs verification — get_openai_callback's exact import path moves
+# occasionally between langchain_community.callbacks.manager and similar;
+# confirm against LangChain's current docs before relying on this line)`
+from langchain_community.callbacks.manager import get_openai_callback  # Token counting
 
 # ── KEY INTERVIEW QUESTIONS ────────────────────────────────
 # What is LCEL (LangChain Expression Language)?

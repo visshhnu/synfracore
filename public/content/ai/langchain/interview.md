@@ -9,11 +9,13 @@ LangChain is a framework for building LLM-powered applications. It provides abst
 **Q: LCEL (LangChain Expression Language)**
 
 ```python
+import os
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(model=OPENAI_MODEL)
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a DevOps expert."),
     ("human", "{question}")
@@ -29,8 +31,14 @@ for chunk in chain.stream({"question": "Explain Terraform"}):
 **Q: LangChain tools and agents**
 
 ```python
+import os
 from langchain_core.tools import tool
-from langchain.agents import create_tool_calling_agent, AgentExecutor
+# create_tool_calling_agent + AgentExecutor is the legacy pre-v1 way to
+# build this; langchain.agents.create_agent is the v1 API.
+from langchain.agents import create_agent
+from langchain_anthropic import ChatAnthropic
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 
 @tool
 def check_pod_status(namespace: str, pod_name: str) -> str:
@@ -38,8 +46,8 @@ def check_pod_status(namespace: str, pod_name: str) -> str:
     return f"Pod {pod_name} in {namespace}: Running, 2/2 containers ready"
 
 # LLM reads docstring to decide when to call the tool
-executor = AgentExecutor(agent=agent, tools=[check_pod_status])
-result = executor.invoke({"input": "Is api-server running in production?"})
+agent = create_agent(model=ChatAnthropic(model=MODEL), tools=[check_pod_status])
+result = agent.invoke({"messages": [{"role": "user", "content": "Is api-server running in production?"}]})
 ```
 
 **Q: RAG pipeline**
@@ -69,7 +77,7 @@ os.environ["LANGCHAIN_API_KEY"] = "your-key"
 LCEL: prompt | llm | parser (pipe operator)
 .invoke() | .stream() | .ainvoke() | .batch()
 TOOLS: @tool decorator — LLM reads docstring to decide when to use
-AGENT: create_tool_calling_agent + AgentExecutor
+AGENT: create_agent(model, tools) (v1) — create_tool_calling_agent + AgentExecutor is the legacy pre-v1 way
 RAG: loader -> splitter -> embeddings -> vectorstore -> retriever -> chain
 LANGSMITH: LANGCHAIN_TRACING_V2=true -> automatic tracing
 ```

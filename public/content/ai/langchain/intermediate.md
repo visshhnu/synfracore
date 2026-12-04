@@ -3,13 +3,15 @@
 ## LCEL Advanced Patterns
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 from langchain_anthropic import ChatAnthropic
-from langchain.prompts import ChatPromptTemplate
-from langchain.schema.runnable import RunnablePassthrough, RunnableLambda, RunnableParallel
-from langchain.schema.output_parser import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.runnables import RunnablePassthrough, RunnableLambda, RunnableParallel
+from langchain_core.output_parsers import StrOutputParser
 import json
 
-llm = ChatAnthropic(model="claude-sonnet-4-6")
+llm = ChatAnthropic(model=MODEL)
 
 # Branching based on input
 def route_by_language(info: dict) -> str:
@@ -51,8 +53,13 @@ def map_reduce(chunks: list[str]) -> str:
 ## LangChain Agents
 
 ```python
-from langchain.agents import create_tool_calling_agent, AgentExecutor
-from langchain.tools import tool
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+# create_tool_calling_agent + AgentExecutor is the legacy pre-v1 way to
+# build this; langchain.agents.create_agent is the v1 API (no separate
+# prompt-with-scratchpad needed — pass a system_prompt string instead).
+from langchain.agents import create_agent
+from langchain_core.tools import tool
 from langchain_community.tools import DuckDuckGoSearchRun, WikipediaQueryRun
 
 # Custom tool with @tool decorator
@@ -79,16 +86,15 @@ def query_prometheus(promql: str) -> str:
 
 tools = [check_kubernetes_pod_status, query_prometheus, DuckDuckGoSearchRun()]
 
-llm = ChatAnthropic(model="claude-sonnet-4-6")
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a DevOps assistant. Use tools to gather real information."),
-    ("human", "{input}"),
-    ("placeholder", "{agent_scratchpad}")
-])
+llm = ChatAnthropic(model=MODEL)
+agent = create_agent(
+    model=llm,
+    tools=tools,
+    system_prompt="You are a DevOps assistant. Use tools to gather real information.",
+)
 
-agent = create_tool_calling_agent(llm, tools, prompt)
-executor = AgentExecutor(agent=agent, tools=tools, verbose=True, max_iterations=10)
-
-result = executor.invoke({"input": "What is the status of the api-server pod in production namespace?"})
-print(result["output"])
+result = agent.invoke({"messages": [
+    {"role": "user", "content": "What is the status of the api-server pod in production namespace?"}
+]})
+print(result["messages"][-1].content)
 ```

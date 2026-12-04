@@ -1,6 +1,9 @@
 # LangChain — Cheatsheet
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 # ── INSTALLATION ──────────────────────────────────────────
 # pip install langchain langchain-anthropic langchain-openai
 # pip install langchain-community chromadb sentence-transformers
@@ -9,11 +12,11 @@
 from langchain_anthropic import ChatAnthropic
 from langchain_openai import ChatOpenAI
 
-llm_claude = ChatAnthropic(model="claude-sonnet-4-6")
-llm_openai = ChatOpenAI(model="gpt-4o-mini")
+llm_claude = ChatAnthropic(model=MODEL)
+llm_openai = ChatOpenAI(model=OPENAI_MODEL)
 
 # ── PROMPTS ───────────────────────────────────────────────
-from langchain.prompts import ChatPromptTemplate, PromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
 
 # Chat prompt
 prompt = ChatPromptTemplate.from_messages([
@@ -25,7 +28,7 @@ prompt = ChatPromptTemplate.from_messages([
 messages = prompt.format_messages(role="expert", question="What is Kubernetes?")
 
 # ── CHAINS (LCEL) ─────────────────────────────────────────
-from langchain.schema.output_parser import StrOutputParser
+from langchain_core.output_parsers import StrOutputParser
 
 # Basic chain
 chain = prompt | llm_claude | StrOutputParser()
@@ -39,8 +42,8 @@ result = await chain.ainvoke({"role": "x", "question": "q"})
 # ── RAG ───────────────────────────────────────────────────
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.document_loaders import TextLoader
 
 # Load and split
 docs = TextLoader("file.txt").load()
@@ -50,14 +53,18 @@ chunks = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50).split_
 vectorstore = Chroma.from_documents(chunks, OpenAIEmbeddings())
 retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 
-# RAG chain
-from langchain.chains import RetrievalQA
+# RAG chain — prefer an LCEL runnable over RetrievalQA (legacy pre-v1):
+# retrieval_chain = {"context": retriever, "query": RunnablePassthrough()} | prompt | llm_claude
+# RetrievalQA still works via langchain_classic (pip install langchain-classic):
+from langchain_classic.chains import RetrievalQA  # legacy — see the LCEL line above for the current approach
 qa = RetrievalQA.from_chain_type(llm=llm_claude, retriever=retriever, return_source_documents=True)
 result = qa.invoke({"query": "How do I deploy to Kubernetes?"})
 
 # ── AGENTS ────────────────────────────────────────────────
-from langchain.agents import create_tool_calling_agent, AgentExecutor
-from langchain.tools import tool
+# create_tool_calling_agent + AgentExecutor is the legacy pre-v1 way to
+# build a tool-calling agent. langchain.agents.create_agent is the v1 API.
+from langchain.agents import create_agent
+from langchain_core.tools import tool
 
 @tool
 def search_docs(query: str) -> str:
@@ -65,13 +72,16 @@ def search_docs(query: str) -> str:
     return retriever.invoke(query)[0].page_content if retriever.invoke(query) else "Not found"
 
 tools = [search_docs]
-agent = create_tool_calling_agent(llm_claude, tools, prompt)
-executor = AgentExecutor(agent=agent, tools=tools, max_iterations=10)
-result = executor.invoke({"input": "Find info about Kubernetes networking"})
+agent = create_agent(model=llm_claude, tools=tools, system_prompt="Use the available tools to answer.")
+result = agent.invoke({"messages": [{"role": "user", "content": "Find info about Kubernetes networking"}]})
 
 # ── MEMORY ────────────────────────────────────────────────
-from langchain.memory import ConversationBufferWindowMemory
-from langchain.chains import ConversationChain
+# ConversationBufferWindowMemory + ConversationChain are legacy pre-v1 —
+# v1 manages conversation state through create_agent's own message list
+# (as above) or a LangGraph checkpointer for persistence across sessions.
+# Still available via langchain_classic for existing code:
+from langchain_classic.memory import ConversationBufferWindowMemory
+from langchain_classic.chains import ConversationChain
 
 memory = ConversationBufferWindowMemory(k=5)  # Last 5 turns
 conv = ConversationChain(llm=llm_claude, memory=memory)
@@ -79,9 +89,8 @@ conv.predict(input="What is Docker?")
 conv.predict(input="How does it compare to Kubernetes?")
 
 # ── OUTPUT PARSERS ────────────────────────────────────────
-from langchain.schema.output_parser import StrOutputParser
-from langchain_core.output_parsers import JsonOutputParser
-from langchain.output_parsers import CommaSeparatedListOutputParser, PydanticOutputParser
+from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
+from langchain_core.output_parsers import CommaSeparatedListOutputParser, PydanticOutputParser
 from pydantic import BaseModel
 
 class JobInfo(BaseModel):
