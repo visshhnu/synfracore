@@ -14,12 +14,13 @@ value = data.get("key", "default")      # safe access, no KeyError
 
 ```python
 import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 from anthropic import Anthropic
 
 client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 response = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=MODEL,
     max_tokens=500,
     messages=[{"role": "user", "content": "Your prompt here"}],
 )
@@ -29,8 +30,10 @@ print(response.content[0].text)
 ## Streaming
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 with client.messages.stream(
-    model="claude-sonnet-4-6", max_tokens=1000,
+    model=MODEL, max_tokens=1000,
     messages=[{"role": "user", "content": prompt}],
 ) as stream:
     for text in stream.text_stream:

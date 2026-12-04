@@ -5,6 +5,8 @@
 Sequential API calls are slow by construction — calling a model 10 times, one after another, takes 10x one call's latency. `asyncio` lets you fire them concurrently:
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 import asyncio
 from anthropic import AsyncAnthropic
 
@@ -12,7 +14,7 @@ client = AsyncAnthropic(api_key="...")
 
 async def call_one(prompt: str) -> str:
     response = await client.messages.create(
-        model="claude-sonnet-4-6", max_tokens=500,
+        model=MODEL, max_tokens=500,
         messages=[{"role": "user", "content": prompt}],
     )
     return response.content[0].text
@@ -28,11 +30,13 @@ async def call_many(prompts: list[str]) -> list[str]:
 An "AI agent" is, mechanically, a loop: call the model, check if it wants to use a tool, execute the tool, feed the result back, repeat until the model produces a final answer instead of another tool call:
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 def run_agent(user_message: str, tools: dict, max_iterations: int = 10) -> str:
     messages = [{"role": "user", "content": user_message}]
     for _ in range(max_iterations):
         response = client.messages.create(
-            model="claude-sonnet-4-6", max_tokens=1000,
+            model=MODEL, max_tokens=1000,
             messages=messages, tools=list(tools.values()),
         )
         if response.stop_reason != "tool_use":

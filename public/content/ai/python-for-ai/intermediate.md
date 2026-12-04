@@ -5,9 +5,11 @@
 A non-streamed API call waits for the entire response before returning anything — fine for short answers, a genuinely bad user experience for anything long (a user staring at a blank screen for 8 seconds vs. text appearing as it's generated). Streaming is a real Python pattern (generators), not an AI-specific trick:
 
 ```python
+import os
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 def stream_response(prompt: str):
     with client.messages.stream(
-        model="claude-sonnet-4-6",
+        model=MODEL,
         max_tokens=1000,
         messages=[{"role": "user", "content": prompt}],
     ) as stream:
