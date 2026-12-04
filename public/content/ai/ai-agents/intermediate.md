@@ -59,6 +59,42 @@ def next_step(state: dict) -> str:
 
 **Memory line:** A graph makes an agent's possible paths explicit. A pile of nested if/else statements hides them.
 
+## Context Engineering: What Actually Goes in the Window
+
+**One-line idea:** Context engineering is deciding, on purpose, what enters the model's context window at each step — because everything that's in there costs tokens, costs latency, and competes for the model's attention, whether it's useful or not.
+
+**Everyday comparison:** Handing someone the entire case file for a 2-minute question is worse than handing them the one relevant page — not because the file is wrong, just because they now have to find the one page themselves, every time, and might miss it. A long agent conversation has the same problem: every tool result, every past turn, stays in context by default unless something actively manages it.
+
+:::simple
+**One-line idea:** Four practical levers keep a context window from turning into a dumping ground: summarize what's done, retrieve on demand instead of pre-loading, keep state small, and drop what's no longer relevant.
+
+| Technique | What it does |
+|---|---|
+| Summarization | Compress completed steps/turns into a short summary instead of keeping the full transcript |
+| Retrieval as a tool | Give the agent a `search` tool instead of stuffing all possible reference material into the prompt upfront |
+| Small state | Pass only the fields the next step actually needs (an ID, a status), not the entire object history |
+| Pruning | Actively drop tool results once they've been used and are no longer needed |
+
+```python
+def summarize_if_long(messages: list[dict], max_messages: int = 20) -> list[dict]:
+    """Replace older turns with a short summary once the transcript gets long."""
+    if len(messages) <= max_messages:
+        return messages
+
+    old, recent = messages[:-max_messages], messages[-max_messages:]
+    summary = summarize_turns(old)  # one model call, or a simple rule-based compressor
+    return [{"role": "user", "content": f"[Earlier conversation summary]: {summary}"}] + recent
+```
+
+**Try it in 2 minutes:** An agent has just fetched a 50,000-character API response to answer one yes/no question. Should the full response go into context for the next step?
+
+**Answer:** No — extract just the one field the next step needs (or a short summary of the response) and drop the rest. Keeping the full response around "in case it's needed later" is exactly the dumping-ground pattern this section is about.
+
+**Common mistake + fix:** Letting every tool result accumulate in the conversation forever, "just to be safe." Fix: treat context as a budget, not a log — summarize or drop what's done being used, and retrieve detail again only if a later step actually needs it.
+
+**Memory line:** Context engineering = treating the context window as a scarce, curated resource, not a growing transcript.
+:::
+
 ## Multi-Tool Agents
 
 **One-line idea:** A single agent with several specialized tools (not several agents) is often the simplest way to handle a task that touches multiple systems.
@@ -198,6 +234,10 @@ print(result)
 
 ## Memory Systems
 
+**One-line idea:** Memory across sessions turns a one-off agent run into something that improves over time — the trick is deciding what's actually worth remembering, not remembering everything.
+
+**Everyday comparison:** A new employee asking the same clarifying question every single day never gets more efficient. One who writes down "we always dry-run kubectl apply first" after the first mistake stops repeating it — that's episodic memory doing real work, and it only needs to store the lesson, not a full transcript of the day it happened.
+
 ```python
 import json
 from datetime import datetime
@@ -262,3 +302,7 @@ class AgentMemory:
     def _persist(self):
         self.path.write_text(json.dumps(self.data, indent=2))
 ```
+
+**Common mistake + fix:** Storing every tool result and every message as a "memory," so recall returns noise instead of signal. Fix: be selective — save outcomes, preferences, and lessons learned (things worth changing future behavior), not raw transcripts; a database of everything is just an unmanaged context window with extra steps.
+
+**Memory line:** Good agent memory is curated, not complete — store what should change future behavior, not everything that happened.

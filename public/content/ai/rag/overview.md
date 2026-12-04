@@ -386,6 +386,8 @@ print(results)
 **Memory line:** RAG = what the model knows right now. Fine-tuning = how the model always behaves.
 :::
 
+**Practice:** [RAG & AI Agents — 25 free questions →](/practice/ai-rag-agents-practice)
+
 ## Interview Questions
 
 **What is the difference between RAG and fine-tuning?**

@@ -11,6 +11,7 @@ import { dockerDcaPractice } from "./sets/docker-dca-practice";
 import { rhcsaEx200Practice } from "./sets/rhcsa-ex200-practice";
 import { typescriptPractice } from "./sets/typescript-practice";
 import { nodejsPractice } from "./sets/nodejs-practice";
+import { aiRagAgentsPractice } from "./sets/ai-rag-agents-practice";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -21,6 +22,7 @@ export const practiceSets: PracticeSet[] = [
   rhcsaEx200Practice,
   typescriptPractice,
   nodejsPractice,
+  aiRagAgentsPractice,
 ];
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {
