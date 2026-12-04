@@ -72,22 +72,19 @@ embedding = client.embeddings.create(
 )
 vector = embedding.data[0].embedding  # list of 1536 floats
 
-# STRUCTURED OUTPUT (Pydantic)
-# `.parse()` moved out of `beta` in the OpenAI SDK — `(needs verification —
-# confirm the current method path, client.chat.completions.parse vs. the
-# Responses API, against OpenAI's current API reference)`
+# STRUCTURED OUTPUT (Pydantic) — via the Responses API
 from pydantic import BaseModel
 class Analysis(BaseModel):
     sentiment: str
     confidence: float
     key_points: list[str]
 
-response = client.chat.completions.parse(
+response = client.responses.parse(
     model=OPENAI_MODEL,
-    messages=[{"role": "user", "content": "Analyse: Great product!"}],
-    response_format=Analysis,
+    input=[{"role": "user", "content": "Analyse: Great product!"}],
+    text_format=Analysis,
 )
-result = response.choices[0].message.parsed
+result = response.output_parsed
 ```
 
 ---
@@ -142,7 +139,7 @@ FUNCTION CALLING:
   Define JSON schema → model returns {name, arguments} → execute → feed back
   tool_choice: "auto" (model decides) | "required" | specific function name
 
-STRUCTURED OUTPUT: client.chat.completions.parse + Pydantic (`.parse()` moved out of `beta` — verify current path)
+STRUCTURED OUTPUT: client.responses.parse + Pydantic (text_format=Model)
   Guarantees JSON matching your schema — no parsing errors
 
 MODELS: check your provider's current docs for available models and their tradeoffs (cost, speed, reasoning depth) rather than memorising a fixed list

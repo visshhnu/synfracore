@@ -220,7 +220,7 @@ Prompt engineering is writing a good instruction. Context engineering is decidin
 
 **Q: How do you get an LLM to reliably return valid JSON matching a specific schema, instead of occasionally wrapping it in explanatory text?**
 
-Asking for JSON in plain English gets you JSON most of the time, with no guarantee. A schema-constrained structured-output call (e.g. `client.chat.completions.parse()` with a Pydantic model as `response_format`) gets you output that's guaranteed to match the schema, every time it succeeds — and still needs a retry path for the rare case it comes back empty or fails to parse, so a malformed response doesn't crash the whole pipeline.
+Asking for JSON in plain English gets you JSON most of the time, with no guarantee. A schema-constrained structured-output call (e.g. `client.responses.parse()` with a Pydantic model as `text_format`) gets you output that's guaranteed to match the schema, every time it succeeds — and still needs a retry path for the rare case it comes back empty or fails to parse, so a malformed response doesn't crash the whole pipeline.
 
 ---
 

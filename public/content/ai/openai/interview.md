@@ -55,12 +55,10 @@ class Info(BaseModel):
     company: str
     technologies: list[str]
 
-# Guaranteed JSON matching Pydantic schema
-# `.parse()` moved out of `beta` in the OpenAI SDK — `(needs verification —
-# confirm the current method path against OpenAI's current API reference)`
-resp = client.chat.completions.parse(
-    model=OPENAI_MODEL, messages=[...], response_format=Info)
-data = resp.choices[0].message.parsed
+# Guaranteed JSON matching Pydantic schema — via the Responses API
+resp = client.responses.parse(
+    model=OPENAI_MODEL, input=[...], text_format=Info)
+data = resp.output_parsed
 
 # Embeddings for RAG
 emb = client.embeddings.create(
@@ -83,17 +81,17 @@ for chunk in client.chat.completions.create(..., stream=True):
         print(chunk.choices[0].delta.content, end="")
 ```
 
-Rules: retry on rate limits, stream for UX, log token usage, semantic cache with Redis, sanitise input (prompt injection), use mini models (33x cheaper than gpt-4o).
+Rules: retry on rate limits, stream for UX, log token usage, semantic cache with Redis, sanitise input (prompt injection), route simple tasks to a smaller/cheaper model.
 
 ## Revision Notes
 ```
-MODELS: gpt-4o (best) | gpt-4o-mini (33x cheaper) | o1 (reasoning)
-text-embedding-3-small (1536d) | text-embedding-3-large (3072d, higher quality)
+MODELS: check your provider's current docs for available models and their tradeoffs (cost, speed, reasoning depth) rather than memorising a fixed list
+text-embedding-3-small (1536d) | text-embedding-3-large (3072d, higher-dimensional)
 
 CHAT: messages=[system/user/assistant/tool] | temperature | max_tokens
 JSON MODE: response_format={"type":"json_object"}
 FUNCTION CALLING: tools list -> LLM calls -> execute -> append result -> final
-STRUCTURED OUTPUT: chat.completions.parse + Pydantic model (guaranteed schema; `.parse()` moved out of `beta` — verify current path)
+STRUCTURED OUTPUT: client.responses.parse + Pydantic model, text_format=Model (guaranteed schema)
 EMBEDDINGS: .embeddings.create -> vector -> cosine similarity -> RAG
 
 PRODUCTION:

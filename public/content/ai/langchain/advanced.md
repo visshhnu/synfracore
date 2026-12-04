@@ -85,9 +85,9 @@ from langchain_core.output_parsers import (
     JsonOutputParser,                   # Parse JSON
     CommaSeparatedListOutputParser,     # List
 )
-# `(needs verification — get_openai_callback's exact import path moves
-# occasionally between langchain_community.callbacks.manager and similar;
-# confirm against LangChain's current docs before relying on this line)`
+# get_openai_callback's exact import path moves occasionally — this area
+# changes often, check https://python.langchain.com/docs/integrations/callbacks/
+# for the current path before relying on this line
 from langchain_community.callbacks.manager import get_openai_callback  # Token counting
 
 # ── KEY INTERVIEW QUESTIONS ────────────────────────────────

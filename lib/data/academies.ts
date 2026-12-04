@@ -395,7 +395,7 @@ const aiAcademy: Academy = {
       color: "#F59E0B",
       technologies: [
         { slug: "llmops", name: "LLMOps", icon: "⚙️", description: "Production LLM ops — prompt versioning, caching, evaluation, guardrails, cost", level: "Advanced", tags: ["LLMOps", "Production", "Monitoring"] },
-        { slug: "openai", name: "OpenAI API", icon: "🌟", description: "GPT-4, DALL-E, Whisper, embeddings — building with OpenAI's platform", level: "Intermediate", tags: ["OpenAI", "GPT-4", "API"] },
+        { slug: "openai", name: "OpenAI API", icon: "🌟", description: "OpenAI platform — Responses API, structured outputs, tool calling, embeddings", level: "Intermediate", tags: ["OpenAI", "GPT-4", "API"] },
         // GAP-1 (new 2026-11-30): closes the interview-bank ai-engineer
         // role's gap — the bank linked an "ai-evals" lesson before this
         // technology or its content existed.

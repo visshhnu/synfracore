@@ -28,12 +28,12 @@ class TicketResponse(BaseModel):
 def handle_ticket(ticket_text: str, max_retries: int = 2) -> TicketResponse:
     safe_input = redact_pii(ticket_text)
     for _ in range(max_retries + 1):
-        response = client.chat.completions.parse(
+        response = client.responses.parse(
             model=OPENAI_MODEL,
-            messages=[{"role": "user", "content": f"Respond to this support ticket: {safe_input}"}],
-            response_format=TicketResponse,
+            input=[{"role": "user", "content": f"Respond to this support ticket: {safe_input}"}],
+            text_format=TicketResponse,
         )
-        parsed = response.choices[0].message.parsed
+        parsed = response.output_parsed
         if parsed:
             parsed.reply = redact_pii(parsed.reply)
             return parsed

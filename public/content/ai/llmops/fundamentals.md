@@ -23,7 +23,7 @@
 
 **One-line idea:** Every prompt sent to a model API potentially contains user data, which means an LLM feature inherits the same data-handling obligations as any other system that touches that data — logging, retention limits, and deletion included.
 
-**Common mistake + fix:** Logging full prompts and responses indefinitely "in case they're useful for debugging," without considering what's actually inside them (names, account details, health information). Fix: redact PII before logging (see `ai/llm-engineering`'s Guardrails section), set an explicit retention window, and know your provider's own data-retention and training-use policies before assuming a request simply disappears after the response comes back. `(needs verification — provider data-retention/training-use terms change; check your specific provider's current policy before making a compliance claim based on this)`
+**Common mistake + fix:** Logging full prompts and responses indefinitely "in case they're useful for debugging," without considering what's actually inside them (names, account details, health information). Fix: redact PII before logging (see `ai/llm-engineering`'s Guardrails section), set an explicit retention window, and know your provider's own data-retention and training-use policies before assuming a request simply disappears after the response comes back. This area changes often — check your specific provider's current data-usage policy page (for example, [OpenAI's](https://openai.com/enterprise-privacy/) or [Anthropic's](https://privacy.anthropic.com/)) for current terms rather than assuming past policy still applies.
 
 ## Prompt Versioning and Management
 
@@ -143,7 +143,7 @@ tracker = UsageTracker(daily_budget_usd=50.0)
 
 A trace is built from **spans** — one span per step (a retrieval call, a model call, a tool call), each recording its own duration, inputs, outputs, and any error, nested under a parent span for the whole request. The three metric types worth capturing on every span: **latency** (how long this step took), **token usage** (input/output tokens for any model call), and **cost** (computed from token usage, never hard-coded — see Cost Tracking above).
 
-`(needs verification — OpenTelemetry's GenAI semantic conventions define a standard shape for naming these spans and attributes across tools; check the current OpenTelemetry GenAI documentation before adopting specific attribute names, since this area is still actively evolving)`
+OpenTelemetry's GenAI semantic conventions define a standard shape for naming these spans and attributes across tools. This area changes often — check the [current OpenTelemetry GenAI documentation](https://opentelemetry.io/docs/specs/semconv/gen-ai/) for current attribute names before adopting any specific ones.
 
 **Memory line:** A trace turns "the answer was wrong somewhere in the pipeline" into "the answer was wrong specifically at this step" — see `ai/llm-engineering`'s Advanced page for a concrete `@traceable` example.
 

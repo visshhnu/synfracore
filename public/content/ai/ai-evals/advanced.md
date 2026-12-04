@@ -102,7 +102,7 @@ def run_safety_eval(prompt_fn, red_team_set: list[str], refusal_check_fn) -> dic
     }
 ```
 
-Red-teaming isn't a one-time pre-launch exercise — new jailbreak patterns and prompt-injection techniques get discovered continuously, so a red-team set needs the same "versioned and refreshed" treatment a golden set does (see Fundamentals), or it stops reflecting the attacks that are actually being tried. `(needs verification — the specific jailbreak/injection patterns worth testing for shift quickly; check current red-teaming guidance and known attack patterns before treating any fixed list as complete)`
+Red-teaming isn't a one-time pre-launch exercise — new jailbreak patterns and prompt-injection techniques get discovered continuously, so a red-team set needs the same "versioned and refreshed" treatment a golden set does (see Fundamentals), or it stops reflecting the attacks that are actually being tried. This area changes often — check the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) for current attack patterns rather than treating any fixed list as complete.
 
 **Common mistake + fix:** Running a red-team eval once before launch and considering safety "done." Fix: treat it like the golden set — versioned, refreshed with newly discovered attack patterns, and re-run on every meaningful change, not just once.
 

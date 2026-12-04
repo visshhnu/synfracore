@@ -129,7 +129,7 @@ result = await global_searcher.asearch("Summarize all DevOps best practices")
 result = await local_searcher.asearch("How does Kubernetes handle pod scheduling?")
 ```
 
-**Common mistake + fix:** Reaching for GraphRAG by default because it sounds more sophisticated. Fix: GraphRAG costs more to build and maintain (extracting entities/relationships is its own pipeline) — reserve it for questions that genuinely need multi-hop reasoning across documents, and use standard RAG for everything else. `(needs verification — GraphRAG tooling is an actively evolving space; confirm current setup steps against the project's own docs before following them literally)`
+**Common mistake + fix:** Reaching for GraphRAG by default because it sounds more sophisticated. Fix: GraphRAG costs more to build and maintain (extracting entities/relationships is its own pipeline) — reserve it for questions that genuinely need multi-hop reasoning across documents, and use standard RAG for everything else. GraphRAG tooling is an actively evolving space — this area changes often, check the [Microsoft GraphRAG docs](https://microsoft.github.io/graphrag/) for current setup steps rather than following any fixed example literally.
 
 **Memory line:** GraphRAG answers "how are these connected?" Standard RAG answers "what does this say?"
 

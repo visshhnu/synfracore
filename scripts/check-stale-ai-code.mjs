@@ -40,6 +40,14 @@ const LEGACY_IMPORT_PATTERNS = [
   { re: /from\s+langchain\.(?:prompts|schema|chains|memory|document_loaders|output_parsers|callbacks)\b/g, label: "legacy langchain.* submodule (moved to langchain_core/langchain_community/langchain_classic — see the v1 migration guide)" },
 ];
 
+// The OpenAI Assistants API was shut down 26 Aug 2026 — any example still
+// calling it is not just stale, it no longer works at all. Use the
+// Responses API (a Conversation object plus hosted tools on responses.create).
+const SUNSET_API_PATTERNS = [
+  { re: /\.beta\.assistants\b/g, label: "beta.assistants (Assistants API, shut down 26 Aug 2026 — use the Responses API)" },
+  { re: /\.beta\.threads\b/g, label: "beta.threads (Assistants API, shut down 26 Aug 2026 — use the Responses API)" },
+];
+
 function walkMd(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, entry.name);
@@ -65,6 +73,11 @@ function scanFile(filePath) {
     for (const { re, label } of LEGACY_IMPORT_PATTERNS) {
       for (const m of block.matchAll(re)) {
         findings.push(`pre-v1 LangChain import: ${label} — "${m[0].slice(0, 80)}"`);
+      }
+    }
+    for (const { re, label } of SUNSET_API_PATTERNS) {
+      for (const m of block.matchAll(re)) {
+        findings.push(`sunset API call: ${label} — "${m[0].slice(0, 80)}"`);
       }
     }
   }

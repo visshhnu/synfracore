@@ -1,49 +1,42 @@
 # OpenAI — Intermediate
 
-## Assistants API (Persistent Threads) — Legacy
+## Stateful Conversations With Hosted Tools (Responses API)
 
-**OpenAI has marked the Assistants API as legacy, with the Responses API as its replacement** (built-in state via `previous_response_id`, plus hosted tools like file search and code interpreter). `(needs verification — confirm the Assistants API's current retirement/sunset timeline and the exact current Responses API call shape against OpenAI's own docs before relying on either for new code)`. The pattern below (threads, runs, polling) is kept here only because a lot of existing code still uses it — for anything new, start with the Responses API instead.
+**The Assistants API was shut down on 26 Aug 2026; use the Responses API.** (Source: OpenAI's Assistants migration guide.) State now lives in a **Conversation** object instead of a persistent "assistant" — pass your instructions/tools with each call instead of storing them server-side, and attach hosted tools like `file_search` and `code_interpreter` directly on the `responses.create` call.
 
 ```python
 import os
 OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
-# Assistants API (legacy): stateful conversations, file upload, code interpreter
 
-# Create an assistant (once, reuse)
-assistant = client.beta.assistants.create(
-    name="DevOps Expert",
-    model=OPENAI_MODEL,
-    instructions="You are an expert DevOps engineer. Analyze configs, write scripts, explain concepts.",
-    tools=[
-        {"type": "code_interpreter"},  # Can run Python code
-        {"type": "file_search"}        # Can search uploaded files
-    ]
-)
-
-# Upload a file (e.g., your Kubernetes configs)
+# Upload a file (e.g., your Kubernetes configs) and index it for search
 with open("production.yaml", "rb") as f:
     uploaded = client.files.create(file=f, purpose="assistants")
+vector_store = client.vector_stores.create(name="devops-docs")
+client.vector_stores.files.create(vector_store_id=vector_store.id, file_id=uploaded.id)
 
-# Create thread (one per conversation)
-thread = client.beta.threads.create()
+# Create a conversation to hold state across turns (replaces a persistent thread)
+conversation = client.conversations.create(items=[])
 
-# Add message with file attachment
-client.beta.threads.messages.create(
-    thread_id=thread.id,
-    role="user",
-    content="Analyze this Kubernetes config for security issues",
-    attachments=[{"file_id": uploaded.id, "tools": [{"type": "file_search"}]}]
+# First turn: ask a question, with hosted tools attached directly on the call
+response = client.responses.create(
+    model=OPENAI_MODEL,
+    conversation=conversation.id,
+    instructions="You are an expert DevOps engineer. Analyze configs, write scripts, explain concepts.",
+    input="Analyze this Kubernetes config for security issues",
+    tools=[
+        {"type": "file_search", "vector_store_ids": [vector_store.id]},
+        {"type": "code_interpreter", "container": {"type": "auto"}},
+    ],
 )
+print(response.output_text)
 
-# Run and wait
-run = client.beta.threads.runs.create_and_poll(
-    thread_id=thread.id,
-    assistant_id=assistant.id
+# Later turn: same conversation id carries the history forward automatically
+response = client.responses.create(
+    model=OPENAI_MODEL,
+    conversation=conversation.id,
+    input="Now write a one-line fix for the issue you found",
 )
-
-if run.status == "completed":
-    messages = client.beta.threads.messages.list(thread_id=thread.id)
-    print(messages.data[0].content[0].text.value)
+print(response.output_text)
 ```
 
 ## Vision and Multimodal

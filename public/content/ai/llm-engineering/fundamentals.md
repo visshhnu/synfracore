@@ -48,12 +48,12 @@ class TicketTriage(BaseModel):
 
 def triage_ticket(ticket_text: str, max_retries: int = 2) -> TicketTriage:
     for attempt in range(max_retries + 1):
-        response = client.chat.completions.parse(
+        response = client.responses.parse(
             model=OPENAI_MODEL,
-            messages=[{"role": "user", "content": f"Triage this support ticket: {ticket_text}"}],
-            response_format=TicketTriage,
+            input=[{"role": "user", "content": f"Triage this support ticket: {ticket_text}"}],
+            text_format=TicketTriage,
         )
-        parsed = response.choices[0].message.parsed
+        parsed = response.output_parsed
         if parsed is not None:
             return parsed
         # A refusal or a parse failure on this attempt — retry, don't crash
