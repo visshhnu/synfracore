@@ -138,6 +138,7 @@ const contentRegistry = new Map<string, string>([
   ["ai/llm-engineering/intermediate","ai/llm-engineering/intermediate"],
   ["ai/llm-engineering/interview","ai/llm-engineering/interview"],
   ["ai/llm-engineering/overview","ai/llm-engineering/overview"],
+  ["ai/llm-engineering/projects","ai/llm-engineering/projects"],
   ["ai/llmops/advanced","ai/llmops/advanced"],
   ["ai/llmops/certification","ai/llmops/certification"],
   ["ai/llmops/cheatsheets","ai/llmops/cheatsheets"],

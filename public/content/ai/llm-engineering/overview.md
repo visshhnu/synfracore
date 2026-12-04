@@ -132,3 +132,5 @@ For 90% of use cases: **Prompt Engineering first → RAG if you need private/cur
 
 ## Who This Is For
 Software engineers adding AI capabilities, ML engineers moving into application development, backend engineers building AI-powered APIs, and anyone building real products with LLMs.
+
+**Practice:** [25 free Evals & LLMOps questions →](/practice/ai-evals-llmops-practice)

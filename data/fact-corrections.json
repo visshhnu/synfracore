@@ -2749,5 +2749,215 @@
     "context": "```text\n# The three pieces, every eval setup needs all three\nGolden set       -- fixed, representative inputs (+ expected outcomes where possible)\nScoring method   -- exact match / rubric / LLM-as-judge / human review\nA tracked number -- comparable across versions and over time\n\n# Scoring methods, by fit\nExact match      -- one genuinely correct answer (classification, extraction)\nRubric-based     -- checklist of specific criteria, applied consistently\nLLM-as-judge     -- scales to open-ended output, inherits the judge's own blind spots\nHuman review     -- slowest, still needed periodically to catch a wrong judge/rubric\n\n# Minimal eval loop\n1. Define the golden set (real inputs, including known-hard cases)\n2. Run current prompt/model against it, score every output\n3. Record aggregate AND per-category breakdown\n4. Change the prompt/model\n5. Re-run, re-score, compare -- a per-category drop matters even if the aggregate looks fine\n\n# Judge-prompt quality checklist\n[ ] Specific, concrete criteria -- not just \"rate this 1-5\"\n[ ] Example outputs for each score level, where practical\n[ ] Calibrated against human ratings on a held-out sample\n[ ] Re-checked periodically, not assumed correct forever\n\n# Two failure modes an aggregate score hides\n- One category gets worse while others improve enough to offset it in the average\n- Gradual production drift that a one-time release-time check never re-runs against\n\n# Evaluating a multi-step agent (not just single-turn output)\n[ ] Was the sequence of actions reasonable?\n[ ] Did each individual tool call use sensible arguments?\n[ ] Did the final outcome actually solve the task?\n      (a correct final answer can still hide a bad intermediate step)\n\n# Keeping a golden set honest\n- Refresh periodically with real, recent inputs\n- Version it explicitly (like code) so a score is tied to a known set version\n- Don't silently overwrite an old version -- keep it for historical comparison\n\n# RAG-specific metrics\nContext precision -- of what was retrieved, how much was relevant\nContext recall     -- of what was relevant, how much did retrieval find\nFaithfulness       -- is each answer claim actually supported by retrieved context\nAnswer relevance   -- does the answer address the question, independent of grounding\n\n# Beyond the golden set\nCI regression gate -- fails the build if a known case starts failing\nOnline eval (A/B, user feedback, traffic sampling) -- catches real, unanticipated usage\nRed-teaming -- adversarial prompts testing whether the system can be misused;\n               versioned and refreshed like a golden set, never a one-time check\n```",
     "source": "public/content/ai/ai-evals/cheatsheets.md (Phase-C2 Part 2 expansion)",
     "note": "Phase-C2 Part 2: the expanded cheatsheet block."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/advanced.md",
+    "old": "```python\nfrom langgraph.graph import StateGraph, END\nfrom typing import TypedDict\n\nclass AgentState(TypedDict):\n    query: str\n    docs: list\n    answer: str\n    attempts: int\n\ndef retrieve(state: AgentState) -> AgentState:\n    state[\"docs\"] = vectordb.search(state[\"query\"], top_k=5)\n    return state\n\ndef generate(state: AgentState) -> AgentState:\n    context = \"\n\".join(d.text for d in state[\"docs\"])\n    state[\"answer\"] = llm.invoke(f\"Context: {context}\nQ: {state['query']}\")\n    state[\"attempts\"] = state.get(\"attempts\", 0) + 1\n    return state\n\ndef validate(state: AgentState) -> str:\n    if state[\"attempts\"] >= 3:\n        return \"end\"\n    if len(state[\"answer\"]) < 20:\n        return \"retrieve\"\n    return \"end\"\n\ngraph = StateGraph(AgentState)\ngraph.add_node(\"retrieve\", retrieve)\ngraph.add_node(\"generate\", generate)\ngraph.add_edge(\"retrieve\", \"generate\")\ngraph.add_conditional_edges(\"generate\", validate, {\"end\": END, \"retrieve\": \"retrieve\"})\ngraph.set_entry_point(\"retrieve\")\napp = graph.compile()\n\nresult = app.invoke({\"query\": \"What is the LUPA threshold for PDGM wound care?\"})\n```",
+    "context": "```python\nfrom langgraph.graph import StateGraph, END\nfrom typing import TypedDict\n\nclass AgentState(TypedDict):\n    query: str\n    docs: list\n    answer: str\n    attempts: int\n\ndef retrieve(state: AgentState) -> AgentState:\n    state[\"docs\"] = vectordb.search(state[\"query\"], top_k=5)\n    return state\n\ndef generate(state: AgentState) -> AgentState:\n    context = \"\n\".join(d.text for d in state[\"docs\"])\n    state[\"answer\"] = llm.invoke(f\"Context: {context}\nQ: {state['query']}\")\n    state[\"attempts\"] = state.get(\"attempts\", 0) + 1\n    return state\n\ndef validate(state: AgentState) -> str:\n    if state[\"attempts\"] >= 3:\n        return \"end\"\n    if len(state[\"answer\"]) < 20:\n        return \"retrieve\"\n    return \"end\"\n\ngraph = StateGraph(AgentState)\ngraph.add_node(\"retrieve\", retrieve)\ngraph.add_node(\"generate\", generate)\ngraph.add_edge(\"retrieve\", \"generate\")\ngraph.add_conditional_edges(\"generate\", validate, {\"end\": END, \"retrieve\": \"retrieve\"})\ngraph.set_entry_point(\"retrieve\")\napp = graph.compile()\n\nresult = app.invoke({\"query\": \"What is the LUPA threshold for PDGM wound care?\"})\n```",
+    "source": "https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals",
+    "note": "Phase-C2 Part 2: fixed a pre-existing unterminated multi-line string bug in the generate() function. Self-context: whole fenced block (old)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/advanced.md",
+    "new": "```python\nfrom langgraph.graph import StateGraph, END\nfrom typing import TypedDict\n\nclass AgentState(TypedDict):\n    query: str\n    docs: list\n    answer: str\n    attempts: int\n\ndef retrieve(state: AgentState) -> AgentState:\n    state[\"docs\"] = vectordb.search(state[\"query\"], top_k=5)\n    return state\n\ndef generate(state: AgentState) -> AgentState:\n    context = \"\\n\".join(d.text for d in state[\"docs\"])\n    state[\"answer\"] = llm.invoke(f\"Context: {context}\\nQ: {state['query']}\")\n    state[\"attempts\"] = state.get(\"attempts\", 0) + 1\n    return state\n\ndef validate(state: AgentState) -> str:\n    if state[\"attempts\"] >= 3:\n        return \"end\"\n    if len(state[\"answer\"]) < 20:\n        return \"retrieve\"\n    return \"end\"\n\ngraph = StateGraph(AgentState)\ngraph.add_node(\"retrieve\", retrieve)\ngraph.add_node(\"generate\", generate)\ngraph.add_edge(\"retrieve\", \"generate\")\ngraph.add_conditional_edges(\"generate\", validate, {\"end\": END, \"retrieve\": \"retrieve\"})\ngraph.set_entry_point(\"retrieve\")\napp = graph.compile()\n\nresult = app.invoke({\"query\": \"What is the LUPA threshold for PDGM wound care?\"})\n```",
+    "context": "```python\nfrom langgraph.graph import StateGraph, END\nfrom typing import TypedDict\n\nclass AgentState(TypedDict):\n    query: str\n    docs: list\n    answer: str\n    attempts: int\n\ndef retrieve(state: AgentState) -> AgentState:\n    state[\"docs\"] = vectordb.search(state[\"query\"], top_k=5)\n    return state\n\ndef generate(state: AgentState) -> AgentState:\n    context = \"\\n\".join(d.text for d in state[\"docs\"])\n    state[\"answer\"] = llm.invoke(f\"Context: {context}\\nQ: {state['query']}\")\n    state[\"attempts\"] = state.get(\"attempts\", 0) + 1\n    return state\n\ndef validate(state: AgentState) -> str:\n    if state[\"attempts\"] >= 3:\n        return \"end\"\n    if len(state[\"answer\"]) < 20:\n        return \"retrieve\"\n    return \"end\"\n\ngraph = StateGraph(AgentState)\ngraph.add_node(\"retrieve\", retrieve)\ngraph.add_node(\"generate\", generate)\ngraph.add_edge(\"retrieve\", \"generate\")\ngraph.add_conditional_edges(\"generate\", validate, {\"end\": END, \"retrieve\": \"retrieve\"})\ngraph.set_entry_point(\"retrieve\")\napp = graph.compile()\n\nresult = app.invoke({\"query\": \"What is the LUPA threshold for PDGM wound care?\"})\n```",
+    "source": "https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals",
+    "note": "Phase-C2 Part 2: fixed a pre-existing unterminated multi-line string bug in the generate() function. Self-context: whole fenced block (new)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/advanced.md",
+    "old": "```python\nfrom langsmith import traceable, Client\nimport os\n\nos.environ[\"LANGCHAIN_TRACING_V2\"] = \"true\"\nos.environ[\"LANGCHAIN_API_KEY\"] = \"lsv2_...\"\nos.environ[\"LANGCHAIN_PROJECT\"] = \"synfracore-rag\"\n\n@traceable(run_type=\"chain\")\ndef rag_pipeline(question: str) -> str:\n    docs = retrieve(question)          # auto-traced\n    prompt = build_prompt(docs, question)\n    answer = llm.invoke(prompt)        # auto-traced\n    return answer\n```",
+    "context": "```python\nfrom langsmith import traceable, Client\nimport os\n\nos.environ[\"LANGCHAIN_TRACING_V2\"] = \"true\"\nos.environ[\"LANGCHAIN_API_KEY\"] = \"lsv2_...\"\nos.environ[\"LANGCHAIN_PROJECT\"] = \"synfracore-rag\"\n\n@traceable(run_type=\"chain\")\ndef rag_pipeline(question: str) -> str:\n    docs = retrieve(question)          # auto-traced\n    prompt = build_prompt(docs, question)\n    answer = llm.invoke(prompt)        # auto-traced\n    return answer\n```",
+    "source": "https://docs.smith.langchain.com/",
+    "note": "Phase-C2 Part 2: removed the hard-coded LangSmith API key placeholder assignment in favor of reading LANGCHAIN_API_KEY from the environment directly. Self-context: whole fenced block (old)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/advanced.md",
+    "new": "```python\nfrom langsmith import traceable\nimport os\n\n# Set LANGCHAIN_API_KEY/LANGCHAIN_PROJECT in the environment (never\n# hard-code a key) before this import runs; tracing reads them automatically.\nos.environ[\"LANGCHAIN_TRACING_V2\"] = \"true\"\n\n@traceable(run_type=\"chain\")\ndef rag_pipeline(question: str) -> str:\n    docs = retrieve(question)          # auto-traced\n    prompt = build_prompt(docs, question)\n    answer = llm.invoke(prompt)        # auto-traced\n    return answer\n```",
+    "context": "```python\nfrom langsmith import traceable\nimport os\n\n# Set LANGCHAIN_API_KEY/LANGCHAIN_PROJECT in the environment (never\n# hard-code a key) before this import runs; tracing reads them automatically.\nos.environ[\"LANGCHAIN_TRACING_V2\"] = \"true\"\n\n@traceable(run_type=\"chain\")\ndef rag_pipeline(question: str) -> str:\n    docs = retrieve(question)          # auto-traced\n    prompt = build_prompt(docs, question)\n    answer = llm.invoke(prompt)        # auto-traced\n    return answer\n```",
+    "source": "https://docs.smith.langchain.com/",
+    "note": "Phase-C2 Part 2: removed the hard-coded LangSmith API key placeholder assignment in favor of reading LANGCHAIN_API_KEY from the environment directly. Self-context: whole fenced block (new)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "```python\nimport anthropic\nclient = anthropic.Anthropic()\nmsg = client.messages.create(\n    model=\"claude-3-5-sonnet-20241022\", max_tokens=1024,\n    system=\"...\", messages=[{\"role\": \"user\", \"content\": \"...\"}]\n)\nprint(msg.content[0].text)\n```",
+    "context": "```python\nimport anthropic\nclient = anthropic.Anthropic()\nmsg = client.messages.create(\n    model=\"claude-3-5-sonnet-20241022\", max_tokens=1024,\n    system=\"...\", messages=[{\"role\": \"user\", \"content\": \"...\"}]\n)\nprint(msg.content[0].text)\n```",
+    "source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+    "note": "Phase-C2 Part 2: pinned the model to MODEL = os.environ[\"LLM_MODEL\"] instead of a hard-coded claude-3-5-sonnet-20241022 id, and removed hard-coded prices/context-window size from the Model Selection and Token Math sections. Self-context: whole fenced block (old)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "new": "```python\nimport os\nimport anthropic\n\nMODEL = os.environ[\"LLM_MODEL\"]  # set to a current model from your provider's docs\nclient = anthropic.Anthropic()\nmsg = client.messages.create(\n    model=MODEL, max_tokens=1024,\n    system=\"...\", messages=[{\"role\": \"user\", \"content\": \"...\"}]\n)\nprint(msg.content[0].text)\n```",
+    "context": "```python\nimport os\nimport anthropic\n\nMODEL = os.environ[\"LLM_MODEL\"]  # set to a current model from your provider's docs\nclient = anthropic.Anthropic()\nmsg = client.messages.create(\n    model=MODEL, max_tokens=1024,\n    system=\"...\", messages=[{\"role\": \"user\", \"content\": \"...\"}]\n)\nprint(msg.content[0].text)\n```",
+    "source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+    "note": "Phase-C2 Part 2: pinned the model to MODEL = os.environ[\"LLM_MODEL\"] instead of a hard-coded claude-3-5-sonnet-20241022 id, and removed hard-coded prices/context-window size from the Model Selection and Token Math sections. Self-context: whole fenced block (new)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "```python\nfrom qdrant_client import QdrantClient, models\n\n# Dense vector search (semantic)\ndense_results = client.search(\n    collection_name=\"docs\",\n    query_vector=embed(query),\n    limit=20\n)\n\n# Sparse search via BM25 (keyword match)\nfrom rank_bm25 import BM25Okapi\nbm25 = BM25Okapi([doc.split() for doc in corpus])\nsparse_scores = bm25.get_scores(query.split())\n\n# Merge both with Reciprocal Rank Fusion\ndef rrf(lists, k=60):\n    scores = {}\n    for lst in lists:\n        for rank, doc_id in enumerate(lst):\n            scores[doc_id] = scores.get(doc_id, 0) + 1/(k + rank + 1)\n    return sorted(scores, key=lambda x: scores[x], reverse=True)\n```",
+    "context": "```python\nfrom qdrant_client import QdrantClient, models\n\n# Dense vector search (semantic)\ndense_results = client.search(\n    collection_name=\"docs\",\n    query_vector=embed(query),\n    limit=20\n)\n\n# Sparse search via BM25 (keyword match)\nfrom rank_bm25 import BM25Okapi\nbm25 = BM25Okapi([doc.split() for doc in corpus])\nsparse_scores = bm25.get_scores(query.split())\n\n# Merge both with Reciprocal Rank Fusion\ndef rrf(lists, k=60):\n    scores = {}\n    for lst in lists:\n        for rank, doc_id in enumerate(lst):\n            scores[doc_id] = scores.get(doc_id, 0) + 1/(k + rank + 1)\n    return sorted(scores, key=lambda x: scores[x], reverse=True)\n```",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: added an RRF explanation comment. Self-context: whole fenced block (old)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "new": "```python\nfrom qdrant_client import QdrantClient, models\n\n# Dense vector search (semantic)\ndense_results = client.search(\n    collection_name=\"docs\",\n    query_vector=embed(query),\n    limit=20\n)\n\n# Sparse search via BM25 (keyword match)\nfrom rank_bm25 import BM25Okapi\nbm25 = BM25Okapi([doc.split() for doc in corpus])\nsparse_scores = bm25.get_scores(query.split())\n\n# Merge both with Reciprocal Rank Fusion — a document ranked highly by\n# EITHER method scores well in the merged list, without needing the two\n# very different scoring scales (cosine similarity vs. BM25 score) to be\n# normalized against each other first.\ndef rrf(lists, k=60):\n    scores = {}\n    for lst in lists:\n        for rank, doc_id in enumerate(lst):\n            scores[doc_id] = scores.get(doc_id, 0) + 1/(k + rank + 1)\n    return sorted(scores, key=lambda x: scores[x], reverse=True)\n```",
+    "context": "```python\nfrom qdrant_client import QdrantClient, models\n\n# Dense vector search (semantic)\ndense_results = client.search(\n    collection_name=\"docs\",\n    query_vector=embed(query),\n    limit=20\n)\n\n# Sparse search via BM25 (keyword match)\nfrom rank_bm25 import BM25Okapi\nbm25 = BM25Okapi([doc.split() for doc in corpus])\nsparse_scores = bm25.get_scores(query.split())\n\n# Merge both with Reciprocal Rank Fusion — a document ranked highly by\n# EITHER method scores well in the merged list, without needing the two\n# very different scoring scales (cosine similarity vs. BM25 score) to be\n# normalized against each other first.\ndef rrf(lists, k=60):\n    scores = {}\n    for lst in lists:\n        for rank, doc_id in enumerate(lst):\n            scores[doc_id] = scores.get(doc_id, 0) + 1/(k + rank + 1)\n    return sorted(scores, key=lambda x: scores[x], reverse=True)\n```",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: added an RRF explanation comment. Self-context: whole fenced block (new)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "```python\nwith client.chat.completions.stream(\n    model=\"gpt-4o\",\n    messages=messages\n) as stream:\n    for chunk in stream:\n        delta = chunk.choices[0].delta.content\n        if delta:\n            print(delta, end=\"\", flush=True)\n```",
+    "context": "```python\nwith client.chat.completions.stream(\n    model=\"gpt-4o\",\n    messages=messages\n) as stream:\n    for chunk in stream:\n        delta = chunk.choices[0].delta.content\n        if delta:\n            print(delta, end=\"\", flush=True)\n```",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: pinned the model to OPENAI_MODEL and added prose. Self-context: whole fenced block (old)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "new": "```python\nimport os\nOPENAI_MODEL = os.environ[\"OPENAI_MODEL\"]  # set to a current model from your provider's docs\nwith client.chat.completions.stream(\n    model=OPENAI_MODEL,\n    messages=messages\n) as stream:\n    for chunk in stream:\n        delta = chunk.choices[0].delta.content\n        if delta:\n            print(delta, end=\"\", flush=True)\n```",
+    "context": "```python\nimport os\nOPENAI_MODEL = os.environ[\"OPENAI_MODEL\"]  # set to a current model from your provider's docs\nwith client.chat.completions.stream(\n    model=OPENAI_MODEL,\n    messages=messages\n) as stream:\n    for chunk in stream:\n        delta = chunk.choices[0].delta.content\n        if delta:\n            print(delta, end=\"\", flush=True)\n```",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: pinned the model to OPENAI_MODEL and added prose. Self-context: whole fenced block (new)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "```python\nimport hashlib, json\nimport redis\n\nr = redis.Redis()\n\ndef cached_llm(prompt, model=\"gpt-4o-mini\", ttl=3600):\n    key = \"llm:\" + hashlib.sha256(f\"{model}:{prompt}\".encode()).hexdigest()\n    cached = r.get(key)\n    if cached:\n        return json.loads(cached)\n    result = llm_call(prompt, model)\n    r.setex(key, ttl, json.dumps(result))\n    return result\n```",
+    "context": "```python\nimport hashlib, json\nimport redis\n\nr = redis.Redis()\n\ndef cached_llm(prompt, model=\"gpt-4o-mini\", ttl=3600):\n    key = \"llm:\" + hashlib.sha256(f\"{model}:{prompt}\".encode()).hexdigest()\n    cached = r.get(key)\n    if cached:\n        return json.loads(cached)\n    result = llm_call(prompt, model)\n    r.setex(key, ttl, json.dumps(result))\n    return result\n```",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed hard-coded cost-optimisation percentages from the surrounding table and added prose. Self-context: whole fenced block (old)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "new": "```python\nimport os\nOPENAI_MODEL = os.environ[\"OPENAI_MODEL\"]  # set to a current model from your provider's docs\nimport hashlib, json\nimport redis\n\nr = redis.Redis()\n\ndef cached_llm(prompt, model=OPENAI_MODEL, ttl=3600):\n    key = \"llm:\" + hashlib.sha256(f\"{model}:{prompt}\".encode()).hexdigest()\n    cached = r.get(key)\n    if cached:\n        return json.loads(cached)\n    result = llm_call(prompt, model)\n    r.setex(key, ttl, json.dumps(result))\n    return result\n```",
+    "context": "```python\nimport os\nOPENAI_MODEL = os.environ[\"OPENAI_MODEL\"]  # set to a current model from your provider's docs\nimport hashlib, json\nimport redis\n\nr = redis.Redis()\n\ndef cached_llm(prompt, model=OPENAI_MODEL, ttl=3600):\n    key = \"llm:\" + hashlib.sha256(f\"{model}:{prompt}\".encode()).hexdigest()\n    cached = r.get(key)\n    if cached:\n        return json.loads(cached)\n    result = llm_call(prompt, model)\n    r.setex(key, ttl, json.dumps(result))\n    return result\n```",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed hard-coded cost-optimisation percentages from the surrounding table and added prose. Self-context: whole fenced block (new)."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "20241022",
+    "context": "    model=\"claude-3-5-sonnet-20241022\", max_tokens=1024,",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"20241022\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "200",
+    "context": "| Long doc analysis | Claude Sonnet (200K) | Medium |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"200\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "$0.15",
+    "context": "- gpt-4o-mini: $0.15/M input, $0.60/M output",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"$0.15\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "$0.60",
+    "context": "- gpt-4o-mini: $0.15/M input, $0.60/M output",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"$0.60\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "$2.50",
+    "context": "- gpt-4o: $2.50/M input, $10/M output",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"$2.50\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "$10",
+    "context": "- gpt-4o: $2.50/M input, $10/M output",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"$10\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/cheatsheets.md",
+    "old": "$0.02",
+    "context": "- text-embedding-3-small: $0.02/M tokens",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"$0.02\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/fundamentals.md",
+    "old": "6",
+    "context": "cost_input = response.usage.prompt_tokens / 1e6 * 0.15",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"6\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/fundamentals.md",
+    "old": "0.15",
+    "context": "cost_input = response.usage.prompt_tokens / 1e6 * 0.15",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"0.15\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/fundamentals.md",
+    "old": "0.60",
+    "context": "cost_output = response.usage.completion_tokens / 1e6 * 0.60",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"0.60\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "40",
+    "context": "| Cache repeated queries in Redis | 40-80% |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"40\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "80%",
+    "context": "| Cache repeated queries in Redis | 40-80% |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"80%\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "80",
+    "context": "| Cache repeated queries in Redis | 40-80% |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"80\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "90%",
+    "context": "| Use gpt-4o-mini for simple tasks | 80-90% |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"90%\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "10",
+    "context": "| Reduce max_tokens to actual need | 10-30% |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"10\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "30%",
+    "context": "| Reduce max_tokens to actual need | 10-30% |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"30%\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "20%",
+    "context": "| Compress prompts with gzip-like rewriting | 5-20% |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"20%\" was part of that old text and no longer appears verbatim."
+  },
+  {
+    "file": "public/content/ai/llm-engineering/intermediate.md",
+    "old": "50%",
+    "context": "| OpenAI Batch API | 50% on large workloads |",
+    "source": "https://platform.openai.com/docs/pricing",
+    "note": "Phase-C2 Part 2: removed as part of a Part 2 depth/cleanup edit to this file (see this file's other Phase-C2 correction entries). The bare fact \"50%\" was part of that old text and no longer appears verbatim."
   }
 ]

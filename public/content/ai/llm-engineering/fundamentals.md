@@ -3,6 +3,67 @@
 ## What LLM Engineers Build
 LLM engineers build production applications on top of Large Language Models. The core work is not training models — it is building reliable, fast, cost-effective pipelines that use pre-trained models via API.
 
+## From Prompting to Context Engineering
+
+**One-line idea:** Prompting is writing one good instruction; context engineering is deciding, deliberately, everything else that goes into the context window alongside it — and in a real application, that's most of what determines quality.
+
+**Everyday comparison:** A great question to a consultant still gets a weak answer if you hand them the wrong background documents, too many irrelevant ones, or none at all. The question (the prompt) matters, but what you put in front of them before asking it usually matters more.
+
+:::simple
+**One-line idea:** A production prompt is rarely just "the instruction" — it's an assembly of several pieces, each one a separate thing to get right.
+
+| Piece | What it contributes |
+|---|---|
+| System instructions | Role, tone, constraints that apply to every turn |
+| Retrieved context | Facts pulled in for this specific question (see `ai/rag`) |
+| Conversation history | What's been said so far — summarized or pruned once it gets long |
+| Tool results | Output from an earlier tool call, if any (see `ai/ai-agents`) |
+| The actual user question | What's being asked right now |
+
+**Try it in 2 minutes:** A support bot's answers have started citing outdated refund policy numbers from three versions ago. The system prompt hasn't changed. What's the likely context-engineering problem?
+
+**Answer:** The retrieved-context piece, not the system prompt — likely a stale document in the retrieval index (see `ai/rag`'s re-indexing section) feeding old numbers into the context window every time, regardless of how good the instruction wording is.
+
+**Common mistake + fix:** Tuning prompt wording for hours when the actual problem is what's being fed into context. Fix: check what's actually in the context window for a failing case before assuming the instruction itself needs rewording.
+
+**Memory line:** A weak answer is a context-engineering bug as often as it's a prompt-wording bug — check what's in the window, not just what the instruction says.
+:::
+
+## Structured Outputs: JSON Schema, Validation, Retries
+
+**One-line idea:** Asking a model to "return JSON" in plain English gets you JSON most of the time; a schema-constrained structured-output call gets you JSON that actually matches your schema, every time.
+
+```python
+import os, json
+from pydantic import BaseModel
+from openai import OpenAI
+
+OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
+client = OpenAI()
+
+class TicketTriage(BaseModel):
+    category: str
+    priority: str
+    summary: str
+
+def triage_ticket(ticket_text: str, max_retries: int = 2) -> TicketTriage:
+    for attempt in range(max_retries + 1):
+        response = client.chat.completions.parse(
+            model=OPENAI_MODEL,
+            messages=[{"role": "user", "content": f"Triage this support ticket: {ticket_text}"}],
+            response_format=TicketTriage,
+        )
+        parsed = response.choices[0].message.parsed
+        if parsed is not None:
+            return parsed
+        # A refusal or a parse failure on this attempt — retry, don't crash
+    raise ValueError(f"Failed to get a valid structured response after {max_retries + 1} attempts")
+```
+
+**Common mistake + fix:** Asking for JSON in the prompt text and parsing it with `json.loads()`, with no fallback when the model wraps the JSON in explanatory prose or gets a field name slightly wrong. Fix: use the provider's schema-constrained structured-output mode (shown above) when it's available, and always keep a retry path for the rare case it still comes back empty or invalid — never let one malformed response crash a whole pipeline.
+
+**Memory line:** "Return JSON" is a request. A schema-constrained structured-output call is a guarantee — use the guarantee whenever the API offers one.
+
 ## Core API Interaction Pattern
 ```python
 import os
@@ -20,9 +81,35 @@ response = client.chat.completions.create(
     max_tokens=500,
 )
 answer = response.choices[0].message.content
-cost_input = response.usage.prompt_tokens / 1e6 * 0.15
-cost_output = response.usage.completion_tokens / 1e6 * 0.60
+# Track token counts, not a hard-coded price — rates change by model and
+# over time; look up current per-token pricing from your provider's docs
+# (or your own billing config) when you need an actual dollar figure.
+input_tokens = response.usage.prompt_tokens
+output_tokens = response.usage.completion_tokens
 ```
+
+## Tool Calling, Briefly
+
+**One-line idea:** Tool calling is how a model asks your code to go do something and report back — the model never runs the tool itself, it only describes which one to call and with what arguments.
+
+```python
+tools = [{
+    "type": "function",
+    "function": {
+        "name": "get_order_status",
+        "description": "Look up the current status of a customer order by ID",
+        "parameters": {
+            "type": "object",
+            "properties": {"order_id": {"type": "string"}},
+            "required": ["order_id"],
+        },
+    },
+}]
+```
+
+This is the foundation a full agent loop builds on top of (deciding which tools to call, when to stop, how to handle a failed call) — see [`ai/ai-agents`](/academies/ai/ai-agents/fundamentals) for that fuller loop, rather than duplicating it here.
+
+**Memory line:** The model picks the tool and the arguments. Your code is still the one that actually runs it.
 
 ## Key Parameters
 | Parameter | What It Does | Good Defaults |
@@ -33,7 +120,13 @@ cost_output = response.usage.completion_tokens / 1e6 * 0.60
 | frequency_penalty | Reduce repetition | 0.3-0.5 for long outputs |
 
 ## Tokens — What They Are
-One token is roughly 0.75 words. Pricing is per token. Count tokens before sending:
+
+**One-line idea:** A token is the actual unit a model reads and bills by — not a word, not a character, and the difference matters once you're estimating cost or fitting text into a context window.
+
+**Everyday comparison:** Word count is how a human skims a document's length. Token count is how the model's meter actually runs — the two track each other loosely but aren't the same measurement, the way a car's odometer and its fuel gauge both describe the trip but aren't interchangeable.
+
+One token is roughly 0.75 words for English text, though this varies by language and content (code and non-English text often tokenize less efficiently). Count tokens before sending a request, so you can budget context-window space and estimate relative cost without guessing:
+
 ```python
 import os
 import tiktoken
@@ -42,6 +135,8 @@ OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your pr
 enc = tiktoken.encoding_for_model(OPENAI_MODEL)
 count = len(enc.encode(your_text))
 ```
+
+**Common mistake + fix:** Estimating token count from word count alone when deciding whether a prompt fits a context window. Fix: actually count tokens with the tokenizer above (or your provider's equivalent) before assuming a prompt fits — the 0.75 ratio is a rough average, not a guarantee for any specific piece of text.
 
 ## Prompt Template Pattern
 ```python
@@ -90,6 +185,9 @@ def rag_query(question, vectordb):
 ```
 
 ## Basic Evaluation
+
+**One-line idea:** "It looked right when I read a few outputs" isn't evaluation — a repeatable check against the same set of inputs every time is. See [`ai/ai-evals`](/academies/ai/ai-evals/fundamentals) for the full treatment; the three checks below are the minimum before shipping anything RAG-based.
+
 Always measure your RAG before shipping:
 - **Faithfulness**: Does the answer match the retrieved context?
 - **Relevancy**: Does the answer address the question?
@@ -119,6 +217,8 @@ splitter = RecursiveCharacterTextSplitter(
 )
 chunks = splitter.split_documents(documents)
 ```
+
+**Common mistake + fix:** Using one fixed chunk size for every document type. Fix: technical docs and legal/compliance text usually need larger chunks since context matters more there; short FAQ-style content works fine with smaller ones — see `ai/rag`'s Fundamentals page for the full chunking trade-off.
 
 ## First 30-Day Learning Path
 1. Week 1: OpenAI/Anthropic API basics, prompt engineering fundamentals

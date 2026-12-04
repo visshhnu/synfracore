@@ -25,30 +25,25 @@ vector = emb.data[0].embedding  # 1536-dim list
 
 ### Anthropic Claude
 ```python
+import os
 import anthropic
+
+MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 client = anthropic.Anthropic()
 msg = client.messages.create(
-    model="claude-3-5-sonnet-20241022", max_tokens=1024,
+    model=MODEL, max_tokens=1024,
     system="...", messages=[{"role": "user", "content": "..."}]
 )
 print(msg.content[0].text)
 ```
 
 ## Model Selection
-| Task | Model | Cost |
-|------|-------|------|
-| Simple Q&A | gpt-4o-mini | Cheapest |
-| Complex reasoning | gpt-4o | Medium |
-| Long doc analysis | Claude Sonnet (200K) | Medium |
-| Deep reasoning | o1, o3 | Most expensive |
-| Local/private | Llama 3.1 via Ollama | Free |
-| Embeddings | text-embedding-3-small | Very cheap |
+
+Check your provider's current docs for available models, pricing, and context-window sizes — these change often enough that specific numbers here would go stale. As a rough shape: a flagship model for complex reasoning, a smaller/cheaper variant for simple tasks, a dedicated embedding model, and (optionally) a locally-run open-source model for free/private inference.
 
 ## Token Math
-- 1 token ≈ 0.75 words
-- gpt-4o-mini: $0.15/M input, $0.60/M output
-- gpt-4o: $2.50/M input, $10/M output
-- text-embedding-3-small: $0.02/M tokens
+- 1 token ≈ 0.75 words (rough estimate, varies by tokenizer and language)
+- Check your provider's current pricing page for per-token cost — it changes by model and over time
 
 ## Chunking Reference
 | Strategy | Chunk Size | Overlap | Best For |

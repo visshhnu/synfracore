@@ -27,7 +27,7 @@ const FENCED_BLOCK_RE = /```[^\n]*\n[\s\S]*?```/g;
 // Hard-coded chat model ids — embedding model names (text-embedding-*,
 // embed-v3, nomic-embed-text, etc.) deliberately don't match this; those
 // stay as labelled examples per this task's own rules.
-const MODEL_ID_RE = /["'`](?:gpt-[0-9][\w.\-]*|claude-(?:opus|sonnet|haiku)-[0-9][\w.\-]*)["'`]/g;
+const MODEL_ID_RE = /["'`](?:gpt-[0-9][\w.\-]*|claude-(?:opus|sonnet|haiku)-[0-9][\w.\-]*|claude-[0-9](?:\.[0-9]+|-[0-9]+)*-(?:opus|sonnet|haiku)(?:-[\w.\-]*)?)["'`]/g;
 
 // Pre-v1 LangChain import paths. `from langchain.agents import ...` is
 // still valid in v1 (it's where create_agent now lives), so that one is
