@@ -381,7 +381,7 @@ print(results)
 
 **Answer:** Both — fine-tuning (or careful prompting) locks in the three-part format consistently, while RAG keeps the product knowledge current without needing to retrain every time a product launches.
 
-**Common mistake + fix:** Reaching for fine-tuning to "teach" a model new facts. Fix: fine-tuning is a poor tool for fact injection — it's slow, expensive to update, and the model can still get facts wrong even after training on them. RAG is almost always the better tool for that specific job.
+**Common mistake + fix:** Trying to bake new facts into a model permanently through fine-tuning. Fix: fine-tuning is a poor tool for fact injection — it's slow, expensive to update, and the model can still get facts wrong even after training on them. RAG is almost always the better tool for that specific job.
 
 **Memory line:** RAG = what the model knows right now. Fine-tuning = how the model always behaves.
 :::
