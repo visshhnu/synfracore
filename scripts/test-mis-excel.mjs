@@ -311,6 +311,70 @@ function pctAchievement(achieved, target) {
   check("pe1-fundamentals: ORD00010's per-row revenue (the overstatement amount) is 163.50", ord10Revenue === 163.5, `got ${ord10Revenue}`);
 }
 
+// ───────────────────────── ai-at-work/intermediate.md: SUMIFS trailing-space + text-vs-date Month worked example ─────────────────────────
+// Synthetic data (not the real CSVs above) — verifies the exact bug/fix
+// claim the ai-at-work lesson content makes about =SUMIFS(Sales, Region,
+// "North", Month, "Jan"), reimplemented as plain JS the same way the
+// pure-logic blocks above (log-002, dyn-003) are, since SUMIFS' exact-text
+// matching and TEXT()'s date-to-month-label conversion are both
+// straightforward to reproduce without an Excel engine.
+function sumifsExactMatch(rows, region, month) {
+  // SUMIFS: an exact (case-insensitive, but NOT trim-insensitive) text
+  // match on both criteria columns — a stray trailing space in the data
+  // is NOT stripped before comparing, unlike capitalization.
+  return rows
+    .filter((r) => r.region.toLowerCase() === region.toLowerCase() && r.month === month)
+    .reduce((sum, r) => sum + r.amount, 0);
+}
+function textMmm(dateStr) {
+  // =TEXT(date, "mmm") — the helper column fix for a real-date Month column.
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return MONTHS[new Date(dateStr).getUTCMonth()];
+}
+{
+  // Bug 1: a trailing space on one "North" row ("North ") makes SUMIFS'
+  // exact-text match silently exclude it, undercounting the true total.
+  const spacedRows = [
+    { region: "North ", month: "Jan", amount: 1000 }, // trailing space — should match "North" but won't, uncorrected
+    { region: "North", month: "Jan", amount: 500 },
+    { region: "South", month: "Jan", amount: 300 },
+  ];
+  check(
+    "ai-at-work/intermediate SUMIFS bug: a trailing space on 'North ' breaks the exact-text match, undercounting the true North/Jan total",
+    sumifsExactMatch(spacedRows, "North", "Jan") === 500 && sumifsExactMatch(spacedRows, "North", "Jan") !== 1500,
+    `got ${sumifsExactMatch(spacedRows, "North", "Jan")}, expected 500 (the 1000 row is silently excluded by the trailing space)`
+  );
+  // Fix: TRIM the region column (or match against a helper TRIM'd column)
+  // before summing — this is exactly what the lesson's fix instructs.
+  const trimmedRows = spacedRows.map((r) => ({ ...r, region: r.region.trim() }));
+  check(
+    "ai-at-work/intermediate SUMIFS fix: TRIM-ing the Region column recovers the full North/Jan total (1500)",
+    sumifsExactMatch(trimmedRows, "North", "Jan") === 1500,
+    `got ${sumifsExactMatch(trimmedRows, "North", "Jan")}`
+  );
+
+  // Bug 2: the Month column holds real dates, not the text "Jan" — the
+  // criterion "Jan" matches nothing, so the formula returns 0 (the tell
+  // that something is wrong), not a merely-wrong-but-nonzero number.
+  const dateRows = [
+    { region: "North", month: "2026-01-15", amount: 1000 },
+    { region: "North", month: "2026-02-10", amount: 500 },
+  ];
+  check(
+    "ai-at-work/intermediate SUMIFS bug: a real-date Month column makes the 'Jan' criterion match zero rows (total = 0)",
+    sumifsExactMatch(dateRows, "North", "Jan") === 0,
+    `got ${sumifsExactMatch(dateRows, "North", "Jan")}, expected 0`
+  );
+  // Fix: a helper column with =TEXT(Date, "mmm") gives "Jan" a real text
+  // value to match against.
+  const helperColRows = dateRows.map((r) => ({ ...r, month: textMmm(r.month) }));
+  check(
+    "ai-at-work/intermediate SUMIFS fix: a TEXT(date, \"mmm\") helper column lets 'Jan' match correctly (1000)",
+    sumifsExactMatch(helperColRows, "North", "Jan") === 1000,
+    `got ${sumifsExactMatch(helperColRows, "North", "Jan")}`
+  );
+}
+
 // ───────────────────────── Report: not machine-verifiable ─────────────────────────
 const UNVERIFIABLE = [
   ["mis-executive-gov-003", "VBA macro (RefreshAndSave) — no VBA host in this environment; answer makes no specific computed claim, kept to macro-behavior description"],

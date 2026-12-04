@@ -36,7 +36,7 @@ Format: One short paragraph, plain language, no jargon, end with one
 clear action item.
 ```
 
-**Worked example:** An AI tool is asked to write a SUMIFS formula totaling sales for "Region = North" and "Month = Jan." It returns `=SUMIFS(Sales, Region, "North", Month, "Jan")`. Before trusting this on the full sheet, test it on 3 rows: one clear North-Jan row (should be included), one South-Jan row (should be excluded), and one North-Feb row (should also be excluded). If the formula includes a row it shouldn't, the likely cause is a data-entry inconsistency (for example, "north" vs. "North" with different capitalization) — a problem the formula can't fix on its own, and one you'd never notice without testing specific rows first.
+**Worked example:** An AI tool is asked to write a SUMIFS formula totaling sales for "Region = North" and "Month = Jan." It returns `=SUMIFS(Sales, Region, "North", Month, "Jan")`. Before trusting this on the full sheet, test it on 3 rows: one clear North-Jan row (should be included), one South-Jan row (should be excluded), and one North-Feb row (should also be excluded). The 3-row test can expose two real problems here, neither of which is capitalization — SUMIFS matches text case-insensitively, so "north" vs. "North" was never actually a risk. The first real problem: if the Region column has a trailing space from an export ("North "), SUMIFS' exact-text match against "North" silently excludes that row, so the North-Jan test row comes back excluded when it should be included. The second: if the Month column actually holds real dates (not the text "Jan"), the criterion "Jan" matches nothing at all — the full-sheet total comes back as 0, which is itself the tell that something is wrong. **The fix:** wrap the comparison values in `TRIM()` to catch stray spaces (`=SUMIFS(Sales, TRIM(Region), "North", Month, "Jan")` won't work directly inside SUMIFS, so trim the source column itself, or match against a helper column that already has `=TRIM(Region)` in it), and add a helper column with `=TEXT(Date, "mmm")` next to the real date column so "Jan" has an actual text value to match against.
 
 ## Medical Coding
 
@@ -46,7 +46,7 @@ clear action item.
 3. Document your own specific clinical or guideline-based reasoning whenever you override an AI-suggested code — not just "disagreed with the tool."
 
 **Don't:**
-1. Don't paste real chart content or patient health information (PHI) into a general-purpose AI tool. Chart content is PHI, and an everyday public AI tool doesn't sit inside your employer's HIPAA business-associate agreements the way your real coding and EMR systems do. That holds even if you strip obvious identifiers or share only a small excerpt — the clinical detail left behind can still identify the patient.
+1. Don't paste real chart content or patient health information (PHI) into a general-purpose AI tool. Chart content is PHI, and an everyday public AI tool doesn't sit inside your employer's HIPAA business-associate agreements the way your real coding and EMR systems do. Removing a name isn't de-identification — only data de-identified through your company's approved process is safe to use.
 2. Don't accept any AI or CAC code suggestion without checking it against the documentation yourself — you are still responsible for every code, the same as if you'd looked it up by hand.
 3. Don't use an unapproved AI tool for PHI "just this once to save time" — a genuine privacy or compliance problem costs far more than the few minutes saved.
 
@@ -67,7 +67,7 @@ sequencing practice.
 Format: 80 words, clearly marked as a fictional practice scenario.
 ```
 
-**Worked example:** A CAC tool suggests a code for a chart with an "overridden presumption" — a clinical detail where the documentation explicitly overturns what would otherwise be the default coding assumption. These exceptions are exactly where AI/CAC tools are especially likely to get it wrong, since the tool pattern-matches against the common case. A coder who checks the actual documentation (not just the suggestion) catches the override and documents the specific line in the chart that supports the different code — the standard needed to defend the decision on audit, same as any coding decision, AI-assisted or not.
+**Worked example:** A chart lists Type 2 diabetes and chronic kidney disease (CKD). By default, ICD-10-CM presumes these are linked — per Guideline I.A.15, "with" in the Alphabetic Index links diabetes and CKD even if the provider never writes "caused by," so the combination code E11.22 (plus a CKD-stage code) is normally correct. A CAC tool, pattern-matching on exactly that common case, suggests E11.22. But this specific chart's documentation states the CKD is due to the patient's longstanding hypertension, not the diabetes — an explicit statement that overrides the usual presumption. E11.22 is wrong here. A coder who checks the documentation (not just the tool's suggestion) catches this, and codes the diabetes and the hypertensive CKD separately, citing the exact chart line that states the real cause — exactly the kind of specific justification an audit would expect, whether or not AI was involved in the first suggestion.
 
 ## HR & Recruitment
 
