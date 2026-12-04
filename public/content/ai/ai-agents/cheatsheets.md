@@ -1,5 +1,7 @@
 # AI Agents — Cheatsheet
 
+A single-page reference: a minimal tool-calling agent loop, an OpenAI-style equivalent, and a simple multi-agent orchestrator. See Fundamentals and Intermediate for the reasoning behind each pattern here.
+
 ```python
 import anthropic, json, subprocess
 client = anthropic.Anthropic()
@@ -58,12 +60,10 @@ def oai_agent(task, tools_def, executor, max_steps=10):
 # ── MULTI-AGENT PATTERN ───────────────────────────────────
 def orchestrator(task):
     plan_agent = agent(f"Break this into 3-5 steps: {task}", max_steps=3)
-    steps = [s.strip() for s in plan_agent.split('
-') if s.strip() and s[0].isdigit()]
+    steps = [s.strip() for s in plan_agent.split("\n") if s.strip() and s[0].isdigit()]
     results = []
     for step in steps:
         result = agent(step, max_steps=5)
         results.append(result)
-    return "
-".join(results)
+    return "\n".join(results)
 ```

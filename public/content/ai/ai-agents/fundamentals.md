@@ -2,6 +2,10 @@
 
 ## What is an Agent
 
+**One-line idea:** An agent is an LLM wrapped in a loop, given tools to act with and memory to track where it is — not a different kind of model, just a different way of using one.
+
+**Everyday comparison:** A plain LLM call is like asking someone a trivia question over a phone call they can't put down — they answer from memory alone, right now, with whatever they already know. An agent is the same person allowed to put you on hold, actually go check something, and call back with a real answer — the loop (hold, check, call back) and the tools (what they can check) are what turn a one-shot answer into an agent.
+
 ```
 Agent = LLM + Tools + Memory + Reasoning loop
 
@@ -15,6 +19,37 @@ ReAct pattern (Reasoning + Acting):
   Thought: Now I have the price, I can answer
   Output: Apple's current stock price is $185.92
 ```
+
+## When NOT to Use an Agent
+
+**One-line idea:** If the steps to solve a task are always the same, in the same order, a fixed workflow is simpler, cheaper, faster, and far easier to debug than an agent.
+
+**Everyday comparison:** You don't hire a consultant to walk you through brushing your teeth — some tasks have one obvious, unchanging sequence of steps, and building a flexible decision-maker to handle them is solving a problem that doesn't exist. An agent earns its complexity when the right next step genuinely depends on what happened in the previous step, not before.
+
+:::simple
+**One-line idea:** The real question isn't "could this be an agent" — it's "does the next step actually depend on what the last step found out."
+
+| Situation | Better fit |
+|---|---|
+| Steps are always the same, in the same order | A fixed script/workflow |
+| The right next action depends on what a previous step discovered | An agent |
+| A human already knows exactly what API calls to make, in what order | A fixed workflow |
+| The system needs to decide WHICH tool to use based on the situation | An agent |
+
+**Try it in 2 minutes:** A task always does: fetch an order, check its status, and send one of three fixed email templates based on that status. Does this need an agent?
+
+**Answer:** No — the logic is a fixed if/elif/else, known in advance, with no step genuinely depending on open-ended reasoning. A plain script is simpler, cheaper, and won't occasionally misread the order status the way a model theoretically could.
+
+**Common mistake + fix:** Reaching for an agent framework because it feels more modern. Fix: a fixed workflow is easier to test, debug, and reason about — only add the complexity of a reasoning loop when the task actually requires deciding, not just executing known steps.
+
+**Memory line:** Known steps, known order → workflow. Steps that depend on what you just found out → agent.
+:::
+
+## Tool / Function Calling: Schemas, Validation, Retries
+
+**One-line idea:** A tool definition is a contract — it tells the model exactly what inputs are valid, and the agent code still has to check that the model actually followed that contract before running anything.
+
+**Everyday comparison:** Giving someone a form to fill out with clearly labeled fields (name, date, amount) is the schema. Still checking that "date" is actually a real date before processing the form, rather than trusting it blindly, is validation. Models are good at filling out the form correctly most of the time — "most of the time" is exactly why validation still matters.
 
 ## Tool Use with Claude
 
@@ -106,7 +141,32 @@ answer = run_agent("Check disk usage and tell me if any partitions are above 80%
 print(answer)
 ```
 
+Notice this loop has no `max_iterations` limit — intentionally left out here to keep the example minimal, but a real agent always needs one (see the earlier `run_agent` example on Overview, which uses `max_turns`). Without a limit, a model that keeps deciding "I need one more piece of information" has no forced exit, and can loop indefinitely, burning API calls the whole time.
+
+**Common mistake + fix:** Trusting that a tool's `input_schema` alone guarantees valid input — a model can still pass a syntactically-valid-but-wrong value (a negative timeout, a path outside an allowed directory). Fix: validate tool inputs in your own code before executing anything, the same way you'd validate any other untrusted input reaching your backend.
+
+:::simple
+**One-line idea:** Retries need to be safe to repeat — a tool call that isn't idempotent can cause real damage if it accidentally runs twice.
+
+**Everyday comparison:** Pressing a crosswalk button twice does nothing extra — pressing it once already registered the request (idempotent). Submitting a payment form twice can charge a customer twice, unless the system is specifically built to recognize "this exact payment was already processed" (also needs to be idempotent, but isn't by default).
+
+| Tool action | Safe to retry blindly? |
+|---|---|
+| Read a file | Yes — reading twice changes nothing |
+| Check disk usage | Yes — read-only |
+| Send an email | No — a naive retry sends it twice |
+| Charge a payment | No — needs an idempotency key to be retry-safe |
+
+**Common mistake + fix:** Automatically retrying every failed tool call the same way. Fix: only auto-retry actions that are naturally idempotent (reads, status checks); for anything with a side effect, either make it idempotent on purpose (an idempotency key, a "has this already happened" check) or require human confirmation before retrying.
+
+**Memory line:** Safe to retry blindly = read-only or naturally idempotent. Everything else needs its own safety net before you automate retries.
+:::
+
 ## Memory Types
+
+**One-line idea:** "Memory" for an agent just means: what information survives past the current message, and where it's actually stored.
+
+**Everyday comparison:** In-context memory is like keeping notes on your own desk during one meeting — available instantly, but gone once the meeting (conversation) ends. External memory is like writing those notes into a shared notebook that's still there next time, even in a completely new meeting.
 
 ```python
 # 1. In-context memory — conversation history in the prompt
@@ -160,3 +220,7 @@ researcher_tools = [web_search, read_url]
 coder_tools = [run_code, read_file, write_file]
 writer_tools = [read_file, write_file]
 ```
+
+**Common mistake + fix:** Giving every specialist agent every tool, "just in case." Fix: give each specialist only the tools its job actually needs — a writer agent with `run_code` access is a bigger blast radius than it needs to be, for no benefit. This is the same least-privilege idea used for human access control, applied to agents.
+
+**Memory line:** An agent is an LLM plus a loop, tools, and memory. Give it only the tools its job needs, validate what it sends those tools, and never retry a non-idempotent action blindly.

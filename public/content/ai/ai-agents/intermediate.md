@@ -1,6 +1,67 @@
 # AI Agents — Intermediate
 
+## Agent Patterns: Beyond a Single Loop
+
+**One-line idea:** ReAct (one model, one loop, reasoning and acting in turns) is the simplest agent pattern — but it isn't the only one, and the right pattern depends on how the work naturally splits up.
+
+**Everyday comparison:** ReAct is one skilled generalist handling a task start to finish, thinking out loud as they go. The patterns below are different ways of organizing a TEAM instead of one person — sometimes a project manager assigns pieces to specialists (planner-executor), sometimes a receptionist just directs you to the right department (router), and sometimes one specialist realizes mid-task that someone else should take over (hand-off).
+
+:::simple
+**One-line idea:** Each multi-step pattern solves a different shape of problem — picking the wrong one adds complexity without solving anything.
+
+| Pattern | How it works | Good fit for |
+|---|---|---|
+| ReAct | One agent, one loop: think, act, observe, repeat | Most single-domain tasks |
+| Planner-executor | One model plans all the steps upfront; a separate step (or model) executes each one | Tasks where the full plan can be reasoned about before acting |
+| Router | A lightweight classification step picks which specialist/tool handles the request | Triage — many possible request types, each needing a different handler |
+| Multi-agent hand-off | One agent recognizes a task needs a different specialty and passes control, with context, to another agent | Tasks that genuinely span multiple domains (research, then code, then review) |
+
+**Try it in 2 minutes:** A customer support system needs to route "billing," "technical," and "general" questions to three different handling flows. Which pattern fits best?
+
+**Answer:** Router — this is exactly a classification-then-dispatch problem, not a multi-step reasoning problem. A router can even be a small, cheap model call, since its only job is picking a category.
+
+**Common mistake + fix:** Building a full multi-agent hand-off system for what's really just routing. Fix: if the "specialists" never need to talk back and forth or share partial results, a router dispatching to separate handlers is simpler and cheaper than true multi-agent hand-off.
+
+**Memory line:** ReAct = one agent looping. Planner-executor = plan first, then do. Router = pick a handler. Hand-off = pass the baton mid-task, with context.
+:::
+
+### Graph-Based Orchestration (LangGraph-style)
+
+**One-line idea:** Instead of a single linear loop, a graph-based orchestrator models an agent's possible paths as nodes and edges — explicit states, and explicit rules for which state comes next.
+
+A ReAct loop is really a special case of a graph with just two nodes (think, act) looping on each other. A more complex workflow — research, then draft, then review, with the possibility of looping back to research if the review fails — is naturally a graph: each stage is a node, and the conditions for moving between them are edges. Modeling it this way (the approach frameworks like LangGraph take) makes a complex agent's actual possible paths visible and testable, instead of being buried inside one large function's if/else logic.
+
+```python
+# Generic graph-based orchestration shape (illustrative, not tied to one library)
+def research_node(state: dict) -> dict:
+    state["findings"] = run_research(state["task"])
+    return state
+
+def draft_node(state: dict) -> dict:
+    state["draft"] = write_draft(state["findings"])
+    return state
+
+def review_node(state: dict) -> dict:
+    state["approved"] = review_draft(state["draft"])
+    return state
+
+def next_step(state: dict) -> str:
+    if "findings" not in state:
+        return "research"
+    if "draft" not in state:
+        return "draft"
+    if not state.get("approved"):
+        return "research"  # loop back — the review found a gap
+    return "done"
+```
+
+**Common mistake + fix:** Building a deeply nested chain of if/else statements to handle an agent's branching logic, then struggling to explain or test it. Fix: modeling the same logic explicitly as nodes and edges (even on paper first) makes every possible path visible, which is exactly what graph-based orchestration frameworks are built to formalize.
+
+**Memory line:** A graph makes an agent's possible paths explicit. A pile of nested if/else statements hides them.
+
 ## Multi-Tool Agents
+
+**One-line idea:** A single agent with several specialized tools (not several agents) is often the simplest way to handle a task that touches multiple systems.
 
 ```python
 import anthropic
