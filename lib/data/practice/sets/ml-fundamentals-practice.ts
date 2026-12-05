@@ -323,12 +323,12 @@ export const mlFundamentalsPractice: PracticeSet = {
       question: "5 house-price predictions (₹ lakh) have errors of 2, −3, 5, −2, −5. Why does RMSE (about 3.66) come out higher than MAE (3.4) on this same data?",
       options: [
         "RMSE always equals MAE on any dataset — this would be a calculation mistake",
-        "RMSE squares each error before averaging, which gives extra weight to the larger error (5 lakh) compared to MAE's simple averaging",
+        "RMSE squares each error before averaging, which gives extra weight to the two larger errors (5 lakh each) compared to MAE's simple averaging",
         "RMSE only counts negative errors",
         "RMSE is measured in different units than MAE",
       ],
       correct: 1,
-      explanation: "Squaring errors before averaging (RMSE) amplifies the effect of the one larger error more than MAE's plain average of absolute errors does.",
+      explanation: "Squaring errors before averaging (RMSE) amplifies the effect of the two larger errors more than MAE's plain average of absolute errors does.",
     },
     {
       id: "ml-25",

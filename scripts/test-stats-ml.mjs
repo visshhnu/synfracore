@@ -27,6 +27,7 @@ import { join, relative } from "node:path";
 import {
   mean, median, mode, variance, std, percentileInc, pearson, linreg,
   studentTCDF, twoTailedP, welchTTest, classificationMetrics, mae, rmse,
+  weightedMean,
 } from "./lib/stats-math.mjs";
 
 const ROOT = process.cwd();
@@ -97,6 +98,7 @@ function computeFixture(f) {
     case "accuracy": return classificationMetrics(d.actual, d.predicted).accuracy;
     case "mae": return mae(d.actual, d.predicted);
     case "rmse": return rmse(d.actual, d.predicted);
+    case "weightedMean": return weightedMean(d.counts, d.averages);
     default: throw new Error(`Unknown op "${f.op}" for fixture "${f.id}"`);
   }
 }

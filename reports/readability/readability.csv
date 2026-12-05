@@ -152,7 +152,7 @@ ai,llmops,interview,false,ai/llmops/interview,/academies/ai/llmops/interview,fal
 ai,llmops,overview,false,ai/llmops/overview,/academies/ai/llmops/overview,false,418,19.9,6,39.1,5.7,5,LLM|RAG|PII|ML|AI,0,1,true,43.1
 ai,llmops,projects,false,ai/llmops/projects,/academies/ai/llmops/projects,false,611,22.6,6,40.3,3.8,3,TEXT|RAG|CLI,0,0,false,31.3
 ai,llmops,roadmap,false,ai/llmops/roadmap,/academies/ai/llmops/roadmap,false,290,14.5,4,34,6.9,0,,0,0,true,25.2
-ai,machine-learning,advanced,false,ai/machine-learning/advanced,/academies/ai/machine-learning/advanced,false,1414,22.4,21,42,4,7,ROC|AUC|LLM|TP|FN|FP|TN,1,1,true,49.5
+ai,machine-learning,advanced,false,ai/machine-learning/advanced,/academies/ai/machine-learning/advanced,false,1336,17.1,4,47.3,3.6,2,LLM|ML,0,1,true,20.8
 ai,machine-learning,cheatsheets,false,ai/machine-learning/cheatsheets,/academies/ai/machine-learning/cheatsheets,false,105,8.8,1,56.1,1.9,0,,0,0,true,13.8
 ai,machine-learning,fundamentals,false,ai/machine-learning/fundamentals,/academies/ai/machine-learning/fundamentals,false,1091,18.2,13,48.9,3.8,0,,0,2,false,30.7
 ai,machine-learning,intermediate,false,ai/machine-learning/intermediate,/academies/ai/machine-learning/intermediate,false,1180,23.1,15,39.1,3.9,0,,0,0,false,29.8
@@ -575,10 +575,10 @@ data,sql,interview,false,data/sql/interview,/academies/data/sql/interview,false,
 data,sql,overview,false,data/sql/overview,/academies/data/sql/overview,false,355,22.2,5,46.3,3.4,3,GRANT|REVOKE|COMMIT,0,1,true,40
 data,sql,projects,false,data/sql/projects,/academies/data/sql/projects,false,432,8.8,4,53,6,2,SQL|README,0,0,false,18.3
 data,sql,roadmap,false,data/sql/roadmap,/academies/data/sql/roadmap,false,256,13.5,3,33.2,7.4,0,,0,0,true,22.8
-data,statistics,advanced,false,data/statistics/advanced,/academies/data/statistics/advanced,false,1362,22.3,19,45.1,5,0,,0,3,false,38.1
+data,statistics,advanced,false,data/statistics/advanced,/academies/data/statistics/advanced,false,1355,17.8,6,50.5,4.8,0,,0,2,true,20.3
 data,statistics,cheatsheets,false,data/statistics/cheatsheets,/academies/data/statistics/cheatsheets,false,116,10.5,0,57.6,0,1,IQR,0,0,true,10.5
 data,statistics,fundamentals,false,data/statistics/fundamentals,/academies/data/statistics/fundamentals,false,1294,18.8,17,56.7,2.2,2,CEO|VAR,0,0,false,27.5
-data,statistics,intermediate,false,data/statistics/intermediate,/academies/data/statistics/intermediate,false,1055,20.7,13,52.2,2.8,1,SE,0,0,false,26.9
+data,statistics,intermediate,false,data/statistics/intermediate,/academies/data/statistics/intermediate,false,1078,20.7,13,52.1,2.8,1,SE,0,0,false,26.6
 data,statistics,interview,false,data/statistics/interview,/academies/data/statistics/interview,false,1406,16.3,6,59.4,4.1,2,STDEV|IQR,2,0,false,18.7
 data,statistics,overview,false,data/statistics/overview,/academies/data/statistics/overview,false,460,18.4,7,45.3,5.4,0,,0,0,false,27.7
 data,statistics,projects,false,data/statistics/projects,/academies/data/statistics/projects,false,481,28.3,3,46.6,4.4,0,,0,0,false,21.3

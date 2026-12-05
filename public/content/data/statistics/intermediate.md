@@ -51,6 +51,8 @@ print(se)   # 0.06620208493229436
 
 **Worked example (same 9 checkout times, mean 2.28s, standard error 0.07s):** For a 95% confidence interval with 8 degrees of freedom (n−1 = 9−1), the critical t-value from the Student-t table is 2.306.
 
+We use the unrounded values (mean 2.2778, standard error <!-- example: ci-01-se-3dp --> 0.066) to compute the bounds below; rounding first (2.28 ± 2.306 × 0.07) gives 2.12 to 2.44 instead — a different, less accurate answer.
+
 - **Lower bound (mean − t×SE):** <!-- example: ci-01-lower --> 2.13 seconds
 - **Upper bound (mean + t×SE):** <!-- example: ci-01-upper --> 2.43 seconds
 

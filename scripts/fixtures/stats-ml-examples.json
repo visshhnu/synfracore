@@ -131,6 +131,13 @@
     "round": 2
   },
   {
+    "id": "ci-01-se-3dp",
+    "op": "standardError",
+    "dataset": { "values": [2.1, 2.3, 2.0, 2.5, 2.2, 2.4, 2.6, 2.1, 2.3] },
+    "expected": 0.066,
+    "round": 3
+  },
+  {
     "id": "ci-01-lower",
     "op": "tCiLower",
     "dataset": { "values": [2.1, 2.3, 2.0, 2.5, 2.2, 2.4, 2.6, 2.1, 2.3] },
@@ -243,6 +250,20 @@
     },
     "expected": 0.80,
     "round": 2
+  },
+  {
+    "id": "simpson-01-agent-a-combined",
+    "op": "weightedMean",
+    "dataset": { "counts": [10, 40], "averages": [10, 50] },
+    "expected": 42.0,
+    "round": 1
+  },
+  {
+    "id": "simpson-01-agent-b-combined",
+    "op": "weightedMean",
+    "dataset": { "counts": [40, 10], "averages": [12, 55] },
+    "expected": 20.6,
+    "round": 1
   },
   {
     "id": "houseprice-mae",

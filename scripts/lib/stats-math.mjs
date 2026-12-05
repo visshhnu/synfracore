@@ -172,6 +172,17 @@ export function classificationMetrics(actual, predicted, positiveLabel = 1) {
   return { tp, fp, fn, tn, precision, recall, f1, accuracy };
 }
 
+// Weighted mean: each group's average weighted by its own count, e.g. the
+// combined average across subgroups of different sizes (Simpson's paradox).
+export function weightedMean(counts, averages) {
+  let totalWeighted = 0, totalCount = 0;
+  for (let i = 0; i < counts.length; i++) {
+    totalWeighted += counts[i] * averages[i];
+    totalCount += counts[i];
+  }
+  return totalWeighted / totalCount;
+}
+
 export function mae(actual, predicted) {
   return mean(actual.map((a, i) => Math.abs(a - predicted[i])));
 }
