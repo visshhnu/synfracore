@@ -246,6 +246,24 @@ for (const t of getAllTechnologies()) {
   }
 }
 
+// ── Step 2b: same direct-match pass as Step 2, but for education.ts's
+// 4-segment "education/<board>/<subject>/<chapter>" keys, which Step 2 never
+// covered (it only loops getAllTechnologies(), i.e. academies.ts). Without
+// this, a brand-new board's chapters would exist on disk, pass Step 1's
+// reachability check once added by hand, but never get added automatically
+// by a fresh generator run — confirmed live: 0 of the ~290 existing
+// education/* entries were ever added by Step 2, all of them had to already
+// be present in the registry file for Step 1 to carry them forward. ───────
+let addedEducation = 0;
+for (const key of declaredEducationKeys) {
+  if (registry.has(key)) continue;
+  if (fileExists(key)) {
+    registry.set(key, key);
+    addedEducation++;
+    console.log(`  added (education): ${key} -> ${key}.md`);
+  }
+}
+
 // ── Step 3: write the regenerated file, sorted for a stable/readable diff. ─
 const sortedKeys = [...registry.keys()].sort();
 const lines = sortedKeys.map((k) => `  ["${k}","${registry.get(k)}"],`).join("\n");
@@ -347,3 +365,4 @@ console.log(`  Dropped (broken): ${droppedBroken}`);
 console.log(`  Dropped (key's academy/technology not declared — unreachable): ${droppedUnreachable}`);
 console.log(`  Dropped (stale alias, direct file now exists): ${droppedStaleAlias}`);
 console.log(`  Added (new direct matches): ${added}`);
+console.log(`  Added (new education direct matches): ${addedEducation}`);

@@ -63,3 +63,7 @@ Take any 5 questions from this section's Quant topics under a strict 3-minute ti
 2. Practice English and General Awareness in parallel — vocabulary and current affairs compound over weeks, they don't cram well the night before.
 3. Once comfortable with individual topics, switch to strict per-section-timed mixed practice — this is what actually trains you for Tier 1's real constraint (the 15-minute lock), not untimed topic study.
 4. Once past Tier 1 prep, shift weight toward Tier 2 Paper I depth — it's worth more than 2x Tier 1's marks and is what your final rank is actually based on.
+
+## Related Exams
+
+**Related:** [Railway Exams (RRB)](/learn/railway) and [Police Exams](/learn/police) — both share this exact Quantitative Aptitude and Reasoning syllabus with SSC, so once you've built that base here, it carries directly over to RRB NTPC, RRB Group D, SSC GD Constable, and Telangana Police Constable preparation.

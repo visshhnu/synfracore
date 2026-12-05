@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getBoard, educationBoards } from "@/lib/data/education";
 import { redirect } from "next/navigation";
+import { getSeoOverride } from "@/lib/data/seoOverrides";
 
 type Props = { params: Promise<{ board: string }> };
 
@@ -14,9 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { board: slug } = await params;
   const board = getBoard(slug);
   if (!board) return { title: "Learn" };
+
+  // Phase-C5 Part 5: same exact-path override layer already wired into the
+  // academies and /learn chapter pages — see lib/data/seoOverrides.ts.
+  const override = getSeoOverride(`/learn/${slug}`);
+
   return {
-    title: `${board.name} Preparation`,
-    description: board.description,
+    title: override?.title ?? `${board.name} Preparation`,
+    description: override?.description ?? board.description,
     alternates: { canonical: `https://synfracore.com/learn/${slug}` },
   };
 }

@@ -559,6 +559,97 @@ export const class12Subjects = [
   },
 ];
 
+// ── RAILWAY (RRB), TEACHING (CTET) AND POLICE EXAMS — Phase-C5 ──────────────
+// Maths and Reasoning are deliberately NOT repeated here — RRB and Police
+// candidates share the exact same syllabus as SSC for those two subjects.
+// Each board's exam-guide chapters link to education/ssc/quant/* and
+// education/ssc/reasoning/* instead of rewriting them (see CC-TASK-PHASE-C5
+// Part 1's "don't duplicate the SSC chapters" rule).
+
+export const railwaySubjects: Subject[] = [
+  {
+    slug: "exam-guide",
+    name: "Exam Guide",
+    icon: "🚆",
+    description: "RRB NTPC and Group D exam pattern, stages, and the negative-marking strategy every RRB candidate needs",
+    chapters: [
+      { slug: "rrb-ntpc-pattern", title: "RRB NTPC Exam Pattern (CBT 1 & CBT 2)", description: "Section-wise marks, duration, and negative marking for RRB NTPC CBT 1 and CBT 2", topics: ["CBT 1 Pattern","CBT 2 Pattern","Negative Marking","Section Weightage"] },
+      { slug: "rrb-group-d-pattern", title: "RRB Group D Exam Pattern", description: "CBT pattern, General Science weightage, and the PET/DV/medical stages after the written exam", topics: ["CBT Pattern","General Science Weightage","PET Stage","Document Verification"] },
+      { slug: "negative-marking-strategy", title: "Negative Marking Strategy for RRB", description: "The expected-value maths behind guessing on RRB, SSC GD, Telangana PWT, and CTET — when to guess and when not to", topics: ["Expected Value","Blind Guessing","Elimination Strategy","No Negative Marking (CTET)"] },
+    ],
+  },
+  {
+    slug: "general-science",
+    name: "General Science (Group D)",
+    icon: "🔬",
+    description: "Class 10-level Physics, Chemistry and Biology for RRB Group D's unique General Science section",
+    chapters: [
+      { slug: "physics-basics", title: "Physics Basics for RRB Group D", description: "Motion, force, work-energy, electricity, and light at Class 10 level", topics: ["Motion","Force","Work and Energy","Electricity","Light"] },
+      { slug: "chemistry-basics", title: "Chemistry Basics for RRB Group D", description: "Acids, bases and salts, metals and non-metals, carbon compounds, and periodic table basics", topics: ["Acids and Bases","Salts","Metals and Non-metals","Carbon Compounds","Periodic Table"] },
+      { slug: "biology-basics", title: "Biology Basics for RRB Group D", description: "The cell, human body systems, nutrition, and diseases and their causes", topics: ["Cell Structure","Human Body Systems","Nutrition","Diseases"] },
+    ],
+  },
+];
+
+export const teachingSubjects: Subject[] = [
+  {
+    slug: "exam-guide",
+    name: "Exam Guide",
+    icon: "🏫",
+    description: "CTET Paper 1 and Paper 2 exam pattern — sections, marks, and no negative marking",
+    chapters: [
+      { slug: "ctet-pattern", title: "CTET Exam Pattern (Paper 1 & Paper 2)", description: "Section-wise marks for CTET Paper 1 (Classes 1-5) and Paper 2 (Classes 6-8), and why there's no negative marking", topics: ["Paper 1 Pattern","Paper 2 Pattern","No Negative Marking","Which Paper to Take"] },
+    ],
+  },
+  {
+    slug: "child-development-pedagogy",
+    name: "Child Development & Pedagogy",
+    icon: "🧠",
+    description: "The one section every CTET candidate takes, whichever paper — child development, learning theories, inclusion, and assessment",
+    chapters: [
+      { slug: "child-development-principles", title: "Child Development: Principles and Stages", description: "Growth vs. development, heredity and environment, and the stages of child development", topics: ["Growth vs Development","Heredity","Environment","Stages of Development"] },
+      { slug: "learning-theories", title: "Learning Theories: Piaget, Vygotsky, Kohlberg", description: "Piaget's 4 stages, Vygotsky's ZPD and scaffolding, Kohlberg's moral stages, and behaviourism vs. constructivism", topics: ["Piaget's Stages","Vygotsky's ZPD","Scaffolding","Kohlberg's Moral Stages","Behaviourism vs Constructivism"] },
+      { slug: "inclusive-education", title: "Inclusive Education and the RTE Act", description: "Children with special needs, learning difficulties, gifted learners, and the RTE Act 2009 basics", topics: ["Special Needs","Learning Difficulties","Gifted Learners","RTE Act 2009"] },
+      { slug: "assessment-and-pedagogy", title: "Assessment and Pedagogy", description: "Formative vs. summative assessment, the CCE idea, questioning technique, and motivation", topics: ["Formative Assessment","Summative Assessment","CCE","Questioning","Motivation"] },
+    ],
+  },
+  {
+    slug: "subject-pedagogy",
+    name: "Subject Pedagogy",
+    icon: "📖",
+    description: "How children learn Maths, EVS and Language — common errors and remedial teaching",
+    chapters: [
+      { slug: "maths-pedagogy", title: "Maths Pedagogy for CTET", description: "How children learn mathematics, common errors, and remedial teaching approaches", topics: ["How Children Learn Maths","Common Errors","Remedial Teaching","Teaching Aids"] },
+      { slug: "evs-pedagogy", title: "EVS Pedagogy for CTET", description: "The nature and scope of EVS, integrating science and social studies, and activity-based teaching", topics: ["Nature of EVS","Integrated Learning","Activity-Based Teaching","Common Errors"] },
+      { slug: "language-pedagogy", title: "Language Pedagogy for CTET", description: "How children acquire language, Language I vs. Language II, and remedial teaching for reading and writing", topics: ["Language Acquisition","Language I vs Language II","Reading Difficulties","Remedial Teaching"] },
+    ],
+  },
+];
+
+export const policeSubjects: Subject[] = [
+  {
+    slug: "exam-guide",
+    name: "Exam Guide",
+    icon: "👮",
+    description: "SSC GD Constable and Telangana Police Constable exam pattern, plus a general physical-test preparation plan",
+    chapters: [
+      { slug: "ssc-gd-pattern", title: "SSC GD Constable Exam Pattern", description: "Section-wise marks, duration, and the +2/-0.25 marking scheme for SSC GD Constable CBE", topics: ["CBE Pattern","Marking Scheme","Section Weightage","Class 10 Level"] },
+      { slug: "telangana-constable-pattern", title: "Telangana Police Constable Exam Pattern", description: "The Preliminary Written Test pattern, 2022-cycle negative marking and qualifying marks, and the stages after it", topics: ["Preliminary Written Test","2022 Negative Marking","Qualifying Marks","PMT and PET"] },
+      { slug: "physical-test-preparation", title: "Physical Test Preparation: A General Training Plan", description: "A general running, warm-up, rest, and hydration plan — not post-specific standards, which differ by post, gender, and category", topics: ["Running Training","Warm-up","Rest and Recovery","Hydration"] },
+    ],
+  },
+  {
+    slug: "general-studies",
+    name: "General Studies",
+    icon: "⚖️",
+    description: "Indian polity basics and the three new criminal laws that replaced the IPC, CrPC, and Evidence Act",
+    chapters: [
+      { slug: "indian-polity-basics", title: "Indian Polity Basics for Police Exams", description: "The Constitution, Fundamental Rights and Duties, Parliament, the President, and the Judiciary", topics: ["Constitution","Fundamental Rights","Fundamental Duties","Parliament","President","Judiciary"] },
+      { slug: "law-basics-for-police-exams", title: "Law Basics: The New Criminal Laws", description: "The Bharatiya Nyaya Sanhita, Bharatiya Nagarik Suraksha Sanhita, and Bharatiya Sakshya Adhiniyam, which replaced the IPC, CrPC, and Evidence Act from 1 July 2024", topics: ["Bharatiya Nyaya Sanhita","Bharatiya Nagarik Suraksha Sanhita","Bharatiya Sakshya Adhiniyam","What They Replaced"] },
+    ],
+  },
+];
+
 export const educationBoards: EducationBoard[] = [
   {
     slug: "class-10",
@@ -669,6 +760,39 @@ export const educationBoards: EducationBoard[] = [
     description: "Finance fundamentals — accounting, stock markets, macroeconomics, and investment basics for finance careers and personal finance",
     phases: ["Accounting Basics","Financial Markets","Economics","Advanced Finance","Real Applications"],
     subjects: financeSubjects,
+  },
+  {
+    slug: "railway",
+    name: "Railway Exams (RRB)",
+    shortName: "Railway",
+    icon: "🚆",
+    color: "#0EA5E9",
+    tagline: "RRB NTPC · Group D",
+    description: "RRB NTPC and Group D preparation — exam pattern, negative-marking strategy, and Group D's unique Class 10-level General Science section. Maths and Reasoning link to the existing SSC chapters.",
+    phases: ["Learn the Pattern","General Science Basics","SSC Maths & Reasoning","Mock Tests","Revision"],
+    subjects: railwaySubjects,
+  },
+  {
+    slug: "teaching",
+    name: "Teaching Exams (CTET/TET)",
+    shortName: "Teaching",
+    icon: "🏫",
+    color: "#F97316",
+    tagline: "CTET Paper 1 · Paper 2",
+    description: "CTET preparation — Child Development & Pedagogy (every candidate's common section), subject pedagogy, and the exam pattern for Paper 1 and Paper 2.",
+    phases: ["Exam Pattern","Child Development & Pedagogy","Subject Pedagogy","Mock Tests","Revision"],
+    subjects: teachingSubjects,
+  },
+  {
+    slug: "police",
+    name: "Police Exams",
+    shortName: "Police",
+    icon: "👮",
+    color: "#475569",
+    tagline: "SSC GD · Telangana Police",
+    description: "SSC GD Constable and Telangana Police Constable preparation — exam pattern, general physical-test training, Indian polity, and the new criminal laws. Maths and Reasoning link to the existing SSC chapters.",
+    phases: ["Exam Pattern","General Studies","Physical Test Prep","SSC Maths & Reasoning","Revision"],
+    subjects: policeSubjects,
   },
   {
     slug: "class-12",

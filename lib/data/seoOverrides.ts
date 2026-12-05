@@ -68,6 +68,36 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "Data Visualization Cheat Sheet: Chart Choice Guide",
     description: "Which chart type to use, at a glance — line, bar, pie, scatter, heatmap and more. Plus encoding priority and common mistakes to avoid.",
   },
+  // Phase-C5 Part 5: 3 board overviews, 3 representative pattern pages (one
+  // per board), and the negative-marking strategy chapter.
+  "/learn/railway": {
+    title: "RRB NTPC & Group D Prep: Pattern & Topics",
+    description: "Free RRB NTPC and Group D preparation: exam pattern, negative-marking strategy, and Class 10-level General Science, Maths, and Reasoning.",
+  },
+  "/learn/teaching": {
+    title: "CTET Paper 1 & 2 Prep: Pattern & Pedagogy",
+    description: "Free CTET preparation: Paper 1 and Paper 2 pattern, Child Development & Pedagogy, and subject pedagogy for Maths, EVS, and Language.",
+  },
+  "/learn/police": {
+    title: "SSC GD & Telangana Police Constable Prep",
+    description: "Free SSC GD Constable and Telangana Police Constable preparation: exam pattern, physical test training, polity, and the new criminal laws.",
+  },
+  "/learn/railway/exam-guide/rrb-ntpc-pattern": {
+    title: "RRB NTPC Exam Pattern 2026: CBT 1 and CBT 2",
+    description: "RRB NTPC's CBT 1 and CBT 2 pattern: section-wise marks, timing, and the +1/-1/3 negative-marking scheme, explained section by section.",
+  },
+  "/learn/teaching/exam-guide/ctet-pattern": {
+    title: "CTET Exam Pattern 2026: Paper 1 and Paper 2",
+    description: "CTET Paper 1 (Classes 1-5) and Paper 2 (Classes 6-8) exam pattern: section-wise marks, and why there's no negative marking.",
+  },
+  "/learn/police/exam-guide/ssc-gd-pattern": {
+    title: "SSC GD Constable Exam Pattern 2026",
+    description: "SSC GD Constable's CBE pattern: 80 questions, 160 marks, and a +2/-0.25 marking scheme that rewards guessing, explained with the maths.",
+  },
+  "/learn/railway/exam-guide/negative-marking-strategy": {
+    title: "Negative Marking Strategy: RRB, SSC GD, CTET",
+    description: "The expected-value maths behind guessing on RRB, SSC GD, Telangana Police, and CTET: when a guess helps, and when it doesn't.",
+  },
 };
 
 export function getSeoOverride(path: string): SeoOverride | undefined {

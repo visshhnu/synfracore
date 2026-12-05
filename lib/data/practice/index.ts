@@ -16,6 +16,9 @@ import { aiEvalsLlmopsPractice } from "./sets/ai-evals-llmops-practice";
 import { aiAtWorkPractice } from "./sets/ai-at-work-practice";
 import { statisticsPractice } from "./sets/statistics-practice";
 import { mlFundamentalsPractice } from "./sets/ml-fundamentals-practice";
+import { rrbGeneralSciencePractice } from "./sets/rrb-general-science-practice";
+import { ctetCdpPractice } from "./sets/ctet-cdp-practice";
+import { examStrategyPractice } from "./sets/exam-strategy-practice";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -31,6 +34,9 @@ export const practiceSets: PracticeSet[] = [
   aiAtWorkPractice,
   statisticsPractice,
   mlFundamentalsPractice,
+  rrbGeneralSciencePractice,
+  ctetCdpPractice,
+  examStrategyPractice,
 ];
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {

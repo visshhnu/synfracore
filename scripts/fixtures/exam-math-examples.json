@@ -1,0 +1,79 @@
+[
+  {
+    "id": "rrb-blind-guess",
+    "op": "expectedValue",
+    "params": { "options": 4, "correctMarks": 1, "wrongPenalty": 0.3333333333333333 },
+    "expected": 0,
+    "round": 2
+  },
+  {
+    "id": "rrb-eliminate-1",
+    "op": "expectedValue",
+    "params": { "options": 3, "correctMarks": 1, "wrongPenalty": 0.3333333333333333 },
+    "expected": 0.11,
+    "round": 2
+  },
+  {
+    "id": "rrb-eliminate-2",
+    "op": "expectedValue",
+    "params": { "options": 2, "correctMarks": 1, "wrongPenalty": 0.3333333333333333 },
+    "expected": 0.33,
+    "round": 2
+  },
+  {
+    "id": "sscgd-blind-guess",
+    "op": "expectedValue",
+    "params": { "options": 4, "correctMarks": 2, "wrongPenalty": 0.25 },
+    "expected": 0.3125,
+    "round": 4
+  },
+  {
+    "id": "tgpwt-blind-guess",
+    "op": "expectedValue",
+    "params": { "options": 4, "correctMarks": 1, "wrongPenalty": 0.2 },
+    "expected": 0.1,
+    "round": 2
+  },
+  {
+    "id": "rrb-ntpc-cbt1-total",
+    "op": "sumMarks",
+    "params": { "parts": [40, 30, 30] },
+    "expected": 100,
+    "round": 0
+  },
+  {
+    "id": "rrb-ntpc-cbt2-total",
+    "op": "sumMarks",
+    "params": { "parts": [50, 35, 35] },
+    "expected": 120,
+    "round": 0
+  },
+  {
+    "id": "rrb-groupd-total",
+    "op": "sumMarks",
+    "params": { "parts": [25, 25, 30, 20] },
+    "expected": 100,
+    "round": 0
+  },
+  {
+    "id": "ctet-paper1-total",
+    "op": "sumMarks",
+    "params": { "parts": [30, 30, 30, 30, 30] },
+    "expected": 150,
+    "round": 0
+  },
+  {
+    "id": "sscgd-marks-total",
+    "op": "marksFromQuestions",
+    "params": { "questions": 80, "perCorrect": 2 },
+    "expected": 160,
+    "round": 0
+  },
+  {
+    "id": "tgpwt-marks-total",
+    "op": "marksFromQuestions",
+    "params": { "questions": 200, "perCorrect": 1 },
+    "expected": 200,
+    "round": 0
+  }
+]
