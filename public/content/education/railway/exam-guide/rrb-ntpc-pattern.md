@@ -50,3 +50,5 @@ RRB NTPC's Mathematics and General Intelligence & Reasoning sections overlap hea
 - [SSC Reasoning Ability](/learn/ssc/reasoning) — series and analogy, classification and matrix, Venn diagrams and statement-conclusion. RRB NTPC asks a large share of its reasoning questions as number/letter series and analogy.
 
 **Memory line:** CBT 1 only gets you through the door. CBT 2 — with more questions in the same 90 minutes — is the one that actually decides your rank.
+
+**Also see:** [RRB NTPC Overview](/academies/exams/rrb-ntpc/overview) — exam stages, timeline, and useful official links.

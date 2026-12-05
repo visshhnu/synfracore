@@ -36,3 +36,5 @@ India's food processing sector is one of the largest recipients of dedicated gov
 ## How to use this technology's sections
 
 Fundamentals covers FSSAI licensing tiers (the actual gating step for any food business), other required registrations, and how to use the Scheme Navigator for current financing rather than memorizing scheme details here. Advanced covers scaling, supply-chain and seasonality risk, and quality certifications needed to sell to larger buyers or export.
+
+**Related:** [Digital Marketing & Growth](/academies/marketing) — SEO, paid ads, analytics, and content/email marketing for promoting this business once it's running.

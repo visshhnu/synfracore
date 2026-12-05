@@ -171,6 +171,14 @@ export const certifications = [
   { id: "az-400", name: "Azure DevOps Engineer Expert", code: "AZ-400", provider: "Azure", color: "#0078D4", level: "Expert" },
   { id: "comptia-sec-plus", name: "CompTIA Security+", code: "SY0-701", provider: "CompTIA", color: "#EF4444", level: "Associate" },
   { id: "ceh", name: "Certified Ethical Hacker", code: "CEH", provider: "EC-Council", color: "#EF4444", level: "Professional" },
+  // Phase-C6 Part 5: both free via Google's own Skillshop platform — no
+  // certDetail entry below (deliberately; CC-TASK-PHASE-C6 asks for no exam
+  // length, question count, or passing score, none of which this platform
+  // can currently verify) — the detail page degrades gracefully to its
+  // existing "Detailed study guide coming soon" state for any id with no
+  // certDetail row, confirmed by reading app/certifications/[id]/page.tsx.
+  { id: "google-ads-search-cert", name: "Google Ads Search Certification", code: "Skillshop", provider: "Google", color: "#4285F4", level: "Foundational" },
+  { id: "google-analytics-cert", name: "Google Analytics Certification", code: "Skillshop", provider: "Google", color: "#4285F4", level: "Foundational" },
 ];
 
 export const roadmaps = [
@@ -305,7 +313,7 @@ export const nonTechSections = [
 export const nonTechAcademyIds = [
   "law", "exams", "education", "state-psc", "central-exams",
   "finance", "economics", "agriculture", "essentials", "healthcare",
-  "telecom", "professional-certs", "entrepreneurship",
+  "telecom", "professional-certs", "entrepreneurship", "marketing",
 ];
 
 // Sections that don't apply to a Technology.contentScope === "guide" page

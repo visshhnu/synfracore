@@ -38,8 +38,8 @@ COMPARED TO OTHER EXAMS:
 {
   "layout": "flow",
   "steps": [
-    { "label": "CBT 1", "sublabel": "Common to all posts -- 100 Qs, 90 min. Qualifying, 20x vacancy advances", "color": "blue" },
-    { "label": "CBT 2", "sublabel": "Post-specific -- 120 Qs, 90 min. 8x vacancy advances", "color": "purple" },
+    { "label": "CBT 1", "sublabel": "Common to all posts -- 100 Qs, 90 min. Qualifying, shortlisted for the next stage as per the notification", "color": "blue" },
+    { "label": "CBT 2", "sublabel": "Post-specific -- 120 Qs, 90 min. Shortlisted for the next stage as per the notification", "color": "purple" },
     { "label": "Skill / Typing Test", "sublabel": "For select posts -- Junior Clerk, Traffic Assistant, etc.", "color": "amber" },
     { "label": "Document Verification", "sublabel": "Certificates + medical exam at Railway Hospital", "color": "green" }
   ]
@@ -50,12 +50,12 @@ COMPARED TO OTHER EXAMS:
 STAGE 1 — CBT 1 (Common to all posts):
   100 questions | 90 minutes | 100 marks
   Qualifying test: top scorers called for CBT 2
-  Ratio: 20× the vacancy (e.g., 1000 vacancies → 20,000 appear in CBT 2)
+  Shortlisted for the next stage as per the notification
 
 STAGE 2 — CBT 2 (Post-specific):
   Separate CBT 2 for different categories of posts
   120 questions | 90 minutes | 120 marks
-  Ratio: 8× the vacancy called for next stage
+  Shortlisted for the next stage as per the notification
 
 STAGE 3 — Skill/Typing Test (for select posts):
   Typing test for: Junior Clerk cum Typist, Accounts Clerk cum Typist
@@ -76,6 +76,8 @@ NOTIFICATION → EXAM → RESULT → JOINING: approximately 18-24 months
 NOTIFICATIONS: Check indianrailways.gov.in and all 21 RRB websites
   Also check: rrbcdg.gov.in | rrbsecunderabad.nic.in | rrbmumbai.gov.in
 ```
+
+**Also see:** [RRB NTPC Exam Pattern (CBT 1 & CBT 2)](/learn/railway/exam-guide/rrb-ntpc-pattern) — section-wise marks and the negative-marking strategy for CBT 1 and CBT 2.
 
 ## Useful Links
 - **Indian Railways** (indianrailways.gov.in) — official ministry site

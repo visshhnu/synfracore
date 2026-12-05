@@ -122,6 +122,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
     relatedLinks: [
       { label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" },
       { label: "Statistics for Analysts →", href: "/academies/data/statistics/overview" },
+      { label: "Marketing Analytics & GA4 →", href: "/academies/marketing/marketing-analytics/overview" },
     ],
     questions: dataAnalystQuestions,
   },

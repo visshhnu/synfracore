@@ -50,3 +50,5 @@ Because of this, there's only one rational strategy: never leave a question blan
 **Common mistake + fix:** Skipping a Child Development & Pedagogy question because the theory name (Piaget, Vygotsky, Kohlberg) isn't immediately recalled. Fix: attempt it anyway using whatever partial understanding you have — with no penalty for being wrong, a partially-informed guess is always better than a blank.
 
 **Memory line:** Two papers, one choice to make (which level to teach), and zero reason to ever leave a bubble empty.
+
+**Also see:** [CTET Paper I Overview](/academies/central-exams/ctet-paper1/overview) and [CTET Paper II Overview](/academies/central-exams/ctet-paper2/overview) — full CDP, Language, Maths/Science, and Social Studies syllabus coverage for each paper.

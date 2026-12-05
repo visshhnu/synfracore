@@ -78,6 +78,8 @@ print(t_stat, p_value)   # 3.988620176087328, 0.0015379924124003796 (df reported
 
 **Memory line:** Statistically significant means "probably real." Practically significant means "big enough to act on." A result needs both before it changes a decision.
 
+**Related:** [A/B Testing a Subject Line](/academies/marketing/content-social-email/advanced) — the exact same sample-size and peeking-problem cautions above, applied to testing two email subject lines against each other.
+
 ## Simpson's Paradox
 
 **One-line idea:** A trend in every subgroup can reverse once you combine them — so aggregated numbers can lie even when every group's data is correct.

@@ -36,3 +36,5 @@ India's renewable energy sector, particularly agricultural solar (PM-KUSUM) and 
 ## How to use this technology's sections
 
 Fundamentals covers state nodal agency (SNA) empanelment — the actual gating step for scheme-linked installation work — plus licensing and financing via the Scheme Navigator. Advanced covers scaling, working-capital risk from back-ended subsidies, and component supply-chain considerations.
+
+**Related:** [Digital Marketing & Growth](/academies/marketing) — SEO, paid ads, analytics, and content/email marketing for promoting this business once it's running.

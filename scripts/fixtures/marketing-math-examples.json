@@ -1,0 +1,212 @@
+[
+  {
+    "id": "seo-real-ctr",
+    "op": "ctr",
+    "params": { "clicks": 51, "impressions": 10578 },
+    "expected": 0.48,
+    "round": 2
+  },
+  {
+    "id": "seo-real-ctr-improved",
+    "op": "multiply",
+    "params": { "a": 10578, "b": 0.01 },
+    "expected": 106,
+    "round": 0
+  },
+  {
+    "id": "paidads-ctr",
+    "op": "ctr",
+    "params": { "clicks": 100, "impressions": 5000 },
+    "expected": 2,
+    "round": 0
+  },
+  {
+    "id": "paidads-cpc",
+    "op": "cpc",
+    "params": { "cost": 500, "clicks": 100 },
+    "expected": 5,
+    "round": 0
+  },
+  {
+    "id": "paidads-cpm",
+    "op": "cpm",
+    "params": { "cost": 500, "impressions": 5000 },
+    "expected": 100,
+    "round": 0
+  },
+  {
+    "id": "paidads-convrate",
+    "op": "conversionRate",
+    "params": { "conversions": 5, "clicks": 100 },
+    "expected": 5,
+    "round": 0
+  },
+  {
+    "id": "paidads-cpa",
+    "op": "cpa",
+    "params": { "cost": 500, "conversions": 5 },
+    "expected": 100,
+    "round": 0
+  },
+  {
+    "id": "paidads-roas",
+    "op": "roas",
+    "params": { "revenue": 2500, "cost": 500 },
+    "expected": 5,
+    "round": 0
+  },
+  {
+    "id": "funnel-impressions-to-clicks",
+    "op": "funnelStepPct",
+    "params": { "stepCount": 500, "previousStepCount": 10000 },
+    "expected": 5,
+    "round": 0
+  },
+  {
+    "id": "funnel-clicks-to-leads",
+    "op": "funnelStepPct",
+    "params": { "stepCount": 50, "previousStepCount": 500 },
+    "expected": 10,
+    "round": 0
+  },
+  {
+    "id": "funnel-leads-to-customers",
+    "op": "funnelStepPct",
+    "params": { "stepCount": 10, "previousStepCount": 50 },
+    "expected": 20,
+    "round": 0
+  },
+  {
+    "id": "marketing-cac",
+    "op": "cac",
+    "params": { "totalSpend": 20000, "customersAcquired": 10 },
+    "expected": 2000,
+    "round": 0
+  },
+  {
+    "id": "marketing-ltv",
+    "op": "simpleLtv",
+    "params": { "avgRevenuePerPeriod": 5000, "avgLifespanPeriods": 2 },
+    "expected": 10000,
+    "round": 0
+  },
+  {
+    "id": "marketing-ltv-cac-ratio",
+    "op": "ratio",
+    "params": { "a": 10000, "b": 2000 },
+    "expected": 5,
+    "round": 0
+  },
+  {
+    "id": "email-click-rate",
+    "op": "emailClickRate",
+    "params": { "clicks": 40, "emailsSent": 1000 },
+    "expected": 4,
+    "round": 0
+  },
+  {
+    "id": "email-unsubscribe-rate",
+    "op": "unsubscribeRate",
+    "params": { "unsubscribes": 5, "emailsSent": 1000 },
+    "expected": 0.5,
+    "round": 1
+  },
+  {
+    "id": "paa-ctr-1",
+    "op": "ctr",
+    "params": { "clicks": 160, "impressions": 8000 },
+    "expected": 2,
+    "round": 0
+  },
+  {
+    "id": "paa-cpc-1",
+    "op": "cpc",
+    "params": { "cost": 900, "clicks": 300 },
+    "expected": 3,
+    "round": 0
+  },
+  {
+    "id": "paa-cpm-1",
+    "op": "cpm",
+    "params": { "cost": 800, "impressions": 20000 },
+    "expected": 40,
+    "round": 0
+  },
+  {
+    "id": "paa-convrate-1",
+    "op": "conversionRate",
+    "params": { "conversions": 12, "clicks": 300 },
+    "expected": 4,
+    "round": 0
+  },
+  {
+    "id": "paa-cpa-1",
+    "op": "cpa",
+    "params": { "cost": 1200, "conversions": 12 },
+    "expected": 100,
+    "round": 0
+  },
+  {
+    "id": "paa-roas-1",
+    "op": "roas",
+    "params": { "revenue": 6000, "cost": 1200 },
+    "expected": 5,
+    "round": 0
+  },
+  {
+    "id": "paa-cac-1",
+    "op": "cac",
+    "params": { "totalSpend": 60000, "customersAcquired": 20 },
+    "expected": 3000,
+    "round": 0
+  },
+  {
+    "id": "paa-ltv-1",
+    "op": "simpleLtv",
+    "params": { "avgRevenuePerPeriod": 4000, "avgLifespanPeriods": 3 },
+    "expected": 12000,
+    "round": 0
+  },
+  {
+    "id": "paa-ltv-cac-ratio-1",
+    "op": "ratio",
+    "params": { "a": 12000, "b": 3000 },
+    "expected": 4,
+    "round": 0
+  },
+  {
+    "id": "paa-funnel-step-1",
+    "op": "funnelStepPct",
+    "params": { "stepCount": 1000, "previousStepCount": 20000 },
+    "expected": 5,
+    "round": 0
+  },
+  {
+    "id": "paa-funnel-step-2",
+    "op": "funnelStepPct",
+    "params": { "stepCount": 15, "previousStepCount": 50 },
+    "expected": 30,
+    "round": 0
+  },
+  {
+    "id": "ma-cac-search",
+    "op": "cac",
+    "params": { "totalSpend": 30000, "customersAcquired": 20 },
+    "expected": 1500,
+    "round": 0
+  },
+  {
+    "id": "ma-cac-social",
+    "op": "cac",
+    "params": { "totalSpend": 30000, "customersAcquired": 5 },
+    "expected": 6000,
+    "round": 0
+  },
+  {
+    "id": "ma-cac-blended",
+    "op": "cac",
+    "params": { "totalSpend": 60000, "customersAcquired": 25 },
+    "expected": 2400,
+    "round": 0
+  }
+]

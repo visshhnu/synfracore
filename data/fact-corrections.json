@@ -3169,5 +3169,61 @@
     "context": "`(needs verification — GraphRAG tooling is an actively evolving space; confirm current setup steps against the project's own docs before following them literally)`",
     "source": "https://microsoft.github.io/graphrag/",
     "note": "Phase-C2 final fixes: reworded the GraphRAG verification note as plain reader guidance with a real link, removing the (needs verification) marker per this task's new house rule for ai/**."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "old": "```flow\n{\n  \"layout\": \"flow\",\n  \"steps\": [\n    { \"label\": \"CBT 1\", \"sublabel\": \"Common to all posts -- 100 Qs, 90 min. Qualifying, 20x vacancy advances\", \"color\": \"blue\" },\n    { \"label\": \"CBT 2\", \"sublabel\": \"Post-specific -- 120 Qs, 90 min. 8x vacancy advances\", \"color\": \"purple\" },\n    { \"label\": \"Skill / Typing Test\", \"sublabel\": \"For select posts -- Junior Clerk, Traffic Assistant, etc.\", \"color\": \"amber\" },\n    { \"label\": \"Document Verification\", \"sublabel\": \"Certificates + medical exam at Railway Hospital\", \"color\": \"green\" }\n  ]\n}\n```",
+    "context": "```flow\n{\n  \"layout\": \"flow\",\n  \"steps\": [\n    { \"label\": \"CBT 1\", \"sublabel\": \"Common to all posts -- 100 Qs, 90 min. Qualifying, 20x vacancy advances\", \"color\": \"blue\" },\n    { \"label\": \"CBT 2\", \"sublabel\": \"Post-specific -- 120 Qs, 90 min. 8x vacancy advances\", \"color\": \"purple\" },\n    { \"label\": \"Skill / Typing Test\", \"sublabel\": \"For select posts -- Junior Clerk, Traffic Assistant, etc.\", \"color\": \"amber\" },\n    { \"label\": \"Document Verification\", \"sublabel\": \"Certificates + medical exam at Railway Hospital\", \"color\": \"green\" }\n  ]\n}\n```",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: removed the unverified 20x/8x vacancy-advancement multipliers from the CBT 1/CBT 2 stage diagram and stage-detail block — no official source in our verified facts states a fixed ratio, so both were replaced with \"Shortlisted for the next stage as per the notification\" instead of a fabricated number."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "old": "```\nSTAGE 1 — CBT 1 (Common to all posts):\n  100 questions | 90 minutes | 100 marks\n  Qualifying test: top scorers called for CBT 2\n  Ratio: 20× the vacancy (e.g., 1000 vacancies → 20,000 appear in CBT 2)\n\nSTAGE 2 — CBT 2 (Post-specific):\n  Separate CBT 2 for different categories of posts\n  120 questions | 90 minutes | 120 marks\n  Ratio: 8× the vacancy called for next stage\n\nSTAGE 3 — Skill/Typing Test (for select posts):\n  Typing test for: Junior Clerk cum Typist, Accounts Clerk cum Typist\n  Speed test for: Junior Time Keeper, Traffic Assistant\n  30 words per minute (English) or 25 wpm (Hindi) typically required\n\nSTAGE 4 — Document Verification:\n  Check original certificates: education, age, caste, medical fitness\n  Medical examination at Railway Hospital\n```",
+    "context": "```\nSTAGE 1 — CBT 1 (Common to all posts):\n  100 questions | 90 minutes | 100 marks\n  Qualifying test: top scorers called for CBT 2\n  Ratio: 20× the vacancy (e.g., 1000 vacancies → 20,000 appear in CBT 2)\n\nSTAGE 2 — CBT 2 (Post-specific):\n  Separate CBT 2 for different categories of posts\n  120 questions | 90 minutes | 120 marks\n  Ratio: 8× the vacancy called for next stage\n\nSTAGE 3 — Skill/Typing Test (for select posts):\n  Typing test for: Junior Clerk cum Typist, Accounts Clerk cum Typist\n  Speed test for: Junior Time Keeper, Traffic Assistant\n  30 words per minute (English) or 25 wpm (Hindi) typically required\n\nSTAGE 4 — Document Verification:\n  Check original certificates: education, age, caste, medical fitness\n  Medical examination at Railway Hospital\n```",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: removed the unverified 20x/8x vacancy-advancement multipliers from the CBT 1/CBT 2 stage diagram and stage-detail block — no official source in our verified facts states a fixed ratio, so both were replaced with \"Shortlisted for the next stage as per the notification\" instead of a fabricated number."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "old": "20",
+    "context": "Qualifying, 20x vacancy advances",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: removed the unverified 20x/8x vacancy-advancement multipliers from the CBT 1/CBT 2 stage diagram and stage-detail block — no official source in our verified facts states a fixed ratio, so both were replaced with \"Shortlisted for the next stage as per the notification\" instead of a fabricated number."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "old": "8",
+    "context": "90 min. 8x vacancy advances",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: removed the unverified 20x/8x vacancy-advancement multipliers from the CBT 1/CBT 2 stage diagram and stage-detail block — no official source in our verified facts states a fixed ratio, so both were replaced with \"Shortlisted for the next stage as per the notification\" instead of a fabricated number."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "old": "1000",
+    "context": "Ratio: 20× the vacancy (e.g., 1000 vacancies → 20,000 appear in CBT 2)",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: removed the unverified 20x/8x vacancy-advancement multipliers from the CBT 1/CBT 2 stage diagram and stage-detail block — no official source in our verified facts states a fixed ratio, so both were replaced with \"Shortlisted for the next stage as per the notification\" instead of a fabricated number."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "old": "20,000",
+    "context": "Ratio: 20× the vacancy (e.g., 1000 vacancies → 20,000 appear in CBT 2)",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: removed the unverified 20x/8x vacancy-advancement multipliers from the CBT 1/CBT 2 stage diagram and stage-detail block — no official source in our verified facts states a fixed ratio, so both were replaced with \"Shortlisted for the next stage as per the notification\" instead of a fabricated number."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "new": "```flow\n{\n  \"layout\": \"flow\",\n  \"steps\": [\n    { \"label\": \"CBT 1\", \"sublabel\": \"Common to all posts -- 100 Qs, 90 min. Qualifying, shortlisted for the next stage as per the notification\", \"color\": \"blue\" },\n    { \"label\": \"CBT 2\", \"sublabel\": \"Post-specific -- 120 Qs, 90 min. Shortlisted for the next stage as per the notification\", \"color\": \"purple\" },\n    { \"label\": \"Skill / Typing Test\", \"sublabel\": \"For select posts -- Junior Clerk, Traffic Assistant, etc.\", \"color\": \"amber\" },\n    { \"label\": \"Document Verification\", \"sublabel\": \"Certificates + medical exam at Railway Hospital\", \"color\": \"green\" }\n  ]\n}\n```",
+    "context": "```flow\n{\n  \"layout\": \"flow\",\n  \"steps\": [\n    { \"label\": \"CBT 1\", \"sublabel\": \"Common to all posts -- 100 Qs, 90 min. Qualifying, shortlisted for the next stage as per the notification\", \"color\": \"blue\" },\n    { \"label\": \"CBT 2\", \"sublabel\": \"Post-specific -- 120 Qs, 90 min. Shortlisted for the next stage as per the notification\", \"color\": \"purple\" },\n    { \"label\": \"Skill / Typing Test\", \"sublabel\": \"For select posts -- Junior Clerk, Traffic Assistant, etc.\", \"color\": \"amber\" },\n    { \"label\": \"Document Verification\", \"sublabel\": \"Certificates + medical exam at Railway Hospital\", \"color\": \"green\" }\n  ]\n}\n```",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: new wording for the CBT 1/CBT 2 stage blocks after removing the unverified 20x/8x multipliers — replaced with a plain statement that candidates are shortlisted per the official notification, not a fabricated ratio."
+  },
+  {
+    "file": "public/content/exams/rrb-ntpc/overview.md",
+    "new": "```\nSTAGE 1 — CBT 1 (Common to all posts):\n  100 questions | 90 minutes | 100 marks\n  Qualifying test: top scorers called for CBT 2\n  Shortlisted for the next stage as per the notification\n\nSTAGE 2 — CBT 2 (Post-specific):\n  Separate CBT 2 for different categories of posts\n  120 questions | 90 minutes | 120 marks\n  Shortlisted for the next stage as per the notification\n\nSTAGE 3 — Skill/Typing Test (for select posts):\n  Typing test for: Junior Clerk cum Typist, Accounts Clerk cum Typist\n  Speed test for: Junior Time Keeper, Traffic Assistant\n  30 words per minute (English) or 25 wpm (Hindi) typically required\n\nSTAGE 4 — Document Verification:\n  Check original certificates: education, age, caste, medical fitness\n  Medical examination at Railway Hospital\n```",
+    "context": "```\nSTAGE 1 — CBT 1 (Common to all posts):\n  100 questions | 90 minutes | 100 marks\n  Qualifying test: top scorers called for CBT 2\n  Shortlisted for the next stage as per the notification\n\nSTAGE 2 — CBT 2 (Post-specific):\n  Separate CBT 2 for different categories of posts\n  120 questions | 90 minutes | 120 marks\n  Shortlisted for the next stage as per the notification\n\nSTAGE 3 — Skill/Typing Test (for select posts):\n  Typing test for: Junior Clerk cum Typist, Accounts Clerk cum Typist\n  Speed test for: Junior Time Keeper, Traffic Assistant\n  30 words per minute (English) or 25 wpm (Hindi) typically required\n\nSTAGE 4 — Document Verification:\n  Check original certificates: education, age, caste, medical fitness\n  Medical examination at Railway Hospital\n```",
+    "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
+    "note": "CC-TASK-PHASE-C6 Part 0: new wording for the CBT 1/CBT 2 stage blocks after removing the unverified 20x/8x multipliers — replaced with a plain statement that candidates are shortlisted per the official notification, not a fabricated ratio."
   }
 ]

@@ -52,3 +52,5 @@ CTET Paper I is the mandatory eligibility gate for primary-level teaching roles 
   ]
 }
 ```
+
+**Also see:** [CTET Exam Pattern (Paper I & Paper II)](/learn/teaching/exam-guide/ctet-pattern) — section-wise marks for both papers, and why there's no negative marking.

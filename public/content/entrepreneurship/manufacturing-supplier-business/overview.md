@@ -57,3 +57,5 @@ Every large PLI-anchor manufacturer needs a real supplier ecosystem it doesn't b
 ## How to use this technology's sections
 
 Fundamentals covers the actual registration steps (Udyam, GeM, NSIC's Single Point Registration Scheme) and the real financing landscape in the order a founder should actually pursue it — public procurement first, ECMS as a later-stage option, generic MSME schemes for capital. Advanced covers what changes once a supplier relationship is actually running — quality/delivery consistency as the real moat, common pitfalls, and scaling considerations.
+
+**Related:** [Digital Marketing & Growth](/academies/marketing) — SEO, paid ads, analytics, and content/email marketing for promoting this business once it's running.

@@ -36,3 +36,5 @@ India's EV sector — particularly two- and three-wheelers — has grown substan
 ## How to use this technology's sections
 
 Fundamentals covers the real steps to start in each of the four tracks — company registration, sector-specific licensing, and the capital stack (own capital plus real, currently-verified financing options via the Scheme Navigator). Advanced covers scaling considerations, unit economics per track, and common pitfalls — including the subsidy-permanence mistake above.
+
+**Related:** [Digital Marketing & Growth](/academies/marketing) — SEO, paid ads, analytics, and content/email marketing for promoting this business once it's running.

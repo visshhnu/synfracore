@@ -52,3 +52,5 @@ CTET Paper II is the mandatory eligibility gate for elementary-level teaching ro
   ]
 }
 ```
+
+**Also see:** [CTET Exam Pattern (Paper I & Paper II)](/learn/teaching/exam-guide/ctet-pattern) — section-wise marks for both papers, and why there's no negative marking.

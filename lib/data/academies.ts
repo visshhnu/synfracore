@@ -957,6 +957,21 @@ const entrepreneurshipAcademy: Academy = {
   technologies: [],
 };
 
+const marketingAcademy: Academy = {
+  slug: "marketing", title: "Digital Marketing & Growth", subtitle: "SEO · Ads · Analytics · Content · Email",
+  icon: "📣", color: "#DB2777",
+  description: "Digital marketing from first principles — SEO, Google and Meta ads, GA4 analytics, and content/social/email marketing, with every metric worked through by hand and every platform fact cited to its official source.",
+  domains: [{ slug: "digital-marketing", name: "Digital Marketing", icon: "📣", description: "SEO, paid ads, analytics, and content/social/email marketing", color: "#DB2777",
+    technologies: [
+      { slug: "seo-fundamentals", name: "SEO Fundamentals", icon: "🔍", description: "How search actually works, keyword research by intent, on-page and technical basics, and reading Google Search Console", level: "Beginner", tags: ["SEO", "Search Console", "Core Web Vitals"] },
+      { slug: "paid-ads", name: "Paid Ads (Google & Meta Basics)", icon: "💰", description: "The ad auction, campaign structure, match types, and the metrics that actually matter — CPC, CPM, CTR, conversion rate, CPA, ROAS", level: "Beginner", tags: ["Google Ads", "Meta Ads", "PPC"] },
+      { slug: "marketing-analytics", name: "Marketing Analytics & GA4", icon: "📊", description: "GA4 events and sessions, UTM parameters, the marketing funnel, CAC, lifetime value, and attribution basics", level: "Intermediate", tags: ["GA4", "Analytics", "Attribution"] },
+      { slug: "content-social-email", name: "Content, Social & Email Marketing", icon: "✍️", description: "Content calendars, organic vs. paid social, consent-based email list building, and A/B testing a subject line", level: "Beginner", tags: ["Content Marketing", "Email Marketing", "Social Media"] },
+    ]
+  }],
+  technologies: [],
+};
+
 const aerospaceAcademy: Academy = {
   slug: "aerospace", title: "Aeronautical & Aerospace Engineering", subtitle: "Aerodynamics · Propulsion · Orbital Mechanics · ISRO/GATE",
   icon: "🚀", color: "#1D4ED8",
@@ -1058,6 +1073,7 @@ export const academies: Academy[] = [
   dataAcademy,                // Data Analytics & BI
   databasesAcademy,           // Databases
   devopsAcademy,              // DevOps & Platform Engineering
+  marketingAcademy,           // Digital Marketing & Growth
   economicsAcademy,           // Economics
   entrepreneurshipAcademy,     // Entrepreneurship & Business Ventures
   financeAcademy,             // Finance & Commerce

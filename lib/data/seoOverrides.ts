@@ -98,6 +98,23 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "Negative Marking Strategy: RRB, SSC GD, CTET",
     description: "The expected-value maths behind guessing on RRB, SSC GD, Telangana Police, and CTET: when a guess helps, and when it doesn't.",
   },
+  // Phase-C6 Part 5: the 4 marketing academy technology overviews.
+  "/academies/marketing/seo-fundamentals/overview": {
+    title: "SEO Fundamentals: Crawl, Index, Rank",
+    description: "Learn how search engines crawl, index, and rank pages, in plain English -- the foundation every other SEO topic builds on.",
+  },
+  "/academies/marketing/paid-ads/overview": {
+    title: "Paid Ads Basics: Google & Meta Explained",
+    description: "The ad auction, campaign structure, and the 6 metrics that actually matter, each worked through by hand with real numbers.",
+  },
+  "/academies/marketing/marketing-analytics/overview": {
+    title: "GA4 & Marketing Analytics Fundamentals",
+    description: "GA4 events and sessions, the marketing funnel, CAC, lifetime value, and attribution, explained with a formula for every metric.",
+  },
+  "/academies/marketing/content-social-email/overview": {
+    title: "Content, Social & Email Marketing Basics",
+    description: "Content calendars, organic vs. paid social, consent-based email list building, and why open rate misleads -- marketing basics.",
+  },
 };
 
 export function getSeoOverride(path: string): SeoOverride | undefined {

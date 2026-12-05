@@ -36,3 +36,5 @@ India's tourism and hospitality sector has a genuinely wide financing ecosystem 
 ## How to use this technology's sections
 
 Fundamentals covers licensing (state tourism classification, FSSAI for the food component, safety/building compliance) and financing routes, including the state-level subsidy examples found during this technology's research. Advanced covers scaling, the seasonality-driven working-capital challenge specific to this sector, and common pitfalls.
+
+**Related:** [Digital Marketing & Growth](/academies/marketing) — SEO, paid ads, analytics, and content/email marketing for promoting this business once it's running.
