@@ -8,11 +8,17 @@
 
 **Worked example:** A signup form with a clear, unchecked checkbox saying "yes, email me your newsletter" collects real, informed consent. A signup form that auto-subscribes everyone who fills in any field, without ever mentioning emails, does not.
 
-India's DPDP Act 2023 requires consent to be **free, specific, informed, and unambiguous**. The DPDP Rules were notified in November 2025, with most obligations taking effect from May 2027.
+India's DPDP Act 2023, section 6(1), requires consent to be **free, specific, informed, unconditional and unambiguous, given by a clear affirmative action**. The DPDP Rules were notified in November 2025, with most obligations taking effect from May 2027. (Source: https://www.meity.gov.in — DPDP Act 2023, section 6(1).)
+
+Two of these five qualities are easy to get wrong:
+
+**Unconditional:** you can't refuse a service because someone says no to marketing emails. A customer who declines the newsletter still gets to buy the product, use the app, or get support — consent to one thing can never be made the price of another.
+
+**Clear affirmative action:** the person must tick the box themselves — a pre-ticked box doesn't count. Silence, an already-checked checkbox, or simply not opting out are not affirmative actions; the person has to actively say yes.
 
 **Common mistake + fix:** Adding every customer's email address to a marketing list automatically, just because they made a purchase. Fix: a purchase alone isn't informed, specific consent to receive marketing emails — ask separately and clearly, and keep that consent distinct from the purchase itself.
 
-**Memory line:** Consent must be free, specific, informed, and unambiguous — a purchase, a scraped address, or a bought list is never a substitute for actually asking.
+**Memory line:** Consent must be free, specific, informed, unconditional and unambiguous, given by a clear affirmative action — a purchase, a scraped address, or a bought list is never a substitute for actually asking.
 
 ## Subject Lines
 

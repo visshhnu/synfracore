@@ -6,7 +6,7 @@ Pick a topic you know well. Build a 4-week content calendar: one core piece of c
 
 ## Project 2: A Consent-First Signup Form
 
-Design a simple email signup form (on paper or in a document) that collects free, specific, informed, unambiguous consent. Write the exact checkbox text and surrounding copy you'd use, and explain why each part satisfies that consent standard.
+Design a simple email signup form (on paper or in a document) that collects free, specific, informed, unconditional and unambiguous consent, given by a clear affirmative action. Write the exact checkbox text and surrounding copy you'd use, and explain why each part satisfies that consent standard.
 
 ## Project 3: Subject-Line A/B Test Design
 

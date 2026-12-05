@@ -9,7 +9,7 @@
 - Decide, for your situation, where organic social is enough and where paid social is needed.
 
 ## Phase 3: Build an Honest Email List (Week 3)
-- Design a signup form that collects free, specific, informed, unambiguous consent.
+- Design a signup form that collects free, specific, informed, unconditional and unambiguous consent, given by a clear affirmative action.
 - Write 3 subject-line options for one email, and check each is honest about what's inside.
 
 ## Phase 4: Measure What's Real (Week 4)

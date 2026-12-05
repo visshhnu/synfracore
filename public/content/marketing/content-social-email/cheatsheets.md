@@ -26,7 +26,7 @@ Blog post → short video → carousel/slide post → one-line email mention. Re
 
 ## Consent Checklist (DPDP Act)
 
-Consent must be free, specific, informed, and unambiguous. Never add someone to a marketing list just because they made a purchase — ask separately.
+Consent must be free, specific, informed, unconditional and unambiguous, given by a clear affirmative action. Never add someone to a marketing list just because they made a purchase — ask separately.
 
 ## The Never-Do List
 

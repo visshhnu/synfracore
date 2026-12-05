@@ -82,10 +82,10 @@ export const contentEmailPractice: PracticeSet = {
     {
       id: "cep-09",
       domain: "Email consent and DPDP",
-      question: "Under India's DPDP Act 2023, what four qualities must consent for marketing emails have?",
-      options: ["Free, specific, informed, and unambiguous", "Fast, cheap, broad, and anonymous", "Verbal, implied, assumed, and general", "Optional, vague, bundled, and automatic"],
+      question: "Under India's DPDP Act 2023, which describes valid consent for marketing emails?",
+      options: ["Free, specific, informed, unconditional and unambiguous, with a clear affirmative action", "Fast, cheap, broad, and anonymous", "Verbal, implied, assumed, and general", "Optional, vague, bundled, and automatic"],
       correct: 0,
-      explanation: "DPDP sets a clear, deliberate bar for consent — four distinct qualities it must have — not something implied, assumed, or bundled into another action.",
+      explanation: "DPDP section 6(1) names five qualities for consent, plus a clear affirmative action. None of that can be implied, assumed, or bundled into another action.",
     },
     {
       id: "cep-10",

@@ -10,7 +10,7 @@ Reshaping one core idea into formats that fit different platforms — a blog pos
 Organic reach depends mostly on your existing followers and what they choose to share, at no direct cost. Paid social guarantees a chosen audience sees a post, for a known cost — the two serve different jobs and work best together.
 
 **Q: What does India's DPDP Act require for email marketing consent?**
-Consent must be free, specific, informed, and unambiguous. A purchase alone, or a scraped or purchased contact list, doesn't meet that standard — the person has to clearly and knowingly agree to receive marketing emails specifically.
+Consent must be free, specific, informed, unconditional and unambiguous, given by a clear affirmative action. A purchase alone, or a scraped or purchased contact list, doesn't meet that standard — the person has to clearly and knowingly agree to receive marketing emails specifically.
 
 **Q: Why is open rate considered unreliable today?**
 Apple's Mail Privacy Protection (2021) can pre-load emails automatically, registering as an "open" even when no person actually looked at the email — click rate and conversions are more trustworthy signals of real engagement.
