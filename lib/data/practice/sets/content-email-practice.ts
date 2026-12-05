@@ -93,7 +93,7 @@ export const contentEmailPractice: PracticeSet = {
       question: "A customer makes a purchase, and the business automatically adds their email to a marketing list. Does this satisfy DPDP-standard consent?",
       options: ["Yes, a purchase always implies marketing consent", "No, a purchase alone isn't specific, informed consent to receive marketing emails", "Yes, but only for purchases over a certain amount", "No, because DPDP bans email marketing entirely"],
       correct: 1,
-      explanation: "A purchase alone doesn't meet the free, specific, informed, unambiguous standard required for marketing consent — that has to be asked for separately and clearly.",
+      explanation: "A purchase alone doesn't meet the free, specific, informed, unconditional and unambiguous standard required for marketing consent.",
     },
     {
       id: "cep-11",
