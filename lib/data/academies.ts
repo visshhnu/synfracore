@@ -373,6 +373,12 @@ const aiAcademy: Academy = {
         // sales) — not an AI-engineering technology, deliberately placed in
         // Foundations since it's the entry point for non-tech AI use.
         { slug: "ai-at-work", name: "AI at Work", icon: "🧑‍💼", description: "Using AI tools safely and well in non-tech jobs — asking well, checking the answer, protecting data, and owning the result", level: "Beginner", tags: ["AI at Work", "Prompting", "Data Privacy"] },
+        // Phase-C4: the last missing foundation for the AI Engineer path —
+        // supervised/unsupervised learning, train/test/overfitting, and the
+        // metrics (precision/recall/F1/RMSE) every classic-ML and LLM-eval
+        // conversation assumes. Every worked number verified by
+        // scripts/test-stats-ml.mjs.
+        { slug: "machine-learning", name: "Machine Learning Fundamentals", icon: "🧮", description: "Supervised/unsupervised learning, train/test split, overfitting, regression, classification metrics, and how classic ML relates to LLMs", level: "Beginner", tags: ["Machine Learning", "scikit-learn", "Metrics"] },
       ],
     },
     {
@@ -431,6 +437,11 @@ const dataAcademy: Academy = {
       technologies: [
         { slug: "excel", name: "Excel & Advanced Excel", icon: "📗", description: "Excel from basics to advanced — VLOOKUP, pivot tables, Power Query, VBA", level: "Beginner", tags: ["Excel", "Pivot", "Power Query"] },
         { slug: "pandas", name: "Pandas & Python Analytics", icon: "🐼", description: "Data manipulation, cleaning, analysis, and visualisation with Python", level: "Intermediate", tags: ["Pandas", "Python", "EDA"] },
+        // Phase-C4: the last missing foundation for the Data Analyst path —
+        // descriptive stats, distributions, correlation/regression, and
+        // hypothesis/A-B testing, every worked number verified by
+        // scripts/test-stats-ml.mjs against scripts/fixtures/stats-ml-examples.json.
+        { slug: "statistics", name: "Statistics for Analysts", icon: "📐", description: "Descriptive stats, distributions, sampling, confidence intervals, correlation/regression, and A/B testing — every worked number verified", level: "Beginner", tags: ["Statistics", "A/B Testing", "Regression"] },
       ],
     },
     {

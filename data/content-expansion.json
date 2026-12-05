@@ -47,5 +47,21 @@
   "public/content/ai/ai-at-work/cheatsheets.md",
   "public/content/ai/ai-at-work/roadmap.md",
   "public/content/ai/ai-at-work/interview.md",
-  "public/content/ai/ai-at-work/projects.md"
+  "public/content/ai/ai-at-work/projects.md",
+  "public/content/data/statistics/overview.md",
+  "public/content/data/statistics/fundamentals.md",
+  "public/content/data/statistics/intermediate.md",
+  "public/content/data/statistics/advanced.md",
+  "public/content/data/statistics/cheatsheets.md",
+  "public/content/data/statistics/roadmap.md",
+  "public/content/data/statistics/interview.md",
+  "public/content/data/statistics/projects.md",
+  "public/content/ai/machine-learning/overview.md",
+  "public/content/ai/machine-learning/fundamentals.md",
+  "public/content/ai/machine-learning/intermediate.md",
+  "public/content/ai/machine-learning/advanced.md",
+  "public/content/ai/machine-learning/cheatsheets.md",
+  "public/content/ai/machine-learning/roadmap.md",
+  "public/content/ai/machine-learning/interview.md",
+  "public/content/ai/machine-learning/projects.md"
 ]

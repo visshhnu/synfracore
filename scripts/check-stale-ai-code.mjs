@@ -48,6 +48,14 @@ const SUNSET_API_PATTERNS = [
   { re: /\.beta\.threads\b/g, label: "beta.threads (Assistants API, shut down 26 Aug 2026 — use the Responses API)" },
 ];
 
+// Phase-C4: scikit-learn's mean_squared_error(..., squared=False) pattern
+// for RMSE is superseded by the dedicated root_mean_squared_error function
+// (added in scikit-learn 1.4) — flag the old pattern so a future ML page
+// doesn't reintroduce it.
+const DEPRECATED_API_PATTERNS = [
+  { re: /mean_squared_error\([^)]*squared\s*=\s*False/g, label: "mean_squared_error(..., squared=False) — use root_mean_squared_error (scikit-learn 1.4+)" },
+];
+
 function walkMd(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, entry.name);
@@ -78,6 +86,11 @@ function scanFile(filePath) {
     for (const { re, label } of SUNSET_API_PATTERNS) {
       for (const m of block.matchAll(re)) {
         findings.push(`sunset API call: ${label} — "${m[0].slice(0, 80)}"`);
+      }
+    }
+    for (const { re, label } of DEPRECATED_API_PATTERNS) {
+      for (const m of block.matchAll(re)) {
+        findings.push(`deprecated API call: ${label} — "${m[0].slice(0, 80)}"`);
       }
     }
   }

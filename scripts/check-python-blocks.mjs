@@ -22,7 +22,16 @@ const ROOT = process.cwd();
 // confirmed in infrastructure/python, cloud/aws-lambda, ai/prompt-engineering,
 // etc., during this task's own dev testing) that this task has no mandate
 // or context to fix — that's a separate cleanup, not this one's job.
-const SCAN_DIRS = [join(ROOT, "public/content/ai/rag"), join(ROOT, "public/content/ai/ai-agents")];
+// Phase-C4 added public/content/ai/machine-learning/** and
+// public/content/data/statistics/** — that task's own standing rule
+// ("Python blocks parse") required it, and both are new, self-contained
+// technologies with no pre-existing unrelated bugs to drag in.
+const SCAN_DIRS = [
+  join(ROOT, "public/content/ai/rag"),
+  join(ROOT, "public/content/ai/ai-agents"),
+  join(ROOT, "public/content/ai/machine-learning"),
+  join(ROOT, "public/content/data/statistics"),
+];
 
 function walkMd(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
