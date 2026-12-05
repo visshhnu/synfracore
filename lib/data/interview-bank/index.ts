@@ -41,12 +41,13 @@ export interface InterviewRole {
   // and 5 look like. Optional: only the roles built with an explicit
   // interviewer rubric (home-health-coder, mis-executive so far) carry it.
   rubric?: { dimension: string; one: string; three: string; five: string }[];
-  // Phase-C3 Part 3: a single additive "Related" link shown in the page
-  // intro, under the summary — used to point to the new AI at Work
-  // technology from the roles it's most relevant to, without touching the
-  // journey structure for roles that don't have one (data-analyst,
-  // hr-behavioural).
-  relatedLink?: { label: string; href: string };
+  // Phase-C3 Part 3 (widened Phase-C4 Part 4 to allow more than one):
+  // additive "Related" links shown in the page intro, under the summary —
+  // used to point to a relevant technology (AI at Work, Statistics,
+  // Machine Learning) from the roles it's most relevant to, without
+  // touching the journey structure for roles that don't have one
+  // (data-analyst, hr-behavioural).
+  relatedLinks?: { label: string; href: string }[];
   // Shown directly under the role title on its page. Reserved for a role
   // whose content is tied to external, time-sensitive rules (coding
   // guidelines, payment-model rules) that change on their own schedule —
@@ -103,6 +104,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
     summary:
       "40 original questions across LLM fundamentals, RAG, agents and tool use, evals, MCP, prompt injection and agent permissions, LLMOps and serving, latency and cost trade-offs, Python for AI, and the evolving AI-era practice of evals over vibes and knowing when not to use an LLM at all.",
     category: "tech",
+    relatedLinks: [{ label: "Machine Learning Fundamentals →", href: "/academies/ai/machine-learning/overview" }],
     questions: aiEngineerQuestions,
   },
   "full-stack-developer": {
@@ -117,7 +119,10 @@ export const interviewRoles: Record<string, InterviewRole> = {
     summary:
       "40 original questions across SQL, Excel, pandas, data visualization, Power BI, Tableau, statistics fundamentals, stakeholder communication, and the AI-era skills every data analyst interview now touches.",
     category: "tech",
-    relatedLink: { label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" },
+    relatedLinks: [
+      { label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" },
+      { label: "Statistics for Analysts →", href: "/academies/data/statistics/overview" },
+    ],
     questions: dataAnalystQuestions,
   },
   "data-engineer": {
@@ -146,7 +151,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
     summary:
       "45 original questions covering the behavioral round every interview process includes, regardless of discipline — self-introduction, motivation, strengths and weaknesses, teamwork and conflict, failure, pressure, leadership, career gaps, questions to ask the panel, and honest AI use. Frameworks and example answers, never a single 'correct' script.",
     category: "common",
-    relatedLink: { label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" },
+    relatedLinks: [{ label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" }],
     questions: hrBehaviouralQuestions,
   },
   "campus-placement": {
@@ -162,7 +167,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
     summary:
       "170 original questions, built for real interview prep, across ICD-10-CM conventions, primary-diagnosis sequencing under PDGM, the uncertain-diagnosis rule, aftercare vs. injury coding, hypertension/diabetes/heart-failure/CKD combination codes, pressure ulcers and surgical wounds, OASIS diagnosis items and OASIS/POC/referral consistency review, hospice basics, medical terminology for coders, documentation queries, RCD/ADR/TPE audit mechanics, EMR/coding-workflow tools, honest AI-assisted coding use, and the screening-call and managerial-round questions a real hiring process asks — with fictional, de-identified chart scenarios and the interviewer's-eye 'red flags' a weak answer shows.",
     category: "industry",
-    relatedLink: { label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" },
+    relatedLinks: [{ label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" }],
     disclaimer: "Practice material — verify against current ICD-10-CM guidelines, PDGM rules, hospice coverage rules, OASIS/POC requirements, and your agency's policies. Hospice and OASIS content here is educational; your agency's own policy and the current CMS/MAC list always prevail over anything stated here.",
     levelLabels: { fresher: "Entry coder", mid: "Experienced coder", senior: "QA / Lead" },
     rubric: [
@@ -277,7 +282,7 @@ export const interviewRoles: Record<string, InterviewRole> = {
     summary:
       "166 original questions, built for real interview prep, across Excel (XLOOKUP, SUMIFS, dynamic arrays, Power Query, VBA, Power Pivot), SQL (joins, window functions, CTEs, de-duplication), Power BI/DAX, Tableau, Google Sheets, Python for MIS, ERP/CRM data cleanup (SAP, Tally Prime, CRM exports), banking MIS (incentive slabs, DPD buckets), reconciliation and KPI design, Sales/Finance/HR/Operations domain modules, presentations, governance at scale, senior responsibilities, honest AI-assisted work, and the screening-call and managerial-round questions a real hiring process asks — with hands-on tasks carrying real, executable code, every SQL answer verified against this track's own practice dataset in SQLite.",
     category: "industry",
-    relatedLink: { label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" },
+    relatedLinks: [{ label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" }],
     rubric: [
       {
         dimension: "Excel/SQL correctness",

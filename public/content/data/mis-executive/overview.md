@@ -46,3 +46,5 @@ The Fundamentals page walks through each file's quirks in detail. Every formula 
 | Stakeholder management | Explaining a number, defending it under challenge, and resolving "my number doesn't match finance's" |
 
 This track's Interview page links directly to the 120+ question Senior MIS Executive interview bank, including 35+ hands-on tasks with real, executable SQL and verified Excel formulas built on this exact dataset.
+
+**Related:** [Statistics for Analysts](/academies/data/statistics/overview) — descriptive statistics, confidence intervals, correlation vs. causation, and A/B testing, every worked number independently verified.

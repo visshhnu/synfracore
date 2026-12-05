@@ -101,3 +101,5 @@ For most applications, AI API costs are surprisingly low.
 :::info Start Simple
 For 90% of use cases: **Prompt Engineering first → RAG if you need private/current data → Fine-tuning only if still insufficient**. Most teams over-engineer this.
 :::
+
+**Related:** [Machine Learning Fundamentals](/academies/ai/machine-learning/overview) — the classic-ML foundation underneath modern LLM work: train/test splits, overfitting, and the evaluation metrics the RAG and AI Evals technologies already assume you know.
