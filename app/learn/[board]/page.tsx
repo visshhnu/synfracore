@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getBoard, educationBoards } from "@/lib/data/education";
 import { redirect } from "next/navigation";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
+import { hasContent, fetchContentEdge } from "@/lib/content";
+import SectionContent from "@/components/tech/SectionContent";
 
 type Props = { params: Promise<{ board: string }> };
 
@@ -31,6 +33,14 @@ export default async function BoardPage({ params }: Props) {
   const { board: slug } = await params;
   const board = getBoard(slug);
   if (!board) redirect("/learn");
+
+  // CC-TASK-PHASE-C5-FIX Part 2: render the board's overview.md, if one
+  // exists, below the existing subject grid — same server-side content
+  // resolution the chapter page already uses. Purely additive: a board
+  // with no overview file (most of them, today) renders exactly as before,
+  // since hasContent() is false and the block below never mounts.
+  const hasOverview = hasContent("education", slug, "overview");
+  const overviewContent = hasOverview ? await fetchContentEdge("education", slug, "overview") : null;
 
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "40px 24px" }}>
@@ -83,6 +93,23 @@ export default async function BoardPage({ params }: Props) {
           ))}
         </div>
       </div>
+
+      {/* Board overview — only renders when education/<board>/overview.md actually exists */}
+      {hasOverview && (
+        <div style={{ marginTop: "40px" }}>
+          <SectionContent
+            academy="education"
+            technology={slug}
+            section="overview"
+            techName={board.name}
+            techIcon={board.icon}
+            sectionLabel="Overview"
+            accentColor={board.color}
+            initialContent={overviewContent}
+            pageUrl={`https://synfracore.com/learn/${slug}`}
+          />
+        </div>
+      )}
 
     </div>
   );

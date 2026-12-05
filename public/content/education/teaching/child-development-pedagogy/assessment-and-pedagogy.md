@@ -53,3 +53,17 @@
 **Common mistake + fix:** Relying only on external rewards (grades, prizes) to motivate every student. Fix: over-relying on extrinsic rewards can actually weaken a learner's own intrinsic interest over time — building genuine curiosity matters just as much as offering rewards.
 
 **Memory line:** Intrinsic motivation comes from genuine interest. Extrinsic motivation comes from an outside reward — both work, but leaning only on rewards can crowd out real interest.
+
+## A CTET-Style Question, Worked Through
+
+**One-line idea:** CTET's assessment questions usually describe a specific classroom assessment practice and ask which concept (formative, summative, CCE) it actually illustrates.
+
+**CTET-style question:** "A teacher keeps a running record of each student's class participation, homework completion, and short weekly quizzes across the term, in addition to the final exam. What does this practice best illustrate?"
+
+**How to think about it:** First, notice this isn't one single test — it's several different, regular sources of evidence gathered across time. Second, match that pattern to a concept: gathering varied, regular evidence across the term, not relying on one final score alone, is exactly what Continuous and Comprehensive Evaluation (CCE) describes. The final exam alone would be purely summative; the running record across the term is what makes this CCE.
+
+**Memory line:** Spotting CCE on an exam means spotting "regular and varied," not just "more tests."
+
+**Common mistake + fix:** Assuming CCE and formative assessment are the exact same idea. Fix: formative assessment is one specific technique (checking understanding during learning); CCE is the broader framework that formative assessment, summative assessment, and varied evidence all sit inside across the whole year.
+
+**A second worked example, briefly:** "A teacher gives the exact same final-term exam every year, with no classroom quizzes or project work at all." How to think about it: the absence of any varied, regular evidence across the term — only one fixed, final test — is the opposite of CCE. This describes a purely summative approach, with no formative component feeding back into teaching along the way.

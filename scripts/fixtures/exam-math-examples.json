@@ -75,5 +75,61 @@
     "params": { "questions": 200, "perCorrect": 1 },
     "expected": 200,
     "round": 0
+  },
+  {
+    "id": "train-speed",
+    "op": "divide",
+    "params": { "a": 240, "b": 4 },
+    "expected": 60,
+    "round": 0
+  },
+  {
+    "id": "ohms-law-example",
+    "op": "multiply",
+    "params": { "a": 2, "b": 10 },
+    "expected": 20,
+    "round": 0
+  },
+  {
+    "id": "work-example",
+    "op": "multiply",
+    "params": { "a": 10, "b": 5 },
+    "expected": 50,
+    "round": 0
+  },
+  {
+    "id": "pe-example",
+    "op": "potentialEnergy",
+    "params": { "mass": 2, "g": 10, "height": 5 },
+    "expected": 100,
+    "round": 0
+  },
+  {
+    "id": "ke-example",
+    "op": "kineticEnergy",
+    "params": { "mass": 2, "velocity": 3 },
+    "expected": 9,
+    "round": 0
+  },
+  {
+    "id": "power-example",
+    "op": "divide",
+    "params": { "a": 100, "b": 10 },
+    "expected": 10,
+    "round": 0
+  },
+  {
+    "id": "rrbgs-02-car-speed",
+    "op": "divide",
+    "params": { "a": 180, "b": 3 },
+    "expected": 60,
+    "round": 0
+  },
+  {
+    "id": "rrbgs-07-ohms-law",
+    "op": "multiply",
+    "params": { "a": 3, "b": 4 },
+    "expected": 12,
+    "round": 0
   }
 ]

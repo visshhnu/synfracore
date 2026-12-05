@@ -10,13 +10,15 @@
 
 **One-line idea:** Acids taste sour and turn blue litmus red; bases taste bitter and turn red litmus blue; salts form when an acid and a base neutralise each other.
 
-**Everyday comparison:** Lemon juice (an acid) and soap (a base) feel completely different on the tongue and skin — that difference is literally what litmus paper is detecting.
+**Everyday comparison:** Lemon juice is classified as an acid and soap is classified as a base, by taste alone in everyday description — but litmus paper is what actually confirms whether a solution is acidic or basic in a lab or classroom.
+
+**Never taste or touch lab chemicals to test them.** Many acids and bases are corrosive or otherwise unsafe to taste or touch. Always use litmus paper or another chemical indicator instead.
 
 **Worked example:** Mixing hydrochloric acid with sodium hydroxide (a base) produces sodium chloride (table salt) and water — a classic acid-base neutralisation reaction.
 
 **Common mistake + fix:** Assuming the pH scale only measures acids. Fix: the pH scale runs from 0 to 14. Below 7 is acidic, above 7 is basic, and exactly 7 (like pure water) is neutral — it measures both acids and bases on the same scale.
 
-**Memory line:** Red litmus turning blue means a base. Blue litmus turning red means an acid. pH 7 is neutral, not acidic.
+**Memory line:** Red litmus turning blue means a base. Blue litmus turning red means an acid. pH 7 is neutral, not acidic. Test with litmus, never by taste or touch.
 
 ## Metals and Non-metals
 
@@ -29,6 +31,26 @@
 **Common mistake + fix:** Assuming all metals react with acids the same way. Fix: metals sit in a reactivity series — highly reactive metals like sodium react violently, while unreactive metals like gold barely react with acids at all. The reactivity series ranks metals from most to least reactive.
 
 **Memory line:** Shiny, bendable, and conducts well points to a metal. Brittle and a poor conductor points to a non-metal.
+
+## Chemical Reactions and Equations
+
+**One-line idea:** Chemical reactions fall into recognisable types — combination, decomposition, displacement, double displacement, and redox — and spotting the type helps predict what happens.
+
+**Everyday comparison:** Sorting reactions into types is like sorting mail into categories (bills, letters, packages) before reading any of it — once you know the category, you already know roughly what to expect inside.
+
+| Type | What happens | Example |
+|---|---|---|
+| Combination | Two or more substances combine into one | Hydrogen + oxygen → water |
+| Decomposition | One substance breaks down into two or more | Calcium carbonate → calcium oxide + carbon dioxide (on heating) |
+| Displacement | One element replaces another in a compound | Iron + copper sulphate → iron sulphate + copper |
+| Double displacement | Two compounds exchange parts to form two new compounds | Silver nitrate + sodium chloride → silver chloride + sodium nitrate |
+| Redox (oxidation-reduction) | One substance loses electrons (oxidised) while another gains them (reduced) | Rusting of iron: iron is oxidised as it gains oxygen |
+
+**Worked example:** Heating calcium carbonate (limestone) breaks it into calcium oxide and carbon dioxide — one substance becoming two is the classic sign of a decomposition reaction.
+
+**Common mistake + fix:** Assuming displacement and double displacement are the same type. Fix: displacement swaps just one element into a compound; double displacement swaps parts between two whole compounds, producing two new compounds instead of one.
+
+**Memory line:** Combine into one, break into many, swap one element, swap parts between two compounds, or lose/gain electrons — five patterns cover most reactions you'll be asked about.
 
 ## Carbon and Its Compounds
 
@@ -52,4 +74,8 @@
 
 **Common mistake + fix:** Confusing a period with a group. Fix: a period is a horizontal row (properties change gradually across it); a group is a vertical column (properties stay broadly similar down it).
 
-**Memory line:** Rows (periods) show a gradual change left to right. Columns (groups) share similar chemical behaviour.
+**Worked example:** Most metals sit on the left and in the middle of the periodic table, while most non-metals sit on the right side — sodium (a reactive metal) is on the far left, while chlorine (a reactive non-metal) is on the right.
+
+**Common mistake + fix:** Assuming metals and non-metals are scattered randomly across the table. Fix: as a reliable rule of thumb, metals occupy the left and center of the periodic table, and non-metals occupy the right — a small band of metalloids sits along the dividing line between them.
+
+**Memory line:** Rows (periods) show a gradual change left to right. Columns (groups) share similar chemical behaviour. Metals live on the left, non-metals on the right.

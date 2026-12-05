@@ -19,7 +19,10 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
-import { expectedValue, sumMarks, marksFromQuestions } from "./lib/exam-math.mjs";
+import {
+  expectedValue, sumMarks, marksFromQuestions,
+  divide, multiply, potentialEnergy, kineticEnergy,
+} from "./lib/exam-math.mjs";
 
 const ROOT = process.cwd();
 const FIXTURES_PATH = join(ROOT, "scripts/fixtures/exam-math-examples.json");
@@ -28,7 +31,10 @@ const CONTENT_DIRS = [
   join(ROOT, "public/content/education/teaching"),
   join(ROOT, "public/content/education/police"),
 ];
-const PRACTICE_FILES = [join(ROOT, "lib/data/practice/sets/exam-strategy-practice.ts")];
+const PRACTICE_FILES = [
+  join(ROOT, "lib/data/practice/sets/exam-strategy-practice.ts"),
+  join(ROOT, "lib/data/practice/sets/rrb-general-science-practice.ts"),
+];
 
 const failures = [];
 function check(label, condition, detail) {
@@ -46,6 +52,10 @@ function computeFixture(f) {
     case "expectedValue": return expectedValue(p.options, p.correctMarks, p.wrongPenalty);
     case "sumMarks": return sumMarks(p.parts);
     case "marksFromQuestions": return marksFromQuestions(p.questions, p.perCorrect);
+    case "divide": return divide(p.a, p.b);
+    case "multiply": return multiply(p.a, p.b);
+    case "potentialEnergy": return potentialEnergy(p.mass, p.g, p.height);
+    case "kineticEnergy": return kineticEnergy(p.mass, p.velocity);
     default: throw new Error(`Unknown op "${f.op}" for fixture "${f.id}"`);
   }
 }

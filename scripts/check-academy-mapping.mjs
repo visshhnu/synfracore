@@ -103,6 +103,12 @@ const declaredEducationKeys = new Set(
     b.subjects.flatMap((s) => s.chapters.map((c) => `education/${b.slug}/${s.slug}/${c.slug}`))
   )
 );
+// Board-level overview keys ("education/<board>/overview") — 3 segments,
+// but "<board>" is an education.ts board slug, not one of academies.ts's
+// own "education" academy technologies. Reachable via app/learn/[board]/
+// page.tsx (CC-TASK-PHASE-C5-FIX Part 2), not the academies.ts route, so
+// Check 1 must recognize this shape too instead of flagging it as stale.
+const declaredEducationBoardOverviewKeys = new Set(educationBoards.map((b) => `education/${b.slug}/overview`));
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -147,6 +153,8 @@ for (const [key, value] of registryEntries) {
   const keyTech = keySegments[1];
   const reachable = keyAcademy === "education" && keySegments.length === 4
     ? declaredEducationKeys.has(key)
+    : keyAcademy === "education" && declaredEducationBoardOverviewKeys.has(key)
+    ? true
     : declaredPairs.has(`${keyAcademy}/${keyTech}`);
   if (reachable) continue;
   const valueAcademy = value.split("/")[0];

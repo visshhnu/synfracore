@@ -53,3 +53,15 @@
 **Common mistake + fix:** Testing EVS purely through fact-recall questions disconnected from local context. Fix: ground questions and lessons in the child's own observable surroundings whenever possible, which is the entire point of the subject.
 
 **Memory line:** EVS taught as pure fact-memorisation, disconnected from the child's own surroundings, misses the whole point of the subject.
+
+## A CTET-Style Question, Worked Through
+
+**One-line idea:** CTET's EVS-pedagogy questions usually describe a teaching choice and ask whether it fits EVS's integrated, activity-based approach.
+
+**CTET-style question:** "A teacher plans a lesson on 'water' entirely as a lecture defining the water cycle, with no local examples and no activity. What is the most likely weakness in this plan?"
+
+**How to think about it:** First, identify what EVS pedagogy actually values: local connection and activity-based learning, not pure lecture. Second, check the plan against both of those values: it has no local examples (failing the "start from what the child knows" principle) and no activity (failing the activity-based principle). The most likely weakness is that it teaches EVS like abstract science, missing the subject's integrated, local, hands-on approach entirely.
+
+**Memory line:** An EVS-pedagogy question about a lesson plan is usually testing whether that plan is local and hands-on — not whether the facts in it are correct.
+
+**A second worked example, briefly:** "A teacher asks students to list crops grown in a faraway region they've never visited, with no link to their own area." How to think about it: this again misses the "start from what the child knows" principle. A stronger version would start with crops grown locally, which students can observe directly, before comparing to a faraway region as an extension — local first, distant second.

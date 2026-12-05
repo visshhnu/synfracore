@@ -30,6 +30,26 @@
 
 **Memory line:** A learning difficulty is a specific, persistent challenge — not a lack of effort, and not a sign of lower general ability.
 
+### Three Named Learning Difficulties
+
+**This is not a diagnosis.** A teacher spotting one of these signs should refer the child for proper assessment, not label the child themselves — the names below describe classroom patterns a teacher might notice, nothing more.
+
+| Difficulty | A classroom sign | A support strategy |
+|---|---|---|
+| Dyslexia | Reads far below age level despite normal effort, often reversing or confusing similar letters | Read material aloud, and give extra time for reading tasks |
+| Dysgraphia | Writing is very difficult to read, with inconsistent letter size and spacing, even with practice | Allow typing or oral answers instead of handwriting where possible |
+| Dyscalculia | Struggles persistently with basic number sense, like comparing which of two numbers is larger | Use concrete objects and visual aids instead of relying on mental arithmetic alone |
+
+**Worked example:** A child who reads two grade levels behind peers, despite trying hard and attending every class, might show signs of dyslexia — the fix (reading material aloud, extra time) targets the reading-specific gap, not general ability.
+
+**Common mistake + fix:** A teacher assuming a child showing one of these signs is simply being lazy or careless. Fix: these are specific, persistent patterns, not a motivation problem — the right response is a referral for proper assessment and a targeted classroom adjustment, not more pressure.
+
+**Memory line:** Dyslexia affects reading, dysgraphia affects writing, dyscalculia affects number sense — spotting a sign is a cue to refer, not to diagnose.
+
+**Worked example (dysgraphia):** A student's written answers are often hard to read even after plenty of handwriting practice, with letters that vary wildly in size from one word to the next. Allowing that student to answer orally, or to type instead of write by hand, lets their actual understanding show through without the handwriting difficulty getting in the way of the assessment.
+
+**Common mistake + fix:** A teacher labelling a student as having dyslexia, dysgraphia, or dyscalculia based on classroom observation alone. Fix: a teacher's role is to notice the pattern and refer the child for a proper assessment by a qualified professional — not to assign the label themselves, since only that assessment can confirm it.
+
 ## Gifted Learners
 
 **One-line idea:** Gifted learners show significantly higher ability than their peers in one or more areas, and need their own kind of support — more challenge, not less.

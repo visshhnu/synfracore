@@ -53,3 +53,17 @@
 **Common mistake + fix:** Using a teaching aid once and assuming the abstract idea is now automatically understood. Fix: a teaching aid supports the transition toward abstraction — it still needs to be followed up with practice at the symbolic level, not treated as the final step.
 
 **Memory line:** A teaching aid makes an abstract idea visible, but the child still needs practice connecting it back to the symbols.
+
+## A CTET-Style Question, Worked Through
+
+**One-line idea:** CTET's maths-pedagogy questions usually describe a classroom scenario and ask what it reveals, not a maths calculation itself.
+
+**CTET-style question:** "A student consistently writes 7 + 5 = 75 instead of 12. What does this error most likely indicate?"
+
+**How to think about it:** First, resist jumping to "the child is careless" — pedagogy questions almost always have a more specific diagnosis in mind. Second, look at the actual pattern: "75" looks like the two digits 7 and 5 placed side by side, not actually added. Third, match that pattern to a concept: this strongly suggests the child is treating addition as concatenating digits, not understanding place value and regrouping. The right answer describes that specific misunderstanding, not generic carelessness.
+
+**Memory line:** A CTET pedagogy question is rarely about catching a calculation error — it's about correctly naming the specific misunderstanding behind it.
+
+**Common mistake + fix:** Assuming any wrong maths answer calls for the same generic response — more practice sheets. Fix: diagnose the specific step that went wrong first (place value, regrouping, a missing concrete stage), and only then choose a response that targets that exact step.
+
+**A second worked example, briefly:** "A student can recite the multiplication table but can't solve '6 groups of 4 apples, how many apples in total?'" How to think about it: this gap between reciting a fact and applying it to a real situation points to a lack of concrete grounding — exactly the concrete-to-abstract gap this chapter opened with. The fix is the same one: go back to real or pictured groups of objects before expecting the abstract fact to transfer to a word problem.

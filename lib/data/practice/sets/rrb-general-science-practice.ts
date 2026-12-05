@@ -28,7 +28,7 @@ export const rrbGeneralSciencePractice: PracticeSet = {
     {
       id: "rrbgs-02",
       domain: "Physics",
-      question: "A car covers 180 km in 3 hours at a steady pace. What is its average speed?",
+      question: "A car covers 180 km in 3 hours at a steady pace. What is its average speed? <!-- example: rrbgs-02-car-speed -->",
       options: ["90 km/h", "60 km/h", "45 km/h", "120 km/h"],
       correct: 1,
       explanation: "Average speed is total distance divided by total time: 180 ÷ 3 = 60 km/h.",
@@ -68,7 +68,7 @@ export const rrbGeneralSciencePractice: PracticeSet = {
     {
       id: "rrbgs-07",
       domain: "Physics",
-      question: "A circuit carries a current of 3 amperes through a resistance of 4 ohms. What is the voltage across it, by Ohm's law?",
+      question: "A circuit carries a current of 3 amperes through a resistance of 4 ohms. What is the voltage across it, by Ohm's law? <!-- example: rrbgs-07-ohms-law -->",
       options: ["0.75 volts", "7 volts", "1.33 volts", "12 volts"],
       correct: 2,
       explanation: "Ohm's law: voltage equals current multiplied by resistance, so 3 × 4 = 12 volts.",

@@ -21,3 +21,28 @@ export function sumMarks(parts) {
 export function marksFromQuestions(questions, perCorrect) {
   return questions * perCorrect;
 }
+
+// ── Phase-C5 fix round, Part 5: generic physics/science arithmetic, so
+// every numeric worked example in the General Science chapters (not just
+// the exam-pattern maths) is independently recomputed too. ──────────────
+
+// Average speed = distance ÷ time (also reused for Ohm's law's I = V/R
+// shape and for power = work ÷ time, since all three are a plain division).
+export function divide(a, b) {
+  return a / b;
+}
+
+// Ohm's law (V = I × R), and work done (W = F × d) — both a plain product.
+export function multiply(a, b) {
+  return a * b;
+}
+
+// Gravitational potential energy: PE = m × g × h.
+export function potentialEnergy(mass, g, height) {
+  return mass * g * height;
+}
+
+// Kinetic energy: KE = 1/2 × m × v^2.
+export function kineticEnergy(mass, velocity) {
+  return 0.5 * mass * velocity * velocity;
+}

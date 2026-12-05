@@ -1192,7 +1192,7 @@ education,banking,english/cloze-test,false,education/banking/english/cloze-test,
 education,banking,english/error-detection,false,education/banking/english/error-detection,/academies/education/banking/english/error-detection,true,652,21,9,46.5,2.6,4,HAS|WAS|PO|IBPS,0,0,true,36.1
 education,banking,english/reading-comprehension,false,education/banking/english/reading-comprehension,/academies/education/banking/english/reading-comprehension,true,592,12.3,3,57.1,3,3,PO|IBPS|SBI,0,0,false,18.3
 education,banking,english/sentence-improvement,false,education/banking/english/sentence-improvement,/academies/education/banking/english/sentence-improvement,true,672,18.2,7,43.6,2.4,3,RBI|PO|IBPS,0,0,false,28.6
-(orphan — unreachable),banking,overview,true,education/banking/overview,/academies/education/banking/overview,false,607,24.3,8,38.8,4.9,6,PO|IBPS|MCQ|SBI|RBI|SSC,0,1,true,47.2
+education,banking,overview,false,education/banking/overview,/academies/education/banking/overview,false,607,24.3,8,38.8,4.9,6,PO|IBPS|MCQ|SBI|RBI|SSC,0,1,true,47.2
 education,banking,quant/data-interpretation,false,education/banking/quant/data-interpretation,/academies/education/banking/quant/data-interpretation,true,522,8.6,1,64.1,3.4,0,,0,0,false,8.2
 education,banking,quant/number-system,false,education/banking/quant/number-system,/academies/education/banking/quant/number-system,true,516,8.5,2,72.5,4.5,4,PO|IBPS|SBI|RRB,0,0,false,15.5
 education,banking,quant/percentage,false,education/banking/quant/percentage,/academies/education/banking/quant/percentage,true,308,8.1,2,73.1,2.6,0,,0,0,false,8.5
@@ -1219,7 +1219,7 @@ education,c-programming,projects,false,education/c-programming/projects,/academi
 education,c-programming,roadmap,false,education/c-programming/roadmap,/academies/education/c-programming/roadmap,false,581,27.7,7,29.2,5.2,1,GATE,1,0,true,37.6
 education,career,aptitude/aptitude-fundamentals,false,education/career/aptitude/aptitude-fundamentals,/academies/education/career/aptitude/aptitude-fundamentals,true,484,8.3,2,52.4,3.9,1,SSC,0,0,false,13.6
 education,career,interview/interview-preparation,false,education/career/interview/interview-preparation,/academies/education/career/interview/interview-preparation,true,791,14.4,5,51.7,4.2,3,STAR|XYZ|API,0,0,true,21.1
-(orphan — unreachable),career,overview,true,education/career/overview,/academies/education/career/overview,false,509,16.4,5,30.6,6.1,0,,0,0,true,23.6
+education,career,overview,false,education/career/overview,/academies/education/career/overview,false,509,16.4,5,30.6,6.1,0,,0,0,true,23.6
 education,career,placement/placement-training,false,education/career/placement/placement-training,/academies/education/career/placement/placement-training,true,605,8.9,0,36,5.8,6,GD|HR|DBMS|OS|DSA|OOP,0,0,false,24.8
 education,career,resume/resume-building,false,education/career/resume/resume-building,/academies/education/career/resume/resume-building,true,366,11.4,2,33,4.9,3,AWS|API|JD,0,0,false,23.2
 education,career,resume/resume-home-health-coder,false,education/career/resume/resume-home-health-coder,/academies/education/career/resume/resume-home-health-coder,true,720,15.7,3,47,5.7,10,ATS|OASIS|PDGM|AI|HCS|ICD|CM|EMR|BCHH|COS,2,0,false,37.4
@@ -1264,7 +1264,7 @@ education,dbms,roadmap,false,education/dbms/roadmap,/academies/education/dbms/ro
 education,defence,cds/cds-exam,false,education/defence/cds/cds-exam,/academies/education/defence/cds/cds-exam,true,678,13.8,4,29.1,6.2,10,INS|CSA|SI|GK|IMA|INA|AFA|ICBM|TSA|PRT,0,0,false,39.1
 education,defence,nda/general-ability,false,education/defence/nda/general-ability,/academies/education/defence/nda/general-ability,true,673,16.4,5,25,6.1,3,GK|CDS|INS,0,0,false,28.3
 education,defence,nda/mathematics,false,education/defence/nda/mathematics,/academies/education/defence/nda/mathematics,true,385,11,3,73.3,3.4,3,NDA|GP|AP,0,0,false,16.5
-(orphan — unreachable),defence,overview,true,education/defence/overview,/academies/education/defence/overview,false,501,16.2,5,32,6,4,NDA|CDS|AFCAT|MNS,0,0,true,31.3
+education,defence,overview,false,education/defence/overview,/academies/education/defence/overview,false,501,16.2,5,32,6,4,NDA|CDS|AFCAT|MNS,0,0,true,31.3
 education,dsa,advanced,false,education/dsa/advanced,/academies/education/dsa/advanced,false,600,23.1,9,42.4,6.3,1,DP,0,0,false,34.3
 education,dsa,certification,false,education/dsa/certification,/academies/education/dsa/certification,false,45,6.4,0,8.6,6.7,3,DSA|BST|DP,0,0,true,24.3
 education,dsa,cheatsheets,false,education/dsa/cheatsheets,/academies/education/dsa/cheatsheets,false,287,22.1,1,32.6,5.9,1,MCQ,1,0,true,22.4
@@ -1277,7 +1277,7 @@ education,dsa,roadmap,false,education/dsa/roadmap,/academies/education/dsa/roadm
 education,finance,accounting/accounting-basics,false,education/finance/accounting/accounting-basics,/academies/education/finance/accounting/accounting-basics,true,468,8.2,0,39.1,3.2,1,COGS,0,0,false,14.2
 education,finance,banking-finance/investment-basics,false,education/finance/banking-finance/investment-basics,/academies/education/finance/banking-finance/investment-basics,true,330,4.9,0,42.1,6.4,10,CASA|IMPS|UPI|NPCI|LTCG|IRDAI|CIBIL|NEFT|RTGS|VPA,0,0,false,31.6
 education,finance,economics/macro-economics,false,education/finance/economics/macro-economics,/academies/education/finance/economics/macro-economics,true,548,9.3,0,33.9,5.7,4,RBI|NNP|OMO|CAD,0,0,false,21.2
-(orphan — unreachable),finance,overview,true,education/finance/overview,/academies/education/finance/overview,false,522,16.8,5,35.1,4.8,5,GST|TDS|CA|CS|CMA,0,0,true,32.7
+education,finance,overview,false,education/finance/overview,/academies/education/finance/overview,false,522,16.8,5,35.1,4.8,5,GST|TDS|CA|CS|CMA,0,0,true,32.7
 education,finance,stock-market/stock-market-basics,false,education/finance/stock-market/stock-market-basics,/academies/education/finance/stock-market/stock-market-basics,true,487,7.9,0,48.6,5.5,5,MA|NIFTY|VIX|NSDL|CDSL,0,0,false,20.3
 (orphan — unreachable),finance,taxation/taxation-gst,true,education/finance/taxation/taxation-gst,/academies/education/finance/taxation/taxation-gst,true,403,8.6,0,58.7,2.5,7,FY|GTI|GSTR|AY|VAT|CGST|GSTIN,0,0,true,22.3
 education,gate-cse,dsa/arrays-strings,false,education/gate/cse/arrays-strings,/academies/education/gate-cse/dsa/arrays-strings,true,671,11.2,2,57.6,3,2,GATE|CSE,0,0,true,14.5
@@ -1333,7 +1333,7 @@ education,jee,maths/sequences-series,false,education/jee/maths/sequences-series,
 education,jee,maths/sets-relations,false,education/jee/maths/sets-relations,/academies/education/jee/maths/sets-relations,true,385,8.2,2,71.5,2.3,0,,0,0,false,8.3
 education,jee,maths/statistics,false,education/jee/maths/statistics,/academies/education/jee/maths/statistics,true,232,6.6,1,75.4,0.9,2,SD|JEE,0,0,false,10.6
 education,jee,maths/vectors-3d,false,education/jee/maths/vectors-3d,/academies/education/jee/maths/vectors-3d,true,394,15.2,4,77.9,1,0,,0,0,false,13.7
-(orphan — unreachable),jee,overview,true,education/jee/overview,/academies/education/jee/overview,false,499,16.1,5,31.1,6.2,3,JEE|NIT|IIIT,0,0,true,29.5
+education,jee,overview,false,education/jee/overview,/academies/education/jee/overview,false,499,16.1,5,31.1,6.2,3,JEE|NIT|IIIT,0,0,true,29.5
 education,jee,physics/current-electricity,false,education/jee/physics/current-electricity,/academies/education/jee/physics/current-electricity,true,145,6.6,0,48.4,0.7,0,,0,0,false,10.3
 education,jee,physics/electrostatics,false,education/jee/physics/electrostatics,/academies/education/jee/physics/electrostatics,true,463,8.4,2,70.9,3.7,1,CV,0,0,false,10
 education,jee,physics/gravitation,false,education/jee/physics/gravitation,/academies/education/jee/physics/gravitation,true,301,13.7,1,61.7,1.3,1,KE,0,0,false,12.4
@@ -1365,7 +1365,7 @@ education,neet,chemistry/chemical-bonding,false,education/neet/chemistry/chemica
 education,neet,chemistry/equilibrium,false,education/neet/chemistry/equilibrium,/academies/education/neet/chemistry/equilibrium,true,249,13.1,2,65.1,2.4,3,NEET|RT|OH,0,0,false,19.3
 education,neet,chemistry/organic-reaction-mechanisms,false,education/neet/chemistry/organic-reaction-mechanisms,/academies/education/neet/chemistry/organic-reaction-mechanisms,true,529,8.5,1,33.1,8.3,10,NEET|OH|CO|RCONH|RNH|EAS|HCHO|KOH|BF|NH,0,1,true,36.8
 education,neet,chemistry/solutions-electrochemistry,false,education/neet/chemistry/solutions-electrochemistry,/academies/education/neet/chemistry/solutions-electrochemistry,true,338,12.5,1,47.5,5,4,NEET|RT|EMF|MRT,0,0,false,20.7
-(orphan — unreachable),neet,overview,true,education/neet/overview,/academies/education/neet/overview,false,504,16.3,5,31.7,5.8,1,NEET,0,0,true,25.3
+education,neet,overview,false,education/neet/overview,/academies/education/neet/overview,false,504,16.3,5,31.7,5.8,1,NEET,0,0,true,25.3
 education,neet,physics/electrostatics-magnetism,false,education/neet/physics/electrostatics-magnetism,/academies/education/neet/physics/electrostatics-magnetism,true,367,11.1,1,65.5,1.9,3,NEET|CV|AC,0,0,false,14.7
 education,neet,physics/gravitation,false,education/neet/physics/gravitation,/academies/education/neet/physics/gravitation,true,44,8.8,1,47.9,0,3,NEET|KE|PE,0,0,false,28.4
 education,neet,physics/laws-of-motion,false,education/neet/physics/laws-of-motion,/academies/education/neet/physics/laws-of-motion,true,54,9,1,58.3,3.7,3,NEET|TYPES|COMMON,0,0,false,24.3
@@ -1394,14 +1394,14 @@ education,police,exam-guide/ssc-gd-pattern,false,education/police/exam-guide/ssc
 education,police,exam-guide/telangana-constable-pattern,false,education/police/exam-guide/telangana-constable-pattern,/academies/education/police/exam-guide/telangana-constable-pattern,true,473,13.9,3,48.9,4.2,2,PWT|SSC,0,0,true,19.5
 education,police,general-studies/indian-polity-basics,false,education/police/general-studies/indian-polity-basics,/academies/education/police/general-studies/indian-polity-basics,true,756,17.6,6,39.6,4.5,0,,0,0,false,20.5
 education,police,general-studies/law-basics-for-police-exams,false,education/police/general-studies/law-basics-for-police-exams,/academies/education/police/general-studies/law-basics-for-police-exams,true,731,18.3,9,52.3,3.8,0,,0,0,false,23
-(orphan — unreachable),police,overview,true,education/police/overview,/academies/education/police/overview,false,363,15.1,0,35.1,8,3,SSC|GD|RRB,0,0,false,19
+education,police,overview,false,education/police/overview,/academies/education/police/overview,false,363,15.1,0,35.1,8,3,SSC|GD|RRB,0,0,false,19
 education,railway,exam-guide/negative-marking-strategy,false,education/railway/exam-guide/negative-marking-strategy,/academies/education/railway/exam-guide/negative-marking-strategy,true,632,11.5,0,72.3,1.7,4,SSC|GD|CTET|NTPC,0,0,true,13.5
 education,railway,exam-guide/rrb-group-d-pattern,false,education/railway/exam-guide/rrb-group-d-pattern,/academies/education/railway/exam-guide/rrb-group-d-pattern,true,417,13,0,57.3,5.3,4,RRB|SSC|NTPC|CEN,0,0,true,16.5
 education,railway,exam-guide/rrb-ntpc-pattern,false,education/railway/exam-guide/rrb-ntpc-pattern,/academies/education/railway/exam-guide/rrb-ntpc-pattern,true,395,12,0,59.8,4.6,3,CBT|RRB|SSC,0,0,true,14
-education,railway,general-science/biology-basics,false,education/railway/general-science/biology-basics,/academies/education/railway/general-science/biology-basics,true,672,17.7,3,42.3,6.3,1,RRB,0,0,false,18.3
-education,railway,general-science/chemistry-basics,false,education/railway/general-science/chemistry-basics,/academies/education/railway/general-science/chemistry-basics,true,656,16.8,3,48.3,4,1,RRB,0,0,false,17
-education,railway,general-science/physics-basics,false,education/railway/general-science/physics-basics,/academies/education/railway/general-science/physics-basics,true,815,15.1,2,59.9,3.6,1,RRB,0,1,false,16
-(orphan — unreachable),railway,overview,true,education/railway/overview,/academies/education/railway/overview,false,360,14.4,1,48.9,4.4,3,RRB|SSC|CBT,0,0,false,18.6
+education,railway,general-science/biology-basics,false,education/railway/general-science/biology-basics,/academies/education/railway/general-science/biology-basics,true,1315,18.3,9,40,5.2,1,RRB,0,0,false,21.5
+education,railway,general-science/chemistry-basics,false,education/railway/general-science/chemistry-basics,/academies/education/railway/general-science/chemistry-basics,true,958,17.7,7,46.7,4.2,1,RRB,0,0,true,20.4
+education,railway,general-science/physics-basics,false,education/railway/general-science/physics-basics,/academies/education/railway/general-science/physics-basics,true,1194,15.3,6,58.2,3.5,1,RRB,0,1,false,17.8
+education,railway,overview,false,education/railway/overview,/academies/education/railway/overview,false,360,14.4,1,48.9,4.4,3,RRB|SSC|CBT,0,0,false,18.6
 education,class-10,english/a-letter-to-god,false,education/school/class-10/english/a-letter-to-god,/academies/education/class-10/english/a-letter-to-god,true,984,11.1,4,68.1,2.2,0,,0,2,false,13.2
 education,class-10,english/grammar-writing,false,education/school/class-10/english/grammar-writing,/academies/education/class-10/english/grammar-writing,true,561,13.7,4,56.3,2.7,2,NOTICE|PM,0,0,false,18.6
 education,class-10,english/nelson-mandela,false,education/school/class-10/english/nelson-mandela,/academies/education/class-10/english/nelson-mandela,true,994,12.1,2,51.2,4.5,0,,0,3,false,19.7
@@ -1475,7 +1475,7 @@ education,science,roadmap,false,education/science/roadmap,/academies/education/s
 education,ssc,english/reading-comprehension-cloze,false,education/ssc/english/reading-comprehension-cloze,/academies/education/ssc/english/reading-comprehension-cloze,true,767,16,7,42.3,6.1,4,SSC|RC|FOR|CGL,0,0,false,28.3
 education,ssc,english/vocabulary-grammar,false,education/ssc/english/vocabulary-grammar,/academies/education/ssc/english/vocabulary-grammar,true,350,15.2,2,43.7,3.4,3,SSC|TO|SOUND,0,0,true,22.5
 education,ssc,gk/general-awareness,false,education/ssc/gk/general-awareness,/academies/education/ssc/gk/general-awareness,true,875,7.2,2,41.6,6.6,7,SSC|CGL|GA|AB|RBI|PM|UT,0,0,false,26.7
-(orphan — unreachable),ssc,overview,true,education/ssc/overview,/academies/education/ssc/overview,false,656,23.4,7,42,4.3,5,SSC|RRB|CGL|JSO|AAO,0,1,true,39.8
+education,ssc,overview,false,education/ssc/overview,/academies/education/ssc/overview,false,656,23.4,7,42,4.3,5,SSC|RRB|CGL|JSO|AAO,0,1,true,39.8
 education,ssc,quant/data-interpretation,false,education/ssc/quant/data-interpretation,/academies/education/ssc/quant/data-interpretation,true,423,8.8,2,67.5,2.8,3,DI|SSC|CGL,0,0,true,15
 education,ssc,quant/number-system-hcf-lcm,false,education/ssc/quant/number-system-hcf-lcm,/academies/education/ssc/quant/number-system-hcf-lcm,true,702,9.1,4,67.7,2.8,3,SSC|CGL|AM,0,0,false,15.6
 education,ssc,quant/percentage-profit-loss,false,education/ssc/quant/percentage-profit-loss,/academies/education/ssc/quant/percentage-profit-loss,true,376,7.8,1,79.6,0.5,5,SP|MP|SSC|LOSS|CGL,0,0,false,15.3
@@ -1494,16 +1494,16 @@ education,system-design,interview,false,education/system-design/interview,/acade
 education,system-design,overview,false,education/system-design/overview,/academies/education/system-design/overview,false,378,15.8,4,47.4,2.4,10,DB|CDN|QPS|URL|DAU|OK|TTL|ACID|CAP|API,0,1,true,42.4
 education,system-design,projects,false,education/system-design/projects,/academies/education/system-design/projects,false,853,26.7,12,29.2,7.5,1,URL,1,1,false,41.4
 education,system-design,roadmap,false,education/system-design/roadmap,/academies/education/system-design/roadmap,false,607,28.9,8,18.7,5.3,2,URL|CAP,1,0,true,44.5
-education,teaching,child-development-pedagogy/assessment-and-pedagogy,false,education/teaching/child-development-pedagogy/assessment-and-pedagogy,/academies/education/teaching/child-development-pedagogy/assessment-and-pedagogy,true,670,16.3,3,41,4.9,0,,0,0,false,16.2
-education,teaching,child-development-pedagogy/child-development-principles,false,education/teaching/child-development-pedagogy/child-development-principles,/academies/education/teaching/child-development-pedagogy/child-development-principles,true,497,14.2,2,41.3,6.2,0,,0,0,false,15.2
-education,teaching,child-development-pedagogy/inclusive-education,false,education/teaching/child-development-pedagogy/inclusive-education,/academies/education/teaching/child-development-pedagogy/inclusive-education,true,689,20.9,6,42.5,6.2,1,RTE,0,0,false,24.4
-education,teaching,child-development-pedagogy/learning-theories,false,education/teaching/child-development-pedagogy/learning-theories,/academies/education/teaching/child-development-pedagogy/learning-theories,true,796,19.4,8,42.2,7.3,0,,0,0,true,23.3
+education,teaching,child-development-pedagogy/assessment-and-pedagogy,false,education/teaching/child-development-pedagogy/assessment-and-pedagogy,/academies/education/teaching/child-development-pedagogy/assessment-and-pedagogy,true,928,17.5,5,40.6,4.1,1,CTET,0,0,false,19.5
+education,teaching,child-development-pedagogy/child-development-principles,false,education/teaching/child-development-pedagogy/child-development-principles,/academies/education/teaching/child-development-pedagogy/child-development-principles,true,959,14.8,4,37.7,6.2,0,,0,0,false,16.1
+education,teaching,child-development-pedagogy/inclusive-education,false,education/teaching/child-development-pedagogy/inclusive-education,/academies/education/teaching/child-development-pedagogy/inclusive-education,true,950,21.6,11,42.6,5.5,1,RTE,0,0,true,28.5
+education,teaching,child-development-pedagogy/learning-theories,false,education/teaching/child-development-pedagogy/learning-theories,/academies/education/teaching/child-development-pedagogy/learning-theories,true,1476,20.5,13,43.5,6.2,1,CTET,0,0,true,24.1
 education,teaching,exam-guide/ctet-pattern,false,education/teaching/exam-guide/ctet-pattern,/academies/education/teaching/exam-guide/ctet-pattern,true,394,15.2,2,57.3,4.1,1,CTET,0,0,true,15.2
-(orphan — unreachable),teaching,overview,true,education/teaching/overview,/academies/education/teaching/overview,false,324,14.1,1,45.3,7.7,4,TET|II|EVS|RTE,0,0,false,21.6
-education,teaching,subject-pedagogy/evs-pedagogy,false,education/teaching/subject-pedagogy/evs-pedagogy,/academies/education/teaching/subject-pedagogy/evs-pedagogy,true,685,21.4,9,46.7,4.5,0,,0,0,false,27.5
-education,teaching,subject-pedagogy/language-pedagogy,false,education/teaching/subject-pedagogy/language-pedagogy,/academies/education/teaching/subject-pedagogy/language-pedagogy,true,689,20.9,7,36,6.4,0,,0,0,false,25.5
-education,teaching,subject-pedagogy/maths-pedagogy,false,education/teaching/subject-pedagogy/maths-pedagogy,/academies/education/teaching/subject-pedagogy/maths-pedagogy,true,665,19.6,5,45.3,5.1,0,,0,0,false,19.8
-(orphan — unreachable),upsc,overview,true,education/upsc/overview,/academies/education/upsc/overview,false,538,17.4,5,32.4,6.3,4,GS|IAS|IPS|CSAT,0,0,true,31.2
+education,teaching,overview,false,education/teaching/overview,/academies/education/teaching/overview,false,324,14.1,1,45.3,7.7,4,TET|II|EVS|RTE,0,0,false,21.6
+education,teaching,subject-pedagogy/evs-pedagogy,false,education/teaching/subject-pedagogy/evs-pedagogy,/academies/education/teaching/subject-pedagogy/evs-pedagogy,true,909,21.6,10,45.7,4.2,1,CTET,0,0,false,27.1
+education,teaching,subject-pedagogy/language-pedagogy,false,education/teaching/subject-pedagogy/language-pedagogy,/academies/education/teaching/subject-pedagogy/language-pedagogy,true,927,21.6,8,38.1,6,1,CTET,0,0,false,25.5
+education,teaching,subject-pedagogy/maths-pedagogy,false,education/teaching/subject-pedagogy/maths-pedagogy,/academies/education/teaching/subject-pedagogy/maths-pedagogy,true,930,19.8,6,45.6,4.8,1,CTET,0,0,false,20.5
+education,upsc,overview,false,education/upsc/overview,/academies/education/upsc/overview,false,538,17.4,5,32.4,6.3,4,GS|IAS|IPS|CSAT,0,0,true,31.2
 education,upsc,prelims/economy-science,false,education/upsc/prelims/economy-science,/academies/education/upsc/prelims/economy-science,true,1133,8,0,30.4,6.1,10,GDP|RBI|PM|GSLV|GNP|MPC|CRR|UPSC|NNP|FY,0,0,false,33.9
 education,upsc,prelims/geography-environment,false,education/upsc/prelims/geography-environment,/academies/education/upsc/prelims/geography-environment,true,994,6.6,1,32.3,6,4,SW|NE|UPSC|HP,0,3,false,29.4
 education,upsc,prelims/gs-paper1,false,education/upsc/prelims/gs-paper1,/academies/education/upsc/prelims/gs-paper1,true,813,16.3,10,13.8,8.6,7,UPSC|GS|BCE|RBI|GNP|PM|UNESCO,0,1,false,45.5

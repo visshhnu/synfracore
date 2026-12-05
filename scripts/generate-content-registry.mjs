@@ -182,6 +182,12 @@ const declaredEducationKeys = new Set(
     b.subjects.flatMap((s) => s.chapters.map((c) => `education/${b.slug}/${s.slug}/${c.slug}`))
   )
 );
+// Board-level overview keys ("education/<board>/overview") — 3 segments,
+// like an academies.ts key, but "<board>" is an education.ts board slug,
+// never one of academies.ts's own "education" academy technologies (java,
+// cpp, ...). Checked separately so Step 1 doesn't wrongly drop these as
+// unreachable on every future regeneration (see Step 2c below).
+const declaredEducationBoardOverviewKeys = new Set(educationBoards.map((b) => `education/${b.slug}/overview`));
 
 const registry = new Map();
 let droppedBroken = 0;
@@ -203,7 +209,7 @@ for (const [key, value] of existingEntries) {
   // /learn. Only the 4-segment form is checked against declaredEducationKeys.
   const reachable = keyAcademy === "education" && keySegments.length === 4
     ? declaredEducationKeys.has(key)
-    : declaredPairs.has(`${keyAcademy}/${keyTech}`);
+    : declaredPairs.has(`${keyAcademy}/${keyTech}`) || declaredEducationBoardOverviewKeys.has(key);
   if (!reachable) {
     droppedUnreachable++;
     console.log(`  dropped (key's academy/technology not declared — unreachable): ${key} -> ${value}.md`);
@@ -261,6 +267,22 @@ for (const key of declaredEducationKeys) {
     registry.set(key, key);
     addedEducation++;
     console.log(`  added (education): ${key} -> ${key}.md`);
+  }
+}
+
+// ── Step 2c: board-LEVEL overview files — "education/<board>/overview", a
+// 3-segment key distinct from Step 2b's 4-segment chapter keys. Needed by
+// app/learn/[board]/page.tsx (CC-TASK-PHASE-C5-FIX Part 2), which renders
+// this file below the subject grid via the same hasContent/fetchContentEdge
+// pair the chapter page uses, with technology = the board slug itself. ───
+let addedEducationOverview = 0;
+for (const b of educationBoards) {
+  const key = `education/${b.slug}/overview`;
+  if (registry.has(key)) continue;
+  if (fileExists(key)) {
+    registry.set(key, key);
+    addedEducationOverview++;
+    console.log(`  added (education board overview): ${key} -> ${key}.md`);
   }
 }
 

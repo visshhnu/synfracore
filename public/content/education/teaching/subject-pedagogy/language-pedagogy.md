@@ -53,3 +53,15 @@
 **Common mistake + fix:** Giving a struggling reader more of the exact same general reading practice, without targeting their specific gap. Fix: identify the precise skill gap first, then design a focused activity aimed directly at that gap.
 
 **Memory line:** Effective remedial teaching targets the exact gap — general extra practice without that focus rarely closes it.
+
+## A CTET-Style Question, Worked Through
+
+**One-line idea:** CTET's language-pedagogy questions usually describe how a child is acquiring or struggling with language, and ask what teaching response fits that specific pattern.
+
+**CTET-style question:** "A young child says 'I goed to school' instead of 'I went to school.' What does this error suggest about the child's language development?"
+
+**How to think about it:** First, resist treating this as simple carelessness or poor teaching. Second, notice the pattern: the child has correctly applied the regular past-tense rule (add "-ed") to an irregular verb. That's a sign of active rule-learning, not confusion — the child has grasped a general pattern and is over-applying it, a well-documented, healthy stage in language acquisition. The response should be gentle correction through modelling, not treating it as a serious error.
+
+**Memory line:** An error that shows a child over-applying a real rule is usually a sign of healthy language learning, not a problem to correct harshly.
+
+**A second worked example, briefly:** "A child who speaks one language at home mixes in a word from a second language while speaking at school." How to think about it: this isn't automatically a Language I vs. Language II problem — in a genuinely multilingual child, this kind of mixing is a normal part of managing two languages, not necessarily confusion. A pedagogy question testing this is checking whether the response is patient modelling of the target language, not a harsh correction.

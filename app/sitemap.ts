@@ -5,6 +5,7 @@ import { hasContent } from "@/lib/content";
 import { articles as blogArticles } from "@/lib/data/blogPosts";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import { practiceSets } from "@/lib/data/practice";
+import { educationBoards } from "@/lib/data/education";
 
 const BASE = "https://synfracore.com";
 
@@ -119,6 +120,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Supabase-backed papers stay completely separate and are not listed here.
   practiceSets.forEach((set) => {
     entries.push({ url: `${BASE}/practice/${set.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  });
+
+  // 10. /learn (lib/data/education.ts) — a board page, every subject page,
+  // and every chapter that actually has registered content (same
+  // hasContent() registry check as the academies section above, so a
+  // placeholder chapter is never submitted). This was entirely missing
+  // before Phase-C5's fix round (CC-TASK-PHASE-C5-FIX Part 1) — about 309
+  // real /learn content pages were never in the sitemap at all.
+  educationBoards.forEach((b) => {
+    entries.push({ url: `${BASE}/learn/${b.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+    b.subjects.forEach((s) => {
+      entries.push({ url: `${BASE}/learn/${b.slug}/${s.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.65 });
+      s.chapters.forEach((c) => {
+        if (hasContent("education", `${b.slug}/${s.slug}`, c.slug)) {
+          entries.push({ url: `${BASE}/learn/${b.slug}/${s.slug}/${c.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+        }
+      });
+    });
   });
 
   return entries;

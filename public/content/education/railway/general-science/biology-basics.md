@@ -30,6 +30,54 @@
 
 **Memory line:** Separate systems, one shared job — keeping every cell fed, oxygenated, and functioning.
 
+## Life Processes
+
+**One-line idea:** Every living thing performs a set of basic life processes — nutrition, respiration, transport, and excretion — that together keep it alive.
+
+**Everyday comparison:** Think of these four as a household's basic chores: bringing in food (nutrition), using that food for energy (respiration), delivering supplies around the house (transport), and taking out the waste (excretion). Skip any one chore for long, and the whole household breaks down.
+
+**Worked example:** A meal you eat is broken down by nutrition, the energy inside it is released through respiration, that released energy and nutrients are delivered to cells through transport, and the waste products left over are removed through excretion — four processes, one connected chain.
+
+**Common mistake + fix:** Treating these four processes as unrelated topics to memorise separately. Fix: they form one continuous chain — nutrition supplies the raw material, respiration releases its energy, transport delivers both, and excretion clears away what's left over.
+
+**Memory line:** Nutrition brings it in, respiration unlocks the energy, transport delivers it, excretion clears what's left.
+
+## Respiration, Transport and Excretion
+
+**One-line idea:** Respiration releases energy from food (with or without oxygen), transport moves materials around the body, and excretion removes waste products.
+
+**Everyday comparison:** Respiration is like a controlled burn releasing energy from fuel. Transport is the delivery van network carrying supplies to every address (cell). Excretion is the household's waste collection, removing what the body can't use.
+
+**Worked example:** Aerobic respiration (using oxygen) releases a lot of energy from glucose and produces carbon dioxide and water as waste; anaerobic respiration (without oxygen) releases far less energy and can produce different waste products, like lactic acid in human muscles during intense exercise.
+
+**Common mistake + fix:** Assuming respiration always needs oxygen. Fix: aerobic respiration needs oxygen and releases more energy; anaerobic respiration happens without oxygen and releases less energy — both are genuine forms of respiration.
+
+**Memory line:** Aerobic respiration (with oxygen) releases more energy than anaerobic respiration (without it) — but both count as respiration.
+
+## Control and Coordination
+
+**One-line idea:** The nervous system and hormones both coordinate the body's activities — the nervous system acts fast through electrical signals, while hormones act more slowly through the bloodstream.
+
+**Everyday comparison:** The nervous system is like a phone call — instant, direct, and over quickly. Hormones are more like a posted letter — slower to arrive, but with effects that can last much longer.
+
+**Worked example:** Touching something very hot triggers an almost instant reflex to pull your hand away, driven by the nervous system. Growth over months and years, by contrast, is driven by hormones released steadily into the blood, not a single instant signal.
+
+**Common mistake + fix:** Assuming the nervous system and hormones do the exact same job, just redundantly. Fix: the nervous system handles fast, short-term responses (like reflexes); hormones handle slower, longer-lasting changes (like growth) — different jobs, both needed.
+
+**Memory line:** Nervous system: fast and electrical. Hormones: slower, through the blood, and longer-lasting.
+
+## Heredity Basics
+
+**One-line idea:** Heredity is the passing of traits from parents to offspring, through genetic material inherited from both parents.
+
+**Everyday comparison:** It's like a recipe passed down in a family, combining elements from two older recipes (one from each parent) into a new one that resembles both, but isn't identical to either.
+
+**Worked example:** A child inheriting one trait (like eye colour) from each parent, resulting in a combination that's related to both parents' traits but not identical to either one, is a basic example of heredity at work.
+
+**Common mistake + fix:** Assuming an offspring is simply a 50/50 blend of every single trait. Fix: different traits can be inherited in different patterns — some traits from one parent can show up more strongly than the same trait from the other, depending on how that trait is inherited.
+
+**Memory line:** Heredity passes traits from both parents to their offspring — the result relates to both parents, without being identical to either.
+
 ## Nutrition
 
 **One-line idea:** Nutrition is how an organism gets and uses the raw materials (carbohydrates, proteins, fats, vitamins, minerals) it needs to live and grow.
