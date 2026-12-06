@@ -17,7 +17,7 @@ const case03: EmrCase = {
   documents: {
     referral: `SynfraCore Practice EMR — Referral / Intake Form (fictional patient).
 Patient: Dorothy Kessler. Age 83. Referring facility: Fictional Maple Grove Orthopedic Surgery Center.
-Reason for referral: skilled nursing and physical therapy following closed treatment of a right hip fracture.
+Reason for referral: skilled nursing and physical therapy following surgical repair (internal fixation with cannulated screws) of a right hip fracture.
 History: patient fell at home 6 weeks ago, sustained a closed fracture of the neck of the right femur. Treated surgically with internal fixation using cannulated screws, followed by protected weight-bearing.
 Follow-up X-ray at 6 weeks shows the fracture healing as expected, with no delay, nonunion, or malunion noted.
 Orthopedic surgeon has now cleared patient to progress weight-bearing as tolerated and begin a structured home exercise program.
