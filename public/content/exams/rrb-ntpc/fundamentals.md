@@ -24,7 +24,7 @@ PHYSICAL STANDARDS:
 ## Application Process
 
 ```
-NOTIFICATION: released at rrbcdg.gov.in (Ministry of Railways)
+NOTIFICATION: released at rrb.indianrailways.gov.in (Ministry of Railways)
   All 21 RRBs release simultaneously
   Choose your preferred RRB (based on state/language preference)
   
@@ -63,7 +63,7 @@ BEST POSTS (stability + pay + work-life balance):
 ```
 
 ## Study Resources
-- **RRB official website** (rrbcdg.gov.in / indianrailways.gov.in) — notifications
+- **RRB official website** (rrb.indianrailways.gov.in / indianrailways.gov.in) — notifications
 - **Lucent GK** — best for static GK covering science, history, geography
 - **Arihant RRB NTPC guide** — covers both CBT 1 and CBT 2
 - **Previous Year Papers 2016 and 2019-21** — most important practice resource

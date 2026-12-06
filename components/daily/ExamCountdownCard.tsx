@@ -9,7 +9,7 @@ import { getExamsForLink, formatCountdown, type ExamDateEntry } from "@/lib/data
 
 const OFFICIAL_SITE_FALLBACK: Record<string, { label: string; href: string }> = {
   "/learn/teaching": { label: "ctet.nic.in", href: "https://ctet.nic.in" },
-  "/learn/railway": { label: "rrbcdg.gov.in", href: "https://rrbcdg.gov.in" },
+  "/learn/railway": { label: "rrb.indianrailways.gov.in", href: "https://rrb.indianrailways.gov.in" },
   "/learn/police": { label: "tgprb.in", href: "https://tgprb.in" },
 };
 
