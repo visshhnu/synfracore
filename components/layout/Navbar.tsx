@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Menu, X, ChevronDown, ChevronRight, Search, Globe, LayoutDashboard, LogIn, Wrench, GraduationCap, Leaf, Landmark, Map } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -242,6 +243,12 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { isLoaded, isSignedIn } = useAuth();
   const { theme } = useTheme();
+  const pathname = usePathname();
+  // Phase D4 Part 2: hide Google Translate on /hi/** only — those pages are
+  // hand-written Hindi, and letting the widget "translate" them into some
+  // other language (or re-translate them into English) risks mangling
+  // intentionally simple, verified wording. It stays on every other page.
+  const isHindiPilotRoute = pathname?.startsWith("/hi");
   let dropTimer: ReturnType<typeof setTimeout>;
 
   useEffect(() => {
@@ -328,7 +335,7 @@ export default function Navbar() {
           {/* Right controls */}
           <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0, marginLeft: "auto" }}>
             <div className="desktop-nav"><SearchBox /></div>
-            <LanguageSwitcher />
+            {!isHindiPilotRoute && <LanguageSwitcher />}
             <ThemeToggle />
             {!isLoaded ? (
               // Perf audit finding (2026-09-13): this whole block used to

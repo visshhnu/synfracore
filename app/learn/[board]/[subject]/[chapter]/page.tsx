@@ -7,6 +7,7 @@ import SectionContent from "@/components/tech/SectionContent";
 import SectionQuiz from "@/components/quiz/SectionQuiz";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
+import { findHindiPilotPage } from "@/lib/data/hindiPilot";
 
 type Props = { params: Promise<{ board: string; subject: string; chapter: string }> };
 
@@ -28,13 +29,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // everything else below (keywords, path, ogImageParams) stays as today.
   const override = getSeoOverride(`/learn/${bSlug}/${sSlug}/${cSlug}`);
 
-  return pageMetadata({
+  // Phase D4 Part 2: only the 8 Hindi pilot chapters get a `languages`
+  // alternate — every other chapter has no Hindi twin yet, so adding this
+  // unconditionally would advertise hreflang="hi" URLs that 404.
+  const hindiPilot = findHindiPilotPage(bSlug, sSlug, cSlug);
+  const enUrl = `https://synfracore.com/learn/${bSlug}/${sSlug}/${cSlug}`;
+  const alternates = hindiPilot
+    ? {
+        canonical: enUrl,
+        languages: {
+          en: enUrl,
+          hi: `https://synfracore.com/hi/learn/${bSlug}/${sSlug}/${cSlug}`,
+          "x-default": enUrl,
+        },
+      }
+    : undefined;
+
+  const meta = pageMetadata({
     title: override?.title ?? `${chapter.title} — ${subject.name} | ${board.shortName}`,
     description: override?.description ?? `${chapter.description}. Topics: ${chapter.topics.join(", ")}. Free study material with PYQs, MCQs, and revision notes.`,
     keywords: [chapter.title, subject.name, board.shortName, "CBSE", "Class 10", "JEE", "GATE", "SynfraCore"],
     path: `/learn/${bSlug}/${sSlug}/${cSlug}`,
     ogImageParams: { title: chapter.title, subtitle: `${subject.name} · ${board.shortName}` },
   });
+  return alternates ? { ...meta, alternates } : meta;
 }
 
 export default async function ChapterPage({ params }: Props) {
@@ -48,6 +66,11 @@ export default async function ChapterPage({ params }: Props) {
   const idx = chapters.findIndex(c => c.slug === cSlug);
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
+
+  // Phase D4 Part 3: only renders when a .hi.md actually exists for this
+  // chapter (one of the 8 pilot pages) — never a dead link to a Hindi page
+  // that 404s.
+  const hindiPilot = findHindiPilotPage(bSlug, sSlug, cSlug);
 
   // Resolve lesson content server-side, same fix applied to
   // app/academies/[academy]/[technology]/[section]/page.tsx — without this,
@@ -110,6 +133,15 @@ export default async function ChapterPage({ params }: Props) {
           <span>›</span>
           <span style={{ color: "var(--text-2)" }}>{chapter.title}</span>
         </nav>
+
+        {/* Phase D4 Part 3: हिंदी में पढ़ें → — only when a .hi.md exists */}
+        {hindiPilot && (
+          <div style={{ marginBottom: "12px" }}>
+            <Link href={`/hi/learn/${bSlug}/${sSlug}/${cSlug}`} prefetch={false} style={{ fontSize: "13px", color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>
+              हिंदी में पढ़ें →
+            </Link>
+          </div>
+        )}
 
         {/* Chapter header */}
         <h1 style={{

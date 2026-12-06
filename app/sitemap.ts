@@ -7,6 +7,7 @@ import { interviewRoles } from "@/lib/data/interview-bank";
 import { practiceSets } from "@/lib/data/practice";
 import { emrCases } from "@/lib/data/emr";
 import { educationBoards } from "@/lib/data/education";
+import { hindiPilotPages } from "@/lib/data/hindiPilot";
 
 const BASE = "https://synfracore.com";
 
@@ -146,6 +147,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
           entries.push({ url: `${BASE}/learn/${b.slug}/${s.slug}/${c.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
         }
       });
+    });
+  });
+
+  // 11. Phase D4 — the 8 Hindi pilot pages, each carrying `alternates.languages`
+  // in both directions (the English twin's own sitemap entry above doesn't
+  // carry it — MetadataRoute.Sitemap entries don't support per-URL hreflang
+  // the way page-level `generateMetadata` does; the real <link rel="alternate">
+  // tags live on the pages themselves, per Part 2/6 of this task).
+  hindiPilotPages.forEach((p) => {
+    const enUrl = `${BASE}/learn/${p.board}/${p.subject}/${p.chapter}`;
+    const hiUrl = `${BASE}/hi/learn/${p.board}/${p.subject}/${p.chapter}`;
+    entries.push({
+      url: hiUrl,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+      alternates: { languages: { en: enUrl, hi: hiUrl } },
     });
   });
 

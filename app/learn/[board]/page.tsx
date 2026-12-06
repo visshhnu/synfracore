@@ -6,6 +6,8 @@ import { getSeoOverride } from "@/lib/data/seoOverrides";
 import { hasContent, fetchContentEdge } from "@/lib/content";
 import SectionContent from "@/components/tech/SectionContent";
 import ExamCountdownCard from "@/components/daily/ExamCountdownCard";
+import { hindiPilotPagesForBoard } from "@/lib/data/hindiPilot";
+import { getChapter } from "@/lib/data/education";
 
 // Phase-D3 Part 4: only these 5 boards get a countdown card (or the
 // "check the official site" fallback) — every other board has no
@@ -48,6 +50,10 @@ export default async function BoardPage({ params }: Props) {
   const hasOverview = hasContent("education", slug, "overview");
   const overviewContent = hasOverview ? await fetchContentEdge("education", slug, "overview") : null;
 
+  // Phase D4 Part 3: only railway/teaching/police currently have any Hindi
+  // pilot pages — every other board's list is empty and this renders nothing.
+  const hindiPages = hindiPilotPagesForBoard(slug);
+
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "40px 24px" }}>
 
@@ -79,6 +85,22 @@ export default async function BoardPage({ params }: Props) {
             </span>
           ))}
         </div>
+
+        {/* Phase D4 Part 3: "कुछ पेज अब हिंदी में भी" — only on boards that
+            actually have a pilot page (railway/teaching/police today). */}
+        {hindiPages.length > 0 && (
+          <div style={{ marginTop: "16px", fontSize: "13px", color: "var(--text-3)" }}>
+            कुछ पेज अब हिंदी में भी:{" "}
+            {hindiPages.map((p, i) => (
+              <span key={`${p.subject}/${p.chapter}`}>
+                <Link href={`/hi/learn/${p.board}/${p.subject}/${p.chapter}`} prefetch={false} style={{ color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>
+                  {getChapter(p.board, p.subject, p.chapter)?.title ?? p.hiTitle}
+                </Link>
+                {i < hindiPages.length - 1 ? ", " : ""}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Subjects */}
