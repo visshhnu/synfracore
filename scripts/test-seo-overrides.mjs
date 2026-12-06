@@ -207,6 +207,35 @@ async function main() {
     learnOnOverride.alternates.canonical === learnOffOverride.alternates.canonical
   );
 
+  // ── /roadmaps/[slug] page ───────────────────────────────────────────────
+  const roadmapsOn = await loadGenerateMetadata("app/roadmaps/[slug]/page.tsx");
+  const roadmapsOff = await loadGenerateMetadata("app/roadmaps/[slug]/page.tsx", { disableOverrides: true });
+
+  const roadmapsNoOverrideParams = { params: Promise.resolve({ slug: "full-stack-developer" }) };
+  const roadmapsOnNoOverride = await roadmapsOn(roadmapsNoOverrideParams);
+  const roadmapsOffNoOverride = await roadmapsOff(roadmapsNoOverrideParams);
+  check(
+    "/roadmaps page, no override (full-stack-developer): overrides on/off are byte-identical",
+    deepEqual(roadmapsOnNoOverride, roadmapsOffNoOverride),
+    `on=${JSON.stringify(roadmapsOnNoOverride)}\n         off=${JSON.stringify(roadmapsOffNoOverride)}`
+  );
+
+  const roadmapsOverridePath = "/roadmaps/data-analyst";
+  const roadmapsOverrideParams = { params: Promise.resolve({ slug: "data-analyst" }) };
+  const roadmapsOnOverride = await roadmapsOn(roadmapsOverrideParams);
+  const roadmapsOffOverride = await roadmapsOff(roadmapsOverrideParams);
+  check(
+    "/roadmaps page, overridden path: title/description match lib/data/seoOverrides.ts exactly",
+    roadmapsOnOverride.title === seoOverrides[roadmapsOverridePath].title && roadmapsOnOverride.description === seoOverrides[roadmapsOverridePath].description,
+    `got title=${JSON.stringify(roadmapsOnOverride.title)}, description=${JSON.stringify(roadmapsOnOverride.description)}\n         expected=${JSON.stringify(seoOverrides[roadmapsOverridePath])}`
+  );
+  check("/roadmaps page, overridden path: title differs from the un-overridden computation", roadmapsOnOverride.title !== roadmapsOffOverride.title);
+  check("/roadmaps page, overridden path: description differs from the un-overridden computation", roadmapsOnOverride.description !== roadmapsOffOverride.description);
+  check(
+    "/roadmaps page, overridden path: canonical unchanged from the un-overridden computation",
+    roadmapsOnOverride.alternates.canonical === roadmapsOffOverride.alternates.canonical
+  );
+
   // ── /certifications/[id] page (override layer wired, no overrides used by Part 2) ──
   const certOn = await loadGenerateMetadata("app/certifications/[id]/page.tsx");
   const certOff = await loadGenerateMetadata("app/certifications/[id]/page.tsx", { disableOverrides: true });

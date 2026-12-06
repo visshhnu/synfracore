@@ -115,6 +115,31 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "Content, Social & Email Marketing Basics",
     description: "Content calendars, organic vs. paid social, consent-based email list building, and why open rate misleads -- marketing basics.",
   },
+  // Phase-D1 Part 5: 6 priority career-track roadmap pages.
+  "/roadmaps/data-analyst": {
+    title: "How to Become a Data Analyst in India",
+    description: "Free step-by-step roadmap to become a data analyst in India: SQL, Python, Power BI, practice questions, and real interview prep questions.",
+  },
+  "/roadmaps/mis-executive": {
+    title: "How to Become an MIS Executive in India",
+    description: "Free roadmap to become an MIS Executive: Excel, SQL, Power BI and statistics, with practice questions and interview prep for the role.",
+  },
+  "/roadmaps/healthcare-coder": {
+    title: "How to Become a Medical Coder in India",
+    description: "Free roadmap to become a medical coder in India: ICD-10-CM, CPT, HCPCS, with practice questions and interview prep for home health coding.",
+  },
+  "/roadmaps/railway-police-govt-jobs": {
+    title: "How to Crack Railway, SSC and Police Exams",
+    description: "Free roadmap for Railway (RRB), SSC and Police exams: quant, reasoning and general science practice plus an exam strategy guide.",
+  },
+  "/roadmaps/ctet-teacher": {
+    title: "How to Become a CTET-Qualified Teacher",
+    description: "Free roadmap to become a CTET-qualified teacher: Child Development and Pedagogy for Paper I and II, with exam strategy practice.",
+  },
+  "/roadmaps/digital-marketer": {
+    title: "How to Become a Digital Marketer in India",
+    description: "Free roadmap to become a digital marketer: SEO, paid ads, content and email, with practice questions and a resume builder.",
+  },
 };
 
 export function getSeoOverride(path: string): SeoOverride | undefined {

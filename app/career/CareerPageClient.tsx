@@ -12,6 +12,7 @@ const CAREER_CLUSTERS = [
       { title: "Data Analyst", icon: "📊", salary: "₹5L–₹25L", demand: "High", roadmap: "/roadmaps/data-analyst", academy: "/academies/data", skills: ["SQL", "Python", "Power BI", "Excel"], entry: "Any degree + SQL/Python" },
       { title: "Security Engineer", icon: "🛡️", salary: "₹10L–₹45L", demand: "High", roadmap: "/roadmaps/security-engineer", academy: "/academies/security", skills: ["Network Security", "SIEM", "Pen Testing"], entry: "IT background + CEH/OSCP" },
       { title: "SRE / Platform Engineer", icon: "📡", salary: "₹20L–₹90L", demand: "Very High", roadmap: "/roadmaps/sre-engineer", academy: "/academies/devops", skills: ["Kubernetes", "SLOs", "Incident Mgmt"], entry: "3+ yrs DevOps/Cloud" },
+      { title: "MIS Executive", icon: "🧮", salary: "Varies — see roadmap", demand: "Check current openings", roadmap: "/roadmaps/mis-executive", academy: "/academies/data", skills: ["Excel", "SQL", "Power BI", "Statistics"], entry: "Excel-fluent professional + this bridge path" },
     ],
   },
   {
@@ -70,6 +71,15 @@ const CAREER_CLUSTERS = [
     careers: [
       { title: "NEET → MBBS Doctor", icon: "🧬", salary: "₹1.5L–₹2.5L/mo (resident) | ₹15L–₹1Cr+ (specialist)", demand: "Always High", roadmap: "/roadmaps/neet-medical", academy: "/academies/exams", skills: ["Biology", "Physics", "Chemistry"], entry: "Class 12 PCB + NEET exam" },
       { title: "JEE → Engineering (IIT/NIT)", icon: "🔬", salary: "₹10L–₹1.5Cr+ (placement)", demand: "Always High", roadmap: "/roadmaps/jee-engineering", academy: "/academies/exams", skills: ["Maths", "Physics", "Chemistry"], entry: "Class 12 PCM + JEE Main + Advanced" },
+      { title: "CTET / TET Teacher", icon: "🎓", salary: "Varies — see roadmap", demand: "Check current openings", roadmap: "/roadmaps/ctet-teacher", academy: "/academies/central-exams", skills: ["Child Development & Pedagogy", "CTET Paper I/II"], entry: "B.Ed (or equivalent) + CTET" },
+    ],
+  },
+  {
+    cluster: "Jobs Without a Degree Barrier", color: "#0D9488", icon: "🚪",
+    description: "Government exams and in-demand skills that don't require a specialized college degree to get started",
+    careers: [
+      { title: "Railway / SSC / Police Exams", icon: "🚆", salary: "Varies — see roadmap", demand: "Check current openings", roadmap: "/roadmaps/railway-police-govt-jobs", academy: "/academies/exams", skills: ["Quant Aptitude", "Reasoning", "General Science"], entry: "Class 10/12 + RRB/SSC/Police exam (check official eligibility)" },
+      { title: "Digital Marketer", icon: "📣", salary: "Varies — see roadmap", demand: "Check current openings", roadmap: "/roadmaps/digital-marketer", academy: "/academies/marketing", skills: ["SEO", "Paid Ads", "Content & Email", "Analytics"], entry: "Any degree + this skill track" },
     ],
   },
 ];
@@ -79,7 +89,7 @@ export default function CareerPageClient() {
     <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "56px 24px" }}>
       <div style={{ textAlign: "center", marginBottom: "56px" }}>
         <div style={{ display: "inline-block", background: "rgba(99,102,241,0.1)", border: "1px solid rgba(99,102,241,0.2)", borderRadius: "20px", padding: "6px 16px", fontSize: "13px", color: "#6366F1", fontWeight: 600, marginBottom: "16px" }}>
-          8 Career Clusters · All Domains
+          9 Career Clusters · All Domains
         </div>
         <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px,5vw,52px)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "16px" }}>
           Career Guide
@@ -91,6 +101,9 @@ export default function CareerPageClient() {
           <Link href="/academies/ai/ai-at-work/overview" style={{ fontSize: "14px", color: "#6366F1", textDecoration: "none", fontWeight: 600 }}>
             Related: AI at Work — using AI tools safely in any of these roles →
           </Link>
+        </p>
+        <p style={{ marginTop: "16px", fontSize: "12px", color: "var(--text-4)", maxWidth: "560px", margin: "16px auto 0" }}>
+          Salary ranges are rough indications only, not verified figures. Pay varies widely by city, company and experience.
         </p>
       </div>
 

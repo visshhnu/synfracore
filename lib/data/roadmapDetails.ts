@@ -52,6 +52,28 @@ export type RoadmapDetail = {
   // this is purely a rendering hint grouping existing step INDICES into
   // independent tracks. See docs/audit/14-roadmap-tree-redesign.md.
   trackGroups?: { label: string; stepIndices: number[] }[];
+  // Phase-D1 Part 1: an optional "Your next steps" strip rendered below the
+  // existing roadmap content on /roadmaps/[slug] — joins a roadmap to the
+  // academies/practice/interview/resume-builder/exam-pattern content this
+  // platform has actually built. Every href here is checked by
+  // scripts/check-roadmap-links.mjs (wired into predeploy) against the real
+  // content registry, practice-set slugs, interview-bank roles, and static
+  // pages — never hand-verified only. Omitted entirely for a roadmap with
+  // no genuine content match; the page renders exactly as before when this
+  // field is absent.
+  nextSteps?: {
+    learn?: { label: string; href: string }[];
+    practice?: { label: string; href: string }[];
+    interview?: { label: string; href: string };
+    resume?: boolean;
+    exams?: { label: string; href: string }[];
+  };
+  // Phase-D1 Part 3: moved over from the now-redirected /careers/[role]
+  // pages for the 5 roles that had one — genuine, generic technical
+  // discussion prompts, not a factual claim needing a source, so kept
+  // as-is rather than dropped like those pages' salaries/company lists/
+  // invented resume-bullet percentages.
+  interviewQuestions?: string[];
   salaryRange: string;
   jobTitles: string[];
   topEmployers: string[];
@@ -90,6 +112,14 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Authentication & Authorization", techLink: { name: "Authentication & Authorization", academy: "web-dev", slug: "auth" } },
       { label: "Full-Stack Integration & Deployment", techLink: { name: "Full-Stack Integration & Deployment", academy: "web-dev", slug: "fullstack-integration" } },
     ],
+    nextSteps: {
+      practice: [
+        { label: "TypeScript Practice", href: "/practice/typescript-practice" },
+        { label: "Node.js Practice", href: "/practice/nodejs-practice" },
+      ],
+      interview: { label: "Full-Stack Developer Interview Prep", href: "/interview/full-stack-developer" },
+      resume: true,
+    },
     salaryRange: "Scales heavily with React/Next.js depth and a real deployed portfolio versus tutorial-level familiarity — check current listings for this exact stack and seniority rather than a fixed figure.",
     jobTitles: ["Full-Stack Developer", "Frontend Developer", "Backend Developer", "Software Engineer"],
     topEmployers: ["Swiggy", "Zomato", "Razorpay", "Flipkart", "Freshworks", "Zoho", "Infosys", "TCS Digital"],
@@ -141,6 +171,20 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Monitoring", techLink: { name: "Monitoring — Prometheus", academy: "devops", slug: "prometheus" } },
       { label: "IaC with Terraform", techLink: { name: "IaC — Terraform", academy: "devops", slug: "terraform" } },
     ],
+    nextSteps: {
+      practice: [
+        { label: "Docker DCA Practice", href: "/practice/docker-dca-practice" },
+        { label: "RHCSA Practice", href: "/practice/rhcsa-ex200-practice" },
+      ],
+      interview: { label: "DevOps Engineer Interview Prep", href: "/interview/devops-engineer" },
+      resume: true,
+    },
+    interviewQuestions: [
+      "Walk me through a CI/CD pipeline you built from scratch.",
+      "How do you handle a production outage caused by a bad deployment?",
+      "Explain blue-green vs. canary deployments and when to use each.",
+      "How do you manage secrets securely across environments?",
+    ],
     salaryRange: "Scales more with cloud/Kubernetes depth and company tier (early-stage startup vs. scaleup vs. large tech) than with raw years of experience — check current listings on Levels.fyi or a recent job posting for this exact stack and seniority rather than a fixed figure.", jobTitles: ["DevOps Engineer", "Platform Engineer", "SRE", "Infrastructure Engineer"],
     topEmployers: ["Amazon", "Microsoft", "Infosys", "Wipro", "Juspay", "Razorpay", "Atlassian", "ThoughtWorks"],
     timelineNote: "Most people land their first DevOps role in 4–8 months of focused learning. Kubernetes + one cloud provider is the minimum bar.", color: "#3B82F6",
@@ -182,6 +226,16 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "HA & DR", techLink: { name: "HA & DR", academy: "devops", slug: "ha-dr" } },
       { label: "Cost Optimization", techLink: { name: "Cost Optimization", academy: "cloud", slug: "cost-optimization" } },
     ],
+    nextSteps: {
+      interview: { label: "Cloud Architect Interview Prep", href: "/interview/cloud-architect" },
+      resume: true,
+    },
+    interviewQuestions: [
+      "Design a multi-region, highly available web application with a 15-minute RPO and 1-hour RTO.",
+      "How would you approach a large-scale cloud migration from on-premise?",
+      "Walk me through your cloud cost optimisation approach.",
+      "How do you design for disaster recovery across regions?",
+    ],
     salaryRange: "Architect-level compensation varies heavily by company size and cloud-provider depth (single-cloud vs. genuine multi-cloud expertise) — check current listings for the specific provider certifications and company tier you're targeting rather than a fixed figure.", jobTitles: ["Cloud Architect", "Solutions Architect", "Cloud Engineer", "Principal Engineer"],
     topEmployers: ["Amazon", "Microsoft", "Google", "Accenture", "Deloitte", "KPMG", "TCS Digital"],
     timelineNote: "Typically 2+ years of hands-on cloud work before architect level. AWS SAA/Professional certifications are strong accelerators.", color: "#0EA5E9",
@@ -210,6 +264,20 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Service Mesh", techLink: { name: "Service Mesh — Istio", academy: "devops", slug: "istio" } },
       { label: "Observability", techLink: { name: "Observability", academy: "devops", slug: "prometheus" } },
     ],
+    nextSteps: {
+      practice: [
+        { label: "Argo CAPA Practice", href: "/practice/argo-capa-practice" },
+        { label: "Prometheus PCA Practice", href: "/practice/prometheus-pca-practice" },
+      ],
+      interview: { label: "Platform Engineer Interview Prep", href: "/interview/platform-engineer" },
+      resume: true,
+    },
+    interviewQuestions: [
+      "Explain the difference between GitOps and traditional CI/CD push deployments.",
+      "How would you design a self-service Kubernetes namespace provisioning system?",
+      "What is your approach to managing Kubernetes across many teams at once?",
+      "Describe a secrets management strategy using Vault and an External Secrets Operator.",
+    ],
     salaryRange: "A newer, more specialized role than plain DevOps — pay varies significantly by how mature the hiring organization's internal platform engineering function actually is, not just seniority. Check current listings for this specific title, since the role itself is still being defined differently company to company.", jobTitles: ["Platform Engineer", "Senior DevOps Engineer", "Infrastructure Lead", "Staff Engineer"],
     topEmployers: ["Razorpay", "Zepto", "Juspay", "PhonePe", "Atlassian", "ThoughtWorks"],
     timelineNote: "Requires 3–5 years of DevOps/Kubernetes experience. Build DevOps skills first.", color: "#6366F1",
@@ -235,6 +303,21 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "LangChain & RAG", techLink: { name: "LangChain & RAG", academy: "ai", slug: "langchain" } },
       { label: "AI Agents", techLink: { name: "AI Agents", academy: "ai", slug: "ai-agents" } },
       { label: "LLMOps", techLink: { name: "LLMOps", academy: "ai", slug: "llmops" } },
+    ],
+    nextSteps: {
+      practice: [
+        { label: "RAG & AI Agents Practice", href: "/practice/ai-rag-agents-practice" },
+        { label: "AI Evals & LLMOps Practice", href: "/practice/ai-evals-llmops-practice" },
+        { label: "ML Fundamentals Practice", href: "/practice/ml-fundamentals-practice" },
+      ],
+      interview: { label: "AI Engineer Interview Prep", href: "/interview/ai-engineer" },
+      resume: true,
+    },
+    interviewQuestions: [
+      "What is RAG, and why prefer it over fine-tuning for knowledge-intensive tasks?",
+      "How do you evaluate the quality of a RAG pipeline end to end?",
+      "Explain the ReAct agent pattern with a real example.",
+      "What are the main challenges in deploying LLMs at production scale?",
     ],
     salaryRange: "One of the fastest-moving compensation bands in tech right now — AI/LLM engineering pay has shifted dramatically as demand has outpaced supply, meaning even a recent figure can understate current market rates. Check current listings specifically rather than any fixed number, including ones on this page from a few months ago.", jobTitles: ["AI Engineer", "ML Engineer", "LLM Engineer", "AI Product Engineer"],
     topEmployers: ["Sarvam AI", "Krutrim", "Google", "Microsoft", "Amazon", "AI Startups"],
@@ -279,6 +362,11 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       },
       { label: "Dashboarding", techLink: { name: "Dashboarding", academy: "data", slug: "dashboarding" } },
     ],
+    nextSteps: {
+      practice: [{ label: "Statistics Practice", href: "/practice/statistics-practice" }],
+      interview: { label: "Data Analyst Interview Prep", href: "/interview/data-analyst" },
+      resume: true,
+    },
     salaryRange: "An entry-accessible tech role where pay varies mostly by city and company tier rather than deep specialization — check current listings for your target city and industry rather than a fixed figure.", jobTitles: ["Data Analyst", "Business Analyst", "BI Developer", "Analytics Engineer"],
     topEmployers: ["Banks", "E-commerce", "FMCG", "Healthcare", "Consulting"],
     timelineNote: "SQL + Python + one BI tool gets you a junior role in 3–4 months.", color: "#06B6D4",
@@ -305,6 +393,10 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Ethical Hacking", techLink: { name: "Ethical Hacking", academy: "security", slug: "ethical-hacking" } },
       { label: "Incident Response", techLink: { name: "Incident Response", academy: "security", slug: "incident-response" } },
     ],
+    nextSteps: {
+      interview: { label: "Security Engineer Interview Prep", href: "/interview/security-engineer" },
+      resume: true,
+    },
     salaryRange: "Varies substantially by sub-specialty (SOC operations vs. penetration testing vs. cloud security architecture) and, in some sectors, by security-clearance or compliance requirements — check current listings for the specific sub-specialty rather than a blanket security-role figure.", jobTitles: ["Security Engineer", "SOC Analyst", "Pen Tester", "CISO track"],
     topEmployers: ["BFSI sector", "Defense", "IT services (HCL, Infosys)", "Banks", "Government"],
     timelineNote: "CEH, OSCP, CompTIA Security+ certifications are valued. OWASP, TryHackMe for practice.", color: "#EF4444",
@@ -331,6 +423,10 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Performance Tuning", techLink: { name: "Performance Tuning", academy: "databases", slug: "performance-tuning" } },
       { label: "Cloud Databases", techLink: { name: "Cloud Databases", academy: "databases", slug: "cloud-databases" } },
     ],
+    nextSteps: {
+      interview: { label: "Database Engineer Interview Prep", href: "/interview/database-engineer" },
+      resume: true,
+    },
     salaryRange: "Scales with which database technologies and system scale you can operate (a single-instance PostgreSQL admin and a multi-region distributed-database engineer are paid very differently under the same job title) — check current listings for the specific technology stack and scale rather than a fixed figure.", jobTitles: ["Database Engineer", "DBA", "Data Infrastructure Engineer"],
     topEmployers: ["Banks", "E-commerce", "SaaS companies", "IT services"],
     timelineNote: "PostgreSQL expertise + cloud experience (RDS/Aurora) is the strongest combination.", color: "#10B981",
@@ -357,6 +453,10 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Spark Basics", techLink: { name: "Spark Basics", academy: "data", slug: "spark" } },
       { label: "Cloud Data Warehouses", techLink: { name: "Cloud Data Warehouses", academy: "data", slug: "cloud-data-warehouses" } },
     ],
+    nextSteps: {
+      interview: { label: "Data Engineer Interview Prep", href: "/interview/data-engineer" },
+      resume: true,
+    },
     salaryRange: "Scales with pipeline complexity and data volume experience more than years alone — check current listings for the specific tools (Kafka/Airflow/Spark) and data scale you can point to rather than a fixed figure.", jobTitles: ["Data Engineer", "Analytics Engineer", "Data Infrastructure Engineer"],
     topEmployers: ["Flipkart", "Amazon", "Zomato", "BFSI sector", "Healthcare analytics"],
     timelineNote: "SQL + Python + one pipeline tool (Airflow or dbt) gets you hired.", color: "#F59E0B",
@@ -382,6 +482,17 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Chaos Engineering", techLink: { name: "Chaos Engineering", academy: "devops", slug: "chaos-engineering" } },
       { label: "Capacity Planning", techLink: { name: "Capacity Planning", academy: "devops", slug: "capacity-planning" } },
       { label: "Automation", techLink: { name: "Automation", academy: "devops", slug: "automation" } },
+    ],
+    nextSteps: {
+      practice: [{ label: "Prometheus PCA Practice", href: "/practice/prometheus-pca-practice" }],
+      interview: { label: "SRE Interview Prep", href: "/interview/sre-engineer" },
+      resume: true,
+    },
+    interviewQuestions: [
+      "How do you define SLIs and SLOs for a new service?",
+      "Walk me through how you'd handle a P0 production incident end to end.",
+      "Explain error budgets and how you'd use them to gate deployments.",
+      "How do you balance reliability work against feature delivery?",
     ],
     salaryRange: "Scales heavily with how much the hiring company's business depends on uptime — fintech/infra/high-scale consumer companies typically pay SREs a premium over general product companies for the same nominal seniority. Check current listings for companies in that category rather than a fixed figure.", jobTitles: ["SRE", "Reliability Engineer", "Production Engineer"],
     topEmployers: ["Google", "Meta", "Razorpay", "Meesho", "Swiggy", "Zomato", "PhonePe"],
@@ -429,6 +540,15 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
         },
       },
     ],
+    nextSteps: {
+      learn: [{ label: "Home Health Coding", href: "/academies/healthcare/home-health-coding/overview" }],
+      practice: [
+        { label: "Home Health ICD-10-CM Practice", href: "/practice/home-health-icd10-practice" },
+        { label: "OASIS & PDGM Practice", href: "/practice/oasis-poc-practice" },
+      ],
+      interview: { label: "Home Health Medical Coder Interview Prep", href: "/interview/home-health-coder" },
+      resume: true,
+    },
     salaryRange: "Two genuinely different pay structures, not one scale — US-remote roles (common for BCHHC/CPC-certified coders) are typically hourly or per-encounter contract work, while India-based hospital/BPO roles are salaried. Check current listings for the specific employment model you're targeting rather than a blended figure.", jobTitles: ["Medical Coder", "HIM Specialist", "Coding Auditor"],
     topEmployers: ["Omega Healthcare", "Accenture Health", "Cognizant Health", "Gebbs Healthcare"],
     timelineNote: "CPC exam from AAPC after ~6 months study; BCHHC adds home-health specialisation. Remote work available from Day 1 post-certification.", color: "#14B8A6",
@@ -925,5 +1045,146 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
     jobTitles: ["Research Economist", "Policy Analyst", "RBI Grade B Officer", "Banking/Financial Sector Analyst"],
     topEmployers: ["RBI", "NITI Aayog", "Ministry of Finance", "Public & private sector banks", "Research institutions (NCAER, ICRIER)", "Consulting firms"],
     timelineNote: "This is foundational theory + India-specific application — the exact next step (UPSC, RBI Grade B, banking exams, or a research-role application) depends on which specific path you're targeting, each with its own separate exam pattern and timeline.", color: "#F97316",
+  },
+
+  // ── PHASE-D1 — 4 NEW CAREER TRACKS ──────────────────────────────────────
+  "mis-executive": {
+    description: "Turn Excel-fluent operational reporting into a full MIS skill set — Excel, SQL, Python, Power BI, and the statistics behind a trustworthy number.",
+    whyChoose: "Every company needs someone who owns reporting end to end. This bridge path is built specifically for Excel-fluent professionals moving into SQL, Python, and BI tooling, not a from-scratch data-analyst track.",
+    skills: ["Excel Advanced", "SQL", "Python for MIS", "Power BI", "Statistics for Analysts", "Interview-ready MIS fundamentals"],
+    techLinks: [
+      { name: "MIS & Data Analytics — Start Here", academy: "data", slug: "mis-overview" },
+      { name: "Excel & Advanced Excel", academy: "data", slug: "excel" },
+      { name: "SQL Mastery", academy: "data", slug: "sql" },
+      { name: "Python for MIS Professionals", academy: "data", slug: "python-mis" },
+      { name: "Power BI", academy: "data", slug: "power-bi" },
+      { name: "Statistics for Analysts", academy: "data", slug: "statistics" },
+      { name: "Senior MIS Executive", academy: "data", slug: "mis-executive" },
+    ],
+    steps: [
+      { label: "MIS Bridge Orientation", techLink: { name: "MIS & Data Analytics — Start Here", academy: "data", slug: "mis-overview" } },
+      { label: "Excel Advanced", techLink: { name: "Excel & Advanced Excel", academy: "data", slug: "excel" } },
+      { label: "SQL Mastery", techLink: { name: "SQL Mastery", academy: "data", slug: "sql" } },
+      { label: "Python for MIS", techLink: { name: "Python for MIS Professionals", academy: "data", slug: "python-mis" } },
+      { label: "Power BI", techLink: { name: "Power BI", academy: "data", slug: "power-bi" } },
+      { label: "Statistics for Analysts", techLink: { name: "Statistics for Analysts", academy: "data", slug: "statistics" } },
+      { label: "MIS Interview Track", techLink: { name: "Senior MIS Executive", academy: "data", slug: "mis-executive" } },
+    ],
+    nextSteps: {
+      learn: [{ label: "MIS Bridge Path — Start Here", href: "/academies/data/mis-overview/overview" }],
+      practice: [{ label: "Statistics Practice", href: "/practice/statistics-practice" }],
+      interview: { label: "Senior MIS Executive Interview Prep", href: "/interview/mis-executive" },
+      resume: true,
+    },
+    salaryRange: "Pay scales mainly with how much of the stack (Excel, SQL, Python, a BI tool) you can actually demonstrate, and by city and company tier — check current listings for the specific combination you're targeting rather than a fixed figure.",
+    jobTitles: ["Senior MIS Executive", "MIS Analyst", "Reporting Analyst", "Business Analyst"],
+    topEmployers: ["Banks", "E-commerce", "FMCG", "BPO/shared-services centres", "Manufacturing"],
+    timelineNote: "The bridge path (Excel to SQL to Python to Power BI) typically takes 3-4 months before you're ready for MIS-executive-level interviews.", color: "#0EA5E9",
+  },
+
+  "railway-police-govt-jobs": {
+    description: "Railway (RRB), SSC, and Police constable exams — a shared Maths, Reasoning, and General Awareness core, each exam's own specific pattern on top.",
+    whyChoose: "These exams share most of their syllabus. Learning the shared core once, then each exam's specific pattern and negative-marking rules, is faster than preparing for each from scratch.",
+    skills: ["Quantitative Aptitude", "Reasoning Ability", "English Language", "General & Banking Awareness", "RRB NTPC pattern", "SSC exam pattern"],
+    techLinks: [
+      { name: "RRB NTPC", academy: "exams", slug: "rrb-ntpc" },
+      { name: "Quantitative Aptitude", academy: "exams", slug: "quant-aptitude" },
+      { name: "Reasoning Ability", academy: "exams", slug: "reasoning-ability" },
+      { name: "English Language", academy: "exams", slug: "english-language" },
+      { name: "General & Banking Awareness", academy: "exams", slug: "banking-awareness" },
+      { name: "SSC Exam Guide & PYQ", academy: "exams", slug: "ssc-exam" },
+    ],
+    steps: [
+      { label: "RRB NTPC Pattern", techLink: { name: "RRB NTPC", academy: "exams", slug: "rrb-ntpc" } },
+      { label: "Quantitative Aptitude", techLink: { name: "Quantitative Aptitude", academy: "exams", slug: "quant-aptitude" } },
+      { label: "Reasoning Ability", techLink: { name: "Reasoning Ability", academy: "exams", slug: "reasoning-ability" } },
+      { label: "English Language", techLink: { name: "English Language", academy: "exams", slug: "english-language" } },
+      { label: "General & Banking Awareness", techLink: { name: "General & Banking Awareness", academy: "exams", slug: "banking-awareness" } },
+      { label: "SSC Exam Pattern & PYQ", techLink: { name: "SSC Exam Guide & PYQ", academy: "exams", slug: "ssc-exam" } },
+    ],
+    nextSteps: {
+      learn: [
+        { label: "Railway Exams (RRB)", href: "/learn/railway" },
+        { label: "SSC Exam Prep", href: "/learn/ssc" },
+        { label: "Police Exams", href: "/learn/police" },
+      ],
+      practice: [
+        { label: "RRB General Science Practice", href: "/practice/rrb-general-science-practice" },
+        { label: "Exam Strategy Practice", href: "/practice/exam-strategy-practice" },
+      ],
+      exams: [{ label: "RRB NTPC Overview", href: "/academies/exams/rrb-ntpc/overview" }],
+    },
+    salaryRange: "A fixed government pay scale (7th CPC or the equivalent state/railway scale, plus post-specific allowances) set by the recruiting body, not private-sector market drift — check the specific post's current official notification for the applicable pay level rather than a blanket figure.",
+    jobTitles: ["RRB NTPC post-holder", "SSC GD Constable", "Police Constable"],
+    topEmployers: ["Indian Railways", "Central and state police forces", "SSC-recruited central government departments"],
+    timelineNote: "The shared Maths/Reasoning/English/Awareness core takes 2-3 months; add 1 month per exam for its specific pattern, negative-marking rules, and mock tests.", color: "#0369A1",
+  },
+
+  "ctet-teacher": {
+    description: "Become eligible to teach in government and aided schools — CTET Paper I (Classes 1-5) or Paper II (Classes 6-8), with no negative marking on either.",
+    whyChoose: "CTET is the mandatory eligibility gate for primary and elementary teaching roles in KVS/NVS and most state government schools. Child Development & Pedagogy is common to both papers.",
+    skills: ["Child Development & Pedagogy", "Language I & II pedagogy", "Maths/EVS pedagogy (Paper I)", "Maths/Science/Social Studies pedagogy (Paper II)", "No-negative-marking exam strategy"],
+    techLinks: [
+      { name: "CTET Paper I", academy: "central-exams", slug: "ctet-paper1" },
+      { name: "CTET Paper I — Child Development & Pedagogy", academy: "central-exams", slug: "ctet-paper1", section: "fundamentals" },
+      { name: "CTET Paper I — Language, Maths & EVS", academy: "central-exams", slug: "ctet-paper1", section: "intermediate" },
+      { name: "CTET Paper II — Elementary Pedagogy", academy: "central-exams", slug: "ctet-paper2", section: "fundamentals" },
+      { name: "CTET Paper II — Maths/Science/Social Studies Track", academy: "central-exams", slug: "ctet-paper2", section: "intermediate" },
+      { name: "CTET Mock Tests & Practice", academy: "central-exams", slug: "ctet-paper2", section: "interview" },
+    ],
+    steps: [
+      { label: "CTET Exam Pattern", techLink: { name: "CTET Paper I", academy: "central-exams", slug: "ctet-paper1" } },
+      { label: "Child Development & Pedagogy", techLink: { name: "CTET Paper I — Child Development & Pedagogy", academy: "central-exams", slug: "ctet-paper1", section: "fundamentals" } },
+      { label: "Paper I: Language, Maths & EVS", techLink: { name: "CTET Paper I — Language, Maths & EVS", academy: "central-exams", slug: "ctet-paper1", section: "intermediate" } },
+      { label: "Paper II: Elementary Pedagogy", techLink: { name: "CTET Paper II — Elementary Pedagogy", academy: "central-exams", slug: "ctet-paper2", section: "fundamentals" } },
+      { label: "Paper II: Maths/Science/Social Studies Track", techLink: { name: "CTET Paper II — Maths/Science/Social Studies Track", academy: "central-exams", slug: "ctet-paper2", section: "intermediate" } },
+      { label: "Mock Tests & Practice", techLink: { name: "CTET Mock Tests & Practice", academy: "central-exams", slug: "ctet-paper2", section: "interview" } },
+    ],
+    nextSteps: {
+      learn: [{ label: "Teaching Exams (CTET/TET)", href: "/learn/teaching" }],
+      practice: [
+        { label: "CTET Child Development & Pedagogy Practice", href: "/practice/ctet-cdp-practice" },
+        { label: "Exam Strategy Practice", href: "/practice/exam-strategy-practice" },
+      ],
+      exams: [
+        { label: "CTET Paper I Overview", href: "/academies/central-exams/ctet-paper1/overview" },
+        { label: "CTET Paper II Overview", href: "/academies/central-exams/ctet-paper2/overview" },
+      ],
+    },
+    salaryRange: "CTET itself is an eligibility exam, not a job offer — actual pay follows the hiring body's own pay scale (KVS/NVS central scale, or the specific state's school pay scale). Check the specific recruiter's current notification rather than a blanket figure.",
+    jobTitles: ["Primary Teacher (TGT equivalent)", "Elementary Teacher", "KVS/NVS Teacher"],
+    topEmployers: ["Kendriya Vidyalaya Sangathan (KVS)", "Navodaya Vidyalaya Samiti (NVS)", "State government schools"],
+    timelineNote: "Child Development & Pedagogy (common to both papers) takes about 4-6 weeks; add 2-3 weeks per paper for its specific subject pedagogy and mock tests.", color: "#EC4899",
+  },
+
+  "digital-marketer": {
+    description: "SEO, paid ads, analytics, and content/social/email marketing — the full digital marketing stack, with every metric worked through by hand.",
+    whyChoose: "Every business with an online presence needs this skill set. It's one of the few tech-adjacent roles with free, official certifications (Google Skillshop) to prove it.",
+    skills: ["SEO Fundamentals", "Paid Ads (Google & Meta)", "Marketing Analytics & GA4", "Content, Social & Email Marketing"],
+    techLinks: [
+      { name: "SEO Fundamentals", academy: "marketing", slug: "seo-fundamentals" },
+      { name: "Paid Ads (Google & Meta Basics)", academy: "marketing", slug: "paid-ads" },
+      { name: "Marketing Analytics & GA4", academy: "marketing", slug: "marketing-analytics" },
+      { name: "Content, Social & Email Marketing", academy: "marketing", slug: "content-social-email" },
+    ],
+    steps: [
+      { label: "SEO Fundamentals", techLink: { name: "SEO Fundamentals", academy: "marketing", slug: "seo-fundamentals" } },
+      { label: "Paid Ads (Google & Meta)", techLink: { name: "Paid Ads (Google & Meta Basics)", academy: "marketing", slug: "paid-ads" } },
+      { label: "Marketing Analytics & GA4", techLink: { name: "Marketing Analytics & GA4", academy: "marketing", slug: "marketing-analytics" } },
+      { label: "Content, Social & Email Marketing", techLink: { name: "Content, Social & Email Marketing", academy: "marketing", slug: "content-social-email" } },
+    ],
+    nextSteps: {
+      practice: [
+        { label: "SEO Practice", href: "/practice/seo-practice" },
+        { label: "Paid Ads & Analytics Practice", href: "/practice/paid-ads-analytics-practice" },
+        { label: "Content & Email Practice", href: "/practice/content-email-practice" },
+      ],
+      learn: [{ label: "Statistics for Analysts — A/B Testing", href: "/academies/data/statistics/advanced" }],
+      resume: true,
+    },
+    salaryRange: "Pay varies by whether the role is in-house, agency, or freelance, and by how much of the stack (SEO, paid ads, analytics, content) one role covers — check current listings for the specific setup rather than a blanket figure.",
+    jobTitles: ["Digital Marketing Executive", "SEO Analyst", "Performance Marketer", "Social Media & Content Marketer"],
+    topEmployers: ["Marketing agencies", "E-commerce", "D2C brands", "SaaS companies", "In-house marketing teams"],
+    timelineNote: "SEO and the analytics fundamentals take about 4-6 weeks each; paid ads and content/email add another 3-4 weeks before you're ready for a junior role.", color: "#DB2777",
   },
 };

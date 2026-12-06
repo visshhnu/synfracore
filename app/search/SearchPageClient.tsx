@@ -15,17 +15,15 @@ interface Result {
   color: string;
 }
 
-// Career role pages (app/careers/[role]/page.tsx) hold their data as a
-// local, unexported const — same shape of gap blog posts had before
-// lib/data/blogPosts.ts was split out. Preserved here by hand for now
-// rather than silently dropped; extracting it the same way blog was
-// extracted is a reasonable follow-up, not done in this pass.
+// Phase-D1 Part 3: these 5 roles now live at /roadmaps/<slug> — the old
+// /careers/[role] page is a permanent redirect there, not a second copy of
+// the content, so the search index points straight at the real page.
 const careerEntries: Result[] = [
-  { title: "Platform Engineer Career Path", url: "/careers/platform-engineer", category: "Career", tags: ["platform engineer","career","salary","roadmap"], color: "#8B5CF6" },
-  { title: "DevOps Engineer Career Path", url: "/careers/devops-engineer", category: "Career", tags: ["devops engineer","career","salary","roadmap"], color: "#F59E0B" },
-  { title: "SRE Career Path", url: "/careers/sre-engineer", category: "Career", tags: ["sre","site reliability","career","salary"], color: "#10B981" },
-  { title: "Cloud Architect Career Path", url: "/careers/cloud-architect", category: "Career", tags: ["cloud architect","aws","azure","career","salary"], color: "#3B82F6" },
-  { title: "AI Engineer Career Path", url: "/careers/ai-engineer", category: "Career", tags: ["ai engineer","ml","llm","career","salary"], color: "#8B5CF6" },
+  { title: "Platform Engineer Career Path", url: "/roadmaps/platform-engineer", category: "Career", tags: ["platform engineer","career","roadmap"], color: "#8B5CF6" },
+  { title: "DevOps Engineer Career Path", url: "/roadmaps/devops-engineer", category: "Career", tags: ["devops engineer","career","roadmap"], color: "#F59E0B" },
+  { title: "SRE Career Path", url: "/roadmaps/sre-engineer", category: "Career", tags: ["sre","site reliability","career"], color: "#10B981" },
+  { title: "Cloud Architect Career Path", url: "/roadmaps/cloud-architect", category: "Career", tags: ["cloud architect","aws","azure","career"], color: "#3B82F6" },
+  { title: "AI Engineer Career Path", url: "/roadmaps/ai-engineer", category: "Career", tags: ["ai engineer","ml","llm","career"], color: "#8B5CF6" },
 ];
 
 // Generated from the real catalog instead of a hand-picked ~30-entry list

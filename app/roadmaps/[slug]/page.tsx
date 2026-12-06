@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Clock, BookOpen, Target, TrendingUp, Users, Briefcase } from "lucide-react";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { getSeoOverride } from "@/lib/data/seoOverrides";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import RoadmapTree from "@/components/roadmap/RoadmapTree";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,9 +21,12 @@ export async function generateMetadata({ params }: Props) {
   const rm = roadmaps.find(r => r.slug === slug);
   if (!rm) return pageMetadata({ title: "Roadmap", description: "Career roadmap not found.", path: `/roadmaps/${slug}` });
   const detail = roadmapDetails[slug];
+  // Phase-D1 Part 5: same exact-path override layer already wired into the
+  // academies and /learn pages — see lib/data/seoOverrides.ts.
+  const override = getSeoOverride(`/roadmaps/${slug}`);
   return pageMetadata({
-    title: `${rm.title} Roadmap`,
-    description: detail?.description || `Complete learning roadmap for ${rm.title}`,
+    title: override?.title ?? `${rm.title} Roadmap`,
+    description: override?.description ?? (detail?.description || `Complete learning roadmap for ${rm.title}`),
     path: `/roadmaps/${slug}`,
   });
 }
@@ -36,6 +41,13 @@ export default async function RoadmapDetailPage({ params }: Props) {
 
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "48px 24px" }}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://synfracore.com" },
+          { name: "Roadmaps", url: "https://synfracore.com/roadmaps" },
+          { name: rm.title, url: `https://synfracore.com/roadmaps/${slug}` },
+        ]}
+      />
       <nav style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "28px", display: "flex", gap: "6px", alignItems: "center" }}>
         <Link href="/" style={{ color: "var(--text-4)", textDecoration: "none" }}>Home</Link>
         <span>›</span>
@@ -113,6 +125,76 @@ export default async function RoadmapDetailPage({ params }: Props) {
           <p style={{ fontSize: "12px", color: "var(--text-3)", lineHeight: 1.6, margin: 0 }}>{detail.timelineNote}</p>
         </div>
       </div>
+
+      {/* Key interview questions — Phase-D1 Part 3: moved over from the
+          now-redirected /careers/[role] pages. Renders only when present. */}
+      {detail.interviewQuestions && detail.interviewQuestions.length > 0 && (
+        <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "28px", marginBottom: "24px" }}>
+          <div style={{ fontWeight: 700, fontSize: "16px", marginBottom: "16px", color }}>Key interview questions</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            {detail.interviewQuestions.map((q, i) => (
+              <div key={i} style={{ padding: "14px 16px", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--bg-1)", display: "flex", gap: "10px", alignItems: "flex-start" }}>
+                <span style={{ width: "22px", height: "22px", borderRadius: "50%", background: color + "20", color, fontWeight: 700, fontSize: "11px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "1px" }}>{i + 1}</span>
+                <span style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: 1.6 }}>{q}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Your next steps — Phase-D1 Part 1: joins this roadmap to the
+          academies/practice/interview/resume-builder content this platform
+          has actually built. Renders only when nextSteps is set; a roadmap
+          without it renders exactly as before this field existed. */}
+      {detail.nextSteps && (
+        <div style={{ marginTop: "24px" }}>
+          <div style={{ fontWeight: 700, fontSize: "16px", marginBottom: "16px", color }}>Your next steps</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" }}>
+            {detail.nextSteps.learn && detail.nextSteps.learn.length > 0 && (
+              <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, color, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>1. Learn</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  {detail.nextSteps.learn.map((l) => (
+                    <Link key={l.href} href={l.href} style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none" }}>{l.label} →</Link>
+                  ))}
+                </div>
+              </div>
+            )}
+            {detail.nextSteps.practice && detail.nextSteps.practice.length > 0 && (
+              <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, color, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>2. Practice</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  {detail.nextSteps.practice.map((p) => (
+                    <Link key={p.href} href={p.href} style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none" }}>{p.label} →</Link>
+                  ))}
+                </div>
+              </div>
+            )}
+            {detail.nextSteps.interview && (
+              <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, color, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>3. Interview Prep</div>
+                <Link href={detail.nextSteps.interview.href} style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none" }}>{detail.nextSteps.interview.label} →</Link>
+              </div>
+            )}
+            {detail.nextSteps.resume && (
+              <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, color, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>4. Build Your Resume</div>
+                <Link href="/resume-builder" style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none" }}>Free Resume Builder →</Link>
+              </div>
+            )}
+            {detail.nextSteps.exams && detail.nextSteps.exams.length > 0 && (
+              <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, color, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>Exam Patterns</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  {detail.nextSteps.exams.map((e) => (
+                    <Link key={e.href} href={e.href} style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none" }}>{e.label} →</Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       <div style={{ marginTop: "24px", textAlign: "center" }}>
         <Link href="/roadmaps" style={{ color: "var(--text-4)", fontSize: "13px", textDecoration: "none" }}>
