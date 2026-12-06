@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { getPaperCatalog, getLatestInProgressAttempt, getLatestSubmittedAttempt, type QuestionPaper } from "@/lib/supabase/questionBank";
+import { getPaperCatalog, getAttemptStatusesForPapers, type QuestionPaper } from "@/lib/supabase/questionBank";
 import PaperCard from "@/components/question-bank/PaperCard";
 import { examTypeGroupMap } from "@/lib/data/navigation";
 
@@ -52,26 +52,35 @@ export default async function QuestionBankPage({ searchParams }: Props) {
   const { examType } = await searchParams;
   const supabase = createSupabaseServerClient();
   const papers = await getPaperCatalog(supabase);
-  const user = await currentUser().catch(() => null);
+
+  // auth() only reads the session token already present on the request —
+  // unlike currentUser(), it makes no Clerk Backend API call. This page
+  // only ever needs the user id, never name/email/any other profile
+  // field, so there's nothing here that needs the full user object.
+  // Degrade to "signed out" on any failure, same as the
+  // currentUser().catch(() => null) this replaces — a thrown auth() must
+  // never 500 this public, SEO-facing page.
+  let userId: string | null = null;
+  try {
+    const result = await auth();
+    userId = result.userId;
+  } catch (err) {
+    console.error("auth() failed on /question-bank — rendering as signed-out:", err);
+  }
 
   const filterMeta = examType ? examTypeGroupMap[examType] : undefined;
   const filteredPapers = filterMeta ? papers.filter((p) => p.exam_type === examType) : [];
   const isFiltered = !!filterMeta && filteredPapers.length > 0;
   const visiblePapers = isFiltered ? filteredPapers : papers;
 
-  const statusByPaperId = new Map<string, { kind: "in_progress" } | { kind: "submitted"; score: number; total: number }>();
-  if (user) {
-    await Promise.all(
-      visiblePapers.map(async (paper) => {
-        const submitted = await getLatestSubmittedAttempt(supabase, user.id, paper.id);
-        if (submitted && submitted.score !== null && submitted.total !== null) {
-          statusByPaperId.set(paper.id, { kind: "submitted", score: submitted.score, total: submitted.total });
-          return;
-        }
-        const inProgress = await getLatestInProgressAttempt(supabase, user.id, paper.id);
-        if (inProgress) statusByPaperId.set(paper.id, { kind: "in_progress" });
-      })
-    );
+  // Fix 3 (fail-safe rendering): a failed status batch must never block the
+  // catalogue itself — getAttemptStatusesForPapers() already never throws
+  // (same never-throws convention as every other query function in
+  // questionBank.ts) and returns an empty Map on failure, which naturally
+  // renders every paper with the plain "Start" state below.
+  let statusByPaperId = new Map<string, { kind: "in_progress" } | { kind: "submitted"; score: number; total: number }>();
+  if (userId) {
+    statusByPaperId = await getAttemptStatusesForPapers(supabase, userId, visiblePapers.map((p) => p.id));
   }
 
   return (

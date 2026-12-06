@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 import { Sparkles } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getPaperBySlug, getLatestInProgressAttempt, getLatestSubmittedAttempt } from "@/lib/supabase/questionBank";
@@ -34,11 +34,23 @@ export default async function PaperLandingPage({ params, searchParams }: Props) 
   const paper = await getPaperBySlug(supabase, paperSlug);
   if (!paper) notFound();
 
-  const user = await currentUser().catch(() => null);
-  const [inProgress, lastSubmitted] = user
+  // auth() only reads the session token already on the request, unlike
+  // currentUser() (a Clerk Backend API call) — this page only ever needs
+  // the user id, never name/email/any other profile field. Degrade to
+  // "signed out" on any failure so a thrown auth() can't 500 this public
+  // page — same behavior as the currentUser().catch(() => null) it replaces.
+  let userId: string | null = null;
+  try {
+    const result = await auth();
+    userId = result.userId;
+  } catch (err) {
+    console.error(`auth() failed on /question-bank/${paperSlug} — rendering as signed-out:`, err);
+  }
+
+  const [inProgress, lastSubmitted] = userId
     ? await Promise.all([
-        getLatestInProgressAttempt(supabase, user.id, paper.id),
-        getLatestSubmittedAttempt(supabase, user.id, paper.id),
+        getLatestInProgressAttempt(supabase, userId, paper.id),
+        getLatestSubmittedAttempt(supabase, userId, paper.id),
       ])
     : [null, null];
 

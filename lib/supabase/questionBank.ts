@@ -362,6 +362,116 @@ export async function getLatestSubmittedAttempt(
   }
 }
 
+export type AttemptStatus = { kind: "in_progress" } | { kind: "submitted"; score: number; total: number };
+
+export type RawSubmittedRow = { paper_id: string; score: number | string | null; total: number | null };
+export type RawInProgressRow = { paper_id: string };
+
+// Pure reducer, no I/O — exported so scripts/test-qb-status-batch.mjs can
+// prove it's equivalent to the two single-paper functions above against
+// fixture rows, without needing a live Supabase client. Both row arrays
+// are assumed pre-sorted exactly as the two queries in
+// getAttemptStatusesForPapers() below request them (submittedRows by
+// submitted_at DESC, inProgressRows by started_at DESC) — this function
+// does not re-sort, it only picks the first (= latest) row it sees per
+// paper_id, same as `.order(...).limit(1)` would for a single paper.
+export function pickAttemptStatuses(
+  submittedRows: RawSubmittedRow[],
+  inProgressRows: RawInProgressRow[]
+): Map<string, AttemptStatus> {
+  const result = new Map<string, AttemptStatus>();
+
+  const latestSubmittedByPaper = new Map<string, { score: number | null; total: number | null }>();
+  for (const row of submittedRows) {
+    if (latestSubmittedByPaper.has(row.paper_id)) continue;
+    latestSubmittedByPaper.set(row.paper_id, {
+      // score is a NUMERIC column — PostgREST returns it as a string.
+      score: row.score === null ? null : Number(row.score),
+      total: row.total,
+    });
+  }
+  for (const [paperId, submitted] of latestSubmittedByPaper) {
+    if (submitted.score !== null && submitted.total !== null) {
+      result.set(paperId, { kind: "submitted", score: submitted.score, total: submitted.total });
+    }
+  }
+
+  const latestInProgressPaperIds = new Set<string>();
+  for (const row of inProgressRows) latestInProgressPaperIds.add(row.paper_id);
+  for (const paperId of latestInProgressPaperIds) {
+    if (result.has(paperId)) continue; // submitted takes precedence
+    result.set(paperId, { kind: "in_progress" });
+  }
+
+  return result;
+}
+
+// Batched counterpart to getLatestSubmittedAttempt/getLatestInProgressAttempt
+// above (QB-1 perf fix) — the question-bank catalog page was calling those
+// two functions once per VISIBLE PAPER for a signed-in visitor (up to ~2N
+// Supabase queries for N papers on every single request). This does the
+// same "pick latest per paper" selection in at most 2 queries total,
+// regardless of paper count, by fetching every matching row across all
+// requested papers at once (pickAttemptStatuses above does the reduction).
+//
+// Replicates both single-paper functions' exact selection rules:
+//   - Submitted: ordered submitted_at DESC, so the first row seen per
+//     paper_id in the results is that paper's latest submitted attempt —
+//     same tie-break as getLatestSubmittedAttempt's own `.order(...).limit(1)`.
+//   - In-progress: ordered started_at DESC, same reasoning, matching
+//     getLatestInProgressAttempt.
+//   - Precedence: a paper with a submitted attempt (non-null score AND
+//     total) is reported "submitted" even if a newer in-progress attempt
+//     also exists for it — in-progress is only reported for papers that
+//     have NO qualifying submitted attempt. This exactly mirrors the
+//     caller-side logic the two call sites had before this fix (check
+//     submitted first, `return`/skip in-progress if found).
+//   - A submitted attempt whose latest row has a null score or total
+//     (shouldn't normally happen, but the original per-paper code guarded
+//     for it) is treated as if that paper had no submitted attempt at
+//     all — falls through to the in-progress check, exactly like before.
+//
+// Never throws — same convention as every other query function in this
+// file — returns an empty Map on any failure, which callers should treat
+// as "no status for any paper" (plain "Start" state), never as an error
+// that should 500 the page.
+export async function getAttemptStatusesForPapers(
+  supabase: SupabaseClient,
+  userId: string,
+  paperIds: string[]
+): Promise<Map<string, AttemptStatus>> {
+  if (paperIds.length === 0) return new Map();
+
+  try {
+    const [submittedRes, inProgressRes] = await Promise.all([
+      supabase
+        .from("paper_attempts")
+        .select("paper_id, score, total")
+        .eq("user_id", userId)
+        .in("paper_id", paperIds)
+        .not("submitted_at", "is", null)
+        .order("submitted_at", { ascending: false }),
+      supabase
+        .from("paper_attempts")
+        .select("paper_id")
+        .eq("user_id", userId)
+        .in("paper_id", paperIds)
+        .is("submitted_at", null)
+        .order("started_at", { ascending: false }),
+    ]);
+    if (submittedRes.error) throw submittedRes.error;
+    if (inProgressRes.error) throw inProgressRes.error;
+
+    return pickAttemptStatuses(
+      (submittedRes.data ?? []) as RawSubmittedRow[],
+      (inProgressRes.data ?? []) as RawInProgressRow[]
+    );
+  } catch (err) {
+    console.error("getAttemptStatusesForPapers failed:", err);
+    return new Map();
+  }
+}
+
 // ── Service-role only — call ONLY from inside a "use server" action ──
 
 function shuffled<T>(arr: T[]): T[] {
