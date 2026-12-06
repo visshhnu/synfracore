@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
 
 // Fully static, client-only — no auth, no backend, no AI calls. Everything
 // (today's 5, the streak, the track preference) lives in the browser's own
-// localStorage. See PUBLIC_STATIC_PREFIXES in middleware.ts.
+// localStorage. See PUBLIC_STATIC_PREFIXES in proxy.ts.
 export default function DailyPage() {
   return <DailyClient />;
 }

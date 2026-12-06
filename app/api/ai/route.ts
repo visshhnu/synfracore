@@ -66,7 +66,7 @@ function getAiBinding(): AiBinding | undefined {
 
 export async function POST(request: Request) {
   // Auth check lives here, in the route itself, rather than relying solely on
-  // middleware.ts's isProtectedRoute — middleware currently fails OPEN (passes
+  // proxy.ts's isProtectedRoute — middleware currently fails OPEN (passes
   // every request through unchecked) if Clerk's env keys are ever missing at
   // runtime (see audit Finding 4). Checking here means this endpoint stays
   // closed even in that failure state, since a missing/misconfigured Clerk

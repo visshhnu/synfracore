@@ -10,7 +10,7 @@ type Props = { searchParams: Promise<{ page?: string }> };
 
 export default async function AdminPage({ searchParams }: Props) {
   // Both "is signed in" AND "is admin" are enforced right here, not in
-  // middleware (see middleware.ts's comment on why /admin is deliberately
+  // middleware (see proxy.ts's comment on why /admin is deliberately
   // excluded from its auth.protect() call). ensureUserRecord() returns a
   // null profile for a signed-out visitor (currentUser() resolves to null);
   // the role check below then covers signed-in non-admins too, against our

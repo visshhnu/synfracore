@@ -12,7 +12,7 @@ export default async function SocialSettingsPage() {
   // official channels), not a per-user feature, so both "is signed in" and
   // "is admin" are enforced here via notFound() rather than a sign-in
   // redirect — a non-admin shouldn't get a hint that access is one sign-in
-  // away. /settings is deliberately excluded from middleware.ts's
+  // away. /settings is deliberately excluded from proxy.ts's
   // auth.protect() matchers for the same reason /admin is (see that file's
   // own comment on the broken notFound()-via-rewrite mechanism there).
   const { profile } = await ensureUserRecord();

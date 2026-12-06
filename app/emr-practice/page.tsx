@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
 
 // Fully static, client-only — no auth, no backend, no login. Progress is
 // saved in the browser's own localStorage. See PUBLIC_STATIC_PREFIXES in
-// middleware.ts.
+// proxy.ts.
 export default function EmrPracticePage() {
   return <EmrQueueClient />;
 }

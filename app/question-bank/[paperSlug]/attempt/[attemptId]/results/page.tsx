@@ -8,7 +8,7 @@ import ResultsSummary from "@/components/question-bank/ResultsSummary";
 
 type Props = { params: Promise<{ paperSlug: string; attemptId: string }> };
 
-// Auth-required (also covered by middleware.ts). This is the ONE screen in
+// Auth-required (also covered by proxy.ts). This is the ONE screen in
 // the whole feature that reads question_answers — via the service-role
 // client, with an explicit attempt.user_id === userId ownership check inside
 // getAttemptResults() (service-role bypasses RLS entirely, so that check is

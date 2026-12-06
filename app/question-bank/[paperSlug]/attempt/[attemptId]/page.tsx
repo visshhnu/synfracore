@@ -6,7 +6,7 @@ import AttemptRunner, { type AttemptQuestion } from "@/components/question-bank/
 
 type Props = { params: Promise<{ paperSlug: string; attemptId: string }> };
 
-// Auth-required (also covered by middleware.ts's isProtectedRoute, this is
+// Auth-required (also covered by proxy.ts's isProtectedRoute, this is
 // defense-in-depth). Reads back the persisted shuffle order — never
 // re-shuffles. question_answers is never fetched here; the practice screen
 // has no access to correctness data at all, by design.
