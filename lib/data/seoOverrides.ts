@@ -145,6 +145,11 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "Free Home Health Coding Practice EMR",
     description: "Read a fictional patient chart, choose the ICD-10-CM codes, and get instant guideline-based feedback. A free training demo, not a real EMR.",
   },
+  // Phase-D3 Part 5: the Daily 5 quiz landing page.
+  "/daily": {
+    title: "Daily 5: Free Daily Quiz for Exams & Tech",
+    description: "5 free questions a day, a streak to keep, and a countdown to your exam. No login, no app — just 5 questions, every day.",
+  },
 };
 
 export function getSeoOverride(path: string): SeoOverride | undefined {

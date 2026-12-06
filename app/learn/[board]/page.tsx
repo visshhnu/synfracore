@@ -5,6 +5,12 @@ import { redirect } from "next/navigation";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
 import { hasContent, fetchContentEdge } from "@/lib/content";
 import SectionContent from "@/components/tech/SectionContent";
+import ExamCountdownCard from "@/components/daily/ExamCountdownCard";
+
+// Phase-D3 Part 4: only these 5 boards get a countdown card (or the
+// "check the official site" fallback) — every other board has no
+// exam-dates.json entry and no fallback, so the card renders nothing there.
+const COUNTDOWN_BOARDS = new Set(["upsc", "ssc", "police", "railway", "teaching"]);
 
 type Props = { params: Promise<{ board: string }> };
 
@@ -62,6 +68,8 @@ export default async function BoardPage({ params }: Props) {
           </div>
         </div>
         <p style={{ color: "var(--text-3)", fontSize: "15px", maxWidth: "680px", lineHeight: 1.7 }}>{board.description}</p>
+
+        {COUNTDOWN_BOARDS.has(slug) && <ExamCountdownCard path={`/learn/${slug}`} />}
 
         {/* Study Phases */}
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "16px" }}>

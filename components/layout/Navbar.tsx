@@ -187,7 +187,7 @@ function MobileSearchOverlay({ onClose }: { onClose: () => void }) {
 
 // ── Constants ─────────────────────────────────────────────
 const NAV_LINKS = [
-  { n: "Roadmaps", h: "/roadmaps" }, { n: "Labs", h: "/labs" },
+  { n: "Roadmaps", h: "/roadmaps" }, { n: "Daily 5", h: "/daily" }, { n: "Labs", h: "/labs" },
   { n: "Certifications", h: "/certifications" }, { n: "Interview", h: "/interview" }, { n: "PYQs", h: "/pyqs" },
   { n: "AI Assistant", h: "/ai-assistant" }, { n: "Career", h: "/career" },
 ];

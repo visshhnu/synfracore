@@ -7,6 +7,11 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import RoadmapTree from "@/components/roadmap/RoadmapTree";
+import ExamCountdownCard from "@/components/daily/ExamCountdownCard";
+
+// Phase-D3 Part 4: only these 2 roadmaps have a matching exam-dates.json
+// entry (or get the generic page — every other roadmap gets no card).
+const COUNTDOWN_ROADMAPS = new Set(["upsc-ias", "railway-police-govt-jobs"]);
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -74,6 +79,8 @@ export default async function RoadmapDetailPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      {COUNTDOWN_ROADMAPS.has(slug) && <ExamCountdownCard path={`/roadmaps/${slug}`} />}
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginBottom: "28px" }}>
         <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "24px" }}>

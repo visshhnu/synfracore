@@ -1,0 +1,49 @@
+[
+  {
+    "id": "upsc-cse-prelims-2027",
+    "name": "UPSC Civil Services Prelims 2027",
+    "type": "exact",
+    "date": "2027-05-23",
+    "notification": "2027-01-13",
+    "applyBy": "2027-02-02",
+    "source": "https://upsc.gov.in",
+    "sourceNote": "UPSC Annual Calendar 2027",
+    "lastVerified": "2026-12-06",
+    "tracks": ["govt-exams"],
+    "links": ["/learn/upsc", "/roadmaps/upsc-ias"]
+  },
+  {
+    "id": "upsc-nda-na-1-2027",
+    "name": "UPSC NDA & NA (I) 2027",
+    "type": "exact",
+    "date": "2027-04-11",
+    "source": "https://upsc.gov.in",
+    "sourceNote": "UPSC Annual Calendar 2027",
+    "lastVerified": "2026-12-06",
+    "tracks": ["govt-exams"],
+    "links": ["/learn/defence"]
+  },
+  {
+    "id": "upsc-cds-1-2027",
+    "name": "UPSC CDS (I) 2027",
+    "type": "exact",
+    "date": "2027-04-11",
+    "source": "https://upsc.gov.in",
+    "sourceNote": "UPSC Annual Calendar 2027",
+    "lastVerified": "2026-12-06",
+    "tracks": ["govt-exams"],
+    "links": ["/learn/defence"]
+  },
+  {
+    "id": "ssc-gd-constable-2027",
+    "name": "SSC GD Constable 2027",
+    "type": "window",
+    "windowStart": "2027-01-01",
+    "windowEnd": "2027-03-31",
+    "source": "https://ssc.gov.in",
+    "sourceNote": "SSC Calendar 2026-27",
+    "lastVerified": "2026-12-06",
+    "tracks": ["govt-exams"],
+    "links": ["/learn/ssc", "/roadmaps/railway-police-govt-jobs"]
+  }
+]

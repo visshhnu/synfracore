@@ -149,7 +149,7 @@ const PUBLIC_STATIC_PREFIXES = [
   "/academies", "/blog", "/roadmaps", "/learn", "/careers", "/career",
   "/certifications", "/about", "/privacy", "/terms", "/contact", "/community",
   "/interview", "/labs", "/projects", "/pyqs", "/troubleshooting", "/search",
-  "/ai-assistant", "/resume-builder", "/practice", "/emr-practice",
+  "/ai-assistant", "/resume-builder", "/practice", "/emr-practice", "/daily",
 ];
 
 function isPublicStaticPath(pathname: string): boolean {

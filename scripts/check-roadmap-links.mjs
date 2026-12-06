@@ -9,6 +9,11 @@
 // Branch-independent: reads only the current working tree (no reference to
 // origin/main or any git ref), so it passes identically before and after
 // any future merge.
+//
+// The actual `resolves(href)` logic lives in scripts/lib/route-resolver.mjs
+// (Phase-D3 Part 4) so scripts/check-exam-dates.mjs can check its own
+// `links` entries against the exact same resolver, instead of a second,
+// driftable copy.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,6 +21,7 @@ import { buildSync } from "esbuild";
 import { createRequire } from "node:module";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { createResolver } from "./lib/route-resolver.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
@@ -34,70 +40,8 @@ function loadModule(entryPoint) {
 
 const { roadmaps } = loadModule(join(ROOT, "lib/data/navigation.ts"));
 const { roadmapDetails } = loadModule(join(ROOT, "lib/data/roadmapDetails.ts"));
-const { educationBoards } = loadModule(join(ROOT, "lib/data/education.ts"));
-const { practiceSets } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
-const { interviewRoles } = loadModule(join(ROOT, "lib/data/interview-bank/index.ts"));
-const { academies } = loadModule(join(ROOT, "lib/data/academies.ts"));
-const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
 
-const registrySrc = readFileSync(join(ROOT, "lib/content/index.ts"), "utf8");
-const registryKeys = new Set([...registrySrc.matchAll(/\["([^"]+)","([^"]+)"\]/g)].map((m) => m[1]));
-
-const practiceSlugs = new Set(practiceSets.map((s) => s.slug));
-const interviewRoleSlugs = new Set(Object.keys(interviewRoles));
-const academySlugs = new Set(academies.map((a) => a.slug));
-const roadmapSlugs = new Set(roadmaps.map((r) => r.slug));
-const emrCaseIds = new Set(emrCases.map((c) => c.id));
-
-// Static pages a nextSteps href is allowed to point at directly.
-const STATIC_PAGES = new Set(["/resume-builder", "/roadmaps", "/practice", "/interview", "/emr-practice"]);
-
-function educationChapterExists(board, subject, chapter) {
-  return registryKeys.has(`education/${board}/${subject}/${chapter}`);
-}
-function educationSubjectExists(board, subject) {
-  const b = educationBoards.find((x) => x.slug === board);
-  return !!b?.subjects.find((s) => s.slug === subject);
-}
-function educationBoardExists(board) {
-  return educationBoards.some((b) => b.slug === board);
-}
-
-function resolves(href) {
-  if (STATIC_PAGES.has(href)) return true;
-
-  let m = href.match(/^\/roadmaps\/([a-z0-9-]+)$/);
-  if (m) return roadmapSlugs.has(m[1]);
-
-  m = href.match(/^\/practice\/([a-z0-9-]+)$/);
-  if (m) return practiceSlugs.has(m[1]);
-
-  m = href.match(/^\/emr-practice\/([a-z0-9-]+)$/);
-  if (m) return emrCaseIds.has(m[1]);
-
-  m = href.match(/^\/interview\/([a-z0-9-]+)$/);
-  if (m) return interviewRoleSlugs.has(m[1]);
-
-  m = href.match(/^\/academies\/([a-z0-9-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
-  if (m) return registryKeys.has(`${m[1]}/${m[2]}/${m[3]}`);
-
-  m = href.match(/^\/academies\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
-  if (m) return registryKeys.has(`${m[1]}/${m[2]}/overview`);
-
-  m = href.match(/^\/academies\/([a-z0-9-]+)$/);
-  if (m) return academySlugs.has(m[1]);
-
-  m = href.match(/^\/learn\/([a-z0-9-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
-  if (m) return educationChapterExists(m[1], m[2], m[3]);
-
-  m = href.match(/^\/learn\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
-  if (m) return educationSubjectExists(m[1], m[2]);
-
-  m = href.match(/^\/learn\/([a-z0-9-]+)$/);
-  if (m) return educationBoardExists(m[1]);
-
-  return false;
-}
+const resolves = createResolver(ROOT);
 
 const failures = [];
 let checked = 0;

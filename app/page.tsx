@@ -501,6 +501,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ══════════════════ DAILY 5 ══════════════════ */}
+      <section style={{ padding: "60px 24px", background: "var(--bg)" }}>
+        <div style={{ maxWidth: "720px", margin: "0 auto", padding: "28px 32px", borderRadius: "18px", background: "linear-gradient(135deg,rgba(245,158,11,0.1),rgba(220,38,38,0.08))", border: "1px solid rgba(245,158,11,0.25)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", flexWrap: "wrap" }}>
+          <div>
+            <div style={{ fontSize: "13px", fontWeight: 700, color: "#B45309", marginBottom: "6px" }}>🔥 Today&apos;s Daily 5</div>
+            <h3 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 800, fontSize: "20px", marginBottom: "6px" }}>5 questions a day. Build a streak.</h3>
+            <p style={{ color: "var(--text-3)", fontSize: "14px", margin: 0 }}>No login, nothing to install — tech, data, healthcare coding, govt exams, or marketing.</p>
+          </div>
+          <Link href="/daily" className="btn-primary" style={{ whiteSpace: "nowrap" }}>
+            Start Today&apos;s 5 <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+
       {/* ══════════════════ COMMUNITY ══════════════════ */}
       <TelegramBanner variant="banner" />
 

@@ -253,6 +253,23 @@ async function main() {
     emrOnResult.alternates.canonical === emrOffResult.alternates.canonical
   );
 
+  // ── /daily page (static, no params) ────────────────────────────────────
+  const dailyOn = await loadGenerateMetadata("app/daily/page.tsx");
+  const dailyOff = await loadGenerateMetadata("app/daily/page.tsx", { disableOverrides: true });
+  const dailyOnResult = await dailyOn({});
+  const dailyOffResult = await dailyOff({});
+  check(
+    "/daily page, overridden path: title/description match lib/data/seoOverrides.ts exactly",
+    dailyOnResult.title === seoOverrides["/daily"].title && dailyOnResult.description === seoOverrides["/daily"].description,
+    `got title=${JSON.stringify(dailyOnResult.title)}, description=${JSON.stringify(dailyOnResult.description)}\n         expected=${JSON.stringify(seoOverrides["/daily"])}`
+  );
+  check("/daily page, overridden path: title differs from the un-overridden computation", dailyOnResult.title !== dailyOffResult.title);
+  check("/daily page, overridden path: description differs from the un-overridden computation", dailyOnResult.description !== dailyOffResult.description);
+  check(
+    "/daily page, overridden path: canonical unchanged from the un-overridden computation",
+    dailyOnResult.alternates.canonical === dailyOffResult.alternates.canonical
+  );
+
   // ── /certifications/[id] page (override layer wired, no overrides used by Part 2) ──
   const certOn = await loadGenerateMetadata("app/certifications/[id]/page.tsx");
   const certOff = await loadGenerateMetadata("app/certifications/[id]/page.tsx", { disableOverrides: true });

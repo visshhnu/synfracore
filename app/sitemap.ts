@@ -35,6 +35,7 @@ const staticPages = [
   { url: "/resume-builder",priority: 0.7, freq: "monthly" },
   { url: "/practice",      priority: 0.7, freq: "weekly"  },
   { url: "/emr-practice",  priority: 0.7, freq: "weekly"  },
+  { url: "/daily",         priority: 0.8, freq: "daily"   },
   { url: "/search",        priority: 0.5, freq: "monthly" },
   { url: "/about",         priority: 0.5, freq: "monthly" },
   { url: "/contact",       priority: 0.4, freq: "monthly" },
