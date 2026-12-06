@@ -173,7 +173,7 @@ const clerkHandler = hasClerkKeys
     })
   : fallbackMiddleware;
 
-export default function middleware(req: NextRequest, event: NextFetchEvent) {
+export default function proxy(req: NextRequest, event: NextFetchEvent) {
   if (isPublicStaticPath(req.nextUrl.pathname)) {
     return fallbackMiddleware(req);
   }

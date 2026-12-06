@@ -13,6 +13,15 @@
 // :::simple boxes, and validate-interview-bank.mjs only checks the
 // interview-bank data files, not lesson content.
 //
+// CC-TASK-CLEANUP-1 fix round: also scans lib/data/quizzes.ts's raw source
+// text (the older, previously-unchecked 141-question quiz bank — see
+// validate-quizzes.mjs for its separate structural checks) for the same
+// kind of fabricated/garbled ICD-10-CM-looking code, after a real one
+// (E11.65 cited as the diabetes+CKD combination code, when the correct
+// code is E11.22) was found there by manual review. Read as plain text,
+// not parsed as a module — this check only needs the file's prose/string
+// content, same as the .md files below.
+//
 // Wired into `npm run predeploy` as a hard fail.
 //
 // Run with: npm run check:icd10-sitewide
@@ -23,6 +32,7 @@ import { loadIcd10Data, checkIcd10CodesLenient } from "./lib/icd10-check.mjs";
 
 const ROOT = process.cwd();
 const HEALTHCARE_DIR = join(ROOT, "public/content/healthcare");
+const QUIZZES_FILE = join(ROOT, "lib/data/quizzes.ts");
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -34,7 +44,7 @@ function walk(dir, out = []) {
 }
 
 const { billableCodes, billablePrefixes } = loadIcd10Data(ROOT);
-const files = walk(HEALTHCARE_DIR);
+const files = [...walk(HEALTHCARE_DIR), QUIZZES_FILE];
 
 let violations = [];
 for (const file of files) {
@@ -44,10 +54,10 @@ for (const file of files) {
 }
 
 if (violations.length > 0) {
-  console.error(`HARD-FAIL: ${violations.length} invalid ICD-10-CM code reference(s) across ${files.length} healthcare content file(s):\n`);
+  console.error(`HARD-FAIL: ${violations.length} invalid ICD-10-CM code reference(s) across ${files.length} file(s):\n`);
   for (const v of violations) console.error(`  - ${v}`);
   console.error("");
   process.exit(1);
 }
 
-console.log(`ICD-10-CM sitewide scan OK — 0 invalid code references across ${files.length} healthcare content file(s).`);
+console.log(`ICD-10-CM sitewide scan OK — 0 invalid code references across ${files.length} file(s) (${files.length - 1} healthcare content file(s) + lib/data/quizzes.ts).`);
