@@ -45,7 +45,7 @@ export type EmrCase = {
     primary: AnswerCode;
     secondary: SecondaryAnswerCode[];
     acceptAlso?: Record<string, string[]>;
-    queryNeeded?: { reason: string };
+    queryNeeded?: { reason: string; knownCodes?: string; compliantExample?: string };
   };
   commonMistakes: CommonMistake[];
   reviewedBy: null;

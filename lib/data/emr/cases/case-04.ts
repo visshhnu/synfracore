@@ -18,7 +18,7 @@ const case04: EmrCase = {
     referral: `SynfraCore Practice EMR — Referral / Intake Form (fictional patient).
 Patient: Gerald Thompson. Age 68. Referring facility: Fictional Oakhaven Wound Care Clinic.
 Reason for referral: skilled nursing for wound care following diagnosis of a venous leg ulcer.
-History: long-standing chronic venous insufficiency of the lower extremities, worse on the right, for over 10 years. Developed an open area on the right calf approximately 5 weeks ago after minor trauma while gardening; the area has not healed and has gradually enlarged.
+History: long-standing chronic venous insufficiency of the lower extremities, worse on the right, for over 10 years. Developed an open area on the right calf that opened spontaneously over swollen skin approximately 5 weeks ago; the area has not healed and has gradually enlarged.
 Clinic evaluation: chronic venous insufficiency confirmed by venous duplex ultrasound. Wound assessed as limited to the skin surface, no fat layer exposed, no muscle or bone involvement.
 Compression therapy ordered, along with wound care supplies and dressing changes.
 Home situation: lives with spouse, one-story home, ambulates independently with a cane for longer distances.
@@ -38,14 +38,14 @@ Signed electronically by Dr. Elaine Moss, MD, 2027-01-21.`,
     dischargeSummary: `This patient's ulcer was diagnosed and managed in an outpatient wound clinic, not during a hospital stay. The clinic evaluation note below stands in for a discharge summary.
 Fictional Oakhaven Wound Care Clinic — Evaluation Note (training demo only).
 Patient: Gerald Thompson. MRN DEMO-0004. Visit date 2027-01-21.
-History: chronic venous insufficiency, right worse than left, for over 10 years. Open area on right calf for approximately 5 weeks following minor trauma, not healing with basic care at home.
+History: chronic venous insufficiency, right worse than left, for over 10 years. Open area on right calf that opened spontaneously over swollen skin approximately 5 weeks ago, not healing with basic care at home.
 Exam: right calf ulcer, 3 cm by 2 cm, wound bed with granulation tissue and some slough, limited to breakdown of the skin surface, no fat layer exposed. Mild surrounding hemosiderin staining and erythema typical of venous disease.
 Venous duplex ultrasound: confirms chronic venous insufficiency (reflux), right greater saphenous system, no evidence of acute deep vein thrombosis.
 Plan: initiate compression therapy, wound care with appropriate moist dressing, referral to home health for dressing changes and compression application, leg elevation teaching. Recheck in clinic in 4 weeks.
 Attending: Dr. Elaine Moss, MD. Electronically signed by Dr. Elaine Moss, MD, 2027-01-21.`,
     historyAndPhysical: `History & Physical — SOC Visit (fictional, training demo).
 Chief complaint: here for home health SOC for wound care, right calf venous ulcer.
-HPI: 68-year-old male with chronic venous insufficiency of the lower extremities for over 10 years, worse on the right, now with an open venous ulcer of the right calf for approximately 5 weeks after minor trauma while gardening.
+HPI: 68-year-old male with chronic venous insufficiency of the lower extremities for over 10 years, worse on the right, now with an open venous ulcer of the right calf that opened spontaneously over swollen skin approximately 5 weeks ago.
 Review of systems: reports mild aching in the right leg, worse with standing, improved with elevation. Denies fever, denies increasing drainage, denies foul odor from the wound.
 Physical exam: VSS, BP 138/84, HR 76. Right lower leg with hemosiderin staining, mild edema. Ulcer on right calf measures 3 cm by 2 cm, wound bed pink with some slough, limited to skin breakdown, no fat layer exposed, no odor, scant serous drainage. Pedal pulses palpable bilaterally.
 Functional status: ambulates independently with a cane for longer distances, independent in ADLs.
@@ -78,14 +78,14 @@ Plan: continue skilled nursing per plan of care, reassess wound measurements nex
   answer: {
     primary: {
       code: "I87.2",
-      why: "The ulcer is a complication of this patient's chronic venous insufficiency. The venous disease is coded first, and the ulcer is added as a secondary code for its site and severity.",
-      guideline: "I.C.9",
+      why: "The ulcer is a complication of this patient's chronic venous insufficiency. The venous disease is coded first, and the ulcer is added as a secondary code for its site and severity, per the tabular instructional note at I87.2.",
+      guideline: "I.A.13",
     },
     secondary: [
       {
         code: "L97.211",
-        why: "The official instructional note under the venous insufficiency code says to add a code for the ulcer's site and severity. The chart documents the right calf with breakdown of the skin only, no fat layer exposed.",
-        guideline: "I.C.9",
+        why: "The tabular instructional note at I87.2 says to add a code for the ulcer's site and severity. The chart documents the right calf with breakdown of the skin only, no fat layer exposed.",
+        guideline: "I.A.13",
         required: true,
       },
     ],

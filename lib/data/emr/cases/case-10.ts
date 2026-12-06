@@ -45,7 +45,7 @@ Attending: Dr. Natasha Bell, MD. Electronically signed by Dr. Natasha Bell, MD, 
     historyAndPhysical: `History & Physical — SOC Visit (fictional, training demo).
 Chief complaint: here for home health SOC for right buttock pressure ulcer wound care.
 HPI: 77-year-old male who developed a right buttock pressure ulcer, stage 2, after a period of reduced mobility following a minor fall 3 weeks ago.
-Past medical history: gastro-esophageal reflux disease, longstanding, stable, managed with an as-needed over-the-counter antacid that the patient reports he hasn't needed in several months. No current GERD symptoms, no medication changes, not addressed by any ordered discipline in this episode's plan of care.
+Past medical history: gastro-esophageal reflux disease, longstanding, stable, managed with an as-needed over-the-counter antacid that the patient reports he hasn't needed in several months. No current GERD symptoms, no medication changes.
 Review of systems: denies heartburn, denies abdominal pain, denies nausea. Wound site mildly tender.
 Physical exam: VSS, BP 128/76, HR 72. Right buttock wound measures 2 cm by 1.5 cm, partial-thickness skin loss, pink wound bed, no drainage, no odor, no signs of infection. Abdomen soft, non-tender, no distress noted.
 Functional status: ambulates with a cane, independent in most ADLs, reduced activity level since the fall.
@@ -58,11 +58,11 @@ Plan: skilled nursing for wound care, physical therapy for mobility, no orders r
     ],
     planOfCareOrders: `Plan of Care Orders (fictional, training demo).
 Skilled nursing: two times weekly for 3 weeks, then reassess. Wound assessment and documentation of size and stage at each visit. Dressing changes per wound care protocol for a stage 2 pressure ulcer.
-Physical therapy: 2 times weekly for 3 weeks. Focus of care: mobility improvement, strengthening, fall-risk reduction to prevent further pressure-ulcer development.
-No orders related to gastro-esophageal reflux disease — documented as stable and asymptomatic, not requiring monitoring, treatment, or dietary intervention at this time.
+Physical therapy: 2 times weekly for 3 weeks. Focus of care: mobility improvement, strengthening, fall-risk reduction to prevent further pressure-ulcer development, gait training with the cane.
 Goals: wound shows decrease in size within 3 weeks. Patient demonstrates improved mobility and reduced time in a single position within 3 weeks.
-Reassessment: if GERD symptoms become active or require treatment at any point during this episode, notify the physician and update the plan of care diagnosis list at that time.
-Safety: fall precautions given the fall that led to this wound; review home environment for trip hazards and confirm adequate lighting in frequently used areas.
+Safety: fall precautions given the fall that led to this wound; review home environment for trip hazards and confirm adequate lighting in frequently used areas. Non-skid footwear reviewed with patient and son.
+Nutrition: encourage adequate protein and fluid intake to support wound healing.
+Equipment: confirm pressure-redistributing cushion in place for chair sitting; review correct positioning with patient and son.
 Discipline frequency reviewed and approved by Dr. Natasha Bell, MD.`,
     socVisitNote: `SOC Visit Note — Skilled Nursing (fictional, training demo).
 Visit date 2027-03-16. Nurse: P. Delgado, RN.
@@ -70,7 +70,7 @@ Patient alert, oriented, cooperative, lives alone, son present for part of visit
 Vital signs: BP 126/74, HR 74, RR 16, Temp 97.9 F.
 Wound assessment: right buttock wound measures 2 cm by 1.5 cm, partial-thickness skin loss, pink wound bed, no drainage, no odor, consistent with stage 2, no signs of infection.
 Dressing changed per protocol.
-Reviewed past medical history with patient; confirmed GERD remains asymptomatic, patient has not used the antacid in several months and reports no heartburn. No new GERD symptoms today. No intervention indicated.
+Reviewed past medical history with patient; confirmed GERD remains asymptomatic, patient has not used the antacid in several months and reports no heartburn. No new GERD symptoms today.
 Mobility reviewed: patient using cane consistently, some improvement in activity level since the fall, PT working on strengthening.
 Patient denies new pain, denies fever, denies increased wound drainage since clinic visit.
 Plan: continue skilled nursing per plan of care, continue coordination with PT on mobility goals, no action needed regarding GERD unless symptoms change.`,
@@ -86,7 +86,7 @@ Plan: continue skilled nursing per plan of care, continue coordination with PT o
   commonMistakes: [
     {
       wrongCode: "K21.9",
-      whyWrong: "GERD is documented in the history, but every note states it is stable, asymptomatic, and not treated or monitored by any discipline in this plan of care. The guidelines only call for reporting conditions that affect care through monitoring, evaluation, treatment, or increased nursing need — this GERD doesn't meet that test, so it isn't coded this episode.",
+      whyWrong: "GERD is documented in the history, but every note states it is stable and asymptomatic. The outpatient guidelines (Section IV.J) only call for coding conditions that coexist and require or affect care, treatment, or management at the encounter — this GERD doesn't meet that test, so it isn't coded this episode.",
     },
     {
       wrongCode: "L89.313",

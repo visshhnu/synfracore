@@ -55,7 +55,6 @@ Plan: resume skilled nursing for wound care and diabetes management, add skilled
       "Insulin glargine 20 units subcutaneously once daily at bedtime",
       "Apixaban 5 mg by mouth twice daily (newly started this hospitalization)",
       "Metformin 500 mg by mouth twice daily with meals",
-      "Lisinopril 10 mg by mouth once daily",
     ],
     planOfCareOrders: `Plan of Care Orders — Resumption of Care (fictional, training demo).
 Skilled nursing: three times weekly for 3 weeks, then reassess. Continue wound assessment and dressing changes for the left heel ulcer. Continue diabetes self-management and insulin administration oversight.
@@ -92,14 +91,26 @@ Plan: continue skilled nursing per plan of care, reinforce anticoagulant teachin
       },
       {
         code: "I48.91",
-        why: "This is new since the last episode update, and it now requires its own monitoring and a new medication. That meets the guidelines' test for reporting an additional diagnosis: it affects patient care and requires added nursing monitoring.",
-        guideline: "Official Guidelines",
+        why: "This is new since the last episode update, and it now requires its own monitoring and a new medication. That meets the outpatient guidelines' test for reporting an additional diagnosis: it affects patient care and requires added nursing monitoring.",
+        guideline: "IV.J",
         required: true,
       },
       {
         code: "Z79.4",
         why: "The chart documents ongoing long-term insulin use. The long-term drug use code stays on the diagnosis list at ROC, the same way it would have been coded at the original SOC.",
         guideline: "I.C.4.a.3",
+        required: true,
+      },
+      {
+        code: "Z79.84",
+        why: "The chart documents both insulin and metformin, an oral antidiabetic drug, used together. The guidelines call for coding both drug-use codes when a patient is on both insulin and an oral antidiabetic drug.",
+        guideline: "I.C.4.a.3",
+        required: true,
+      },
+      {
+        code: "Z79.01",
+        why: "The chart documents apixaban newly started this hospitalization, with ongoing nursing monitoring for bleeding risk, so the long-term anticoagulant use status code is added.",
+        guideline: "I.C.21.c.3",
         required: true,
       },
     ],
@@ -111,7 +122,7 @@ Plan: continue skilled nursing per plan of care, reinforce anticoagulant teachin
     },
     {
       wrongCode: "I48.0",
-      whyWrong: "Paroxysmal atrial fibrillation specifically means it comes and goes and resolves on its own within 7 days. The chart doesn't document that pattern — it describes a new diagnosis found on telemetry, without stating it self-resolved — so the unspecified-type code is the better match for what's actually written.",
+      whyWrong: "Paroxysmal means the AF comes and goes on its own, usually clearing up within 7 days, and the chart would need to actually document that pattern. This chart doesn't — it describes AF found on telemetry during a hospitalization, not AF that came and went by itself.",
     },
   ],
   reviewedBy: null,

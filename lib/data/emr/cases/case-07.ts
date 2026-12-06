@@ -18,7 +18,7 @@ const case07: EmrCase = {
     referral: `SynfraCore Practice EMR — Referral / Intake Form (fictional patient).
 Patient: Irene Castellano. Age 86. Referring facility: Fictional Willowbrook Skilled Nursing Facility.
 Reason for referral: skilled nursing for wound care following discharge from a short-term skilled nursing facility stay.
-History: patient was admitted to the skilled nursing facility after a hospitalization for a hip fracture, where she developed a sacral pressure ulcer related to limited mobility during her hospital stay. The facility has been managing the wound with weekly measurements and staging.
+History: patient was admitted to the skilled nursing facility after a hospitalization for pneumonia, now resolved, where she developed a sacral pressure ulcer related to limited mobility during her hospital stay. The facility has been managing the wound with weekly measurements and staging, along with physical therapy for deconditioning from the hospital stay.
 Wound status at discharge from the facility: sacral pressure ulcer, documented stage 3, with a full-thickness skin loss wound bed, no exposed bone or tendon, no undermining noted.
 Home situation: returning home with spouse as primary caregiver, has a hospital bed and pressure-redistribution mattress already in place.
 Ordered services: skilled nursing for wound assessment, dressing changes, and caregiver teaching on pressure-ulcer prevention. Physical therapy for mobility to reduce time spent in one position.
@@ -27,23 +27,23 @@ Referring physician: Dr. Benjamin Ortiz, MD, fictional Willowbrook Skilled Nursi
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
 Patient seen by Dr. Benjamin Ortiz, MD, on 2027-03-01, at the skilled nursing facility discharge visit.
-Encounter note: Ms. Castellano is an 86-year-old woman who developed a sacral pressure ulcer during a recent hospitalization for a hip fracture, due to limited mobility during that admission. The wound has been managed at the skilled nursing facility and is currently documented as stage 3, full-thickness skin loss, improving with treatment.
-Clinical justification for home health: patient requires skilled wound assessment and dressing changes that her spouse cannot safely perform alone, and her reduced mobility following the hip fracture makes travel for outpatient wound care impractical and medically contraindicated at this stage of recovery.
+Encounter note: Ms. Castellano is an 86-year-old woman who developed a sacral pressure ulcer during a recent hospitalization for pneumonia, now resolved, due to limited mobility during that admission. The wound has been managed at the skilled nursing facility and is currently documented as stage 3, full-thickness skin loss, improving with treatment.
+Clinical justification for home health: patient requires skilled wound assessment and dressing changes that her spouse cannot safely perform alone, and her reduced mobility following this deconditioning makes travel for outpatient wound care impractical and medically contraindicated at this stage of recovery.
 Home health skilled nursing for wound care, along with physical therapy to improve mobility and reduce pressure-ulcer risk, is medically necessary at this time.
 I certify the patient is under my care and that services ordered are reasonable and necessary.
 Signed electronically by Dr. Benjamin Ortiz, MD, 2027-03-01.`,
     dischargeSummary: `Fictional Willowbrook Skilled Nursing Facility — Discharge Summary (training demo only).
 Patient: Irene Castellano. MRN DEMO-0007. Facility admission 2027-02-10. Discharge 2027-03-02.
-Admitting diagnosis: s/p right hip fracture surgical repair, admitted for rehabilitation; sacral pressure ulcer identified on facility admission, attributed to the preceding hospital stay.
-Discharge diagnosis: pressure ulcer of the sacral region, stage 3, improving. S/p right hip fracture repair, continuing rehabilitation.
+Admitting diagnosis: s/p hospitalization for pneumonia, resolved, admitted for rehabilitation and deconditioning; sacral pressure ulcer identified on facility admission, attributed to the preceding hospital stay.
+Discharge diagnosis: pressure ulcer of the sacral region, stage 3, improving. S/p hospitalization for pneumonia, resolved, continuing rehabilitation for deconditioning.
 Facility course: wound care provided with weekly measurement and staging. Wound improved from an initial stage 3 presentation with more significant tissue loss to a smaller, still full-thickness stage 3 wound bed at discharge, with no exposed bone, tendon, or muscle, and no undermining.
 Mobility improved with physical therapy during the stay; patient now ambulates short distances with a front-wheeled walker and moderate assistance.
 Discharge condition: stable, wound improving, pain well controlled.
 Discharge plan: home health for continued wound care, caregiver teaching on turning and repositioning schedule, and physical therapy for mobility.
 Attending: Dr. Benjamin Ortiz, MD. Electronically signed by Dr. Benjamin Ortiz, MD, 2027-03-02.`,
     historyAndPhysical: `History & Physical — SOC Visit (fictional, training demo).
-Chief complaint: here for home health SOC for sacral pressure ulcer wound care, s/p recent hip fracture and skilled nursing facility stay.
-HPI: 86-year-old female who developed a sacral pressure ulcer during a hospitalization for a hip fracture, managed since at a skilled nursing facility, now discharged home with the wound documented as stage 3 and improving.
+Chief complaint: here for home health SOC for sacral pressure ulcer wound care, s/p recent hospitalization for pneumonia and skilled nursing facility stay.
+HPI: 86-year-old female who developed a sacral pressure ulcer during a hospitalization for pneumonia, managed since at a skilled nursing facility, now discharged home with the wound documented as stage 3 and improving.
 Review of systems: reports mild discomfort at the wound site, denies fever, denies foul odor, denies increased drainage.
 Physical exam: VSS, BP 132/78, HR 76. Sacral wound assessed: measures 2.5 cm by 2 cm, full-thickness skin loss with visible subcutaneous tissue, no exposed bone, tendon, or muscle, no undermining, wound bed with healthy granulation tissue, minimal serous drainage, no odor.
 Functional status: ambulates short distances with front-wheeled walker and moderate assistance, spends significant time in bed or recliner, spouse assists with repositioning.

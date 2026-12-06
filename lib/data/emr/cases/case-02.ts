@@ -17,7 +17,7 @@ const case02: EmrCase = {
   documents: {
     referral: `SynfraCore Practice EMR — Referral / Intake Form (fictional patient).
 Patient: Harold Benson. Age 71. Referring facility: Fictional Lakeside Family Medicine Clinic.
-Reason for referral: skilled nursing for diabetes management and medication teaching following an outpatient clinic visit for poor glucose control.
+Reason for referral: skilled nursing for diabetes management and medication teaching following an outpatient clinic visit for an elevated hemoglobin A1c of 9.2%.
 PMH: type 2 diabetes mellitus for 18 years, long-term insulin use for the past 6 years. Chronic kidney disease, stage 3, diagnosed 4 years ago, followed by primary care, no nephrology referral yet.
 Recent labs at clinic: hemoglobin A1c 9.2%, creatinine 1.8, estimated GFR consistent with stage 3 CKD.
 Home situation: lives alone, daughter visits twice weekly, independent with most ADLs, has had difficulty reading insulin syringe markings due to vision changes.
@@ -31,7 +31,7 @@ Patient seen by Dr. Priya Anand, MD, on 2027-02-02, prior to the home health ref
 Encounter note: Mr. Benson is a 71-year-old man with an 18-year history of type 2 diabetes mellitus, complicated by diabetic chronic kidney disease, stage 3, and on long-term insulin therapy for 6 years.
 Today's visit was prompted by an elevated hemoglobin A1c of 9.2% and reports from the patient of inconsistent insulin dosing.
 On exam, patient appears his stated age, in no acute distress. Vision changes noted; patient reports difficulty reading the markings on his insulin syringe.
-Clinical justification for home health: patient's combination of declining vision and inconsistent insulin self-administration places him at risk for hypoglycemia or hyperglycemia without closer, skilled oversight. He is also homebound due to a combination of fatigue related to his CKD and difficulty arranging transportation.
+Clinical justification for home health: patient's combination of declining vision and inconsistent insulin self-administration places him at risk for hypoglycemia or hyperglycemia without closer, skilled oversight. He is also homebound because leaving home requires considerable and taxing effort due to fatigue and unsteady gait with vision impairment.
 Home health services for diabetes self-management education and insulin administration technique review are medically necessary at this time.
 I certify the patient is under my care and that services ordered are reasonable and necessary.
 Signed electronically by Dr. Priya Anand, MD, 2027-02-02.`,
@@ -50,8 +50,8 @@ HPI: 71-year-old male with an 18-year history of type 2 diabetes mellitus, diabe
 Review of systems: reports occasional dizziness, denies chest pain, denies SOB. Reports vision has worsened over the past year; has not seen an eye doctor recently.
 Physical exam: VSS, BP 134/82, HR 74 regular, blood glucose at time of visit 188 mg/dL by fingerstick. Skin intact, no wounds. BLE without edema.
 Insulin technique observed: patient draws up insulin independently but has difficulty reading the syringe markings clearly, confirming the clinic's concern.
-Functional status: independent in ADLs, drives short distances during daylight, lives alone with daughter visiting twice weekly.
-Assessment: type 2 diabetes mellitus with diabetic chronic kidney disease stage 3, on long-term insulin, with vision-related insulin administration errors contributing to poor glycemic control.
+Functional status: independent in ADLs, lives alone with daughter visiting twice weekly.
+Assessment: type 2 diabetes mellitus with diabetic chronic kidney disease stage 3, on long-term insulin, with vision-related insulin administration errors documented at hemoglobin A1c 9.2%.
 Plan: skilled nursing for diabetes self-management education, insulin technique retraining with a magnifier or pen device, and coordination with dietitian for renal-appropriate diabetic diet.`,
     medicationList: [
       "Insulin glargine 24 units subcutaneously once daily at bedtime",
@@ -108,6 +108,10 @@ Plan: continue skilled nursing per plan of care, reinforce insulin technique nex
     {
       wrongCode: "N18.9",
       whyWrong: "Unspecified CKD is a weaker choice than the documented stage. The chart states stage 3 clearly, so the stage-3 code should be used, not an unspecified stage.",
+    },
+    {
+      wrongCode: "E11.65",
+      whyWrong: "Hyperglycemia isn't coded from an elevated A1c value alone — the chart needs documented hyperglycemia itself, not just a lab trend, before this code applies.",
     },
   ],
   reviewedBy: null,

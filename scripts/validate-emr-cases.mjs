@@ -16,12 +16,16 @@
 //      Excludes1 pair, per data/icd10cm/fy2027-instructional-notes.json's
 //      "excludes1" field if present for a code. The current FY2027 parse
 //      has no excludes1 data at all (confirmed by inspection — only
-//      useAdditionalCode/codeFirst are populated), so this check is a
-//      no-op today; it's still implemented, not skipped, so it starts
-//      working the moment that field is ever populated.
+//      useAdditionalCode/codeFirst are populated), so this check runs
+//      against zero real data today and prints a WARNING rather than
+//      silently reporting a pass (CC-TASK-PHASE-D2-FIX Part D) — it's
+//      still implemented, not skipped, so it starts working for real the
+//      moment that field is ever populated.
 //   3. Every `guideline` field is non-empty and matches the chapter-
-//      specific guideline shape (I.A/B/C...) or literally names
-//      "Official Guidelines".
+//      specific guideline shape (I.A/B/C...), a Section II/III/IV citation
+//      (e.g. "IV.J"), or literally names "Official Guidelines". A small set
+//      of code prefixes (I13, I11, I69, L89, Z99) must cite one specific,
+//      verified guideline section — see GUIDELINE_PREFIX_MAP.
 //   4. Every document (referral, faceToFace, dischargeSummary,
 //      historyAndPhysical if present, planOfCareOrders, socVisitNote) is
 //      150-400 words, and every `why` has at most 30 words per sentence.
@@ -59,9 +63,37 @@ const { billableCodes, billableDescriptions, instructionalNotes } = loadIcd10Dat
 
 const failures = [];
 
+// CC-TASK-PHASE-D2-FIX Part D: the Excludes1 check above is a silent no-op
+// whenever the FY2027 instructional-notes snapshot has no "excludes1" data
+// at all (true today — the source CMS tabular XML needed to populate it
+// isn't available in this workspace; see scripts/generate-icd10-notes.mjs).
+// Warn instead of quietly reporting a pass in that case.
+const hasExcludes1Data = Object.values(instructionalNotes ?? {}).some(
+  (n) => Array.isArray(n?.excludes1) && n.excludes1.length > 0
+);
+
 // I.[A-C](.\d+)*(.[a-z](.\d+)?)? per the task spec — e.g. "I.C.9.a.4",
-// "I.A.15", "I.C.19.a", "I.C.9" — or the literal string "Official Guidelines".
-const GUIDELINE_RE = /^I\.[A-C](\.\d+)*(\.[a-z](\.\d+)?)?$/;
+// "I.A.15", "I.C.19.a", "I.C.9" — or a Section II/III/IV citation of the
+// form "IV.J" (Outpatient Services, item J — e.g. "code all documented
+// conditions that coexist" for additional-diagnosis reporting) — or the
+// literal string "Official Guidelines".
+const GUIDELINE_RE = /^(I\.[A-C](\.\d+)*(\.[a-z](\.\d+)?)?|(II|III|IV)\.[A-Z])$/;
+
+// CC-TASK-PHASE-D2-FIX Part A/D: verified against the FY2023 ICD-10-CM
+// Official Guidelines PDF (docs/CPC & HHCoder/ICD_10_CM_Guidelines_FY2023
+// (1).pdf) — I.C.9.a.3 is "Hypertensive Heart and Chronic Kidney Disease"
+// (not a.4, which is Hypertensive Cerebrovascular Disease); I.C.9.a.1 is
+// "Hypertension with Heart Disease"; I.C.9.d is "Sequelae of
+// Cerebrovascular Disease" (not I.C.9.e, which is Acute Myocardial
+// Infarction); I.C.12.a is the pressure ulcer stage codes section;
+// I.C.21.c.3 is the "Status" Z-code category (covers Z99.81).
+const GUIDELINE_PREFIX_MAP = {
+  "I13": "I.C.9.a.3",
+  "I11": "I.C.9.a.1",
+  "I69": "I.C.9.d",
+  "L89": "I.C.12.a",
+  "Z99": "I.C.21.c.3",
+};
 
 function checkGuideline(label, guideline) {
   if (!guideline || guideline.trim() === "") {
@@ -163,6 +195,19 @@ for (const c of emrCases) {
   checkGuideline(`${label} primary`, c.answer.primary.guideline);
   for (const sec of c.answer.secondary) checkGuideline(`${label} secondary ${sec.code}`, sec.guideline);
 
+  // Guideline-prefix map (CC-TASK-PHASE-D2-FIX Part A/D): a handful of code
+  // prefixes have one specific, verified guideline-section citation — catch
+  // a stale/wrong citation (e.g. the pre-fix "I.C.9.a.4" for I13.0) instead
+  // of only checking that *some* valid-shaped citation was given.
+  for (const sec of [c.answer.primary, ...c.answer.secondary]) {
+    if (!sec.code) continue;
+    for (const [prefix, expected] of Object.entries(GUIDELINE_PREFIX_MAP)) {
+      if (sec.code.startsWith(prefix) && sec.guideline !== expected) {
+        failures.push(`${label}: code "${sec.code}" (prefix "${prefix}") cites guideline "${sec.guideline}", expected "${expected}"`);
+      }
+    }
+  }
+
   // Document lengths.
   const docs = c.documents;
   for (const key of ["referral", "faceToFace", "dischargeSummary", "planOfCareOrders", "socVisitNote"]) {
@@ -198,6 +243,19 @@ for (const dir of scanDirs) {
 
 console.log(`validate:emr-cases — ${emrCases.length} case(s) checked.`);
 
+if (!hasExcludes1Data) {
+  console.warn(
+    "\nWARNING: Excludes1 data unavailable — check skipped. " +
+    "data/icd10cm/fy2027-instructional-notes.json has no \"excludes1\" entries, " +
+    "so the Excludes1-pair guard above ran against zero real data and cannot " +
+    "catch an actual Excludes1 conflict in any case's answer key. This is not " +
+    "a pass — it's an unverified check. Fix by re-running " +
+    "scripts/generate-icd10-notes.mjs against the CMS tabular XML (not present " +
+    "in this workspace) once scripts/lib/parse-icd10-notes.mjs captures " +
+    "excludes1, not just useAdditionalCode/codeFirst.\n"
+  );
+}
+
 if (failures.length > 0) {
   console.error(`\nvalidate:emr-cases — FAIL: ${failures.length} issue(s):\n`);
   for (const f of failures) console.error(`  - ${f}`);
@@ -205,4 +263,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("validate:emr-cases — all checks passed.");
+console.log("validate:emr-cases — all checks passed" + (hasExcludes1Data ? "." : " (Excludes1 check unverified — see WARNING above)."));

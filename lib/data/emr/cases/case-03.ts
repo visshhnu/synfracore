@@ -18,7 +18,7 @@ const case03: EmrCase = {
     referral: `SynfraCore Practice EMR — Referral / Intake Form (fictional patient).
 Patient: Dorothy Kessler. Age 83. Referring facility: Fictional Maple Grove Orthopedic Surgery Center.
 Reason for referral: skilled nursing and physical therapy following closed treatment of a right hip fracture.
-History: patient fell at home 6 weeks ago, sustained a closed fracture of the neck of the right femur. Treated with closed reduction, no surgical fixation needed per the orthopedic team's assessment; managed with protected weight-bearing and a hip brace.
+History: patient fell at home 6 weeks ago, sustained a closed fracture of the neck of the right femur. Treated surgically with internal fixation using cannulated screws, followed by protected weight-bearing.
 Follow-up X-ray at 6 weeks shows the fracture healing as expected, with no delay, nonunion, or malunion noted.
 Orthopedic surgeon has now cleared patient to progress weight-bearing as tolerated and begin a structured home exercise program.
 Home situation: lives alone, one-story home, uses a front-wheeled walker, daughter checks in daily by phone and visits twice weekly.
@@ -28,7 +28,7 @@ Referring physician: Dr. Samuel Okonjo, MD, fictional Maple Grove Orthopedic Sur
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
 Patient seen by Dr. Samuel Okonjo, MD, on 2027-03-09, at the 6-week orthopedic follow-up visit.
-Encounter note: Ms. Kessler is an 83-year-old woman, 6 weeks s/p closed fracture of the neck of the right femur, treated with closed reduction and a hip brace, no surgical fixation.
+Encounter note: Ms. Kessler is an 83-year-old woman, 6 weeks s/p closed fracture of the neck of the right femur, treated surgically with internal fixation using cannulated screws.
 Follow-up X-ray today shows routine healing in progress, no evidence of delayed union, nonunion, or malunion. Callus formation appropriate for time since injury.
 Patient cleared to progress to weight-bearing as tolerated with the front-wheeled walker and to begin a structured physical therapy program.
 Clinical justification for home health: patient remains homebound due to her recovering fracture and reliance on an assistive device; leaving home for outpatient therapy would be unsafe and medically contraindicated at this stage of recovery.
@@ -38,14 +38,14 @@ Signed electronically by Dr. Samuel Okonjo, MD, 2027-03-09.`,
     dischargeSummary: `This patient's fracture was treated on an outpatient basis, not an inpatient hospital stay. The orthopedic follow-up note below stands in for a discharge summary.
 Fictional Maple Grove Orthopedic Surgery Center — Follow-Up Visit Note (training demo only).
 Patient: Dorothy Kessler. MRN DEMO-0003. Visit date 2027-03-09.
-History: fall at home approximately 6 weeks ago resulting in a closed fracture of the neck of the right femur. Treated with closed reduction and protected weight-bearing in a hip brace; no surgical fixation was performed, per the treating surgeon's assessment that closed treatment was appropriate.
+History: fall at home approximately 6 weeks ago resulting in a closed fracture of the neck of the right femur. Treated surgically with internal fixation using cannulated screws, followed by protected weight-bearing, per the treating surgeon's assessment.
 Today's exam and X-ray: fracture site healing as expected for time since injury. No delayed union, no nonunion, no malunion. Pain well controlled, tenderness minimal over the fracture site.
 Plan: progress to weight-bearing as tolerated with the front-wheeled walker. Begin structured physical therapy for strengthening and gait training. Continue home health skilled nursing for monitoring and fall-risk reduction.
 Follow-up orthopedic visit in 6 weeks with repeat X-ray to confirm continued routine healing.
 Attending: Dr. Samuel Okonjo, MD. Electronically signed by Dr. Samuel Okonjo, MD, 2027-03-09.`,
     historyAndPhysical: `History & Physical — SOC Visit (fictional, training demo).
 Chief complaint: here for home health SOC s/p right hip fracture, 6 weeks out, cleared for weight-bearing as tolerated.
-HPI: 83-year-old female, fell at home 6 weeks ago resulting in a closed fracture of the neck of the right femur, treated with closed reduction and hip brace, no surgery. Orthopedic follow-up today confirms routine healing, no complications.
+HPI: 83-year-old female, fell at home 6 weeks ago resulting in a closed fracture of the neck of the right femur, treated surgically with internal fixation using cannulated screws. Orthopedic follow-up today confirms routine healing, no complications.
 Review of systems: reports mild residual hip discomfort with activity, denies fever, denies increased pain, denies new numbness or tingling in the leg.
 Physical exam: VSS, BP 136/80, HR 72. Right hip with well-healed skin, no redness, no swelling, no warmth. Mild tenderness to palpation over the fracture site, improving. Able to move right leg through most of its range with guarding.
 Functional status: ambulates short distances with front-wheeled walker and moderate assist, uses walker for all transfers, lives alone with daily daughter phone check-ins.
@@ -83,14 +83,11 @@ Plan: continue skilled nursing per plan of care, coordinate with physical therap
       guideline: "I.C.19.a",
     },
     secondary: [],
-    acceptAlso: {
-      "S72.001D": ["S72.002D"],
-    },
   },
   commonMistakes: [
     {
       wrongCode: "Z47.89",
-      whyWrong: "An aftercare Z code is used for aftercare following a completed surgical procedure, not for a fracture that's still actively healing under medical care — the fracture code with the routine-healing 7th character stays primary here.",
+      whyWrong: "Aftercare Z codes aren't used for injuries. Use the injury code with 7th character D, even after surgery (I.C.21.c.7). The exception is a joint replacement, which uses Z47.1 + Z96.6-.",
     },
     {
       wrongCode: "S72.001A",

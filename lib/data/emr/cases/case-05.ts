@@ -84,14 +84,20 @@ Plan: continue skilled nursing per plan of care, reassess steroid taper completi
     primary: {
       code: "J44.1",
       why: "The chart documents COPD together with an acute exacerbation, both at the hospital and on the home health referral, so the combined code for COPD with acute exacerbation is used.",
-      guideline: "I.C.10",
+      guideline: "I.C.10.a",
     },
     secondary: [
       {
         code: "Z99.81",
         why: "The chart documents continuous home oxygen use, so the long-term oxygen dependence code is added to show this ongoing need, separate from the acute exacerbation itself.",
-        guideline: "I.C.10",
+        guideline: "I.C.21.c.3",
         required: true,
+      },
+      {
+        code: "Z87.891",
+        why: "The chart documents a former smoker who quit 5 years ago, supporting the history-of-tobacco-dependence code. This isn't required here — the FY2027 tabular data has no use-additional-code note under J44 tying it to this code — but it's accepted if submitted.",
+        guideline: "Official Guidelines",
+        required: false,
       },
     ],
   },
@@ -103,6 +109,10 @@ Plan: continue skilled nursing per plan of care, reassess steroid taper completi
     {
       wrongCode: "J44.0",
       whyWrong: "This code is for COPD with a lower respiratory infection, which requires a documented infection such as pneumonia. The chart documents an exacerbation treated with antibiotics for a presumed infection, not a confirmed diagnosed lower respiratory infection — J44.1 fits the documentation as written.",
+    },
+    {
+      wrongCode: "Z79.52",
+      whyWrong: "A short prednisone taper isn't long-term steroid use — the chart documents a 10-day taper for this exacerbation, not the ongoing systemic steroid therapy this code requires.",
     },
   ],
   reviewedBy: null,

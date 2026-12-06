@@ -284,6 +284,9 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
           {queryFeedback && (
             <div style={feedbackBoxStyle(queryFeedback.startsWith("This query is non-leading"))}>{queryFeedback}</div>
           )}
+          {state.querySubmitted && emrCase.answer.queryNeeded?.knownCodes && (
+            <div style={feedbackBoxStyle(true)}>{emrCase.answer.queryNeeded.knownCodes}</div>
+          )}
           {returnFeedback && (
             <div style={feedbackBoxStyle(false)}>{returnFeedback}</div>
           )}
@@ -437,6 +440,11 @@ function QueryModal({ emrCase, state, onChange, onSubmit, onClose }: {
         <p style={{ fontSize: "11px", color: "var(--text-4)", marginTop: "4px" }}>
           Attending physician for {emrCase.patient.name}: {emrCase.patient.attendingPhysician}.
         </p>
+        {emrCase.answer.queryNeeded?.compliantExample && (
+          <p style={{ fontSize: "11px", color: "var(--text-4)", marginTop: "8px", fontStyle: "italic" }}>
+            Compliant example: &ldquo;{emrCase.answer.queryNeeded.compliantExample}&rdquo;
+          </p>
+        )}
         <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
           <button type="button" onClick={onSubmit} style={btnStyle("primary")}>Send query</button>
           <button type="button" onClick={onClose} style={btnStyle("secondary")}>Cancel</button>

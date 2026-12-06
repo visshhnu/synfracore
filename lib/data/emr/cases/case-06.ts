@@ -18,7 +18,7 @@ const case06: EmrCase = {
     referral: `SynfraCore Practice EMR — Referral / Intake Form (fictional patient).
 Patient: Walter Nguyen. Age 69. Referring facility: Fictional Northside Rehabilitation Hospital.
 Reason for referral: skilled nursing, physical therapy, occupational therapy, and speech therapy following inpatient rehabilitation for a stroke.
-History: patient is right-handed, suffered an acute ischemic stroke (cerebral infarction) 7 weeks ago, confirmed on imaging, affecting the left cerebral hemisphere. Completed 3 weeks of inpatient rehabilitation prior to this referral.
+History: patient has a longstanding history of hypertension, is right-handed, and suffered an acute ischemic stroke (cerebral infarction) 7 weeks ago, confirmed on imaging, affecting the left cerebral hemisphere. Completed 3 weeks of inpatient rehabilitation prior to this referral.
 Residual deficits documented at discharge from rehab: right-sided hemiplegia (right is the dominant side for this right-handed patient) and expressive aphasia, both directly resulting from the stroke.
 Home situation: lives with spouse, one-story home with a ramp already installed, uses a wheelchair for longer distances and a quad cane for short distances with assistance.
 Ordered services: skilled nursing for medication management and skin assessment given reduced mobility. Physical therapy for gait and strengthening. Occupational therapy for ADL retraining. Speech therapy for expressive aphasia.
@@ -35,7 +35,7 @@ I certify the patient is under my care and that services ordered are reasonable 
 Signed electronically by Dr. Felicity Adeyemi, MD, 2027-02-19.`,
     dischargeSummary: `Fictional Northside Rehabilitation Hospital — Discharge Summary (training demo only).
 Patient: Walter Nguyen. MRN DEMO-0006. Rehabilitation admission 2027-01-30. Discharge 2027-02-20.
-Admitting diagnosis: acute ischemic stroke (cerebral infarction), left hemisphere, 2 weeks prior to rehab admission, transferred from an acute hospital stay.
+Admitting diagnosis: acute ischemic stroke (cerebral infarction), left hemisphere, 2 weeks prior to rehab admission, transferred from an acute hospital stay. PMH: longstanding hypertension.
 Discharge diagnosis: cerebral infarction, with residual right hemiplegia, right being this patient's dominant side, and residual expressive aphasia.
 Rehabilitation course: patient participated in 3 weeks of physical therapy, occupational therapy, and speech therapy. Made steady gains in mobility, now requiring moderate assistance rather than maximal assistance for transfers and ambulation with a quad cane for short distances.
 Speech therapy documented ongoing expressive aphasia, improving slowly, with patient able to communicate basic needs but with noticeable word-finding difficulty.
@@ -44,7 +44,7 @@ Discharge plan: home health services for continued physical therapy, occupationa
 Attending: Dr. Felicity Adeyemi, MD. Electronically signed by Dr. Felicity Adeyemi, MD, 2027-02-20.`,
     historyAndPhysical: `History & Physical — SOC Visit (fictional, training demo).
 Chief complaint: here for home health SOC s/p stroke and inpatient rehabilitation, with residual right hemiplegia and expressive aphasia.
-HPI: 69-year-old right-handed male, 7 weeks s/p acute ischemic stroke affecting the left cerebral hemisphere, completed inpatient rehabilitation, now with persistent right-sided hemiplegia and expressive aphasia.
+HPI: 69-year-old right-handed male with a longstanding history of hypertension, 7 weeks s/p acute ischemic stroke affecting the left cerebral hemisphere, completed inpatient rehabilitation, now with persistent right-sided hemiplegia and expressive aphasia.
 Review of systems: patient communicates basic needs with noticeable word-finding difficulty, no new weakness beyond the known right-sided deficit, denies headache, denies new numbness.
 Physical exam: VSS, BP 128/78, HR 72. Right upper and lower extremity with reduced strength and motor control, consistent with documented hemiplegia. Left side strength intact. Speech notable for expressive aphasia, word-finding pauses, comprehension appears largely intact.
 Functional status: uses wheelchair for longer distances, quad cane for short distances with moderate assist, requires assistance with some ADLs due to right-sided weakness.
@@ -54,10 +54,9 @@ Plan: skilled nursing for skin and medication oversight, physical therapy for ga
       "Aspirin 81 mg by mouth once daily",
       "Atorvastatin 40 mg by mouth once daily at bedtime",
       "Lisinopril 10 mg by mouth once daily",
-      "Metformin 500 mg by mouth twice daily with meals",
     ],
     planOfCareOrders: `Plan of Care Orders (fictional, training demo).
-Skilled nursing: once weekly for 4 weeks. Medication management, skin assessment given reduced mobility and right-sided weakness, blood pressure and blood glucose monitoring.
+Skilled nursing: once weekly for 4 weeks. Medication management, skin assessment given reduced mobility and right-sided weakness, blood pressure monitoring.
 Physical therapy: 2-3 times weekly for 6 weeks. Focus of care: gait training, right lower-extremity strengthening, balance training, progression from wheelchair toward more consistent cane use.
 Occupational therapy: 2 times weekly for 6 weeks. Focus of care: right upper-extremity retraining, ADL retraining including dressing and bathing with one-handed and adaptive techniques.
 Speech therapy: 2-3 times weekly for 6 weeks. Focus of care: expressive aphasia treatment, word-finding strategies, functional communication training.
@@ -67,25 +66,31 @@ Discipline frequency reviewed and approved by Dr. Felicity Adeyemi, MD.`,
     socVisitNote: `SOC Visit Note — Skilled Nursing (fictional, training demo).
 Visit date 2027-02-21. Nurse: C. Alabi, RN.
 Patient alert, oriented, cooperative, spouse present and assists with communication at times.
-Vital signs: BP 130/80, HR 74, RR 16, Temp 98.0 F, blood glucose by fingerstick 128 mg/dL.
+Vital signs: BP 130/80, HR 74, RR 16, Temp 98.0 F.
 Right-sided weakness assessed: reduced strength in right arm and leg, consistent with known hemiplegia, no new deficit noted compared to rehab discharge documentation.
 Skin assessment: intact throughout, no pressure areas noted on right side despite reduced mobility, spouse assisting with repositioning reminders.
 Communication: patient able to answer yes/no questions reliably, some word-finding difficulty on open-ended questions, spouse assists in clarifying patient's intended meaning when needed.
-Medication reconciliation completed with patient and spouse; reviewed blood pressure and diabetes medications.
-Patient denies new weakness, denies headache, denies falls since rehab discharge.
+Medication reconciliation completed with patient and spouse; reviewed blood pressure medications, including the importance of taking lisinopril consistently every day.
+Patient denies new weakness, denies headache, denies falls since rehab discharge, denies chest pain.
 Plan: continue skilled nursing per plan of care, coordinate closely with PT, OT, and speech therapy on shared functional goals.`,
   },
   answer: {
     primary: {
       code: "I69.351",
       why: "The stroke is in the past and the hemiplegia is a lasting residual effect, so a sequela code is used. The chart confirms the patient is right-handed and the right side is affected, so the dominant-side code is correct.",
-      guideline: "I.C.9.e",
+      guideline: "I.C.9.d",
     },
     secondary: [
       {
         code: "I69.320",
         why: "The chart documents expressive aphasia as a separate ongoing residual effect of the same stroke, directly addressed by speech therapy, so it is coded as its own sequela.",
-        guideline: "I.C.9.e",
+        guideline: "I.C.9.d",
+        required: true,
+      },
+      {
+        code: "I10",
+        why: "The chart documents longstanding hypertension, and this episode's plan of care orders blood pressure monitoring, so it affects this episode's care and is coded.",
+        guideline: "IV.J",
         required: true,
       },
     ],

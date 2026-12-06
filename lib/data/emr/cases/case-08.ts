@@ -52,7 +52,7 @@ Review of systems: denies current SOB at rest, mild DOE with activity. Denies ch
 Physical exam: VSS, BP 130/80, HR 76 regular, RR 18, O2 sat 97% room air. Lungs CTA bilaterally. Heart RRR, no murmur appreciated. Trace BLE edema bilaterally.
 Chart review: the hospital discharge summary and progress notes contain conflicting statements about the echo result — one nursing note says preserved ejection fraction, a separate physician note says reduced ejection fraction, and the formal echo report is not available in the referral packet.
 Functional status: ambulates with rolling walker, independent in most ADLs.
-Assessment: hypertension and heart failure of undocumented, conflicting type, with type 2 diabetes. Primary diagnosis selection for heart failure type cannot be finalized from this documentation as written.
+Assessment: hypertension and heart failure of undocumented, conflicting type, with type 2 diabetes.
 Plan: skilled nursing for disease management; coding of the heart failure type requires physician clarification before the plan of care diagnosis list is finalized.`,
     medicationList: [
       "Furosemide 40 mg by mouth once daily",
@@ -63,10 +63,10 @@ Plan: skilled nursing for disease management; coding of the heart failure type r
     planOfCareOrders: `Plan of Care Orders (fictional, training demo).
 Skilled nursing: twice weekly for 4 weeks, then reassess. Disease management for hypertension, heart failure (type pending physician clarification), and type 2 diabetes. Medication reconciliation and teaching. Daily weight log review.
 Vital sign monitoring with parameters: notify physician if weight gain over 2 lbs in 1 day or 3 lbs in 3 days, SBP under 90 or over 180, HR under 50 or over 110.
-Coding note: the heart failure type (systolic vs. diastolic) and acuity are not consistently documented across the hospital notes available in this referral. A physician query has been initiated to clarify the echo findings before the diagnosis list is finalized.
-Diet: low-sodium diet, 2 gram sodium restriction.
-Goals: patient and caregiver verbalize understanding of weight-monitoring parameters within 2 weeks.
+Diet: low-sodium diet, 2 gram sodium restriction, fluid intake reviewed with patient and son.
+Goals: patient and caregiver verbalize understanding of weight-monitoring parameters within 2 weeks. Patient demonstrates correct daily weight-log technique within 1 week.
 Diabetes management: continue routine blood glucose monitoring and metformin as ordered, no changes at this time.
+Safety: fall precautions, non-skid footwear, review of rolling walker fit and condition, home environment check for trip hazards.
 Discipline frequency reviewed and approved by Dr. Yvonne Tran, MD, pending diagnosis clarification.`,
     socVisitNote: `SOC Visit Note — Skilled Nursing (fictional, training demo).
 Visit date 2027-01-29. Nurse: S. Whitfield, RN.
@@ -75,9 +75,9 @@ Vital signs: BP 128/78, HR 74, RR 18, Temp 97.8 F, weight stable from last docum
 Cardiovascular: RRR, no murmur appreciated, trace BLE edema, pedal pulses palpable bilaterally.
 Respiratory: lungs CTA bilaterally, no SOB at rest.
 Reviewed available hospital documentation again at this visit; confirmed the conflicting echo statements noted at SOC (one note says preserved ejection fraction, another says reduced ejection fraction) remain unresolved, and the formal echo report is still not available.
-Medication reconciliation completed with patient and son.
-Coding note: heart failure type remains undetermined pending physician response to the query sent after the SOC visit. Diagnosis list on the plan of care will be updated once clarification is received.
-Patient denies chest pain, denies increased SOB, denies new BLE edema since discharge.
+Skin: intact, no pressure areas, no breakdown noted.
+Medication reconciliation completed with patient and son; reviewed furosemide, lisinopril, metformin, and atorvastatin purposes and timing.
+Patient denies chest pain, denies increased SOB, denies new BLE edema since discharge, denies dizziness.
 Plan: continue skilled nursing per plan of care, await physician response to query before finalizing heart failure type on the diagnosis list.`,
   },
   answer: {
@@ -89,6 +89,8 @@ Plan: continue skilled nursing per plan of care, await physician response to que
     secondary: [],
     queryNeeded: {
       reason: "The hospital documentation has two conflicting statements about the echo result (one note says preserved ejection fraction, another says reduced ejection fraction) and the formal echo report itself is missing from the referral packet. A non-leading query to Dr. Yvonne Tran, MD, asking her to confirm and document the specific type of heart failure (systolic or diastolic) and its acuity (acute, chronic, or acute on chronic), resolves this before any heart-failure-type code is chosen.",
+      knownCodes: "What's already certain: hypertension with heart failure is presumed linked, so I11.0 is coded (I.C.9.a.1), plus E11.9 and Z79.84 (metformin). What needs the query: the type and acuity of heart failure (I50.-), because the two echo notes conflict.",
+      compliantExample: "Please clarify the type and acuity of heart failure being treated, based on your clinical judgement: [ ] systolic/HFrEF  [ ] diastolic/HFpEF  [ ] combined  [ ] other  [ ] unable to determine.",
     },
   },
   commonMistakes: [

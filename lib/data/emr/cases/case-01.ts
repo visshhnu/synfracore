@@ -22,7 +22,7 @@ PMH: hypertension, diagnosed 15 years ago. Hypertensive heart disease with heart
 Chronic kidney disease, stage 3, followed by nephrology for 2 years. No dialysis.
 Home situation: lives with spouse, two-story home, bedroom on main floor. Uses a cane for longer distances.
 Admitting complaint: increased shortness of breath and leg swelling over 5 days. Weight up 4 lbs in 3 days before admission.
-Hospital course: treated with IV diuretics, weaned to oral furosemide. Echo during stay showed reduced wall motion consistent with known heart failure, preserved left ventricular ejection fraction not reassessed this stay; prior echo on file showed diastolic dysfunction.
+Hospital course: treated with IV diuretics, weaned to oral furosemide.
 Discharge weight: baseline, 2 lbs above dry weight.
 Ordered services: skilled nursing for cardiac and renal disease management, vital signs, weight monitoring, medication teaching. Physical therapy evaluation for endurance and home safety.
 Discharge diagnosis section of the hospital paperwork lists: "hypertensive heart and chronic kidney disease, with heart failure, CKD stage 3."
@@ -40,7 +40,7 @@ Signed electronically by Dr. Alan Reyes, MD, 2027-01-13.`,
     dischargeSummary: `Fictional Riverside Community Hospital — Discharge Summary (training demo only).
 Patient: Margaret Whitfield. MRN DEMO-0001. Admission 2027-01-09. Discharge 2027-01-14.
 Admitting diagnosis: fluid overload, h/o hypertensive heart disease with heart failure.
-Discharge diagnosis: hypertensive heart and chronic kidney disease, with heart failure and chronic kidney disease stage 3.
+Discharge diagnosis: hypertensive heart and chronic kidney disease, with heart failure and chronic kidney disease stage 3. Chronic diastolic heart failure; acute exacerbation resolved, compensated at discharge.
 Hospital course: patient admitted with 5 days of worsening SOB and BLE edema. Labs on admission showed creatinine 1.7, baseline for this patient is 1.5-1.6, consistent with known stage 3 CKD. BNP elevated above her known baseline. Chest X-ray showed mild pulmonary vascular congestion.
 Treated with IV furosemide, transitioned to oral furosemide 40 mg daily prior to discharge, with good diuretic response and resolution of SOB and BLE edema.
 Cardiology was consulted; no new echo findings beyond prior known diastolic dysfunction with preserved ejection fraction.
@@ -90,19 +90,19 @@ Plan: continue skilled nursing per plan of care, reinforce diet and weight-monit
     primary: {
       code: "I13.0",
       why: "The chart documents hypertensive heart disease and CKD together with heart failure, so the three-way combination code is used, not separate hypertension and heart-failure codes.",
-      guideline: "I.C.9.a.4",
+      guideline: "I.C.9.a.3",
     },
     secondary: [
       {
         code: "I50.32",
         why: "I13.0 requires an additional code to show the type of heart failure. The chart's prior echo documents diastolic dysfunction and this is an ongoing chronic condition, not a new acute event.",
-        guideline: "I.C.9.a.4",
+        guideline: "I.C.9.a.3",
         required: true,
       },
       {
         code: "N18.30",
         why: "I13.0 also requires an additional code for the CKD stage. The chart states CKD stage 3 without a or b substage, so the unspecified stage-3 code is used.",
-        guideline: "I.C.9.a.4",
+        guideline: "I.C.9.a.3",
         required: true,
       },
     ],
