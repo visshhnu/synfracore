@@ -140,6 +140,11 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "How to Become a Digital Marketer in India",
     description: "Free roadmap to become a digital marketer: SEO, paid ads, content and email, with practice questions and a resume builder.",
   },
+  // Phase-D2 Part 4: the Practice EMR landing page.
+  "/emr-practice": {
+    title: "Free Home Health Coding Practice EMR",
+    description: "Read a fictional patient chart, choose the ICD-10-CM codes, and get instant guideline-based feedback. A free training demo, not a real EMR.",
+  },
 };
 
 export function getSeoOverride(path: string): SeoOverride | undefined {

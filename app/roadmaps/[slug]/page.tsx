@@ -182,6 +182,16 @@ export default async function RoadmapDetailPage({ params }: Props) {
                 <Link href="/resume-builder" style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none" }}>Free Resume Builder →</Link>
               </div>
             )}
+            {detail.nextSteps.labs && detail.nextSteps.labs.length > 0 && (
+              <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, color, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>Hands-On Practice</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  {detail.nextSteps.labs.map((l) => (
+                    <Link key={l.href} href={l.href} style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none" }}>{l.label} →</Link>
+                  ))}
+                </div>
+              </div>
+            )}
             {detail.nextSteps.exams && detail.nextSteps.exams.length > 0 && (
               <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px" }}>
                 <div style={{ fontSize: "11px", fontWeight: 700, color, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>Exam Patterns</div>

@@ -38,6 +38,7 @@ const { educationBoards } = loadModule(join(ROOT, "lib/data/education.ts"));
 const { practiceSets } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
 const { interviewRoles } = loadModule(join(ROOT, "lib/data/interview-bank/index.ts"));
 const { academies } = loadModule(join(ROOT, "lib/data/academies.ts"));
+const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
 
 const registrySrc = readFileSync(join(ROOT, "lib/content/index.ts"), "utf8");
 const registryKeys = new Set([...registrySrc.matchAll(/\["([^"]+)","([^"]+)"\]/g)].map((m) => m[1]));
@@ -46,9 +47,10 @@ const practiceSlugs = new Set(practiceSets.map((s) => s.slug));
 const interviewRoleSlugs = new Set(Object.keys(interviewRoles));
 const academySlugs = new Set(academies.map((a) => a.slug));
 const roadmapSlugs = new Set(roadmaps.map((r) => r.slug));
+const emrCaseIds = new Set(emrCases.map((c) => c.id));
 
 // Static pages a nextSteps href is allowed to point at directly.
-const STATIC_PAGES = new Set(["/resume-builder", "/roadmaps", "/practice", "/interview"]);
+const STATIC_PAGES = new Set(["/resume-builder", "/roadmaps", "/practice", "/interview", "/emr-practice"]);
 
 function educationChapterExists(board, subject, chapter) {
   return registryKeys.has(`education/${board}/${subject}/${chapter}`);
@@ -69,6 +71,9 @@ function resolves(href) {
 
   m = href.match(/^\/practice\/([a-z0-9-]+)$/);
   if (m) return practiceSlugs.has(m[1]);
+
+  m = href.match(/^\/emr-practice\/([a-z0-9-]+)$/);
+  if (m) return emrCaseIds.has(m[1]);
 
   m = href.match(/^\/interview\/([a-z0-9-]+)$/);
   if (m) return interviewRoleSlugs.has(m[1]);
@@ -107,6 +112,7 @@ for (const rm of roadmaps) {
     ...(ns.practice ?? []).map((l) => ({ kind: "practice", ...l })),
     ...(ns.interview ? [{ kind: "interview", ...ns.interview }] : []),
     ...(ns.exams ?? []).map((l) => ({ kind: "exams", ...l })),
+    ...(ns.labs ?? []).map((l) => ({ kind: "labs", ...l })),
   ];
 
   for (const link of allLinks) {

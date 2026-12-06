@@ -67,6 +67,11 @@ export type RoadmapDetail = {
     interview?: { label: string; href: string };
     resume?: boolean;
     exams?: { label: string; href: string }[];
+    // Phase-D2 Part 4: a hands-on lab/simulation entry, distinct from
+    // `practice` (MCQ-style question sets) — currently used for the
+    // Practice EMR (/emr-practice), checked by check-roadmap-links.mjs
+    // the same way the other nextSteps hrefs are.
+    labs?: { label: string; href: string }[];
   };
   // Phase-D1 Part 3: moved over from the now-redirected /careers/[role]
   // pages for the 5 roles that had one — genuine, generic technical
@@ -547,6 +552,7 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
         { label: "OASIS & PDGM Practice", href: "/practice/oasis-poc-practice" },
       ],
       interview: { label: "Home Health Medical Coder Interview Prep", href: "/interview/home-health-coder" },
+      labs: [{ label: "Practice EMR — Code Real Fictional Charts", href: "/emr-practice" }],
       resume: true,
     },
     salaryRange: "Two genuinely different pay structures, not one scale — US-remote roles (common for BCHHC/CPC-certified coders) are typically hourly or per-encounter contract work, while India-based hospital/BPO roles are salaried. Check current listings for the specific employment model you're targeting rather than a blended figure.", jobTitles: ["Medical Coder", "HIM Specialist", "Coding Auditor"],

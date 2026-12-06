@@ -168,7 +168,10 @@ export const interviewRoles: Record<string, InterviewRole> = {
     summary:
       "170 original questions, built for real interview prep, across ICD-10-CM conventions, primary-diagnosis sequencing under PDGM, the uncertain-diagnosis rule, aftercare vs. injury coding, hypertension/diabetes/heart-failure/CKD combination codes, pressure ulcers and surgical wounds, OASIS diagnosis items and OASIS/POC/referral consistency review, hospice basics, medical terminology for coders, documentation queries, RCD/ADR/TPE audit mechanics, EMR/coding-workflow tools, honest AI-assisted coding use, and the screening-call and managerial-round questions a real hiring process asks — with fictional, de-identified chart scenarios and the interviewer's-eye 'red flags' a weak answer shows.",
     category: "industry",
-    relatedLinks: [{ label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" }],
+    relatedLinks: [
+      { label: "AI at Work →", href: "/academies/ai/ai-at-work/overview" },
+      { label: "Practice EMR — code real fictional charts →", href: "/emr-practice" },
+    ],
     disclaimer: "Practice material — verify against current ICD-10-CM guidelines, PDGM rules, hospice coverage rules, OASIS/POC requirements, and your agency's policies. Hospice and OASIS content here is educational; your agency's own policy and the current CMS/MAC list always prevail over anything stated here.",
     levelLabels: { fresher: "Entry coder", mid: "Experienced coder", senior: "QA / Lead" },
     rubric: [

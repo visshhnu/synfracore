@@ -126,6 +126,7 @@ export default function LabsPageClient() {
             { icon: <Code2 size={14}/>, label: "Code Editor (Python/Java)" },
             { icon: <Database size={14}/>, label: "SQL Console" },
             { icon: <BookOpen size={14}/>, label: "MCQ + Flashcards" },
+            { icon: <FlaskConical size={14}/>, label: "Practice EMR" },
           ].map(item => (
             <div key={item.label} style={{ display: "flex", alignItems: "center", gap: "6px", background: "var(--bg-1)", border: "1px solid var(--border)", padding: "8px 16px", borderRadius: "8px", fontSize: "13px" }}>
               {item.icon} {item.label}
@@ -177,6 +178,26 @@ export default function LabsPageClient() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Practice EMR featured card */}
+      <div style={{ marginBottom: "64px" }}>
+        <Link href="/emr-practice" style={{ textDecoration: "none" }}>
+          <div className="card-hover" style={{ background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px", display: "flex", alignItems: "center", gap: "20px", flexWrap: "wrap" }}>
+            <span style={{ fontSize: "36px" }}>🏥</span>
+            <div style={{ flex: 1, minWidth: "240px" }}>
+              <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "17px", color: "var(--text-1)", marginBottom: "4px" }}>
+                SynfraCore Practice EMR — for Home Health Coders
+              </div>
+              <p style={{ color: "var(--text-4)", fontSize: "13px", margin: 0 }}>
+                Open a fictional patient chart, read the referral and discharge papers, and choose the ICD-10-CM codes in order — with instant, guideline-based feedback. Training demo, fictional patients, not affiliated with any EMR vendor.
+              </p>
+            </div>
+            <span style={{ color: "#10B981", fontSize: "13px", fontWeight: 700, display: "flex", alignItems: "center", gap: "6px" }}>
+              <Play size={13}/> Start practicing →
+            </span>
+          </div>
+        </Link>
       </div>
 
       {/* Quiz/Flashcard section */}

@@ -268,3 +268,5 @@ Using the PDGM Clinical Groupings table above:
 You should land on: MMTA – Respiratory for the COPD patient; Neuro/Stroke Rehabilitation for the stroke patient; and yes, the diabetes as a secondary diagnosis still matters — it feeds into the Comorbidity Adjustment factor, a separate multiplier in the payment formula from the primary-diagnosis-driven clinical group.
 
 **Practice:** [ICD-10-CM coding — 20 free questions →](/practice/home-health-icd10-practice) · [OASIS & Plan of Care — 20 free questions →](/practice/oasis-poc-practice)
+
+**Related:** [Practice EMR — read a fictional patient chart and choose the codes yourself, with instant guideline-based feedback →](/emr-practice)

@@ -236,6 +236,23 @@ async function main() {
     roadmapsOnOverride.alternates.canonical === roadmapsOffOverride.alternates.canonical
   );
 
+  // ── /emr-practice page (static, no params) ─────────────────────────────
+  const emrOn = await loadGenerateMetadata("app/emr-practice/page.tsx");
+  const emrOff = await loadGenerateMetadata("app/emr-practice/page.tsx", { disableOverrides: true });
+  const emrOnResult = await emrOn({});
+  const emrOffResult = await emrOff({});
+  check(
+    "/emr-practice page, overridden path: title/description match lib/data/seoOverrides.ts exactly",
+    emrOnResult.title === seoOverrides["/emr-practice"].title && emrOnResult.description === seoOverrides["/emr-practice"].description,
+    `got title=${JSON.stringify(emrOnResult.title)}, description=${JSON.stringify(emrOnResult.description)}\n         expected=${JSON.stringify(seoOverrides["/emr-practice"])}`
+  );
+  check("/emr-practice page, overridden path: title differs from the un-overridden computation", emrOnResult.title !== emrOffResult.title);
+  check("/emr-practice page, overridden path: description differs from the un-overridden computation", emrOnResult.description !== emrOffResult.description);
+  check(
+    "/emr-practice page, overridden path: canonical unchanged from the un-overridden computation",
+    emrOnResult.alternates.canonical === emrOffResult.alternates.canonical
+  );
+
   // ── /certifications/[id] page (override layer wired, no overrides used by Part 2) ──
   const certOn = await loadGenerateMetadata("app/certifications/[id]/page.tsx");
   const certOff = await loadGenerateMetadata("app/certifications/[id]/page.tsx", { disableOverrides: true });

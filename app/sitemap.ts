@@ -5,6 +5,7 @@ import { hasContent } from "@/lib/content";
 import { articles as blogArticles } from "@/lib/data/blogPosts";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import { practiceSets } from "@/lib/data/practice";
+import { emrCases } from "@/lib/data/emr";
 import { educationBoards } from "@/lib/data/education";
 
 const BASE = "https://synfracore.com";
@@ -33,6 +34,7 @@ const staticPages = [
   { url: "/learn",         priority: 0.8, freq: "weekly"  },
   { url: "/resume-builder",priority: 0.7, freq: "monthly" },
   { url: "/practice",      priority: 0.7, freq: "weekly"  },
+  { url: "/emr-practice",  priority: 0.7, freq: "weekly"  },
   { url: "/search",        priority: 0.5, freq: "monthly" },
   { url: "/about",         priority: 0.5, freq: "monthly" },
   { url: "/contact",       priority: 0.4, freq: "monthly" },
@@ -120,6 +122,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Supabase-backed papers stay completely separate and are not listed here.
   practiceSets.forEach((set) => {
     entries.push({ url: `${BASE}/practice/${set.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  });
+
+  // 9b. Every Practice EMR case (Phase-D2) — fictional-patient charts
+  // under /emr-practice, separate from both /practice and /question-bank.
+  emrCases.forEach((c) => {
+    entries.push({ url: `${BASE}/emr-practice/${c.id}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
   });
 
   // 10. /learn (lib/data/education.ts) — a board page, every subject page,

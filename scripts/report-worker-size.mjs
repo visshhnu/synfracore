@@ -1,11 +1,12 @@
-// Phase-A Part 2.3: prints the Worker's gzip upload size against a budget,
-// WARNING (not failing) once it crosses that budget — this is a visibility
-// tool, not a hard gate, since the account's actual plan-tier limit hasn't
-// been confirmed (see the Phase-A report: Workers Free is commonly cited at
-// 3 MB compressed, Workers Paid at 10 MB compressed, and this project's own
-// last successful upload — 27240 KiB / gzip 4572 KiB — already exceeds the
-// Free-plan figure, so either the account is on Paid or that figure is
-// stale; (needs verification against the Cloudflare dashboard's plan page)).
+// Phase-A Part 2.3 (updated Phase-D2 Part 5, 2026-12-06): prints the
+// Worker's uncompressed upload size against a budget, WARNING (not
+// failing) at 75% of budget — this is a visibility tool, not a hard gate.
+//
+// Source: https://developers.cloudflare.com/workers/platform/limits/
+// (checked 2026-12-06) — both the Free and Paid plans allow a Worker
+// script up to 64 MiB (65,536 KiB) **uncompressed**, with no separate
+// compressed-size limit. This replaces the previous gzip-based budget,
+// which cited an unverified "3 MB compressed" figure for the Free plan.
 //
 // Reads `wrangler deploy --dry-run`'s own stdout, which prints a line in
 // the form:
@@ -18,8 +19,10 @@
 //   npx wrangler deploy --dry-run --outdir /tmp/wrangler-dry-run > /tmp/wrangler-dry-run.log 2>&1
 //   node scripts/report-worker-size.mjs /tmp/wrangler-dry-run.log
 //
-// Budget defaults to 3072 KiB (3 MB); override with --budget-kib=<N> or the
-// WORKER_SIZE_BUDGET_KIB env var.
+// Budget defaults to 65536 KiB (64 MiB, uncompressed); override with
+// --budget-kib=<N> or the WORKER_SIZE_BUDGET_KIB env var. Warns at 75% of
+// budget (49152 KiB by default), same as the budget scales with an
+// override.
 
 import { readFileSync } from "node:fs";
 
@@ -28,7 +31,8 @@ const logPathArg = args.find((a) => !a.startsWith("--"));
 const budgetArg = args.find((a) => a.startsWith("--budget-kib="));
 const budgetKib = budgetArg
   ? Number(budgetArg.split("=")[1])
-  : Number(process.env.WORKER_SIZE_BUDGET_KIB || 3072);
+  : Number(process.env.WORKER_SIZE_BUDGET_KIB || 65536);
+const warningThresholdKib = budgetKib * 0.75;
 
 let text;
 if (logPathArg) {
@@ -42,7 +46,7 @@ if (logPathArg) {
   text = readFileSync(0, "utf8");
 } else {
   console.error(
-    "Usage: node scripts/report-worker-size.mjs <wrangler-dry-run-output.log> [--budget-kib=3072]\n" +
+    "Usage: node scripts/report-worker-size.mjs <wrangler-dry-run-output.log> [--budget-kib=65536]\n" +
     "       (or pipe `wrangler deploy --dry-run` output in via stdin)\n\n" +
     "Needs a real `wrangler deploy --dry-run` log — this project has no .open-next/\n" +
     "build present locally right now, so there's nothing to run that against yet.\n" +
@@ -61,16 +65,20 @@ if (!match) {
 const totalKib = Number(match[1]);
 const gzipKib = Number(match[2]);
 
-console.log(`Total Upload: ${totalKib} KiB / gzip: ${gzipKib} KiB`);
-console.log(`Budget: ${budgetKib} KiB (gzip)`);
+console.log(`Total Upload: ${totalKib} KiB (uncompressed) / gzip: ${gzipKib} KiB`);
+console.log(`Budget: ${budgetKib} KiB (uncompressed, 64 MiB Workers limit) — warning threshold: ${warningThresholdKib.toFixed(0)} KiB (75%)`);
 
-if (gzipKib > budgetKib) {
+if (totalKib > budgetKib) {
   console.warn(
-    `\nWARNING: gzip size ${gzipKib} KiB exceeds the ${budgetKib} KiB budget by ${(gzipKib - budgetKib).toFixed(0)} KiB.\n` +
-    `This is a warning only — it does not fail the build. Confirm the account's actual plan-tier\n` +
-    `limit (Free vs. Paid) before treating this as urgent; if deploys are still succeeding, the\n` +
-    `real ceiling is higher than this budget and the budget constant below should be updated.`
+    `\nWARNING: uncompressed size ${totalKib} KiB exceeds the ${budgetKib} KiB budget by ${(totalKib - budgetKib).toFixed(0)} KiB.\n` +
+    `This is a warning only — it does not fail the build. The Worker script size limit is 64 MiB\n` +
+    `uncompressed on both Free and Paid plans (see source link above) — a deploy at this size will fail.`
+  );
+} else if (totalKib > warningThresholdKib) {
+  console.warn(
+    `\nWARNING: uncompressed size ${totalKib} KiB is over 75% of the ${budgetKib} KiB budget ` +
+    `(${(budgetKib - totalKib).toFixed(0)} KiB headroom left). Still within budget, but worth watching.`
   );
 } else {
-  console.log(`\nWithin budget (${(budgetKib - gzipKib).toFixed(0)} KiB headroom).`);
+  console.log(`\nWithin budget (${(budgetKib - totalKib).toFixed(0)} KiB headroom).`);
 }
