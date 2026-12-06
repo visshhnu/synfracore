@@ -1085,13 +1085,12 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
   "railway-police-govt-jobs": {
     description: "Railway (RRB), SSC, and Police constable exams — a shared Maths, Reasoning, and General Awareness core, each exam's own specific pattern on top.",
     whyChoose: "These exams share most of their syllabus. Learning the shared core once, then each exam's specific pattern and negative-marking rules, is faster than preparing for each from scratch.",
-    skills: ["Quantitative Aptitude", "Reasoning Ability", "English Language", "General & Banking Awareness", "RRB NTPC pattern", "SSC exam pattern"],
+    skills: ["Quantitative Aptitude", "Reasoning Ability", "English Language", "General Awareness & General Science", "RRB NTPC pattern", "SSC exam pattern"],
     techLinks: [
       { name: "RRB NTPC", academy: "exams", slug: "rrb-ntpc" },
       { name: "Quantitative Aptitude", academy: "exams", slug: "quant-aptitude" },
       { name: "Reasoning Ability", academy: "exams", slug: "reasoning-ability" },
       { name: "English Language", academy: "exams", slug: "english-language" },
-      { name: "General & Banking Awareness", academy: "exams", slug: "banking-awareness" },
       { name: "SSC Exam Guide & PYQ", academy: "exams", slug: "ssc-exam" },
     ],
     steps: [
@@ -1099,7 +1098,6 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Quantitative Aptitude", techLink: { name: "Quantitative Aptitude", academy: "exams", slug: "quant-aptitude" } },
       { label: "Reasoning Ability", techLink: { name: "Reasoning Ability", academy: "exams", slug: "reasoning-ability" } },
       { label: "English Language", techLink: { name: "English Language", academy: "exams", slug: "english-language" } },
-      { label: "General & Banking Awareness", techLink: { name: "General & Banking Awareness", academy: "exams", slug: "banking-awareness" } },
       { label: "SSC Exam Pattern & PYQ", techLink: { name: "SSC Exam Guide & PYQ", academy: "exams", slug: "ssc-exam" } },
     ],
     nextSteps: {
@@ -1122,7 +1120,7 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
 
   "ctet-teacher": {
     description: "Become eligible to teach in government and aided schools — CTET Paper I (Classes 1-5) or Paper II (Classes 6-8), with no negative marking on either.",
-    whyChoose: "CTET is the mandatory eligibility gate for primary and elementary teaching roles in KVS/NVS and most state government schools. Child Development & Pedagogy is common to both papers.",
+    whyChoose: "CTET is required for teaching roles in KVS/NVS and other central government schools; states accept CTET or their own state TET, as per each state's rules. Child Development & Pedagogy is common to both papers.",
     skills: ["Child Development & Pedagogy", "Language I & II pedagogy", "Maths/EVS pedagogy (Paper I)", "Maths/Science/Social Studies pedagogy (Paper II)", "No-negative-marking exam strategy"],
     techLinks: [
       { name: "CTET Paper I", academy: "central-exams", slug: "ctet-paper1" },
@@ -1130,7 +1128,7 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { name: "CTET Paper I — Language, Maths & EVS", academy: "central-exams", slug: "ctet-paper1", section: "intermediate" },
       { name: "CTET Paper II — Elementary Pedagogy", academy: "central-exams", slug: "ctet-paper2", section: "fundamentals" },
       { name: "CTET Paper II — Maths/Science/Social Studies Track", academy: "central-exams", slug: "ctet-paper2", section: "intermediate" },
-      { name: "CTET Mock Tests & Practice", academy: "central-exams", slug: "ctet-paper2", section: "interview" },
+      { name: "CTET Practice Q&A", academy: "central-exams", slug: "ctet-paper2", section: "interview" },
     ],
     steps: [
       { label: "CTET Exam Pattern", techLink: { name: "CTET Paper I", academy: "central-exams", slug: "ctet-paper1" } },
@@ -1138,7 +1136,7 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Paper I: Language, Maths & EVS", techLink: { name: "CTET Paper I — Language, Maths & EVS", academy: "central-exams", slug: "ctet-paper1", section: "intermediate" } },
       { label: "Paper II: Elementary Pedagogy", techLink: { name: "CTET Paper II — Elementary Pedagogy", academy: "central-exams", slug: "ctet-paper2", section: "fundamentals" } },
       { label: "Paper II: Maths/Science/Social Studies Track", techLink: { name: "CTET Paper II — Maths/Science/Social Studies Track", academy: "central-exams", slug: "ctet-paper2", section: "intermediate" } },
-      { label: "Mock Tests & Practice", techLink: { name: "CTET Mock Tests & Practice", academy: "central-exams", slug: "ctet-paper2", section: "interview" } },
+      { label: "CTET Practice Q&A", techLink: { name: "CTET Practice Q&A", academy: "central-exams", slug: "ctet-paper2", section: "interview" } },
     ],
     nextSteps: {
       learn: [{ label: "Teaching Exams (CTET/TET)", href: "/learn/teaching" }],
@@ -1152,7 +1150,7 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       ],
     },
     salaryRange: "CTET itself is an eligibility exam, not a job offer — actual pay follows the hiring body's own pay scale (KVS/NVS central scale, or the specific state's school pay scale). Check the specific recruiter's current notification rather than a blanket figure.",
-    jobTitles: ["Primary Teacher (TGT equivalent)", "Elementary Teacher", "KVS/NVS Teacher"],
+    jobTitles: ["Primary Teacher (PRT) — Paper I, Classes 1–5", "Elementary Teacher — Paper II, Classes 6–8", "KVS/NVS Teacher"],
     topEmployers: ["Kendriya Vidyalaya Sangathan (KVS)", "Navodaya Vidyalaya Samiti (NVS)", "State government schools"],
     timelineNote: "Child Development & Pedagogy (common to both papers) takes about 4-6 weeks; add 2-3 weeks per paper for its specific subject pedagogy and mock tests.", color: "#EC4899",
   },

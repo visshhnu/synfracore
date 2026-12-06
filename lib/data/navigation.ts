@@ -273,9 +273,9 @@ export const roadmaps = [
   { slug: "mis-executive", title: "MIS Executive", icon: "🧮", color: "#0EA5E9", category: "professional", duration: "3-4 months",
     steps: ["MIS Bridge Orientation", "Excel Advanced", "SQL Mastery", "Python for MIS", "Power BI", "Statistics for Analysts", "MIS Interview Track"] },
   { slug: "railway-police-govt-jobs", title: "Railway, SSC & Police Jobs", icon: "🚆", color: "#0369A1", category: "government", duration: "3-6 months",
-    steps: ["RRB NTPC Pattern", "Quantitative Aptitude", "Reasoning Ability", "English Language", "General & Banking Awareness", "SSC Exam Pattern & PYQ"] },
+    steps: ["RRB NTPC Pattern", "Quantitative Aptitude", "Reasoning Ability", "English Language", "SSC Exam Pattern & PYQ"] },
   { slug: "ctet-teacher", title: "Government Teacher (CTET)", icon: "🏫", color: "#EC4899", category: "government", duration: "2-3 months",
-    steps: ["CTET Exam Pattern", "Child Development & Pedagogy", "Paper I: Language, Maths & EVS", "Paper II: Elementary Pedagogy", "Paper II: Maths/Science/Social Studies Track", "Mock Tests & Practice"] },
+    steps: ["CTET Exam Pattern", "Child Development & Pedagogy", "Paper I: Language, Maths & EVS", "Paper II: Elementary Pedagogy", "Paper II: Maths/Science/Social Studies Track", "CTET Practice Q&A"] },
   { slug: "digital-marketer", title: "Digital Marketer", icon: "📣", color: "#DB2777", category: "professional", duration: "2-3 months",
     steps: ["SEO Fundamentals", "Paid Ads (Google & Meta)", "Marketing Analytics & GA4", "Content, Social & Email Marketing"] },
 ];
