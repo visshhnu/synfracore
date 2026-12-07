@@ -40,7 +40,7 @@ export default function ExamCountdownCard({ path }: { path: string }) {
       ) : fallback ? (
         <div style={{ fontSize: "13px", color: "var(--text-3)", padding: "10px 14px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "8px" }}>
           Next exam date: check the official site —{" "}
-          <a href={fallback.href} target="_blank" rel="noopener noreferrer" style={{ color: "#3B82F6" }}>
+          <a href={fallback.href} target="_blank" rel="noopener noreferrer" style={{ color: "#3B82F6", textDecoration: "underline" }}>
             {fallback.label}
           </a>
         </div>

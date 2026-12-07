@@ -1,0 +1,1396 @@
+{
+  "baseUrl": "http://localhost:3217",
+  "theme": "light",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "counts": {
+        "critical": 0,
+        "serious": 85,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": "section:nth-child(2) > div > div:nth-child(1) > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">See It In Action</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2)",
+              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Diagrams, callouts, and working code in every technology page.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2)",
+              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Instant right/wrong feedback with a real explanation, not just a score.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(2)",
+              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Domain-by-domain completion, quiz history, and saved topics in one dashboard.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div:nth-child(1) > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 8px;\">What We Teach</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(1) > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">Start Here</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"roadmaps\"]:nth-child(1) > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
+              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">No prior experience. Start from zero.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.26 (foreground color: #64748b, background color: #ecf4f6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"roadmaps\"]:nth-child(1) > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: rgb(16, 185, 129); font-weight: 600; line-height: 1.6; border-top: 1px solid rgba(16, 185, 129, 0.125); padding-top: 10px;\">Linux basics → Shell scripting → Git → D",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.27 (foreground color: #10b981, background color: #ecf4f6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"interview\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
+              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">Preparing for interviews and placements.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.23 (foreground color: #64748b, background color: #edf2f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"interview\"] > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: rgb(59, 130, 246); font-weight: 600; line-height: 1.6; border-top: 1px solid rgba(59, 130, 246, 0.125); padding-top: 10px;\">Interview Q&amp;A → Resume tips → Mock s",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.26 (foreground color: #3b82f6, background color: #edf2f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"academies\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
+              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">Level up your current skills.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #eff1f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"academies\"] > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: rgb(139, 92, 246); font-weight: 600; line-height: 1.6; border-top: 1px solid rgba(139, 92, 246, 0.125); padding-top: 10px;\">Advanced K8s → Terraform → CI/CD → Monit",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.75 (foreground color: #8b5cf6, background color: #eff1f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"roadmaps\"]:nth-child(4) > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
+              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">Design production systems.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.27 (foreground color: #64748b, background color: #f1f3f3, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"roadmaps\"]:nth-child(4) > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: rgb(245, 158, 11); font-weight: 600; line-height: 1.6; border-top: 1px solid rgba(245, 158, 11, 0.125); padding-top: 10px;\">HA/DR design → Multi-cloud → Security → ",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.92 (foreground color: #f59e0b, background color: #f1f3f3, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"learn\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
+              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">JEE, NEET, GATE, Banking, UPSC.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #64748b, background color: #f1f1f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(2) > a[href$=\"learn\"] > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: rgb(236, 72, 153); font-weight: 600; line-height: 1.6; border-top: 1px solid rgba(236, 72, 153, 0.125); padding-top: 10px;\">Chapter-wise notes → PYQs → MCQ practice",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.13 (foreground color: #ec4899, background color: #f1f1f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"certifications\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
+              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">AWS, Azure, GCP, CKA, CKAD.</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.27 (foreground color: #64748b, background color: #ecf4f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"certifications\"] > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: rgb(20, 184, 166); font-weight: 600; line-height: 1.6; border-top: 1px solid rgba(20, 184, 166, 0.125); padding-top: 10px;\">Domain study → Practice questions → Exam",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.23 (foreground color: #14b8a6, background color: #ecf4f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">What You Get</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Class 10 to UPSC — expert-written</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(2) > div:nth-child(2) > div:nth-child(4)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Docker to Kubernetes to Platform Eng</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(2) > div:nth-child(3) > div:nth-child(4)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">AWS, Azure, GCP, CKA, CKAD and more</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(2) > div:nth-child(4) > div:nth-child(4)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">From beginner to architect</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(5) > div:nth-child(4)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Hands-on practice scenarios</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(2) > div:nth-child(6) > div:nth-child(4)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Real questions with detailed answers</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(6) > div > div:nth-child(1) > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">Domains</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(1) > .card-hover > div:nth-child(2) > span:nth-child(1)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.082); color: rgb(245, 158, 11); font-weight: 600;\">Docker</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.92 (foreground color: #f59e0b, background color: #f8f2e8, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(1) > .card-hover > div:nth-child(2) > span:nth-child(2)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.082); color: rgb(245, 158, 11); font-weight: 600;\">Kubernetes</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.92 (foreground color: #f59e0b, background color: #f8f2e8, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(1) > .card-hover > div:nth-child(2) > span:nth-child(3)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.082); color: rgb(245, 158, 11); font-weight: 600;\">Helm</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.92 (foreground color: #f59e0b, background color: #f8f2e8, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(1) > .card-hover > div:nth-child(2) > span:nth-child(4)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.082); color: rgb(245, 158, 11); font-weight: 600;\">Jenkins</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.92 (foreground color: #f59e0b, background color: #f8f2e8, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(1) > .card-hover > div:nth-child(2) > span:nth-child(5)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.082); color: rgb(245, 158, 11); font-weight: 600;\">ArgoCD</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.92 (foreground color: #f59e0b, background color: #f8f2e8, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(2) > span:nth-child(6)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.082); color: rgb(245, 158, 11); font-weight: 600;\">GitOps</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.92 (foreground color: #f59e0b, background color: #f8f2e8, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cloud\"] > .card-hover > div:nth-child(2) > span:nth-child(1)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(59, 130, 246, 0.082); color: rgb(59, 130, 246); font-weight: 600;\">AWS</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.21 (foreground color: #3b82f6, background color: #e9f0fc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cloud\"] > .card-hover > div:nth-child(2) > span:nth-child(2)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(59, 130, 246, 0.082); color: rgb(59, 130, 246); font-weight: 600;\">Azure</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.21 (foreground color: #3b82f6, background color: #e9f0fc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cloud\"] > .card-hover > div:nth-child(2) > span:nth-child(3)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(59, 130, 246, 0.082); color: rgb(59, 130, 246); font-weight: 600;\">GCP</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.21 (foreground color: #3b82f6, background color: #e9f0fc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cloud\"] > .card-hover > div:nth-child(2) > span:nth-child(4)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(59, 130, 246, 0.082); color: rgb(59, 130, 246); font-weight: 600;\">Multi-cloud</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.21 (foreground color: #3b82f6, background color: #e9f0fc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cloud\"] > .card-hover > div:nth-child(2) > span:nth-child(5)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(59, 130, 246, 0.082); color: rgb(59, 130, 246); font-weight: 600;\">Cost Opt</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.21 (foreground color: #3b82f6, background color: #e9f0fc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/academies/ai\"] > .card-hover > div:nth-child(2) > span:nth-child(1)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(139, 92, 246, 0.082); color: rgb(139, 92, 246); font-weight: 600;\">LLMs</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.66 (foreground color: #8b5cf6, background color: #efedfc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/academies/ai\"] > .card-hover > div:nth-child(2) > span:nth-child(2)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(139, 92, 246, 0.082); color: rgb(139, 92, 246); font-weight: 600;\">RAG</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.66 (foreground color: #8b5cf6, background color: #efedfc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/academies/ai\"] > .card-hover > div:nth-child(2) > span:nth-child(3)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(139, 92, 246, 0.082); color: rgb(139, 92, 246); font-weight: 600;\">MLOps</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.66 (foreground color: #8b5cf6, background color: #efedfc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/academies/ai\"] > .card-hover > div:nth-child(2) > span:nth-child(4)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(139, 92, 246, 0.082); color: rgb(139, 92, 246); font-weight: 600;\">LangChain</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.66 (foreground color: #8b5cf6, background color: #efedfc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/academies/ai\"] > .card-hover > div:nth-child(2) > span:nth-child(5)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(139, 92, 246, 0.082); color: rgb(139, 92, 246); font-weight: 600;\">Agents</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.66 (foreground color: #8b5cf6, background color: #efedfc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"security\"] > .card-hover > div:nth-child(2) > span:nth-child(1)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(239, 68, 68, 0.082); color: rgb(239, 68, 68); font-weight: 600;\">DevSecOps</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.23 (foreground color: #ef4444, background color: #f7ebed, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"security\"] > .card-hover > div:nth-child(2) > span:nth-child(2)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(239, 68, 68, 0.082); color: rgb(239, 68, 68); font-weight: 600;\">Zero Trust</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.23 (foreground color: #ef4444, background color: #f7ebed, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"security\"] > .card-hover > div:nth-child(2) > span:nth-child(3)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(239, 68, 68, 0.082); color: rgb(239, 68, 68); font-weight: 600;\">RBAC</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.23 (foreground color: #ef4444, background color: #f7ebed, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"security\"] > .card-hover > div:nth-child(2) > span:nth-child(4)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(239, 68, 68, 0.082); color: rgb(239, 68, 68); font-weight: 600;\">Vault</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.23 (foreground color: #ef4444, background color: #f7ebed, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"security\"] > .card-hover > div:nth-child(2) > span:nth-child(5)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(239, 68, 68, 0.082); color: rgb(239, 68, 68); font-weight: 600;\">SAST</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.23 (foreground color: #ef4444, background color: #f7ebed, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(5) > .card-hover > div:nth-child(2) > span:nth-child(1)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(16, 185, 129, 0.082); color: rgb(16, 185, 129); font-weight: 600;\">IDP</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.25 (foreground color: #10b981, background color: #e5f5f2, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(5) > .card-hover > div:nth-child(2) > span:nth-child(2)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(16, 185, 129, 0.082); color: rgb(16, 185, 129); font-weight: 600;\">Backstage</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.25 (foreground color: #10b981, background color: #e5f5f2, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(5) > .card-hover > div:nth-child(2) > span:nth-child(3)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(16, 185, 129, 0.082); color: rgb(16, 185, 129); font-weight: 600;\">Golden Paths</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.25 (foreground color: #10b981, background color: #e5f5f2, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"devops\"]:nth-child(5) > .card-hover > div:nth-child(2) > span:nth-child(4)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(16, 185, 129, 0.082); color: rgb(16, 185, 129); font-weight: 600;\">SRE</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.25 (foreground color: #10b981, background color: #e5f5f2, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"learn\"] > .card-hover > div:nth-child(2) > span:nth-child(1)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(236, 72, 153, 0.082); color: rgb(236, 72, 153); font-weight: 600;\">JEE</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.04 (foreground color: #ec4899, background color: #f7ebf4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"learn\"] > .card-hover > div:nth-child(2) > span:nth-child(2)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(236, 72, 153, 0.082); color: rgb(236, 72, 153); font-weight: 600;\">NEET</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.04 (foreground color: #ec4899, background color: #f7ebf4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"learn\"] > .card-hover > div:nth-child(2) > span:nth-child(3)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(236, 72, 153, 0.082); color: rgb(236, 72, 153); font-weight: 600;\">GATE</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.04 (foreground color: #ec4899, background color: #f7ebf4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"learn\"] > .card-hover > div:nth-child(2) > span:nth-child(4)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(236, 72, 153, 0.082); color: rgb(236, 72, 153); font-weight: 600;\">Banking</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.04 (foreground color: #ec4899, background color: #f7ebf4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"learn\"] > .card-hover > div:nth-child(2) > span:nth-child(5)",
+              "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(236, 72, 153, 0.082); color: rgb(236, 72, 153); font-weight: 600;\">UPSC</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.04 (foreground color: #ec4899, background color: #f7ebf4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div:nth-child(1) > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">Your Path</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(8) > div > div:nth-child(1) > div > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 10px;\">Tech Academies</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".academy-list-item:nth-child(1) > span:nth-child(2)",
+              "html": "<span style=\"font-size: 14px; font-weight: 600; color: rgb(59, 130, 246);\">DevOps &amp; Platform Engineering</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.27 (foreground color: #3b82f6, background color: #ecf2fc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".academy-preview > div > div > div > div",
+              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">Infrastructure · CI/CD · Containers · IaC</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".academy-preview > div > span",
+              "html": "<span style=\"background: rgba(59, 130, 246, 0.125); color: rgb(59, 130, 246); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap;\">8 Domains</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.93 (foreground color: #3b82f6, background color: #dae7f9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(9) > div > div:nth-child(1) > div > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 10px;\">Certification Prep</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"aws-ccp\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #f2f1ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"aws-saa\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #f2f1ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"aws-sap\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #f2f1ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/certifications/az-900\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.12 (foreground color: #64748b, background color: #e7f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/certifications/az-104\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.12 (foreground color: #64748b, background color: #e7f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/certifications/az-305\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.12 (foreground color: #64748b, background color: #e7f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"kcna\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.14 (foreground color: #64748b, background color: #e9f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cka\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.14 (foreground color: #64748b, background color: #e9f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"ckad\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.14 (foreground color: #64748b, background color: #e9f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cks\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.14 (foreground color: #64748b, background color: #e9f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(11) > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.11 (foreground color: #64748b, background color: #eceef7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"rhcsa\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #64748b, background color: #f1ebef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"rhce\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.04 (foreground color: #64748b, background color: #f1ebef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"aws-dop\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #f2f1ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href=\"/certifications/az-400\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.12 (foreground color: #64748b, background color: #e7f0f8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(16) > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #64748b, background color: #f1eef2, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"ceh\"] > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.13 (foreground color: #64748b, background color: #f1eef2, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(18) > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #64748b, background color: #eaf1f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(19) > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #64748b, background color: #eaf1f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "main > div > div > a[href$=\"synfracore\"][rel=\"noopener noreferrer\"][target=\"_blank\"]",
+              "html": "<a href=\"https://t.me/synfrac...\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display: inline-flex...\">",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.89 (foreground color: #ffffff, background color: #0088cc, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(13) > div > .label",
+              "html": "<div class=\"label\" style=\"margin-bottom: 16px;\">Stay Updated</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(4) > p:nth-child(3)",
+              "html": "<p style=\"color: var(--text-4); font-size: 16px; max-width: 420px; margin: 0px auto 28px; line-height: 1.7;\">Every Sunday. Tutorials, interview Q&amp;A, a practical tip, and what changed in DevOps, Cl",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(5)",
+              "html": "<p style=\"color: var(--text-4); font-size: 12px; margin-top: 14px;\">No spam. Unsubscribe any time. Sent every Sunday.</p>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "path": "/learn/railway",
+      "status": 200,
+      "counts": {
+        "critical": 0,
+        "serious": 15,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": "main > div > nav",
+              "html": "<nav style=\"font-size: 12px; color: var(--text-4); margin-bottom: 24px;\"><a href=\"/\" style=\"color: var(--text-4); text-decoration: none;\">Home</a>  / <a href=\"/learn\" style=\"color: var(--text-4); text",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a[href=\"/\"]",
+              "html": "<a href=\"/\" style=\"color: var(--text-4); text-decoration: none;\">Home</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"learn\"]",
+              "html": "<a href=\"/learn\" style=\"color: var(--text-4); text-decoration: none;\">Learn</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "main > div > div:nth-child(2) > div:nth-child(1) > div > span",
+              "html": "<span style=\"background: rgba(14, 165, 233, 0.125); color: rgb(14, 165, 233); font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px;\">RRB NTPC · Group D</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #0ea5e9, background color: #dbeffa, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(3) > div > a[rel=\"noopener noreferrer\"][target=\"_blank\"]",
+              "html": "<a href=\"https://rrb.indianrailways.gov.in\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: rgb(59, 130, 246); text-decoration: underline;\">rrb.indianrailways.gov.in</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.67 (foreground color: #3b82f6, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span:nth-child(1) > span",
+              "html": "<span style=\"color: rgb(14, 165, 233); font-weight: 700;\">1.</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.77 (foreground color: #0ea5e9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span:nth-child(2) > span",
+              "html": "<span style=\"color: rgb(14, 165, 233); font-weight: 700;\">2.</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.77 (foreground color: #0ea5e9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span:nth-child(3) > span",
+              "html": "<span style=\"color: rgb(14, 165, 233); font-weight: 700;\">3.</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.77 (foreground color: #0ea5e9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span:nth-child(4) > span",
+              "html": "<span style=\"color: rgb(14, 165, 233); font-weight: 700;\">4.</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.77 (foreground color: #0ea5e9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span:nth-child(5) > span",
+              "html": "<span style=\"color: rgb(14, 165, 233); font-weight: 700;\">5.</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.77 (foreground color: #0ea5e9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"exam-guide\"] > .card-hover > p",
+              "html": "<p style=\"color: var(--text-4); font-size: 13px; margin: 0px 0px 10px; line-height: 1.5;\">RRB NTPC and Group D exam pattern, stages, and the negative-marking strategy every RRB candidate needs</p>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"exam-guide\"] > .card-hover > div:nth-child(3)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">3 chapters</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"general-science\"] > .card-hover > p",
+              "html": "<p style=\"color: var(--text-4); font-size: 13px; margin: 0px 0px 10px; line-height: 1.5;\">Class 10-level Physics, Chemistry and Biology for RRB Group D's unique General Science section</p>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.34 (foreground color: #94a3b8, background color: #f1f5f9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"general-science\"] > .card-hover > div:nth-child(3)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">3 chapters</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(4) > div > p",
+              "html": "<p style=\"color: var(--text-4); font-size: 14px; margin: 0px auto 28px; max-width: 400px;\">Pre-written content coming soon. Generate AI content instantly.</p>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "path": "/academies/data/statistics/overview",
+      "status": 200,
+      "counts": {
+        "critical": 0,
+        "serious": 33,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": "aside > nav > a:nth-child(2)",
+              "html": "<a href=\"/academies/data/statistics/prerequisites\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13p",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(2) > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "aside > nav > a:nth-child(3)",
+              "html": "<a href=\"/academies/data/statistics/installation\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13px",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(3) > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "aside > nav > a:nth-child(8)",
+              "html": "<a href=\"/academies/data/statistics/labs\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13px; font-w",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(8) > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a:nth-child(11)",
+              "html": "<a href=\"/academies/data/statistics/troubleshooting\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 1",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(11) > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a:nth-child(12)",
+              "html": "<a href=\"/academies/data/statistics/certification\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13p",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(12) > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a:nth-child(14)",
+              "html": "<a href=\"/academies/data/statistics/notes\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13px; font-",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(14) > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a[href$=\"pyq\"]",
+              "html": "<a href=\"/academies/data/statistics/pyq\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13px; font-we",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"pyq\"] > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a:nth-child(16)",
+              "html": "<a href=\"/academies/data/statistics/real-world-scenarios\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-si",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(16) > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a[href$=\"faq\"]",
+              "html": "<a href=\"/academies/data/statistics/faq\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13px; font-we",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.32 (foreground color: #9fa7b1, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"faq\"] > span:nth-child(2)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.36 (foreground color: #9fa7b1, background color: #fbfcfd, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a[href=\"/\"]",
+              "html": "<a href=\"/\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Home</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a[href$=\"academies\"]",
+              "html": "<a href=\"/academies\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Academies</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a[href$=\"data\"]",
+              "html": "<a href=\"/academies/data\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Data Analytics &amp; BI</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "nav > a[href$=\"statistics\"]",
+              "html": "<a href=\"/academies/data/statistics\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Statistics for Analysts</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "main > div:nth-child(5) > button",
+              "html": "<button style=\"padding: 5px 14px; border-radius: 7px; font-size: 12px; font-weight: 600; border: 1px solid rgb(59, 130, 246); background: transparent; color: rgb(59, 130, 246); cursor: pointer; transi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.67 (foreground color: #3b82f6, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(6) > p",
+              "html": "<p style=\"color: var(--text-4); font-size: 14px; margin: 0px auto 28px; max-width: 400px;\">Pre-written content coming soon. Generate AI content instantly.</p>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card-hover > div > div > div:nth-child(2)",
+              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Core concepts and commands — hands-on from the start</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.4 (foreground color: #64748b, background color: #f4f6fc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(1) > .card-hover > div:nth-child(1) > span:nth-child(2)",
+              "html": "<span style=\"font-weight: 600; font-size: 13px; color: var(--text-1);\">Prerequisites</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.29 (foreground color: #848993, background color: #f5f8fb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(1) > .card-hover > div:nth-child(1) > span:nth-child(3)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.54 (foreground color: #c6cfda, background color: #fcfdfe, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(1) > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">What to know or set up before starting</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.89 (foreground color: #aeb7c4, background color: #f5f8fb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(2) > .card-hover > div:nth-child(1) > span:nth-child(2)",
+              "html": "<span style=\"font-weight: 600; font-size: 13px; color: var(--text-1);\">Installation</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.29 (foreground color: #848993, background color: #f5f8fb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(2) > .card-hover > div:nth-child(1) > span:nth-child(3)",
+              "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.54 (foreground color: #c6cfda, background color: #fcfdfe, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(2) > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Step-by-step setup and installation guide</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.89 (foreground color: #aeb7c4, background color: #f5f8fb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a:nth-child(3) > .card-hover > div:nth-child(2)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Core concepts and commands — hands-on from the start</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(3) > a[href$=\"statistics\"]",
+              "html": "<a href=\"/academies/data/statistics\" style=\"color: var(--text-4); font-size: 13px; text-decoration: none;\">← Back to all Statistics for Analysts modules</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "path": "/emr-practice/case-01",
+      "status": 200,
+      "counts": {
+        "critical": 0,
+        "serious": 3,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": "div:nth-child(2) > div:nth-child(2) > span",
+              "html": "<span style=\"color: var(--text-4);\">(78F)</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.56 (foreground color: #94a3b8, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+              "html": "<div style=\"font-size: 11px; color: var(--text-4); border-bottom: 1px dashed var(--border); padding-bottom: 8px; margin-bottom: 12px;\">SynfraCore Practice EMR — fictional record — Referral / Intake</d",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(1) > div:nth-child(2) > div:nth-child(3)",
+              "html": "<div style=\"font-size: 10px; color: var(--text-4); text-align: right; margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 6px;\">Page 1 of 1</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "path": "/daily",
+      "status": 200,
+      "counts": {
+        "critical": 0,
+        "serious": 4,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": "main > div > div:nth-child(1) > p",
+              "html": "<p style=\"color: var(--text-4); font-size: 15px;\">5 questions a day. No login, nothing to install — just open this page and answer.</p>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[role=\"group\"] > button[type=\"button\"]:nth-child(1)",
+              "html": "<button type=\"button\" style=\"padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; border: 1px solid rgb(59, 130, 246); background: rgba(59, 130, 246, 0.1); color: rgb(59, 130, 24",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 3.14 (foreground color: #3b82f6, background color: #e5eefb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "main > div > div:nth-child(3) > div:nth-child(1) > span",
+              "html": "<span style=\"color: var(--text-4); font-weight: 400; margin-left: 8px;\">(best: 0)</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(5) > div > div:nth-child(1)",
+              "html": "<div style=\"font-size: 12px; color: var(--text-4); margin-bottom: 10px;\">Question 1 of 5</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "path": "/question-bank",
+      "status": 200,
+      "counts": {
+        "critical": 0,
+        "serious": 104,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": "section:nth-child(1) > div > div > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(1) > div > div > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(1) > div > div > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(1) > div > div > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(1) > div > div > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(1) > div > div > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(7) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(8) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(9) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(2) > div > div > div > a:nth-child(10) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"neet-practice-1\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"neet-practice-2\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"neet-practice-3\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"neet-practice-4\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"neet-practice-5\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(2) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(2) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(2) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(2) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(2) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(3) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(3) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(4) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(3) > div > div:nth-child(4) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(1) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(1) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(1) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(1) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(1) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(1) > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(2) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(2) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(2) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(2) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(2) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(2) > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(3) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(3) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(3) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(3) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(3) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(3) > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(4) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(4) > div > div:nth-child(4) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(4) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(4) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(4) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(4) > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(7) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(8) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(9) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(5) > div > div:nth-child(1) > div > a:nth-child(10) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cpt-practice-1\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cpt-practice-2\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cpt-practice-3\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cpt-practice-4\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"cpt-practice-5\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"ccs-practice-1\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"ccs-practice-2\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"ccs-practice-3\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"ccs-practice-4\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"ccs-practice-5\"] > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(6) > div > div:nth-child(1) > div > a > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(6) > div > div:nth-child(2) > div > a > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(6) > div > div:nth-child(3) > div > a > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(6) > div > div:nth-child(4) > div > a > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(5) > div > a > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(6) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(6) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(6) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(7) > div > a > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(8) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(8) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(8) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(8) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(8) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(9) > div > a > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(10) > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(10) > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(10) > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(10) > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(10) > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(1) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(2) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(3) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(4) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(5) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(6) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(7) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(8) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(9) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "section:nth-child(7) > div > div > div > a:nth-child(10) > .card-hover > div:nth-child(1) > span",
+              "html": "<span style=\"display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: rgba(245, 158, 11, 0.12); color: rgb(245, 158, 11); whi",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.8 (foreground color: #f59e0b, background color: #f1ebdc, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "path": "/hi/learn/teaching/child-development-pedagogy/learning-theories",
+      "status": 200,
+      "counts": {
+        "critical": 0,
+        "serious": 6,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": "a[href$=\"learn\"]",
+              "html": "<a href=\"/learn\" style=\"color: var(--text-4); text-decoration: none;\">Learn</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"teaching\"]",
+              "html": "<a href=\"/learn/teaching\" style=\"color: var(--text-4); text-decoration: none;\">Teaching</a>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(6) > div:nth-child(1) > span",
+              "html": "<span style=\"background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: rgb(52, 211, 153); padding: 3px 12px; border-radius: 100px; font-size: 12px; font-weight: 700; lette",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.68 (foreground color: #34d399, background color: #e1f4f0, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(6) > div:nth-child(1) > button",
+              "html": "<button style=\"margin-left: auto; display: flex; align-items: center; gap: 6px; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.15); color: rgb(167, 139, 250); padding: 5p",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.35 (foreground color: #a78bfa, background color: #efedfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div:nth-child(6) > div:nth-child(3) > div > span",
+              "html": "<span style=\"font-size: 13px; color: var(--text-4); font-weight: 600;\">Share:</span>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.45 (foreground color: #94a3b8, background color: #f8fafc, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "a[href$=\"synfracore\"][rel=\"noopener noreferrer\"][target=\"_blank\"] > div:nth-child(2) > div:nth-child(2)",
+              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">Exam tips, study groups, PYQ discussions — join learners preparing together</div>",
+              "summary": "Fix any of the following: Element has insufficient color contrast of 4.22 (foreground color: #64748b, background color: #e9f3f9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "error": null
+    }
+  ]
+}

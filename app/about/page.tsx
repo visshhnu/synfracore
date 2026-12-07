@@ -95,6 +95,23 @@ const letterSections = [
   },
 ];
 
+// CC-TASK-T1 Part 3 — "How content is made and checked". Every guard named
+// here is a real npm script wired into `predeploy` (see package.json); the
+// script name is kept next to each line so this list can be re-checked. If
+// a guard is removed or renamed, fix this list in the same commit.
+const contentChecks = [
+  // check:icd10-sitewide — scripts/check-icd10-codes-sitewide.mjs
+  { title: "Medical codes", desc: "Every ICD-10-CM code in our healthcare lessons is checked against the official FY 2027 code list. A code that does not exist stops the build." },
+  // test:stats-ml, test:exam-math — scripts/test-stats-ml.mjs, scripts/test-exam-math.mjs
+  { title: "Worked numbers", desc: "Every worked example in the statistics, machine learning and exam-maths lessons is recomputed from its data. If the page and the maths disagree, the build stops." },
+  // check:exam-dates — scripts/check-exam-dates.mjs
+  { title: "Exam dates", desc: "Every exam date must name its official source and the day we last checked it. A date not re-checked for 90 days raises a warning. After 180 days it stops the build." },
+  // check:facts — scripts/check-facts-unchanged.mjs
+  { title: "Facts stay the same", desc: "When we rewrite a lesson in simpler words, a check confirms that no number, code or link changed by accident." },
+  // check:hindi — scripts/check-hindi-pages.mjs
+  { title: "Hindi pages", desc: "Every number on a Hindi page must match the English page." },
+];
+
 export default function AboutPage() {
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "56px 24px" }}>
@@ -227,6 +244,41 @@ export default function AboutPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* How content is made and checked — T1 Part 3 */}
+        <div id="how-content-is-checked" style={{ marginBottom: "64px" }}>
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "24px", marginBottom: "16px" }}>How content is made and checked</h2>
+          <div style={{ maxWidth: "760px" }}>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
+              We want you to know exactly how far you can trust a page here.
+            </p>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
+              <strong>How it is written.</strong> Content on SynfraCore is written with AI assistance and checked against official sources, such as exam notifications, the official medical code lists and vendor documentation. One person runs this site. Not every page has been read by a subject expert.
+            </p>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 8px" }}>
+              <strong>What is checked automatically.</strong> Before the site is updated, automated checks run. If one fails, the update is blocked. Some of them:
+            </p>
+            <ul style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px", paddingLeft: "22px" }}>
+              {contentChecks.map(c => (
+                <li key={c.title}><strong>{c.title}:</strong> {c.desc}</li>
+              ))}
+            </ul>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
+              These checks catch wrong numbers, invalid codes and stale dates. They cannot tell whether an explanation is the best one, or whether a rule was understood correctly. Only a person who knows the subject can do that.
+            </p>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
+              <strong>What is not expert-reviewed yet.</strong> Our main healthcare pages (home health coding and the Practice EMR) and our Hindi pages are awaiting expert review. No certified medical coder and no Hindi-medium teacher has signed them off yet. We show this openly: each of those pages has a line at the top with its sources, the date it was last checked, and &ldquo;Expert review: pending&rdquo;. When a real expert reviews a page, their name and credential will appear there.
+            </p>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
+              Content may contain mistakes. Always confirm exam dates, codes and rules with the official source.
+            </p>
+            <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: 0 }}>
+              Found something wrong?{" "}
+              <Link href="/contact" style={{ color: "var(--accent)", textDecoration: "underline", fontWeight: 600 }}>Report a mistake</Link>
+              .
+            </p>
           </div>
         </div>
 

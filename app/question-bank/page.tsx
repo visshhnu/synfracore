@@ -85,11 +85,11 @@ export default async function QuestionBankPage({ searchParams }: Props) {
 
   return (
     <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "40px 24px" }}>
-      <nav style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "24px", display: "flex", gap: "6px" }}>
-        <Link href="/" style={{ color: "var(--text-4)", textDecoration: "none" }}>Home</Link>›
+      <nav style={{ fontSize: "12px", color: "var(--text-3)", marginBottom: "24px", display: "flex", gap: "6px" }}>
+        <Link href="/" style={{ color: "var(--text-3)", textDecoration: "none" }}>Home</Link>›
         {isFiltered ? (
           <>
-            <Link href="/question-bank" style={{ color: "var(--text-4)", textDecoration: "none" }}>Question Bank</Link>›
+            <Link href="/question-bank" style={{ color: "var(--text-3)", textDecoration: "none" }}>Question Bank</Link>›
             <span style={{ color: "var(--text-2)" }}>{filterMeta!.label}</span>
           </>
         ) : (
@@ -119,7 +119,7 @@ export default async function QuestionBankPage({ searchParams }: Props) {
       </div>
 
       {visiblePapers.length === 0 ? (
-        <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No practice papers are available yet — check back soon.</p>
+        <p style={{ color: "var(--text-3)", fontSize: "13px" }}>No practice papers are available yet — check back soon.</p>
       ) : isFiltered ? (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "16px" }}>
           {visiblePapers.map((paper) => (
@@ -137,7 +137,7 @@ export default async function QuestionBankPage({ searchParams }: Props) {
                 {subGroups.map(([examLabel, groupPapersForExam]) => (
                   <div key={examLabel}>
                     <h3 style={{ fontSize: "13px", fontWeight: 700, color: "var(--text-3)", marginBottom: "12px" }}>
-                      {examLabel} <span style={{ color: "var(--text-4)", fontWeight: 500 }}>({groupPapersForExam.length} paper{groupPapersForExam.length === 1 ? "" : "s"})</span>
+                      {examLabel} <span style={{ color: "var(--text-3)", fontWeight: 500 }}>({groupPapersForExam.length} paper{groupPapersForExam.length === 1 ? "" : "s"})</span>
                     </h3>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "16px" }}>
                       {groupPapersForExam.map((paper) => (

@@ -20,6 +20,7 @@ import SectionQuiz from "@/components/quiz/SectionQuiz";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
 import { CourseJsonLd, BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo/JsonLd";
+import TrustLine from "@/components/trust/TrustLine";
 import { parseFaqMarkdown } from "@/lib/seo/parseFaq";
 
 type Props = {
@@ -397,6 +398,9 @@ export default async function SectionPage({ params }: Props) {
           practiceExamsHref={practiceExamPaper ? practiceExamsHref : undefined}
           contentScope={tech.contentScope}
         />
+
+        {/* T1 Part 3 — renders only for paths listed in data/page-trust.json */}
+        <TrustLine path={`/academies/${aSlug}/${tSlug}/${section}`} />
 
         <h1 style={{ fontSize: "28px", fontWeight: 700, marginBottom: "8px" }}>
           {tech.name} — {sectionData?.label || section}

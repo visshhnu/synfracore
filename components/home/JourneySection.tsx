@@ -104,7 +104,7 @@ export default function JourneySection() {
             Ready to start your journey?
           </h3>
           <p style={{ color: "var(--text-4)", marginBottom: "28px", fontSize: "16px" }}>
-            Join thousands of engineers mastering modern tech skills
+            Free to read. No sign-up needed to start.
           </p>
           <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
             <Link

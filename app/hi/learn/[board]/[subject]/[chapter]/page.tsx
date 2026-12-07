@@ -6,6 +6,7 @@ import matter from "gray-matter";
 import { getBoard, getSubject, getChapter } from "@/lib/data/education";
 import { hindiPilotPages, findHindiPilotPage } from "@/lib/data/hindiPilot";
 import SectionContent from "@/components/tech/SectionContent";
+import TrustLine from "@/components/trust/TrustLine";
 
 type Props = { params: Promise<{ board: string; subject: string; chapter: string }> };
 
@@ -131,6 +132,9 @@ export default async function HindiChapterPage({ params }: Props) {
           <span>›</span>
           <span style={{ color: "var(--text-2)" }}>{pilot.hiTitle}</span>
         </nav>
+
+        {/* T1 Part 3 — trust line (English labels, lang="en" set inside) */}
+        <TrustLine path={hiPath} />
 
         {/* Read in English → (Part 3) */}
         <div style={{ marginBottom: "16px" }}>

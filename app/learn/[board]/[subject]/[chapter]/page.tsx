@@ -8,6 +8,7 @@ import SectionQuiz from "@/components/quiz/SectionQuiz";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
 import { findHindiPilotPage } from "@/lib/data/hindiPilot";
+import TrustLine from "@/components/trust/TrustLine";
 
 type Props = { params: Promise<{ board: string; subject: string; chapter: string }> };
 
@@ -133,6 +134,9 @@ export default async function ChapterPage({ params }: Props) {
           <span>›</span>
           <span style={{ color: "var(--text-2)" }}>{chapter.title}</span>
         </nav>
+
+        {/* T1 Part 3 — renders only for paths listed in data/page-trust.json */}
+        <TrustLine path={`/learn/${bSlug}/${sSlug}/${cSlug}`} />
 
         {/* Phase D4 Part 3: हिंदी में पढ़ें → — only when a .hi.md exists */}
         {hindiPilot && (

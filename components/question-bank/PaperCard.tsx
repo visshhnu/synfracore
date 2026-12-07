@@ -30,11 +30,11 @@ export default function PaperCard({ paper, status }: Props) {
 
         <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "12px" }}>
           {paper.focus_tags.slice(0, 4).map((tag) => (
-            <span key={tag} style={{ fontSize: "11px", padding: "2px 8px", borderRadius: "20px", background: "var(--bg-2)", color: "var(--text-4)" }}>{tag}</span>
+            <span key={tag} style={{ fontSize: "11px", padding: "2px 8px", borderRadius: "20px", background: "var(--bg-2)", color: "var(--text-3)" }}>{tag}</span>
           ))}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12px", color: "var(--text-4)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12px", color: "var(--text-3)" }}>
           <span>{paper.question_count} questions · {paper.difficulty}</span>
           {status?.kind === "in_progress" && <span style={{ color: "#3B82F6", fontWeight: 700 }}>Continue →</span>}
           {status?.kind === "submitted" && <span style={{ color: "#10B981", fontWeight: 700 }}>{status.score}/{status.total} →</span>}

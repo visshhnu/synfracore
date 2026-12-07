@@ -425,6 +425,11 @@ export default function Navbar() {
             it from rendering entirely on mobile, not just visually. */}
         <div className="mega-dropdown" onMouseEnter={() => { clearTimeout(dropTimer); setDropOpen(true); }} onMouseLeave={() => { dropTimer = setTimeout(() => setDropOpen(false), 200); }}
           aria-hidden={!dropOpen}
+          // T1 Part 4 (a11y): the closed dropdown is only faded out (opacity 0),
+          // so its links were still reachable by Tab while invisible and hidden
+          // from screen readers (axe: aria-hidden-focus). inert takes them out
+          // of the tab order and click targets until it opens.
+          inert={!dropOpen}
           style={{
             position: "absolute", left: 0, right: 0, top: "100%", background: "var(--bg-2)",
             borderBottom: "2px solid var(--border)", boxShadow: "0 20px 50px rgba(0,0,0,0.18)", zIndex: 300,

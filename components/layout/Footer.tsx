@@ -75,12 +75,12 @@ export default function Footer() {
               <Image src={logoSrc} alt="SynfraCore" width={378} height={300} className="footer-logo-desktop" style={{ height: "56px", width: "auto" }} />
               <Image src={logoSrc} alt="SynfraCore" width={378} height={300} className="footer-logo-mobile" style={{ height: "44px", width: "auto" }} />
             </Link>
-            <p style={{ color: "var(--text-4)", fontSize: "13px", lineHeight: 1.75, maxWidth: "260px", marginBottom: "20px" }}>
-              The world&apos;s most comprehensive tech learning ecosystem. Built for practitioners, by practitioners. Education should be free.
+            <p style={{ color: "var(--text-3)", fontSize: "13px", lineHeight: 1.75, maxWidth: "260px", marginBottom: "20px" }}>
+              Free, practical learning for tech, exams and job skills — in simple English. Built by a practitioner.
             </p>
             {/* Newsletter signup */}
             <div style={{ marginTop: "18px" }}>
-              <p style={{ fontSize: "11px", color: "var(--text-4)", fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", marginBottom: "8px" }}>Weekly Digest</p>
+              <p style={{ fontSize: "11px", color: "var(--text-3)", fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", marginBottom: "8px" }}>Weekly Digest</p>
               <NewsletterSignup variant="compact" context="footer" />
             </div>
 
@@ -123,7 +123,7 @@ export default function Footer() {
 
             {/* Contact */}
             <div style={{ marginTop: "20px" }}>
-              <a href="mailto:hello@synfracore.com" style={{ fontSize: "13px", color: "var(--text-4)", textDecoration: "none", display: "flex", alignItems: "center", gap: "6px" }}>
+              <a href="mailto:hello@synfracore.com" style={{ fontSize: "13px", color: "var(--text-3)", textDecoration: "none", display: "flex", alignItems: "center", gap: "6px" }}>
                 <Mail size={13} /> hello@synfracore.com
               </a>
             </div>
@@ -131,7 +131,7 @@ export default function Footer() {
 
           {/* Academies */}
           <div>
-            <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: "16px" }}>Academies</div>
+            <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: "16px" }}>Academies</div>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "9px" }}>
               {academyLinks.map(l => (
                 <li key={l.name}>
@@ -143,9 +143,9 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/academies" prefetch={false} style={{ color: "var(--text-4)", fontSize: "13px", fontWeight: 700, textDecoration: "none", transition: "color 0.15s" }}
+                <Link href="/academies" prefetch={false} style={{ color: "var(--text-3)", fontSize: "13px", fontWeight: 700, textDecoration: "none", transition: "color 0.15s" }}
                   onMouseEnter={e => (e.target as HTMLElement).style.color = "var(--text-1)"}
-                  onMouseLeave={e => (e.target as HTMLElement).style.color = "var(--text-4)"}>
+                  onMouseLeave={e => (e.target as HTMLElement).style.color = "var(--text-3)"}>
                   View all academies →
                 </Link>
               </li>
@@ -154,7 +154,7 @@ export default function Footer() {
 
           {/* Platform */}
           <div>
-            <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: "16px" }}>Platform</div>
+            <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: "16px" }}>Platform</div>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "9px" }}>
               {platformLinks.map(l => (
                 <li key={l.name}>
@@ -170,7 +170,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: "16px" }}>Company</div>
+            <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: "16px" }}>Company</div>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "9px" }}>
               {companyLinks.map(l => (
                 <li key={l.name}>
@@ -187,10 +187,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{ borderTop: "1px solid var(--border)", padding: "20px 0", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
-          <p style={{ color: "var(--text-4)", fontSize: "12px" }}>
+          <p style={{ color: "var(--text-3)", fontSize: "12px" }}>
             © 2026 SynfraCore. Built for the community. Education should be free.
           </p>
-          <p style={{ color: "var(--text-4)", fontSize: "11px", letterSpacing: "0.1em" }}>
+          <p style={{ color: "var(--text-3)", fontSize: "11px", letterSpacing: "0.1em" }}>
             LEARN → PRACTICE → BUILD → GET HIRED
           </p>
         </div>

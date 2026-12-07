@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { emrCases, getEmrCase } from "@/lib/data/emr";
 import { pageMetadata } from "@/lib/seo/metadata";
 import EmrCaseClient from "./EmrCaseClient";
+import TrustLine from "@/components/trust/TrustLine";
 
 type Props = { params: Promise<{ caseId: string }> };
 
@@ -25,5 +26,10 @@ export default async function EmrCasePage({ params }: Props) {
   const { caseId } = await params;
   const emrCase = getEmrCase(caseId);
   if (!emrCase) notFound();
-  return <EmrCaseClient emrCase={emrCase} />;
+  return (
+    <>
+      <TrustLine path={`/emr-practice/${caseId}`} containerMaxWidth={1300} />
+      <EmrCaseClient emrCase={emrCase} />
+    </>
+  );
 }

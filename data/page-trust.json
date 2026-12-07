@@ -1,0 +1,401 @@
+{
+  "/academies/healthcare/home-health-coding/overview": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/fundamentals": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/intermediate": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/advanced": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/labs": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/projects": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/interview": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/cheatsheets": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/certification": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/academies/healthcare/home-health-coding/roadmap": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "ICD-10-CM codes on this page are checked against the FY 2027 code list by an automated build check. OASIS and PDGM rules are not machine-checked."
+  },
+  "/emr-practice": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-01": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-02": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-03": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-04": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-05": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-06": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-07": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-08": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-09": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/emr-practice/case-10": {
+    "sources": [
+      {
+        "name": "ICD-10-CM FY 2027 code files (CDC/NCHS, the official CMS file set)",
+        "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every ICD-10-CM code in the answer keys is checked against the FY 2027 code list by an automated build check. The patients and charts are fictional."
+  },
+  "/learn/railway/exam-guide/rrb-ntpc-pattern": {
+    "sources": [
+      {
+        "name": "RRB NTPC exam pattern (SATHEE, IIT Kanpur)",
+        "url": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null
+  },
+  "/learn/railway/exam-guide/rrb-group-d-pattern": {
+    "sources": [],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "Based on the official RRB CEN 09/2025 notification. We do not have a direct link to it on file yet."
+  },
+  "/learn/railway/exam-guide/negative-marking-strategy": {
+    "sources": [
+      {
+        "name": "RRB NTPC exam pattern (SATHEE, IIT Kanpur)",
+        "url": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null
+  },
+  "/learn/teaching/exam-guide/ctet-pattern": {
+    "sources": [
+      {
+        "name": "CTET official site (ctet.nic.in)",
+        "url": "https://ctet.nic.in"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null
+  },
+  "/learn/police/exam-guide/ssc-gd-pattern": {
+    "sources": [
+      {
+        "name": "Staff Selection Commission (ssc.gov.in)",
+        "url": "https://ssc.gov.in"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null
+  },
+  "/learn/police/exam-guide/telangana-constable-pattern": {
+    "sources": [
+      {
+        "name": "Telangana police recruitment board press note (PressNote29072022.pdf)",
+        "url": "https://tgprb.in/Pdfs/PressNote29072022.pdf"
+      },
+      {
+        "name": "Telangana police recruitment board press note (PressNoteDatedon0210022.pdf)",
+        "url": "https://tgprb.in/Pdfs/PressNoteDatedon0210022.pdf"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "These sources describe the 2022 recruitment cycle. The next notification may change the figures."
+  },
+  "/learn/police/exam-guide/physical-test-preparation": {
+    "sources": [],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "General fitness advice with no single official source. Pass standards differ by post — check your own notification."
+  },
+  "/hi/learn/railway/exam-guide/rrb-ntpc-pattern": {
+    "sources": [
+      {
+        "name": "RRB NTPC exam pattern (SATHEE, IIT Kanpur)",
+        "url": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page."
+  },
+  "/hi/learn/railway/exam-guide/rrb-group-d-pattern": {
+    "sources": [],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page. Based on the official RRB CEN 09/2025 notification; no direct link on file yet."
+  },
+  "/hi/learn/railway/exam-guide/negative-marking-strategy": {
+    "sources": [
+      {
+        "name": "RRB NTPC exam pattern (SATHEE, IIT Kanpur)",
+        "url": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page."
+  },
+  "/hi/learn/teaching/exam-guide/ctet-pattern": {
+    "sources": [
+      {
+        "name": "CTET official site (ctet.nic.in)",
+        "url": "https://ctet.nic.in"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page."
+  },
+  "/hi/learn/teaching/child-development-pedagogy/learning-theories": {
+    "sources": [],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page. No official source is listed for this topic yet."
+  },
+  "/hi/learn/teaching/child-development-pedagogy/child-development-principles": {
+    "sources": [],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page. No official source is listed for this topic yet."
+  },
+  "/hi/learn/police/exam-guide/ssc-gd-pattern": {
+    "sources": [
+      {
+        "name": "Staff Selection Commission (ssc.gov.in)",
+        "url": "https://ssc.gov.in"
+      }
+    ],
+    "lastChecked": "2026-12-05",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page."
+  },
+  "/hi/learn/railway/general-science/physics-basics": {
+    "sources": [],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Hindi page written by hand from the English page. An automated build check confirms every number matches the English page. No official source is listed for this topic yet."
+  },
+  "/academies/data/statistics/intermediate": {
+    "sources": [
+      {
+        "name": "Microsoft Excel INTERCEPT function reference",
+        "url": "https://support.microsoft.com/en-us/office/intercept-function-2a9b74e2-9d47-4772-b663-3bca70bf63ef"
+      },
+      {
+        "name": "Microsoft Excel RSQ function reference",
+        "url": "https://support.microsoft.com/en-us/office/rsq-function-d7161715-250d-4a01-b80d-a8364f2be08f"
+      }
+    ],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every worked number on this page is recomputed from its dataset by an automated build check."
+  },
+  "/academies/data/statistics/advanced": {
+    "sources": [],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every worked number on this page is recomputed from its dataset by an automated build check. No outside source is listed."
+  },
+  "/academies/ai/machine-learning/intermediate": {
+    "sources": [],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every worked number on this page is recomputed from its dataset by an automated build check. No outside source is listed."
+  },
+  "/academies/ai/machine-learning/advanced": {
+    "sources": [],
+    "lastChecked": "2026-12-07",
+    "reviewer": null,
+    "note": "Every worked number on this page is recomputed from its dataset by an automated build check. No outside source is listed."
+  }
+}
