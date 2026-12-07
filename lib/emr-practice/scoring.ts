@@ -1,4 +1,5 @@
 import type { EmrCase } from "@/lib/data/emr/types";
+import { normalizeIcdCode } from "./normalizeIcdCode";
 
 export type CodeRow = {
   slot: "primary" | "secondary";
@@ -22,11 +23,14 @@ export type ScoreResult = {
   primaryCorrect: boolean;
 };
 
-function codeMatchesAnswer(code: string, answerCode: string, acceptAlso?: Record<string, string[]>): boolean {
-  if (!code) return false;
-  if (code === answerCode) return true;
+// Exported so scripts/test-emr-input.mjs can exercise the exact comparison
+// scoring uses, not just normalizeIcdCode in isolation.
+export function codeMatchesAnswer(code: string, answerCode: string, acceptAlso?: Record<string, string[]>): boolean {
+  if (!code.trim()) return false;
+  const normalized = normalizeIcdCode(code);
+  if (normalized === answerCode) return true;
   const alts = acceptAlso?.[answerCode];
-  return !!alts?.includes(code);
+  return !!alts?.includes(normalized);
 }
 
 export function scoreCase(emrCase: EmrCase, rows: CodeRow[]): ScoreResult {
@@ -49,7 +53,7 @@ export function scoreCase(emrCase: EmrCase, rows: CodeRow[]): ScoreResult {
     } else {
       // Correct code, but filed as a secondary answer instead of primary -> wrong position.
       const asSecondary = secondary.find((s) => codeMatchesAnswer(primaryRow.code, s.code, acceptAlso));
-      const mistake = emrCase.commonMistakes.find((m) => m.wrongCode === primaryRow.code);
+      const mistake = emrCase.commonMistakes.find((m) => m.wrongCode === normalizeIcdCode(primaryRow.code));
       rowResults.push({
         row: primaryRow,
         status: asSecondary ? "wrong-position" : "wrong",
@@ -73,7 +77,7 @@ export function scoreCase(emrCase: EmrCase, rows: CodeRow[]): ScoreResult {
       rowResults.push({ row, status: "wrong-position", matchedAnswer: primary });
       continue;
     }
-    const mistake = emrCase.commonMistakes.find((m) => m.wrongCode === row.code);
+    const mistake = emrCase.commonMistakes.find((m) => m.wrongCode === normalizeIcdCode(row.code));
     rowResults.push({ row, status: "wrong", matchedMistake: mistake });
   }
 

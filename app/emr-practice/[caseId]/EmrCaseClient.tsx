@@ -5,6 +5,7 @@ import type { EmrCase } from "@/lib/data/emr/types";
 import { scoreCase, type CodeRow, type ScoreResult } from "@/lib/emr-practice/scoring";
 import { loadCaseState, saveCaseState } from "@/lib/emr-practice/storage";
 import { useCodeLookup } from "@/lib/emr-practice/useCodeLookup";
+import { normalizeIcdCode, leadingDigitCorrection, looksLikeMultipleCodes } from "@/lib/emr-practice/normalizeIcdCode";
 import AbbreviatedText from "@/components/emr-practice/AbbreviatedText";
 
 type DocKey = "referral" | "faceToFace" | "dischargeSummary" | "historyAndPhysical" | "medicationList" | "planOfCareOrders" | "socVisitNote";
@@ -355,13 +356,32 @@ function CodeRowEditor({ row, label, onChange, codeLookup }: {
   codeLookup: Record<string, string> | null;
 }) {
   const id = `code-${label.replace(/\s+/g, "-").toLowerCase()}`;
-  const description = row.code ? codeLookup?.[row.code] : undefined;
+  const trimmed = row.code.trim();
+  // The box always shows exactly what the learner typed (no forced
+  // uppercasing here) — normalization only happens for the lookup/scoring
+  // below, via normalizeIcdCode.
+  const isMultiple = trimmed !== "" && looksLikeMultipleCodes(trimmed);
+  const normalized = trimmed !== "" ? normalizeIcdCode(trimmed) : "";
+  const description = trimmed !== "" && !isMultiple ? codeLookup?.[normalized] : undefined;
+  const digitFix = trimmed !== "" && !isMultiple ? leadingDigitCorrection(trimmed) : null;
+
+  let statusMessage: string;
+  if (trimmed === "") {
+    statusMessage = "Type a code to look up its official description.";
+  } else if (isMultiple) {
+    statusMessage = "One code per row — use \"+ Add other pertinent diagnosis\" for the next code.";
+  } else if (description) {
+    statusMessage = description;
+  } else {
+    statusMessage = "Not a code used in this chart. Check the letter/number and the dot.";
+  }
+
   return (
     <div style={{ marginBottom: "12px", padding: "10px", border: "1px solid var(--border)", borderRadius: "8px", background: "var(--bg-2)" }}>
       <label htmlFor={id} style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>{label}</label>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
         <input id={id} type="text" value={row.code} placeholder="ICD-10-CM code"
-          onChange={(e) => onChange({ code: e.target.value.toUpperCase() })}
+          onChange={(e) => onChange({ code: e.target.value })}
           onKeyDown={(e) => { if (e.key === "Enter") e.preventDefault(); }}
           style={{ width: "140px", padding: "7px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-1)", fontSize: "13px" }} />
         <select aria-label={`${label} onset or exacerbation`} value={row.onsetOrExacerbation} onChange={(e) => onChange({ onsetOrExacerbation: e.target.value as CodeRow["onsetOrExacerbation"] })}
@@ -374,8 +394,13 @@ function CodeRowEditor({ row, label, onChange, codeLookup }: {
           style={{ padding: "7px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-1)", fontSize: "13px" }} />
       </div>
       <div style={{ fontSize: "12px", color: "var(--text-4)", marginTop: "6px", minHeight: "16px" }}>
-        {row.code ? (description ?? "Not found in this chart's code list.") : "Type a code to look up its official description."}
+        {statusMessage}
       </div>
+      {digitFix && (
+        <div style={{ fontSize: "12px", color: "#D97706", marginTop: "2px" }}>
+          Read as {normalized} — ICD-10-CM codes start with a letter ({digitFix}), not the number {digitFix === "I" ? "1" : "0"}.
+        </div>
+      )}
       <input aria-label={`${label} coding note`} type="text" placeholder="Coding note (optional)" value={row.codingNote}
         onChange={(e) => onChange({ codingNote: e.target.value })}
         style={{ width: "100%", marginTop: "6px", padding: "6px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-1)", fontSize: "12px", boxSizing: "border-box" }} />
