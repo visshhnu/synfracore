@@ -8,7 +8,7 @@
 - **Styling:** Tailwind CSS v4 + custom dark design system
 - **AI:** Cloudflare Workers AI — native `env.AI` binding, `llama-3.1-8b-instruct-fp8-fast` (replaced the Anthropic Claude API 2026-09-11 — free on the Workers Free plan, no per-token cost); gated behind `AI_ASSISTANT_ENABLED`, currently **live in production** (see `.env.example`)
 - **Fonts:** Inter · Plus Jakarta Sans · JetBrains Mono
-- **Deploy:** Cloudflare Worker via `@opennextjs/cloudflare` (D1) + `wrangler` — **not Vercel**, not `@cloudflare/next-on-pages`/Pages (migrated off Pages 2026-07-19, see `docs/audit/07-roadmap-final.md` Part 4l)
+- **Deploy:** Cloudflare Worker via `@opennextjs/cloudflare` + `wrangler` — **not Vercel**, not `@cloudflare/next-on-pages`/Pages (migrated off Pages 2026-07-19, see `docs/audit/07-roadmap-final.md` Part 4l). No D1 binding is configured — see `docs/OPERATIONAL-GUIDE.md` §1 for the real bindings and what that means for caching.
 
 ## 22 Academies · 260 Technologies · 17 Certifications
 
@@ -21,7 +21,7 @@ npm run deploy
 # = npm run pages:build (opennextjs-cloudflare build) && wrangler deploy
 ```
 
-Requires `wrangler` to be authenticated (`npx wrangler login`) and the Cloudflare Worker (`synfracore`) already created, with all required environment variables/secrets set in the Cloudflare dashboard (or via `wrangler secret put <NAME>`) — see `.env.example` for the full list. Public (`NEXT_PUBLIC_*`) values are baked into the client bundle from `.env.local` at build time (see `CLAUDE.md`'s deploy checklist — this is NOT read from `wrangler.jsonc`/the dashboard); secrets (`CLERK_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, etc.) must never go in `wrangler.jsonc` — add them as Cloudflare secrets instead. See `CLAUDE.md`'s "Deploying to production" section for the full mandatory pre/post-deploy checklist before running this — this snippet alone is not the safe procedure.
+Requires `wrangler` to be authenticated (`npx wrangler login`) and the Cloudflare Worker (`synfracore`) already created, with all required environment variables/secrets set in the Cloudflare dashboard (or via `wrangler secret put <NAME>`) — see `.env.example` for the full list. Public (`NEXT_PUBLIC_*`) values are baked into the client bundle from `.env.local` at build time (see `CLAUDE.md`'s deploy checklist — this is NOT read from `wrangler.jsonc`/the dashboard); secrets (`CLERK_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, etc.) must never go in `wrangler.jsonc` — add them as Cloudflare secrets instead. `npm run deploy` is a direct, one-shot `wrangler deploy` — fine for a quick local/manual deploy, but **production deploys actually use a staged version-upload-then-promote workflow** (`wrangler versions upload`, verify on its own preview URL, then `wrangler versions deploy` to go live) so a bad build never reaches production directly. See `docs/OPERATIONAL-GUIDE.md`'s §2 "Deploy Process" for that full current procedure and the mandatory pre/post-deploy checklist — this snippet alone is not the safe procedure.
 
 ## Local Development
 

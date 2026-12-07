@@ -28,7 +28,7 @@ describe a stack that hasn't been true since mid-2026:
 |---|---|---|
 | Frontend | Next.js (App Router) | TypeScript throughout |
 | Hosting/Deploy | **Cloudflare Workers**, via `@opennextjs/cloudflare` | **Not** `@cloudflare/next-on-pages`, **not** a Cloudflare Pages project. Migrated 2026-07-19 — see `docs/audit/07-roadmap-final.md` Part 4l for the full cutover record. |
-| Database-adjacent edge storage | D1 | Used by the OpenNext adapter, not the primary app database |
+| Edge bindings (`wrangler.jsonc`) | `BLOG_KV` (KV), `AI` (Workers AI), `ASSETS`, a Cron Trigger | **No D1 binding exists.** Several older docs say the OpenNext adapter uses D1 — verified against `wrangler.jsonc` directly, 2026-12-07: it doesn't. There is also **no OpenNext incremental cache configured at all** (no R2/KV/D1 override) — Next's `fetch`-cache/ISR `revalidate` has no persistent backing store in production today. See `reports/question-bank-static-plan.md` §3b for the finding and what it would take to add one. |
 | Primary database | **Supabase (Postgres only)** | Supabase's own Auth is **not** used — see below |
 | Auth | **Clerk** | Issues the session JWT; Supabase trusts it via native Third-Party Auth (not the deprecated JWT-template method) |
 | Payments | Razorpay (India) + Stripe (global) | Not yet integrated |
@@ -40,6 +40,58 @@ dashboard). The `users.id` column is Clerk's user ID as **TEXT**, not a
 Postgres UUID. Every RLS policy checks `auth.jwt()->>'sub'` — never
 `auth.uid()`, which only works with Supabase's own native auth.
 
+**The request gate is `proxy.ts`** (renamed from `middleware.ts` in
+Cleanup 1, Next.js 16 — any doc still saying `middleware.ts` is stale).
+It runs Clerk's middleware on every request except paths matched by its
+own `PUBLIC_STATIC_PREFIXES` list, which it checks first and routes
+straight through a no-op `fallbackMiddleware` instead:
+`/academies`, `/blog`, `/roadmaps`, `/learn`, `/careers`, `/career`,
+`/certifications`, `/about`, `/privacy`, `/terms`, `/contact`,
+`/community`, `/interview`, `/labs`, `/projects`, `/pyqs`,
+`/troubleshooting`, `/search`, `/ai-assistant`, `/resume-builder`,
+`/practice`, `/emr-practice`, `/daily`, `/hi` (plus `/` itself). These are
+the fully-static, never-`auth()`/`headers()`/`cookies()`-server-side pages
+— see `CLAUDE.md`'s "Middleware invariant" section for the rule on adding
+a new one. **`/question-bank` is deliberately NOT in this list** — its
+catalog page (`app/question-bank/page.tsx`) calls Clerk's `auth()` (not
+`currentUser()` — a cheap, no-Backend-API-call read of the already-present
+session token) to show "Continue" vs. "Start" per paper for a signed-in
+visitor, so it still needs the real middleware to run. See the
+`/question-bank` perf fix (commit `60e5058`,
+`reports/question-bank-static-plan.md`) for why `auth()` and not
+`currentUser()` specifically.
+
+**Supabase API keys**: the public key the app ships with
+(`NEXT_PUBLIC_SUPABASE_ANON_KEY` — confusingly named now; it's the
+*publishable* key) is already in the new `sb_publishable_…` format, not
+the legacy `anon` JWT (`eyJ…`). Supabase is deprecating the legacy
+`anon`/`service_role` JWT key format in early 2027; legacy keys keep
+working until Supabase actually disables them
+(supabase.com/docs/guides/getting-started/api-keys). **Open item**: check
+whether `SUPABASE_SERVICE_ROLE_KEY` (set only in `.env.local`/Cloudflare
+secrets, not committed) is still a legacy `eyJ…` key, and if so, plan a
+move to a new `sb_secret_…` key before legacy keys are disabled. New
+secret keys must be sent via the `apikey` header and don't work from a
+browser (they're not a JWT, so they can't be used as a client-side anon
+key either). `lib/supabase/serviceRole.ts`'s `createServiceRoleClient()`
+calls `@supabase/supabase-js`'s `createClient(url, key)` directly, which
+always sends `key` via the `apikey` header already (confirmed in the
+installed `@supabase/supabase-js@2.110.0`'s own source) — so swapping the
+`SUPABASE_SERVICE_ROLE_KEY` env var value from an `eyJ…` key to an
+`sb_secret_…` key should need **no code change** in this repo. This
+wasn't tested end-to-end against a real `sb_secret_…` key this session —
+confirm with a real key in a non-production environment before relying on
+it.
+
+**The Supabase database password is not used by the running app at
+all.** The app only ever talks to Supabase over HTTPS via
+`NEXT_PUBLIC_SUPABASE_URL` + the publishable key (client-side) or the
+service-role key (server-side) — verified: no `postgres://`/`DATABASE_URL`
+anywhere in app code or `.github/workflows/ci.yml`. The DB password is
+only needed for direct Postgres tooling (`pg_dump`, `psql`, the E1 backup
+job). Resetting it in Supabase Dashboard → Database → Settings does not
+affect the live site.
+
 **If you find a doc that describes Cloudflare Pages, `wrangler.toml`, or
 `wrangler pages deploy`**: it's stale. The real config file is
 `wrangler.jsonc`, and the real deploy command is `wrangler deploy` (see
@@ -50,7 +102,7 @@ here.
 **Content storage**: markdown files under `public/content/{academy}/
 {technology}/{section}.md`, indexed by a generated registry
 (`lib/content/index.ts`, built by `scripts/generate-content-registry.mjs`
-— see Section 3's registry-regen rule). Two parallel content systems exist
+— see Section 7's registry-regen rule). Two parallel content systems exist
 for exam-prep material: `/academies/{academy}/{technology}/{section}` (the
 main academy system) and `/learn/{board}/{subject}/{chapter}` (a
 chapter-wise system for board/competitive exams, backed by
@@ -69,83 +121,331 @@ signals are intentionally orthogonal, not duplicates of each other.
 
 ## 2. Deploy Process
 
-This is the exact mandatory checklist used throughout this engagement. It
-exists because of two real production incidents — a homepage outage from
-building on a Windows-mounted drive, and a Clerk key regression from a
-stale `.env.local`. Follow every step, every time, even when the change
-feels trivial.
+This is the real process currently in use, not the rsync-from-`/mnt/d` +
+plain `wrangler deploy` flow described in older docs/CLAUDE.md — that flow
+is superseded by the version-based staged rollout below. The underlying
+lessons it was built from are unchanged and still apply here: build from a
+native filesystem (never a Windows-mounted drive), copy `.env.local` fresh
+every time, and always read the `wrangler.jsonc` diff before deploying —
+see the two real incidents that produced those rules (homepage outage from
+a Windows-mounted-drive build; a Clerk key regression from a stale
+`.env.local`) in `docs/audit/07-roadmap-final.md`.
 
-### Pre-deploy
+### Step 1 — CC branch, review, fast-forward to `main`
 
-1. **Sync to a native filesystem path.** Never build from a Windows-mounted
-   drive (`/mnt/d/...` in WSL). Native builds are also 2-4x faster — if a
-   build is unexpectedly slow, that's a sign you're on the wrong filesystem.
-   ```bash
-   rsync -a --delete --exclude='.next' --exclude='.open-next' \
-     --exclude='node_modules' /mnt/d/synfracore/ ~/synfracore-build/
-   ```
-   Do **not** exclude `.git` — the build reads real commit history to
-   compute per-file "last updated" dates.
+Claude Code works on a branch, pushes it, the tech lead reviews it, then CC
+fast-forwards `main` with `git merge --ff-only` (never a merge commit).
+**Never run two CC sessions against the same working folder in parallel** —
+one session's branch switch or working-tree edit can stomp the other's.
 
-2. **Copy `.env.local` fresh, every single time**, even if you're sure
-   nothing changed:
-   ```bash
-   cp /mnt/d/synfracore/.env.local ~/synfracore-build/.env.local
-   grep NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ~/synfracore-build/.env.local
-   grep NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY /mnt/d/synfracore/.env.local
-   ```
-   Confirm both greps match. `NEXT_PUBLIC_*` values are baked into the
-   client bundle at build time from whatever `.env.local` the build machine
-   has — completely independent of Cloudflare's dashboard secrets, which
-   only affect server-side runtime reads.
+### Step 2 — Build, from the one build folder
 
-3. **Diff `wrangler.jsonc` before deploying if it changed**:
-   ```bash
-   cd ~/synfracore-build && git diff -- wrangler.jsonc
-   ```
-   Actually read the diff. Its `vars` block is easy to corrupt silently.
+The owner builds in WSL, always from the **same, single** build folder —
+`~/synfracore-ip7-g`, a native (non-`/mnt/d`) git clone — with the VPN
+switched off (a Cloudflare connect timeout during the build is the usual
+symptom of VPN interference; see the failure list below):
 
-4. **Clear caches and build**:
-   ```bash
-   rm -rf .next .open-next .vercel
-   npm run pages:build
-   ```
-   This runs the content-registry generator, labs-existence check,
-   content-dates generator, and `opennextjs-cloudflare build` in sequence.
+```bash
+git fetch origin && git checkout main && git reset --hard origin/main && git log --oneline -1
+rm -rf .next .open-next
+npm ci
+npm run predeploy
+npm run pages:build
+npx opennextjs-cloudflare populateCache local
+npx wrangler versions upload
+```
 
-### Deploy
+`npm run predeploy` is the full build-guards gate — see Section 3 for every
+check it runs. `npm run pages:build` regenerates the content registry,
+content dates, EMR codes, and the daily-question pool, then runs
+`opennextjs-cloudflare build`. `wrangler versions upload` uploads a new,
+**not-yet-live** Worker version and prints a preview URL and a version ID —
+nothing a visitor to synfracore.com sees changes at this point.
 
-5. ```bash
-   npx wrangler deploy
-   ```
-   Confirm the asset-upload list in the output matches what you expect to
-   have changed — an unexpected file in that list is worth investigating
-   before trusting the deploy.
+Because this build folder is reused (not re-cloned each time), there is no
+separate "copy `.env.local` fresh" rsync step — `~/synfracore-ip7-g/.env.local`
+is the one real copy, and `NEXT_PUBLIC_*` values are still baked into the
+client bundle from whatever is in it at build time, independent of
+Cloudflare's dashboard secrets (which only affect server-side runtime
+reads). If `.env.local` there is ever edited, treat it with the same care
+the old rsync-copy step was written to enforce.
 
-### Post-deploy verification — not optional, not partial
+If `wrangler.jsonc` changed, diff it before continuing — its `vars` block
+is easy to corrupt silently:
 
-A deploy is not done until **all** of these pass, not just the specific
-feature you changed (a real incident happened once specifically because
-only the changed feature was checked):
+```bash
+git diff -- wrangler.jsonc
+```
 
-- [ ] Homepage (`/`) returns 200 with real content
-- [ ] At least one nested content page returns 200 with real content
-- [ ] The question-bank Start flow works signed-in (or, for changes that
-      don't touch auth/question-bank code, a documented reason why this
-      check doesn't apply — don't just skip it silently)
-- [ ] Sign-in and sign-out both complete
-- [ ] The Academies dropdown actually expands — a real browser check via
-      Playwright (`page.getByRole("button", {name: /academies/i})`,
-      click, confirm content appears), not just an HTTP status check
+### Step 3 — Preview check, on the versioned preview URL
 
-Use a quick Playwright script for the browser-dependent checks — launch
-headless Chromium, hit the real production URL, check what a user would
-see. Delete the script afterward; these are one-off verification tools,
-not permanent test suites.
+Check the just-uploaded, not-yet-promoted version at its own preview URL —
+`https://<id>-synfracore.vishvibeofficial.workers.dev`, where `<id>` is the
+version ID `wrangler versions upload` printed. Two small curl helpers make
+this quick to repeat:
+
+```bash
+BASE="https://<id>-synfracore.vishvibeofficial.workers.dev"
+
+# chk <path> [expected_code=200] — asserts the status code and shows a
+# snippet of the body, so a 200-with-an-error-page doesn't slip through.
+chk() {
+  local path="$1" expected="${2:-200}" code
+  code=$(curl -s -o /tmp/chk_body -w "%{http_code}" "$BASE$path")
+  if [ "$code" != "$expected" ]; then
+    echo "FAIL $path — expected $expected, got $code"; return 1
+  fi
+  echo "OK   $path — $code"; head -c 200 /tmp/chk_body; echo
+}
+
+# nochk <path> — just prints the status code with no pass/fail assertion,
+# for paths where the "right" code depends on auth state (e.g. a protected
+# route redirecting signed-out) rather than always being 200.
+nochk() {
+  curl -s -o /dev/null -w "%{http_code}\n" "$BASE$1"
+}
+
+chk "/"
+chk "/academies/devops/docker/overview"
+nochk "/question-bank"
+```
+
+Two things curl can't catch, worth checking manually every time:
+
+- **The Clerk `live` publishable key doesn't load the sign-in form on a
+  `workers.dev` preview domain** (Clerk ties the key to the production
+  domain) — so sign-in/sign-out is verified on production right after
+  promoting (Step 4), not here.
+- **Client-rendered widgets don't appear in curl output** — the homepage's
+  exam-countdown cards, for example, only render after the page hydrates in
+  a real browser. Check those in a browser against the preview URL, not via
+  curl.
+
+### Step 4 — Promote
+
+```bash
+npx wrangler versions deploy <id>@100% -y
+```
+
+This makes the version live on synfracore.com. **Rollback** is the exact
+same command with the previous version's ID. Keep a short log of the last
+few live version IDs so a rollback target is always at hand — verify the
+real IDs with `npx wrangler deployments list` where possible; otherwise
+mark an entry "from deploy logs" rather than guessing:
+
+| Deploy | Version ID |
+|---|---|
+| D2 | `21c7b5a0` |
+| D3 | `4f6a9cfe` |
+| Cleanup-1 | `1d493c3e` |
+| QB-1 | `86503151` |
+| D4 | `592c9e4c` |
+
+*(table above is from deploy logs, not independently re-verified against
+`wrangler deployments list` this session — no Cloudflare auth was
+available; re-verify before trusting it for an actual rollback.)*
+
+### Step 5 — Post-deploy verification on production
+
+Sign in on synfracore.com, open `/dashboard`, and start one question-bank
+paper. This is in addition to, not instead of, the "all of these, every
+time" checklist already in `CLAUDE.md`'s "Deploying to production" section
+(homepage 200, a nested content page 200, the question-bank Start flow,
+sign-in/sign-out, the Academies dropdown actually expanding) — that
+checklist is unchanged by this process rewrite.
+
+### Common failures and fixes
+
+- **Cloudflare connect timeout during the build** — almost always the VPN;
+  turn it off and retry from the `npm run pages:build` step.
+- **A `docker:26-dind` CSS warning during the build** — harmless; it's a
+  warning, not a failure, specific to production builds (`next dev` runs
+  in webpack mode and doesn't hit it).
+- **The placeholder `P` URL mistake** — a leftover placeholder value
+  (e.g. a `P`-prefixed example URL) accidentally shipped as a real link;
+  worth a quick grep over whatever changed before trusting a deploy that
+  touched links/URLs.
 
 ---
 
-## 3. Content-Authoring Pipeline for Premium Exam Papers
+## 3. Build Guards
+
+Every script `npm run predeploy` runs, in the order it runs them (real
+script names from `package.json`, as of this writing). This is the single
+gate every branch must pass before it can be fast-forwarded to `main`.
+
+1. **`validate:roadmaps`** — a roadmap step's `techLinks` must resolve to a
+   real Technology, every step must have a matching link, and no two
+   different steps may resolve to the same URL ("collapsed steps"). Guards
+   against roadmap steps silently dead-ending at `/academies`.
+2. **`validate:content-quality`** — guards against the 2026-07-11
+   contamination incident: ~49 bulk-generated files that had carried
+   scraped chatbot-widget UI chrome and (in one case) a real person's
+   personal data, plus broken code blocks and mid-sentence cutoffs.
+3. **`validate:no-hardcoded-stats`** — guards against NF-6: marketing pages
+   once hardcoded stat literals (890+ technologies, 11 academies, etc.)
+   that drifted from the real counts; stats must compute from live data.
+4. **`validate:content-fences`** — guards against an unbalanced code-fence
+   edit (found twice during the Phase 3 visual-depth rollout, 2026-08-27)
+   silently turning the rest of a section into unfenced plain text.
+5. **`validate:interview-bank`** — structural validator for
+   `lib/data/interview-bank/*.ts`; catches a dangling lesson key or a
+   duplicated id that would otherwise fail silently at runtime.
+6. **`check:interview-overlap`** — checks every interview-bank entry's
+   question/answer/lookFor text against the whole content corpus; IP-5's
+   review found real overlap this way.
+7. **`test:jd-match`** — regression harness for `lib/interview/jdMatch.ts`
+   + `skills.ts` (JD-1), asserting real matcher behavior on fixed JDs.
+8. **`test:mis-sql`** — re-executes every SQL answer in the MIS-executive
+   interview bank (IP-6 §C) against a fresh load of the real dataset.
+9. **`test:mis-excel`** — the Excel/Sheets equivalent of `test:mis-sql`
+   (IP-6 review round 2); formulas reimplemented in JS, checked against
+   hand-derived expected values.
+10. **`test:resume-parse`** — regression tests for the Resume Builder's
+    pure parsing/export/JD-match logic (IP-7 Part F).
+11. **`check:resume-offline`** — static scan confirming the Resume Builder
+    stays AI-free and network-free, as it was built to be (IP-7 Part F).
+12. **`test:seo-overrides`** — proves `lib/data/seoOverrides.ts` changes
+    exactly the metadata it should and nothing else (Phase-B1 Part 1.3).
+13. **`test:fact-corrections`** — unit test proving correction-matching in
+    `scripts/lib/fact-corrections.mjs` is context-gated, not bare-value
+    (Phase-B1 Part 2).
+14. **`check:facts`** — PE-1 Part 2: a `:::simple` box enrichment must
+    never change a page's actual facts (numbers, codes, URLs, code-block
+    text) versus `origin/main`.
+15. **`check:icd10-sitewide`** — scans every healthcare content file (now
+    including `lib/data/quizzes.ts`, per Cleanup-1) for any ICD-10-CM-
+    looking token and fails on anything that isn't a real FY2027 code or a
+    valid prefix of one (PE-1 review round 2, item 6).
+16. **`generate:emr-codes`** — regenerates the Practice EMR's code-lookup
+    JSON before the EMR validator below runs against current data.
+17. **`validate:emr-cases`** — guards Practice EMR case data for medical
+    accuracy and the "generic, clearly fictional" rule (Phase-D2 Part 2).
+    The Excludes1 warning here is expected until the CDC's Excludes1
+    tabular data file is added — see Section 5's maintenance calendar.
+18. **`check:academy-mapping`** — guards against academy mis-grouping
+    between the content filesystem layout and the academy that actually
+    serves it on the live site (Phase-A Part 1); its "Check 4" is a
+    live-route content regression guard specifically.
+19. **`validate:practice`** — schema, answer-position balance, and
+    domain-weight coverage for every `lib/data/practice/sets/*.ts` file
+    (Phase-B2 Part 2).
+20. **`validate:quizzes`** — structural validator for the 141-question
+    `lib/data/quizzes.ts` bank, which had no checks at all before
+    Cleanup-1.
+21. **`check:python-blocks`** — every fenced ` ```python ` block in content
+    must at least parse as valid Python (Phase-C1).
+22. **`check:stale-ai-code`** — flags hard-coded, eventually-deprecated
+    chat-model ids and pre-v1 LangChain import paths in code examples
+    (Phase-C1/C2).
+23. **`check:no-verify-todo`** — `public/content/ai/**` may never contain a
+    "(needs verification)" marker or TODO; volatile facts must be rewritten
+    as reader guidance with a real citation instead (Phase-C2).
+24. **`test:stats-ml`** — recomputes every worked number in the Statistics
+    and Machine Learning content independently, via its own from-scratch
+    math implementation (Phase-C4 Part 3).
+25. **`test:exam-math`** — recomputes every worked number in the Railway/
+    Teaching/Police exam-prep content (now including the `*.hi.md` Hindi
+    twins, which the file-walk's `.endsWith(".md")` filter already
+    matches) and the exam-strategy practice set (Phase-C5 Part 4).
+26. **`check:sitemap-learn`** — guards that every real `/learn` content
+    page has a matching `app/sitemap.ts` entry — closes the exact gap
+    CC-TASK-PHASE-C5-FIX found (~309 missing `/learn` pages).
+27. **`test:marketing-math`** — the Marketing-content equivalent of
+    `test:stats-ml`/`test:exam-math` (Phase-C6 Part 3).
+28. **`generate:daily-pool`** — builds the static `/daily` question pool
+    from already-checked practice sets, ahead of the test below that reads
+    its shape (Phase-D3 Part 1).
+29. **`test:daily`** — unit tests for `lib/daily/engine.ts`'s pure daily-5
+    selection and streak logic (Phase-D3 Part 3).
+30. **`check:exam-dates`** — guards `data/exam-dates.json`: official-domain
+    sourcing only, a 90-day warn / 180-day fail staleness gate, and every
+    `links` entry resolving to a real route (Phase-D3 Part 4).
+31. **`check:roadmap-links`** — guards that every roadmap `nextSteps` href
+    and every `/career` hub card link resolves to a real route (Phase-D1).
+32. **`test:qb-status`** — proves the batched attempt-status reducer
+    (`pickAttemptStatuses()`) returns exactly what the old per-paper calls
+    would have (QB-1 Fix 2 equivalence test).
+33. **`check:hindi`** — structural guard for the 8 hand-written `/hi` Hindi
+    pilot pages: English twin exists, number/`<!-- example: id -->` tag
+    parity, sentence length, Devanagari-letter percentage, hreflang wiring
+    (Phase-D4 Part 4).
+
+**Not in `predeploy`, run separately as standalone reports**:
+`audit:readability` (readability scoring) and `report:worker-size` (warns
+at 75% of the 64 MiB budget — see Section 1) are both diagnostic reports,
+not build-failing gates.
+
+---
+
+## 4. Features and Where They Live
+
+Quick pointers into the codebase for product-level features that aren't
+covered by the architecture overview above.
+
+- **Career Tracks** — a roadmap's `nextSteps` block
+  (`lib/data/roadmapDetails.ts`) is the live career-guidance content;
+  `/careers/[role]` (`app/careers/[role]/page.tsx`) is now a permanent
+  (308) redirect to the matching `/roadmaps/<slug>` page, for the 5 roles
+  it used to serve directly.
+- **Practice EMR** — `/emr-practice`, case data in `lib/data/emr/cases/*.ts`,
+  the client-side ICD-10-CM code lookup at `public/data/emr-codes.json`
+  (generated by `generate:emr-codes`, see Section 3).
+- **Daily 5** — `/daily`, reading the build-time-generated
+  `public/data/daily-pool.json` (or the per-track
+  `daily-pool-<track>.json` files once the pool is large enough to split),
+  unlocking on an IST calendar day via `lib/daily/engine.ts`.
+- **Exam countdowns** — `data/exam-dates.json`, surfaced on `/daily` and
+  `/learn`/roadmap countdown cards; guarded by `check:exam-dates`.
+- **The Hindi pilot** — `/hi/learn/[board]/[subject]/[chapter]`, reading
+  the 8 hand-written `*.hi.md` twin files next to their English `.md`
+  source, with `alternates.languages` hreflang wiring on both the Hindi
+  page and its English twin.
+- **The marketing academy** — `slug: "marketing"` in
+  `lib/data/academies.ts` ("Digital Marketing & Growth" — SEO, Ads,
+  Analytics, Content, Email).
+- **Statistics/ML** — `public/content/data/statistics/**` and
+  `public/content/ai/machine-learning/**`, with every worked number
+  independently recomputed by `test:stats-ml` (Section 3).
+- **The `/learn` boards (railway/teaching/police)** — chapter content
+  backed by `lib/data/education.ts`; each board's overview page
+  (`app/learn/[board]/page.tsx`) renders that board's subjects/chapters
+  and, where they exist, links to that board's Hindi-pilot pages.
+- **The sitemap `/learn` loop** — `app/sitemap.ts` walks every real
+  `/learn/{board}/{subject}/{chapter}` key the content registry serves,
+  guarded against drift by `check:sitemap-learn`.
+- **The resume builder** — `/resume-builder`, fully offline (no AI call,
+  no network request) — see `lib/resume-builder/`,
+  `components/resume-builder/`, guarded by `check:resume-offline`.
+- **The premium gate** — `question_papers.is_premium`,
+  `lib/billing/access.ts`'s `hasActivePremiumAccess()` (currently a
+  sign-in-only stub, not a real payments check — see Known-Open Items),
+  enforced server-side in `app/api/question-bank/start/route.ts`.
+
+---
+
+## 5. Recurring Maintenance Calendar
+
+- **Every 90 days**: re-verify every entry in `data/exam-dates.json` —
+  `check:exam-dates` warns at 90 days since `lastVerified` and fails the
+  build at 180 days.
+- **Every October**: the ICD-10-CM fiscal-year update — add the new FY
+  codes file, then re-run `check:icd10-sitewide` and `validate:emr-cases`
+  against it.
+- **Monthly**: run the E1 backup job, then `check-backup.sh`, once E1 is
+  merged (not merged as of this writing — see Known-Open Items).
+- **Monthly**: review Search Console.
+- **Before early 2027**: the Supabase legacy-key check (Section 1) — do
+  it before Supabase actually disables legacy `eyJ…` `anon`/`service_role`
+  keys.
+- **Reviews pending** (not time-boxed, but don't let them go stale): a
+  certified medical coder's review of the Practice EMR cases
+  (`reviewedBy` field), and a native Hindi reader's review of the 8 `/hi`
+  pilot pages (`reviewedBy: null` in their front-matter today).
+
+---
+
+## 6. Content-Authoring Pipeline for Premium Exam Papers
 
 This is the proven, repeatable process for building a full mock exam paper
 (SSC, Banking, JEE, NEET, HAL, CPT, CCS-style). Follow it in order — every
@@ -160,7 +460,7 @@ marking, time limit. Use live web search against official or
 authoritative sources (the exam body's own site, or well-established prep
 platforms citing it) — never assume a pattern from memory or invent one.
 Tag anything you're not fully certain of as `(needs verification)` rather
-than stating it as settled fact (see Section 4's evergreen-content rule).
+than stating it as settled fact (see Section 7's evergreen-content rule).
 
 ### Step 2 — Author questions in a data file, not raw SQL
 
@@ -241,7 +541,7 @@ which is small enough to write as a one-off script per batch.
 
 ---
 
-## 4. Standing Content Policies
+## 7. Standing Content Policies
 
 **The evergreen-content rule** (from `CLAUDE.md`'s content-volatility
 tiering): content is either *Stable Core* (CS fundamentals, math, core
@@ -286,7 +586,7 @@ a vendor's own documentation/brand pages) — never assumed from memory,
 never scraped from a competing platform's content. When a specific figure
 or claim can't be confirmed against a real source, it gets the
 `(needs verification)` tag rather than being stated as fact. This applies
-equally to exam patterns (Section 3) and to anything trademark-sensitive
+equally to exam patterns (Section 6) and to anything trademark-sensitive
 (e.g. verifying AWS's and Microsoft's actual published icon-usage terms
 directly, rather than assuming what's probably allowed).
 
@@ -309,7 +609,7 @@ Skipping the backfill step silently orphans real user data.
 
 ---
 
-## 5. Where to Find Things
+## 8. Where to Find Things
 
 `docs/audit/` holds the detailed engineering history — numbered
 roughly chronologically, each covering a distinct phase or topic:
@@ -326,7 +626,7 @@ roughly chronologically, each covering a distinct phase or topic:
 | `08-databases-comprehension-audit.md` | Databases academy content-comprehension pass |
 | `09-contentscope-classification.md` | 63-technology content classification/tiering pass |
 | `10-devops-retroactive-comprehension-audit.md` | DevOps academy retroactive content audit |
-| `10-phase3-visual-depth-rollout.md` | The depth-rubric + visual-component rollout across academies (defines the standard and exam-prep rubric variants referenced in Section 4) |
+| `10-phase3-visual-depth-rollout.md` | The depth-rubric + visual-component rollout across academies (defines the standard and exam-prep rubric variants referenced in Section 7) |
 | `11-healthcare-retroactive-comprehension-audit.md` | Healthcare academy retroactive content audit |
 | `12-practice-exam-coverage-rollout.md` | Practice-exam-paper coverage tracker (future-initiative sizing) |
 | `13-brand-logo-rollout.md` | Real brand-logo icon rollout — simple-icons (55 entries) and the official AWS/Azure Architecture Icons (14 entries) |
@@ -348,408 +648,76 @@ tracker's claim, especially an older one.
 
 ---
 
-## 6. Current Known-Open Items (as of 2026-09-17)
+## 9. Current Known-Open Items (as of 2026-12-07)
 
 This section is a snapshot, not a permanent record — update it as items
 get resolved or as new ones surface, rather than letting it go stale the
-way some older tracker docs did.
+way some older tracker docs did. The full history behind every closed item
+below stays in `docs/audit/` and this file's own git history — this
+section only keeps a one-line pointer per closed item, not the full
+writeup.
 
-**Real technical bugs — re-verified 2026-09-04, all confirmed resolved
-or stale, not open:**
-- Sign-in redirect race (Symptom 8) and nested dynamic-route 404 on
-  question-bank attempt pages (Symptom 9) — same root mechanism
-  (Clerk's `invalidateCacheAction` Server Action 404ing under
-  `next-on-pages`), confirmed RESOLVED by the 2026-07-19 D1/OpenNext
-  cutover, verified live on production (`07-roadmap-final.md`'s
-  consolidated Symptom 8-13 summary). The "still open" line elsewhere in
-  that doc is from its archived pre-migration incident list (Part 9),
-  superseded by the fix.
-- The hydrate-then-404 mechanism — never reproduced since 2026-07-17
-  (74+ attempts); diagnostic instrumentation (`app/not-found.tsx` +
-  `NotFoundDiagnosticsBeacon`) confirmed still live. Treat as
-  closed/monitored, not open.
-- A pre-existing React hydration warning (`#418` in production, tied to
-  Navbar's inline `<style>` tag) — confirmed cosmetic/dev-console-only
-  across multiple unrelated pages this session, never blocking, but never
-  formally root-caused either. Still genuinely open (not covered by the
-  2026-09-04 re-verification above).
+### Closed (2026-09-04 through 2026-09-17)
 
-**Content work, sized and ready for a dedicated session:**
-- **Healthcare batch — CLOSED 2026-09-04, re-verified against commit
-  history and live files, not still open:** `medical-coding/
-  intermediate.md` contamination deleted (`3860ed9`); Batches 3-4
-  (Coding Guidelines, Mock Exams, Home Health Coding, Patient
-  Documentation, BCHHC Prep, Healthcare Admin) were in fact completed,
-  not still pending; BCHHC Prep's pre-2022 OASIS content (ROC-timing,
-  OT-cannot-complete-OASIS) both corrected and sitewide-swept (`ae0bf36`,
-  `a09a0db`). See `docs/audit/11-healthcare-retroactive-comprehension-
-  audit.md`'s final tally.
-- ~~`coding-guidelines/projects.md` DevOps contamination~~ — re-checked
-  2026-09-04, was a stale claim: this file was already rewritten in
-  `2203370` ("Healthcare batch 1 — DevOps-template contamination, 16
-  files"), which predates the audit doc's later claim that it was still
-  open. Confirmed clean on disk, no contamination present. Nothing to fix.
-- **SSC/Banking premium papers**: two flagship papers shipped (SSC CGL
-  Tier 1, IBPS PO Prelims) — matching NEET/JEE's scale (5 papers each)
-  would need a similarly-sized future batch
-- **`upsc-ias` optional-subject build — CLOSED 2026-09-11, no longer
-  open:** all 6 real UPSC Mains optional subjects (Geography, PSIR,
-  Sociology, History, Public Administration, Anthropology) now have
-  full 9-tab Standard-9 lesson content AND real PYQ + written model
-  answers (330 total questions across all 6, every one sourced from an
-  actual UPSC CSE Mains exam paper, never invented — two questions were
-  deliberately excluded rather than guessed at when the real exam map/
-  source material wasn't locatable). A new premium content type
-  (`pyq_collections`/`pyq_questions`/`pyq_model_answers`, `/pyq-bank`
-  routes) was built specifically for this, since UPSC optionals are
-  100% descriptive/essay format and the existing MCQ question-bank
-  schema couldn't represent them — see its own entry below. The
-  `upsc-ias` roadmap's "Optional Subject" step now forks into all 6
-  real subjects (no `recommendedSlug` — personal-fit choice, no
-  technically-better default among them), verified live. The original
-  "48 subjects, even an MVP is large" framing was correct at the time;
-  the 6-subject MVP is what actually got built and shipped.
+- Sign-in redirect race (Symptom 8) / nested dynamic-route 404 (Symptom 9)
+  — resolved by the 2026-07-19 D1/OpenNext cutover; the hydrate-then-404
+  mechanism never reproduced since (74+ attempts).
+- Healthcare content batch (contamination cleanup, Batches 3-4, pre-2022
+  OASIS corrections) — see `docs/audit/11-healthcare-retroactive-
+  comprehension-audit.md`.
+- `upsc-ias` optional-subject build (6 subjects, 330 PYQ+model-answer
+  questions) and the UPSC Mains core GS papers/Prelims that followed it —
+  new `pyq_collections`/`pyq_questions`/`pyq_model_answers` schema,
+  `/pyq-bank` routes.
+- `state-psc-officer`/`telecom-engineer`/`banking-finance-analyst` roadmap
+  forks built and deployed.
+- Sentry re-activation decision: held on the free tier (not a size-limit
+  call — see the correction in Section 1/this doc's size-limit history);
+  self-hosted error logging (`error_logs` table, `lib/errorLog.ts`,
+  `instrumentation.ts`'s `onRequestError`) built as the practical
+  replacement, live in production.
+- AI backend swap, Anthropic → Cloudflare Workers AI — live, see
+  Section 1's stack table.
+- Phase 2 social integrations: **Telegram** fully built, tested, live.
+  **Instagram** deliberately paused mid-build (not abandoned) — OAuth
+  helper and callback route are committed but inert (missing secrets, no
+  R2 bucket, migration SQL never applied); resume steps are in
+  `docs/social-integrations-schema.sql`'s "MIGRATION (2026-09-13)"
+  section if/when this is picked back up.
+- UI polish, static social-link icons, a 3-commit performance batch
+  (image optimizer fix, Navbar CLS fix, PNG→WebP), a beginner-accessibility
+  rewrite of two Overview tabs, the exam-paper + `/learn` quiz-badge
+  initiative (94 chapters/470 questions), the VLSI setup/hold timing
+  pilot, the OpenShift content relocation, the Entrepreneurship academy +
+  Scheme Navigator build, and the mobile mega-menu z-index fix — all
+  shipped and live; see `docs/audit/07-roadmap-final.md` and this file's
+  own git history for the individual writeups if the detail is ever
+  needed again.
 
-**Built and deployed 2026-09-04 (no longer open):**
-- `state-psc-officer`'s first step forks into all 5 state technologies
-  (TNPSC/KPSC/MPSC/APPSC/TSPSC), no `recommendedSlug` (no technically-
-  better default among them)
-- `telecom-engineer`'s exam-path step forks into GATE ECE (recommended,
-  per the roadmap's own existing `timelineNote`) vs. BSNL JTO Prep
-- `banking-finance-analyst`'s credentialing step forks into CA/CS/CMA
-  Foundation vs. the already-existing, already-complete
-  `exams/banking-exams` technology (no new content needed — the original
-  "needs one new technology authored" estimate was wrong, scope was
-  smaller than assumed)
+### Open items
 
-**Sentry re-activation (D3) — DECIDED and CLOSED, both real options
-tried, not a pending "do a canary someday" item anymore:**
-- `@sentry/nextjs` canary was actually built and measured: adds
-  ~650KB gzip, landing at ~96% of the free Workers plan's 3MB limit
-  (~124KB headroom) — technically works, but too thin a margin to
-  merge as-is.
-- `@sentry/cloudflare` was tried as the lighter alternative and ruled
-  out entirely: it has no supported integration hook into
-  `@opennextjs/cloudflare`'s generated worker entry point (its only
-  two documented setup modes — a Cloudflare Pages middleware, or
-  wrapping a hand-written Workers `fetch` handler — don't fit this
-  stack's generated-worker architecture). Confirmed via the SDK's own
-  docs and corroborated by open upstream GitHub issues on this exact
-  combination.
-- Decision: held entirely on the free tier, not merged, not blocked
-  either — revisit only if/when moving to Cloudflare's $5/mo Workers
-  plan (10MB limit, ~7.4MB headroom, comfortable) makes the margin
-  question moot. As a free, zero-bundle-cost alternative, a self-hosted
-  error-logging system was built instead — see below.
-
-**Self-hosted error logging (built 2026-09-05, live in production)**:
-the practical replacement for Sentry. New `error_logs` table
-(`docs/error-logs-schema.sql`, service-role-only RLS, same pattern as
-`question_answers`), a client wrapper (`lib/errorLog.ts`) posting to a
-rate-limited `app/api/log-error/route.ts`, wired into all 4 `error.tsx`
-boundaries plus a global unhandled-error/rejection listener
-(`components/ErrorLogListener.tsx`) and `instrumentation.ts`'s native
-`onRequestError` hook for server-side errors — a first-class Next.js
-mechanism, not tied to the Workers runtime, so it isn't affected by
-the same integration gap that ruled out `@sentry/cloudflare`. Adds a
-real, measured ~120-130KB to the gzip bundle (mostly the Supabase
-client code pulled into the edge middleware bundle by
-`instrumentation.ts`) — still comfortable on the free tier. No
-dashboard UI built — review via the Supabase SQL editor/table view
-directly, as scoped.
-
-**PYQ + model-answer bank (built 2026-09-05 through 2026-09-11, live
-in production)**: a new premium content type for descriptive/essay-
-format exams, first used for the `upsc-ias` build above but designed
-to be reusable for any future essay-format exam. Schema:
-`pyq_collections`/`pyq_questions` (public SELECT, same "preview before
-paying" pattern as `question_papers`/`questions`) + `pyq_model_answers`
-(zero SELECT policies, service-role-only, gated in application code via
-the same `hasActivePremiumAccess()` check the MCQ question-bank
-already uses — not a new security pattern). New top-level route
-namespace `/pyq-bank` (`app/pyq-bank/page.tsx`,
-`app/pyq-bank/[slug]/page.tsx`), deliberately not nested under
-`/question-bank` since that route tree is built around the MCQ-attempt
-lifecycle (timer, scoring) which this content type has none of — it's
-a reading page, not a quiz. A new conditional "PYQ + Model Answers"
-sidebar link on technology pages (`technologyPyqSubjectMap` in
-`lib/data/navigation.ts`), same existence-check discipline as the
-existing "Practice Exams" link, kept as a deliberately separate map so
-an essay-format subject can never get linked into the MCQ attempt flow
-by mistake. Content pipeline: `docs/pyq-build/gen.mjs`/`seed.mjs`, same
-two-step gen-then-fill-seed-uuids process as the MCQ exam-paper
-pipelines, with one addition specific to this content type's integrity
-bar — `gen.mjs` hard-fails if any question is missing a `sourceNote`,
-since a row in `pyq_model_answers` without a verifiable real citation
-must not exist.
-
-**SynfraCore AI backend swap: Anthropic → Cloudflare Workers AI (built
-2026-09-11, `AI_ASSISTANT_ENABLED` now LIVE in production)**: the real
-browser click-through test this entry originally noted as pending was run
-and initially failed (`5421988`, reverted to `false`) — root cause was the
-response-shape mismatch (Workers AI returns `{ response: string }`, not
-Anthropic's `{ content: [...] }`), fixed in `AIAssistantClient.tsx`
-(`49c468c`), which also re-enabled the flag. Confirmed live: `wrangler.jsonc`
-currently has `"AI_ASSISTANT_ENABLED": "true"` and every deploy since
-2026-09-11 has shipped with it on. `/api/ai` (`app/api/ai/route.ts`) no longer
-calls the Anthropic Messages API — it calls Cloudflare Workers AI's native
-`env.AI` binding (added to `wrangler.jsonc`) directly, model
-`@cf/meta/llama-3.1-8b-instruct-fp8-fast`. Motivation: Workers AI's
-10,000-Neuron/day allowance is genuinely free on the plain Workers Free
-plan (no separate API-key account, no per-token billing), vs. Anthropic's
-metered API cost. Confirmed live during this build that
-`@cf/meta/llama-3.1-8b-instruct` (the initially-scoped model) is
-deprecated server-side (error 5028) despite still being listed on
-Cloudflare's own pricing page — the `-fp8-fast` variant is the working
-replacement and is actually cheaper per-token. Response shape changed
-accordingly (Workers AI returns `{ response: string }`, not Anthropic's
-`{ content: [{ type, text }] }`) — fixed in both the route and its sole
-consumer, `components/tech/SectionContent.tsx`. A new sitewide (not
-per-user) daily-quota gate reuses `lib/rateLimit.ts`'s existing KV
-rate-limit primitive, keyed by UTC date instead of IP
-(`DAILY_MESSAGE_LIMIT = 300`, well under the ~500/day real capacity at
-500-input/500-output-token messages) — once hit, the endpoint returns a
-graceful `{ status: "quota_exceeded" }` message rather than erroring, and
-by design never auto-upgrades to the $5/mo Workers Paid plan to keep
-serving past the free allowance. `ANTHROPIC_API_KEY` is no longer used by
-this route (removed from CLAUDE.md's env-var list).
-
-**Phase 2 — native social integrations: Telegram DONE/live; Instagram
-PAUSED mid-build (2026-09-13), resume-from point documented below.**
-Not a Postiz fork — see this doc's own fork-feasibility audit further up
-(Nx/NestJS/Temporal stack, native deps, total Workers-runtime
-incompatibility). `docs/social-integrations-schema.sql` is the schema of
-record for both platforms.
-
-*Telegram — fully built, tested, and confirmed working end-to-end
-(2026-09-11 through 2026-09-13), stays live as-is:*
-- `social_connections`/`scheduled_posts` tables, admin-only RLS via
-  `is_admin()` (real gap fixed mid-build: this started as per-user
-  Clerk-JWT RLS, which meant any signed-in visitor could connect their own
-  channel — tightened to admin-only once that was caught, reusing
-  `/admin`'s exact `role`/`is_admin()` mechanism, no new allowlist).
-- `custom-worker.ts` wraps the OpenNext-generated worker to add a
-  `scheduled()` Cron Trigger handler (`*/2 * * * *`) —
-  `@opennextjs/cloudflare` has no built-in support for this; confirmed via
-  its own docs and built via its documented "Custom Worker" pattern.
-  `lib/social/telegramDispatch.ts` does the actual send.
-- `/settings/social` — connect flow (`getChat`/`getChatMember` verifies
-  the bot is really an admin on the target channel, the actual ownership
-  proof — no OAuth needed), composer, scheduled-posts list. Two real bugs
-  found through actual use and fixed: the "Post to" dropdown submitting
-  empty due to a stale `useState` initializer surviving a `router.refresh()`
-  that didn't remount the component (fixed with a `resolveSelectedConnectionId()`
-  resync effect), and the datetime picker's calendar icon being invisible
-  in dark mode (fixed with the CSS `color-scheme` property).
-- Confirmed live: a real scheduled post went `pending` → `sent` via the
-  Cron Trigger against a real Telegram channel.
-
-*Instagram — paused by deliberate decision, not abandoned mid-bug. Real
-current state, verified live just before pausing (2026-09-13), not
-assumed:*
-- **Committed and deployed** (commit `b3309b6`): `lib/social/instagram.ts`
-  (OAuth helper — authorize-URL builder, the 3-step token exchange, `/me`
-  identity lookup, a refresh helper), `app/settings/social/instagram/callback/route.ts`
-  (the OAuth redirect target, admin-gated, degrades gracefully if
-  `INSTAGRAM_APP_ID`/`INSTAGRAM_APP_SECRET` aren't set), and the schema
-  migration SQL *text* in `docs/social-integrations-schema.sql` (widened
-  `platform` CHECK to include `'instagram'`, added nullable `access_token`/
-  `token_expires_at` columns). `lib/supabase/social.ts`'s `SocialConnection`
-  type already reflects the wider platform union.
-- **NOT applied — confirmed via a live query just before pausing**: the
-  migration SQL above was never run against the database (`social_connections.access_token
-  does not exist` — checked directly, not assumed). The `platform` CHECK
-  constraint in the live database still only allows `'telegram'`.
-- **NOT done**: R2 was never enabled on the Cloudflare account — `wrangler
-  r2 bucket create` still fails live with `Please enable R2 through the
-  Cloudflare Dashboard [code: 10042]`, a one-time account-level opt-in only
-  the account owner can do (not scriptable via wrangler CLI). No bucket
-  exists, no `r2_buckets` binding was ever added to `wrangler.jsonc`.
-  `INSTAGRAM_APP_ID`/`INSTAGRAM_APP_SECRET` were never set as Cloudflare
-  secrets either — no Meta app/Instagram Tester setup was done.
-- **Deployed code is safely inert**: the callback route 404s for anyone
-  non-admin, and even for an admin it would hit its own
-  "not configured" branch (missing secrets) before ever reaching the
-  database — there is no reachable path that would attempt an insert
-  against the not-yet-migrated schema.
-- **Real research findings worth keeping** (from the scoping pass before
-  this paused): Instagram's *Business Login for Instagram* flow needs no
-  linked Facebook Page (the older *Facebook Login for Business* flow does —
-  deliberately not used here). Because SynfraCore only ever posts to its
-  own account (added as an Instagram Tester on the Meta app), this
-  qualifies for **Standard Access** — no Meta App Review, no Business
-  Verification, confirmed live against Meta's current docs. That finding
-  stays valid whenever this resumes.
-- **To resume**: (1) run the migration SQL in `docs/social-integrations-schema.sql`'s
-  "MIGRATION (2026-09-13)" section, (2) enable R2 in the Cloudflare
-  dashboard, create the bucket, add the `r2_buckets` binding, (3) create
-  the Meta app + add the SynfraCore Instagram account as a Tester, set
-  `INSTAGRAM_APP_ID`/`INSTAGRAM_APP_SECRET` as secrets, (4) build the
-  media-upload step and the 2-step publish flow (`/media` container →
-  `/media_publish`) — neither exists yet.
-- **Decision**: Instagram (and all further social-media automation —
-  the rest of Phase 2, and Phase 3) is deliberately postponed to the very
-  end of the overall roadmap. Telegram is complete and valuable standing
-  alone; this was a deliberate scope/sequencing call, not a blocker or a
-  problem found with the Instagram work itself.
-
-**UI polish and static social links (2026-09-13, live):**
-- Academies mega-menu visual polish (`daad95b`) and top-utility-bar/About-page
-  copy pass (`690007c`) — cosmetic/UX, no schema or route changes.
-- Instagram and Facebook added to the shared social-links source
-  (`lib/data/socialLinks.tsx`, commits `e2fd762`/`4768399`) — real brand-color
-  icon marks (Instagram's gradient, Facebook's blue) plus a WhatsApp contact
-  channel, consumed by the top utility bar, footer, and Contact page. This is
-  the static profile-link icon set — separate from, and not to be confused
-  with, the Phase 2 Instagram OAuth/posting integration above, which remains
-  paused.
-
-**Performance batch (2026-09-13, live, all three deployed and verified
-independently — see the perf commits for measured before/after numbers):**
-- `7750792` — found and fixed a real, previously-unknown production bug:
-  Next.js's built-in image optimizer was non-functional on this
-  `@opennextjs/cloudflare` stack (confirmed live: identical byte count at
-  every requested width). Fixed via `images.unoptimized: true` (the
-  zero-cost fix per OpenNext's own docs — a paid Cloudflare Images binding
-  is the alternative, not adopted). Also shrank the oversized logo files
-  95-97% (2339×1857px down to 378×300px, matching actual render size).
-- `ceb3a3b` — fixed a real, code-evidenced CLS cause: the Navbar's
-  Clerk-`isLoaded`-gated auth UI popped in after Clerk resolved, shifting
-  layout. Fixed by reserving the signed-out button's exact size with an
-  invisible placeholder beforehand — deliberately does not touch Clerk's
-  own script-loading strategy, given a documented real production outage
-  (2026-08-12) from a prior attempt at that exact optimization.
-- `9c830f0` — converted the 3 homepage screenshot images PNG→WebP,
-  52-62% smaller, visually verified for no quality loss.
-- Investigated and deliberately NOT touched: Clerk's ~309KB script bundle
-  (likely the largest remaining TBT/LCP contributor, but repeats the class
-  of change that caused the 2026-08-12 outage) and the 5 font preloads in
-  `app/layout.tsx` (has its own documented CLS-regression history) — both
-  flagged as genuine judgment calls needing sign-off, not silently skipped.
-
-**Beginner-accessibility audit and fixes (2026-09-13/14, live)**: a
-Standard-9 beginner-simulation read (not just word-count/pattern scan) across
-a representative sample of pages surfaced two real Overview-tab failures —
-`ai/ai-fundamentals` had zero hook/analogy/prerequisites anywhere and opened
-straight into transformer internals, and `devops/docker`'s hook and
-kernel-level detail were in the wrong order with no analogy at all. Both
-rewritten (`d834965`): AI Fundamentals now opens with a phone-keyboard
-next-token analogy before any jargon and defines every acronym (RAG,
-temperature, embeddings, etc.) at first use; Docker now leads with the
-"works on my machine" hook and Docker's own shipping-container analogy
-before the namespaces/cgroups detail. Other pages sampled (SQL, Security
-Fundamentals, JavaScript, VLSI Digital Logic) were confirmed already meeting
-the bar — used as the quality reference for the two rewrites. Held, not
-built: the AWS-overview reorder (lower priority), a School-academy
-scope-check, and a pre-publish lint-script tool — all flagged as open
-decisions, not silently dropped.
-
-**UPSC Mains core GS papers + Prelims — live and in-progress
-(2026-09-14)**: extends the `upsc-ias` optional-subject pattern above to
-UPSC's own core papers, previously a real, confirmed gap (the optional
-subjects had full PYQ+model-answer coverage; UPSC's own Prelims/Mains GS
-papers did not). Required one schema change first: `pyq_collections
-.exam_paper` was `CHECK`-constrained to `'paper-1'/'paper-2'` (the optional
-subjects' 2-paper shape) and couldn't represent Essay/GS1-4 as five
-distinct named papers — widened via `docs/extend-pyq-exam-paper-types.sql`
-to also accept `essay`/`gs1`-`gs4` (backward-compatible, no existing rows
-touched), with `examPaperLabel()` in `lib/supabase/pyqBank.ts` replacing a
-hardcoded Paper-I/II-only ternary in both `/pyq-bank` pages.
-
-*Live in production, seeded and verified*: Essay (`40fc757`, 8 questions,
-real 2023 paper), GS Paper I (`1ceadd6`, 20 questions, real 2026 paper), GS
-Paper II (`aca6746`, 20 questions, real 2026 paper), GS Paper III (`7921ca1`,
-20 questions, real 2026 paper) — all under the existing `upsc-mains`
-technology page, `technologyPyqSubjectMap` registered.
-
-*Committed but NOT seeded/deployed — parked pending a Cloudflare auth issue
-(VPN interference on the build machine, not a platform problem; resolves
-when the user disconnects it)*:
-- GS Paper IV/Ethics (`2ed6274`) — 19 questions (13 Section A sub-parts +
-  6 Section B case studies) under `upsc-ethics`.
-- UPSC Prelims GS Paper I (`b6726e3`, `78f3e22`) — 95 of the real 100
-  questions from the actual 2026 sitting (5 UPSC-declared-defective or
-  source-unverifiable exclusions, disclosed per-question, not silently
-  dropped).
-- UPSC Prelims CSAT Paper II (`b60f8b7`) — 78 of the real 80 questions
-  (2 exclusions, same disclosure discipline).
-- All three seed SQL files are generated, UUID-filled, and independently
-  verified valid (statement counts and quote-balance checked against the
-  real seeder's own parsing logic) — resuming is a straightforward
-  seed → verify → deploy → post-deploy-checklist pass per file once auth
-  is restored, no further authoring needed.
-
-Sourcing discipline throughout, both live and parked: every question
-verified verbatim against at least one independent source (two, where a
-batch-size constraint on the fetch tool didn't force a single-source
-fallback — disclosed per-file where it applies), never fabricated, excluded
-rather than guessed wherever a source couldn't be verified.
-
-**Exam-paper + /learn quiz-badge initiative — CLOSED 2026-09-16 (live in
-production)**: CTET Paper I/II, SSC CGL Tier 1 Paper 2, IBPS PO Prelims Paper
-2, a TNPSC Group I pilot plus KPSC/MPSC/APPSC/TSPSC (all 5 State PSC
-technologies now have Prelims practice papers, with real Mains PYQ where
-sourceable), and standalone Quant Aptitude + Reasoning Ability practice
-papers all shipped as new premium exam papers. Separately, the `/learn`
-chapter-quiz initiative (`quiz_questions` wired onto `/learn` chapter pages,
-piloted on CBSE Class 10 Maths) was carried through to completion across all
-12 planned subjects — CBSE Class 10 Maths/Science/English/Social Science,
-JEE Maths/Physics/Chemistry, GATE CSE (DSA/OS/DBMS), Banking Quant, and NEET
-Biology/Physics/Chemistry — 94 chapters, 470 questions total. English/Social
-Science used a comprehension/factual-recall question format rather than the
-`pyqYears`-badge exam-style format the other subjects use, per the scope
-decision logged when that gap was first flagged.
-
-**VLSI setup/hold timing pilot — live 2026-09-16**: a pilot doc's real
-setup/hold timing content incorporated across VLSI's fundamentals, advanced,
-interview, and quiz sections.
-
-**OpenShift content relocation — fixed 2026-09-16**: content that had been
-orphaned under `infrastructure/openshift` by an incomplete
-`infrastructure` → `devops` slug rename (see `CLAUDE.md`'s slug-rename
-section for the original incident) was relocated to the live
-`devops/openshift` path it should always have resolved to.
-
-**Entrepreneurship & Business Ventures academy + Scheme Navigator — built
-2026-09-17, live in production**: a new 22nd academy (`entrepreneurship`,
-`contentScope: "guide"` on all its technologies — a 3-tab overview/
-fundamentals/advanced depth by deliberate design, not an unfinished
-build), covering EV Business, Food Processing & Agri-Business, Renewable
-Energy Business, Dairy & Agri-Processing Business, and Tourism &
-Hospitality Business — 5 technologies, 15 markdown files. Paired with a
-new, standalone `/schemes` Scheme Navigator (see Section 1's content-
-storage note above) backed by a new `government_schemes` table, seeded
-with 19 individually-researched and sourced government financing schemes
-across all 5 sectors, including 6 entries in a genuine `phase-transition`
-state (e.g. Stand-Up India's original scheme concluding March 2025 with a
-revamped version announced but not yet confirmed operational) — disclosed
-honestly in-content rather than presented as settled fact. This is the
-first academy to use `contentScope: "guide"` in production.
-
-**Mobile mega-menu z-index inversion — fixed 2026-09-17 (`a288b01`)**: the
-mobile drawer (`9998`) and its backdrop (`9997`) were both stacked *below*
-the sticky header (`9999`), so the header visually painted over the
-drawer's own controls on mobile — raised to `10011`/`10010` respectively,
-above the header. A first attempt (`bf980e2`) fixed a real but unrelated
-rendering issue (the desktop `.mega-dropdown` hover panel leaking onto
-mobile) that turned out not to be the actual reported bug; the z-index fix
-is the real root cause. Bundle presence reconfirmed as of the most recent
-production deploy; a real-device visual confirmation from the user is
-still outstanding.
-
-**Housekeeping, low priority:**
-- CLAUDE.md/`06-roadmap.md`/`07-roadmap-final.md` reconciliation — several
-  items they list as open (the OpenNext migration, a peer-dependency
-  finding tied to the old Pages-based stack) are actually resolved and
-  just need the docs marked closed
-- The 24-48h post-cutover monitoring window noted in CLAUDE.md
-  (started 2026-07-19) is long past due for formal closure
-- Retroactive four-source/promotion-gap spot-checks against
-  DevOps/Cloud/Databases content (logged as low-priority in their own
-  source docs)
-- The unused `contentScope: "guide"` schema field — a real but small
-  design loose end
-- An orphaned `security/banking-exams` content folder looks like the same
-  duplicate-academy-placement pattern already found and deleted at
-  `security/home-health-coding` — flagged 2026-09-04, not investigated or
-  touched yet
+- **The Supabase legacy-key check** (Section 1) — confirm whether
+  `SUPABASE_SERVICE_ROLE_KEY` is still a legacy `eyJ…` key and, if so,
+  plan the move to `sb_secret_…` before Supabase disables legacy keys in
+  early 2027.
+- **The EMR Excludes1 data** — the CDC's Excludes1 tabular data file
+  hasn't been added yet; `validate:emr-cases`' Excludes1 warning (Section
+  3, item 17) is expected until it is.
+- **Reviews pending** — a certified medical coder's review of the
+  Practice EMR cases, and a native Hindi reader's review of the 8 `/hi`
+  pilot pages (Section 5).
+- **The Navbar React `#418` hydration warning** — still open per the old
+  guide. Navbar's inline `<style>` tag (`components/layout/Navbar.tsx`)
+  is still present in source, unchanged by this task, so the warning's
+  likely cause hasn't been removed — but this wasn't independently
+  reproduced in a browser this session (docs-only task, no dev server
+  run). Verify it still reproduces before treating this as either closed
+  or still-root-caused.
+- **The Phase E items** — live jobs, backup, email, and payments, per the
+  tech lead's 2026-12-07 verification. (The original Phase E scope in
+  `docs/audit/07-roadmap-final.md` is broader — payments/entitlements,
+  content publishing workflow, real i18n, multi-tenant/B2B scaffolding,
+  feature flags via `BLOG_KV`, PWA/offline, `roadmap_progress` wiring,
+  an `is_beginner_ready` publish gate — treat the 2026-12-07 four-item
+  framing as the current near-term subset, not a replacement for that
+  fuller list.)

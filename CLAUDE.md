@@ -56,8 +56,11 @@ the `synfracore` Worker (or as `wrangler secret put <NAME>` for the
 non-`NEXT_PUBLIC_` secrets) for production — never in this file, never in
 a commit, never pasted into chat. (Updated 2026-07-19: production moved
 from a Cloudflare Pages project to a Cloudflare Worker as part of the
-D1/OpenNext migration — see the "Deploying to production" section below
-and `docs/audit/07-roadmap-final.md` Part 4l for the full cutover record.)
+OpenNext migration — see the "Deploying to production" section below
+and `docs/audit/07-roadmap-final.md` Part 4l for the full cutover record.
+Despite the name some older docs used for this migration, there is no D1
+binding in `wrangler.jsonc` — verified 2026-12-07; see
+`docs/OPERATIONAL-GUIDE.md` §1 for the real bindings.)
 
 ## Deploying to production — MANDATORY pre-deploy checklist (no exceptions)
 This exists because of a real incident (2026-07-13, see `docs/audit/06-roadmap.md`'s
@@ -68,14 +71,25 @@ finally diffed. Both were avoidable. Follow this exactly, every time, not just
 when something feels risky — the incident that prompted this felt like a routine
 analytics change right up until the site went down.
 
-**Updated 2026-07-19: production now runs on `@opennextjs/cloudflare` (D1),
+**Updated 2026-07-19: production now runs on `@opennextjs/cloudflare`,
 deployed as a Cloudflare Worker (`synfracore`), not `@cloudflare/next-on-pages`
-on a Pages project.** The commands below reflect this; the original Pages-based
+on a Pages project.** (No D1 binding is actually configured — see the note
+above.) The commands below reflect this; the original Pages-based
 commands and `wrangler.toml` are kept in git history but are no longer what
 production runs. See `docs/audit/07-roadmap-final.md` Part 4l for the full
 migration/cutover record — this was a re-attempt of a migration first tried
 2026-07-17 and reverted the same night for an unrelated content-loading bug
 (fixed this time before re-attempting).
+
+**Updated 2026-12-07: the commands in step 1 below (rsync from `/mnt/d` +
+plain `wrangler deploy`) describe the flow this checklist's "why" lessons
+(native filesystem, fresh `.env.local`, read the `wrangler.jsonc` diff)
+came from, but production deploys now actually go through a staged
+version-upload-then-promote workflow instead of a direct `wrangler
+deploy`. See `docs/OPERATIONAL-GUIDE.md` §2 for the current real process
+(single reused build folder, `wrangler versions upload`, a preview-URL
+check, then `wrangler versions deploy` to promote) — the lessons below
+still apply, the exact commands are superseded.
 
 1. **Build only from a native WSL/Linux filesystem path — never `/mnt/d/synfracore`
    or any other Windows-mounted drive path.** Native filesystem builds are also
@@ -169,7 +183,9 @@ to a beginner. Leaderboards must be filtered by tier, never global.
 Any new page that is fully public, prerendered at build time, and never
 calls `auth()`/`headers()`/`cookies()` server-side (auth/session state, if
 any, is handled entirely client-side) must be added to
-`PUBLIC_STATIC_PREFIXES` in `middleware.ts`. Without this, Clerk's
+`PUBLIC_STATIC_PREFIXES` in `proxy.ts` (renamed from `middleware.ts` in
+Cleanup 1, Next.js 16 — fix any other doc that still says `middleware.ts`).
+Without this, Clerk's
 middleware runs on every visit and crawler hit to that page, burning Worker
 CPU for no reason — `/resume-builder` was added here for exactly this
 reason (IP-7 Part F review fix): it's a static shell around a fully
@@ -248,7 +264,7 @@ browser's own `localStorage`.
   directories above). Both are wired into `predeploy` — never remove them
   without replacing what they check.
 - `/resume-builder` is listed in `PUBLIC_STATIC_PREFIXES` in
-  `middleware.ts` (see the invariant above) and in `app/sitemap.ts`.
+  `proxy.ts` (see the invariant above) and in `app/sitemap.ts`.
 
 ## Generated-file invariants
 `lib/content/index.ts` is regenerated in full by
@@ -320,8 +336,10 @@ automatically.
   than silently deleted, in case the history of this restriction matters
   later — but it is not in effect and should not gate new academy work.
 - **Symptom 10/11 is RESOLVED as of 2026-07-19** — production now runs on
-  `@opennextjs/cloudflare` (D1), which does not have the Server-Action-404
-  mechanism that `@cloudflare/next-on-pages` had. The old restriction ("do
+  `@opennextjs/cloudflare` (no D1 binding is actually configured — see
+  Section 1 of `docs/OPERATIONAL-GUIDE.md`), which does not have the
+  Server-Action-404 mechanism that `@cloudflare/next-on-pages` had. The old
+  restriction ("do
   not sign in/out from a `/question-bank` page") no longer applies; this was
   confirmed directly on production, not just in preview, including a
   same-domain full parity/regression audit. Full record:
@@ -339,7 +357,7 @@ automatically.
   after the sign-in modal's OTP step is seen, scoped to the modal only (not
   the standalone `/sign-in`/`/sign-up` pages). This was very likely the same
   underlying Symptom 10/11 mechanism the whole time (see Part 4j), so it may
-  now be largely redundant with the D1 migration's fix — kept in place as a
+  now be largely redundant with the OpenNext migration's fix — kept in place as a
   monitored safety net rather than removed, since removing it hasn't been
   separately verified safe. See `docs/audit/07-roadmap-final.md` Part 4i for
   the fix's own history and Part 4j/4l for the mechanism analysis.
