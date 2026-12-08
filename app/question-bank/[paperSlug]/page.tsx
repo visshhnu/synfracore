@@ -66,7 +66,7 @@ export default async function PaperLandingPage({ params, searchParams }: Props) 
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px", marginBottom: "14px" }}>
           <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: "24px", fontWeight: 800 }}>{paper.title}</h1>
           {paper.is_premium && (
-            <span style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "11px", fontWeight: 700, padding: "4px 10px", borderRadius: "20px", background: "rgba(245,158,11,0.12)", color: "#F59E0B", whiteSpace: "nowrap" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "11px", fontWeight: 700, padding: "4px 10px", borderRadius: "20px", background: "rgba(245,158,11,0.12)", color: "var(--amber-text)", whiteSpace: "nowrap" }}>
               <Sparkles size={11} /> Premium
             </span>
           )}
@@ -86,7 +86,7 @@ export default async function PaperLandingPage({ params, searchParams }: Props) 
           <p style={{ fontSize: "13px", color: "#F87171", marginBottom: "16px" }}>⚠️ Something went wrong starting your attempt — please try again.</p>
         )}
         {locked === "1" && (
-          <p style={{ fontSize: "13px", color: "#F59E0B", marginBottom: "16px" }}>This paper requires premium access.</p>
+          <p style={{ fontSize: "13px", color: "var(--amber-text)", marginBottom: "16px" }}>This paper requires premium access.</p>
         )}
 
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>

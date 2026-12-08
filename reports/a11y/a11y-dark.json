@@ -7,7 +7,7 @@
       "status": 200,
       "counts": {
         "critical": 0,
-        "serious": 60,
+        "serious": 6,
         "moderate": 0,
         "minor": 0
       },
@@ -17,106 +17,6 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "nodes": [
-            {
-              "target": "section:nth-child(2) > div > div:nth-child(1) > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">See It In Action</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2)",
-              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Diagrams, callouts, and working code in every technology page.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(2) > div > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2)",
-              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Instant right/wrong feedback with a real explanation, not just a score.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(2) > div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(2)",
-              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Domain-by-domain completion, quiz history, and saved topics in one dashboard.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(3) > div:nth-child(1) > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 8px;\">What We Teach</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(4) > div > div:nth-child(1) > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">Start Here</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"roadmaps\"]:nth-child(1) > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
-              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">No prior experience. Start from zero.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.98 (foreground color: #64748b, background color: #08111b, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"interview\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
-              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">Preparing for interviews and placements.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.99 (foreground color: #64748b, background color: #09101d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"academies\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
-              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">Level up your current skills.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.01 (foreground color: #64748b, background color: #0b0f1d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"roadmaps\"]:nth-child(4) > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
-              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">Design production systems.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.98 (foreground color: #64748b, background color: #0e1018, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"learn\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
-              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">JEE, NEET, GATE, Banking, UPSC.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.02 (foreground color: #64748b, background color: #0d0e1b, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"certifications\"] > .card-hover > div:nth-child(1) > div > div:nth-child(2)",
-              "html": "<div style=\"color: var(--text-4); font-size: 12px;\">AWS, Azure, GCP, CKA, CKAD.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.98 (foreground color: #64748b, background color: #08111b, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(5) > div > div:nth-child(1) > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">What You Get</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div > div:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Class 10 to UPSC — expert-written</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(2) > div:nth-child(4)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Docker to Kubernetes to Platform Eng</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(3) > div:nth-child(4)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">AWS, Azure, GCP, CKA, CKAD and more</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(4) > div:nth-child(4)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">From beginner to architect</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(5) > div:nth-child(4)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Hands-on practice scenarios</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(6) > div:nth-child(4)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Real questions with detailed answers</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(6) > div > div:nth-child(1) > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">Domains</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
             {
               "target": "a[href=\"/academies/ai\"] > .card-hover > div:nth-child(2) > span:nth-child(1)",
               "html": "<span style=\"font-size: 11px; padding: 2px 8px; border-radius: 20px; background: rgba(139, 92, 246, 0.082); color: rgb(139, 92, 246); font-weight: 600;\">LLMs</span>",
@@ -143,179 +43,9 @@
               "summary": "Fix any of the following: Element has insufficient color contrast of 4.46 (foreground color: #8b5cf6, background color: #0f0f22, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
-              "target": "section:nth-child(7) > div > div:nth-child(1) > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 12px;\">Your Path</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".journey-node:nth-child(2) > .journey-node-body > div:nth-child(1)",
-              "html": "<div style=\"font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: var(--text-4); font-weight: 700; margin-bottom: 6px;\">01</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".journey-node:nth-child(3) > .journey-node-body > div:nth-child(1)",
-              "html": "<div style=\"font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: var(--text-4); font-weight: 700; margin-bottom: 6px;\">02</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".journey-node:nth-child(4) > .journey-node-body > div:nth-child(1)",
-              "html": "<div style=\"font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: var(--text-4); font-weight: 700; margin-bottom: 6px;\">03</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".journey-node:nth-child(5) > .journey-node-body > div:nth-child(1)",
-              "html": "<div style=\"font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: var(--text-4); font-weight: 700; margin-bottom: 6px;\">04</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".journey-node:nth-child(6) > .journey-node-body > div:nth-child(1)",
-              "html": "<div style=\"font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: var(--text-4); font-weight: 700; margin-bottom: 6px;\">05</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".journey-node:nth-child(7) > .journey-node-body > div:nth-child(1)",
-              "html": "<div style=\"font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; color: var(--text-4); font-weight: 700; margin-bottom: 6px;\">06</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(8) > div > div:nth-child(1) > div > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 10px;\">Tech Academies</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(1) > a[href$=\"academies\"]",
-              "html": "<a href=\"/academies\" style=\"color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px;\">",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".academy-preview > div > div > div > div",
-              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">Infrastructure · CI/CD · Containers · IaC</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(9) > div > div:nth-child(1) > div > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 10px;\">Certification Prep</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(1) > a[href$=\"certifications\"]",
-              "html": "<a href=\"/certifications\" style=\"color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px;\">",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.75 (foreground color: #2563eb, background color: #080d18, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"aws-ccp\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.9 (foreground color: #64748b, background color: #121317, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"aws-saa\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.9 (foreground color: #64748b, background color: #121317, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"aws-sap\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.9 (foreground color: #64748b, background color: #121317, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href=\"/certifications/az-900\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.97 (foreground color: #64748b, background color: #081120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href=\"/certifications/az-104\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.97 (foreground color: #64748b, background color: #081120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href=\"/certifications/az-305\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.97 (foreground color: #64748b, background color: #081120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"kcna\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.96 (foreground color: #64748b, background color: #0a1120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"cka\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.96 (foreground color: #64748b, background color: #0a1120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"ckad\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.96 (foreground color: #64748b, background color: #0a1120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"cks\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.96 (foreground color: #64748b, background color: #0a1120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a:nth-child(11) > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.99 (foreground color: #64748b, background color: #0d0f1f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"rhcsa\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.05 (foreground color: #64748b, background color: #110c17, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"rhce\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.05 (foreground color: #64748b, background color: #110c17, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"aws-dop\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.9 (foreground color: #64748b, background color: #121317, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href=\"/certifications/az-400\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Expert</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.97 (foreground color: #64748b, background color: #081120, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a:nth-child(16) > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Associate</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.98 (foreground color: #64748b, background color: #110f1a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"ceh\"] > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Professional</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.98 (foreground color: #64748b, background color: #110f1a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a:nth-child(18) > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.93 (foreground color: #64748b, background color: #0a1221, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a:nth-child(19) > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Foundational</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.93 (foreground color: #64748b, background color: #0a1221, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
               "target": "main > div > div > a[href$=\"synfracore\"][rel=\"noopener noreferrer\"][target=\"_blank\"]",
               "html": "<a href=\"https://t.me/synfrac...\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display: inline-flex...\">",
               "summary": "Fix any of the following: Element has insufficient color contrast of 3.89 (foreground color: #ffffff, background color: #0088cc, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "section:nth-child(13) > div > .label",
-              "html": "<div class=\"label\" style=\"margin-bottom: 16px;\">Stay Updated</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(4) > p:nth-child(3)",
-              "html": "<p style=\"color: var(--text-4); font-size: 16px; max-width: 420px; margin: 0px auto 28px; line-height: 1.7;\">Every Sunday. Tutorials, interview Q&amp;A, a practical tip, and what changed in DevOps, Cl",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "p:nth-child(5)",
-              "html": "<p style=\"color: var(--text-4); font-size: 12px; margin-top: 14px;\">No spam. Unsubscribe any time. Sent every Sunday.</p>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
             }
           ]
         }
@@ -327,79 +57,11 @@
       "status": 200,
       "counts": {
         "critical": 0,
-        "serious": 12,
+        "serious": 0,
         "moderate": 0,
         "minor": 0
       },
-      "violations": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": [
-            {
-              "target": "main > div > nav",
-              "html": "<nav style=\"font-size: 12px; color: var(--text-4); margin-bottom: 24px;\"><a href=\"/\" style=\"color: var(--text-4); text-decoration: none;\">Home</a>  / <a href=\"/learn\" style=\"color: var(--text-4); text",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "nav > a[href=\"/\"]",
-              "html": "<a href=\"/\" style=\"color: var(--text-4); text-decoration: none;\">Home</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"learn\"]",
-              "html": "<a href=\"/learn\" style=\"color: var(--text-4); text-decoration: none;\">Learn</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "span:nth-child(1) > a",
-              "html": "<a href=\"/hi/learn/railway/exam-guide/rrb-ntpc-pattern\" style=\"color: var(--accent); text-decoration: none; font-weight: 600;\">RRB NTPC Exam Pattern (CBT 1 &amp; CBT 2)</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(5) > span:nth-child(2) > a",
-              "html": "<a href=\"/hi/learn/railway/exam-guide/rrb-group-d-pattern\" style=\"color: var(--accent); text-decoration: none; font-weight: 600;\">RRB Group D Exam Pattern</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "span:nth-child(3) > a",
-              "html": "<a href=\"/hi/learn/railway/exam-guide/negative-marking-strategy\" style=\"color: var(--accent); text-decoration: none; font-weight: 600;\">Negative Marking Strategy for RRB</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "span:nth-child(4) > a",
-              "html": "<a href=\"/hi/learn/railway/general-science/physics-basics\" style=\"color: var(--accent); text-decoration: none; font-weight: 600;\">Physics Basics for RRB Group D</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"exam-guide\"] > .card-hover > p",
-              "html": "<p style=\"color: var(--text-4); font-size: 13px; margin: 0px 0px 10px; line-height: 1.5;\">RRB NTPC and Group D exam pattern, stages, and the negative-marking strategy every RRB candidate needs</p>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"exam-guide\"] > .card-hover > div:nth-child(3)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">3 chapters</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"general-science\"] > .card-hover > p",
-              "html": "<p style=\"color: var(--text-4); font-size: 13px; margin: 0px 0px 10px; line-height: 1.5;\">Class 10-level Physics, Chemistry and Biology for RRB Group D's unique General Science section</p>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"general-science\"] > .card-hover > div:nth-child(3)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">3 chapters</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(4) > div > p",
-              "html": "<p style=\"color: var(--text-4); font-size: 14px; margin: 0px auto 28px; max-width: 400px;\">Pre-written content coming soon. Generate AI content instantly.</p>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ]
-        }
-      ],
+      "violations": [],
       "error": null
     },
     {
@@ -407,7 +69,7 @@
       "status": 200,
       "counts": {
         "critical": 0,
-        "serious": 35,
+        "serious": 22,
         "moderate": 0,
         "minor": 0
       },
@@ -417,16 +79,6 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "nodes": [
-            {
-              "target": "aside > div > a[href$=\"data\"]",
-              "html": "<a href=\"/academies/data\" style=\"color: var(--text-4); font-size: 12px; text-decoration: none;\">← Data Analytics &amp; BI</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "aside > nav > a:nth-child(1)",
-              "html": "<a href=\"/academies/data/statistics/overview\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13px; fo",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.52 (foreground color: #2563eb, background color: #0d1526, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
             {
               "target": "aside > nav > a:nth-child(2)",
               "html": "<a href=\"/academies/data/statistics/prerequisites\" style=\"display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; margin-bottom: 2px; text-decoration: none; font-size: 13p",
@@ -435,7 +87,7 @@
             {
               "target": "a:nth-child(2) > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "aside > nav > a:nth-child(3)",
@@ -445,7 +97,7 @@
             {
               "target": "a:nth-child(3) > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "aside > nav > a:nth-child(8)",
@@ -455,7 +107,7 @@
             {
               "target": "a:nth-child(8) > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "nav > a:nth-child(11)",
@@ -465,7 +117,7 @@
             {
               "target": "a:nth-child(11) > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "nav > a:nth-child(12)",
@@ -475,7 +127,7 @@
             {
               "target": "a:nth-child(12) > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "nav > a:nth-child(14)",
@@ -485,7 +137,7 @@
             {
               "target": "a:nth-child(14) > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "nav > a[href$=\"pyq\"]",
@@ -495,7 +147,7 @@
             {
               "target": "a[href$=\"pyq\"] > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "nav > a:nth-child(16)",
@@ -505,7 +157,7 @@
             {
               "target": "a:nth-child(16) > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "nav > a[href$=\"faq\"]",
@@ -515,82 +167,27 @@
             {
               "target": "a[href$=\"faq\"] > span:nth-child(2)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.65 (foreground color: #2f3947, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "nav > a[href=\"/\"]",
-              "html": "<a href=\"/\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Home</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "nav > a[href$=\"academies\"]",
-              "html": "<a href=\"/academies\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Academies</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "nav > a[href$=\"data\"]",
-              "html": "<a href=\"/academies/data\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Data Analytics &amp; BI</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "nav > a[href$=\"statistics\"]",
-              "html": "<a href=\"/academies/data/statistics\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0px 4px; color: var(--text-4); text-decoration: none;\">Statistics for Analysts</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(6) > p",
-              "html": "<p style=\"color: var(--text-4); font-size: 14px; margin: 0px auto 28px; max-width: 400px;\">Pre-written content coming soon. Generate AI content instantly.</p>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(7) > div:nth-child(1) > div",
-              "html": "<div style=\"font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4); margin-bottom: 12px;\">Up Next</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": ".card-hover > div > div > div:nth-child(2)",
-              "html": "<div style=\"font-size: 13px; color: var(--text-4);\">Core concepts and commands — hands-on from the start</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.15 (foreground color: #64748b, background color: #060a14, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(7) > div:nth-child(2) > div:nth-child(1)",
-              "html": "<div style=\"font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-4); margin-bottom: 12px;\">Also Worth Exploring</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 1.85 (foreground color: #38404f, background color: #080e19, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "a:nth-child(1) > .card-hover > div:nth-child(1) > span:nth-child(3)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.77 (foreground color: #343e4d, background color: #090f1b, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.04 (foreground color: #3e4756, background color: #090f1b, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "a:nth-child(1) > .card-hover > div:nth-child(2)",
               "html": "<div style=\"font-size: 12px; color: var(--text-4);\">What to know or set up before starting</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.82 (foreground color: #343e4d, background color: #060b14, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.1 (foreground color: #3e4756, background color: #060b14, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "a:nth-child(2) > .card-hover > div:nth-child(1) > span:nth-child(3)",
               "html": "<span style=\"margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: var(--bg-2); color: var(--text-4); white-space: nowrap;\">Not yet written</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.77 (foreground color: #343e4d, background color: #090f1b, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.04 (foreground color: #3e4756, background color: #090f1b, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
               "target": "a:nth-child(2) > .card-hover > div:nth-child(2)",
               "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Step-by-step setup and installation guide</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 1.82 (foreground color: #343e4d, background color: #060b14, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a:nth-child(3) > .card-hover > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4);\">Core concepts and commands — hands-on from the start</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(3) > a[href$=\"statistics\"]",
-              "html": "<a href=\"/academies/data/statistics\" style=\"color: var(--text-4); font-size: 13px; text-decoration: none;\">← Back to all Statistics for Analysts modules</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "main > div:nth-child(8) > a",
-              "html": "<a href=\"/academies/data/statistics/prerequisites\" style=\"display: flex; align-items: center; gap: 6px; text-decoration: none; color: var(--accent); font-size: 13px; font-weight: 600;\">Prerequisites →",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              "summary": "Fix any of the following: Element has insufficient color contrast of 2.1 (foreground color: #3e4756, background color: #060b14, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
             }
           ]
         }
@@ -602,84 +199,11 @@
       "status": 200,
       "counts": {
         "critical": 0,
-        "serious": 13,
+        "serious": 0,
         "moderate": 0,
         "minor": 0
       },
-      "violations": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": [
-            {
-              "target": "a[href$=\"emr-practice\"]",
-              "html": "<a href=\"/emr-practice\" style=\"font-size: 12px; color: var(--accent); text-decoration: none;\">← Work queue</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.52 (foreground color: #2563eb, background color: #0d1526, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(2) > span",
-              "html": "<span style=\"color: var(--text-4);\">(78F)</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "main > div:nth-child(2) > div:nth-child(2) > div:nth-child(3)",
-              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">MRN DEMO-0001</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(2) > div:nth-child(4)",
-              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">Payer: Medicare (demo)</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(2) > div:nth-child(5)",
-              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">SOC date: 2027-01-14</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(2) > div:nth-child(6)",
-              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">Attending: Dr. Alan Reyes, MD</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(7)",
-              "html": "<div style=\"margin-left: auto; font-size: 13px; font-weight: 700; color: var(--accent);\">New referral</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.52 (foreground color: #2563eb, background color: #0d1526, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "button[role=\"tab\"]:nth-child(1)",
-              "html": "<button role=\"tab\" aria-selected=\"true\" style=\"padding: 10px 14px; ...\">",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
-              "html": "<div style=\"font-size: 11px; color: var(--text-4); border-bottom: 1px dashed var(--border); padding-bottom: 8px; margin-bottom: 12px;\">SynfraCore Practice EMR — fictional record — Referral / Intake</d",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(1) > div:nth-child(2) > div:nth-child(3)",
-              "html": "<div style=\"font-size: 10px; color: var(--text-4); text-align: right; margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 6px;\">Page 1 of 1</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(3) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4); margin-top: 6px; min-height: 16px;\">Type a code to look up its official description.</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button[type=\"button\"]",
-              "html": "<button type=\"button\" style=\"margin-bottom: 16px; padding: 8px 14px; border-radius: 6px; border: 1px dashed var(--border); background: transparent; color: var(--accent); cursor: pointer; font-size: 13",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(3) > div:nth-child(2) > div:nth-child(6)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4); margin-bottom: 16px;\">Attempts: 0 · Best score: —</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ]
-        }
-      ],
+      "violations": [],
       "error": null
     },
     {
@@ -687,54 +211,11 @@
       "status": 200,
       "counts": {
         "critical": 0,
-        "serious": 7,
+        "serious": 0,
         "moderate": 0,
         "minor": 0
       },
-      "violations": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": [
-            {
-              "target": "main > div > div:nth-child(1) > p",
-              "html": "<p style=\"color: var(--text-4); font-size: 15px;\">5 questions a day. No login, nothing to install — just open this page and answer.</p>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "main > div > div:nth-child(3) > div:nth-child(1) > span",
-              "html": "<span style=\"color: var(--text-4); font-weight: 400; margin-left: 8px;\">(best: 0)</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "main > div > div:nth-child(4) > div:nth-child(1)",
-              "html": "<div style=\"font-size: 12.5px; color: var(--text-4); padding: 8px 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px;\">166 days to UPSC Civil Servic",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "main > div > div:nth-child(4) > div:nth-child(2)",
-              "html": "<div style=\"font-size: 12.5px; color: var(--text-4); padding: 8px 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px;\">124 days to UPSC NDA &amp; NA",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(4) > div:nth-child(3)",
-              "html": "<div style=\"font-size: 12.5px; color: var(--text-4); padding: 8px 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px;\">124 days to UPSC CDS (I) (11 ",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(4) > div:nth-child(4)",
-              "html": "<div style=\"font-size: 12.5px; color: var(--text-4); padding: 8px 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px;\">Tentative: Jan–Mar 2027 · Sou",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.82 (foreground color: #64748b, background color: #0d1526, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(5) > div > div:nth-child(1)",
-              "html": "<div style=\"font-size: 12px; color: var(--text-4); margin-bottom: 10px;\">Question 1 of 5</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.08 (foreground color: #64748b, background color: #080d18, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ]
-        }
-      ],
+      "violations": [],
       "error": null
     },
     {
@@ -754,49 +235,11 @@
       "status": 200,
       "counts": {
         "critical": 0,
-        "serious": 6,
+        "serious": 0,
         "moderate": 0,
         "minor": 0
       },
-      "violations": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": [
-            {
-              "target": "a[href$=\"learn\"]",
-              "html": "<a href=\"/learn\" style=\"color: var(--text-4); text-decoration: none;\">Learn</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"teaching\"]",
-              "html": "<a href=\"/learn/teaching\" style=\"color: var(--text-4); text-decoration: none;\">Teaching</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "article[lang=\"hi\"] > div:nth-child(3) > a",
-              "html": "<a href=\"/learn/teaching/child-development-pedagogy/learning-theories\" style=\"font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 600;\">Read in English →</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.88 (foreground color: #2563eb, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(6) > div:nth-child(3) > div > span",
-              "html": "<span style=\"font-size: 13px; color: var(--text-4); font-weight: 600;\">Share:</span>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.21 (foreground color: #64748b, background color: #04080f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "a[href$=\"synfracore\"][rel=\"noopener noreferrer\"][target=\"_blank\"] > div:nth-child(2) > div:nth-child(2)",
-              "html": "<div style=\"color: var(--text-4); font-size: 13px;\">Exam tips, study groups, PYQ discussions — join learners preparing together</div>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 4.03 (foreground color: #64748b, background color: #04101a, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": "div:nth-child(7) > a[href$=\"contact\"]",
-              "html": "<a href=\"/contact\" style=\"color: var(--accent); font-weight: 600; text-decoration: none;\">संपर्क करें →</a>",
-              "summary": "Fix any of the following: Element has insufficient color contrast of 3.55 (foreground color: #2563eb, background color: #17140f, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ]
-        }
-      ],
+      "violations": [],
       "error": null
     }
   ]

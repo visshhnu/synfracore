@@ -26,9 +26,17 @@ select:focus-visible {
   --text-1:    #E8EDF5;
   --text-2:    #B0BDD0;
   --text-3:    #8B97B0;
-  --text-4:    #64748B;
-  --accent:    #2563EB;
+  /* CC-TASK-T1b Fix 7 (contrast): --text-4 and --accent are the smallest
+     steps from the old values (#64748B, #2563EB) that reach WCAG AA 4.5:1 as
+     text on every dark surface, --bg to --bg-3. --accent is for text and
+     outlines; --accent-fill keeps the old blue for filled buttons, where
+     white text sits on top (white on #3B82F6 would be only 3.68:1).
+     --amber-text is amber used as text: bright here, darker in light mode. */
+  --text-4:    #77859D;
+  --accent:    #3B82F6;
+  --accent-fill: #2563EB;
   --accent-2:  #7C3AED;
+  --amber-text: #F59E0B;
   --code-bg:   #060C18;
   --code-text: #CBD5E1;
   --table-hd:  #0D1526;
@@ -73,8 +81,12 @@ html.light {
   --text-1:    #0F172A;
   --text-2:    #1E293B;
   --text-3:    #475569;
-  --text-4:    #94A3B8;
+  /* CC-TASK-T1b Fix 7: was #94A3B8 (2.3:1 on --bg-1). #5E6C81 is 4.5:1 or
+     better on white, --bg, --bg-1 and the tinted home-page cards. --accent
+     already passes here (4.7:1 on --bg-1) and is unchanged. */
+  --text-4:    #5E6C81;
   --accent:    #2563EB;
+  --amber-text: #A34A08;
   --accent-2:  #7C3AED;
   --code-bg:   #F1F5F9;
   --code-text: #1E293B;
@@ -708,7 +720,7 @@ html.light div[style*="color: var(--text-3)"] {
   color: #475569 !important;
 }
 html.light div[style*="color: var(--text-4)"] {
-  color: #64748B !important;
+  color: var(--text-4) !important;
 }
 
 /* ══ LIGHT MODE NAV LINKS ══════════════════════════════════ */

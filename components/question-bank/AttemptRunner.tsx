@@ -397,7 +397,7 @@ export default function AttemptRunner({ attemptId, paperSlug, questions, initial
 
               <div style={{ textAlign: "right" }}>
                 {confirmingSubmit && (
-                  <p style={{ fontSize: "12px", color: "#F59E0B", marginBottom: "8px" }}>
+                  <p style={{ fontSize: "12px", color: "var(--amber-text)", marginBottom: "8px" }}>
                     {questions.length - answeredCount} question{questions.length - answeredCount === 1 ? "" : "s"} unanswered — submit anyway?
                   </p>
                 )}

@@ -141,7 +141,7 @@ export default function SearchPageClient() {
           <button key={cat} onClick={() => setActiveCategory(cat)} style={{
             padding: "6px 16px", borderRadius: "20px", fontSize: "13px", fontWeight: 600,
             border: "1px solid var(--border)", cursor: "pointer",
-            background: activeCategory === cat ? "var(--accent)" : "var(--bg-2)",
+            background: activeCategory === cat ? "var(--accent-fill)" : "var(--bg-2)",
             color: activeCategory === cat ? "white" : "var(--text-3)",
           }}>
             {cat}

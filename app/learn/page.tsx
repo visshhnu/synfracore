@@ -80,7 +80,7 @@ export default function LearnPage() {
             {categories.map(cat => (
               <span key={cat.id} style={{
                 padding: "5px 14px", borderRadius: "20px", fontSize: "12px", fontWeight: 600, cursor: "pointer",
-                background: cat.id === "all" ? "var(--accent)" : "var(--bg-2)",
+                background: cat.id === "all" ? "var(--accent-fill)" : "var(--bg-2)",
                 color: cat.id === "all" ? "white" : "var(--text-3)",
                 border: "1px solid var(--border)"
               }}>

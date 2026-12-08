@@ -22,7 +22,7 @@ export default function PaperCard({ paper, status }: Props) {
             <span style={{ fontWeight: 700, fontSize: "15px", color: "var(--text-1)" }}>{paper.title}</span>
           </div>
           {paper.is_premium && (
-            <span style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "10px", fontWeight: 700, padding: "3px 8px", borderRadius: "20px", background: "rgba(245,158,11,0.12)", color: "#F59E0B", whiteSpace: "nowrap" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "10px", fontWeight: 700, padding: "3px 8px", borderRadius: "20px", background: "rgba(245,158,11,0.12)", color: "var(--amber-text)", whiteSpace: "nowrap" }}>
               <Sparkles size={10} /> Premium
             </span>
           )}

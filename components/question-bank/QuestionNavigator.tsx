@@ -24,7 +24,7 @@ export default function QuestionNavigator({ total, currentIndex, answeredIndexes
         let bg = "var(--bg-2)";
         let color = "var(--text-3)";
         let border = "1px solid var(--border)";
-        if (isSkipped) { bg = "rgba(245,158,11,0.12)"; color = "#F59E0B"; border = "1px solid rgba(245,158,11,0.3)"; }
+        if (isSkipped) { bg = "rgba(245,158,11,0.12)"; color = "var(--amber-text)"; border = "1px solid rgba(245,158,11,0.3)"; }
         if (isAnswered) { bg = "rgba(16,185,129,0.12)"; color = "#10B981"; border = "1px solid rgba(16,185,129,0.3)"; }
         if (isCurrent) { border = "1px solid #3B82F6"; color = "#3B82F6"; bg = "rgba(59,130,246,0.1)"; }
         return (

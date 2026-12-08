@@ -335,7 +335,7 @@ function btnStyle(kind: "primary" | "secondary"): React.CSSProperties {
   return {
     padding: "9px 16px", borderRadius: "7px", fontSize: "13px", fontWeight: 600, cursor: "pointer",
     border: kind === "primary" ? "none" : "1px solid var(--border)",
-    background: kind === "primary" ? "var(--accent)" : "var(--bg-2)",
+    background: kind === "primary" ? "var(--accent-fill)" : "var(--bg-2)",
     color: kind === "primary" ? "white" : "var(--text-2)",
   };
 }
