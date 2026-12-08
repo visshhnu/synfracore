@@ -270,6 +270,29 @@ async function main() {
     dailyOnResult.alternates.canonical === dailyOffResult.alternates.canonical
   );
 
+  // ── /premium page (static, no params — CC-TASK-P1 Part 3) ──────────────
+  const premiumOn = await loadGenerateMetadata("app/premium/page.tsx");
+  const premiumOff = await loadGenerateMetadata("app/premium/page.tsx", { disableOverrides: true });
+  const premiumOnResult = await premiumOn({});
+  const premiumOffResult = await premiumOff({});
+  check(
+    "/premium page, overridden path: title/description match lib/data/seoOverrides.ts exactly",
+    premiumOnResult.title === seoOverrides["/premium"].title && premiumOnResult.description === seoOverrides["/premium"].description,
+    `got title=${JSON.stringify(premiumOnResult.title)}, description=${JSON.stringify(premiumOnResult.description)}\n         expected=${JSON.stringify(seoOverrides["/premium"])}`
+  );
+  check("/premium page, overridden path: title differs from the un-overridden computation", premiumOnResult.title !== premiumOffResult.title);
+  check(
+    "/premium page, overridden path: canonical unchanged from the un-overridden computation",
+    premiumOnResult.alternates.canonical === premiumOffResult.alternates.canonical
+  );
+  // 47 = 60 (Google's title limit) minus the 13 characters of the
+  // " | SynfraCore" suffix the root layout's title template adds.
+  check(
+    "/premium override: title is 47 characters or fewer, description 155 or fewer",
+    [...seoOverrides["/premium"].title].length <= 47 && [...seoOverrides["/premium"].description].length <= 155,
+    `title=${[...seoOverrides["/premium"].title].length}, description=${[...seoOverrides["/premium"].description].length}`
+  );
+
   // ── /certifications/[id] page (override layer wired, no overrides used by Part 2) ──
   const certOn = await loadGenerateMetadata("app/certifications/[id]/page.tsx");
   const certOff = await loadGenerateMetadata("app/certifications/[id]/page.tsx", { disableOverrides: true });

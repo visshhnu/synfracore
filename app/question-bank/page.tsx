@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getPaperCatalog, getAttemptStatusesForPapers, type QuestionPaper } from "@/lib/supabase/questionBank";
 import PaperCard from "@/components/question-bank/PaperCard";
 import { examTypeGroupMap } from "@/lib/data/navigation";
+import { premiumLabel, PREMIUM_INFO_PATH } from "@/lib/billing/config";
 
 type Props = { searchParams: Promise<{ examType?: string }> };
 
@@ -113,6 +114,10 @@ export default async function QuestionBankPage({ searchParams }: Props) {
             <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: "30px", fontWeight: 800, marginBottom: "10px" }}>Question Bank</h1>
             <p style={{ color: "var(--text-3)", fontSize: "15px", maxWidth: "640px", lineHeight: 1.7 }}>
               Full-length, 100-question practice exams with shuffled questions, instant scoring, and detailed explanations for every answer.
+            </p>
+            <p style={{ color: "var(--text-3)", fontSize: "13px", maxWidth: "640px", lineHeight: 1.7, marginTop: "8px" }}>
+              {premiumLabel().note}{" "}
+              <Link href={PREMIUM_INFO_PATH} prefetch={false} style={{ color: "var(--text-1)", textDecoration: "underline", fontWeight: 600 }}>What is Premium?</Link>
             </p>
           </>
         )}

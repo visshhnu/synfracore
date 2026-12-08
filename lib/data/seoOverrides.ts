@@ -150,6 +150,13 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "Daily 5: Free Daily Quiz for Exams & Tech",
     description: "5 free questions a day, a streak to keep, and a countdown to your exam. No login, no app — just 5 questions, every day.",
   },
+  // CC-TASK-P1 Part 3: what Premium is, and that it is free during launch.
+  // Title kept to 47 characters or fewer, so it still fits in 60 with the
+  // " | SynfraCore" suffix the root layout adds.
+  "/premium": {
+    title: "Premium Practice — Free During Launch",
+    description: "What SynfraCore Premium is: full practice papers, free for signed-in users during our launch period. Core lessons always stay free.",
+  },
 };
 
 export function getSeoOverride(path: string): SeoOverride | undefined {

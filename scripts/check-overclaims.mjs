@@ -140,6 +140,25 @@ for (const filePath of files) {
   }
 }
 
+// CC-TASK-P1 Part 4: pricing wording. About and Terms may say that
+// everything is free only together with the launch-period sentence —
+// some papers are marked Premium, and they are free only for now. Saying
+// "everything is free" on its own would promise more than is true.
+// (The wording itself lives in the two pages; lib/billing/config.ts holds
+// the matching labels.)
+const PRICING_PAGES = ["app/about/page.tsx", "app/terms/page.tsx"];
+const SAYS_ALL_FREE = /\beverything\b[^.]{0,40}\bis free\b/i;
+const LAUNCH_SENTENCE = "free for signed-in users during our launch period and may need a paid plan later";
+for (const relPath of PRICING_PAGES) {
+  const abs = join(ROOT, relPath);
+  if (!existsSync(abs)) { failures.push(`${relPath}: file is missing (pricing-wording check).`); continue; }
+  const text = stripTsComments(readFileSync(abs, "utf8")).replace(/&apos;|’/g, "'").replace(/\s+/g, " ");
+  const allFree = SAYS_ALL_FREE.exec(text);
+  if (allFree && !text.includes(LAUNCH_SENTENCE)) {
+    failures.push(`${relPath}: says "${allFree[0]}" without the launch-period sentence ("They're ${LAUNCH_SENTENCE}."). Premium papers exist — say so next to it.`);
+  }
+}
+
 // A stale allow-list entry hides nothing today but would silently allow a
 // future overclaim on a line that happens to contain the same words.
 const stale = ALLOW.filter((a) => !allowUsed.has(a));

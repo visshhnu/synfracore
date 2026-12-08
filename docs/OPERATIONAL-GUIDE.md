@@ -370,6 +370,35 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     pilot pages: English twin exists, number/`<!-- example: id -->` tag
     parity, sentence length, Devanagari-letter percentage, hreflang wiring
     (Phase-D4 Part 4).
+34. **`test:emr-input`** — tests the Practice EMR's forgiving ICD-10-CM
+    code entry (`lib/emr-practice/normalizeIcdCode.ts`): trim/uppercase,
+    comma-as-decimal, leading 1/0 typed for I/O, a missing dot, and
+    multi-code detection (`fix(emr-practice)`, cf60396).
+35. **`check:overclaims`** — guards against marketing overclaims about
+    SynfraCore itself in user-facing files ("most comprehensive", "#1",
+    "trusted by", "Crack Every Exam", "Get Hired", "Expert-written", job or
+    pass guarantees). Factual uses about something else go in the script's
+    `ALLOW` list with a reason (T1/T1b). **Also guards pricing wording
+    (P1):** `app/about/page.tsx` and `app/terms/page.tsx` may say
+    "everything … is free" only together with the launch-period sentence
+    ("free for signed-in users during our launch period and may need a
+    paid plan later").
+36. **`check:page-trust`** — guards `data/page-trust.json`, the data
+    behind the "Sources · Last checked · Expert review" line
+    (`components/trust/TrustLine.tsx`): every path is a real route, every
+    source is https, dates are valid and not in the future, `preparedBy`
+    is null or a non-empty string, `reviewer` is null or a real
+    `{ name, credential }` (T1/T1b).
+37. **`test:premium`** — keeps the launch-period switch, the access check
+    and the labels in step (P1). While
+    `PREMIUM_FREE_DURING_LAUNCH` (`lib/billing/config.ts`) is true:
+    `hasActivePremiumAccess("any")` must be true and `premiumLabel()`
+    must return the "Free during launch" wording. If the flag is ever
+    false: the labels must say "needs a premium plan" **and**
+    `hasActivePremiumAccess()` must no longer let everyone in — so the
+    flag cannot be flipped before a real subscription lookup exists. Also
+    fails if a question-bank UI file hard-codes a premium label instead of
+    calling `premiumLabel()`.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -417,10 +446,55 @@ covered by the architecture overview above.
 - **The resume builder** — `/resume-builder`, fully offline (no AI call,
   no network request) — see `lib/resume-builder/`,
   `components/resume-builder/`, guarded by `check:resume-offline`.
-- **The premium gate** — `question_papers.is_premium`,
-  `lib/billing/access.ts`'s `hasActivePremiumAccess()` (currently a
-  sign-in-only stub, not a real payments check — see Known-Open Items),
-  enforced server-side in `app/api/question-bank/start/route.ts`.
+- **The premium gate — "Premium, free during launch" (P1, 2026-12-08)** —
+  owner decision: the papers marked `question_papers.is_premium` stay
+  marked premium, stay **free for any signed-in user** for the launch
+  period (expected 1–2 years, until payments are ready), and the site says
+  so openly. Core lessons stay free forever.
+  - **The one switch**: `PREMIUM_FREE_DURING_LAUNCH` in
+    `lib/billing/config.ts` (`true` today). `lib/billing/access.ts`'s
+    `hasActivePremiumAccess()` returns true while it is on; the gate is
+    still enforced server-side in `app/api/question-bank/start/route.ts`
+    (sign-in required to start any paper — unchanged).
+  - **Labels**: `premiumLabel()` in the same file returns the badge and
+    note text for the current flag state. UI must call it, never hard-code
+    the words: `components/question-bank/PremiumBadge.tsx` (used by
+    `PaperCard.tsx` and the paper page; links to `/premium`),
+    `app/question-bank/[paperSlug]/page.tsx` (note under the paper
+    details; `PremiumSignInPrompt.tsx` shows "Sign in (free) to start
+    this premium paper." to signed-out visitors), and the
+    `/question-bank` header.
+  - **`/premium`** (`app/premium/page.tsx`) — static page explaining
+    what is free forever, what is Premium, what is planned, and why it is
+    free now. Its premium-paper count and exam-type list come from
+    `getPaperCatalog()` through the anonymous Supabase client
+    (`lib/supabase/public.ts`) **at build time** — the number refreshes
+    on each deploy, not per request. If that query fails during a build
+    the page still builds, without a number. Listed in
+    `PUBLIC_STATIC_PREFIXES` (`proxy.ts`), `app/sitemap.ts` and
+    `lib/data/seoOverrides.ts`. Its "tell me when plans start" box is
+    the existing Weekly Digest form (`/api/subscribe`) — there is no
+    separate list.
+  - **Same wording everywhere**: About (premium paragraph) and Terms
+    (Pricing) carry the same four sentences; guarded by `check:overclaims`
+    (Section 3, item 35). `test:premium` (item 37) guards the flag,
+    access check and labels.
+  - **No database change was made for this**, and none is needed:
+    `is_premium` values are untouched. BCHHC rows are untouched — they
+    only pick up the new badge text like every other premium paper.
+  - **Not covered**: `/pyq-bank` has its own premium badge
+    (`app/pyq-bank/page.tsx`, `app/pyq-bank/[slug]/page.tsx`) that
+    still says plain "Premium"; it uses the same
+    `hasActivePremiumAccess()` so access is the same, only the label
+    was not in P1's scope.
+  - **Ending the launch period** (not before payments are live), in this
+    order: (1) write the real subscription lookup in
+    `lib/billing/access.ts`; (2) set the flag to `false`; (3) rewrite
+    `/premium`, the About paragraph and Terms Pricing (billing,
+    cancellation, refunds) and announce it on `/premium` first, as that
+    page promises; (4) run `test:premium` and `check:overclaims`.
+    Setting the flag to `false` alone changes the labels but does not
+    lock anything — `test:premium` fails the build in that state.
 
 ---
 
@@ -435,6 +509,27 @@ covered by the architecture overview above.
 - **Monthly**: run the E1 backup job, then `check-backup.sh`, once E1 is
   merged (not merged as of this writing — see Known-Open Items).
 - **Monthly**: review Search Console.
+- **Monthly: check premium demand** (P1). Run this read-only query in the
+  Supabase SQL editor. It counts attempts started in the last 30 days on
+  premium vs free papers. BCHHC is left out by `exam_type`; it returns
+  counts only and reads no question or answer data. Keep the numbers
+  month by month — they are the evidence for when (and whether) paid
+  plans are worth building.
+  ```sql
+  -- Read-only. Premium vs free paper attempts, last 30 days. Counts only.
+  SELECT
+    CASE WHEN qp.is_premium THEN 'premium' ELSE 'free' END AS paper_kind,
+    COUNT(*)                    AS attempts_started,
+    COUNT(pa.submitted_at)      AS attempts_submitted,
+    COUNT(DISTINCT pa.user_id)  AS learners,
+    COUNT(DISTINCT pa.paper_id) AS papers_used
+  FROM paper_attempts pa
+  JOIN question_papers qp ON qp.id = pa.paper_id
+  WHERE pa.started_at >= now() - interval '30 days'
+    AND qp.exam_type NOT ILIKE 'bchhc%'
+  GROUP BY 1
+  ORDER BY 1;
+  ```
 - **Before early 2027**: the Supabase legacy-key check (Section 1) — do
   it before Supabase actually disables legacy `eyJ…` `anon`/`service_role`
   keys.

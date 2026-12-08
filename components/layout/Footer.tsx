@@ -38,6 +38,7 @@ const platformLinks = [
   { name: "Roadmaps", href: "/roadmaps" },
   { name: "Certifications", href: "/certifications" },
   { name: "Practice Exams", href: "/question-bank" },
+  { name: "Premium", href: "/premium" },
   { name: "Interview Hub", href: "/interview" },
   { name: "Troubleshooting", href: "/troubleshooting" },
   { name: "AI Assistant", href: "/ai-assistant" },

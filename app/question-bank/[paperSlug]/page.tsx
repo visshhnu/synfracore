@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
-import { Sparkles } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getPaperBySlug, getLatestInProgressAttempt, getLatestSubmittedAttempt } from "@/lib/supabase/questionBank";
 import AttemptStatusButtons from "@/components/question-bank/AttemptStatusButtons";
+import PremiumBadge from "@/components/question-bank/PremiumBadge";
+import PremiumSignInPrompt from "@/components/question-bank/PremiumSignInPrompt";
+import { premiumLabel, PREMIUM_INFO_PATH } from "@/lib/billing/config";
 
 type Props = { params: Promise<{ paperSlug: string }>; searchParams: Promise<{ error?: string; locked?: string }> };
 
@@ -63,14 +65,15 @@ export default async function PaperLandingPage({ params, searchParams }: Props) 
       </nav>
 
       <div style={{ padding: "32px", borderRadius: "14px", border: "1px solid var(--border)", background: "var(--bg-1)" }}>
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px", marginBottom: "14px" }}>
+        <div style={{ marginBottom: "14px" }}>
           <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: "24px", fontWeight: 800 }}>{paper.title}</h1>
-          {paper.is_premium && (
-            <span style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "11px", fontWeight: 700, padding: "4px 10px", borderRadius: "20px", background: "rgba(245,158,11,0.12)", color: "var(--amber-text)", whiteSpace: "nowrap" }}>
-              <Sparkles size={11} /> Premium
-            </span>
-          )}
         </div>
+
+        {paper.is_premium && (
+          <div style={{ marginBottom: "14px" }}>
+            <PremiumBadge size="md" />
+          </div>
+        )}
 
         <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "16px" }}>
           {paper.focus_tags.map((tag) => (
@@ -82,11 +85,24 @@ export default async function PaperLandingPage({ params, searchParams }: Props) 
           {paper.question_count} questions · {paper.difficulty} difficulty · questions and options are shuffled per attempt.
         </p>
 
+        {/* CC-TASK-P1: wording only — access is unchanged. premiumLabel()
+            follows the launch-period flag in lib/billing/config.ts. */}
+        {paper.is_premium && (
+          <p style={{ color: "var(--text-3)", fontSize: "13px", lineHeight: 1.7, marginBottom: "16px", padding: "10px 14px", borderRadius: "8px", border: "1px solid var(--border)", background: "var(--bg-2)" }}>
+            {premiumLabel().note}{" "}
+            <Link href={PREMIUM_INFO_PATH} prefetch={false} style={{ color: "var(--text-1)", textDecoration: "underline" }}>What is Premium?</Link>
+          </p>
+        )}
+        {paper.is_premium && <PremiumSignInPrompt initialSignedIn={!!userId} />}
+
         {error === "1" && (
           <p style={{ fontSize: "13px", color: "#F87171", marginBottom: "16px" }}>⚠️ Something went wrong starting your attempt — please try again.</p>
         )}
         {locked === "1" && (
-          <p style={{ fontSize: "13px", color: "var(--amber-text)", marginBottom: "16px" }}>This paper requires premium access.</p>
+          // Only reachable once the launch period is over (the start route sends
+          // ?locked=1 when hasActivePremiumAccess() is false). It cannot appear
+          // today, so it always uses the "payments are live" wording.
+          <p style={{ fontSize: "13px", color: "var(--amber-text)", marginBottom: "16px" }}>{premiumLabel(false).note}</p>
         )}
 
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>

@@ -83,7 +83,7 @@ const letterSections = [
     heading: "Education should be accessible",
     paragraphs: [
       "Core content on SynfraCore is free, and it's staying that way. Whether you can afford a ₹50,000 bootcamp shouldn't decide whether you get to learn DevOps, Cloud, or anything else here properly.",
-      "Today everything on SynfraCore is free. In future, some advanced practice papers may become paid, to cover their cost. Core lessons will stay free.",
+      "Today everything on SynfraCore is free. Some practice papers are marked Premium. They're free for signed-in users during our launch period and may need a paid plan later. Core lessons will always stay free.",
     ],
   },
   {

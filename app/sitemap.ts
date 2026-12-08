@@ -37,6 +37,7 @@ const staticPages = [
   { url: "/practice",      priority: 0.7, freq: "weekly"  },
   { url: "/emr-practice",  priority: 0.7, freq: "weekly"  },
   { url: "/daily",         priority: 0.8, freq: "daily"   },
+  { url: "/premium",       priority: 0.5, freq: "monthly" },
   { url: "/search",        priority: 0.5, freq: "monthly" },
   { url: "/about",         priority: 0.5, freq: "monthly" },
   { url: "/contact",       priority: 0.4, freq: "monthly" },
