@@ -7,6 +7,8 @@
 //   - every key is a real route on this site
 //   - every source url is https
 //   - lastChecked is a real date, not in the future
+//   - preparedBy is null or a non-empty string (a real name, given with
+//     that person's consent)
 //   - reviewer is null until a real, named person with a real credential
 //     has actually reviewed that page. Never fill it in on their behalf.
 import pageTrustData from "@/data/page-trust.json";
@@ -17,6 +19,9 @@ export type PageTrust = {
   sources: TrustSource[];
   /** YYYY-MM-DD */
   lastChecked: string;
+  /** Who prepared the page. null until the owner supplies a name, with
+   * that person's consent. Never fill it in on someone's behalf. */
+  preparedBy?: string | null;
   reviewer: TrustReviewer | null;
   /** Optional plain-English note on what was (and was not) checked. */
   note?: string;

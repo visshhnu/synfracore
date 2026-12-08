@@ -7,7 +7,7 @@ const steps = [
   { icon: "🏗️", label: "Build", desc: "Real projects" },
   { icon: "🔧", label: "Troubleshoot", desc: "Fix real issues" },
   { icon: "🏆", label: "Certify", desc: "Get certified" },
-  { icon: "💼", label: "Get Hired", desc: "Career ready" },
+  { icon: "💼", label: "Get Job-Ready", desc: "Career ready" },
 ];
 
 export default function JourneySection() {

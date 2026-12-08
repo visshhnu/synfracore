@@ -83,7 +83,7 @@ const letterSections = [
     heading: "Education should be accessible",
     paragraphs: [
       "Core content on SynfraCore is free, and it's staying that way. Whether you can afford a ₹50,000 bootcamp shouldn't decide whether you get to learn DevOps, Cloud, or anything else here properly.",
-      "Some content is premium — full practice exam papers for certifications and competitive exams. Those take real, ongoing work to build and keep accurate, so they're priced fairly. This isn't about locking knowledge behind a paywall. It's what makes it possible to keep building everything else for free. A small, honest price on a narrow slice of content, so the rest can stay free — for good.",
+      "Today everything on SynfraCore is free. In future, some advanced practice papers may become paid, to cover their cost. Core lessons will stay free.",
     ],
   },
   {
@@ -255,7 +255,7 @@ export default function AboutPage() {
               We want you to know exactly how far you can trust a page here.
             </p>
             <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
-              <strong>How it is written.</strong> Content on SynfraCore is written with AI assistance and checked against official sources, such as exam notifications, the official medical code lists and vendor documentation. One person runs this site. Not every page has been read by a subject expert.
+              <strong>How it is written.</strong> Most lessons, notes and practice material on SynfraCore were prepared by the founder and a small team, from hands-on work and study. We use AI to align the material to a common structure, simplify the language and add examples. Every page is then checked against official sources, such as exam notifications, the official medical code lists and vendor documentation, and by the automated checks below. Not every page has yet been reviewed by an independent, credentialed subject expert, and we show that openly.
             </p>
             <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 8px" }}>
               <strong>What is checked automatically.</strong> Before the site is updated, automated checks run. If one fails, the update is blocked. Some of them:

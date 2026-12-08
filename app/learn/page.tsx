@@ -47,7 +47,7 @@ export default function LearnPage() {
         <div className="badge badge-blue" style={{ marginBottom: "16px" }}>{live.length} Boards · {totalChapters}+ Chapters</div>
         <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "42px", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "14px", lineHeight: 1.1 }}>
           Learn Anything.<br />
-          <span style={{ background: "linear-gradient(135deg,#3B82F6,#8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Crack Every Exam.</span>
+          <span style={{ background: "linear-gradient(135deg,#3B82F6,#8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Prepare for Exams.</span>
         </h1>
         <p style={{ color: "var(--text-3)", fontSize: "18px", maxWidth: "560px", margin: "0 auto", lineHeight: 1.6 }}>
           Chapter-wise content with PYQs, MCQs, and revision notes —

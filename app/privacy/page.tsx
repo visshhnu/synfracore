@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 // NOT reviewed by a lawyer (the page says so, visibly). Do not remove that
 // note until a real legal review has happened.
 
-const LAST_UPDATED = "7 December 2026";
+const LAST_UPDATED = "8 December 2026";
 const CONTACT_EMAIL = "hello@synfracore.com";
 
 const h2: CSSProperties = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "20px", color: "var(--text-1)", margin: "0 0 12px" };
@@ -150,8 +150,8 @@ export default function PrivacyPage() {
           <li><strong>Supabase</strong> — our database: your profile copy, learning data and error logs. <Ext href="https://supabase.com/privacy">Supabase privacy policy</Ext></li>
           <li><strong>Cloudflare</strong> — hosting, security, page-visit analytics, the AI Assistant, and storage for blog comments. <Ext href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</Ext></li>
           <li><strong>Resend</strong> — sending the Weekly Digest and holding the mailing list. <Ext href="https://resend.com/legal/privacy-policy">Resend privacy policy</Ext></li>
-          {/* components/layout/Navbar.tsx loads translate.google.com/translate_a/element.js on every page */}
-          <li><strong>Google Translate</strong> — the translate menu at the top of the site. To make that menu work, your browser loads a small script from Google on each page, so Google receives your IP address and browser details. If you pick a language, the page text is sent to Google to be translated. <Ext href="https://policies.google.com/privacy">Google privacy policy</Ext></li>
+          {/* components/layout/Navbar.tsx loads translate.google.com/translate_a/element.js only when the language menu is first opened, or at page load if the googtrans cookie is already set (CC-TASK-T1b Fix 6) */}
+          <li><strong>Google Translate</strong> — the translate menu at the top of the site. To make that menu work, your browser loads a small script from Google only when you open the language menu (or if you chose a language earlier), so Google then receives your IP address and browser details. If you pick a language, the page text is sent to Google to be translated. <Ext href="https://policies.google.com/privacy">Google privacy policy</Ext></li>
         </ul>
         <p style={p}>These companies run servers in several countries. Your data may be processed outside India.</p>
         <p style={p}>We may also share data if the law requires it.</p>

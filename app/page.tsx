@@ -72,7 +72,7 @@ const journey = [
   { step: "03", title: "Build", desc: "Real projects that go straight to your portfolio", icon: Construction },
   { step: "04", title: "Test Yourself", desc: "MCQs, PYQs, and scenario-based questions", icon: CheckCircle },
   { step: "05", title: "Get Certified", desc: "Structured prep for 13 industry certifications", icon: Trophy },
-  { step: "06", title: "Get Hired", desc: "Interview Q&A, resume tips, and career roadmaps", icon: Briefcase },
+  { step: "06", title: "Get Job-Ready", desc: "Interview Q&A, resume tips, and career roadmaps", icon: Briefcase },
 ];
 
 // Product screenshots — regenerate via `node scripts/screenshot-marketing-sections.mjs`
@@ -122,7 +122,7 @@ export default function Home() {
 
         <div style={{ maxWidth: "1200px", margin: "0 auto", position: "relative" }}>
           <h1 className="display-xl" style={{ marginBottom: "16px", maxWidth: "900px" }}>
-            Learn Anything.{" "}<span className="grad-blue">Crack Every Exam.</span>{" "}Get Hired
+            Learn Anything.{" "}<span className="grad-blue">Prepare for Exams.</span>{" "}Get Job-Ready.
           </h1>
 
           <p className="body-lg" style={{ maxWidth: "620px", marginBottom: "8px", fontWeight: 600, color: "var(--text-2)", fontSize: "20px" }}>

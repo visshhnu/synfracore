@@ -13,7 +13,7 @@ import ErrorLogListener from "@/components/ErrorLogListener";
 
 export const metadata: Metadata = {
   title: { default: "SynfraCore — Learn DevOps, Cloud & AI", template: "%s | SynfraCore" },
-  description: "Master DevOps, Cloud, AI, Databases, Security and more with interactive labs, real projects, and interview prep. 101 technologies, 10 learning tracks.",
+  description: "Learn DevOps, Cloud, AI, data and exam prep with practice questions, job simulators and simple explanations.",
   keywords: ["DevOps", "Kubernetes", "Docker", "AWS", "Terraform", "Python", "AI", "LLM", "Cloud", "learn devops online", "devops course india"],
   authors: [{ name: "SynfraCore" }],
   creator: "SynfraCore",

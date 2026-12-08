@@ -244,7 +244,7 @@ export default function Hero() {
                 }}
               >
                 <p style={{ color: "var(--text-4)", fontSize: "12px", fontWeight: 500, letterSpacing: "0.06em" }}>
-                  LEARN → PRACTICE → BUILD → TROUBLESHOOT → CERTIFY → GET HIRED
+                  LEARN → PRACTICE → BUILD → TROUBLESHOOT → CERTIFY → GET JOB-READY
                 </p>
               </div>
             </div>

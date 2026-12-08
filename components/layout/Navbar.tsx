@@ -19,6 +19,33 @@ type GoogleTranslateWindow = Window & {
   google?: { translate: { TranslateElement: new (opts: Record<string, unknown>, id: string) => unknown } };
 };
 
+// CC-TASK-T1b Fix 6: Google's translate script is loaded on demand, not on
+// every page. Loading it makes the visitor's browser contact Google, so it
+// now happens only (a) the first time the visitor opens the language menu,
+// or (b) at page load when a "googtrans" cookie shows they already picked a
+// language on an earlier visit — otherwise their translation would stop.
+// Safe to call more than once: __gtLoaded makes every later call a no-op.
+// app/privacy/page.tsx section 5 describes exactly this — keep them in step.
+function loadGoogleTranslate() {
+  if (typeof window === "undefined") return;
+  const w = window as GoogleTranslateWindow;
+  if (w.__gtLoaded) return;
+  w.__gtLoaded = true;
+  w.googleTranslateElementInit = function () {
+    try { new w.google!.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element"); } catch {}
+  };
+  const s = document.createElement("script");
+  s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  s.async = true; s.defer = true;
+  document.head.appendChild(s);
+}
+
+// True when the visitor chose a language earlier (translate() below sets
+// "googtrans=/en/<code>"; choosing English clears it).
+function hasChosenLanguage() {
+  return typeof document !== "undefined" && /(?:^|;\s*)googtrans=\/[^;]+/.test(document.cookie);
+}
+
 // ── Language Switcher ─────────────────────────────────────
 function LanguageSwitcher() {
   const [open, setOpen] = useState(false);
@@ -49,7 +76,7 @@ function LanguageSwitcher() {
   return (
     <div ref={ref} style={{ position: "relative", flexShrink: 0 }}>
       <div id="google_translate_element" style={{ display: "none" }} />
-      <button onClick={() => setOpen(o => !o)} title="Translate" style={{ display: "flex", alignItems: "center", gap: "4px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "7px", padding: "5px 8px", cursor: "pointer", color: "var(--text-3)", fontFamily: "inherit" }}>
+      <button onClick={() => { loadGoogleTranslate(); setOpen(o => !o); }} title="Translate" style={{ display: "flex", alignItems: "center", gap: "4px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "7px", padding: "5px 8px", cursor: "pointer", color: "var(--text-3)", fontFamily: "inherit" }}>
         <Globe size={14} /><ChevronDown size={10} />
       </button>
       {open && (
@@ -257,17 +284,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
+  // Google Translate: at page load, only for a visitor who already picked a
+  // language (see loadGoogleTranslate above). Everyone else gets the script
+  // only if they open the language menu.
   useEffect(() => {
-    const w = window as GoogleTranslateWindow;
-    if (typeof window === "undefined" || w.__gtLoaded) return;
-    w.__gtLoaded = true;
-    w.googleTranslateElementInit = function () {
-      try { new w.google!.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element"); } catch {}
-    };
-    const s = document.createElement("script");
-    s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    s.async = true; s.defer = true;
-    document.head.appendChild(s);
+    if (hasChosenLanguage()) loadGoogleTranslate();
   }, []);
 
   useEffect(() => {

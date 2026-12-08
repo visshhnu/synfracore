@@ -191,7 +191,7 @@ export default function Footer() {
             © 2026 SynfraCore. Built for the community. Education should be free.
           </p>
           <p style={{ color: "var(--text-3)", fontSize: "11px", letterSpacing: "0.1em" }}>
-            LEARN → PRACTICE → BUILD → GET HIRED
+            LEARN → PRACTICE → BUILD → GET JOB-READY
           </p>
         </div>
       </div>

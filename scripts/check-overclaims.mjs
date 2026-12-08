@@ -40,11 +40,16 @@ const PHRASES = [
   { re: /\b100\s?% (?:placement|job|pass|success|selection|guarantee)/gi, label: "100% placement/job/pass" },
   { re: /\b(?:job|placement|pass|selection|rank|success|result)s? guarantee[ds]?\b/gi, label: "job/placement/pass guarantee" },
   { re: /\bguarantee[ds]? (?:a |an |you |your |you a |of )?(?:job|placement|pass|passing|selection|rank|success|result|admission|interview call)s?\b/gi, label: "guaranteed job/placement/pass" },
+  // CC-TASK-T1b Fix 2: outcome promises. Nobody can promise an exam result or a job.
+  { re: /\bcrack every exam\b/gi, label: "Crack Every Exam" },
+  { re: /\bget hired\b/gi, label: "Get Hired" },
+  { re: /\bguaranteed (?:job|placement|selection|pass|result|rank)s?\b/gi, label: "Guaranteed job" },
   { re: /\b(?:award[- ]winning|industry[- ]leading|world[- ]class|unrivalled|unparalleled)\b/gi, label: "award-winning / industry-leading / world-class" },
 ];
 
 // Factual uses — not claims about SynfraCore. { file, contains, why }.
 const ALLOW = [
+  { file: "lib/data/blogPosts.ts", contains: "What to Build to Get Hired", why: "heading in a career-advice blog post about portfolio projects, not a promise by SynfraCore" },
   { file: "lib/data/academies.ts", contains: "The world's leading cloud platform", why: "describes AWS's market position, not SynfraCore" },
   { file: "lib/data/academies.ts", contains: "World's most popular open-source relational database", why: "describes MySQL, not SynfraCore" },
   { file: "lib/data/labs.ts", contains: "Trivy is the most comprehensive scanner", why: "compares a security scanner, not SynfraCore" },

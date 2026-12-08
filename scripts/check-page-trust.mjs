@@ -13,6 +13,7 @@
 //      An empty list is allowed only with a `note` saying why — a blank
 //      "Sources:" with no explanation is not honest enough.
 //   3. `lastChecked` is a real YYYY-MM-DD date and not in the future.
+//   3b. `preparedBy` is null or a non-empty string (CC-TASK-T1b Fix 1).
 //   4. `reviewer` is null, or { name, credential } with both filled in.
 //      (This script cannot tell a real reviewer from an invented one —
 //      that is on whoever edits the file. See lib/trust/pageTrust.ts.)
@@ -85,6 +86,7 @@ const isFilled = (v) => typeof v === "string" && v.trim().length > 0;
 const paths = Object.keys(data);
 let sourceCount = 0;
 let reviewed = 0;
+let prepared = 0;
 
 for (const path of paths) {
   const e = data[path];
@@ -114,6 +116,13 @@ for (const path of paths) {
   if (!isValidISODate(e.lastChecked)) fail(`${label}: "lastChecked" (${JSON.stringify(e.lastChecked)}) is not a valid YYYY-MM-DD date.`);
   else if (e.lastChecked > latestToday) fail(`${label}: "lastChecked" (${e.lastChecked}) is in the future.`);
 
+  if (!("preparedBy" in e)) {
+    fail(`${label}: "preparedBy" is missing — use null until the owner supplies a name.`);
+  } else if (e.preparedBy !== null) {
+    if (!isFilled(e.preparedBy)) fail(`${label}: "preparedBy" must be null or a non-empty string.`);
+    else prepared++;
+  }
+
   if (!("reviewer" in e)) {
     fail(`${label}: "reviewer" is missing — use null until a real person has reviewed the page.`);
   } else if (e.reviewer !== null) {
@@ -127,13 +136,13 @@ for (const path of paths) {
   if ("note" in e && !isFilled(e.note)) fail(`${label}: "note" is present but empty.`);
 
   for (const key of Object.keys(e)) {
-    if (!["sources", "lastChecked", "reviewer", "note"].includes(key)) fail(`${label}: unknown key "${key}".`);
+    if (!["sources", "lastChecked", "preparedBy", "reviewer", "note"].includes(key)) fail(`${label}: unknown key "${key}".`);
   }
 }
 
 if (paths.length === 0) fail(`${FILE} has no entries.`);
 
-console.log(`check:page-trust — ${paths.length} path(s), ${sourceCount} source link(s), ${reviewed} with a named reviewer, ${paths.length - reviewed} marked "expert review: pending".`);
+console.log(`check:page-trust — ${paths.length} path(s), ${sourceCount} source link(s), ${prepared} with "prepared by" set, ${reviewed} with a named reviewer, ${paths.length - reviewed} marked "expert review: pending".`);
 
 if (failures.length > 0) {
   console.error(`\ncheck:page-trust — FAIL: ${failures.length} issue(s):\n`);

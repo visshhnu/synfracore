@@ -3,7 +3,9 @@ import type { CSSProperties } from "react";
 import { getPageTrust, formatTrustDate } from "@/lib/trust/pageTrust";
 
 // CC-TASK-T1 Part 3 — the trust line at the top of flagship pages:
-//   Sources · Last checked · Expert review · Report a mistake
+//   Sources · Last checked · [Prepared by] · Expert review · Report a mistake
+// ("Prepared by" shows only when preparedBy is set — CC-TASK-T1b Fix 1.
+// It is null on every page until the owner supplies names, with consent.)
 //
 // Data comes from data/page-trust.json (via lib/trust/pageTrust.ts). A page
 // with no entry renders nothing, so this is safe to drop into a dynamic
@@ -63,6 +65,12 @@ export default function TrustLine({ path, containerMaxWidth }: Props) {
           <span style={labelStyle}>Last checked: </span>
           <time dateTime={trust.lastChecked}>{formatTrustDate(trust.lastChecked)}</time>
         </li>
+        {trust.preparedBy && (
+          <li>
+            <span style={labelStyle}>Prepared by: </span>
+            {trust.preparedBy}
+          </li>
+        )}
         <li>
           <span style={labelStyle}>Expert review: </span>
           {trust.reviewer ? `${trust.reviewer.name}, ${trust.reviewer.credential}` : "pending"}
