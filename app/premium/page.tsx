@@ -79,7 +79,9 @@ export default async function PremiumPage() {
   // beyond what /question-bank already shows publicly.
   const premiumExamTypes = new Set(premiumPapers.map((paper) => paper.exam_type));
   const examLabels = Object.keys(examTypeGroupMap)
-    .filter((examType) => premiumExamTypes.has(examType))
+    // Owner decision (P1 follow-up): BCHHC exam types are not named in
+    // this list. Their papers still count in the total above.
+    .filter((examType) => premiumExamTypes.has(examType) && !examType.toLowerCase().startsWith("bchhc"))
     .map((examType) => examTypeGroupMap[examType].label);
 
   const label = premiumLabel();

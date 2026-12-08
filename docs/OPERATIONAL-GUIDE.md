@@ -482,11 +482,12 @@ covered by the architecture overview above.
   - **No database change was made for this**, and none is needed:
     `is_premium` values are untouched. BCHHC rows are untouched — they
     only pick up the new badge text like every other premium paper.
-  - **Not covered**: `/pyq-bank` has its own premium badge
-    (`app/pyq-bank/page.tsx`, `app/pyq-bank/[slug]/page.tsx`) that
-    still says plain "Premium"; it uses the same
-    `hasActivePremiumAccess()` so access is the same, only the label
-    was not in P1's scope.
+  - **`/pyq-bank`** uses the same badge and note
+    (`app/pyq-bank/page.tsx`, `app/pyq-bank/[slug]/page.tsx`) and the
+    same `hasActivePremiumAccess()` check for model answers.
+  - **BCHHC is not named on `/premium`**: the exam list there leaves out
+    any `exam_type` starting with `bchhc` (owner decision). Those papers
+    still count in the total.
   - **Ending the launch period** (not before payments are live), in this
     order: (1) write the real subscription lookup in
     `lib/billing/access.ts`; (2) set the flag to `false`; (3) rewrite

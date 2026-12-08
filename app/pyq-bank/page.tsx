@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Sparkles, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getCollectionsBySubject, examPaperLabel } from "@/lib/supabase/pyqBank";
+import PremiumBadge from "@/components/question-bank/PremiumBadge";
 
 type Props = { searchParams: Promise<{ subject?: string }> };
 
@@ -43,24 +44,25 @@ export default async function PyqBankPage({ searchParams }: Props) {
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
           {collections.map((c) => (
-            <Link key={c.id} href={`/pyq-bank/${c.slug}`} style={{ textDecoration: "none" }}>
-              <div className="card-hover" style={{ padding: "20px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--bg-1)", cursor: "pointer", height: "100%" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "10px", marginBottom: "10px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <FileText size={18} color="var(--text-2)" />
-                    <span style={{ fontWeight: 700, fontSize: "15px", color: "var(--text-1)" }}>{c.title}</span>
-                  </div>
-                  {c.is_premium && (
-                    <span style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "10px", fontWeight: 700, padding: "3px 8px", borderRadius: "20px", background: "rgba(245,158,11,0.12)", color: "#F59E0B", whiteSpace: "nowrap" }}>
-                      <Sparkles size={10} /> Premium
-                    </span>
-                  )}
+            // Same structure as components/question-bank/PaperCard.tsx (P1):
+            // the badge is its own link (to /premium) and a link may not sit
+            // inside another link, so the collection link is a transparent
+            // layer over the card and the badge sits above it.
+            <div key={c.id} className="card-hover" style={{ position: "relative", padding: "20px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--bg-1)", height: "100%" }}>
+              <Link href={`/pyq-bank/${c.slug}`} aria-label={c.title} style={{ position: "absolute", inset: 0, zIndex: 1, borderRadius: "12px" }} />
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+                  <FileText size={18} color="var(--text-2)" style={{ flexShrink: 0 }} />
+                  <span style={{ fontWeight: 700, fontSize: "15px", color: "var(--text-1)" }}>{c.title}</span>
                 </div>
+                {c.is_premium && (
+                  <div style={{ marginBottom: "10px" }}>
+                    <PremiumBadge style={{ position: "relative", zIndex: 2 }} />
+                  </div>
+                )}
                 <div style={{ fontSize: "12px", color: "var(--text-4)" }}>
                   {examPaperLabel(c.exam_paper)} · {c.year} · {c.question_count} questions
                 </div>
-              </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}

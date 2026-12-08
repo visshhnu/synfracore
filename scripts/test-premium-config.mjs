@@ -97,6 +97,7 @@ const UI_FILES = [
   "app/question-bank/[paperSlug]/page.tsx",
   "app/question-bank/page.tsx",
   "app/premium/page.tsx",
+  "app/pyq-bank/[slug]/page.tsx",
 ];
 for (const file of UI_FILES) {
   const src = readFileSync(join(ROOT, file), "utf8");
@@ -110,6 +111,9 @@ const cardSrc = readFileSync(join(ROOT, "components/question-bank/PaperCard.tsx"
 check("PaperCard.tsx shows the badge through <PremiumBadge>", /<PremiumBadge\b/.test(cardSrc) && !/>\s*Premium\s*</.test(cardSrc));
 
 const accessSrc = readFileSync(join(ROOT, "lib/billing/access.ts"), "utf8");
+const pyqListSrc = readFileSync(join(ROOT, "app/pyq-bank/page.tsx"), "utf8");
+check("pyq-bank/page.tsx shows the badge through <PremiumBadge>", /<PremiumBadge\b/.test(pyqListSrc) && !/>\s*Premium\s*</.test(pyqListSrc));
+
 check("access.ts reads the flag from lib/billing/config.ts", /PREMIUM_FREE_DURING_LAUNCH/.test(accessSrc) && /from "\.\/config"/.test(accessSrc));
 
 if (failures > 0) {

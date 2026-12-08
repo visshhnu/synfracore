@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Lock, Sparkles } from "lucide-react";
+import { Lock } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/serviceRole";
 import { getCollectionBySlug, getQuestionsForCollection, getModelAnswersForQuestions, examPaperLabel } from "@/lib/supabase/pyqBank";
 import { getAuthSafely } from "@/lib/clerk/authFallback";
 import { hasActivePremiumAccess } from "@/lib/billing/access";
+import { premiumLabel, PREMIUM_INFO_PATH } from "@/lib/billing/config";
+import PremiumBadge from "@/components/question-bank/PremiumBadge";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,17 +54,23 @@ export default async function PyqCollectionPage({ params }: Props) {
         <span style={{ color: "var(--text-2)" }}>{collection.title}</span>
       </nav>
 
-      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px", marginBottom: "8px" }}>
-        <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: "24px", fontWeight: 800, color: "var(--text-1)" }}>{collection.title}</h1>
-        {collection.is_premium && (
-          <span style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "11px", fontWeight: 700, padding: "4px 10px", borderRadius: "20px", background: "rgba(245,158,11,0.12)", color: "#F59E0B", whiteSpace: "nowrap", flexShrink: 0 }}>
-            <Sparkles size={11} /> Premium
-          </span>
-        )}
-      </div>
-      <p style={{ fontSize: "13px", color: "var(--text-4)", marginBottom: "32px" }}>
+      <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: "24px", fontWeight: 800, color: "var(--text-1)", marginBottom: "8px" }}>{collection.title}</h1>
+      {collection.is_premium && (
+        <div style={{ marginBottom: "10px" }}>
+          <PremiumBadge size="md" />
+        </div>
+      )}
+      <p style={{ fontSize: "13px", color: "var(--text-4)", marginBottom: collection.is_premium ? "14px" : "32px" }}>
         {examPaperLabel(collection.exam_paper)} · {collection.year} · {collection.question_count} questions
       </p>
+      {/* P1: wording only — access is unchanged. premiumLabel() follows the
+          launch-period flag in lib/billing/config.ts. */}
+      {collection.is_premium && (
+        <p style={{ color: "var(--text-3)", fontSize: "13px", lineHeight: 1.7, marginBottom: "24px", padding: "10px 14px", borderRadius: "8px", border: "1px solid var(--border)", background: "var(--bg-2)" }}>
+          {premiumLabel().note}{" "}
+          <Link href={PREMIUM_INFO_PATH} prefetch={false} style={{ color: "var(--text-1)", textDecoration: "underline" }}>What is Premium?</Link>
+        </p>
+      )}
 
       {!hasAccess && (
         <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "14px 18px", borderRadius: "10px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)", marginBottom: "32px", fontSize: "13px", color: "var(--text-2)" }}>
