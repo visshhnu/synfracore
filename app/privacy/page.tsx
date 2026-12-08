@@ -53,7 +53,7 @@ export default function PrivacyPage() {
       </p>
 
       <Section n={1} title="Who we are">
-        <p style={p}>SynfraCore (synfracore.com) is a free learning website. It is built and run by one person, Vishnu B, in India.</p>
+        <p style={p}>SynfraCore (synfracore.com) is a free learning website. It is built and run by Vishnu B in India, with help from a small team of contributors.</p>
         <ul style={ul}>
           <li>Contact for anything about your data: {mail}</li>
           <li>Grievance Officer: to be named. Until then, send grievances to {mail}.</li>

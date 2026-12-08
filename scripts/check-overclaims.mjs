@@ -43,6 +43,8 @@ const PHRASES = [
   // CC-TASK-T1b Fix 2: outcome promises. Nobody can promise an exam result or a job.
   { re: /\bcrack every exam\b/gi, label: "Crack Every Exam" },
   { re: /\bget hired\b/gi, label: "Get Hired" },
+  // No page has been reviewed by an independent expert yet (see /about).
+  { re: /\bexpert[- ]written\b/gi, label: "Expert-written" },
   { re: /\bguaranteed (?:job|placement|selection|pass|result|rank)s?\b/gi, label: "Guaranteed job" },
   { re: /\b(?:award[- ]winning|industry[- ]leading|world[- ]class|unrivalled|unparalleled)\b/gi, label: "award-winning / industry-leading / world-class" },
 ];

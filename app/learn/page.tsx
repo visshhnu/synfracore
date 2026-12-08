@@ -13,7 +13,7 @@ const metaChapterCount = educationBoards
 
 export const metadata: Metadata = pageMetadata({
   title: "Academy — Chapter-wise Learning for Every Exam",
-  description: `${metaChapterCount}+ chapters across Class 10, Class 12, JEE, NEET, GATE CSE, Banking, UPSC, SSC, Defence, Career, and Finance. Expert-written with PYQs, MCQs, and revision notes.`,
+  description: `${metaChapterCount}+ chapters across Class 10, Class 12, JEE, NEET, GATE CSE, Banking, UPSC, SSC, Defence, Career, and Finance. Prepared by practitioners with PYQs, MCQs, and revision notes.`,
   keywords: ["JEE preparation","NEET preparation","GATE CSE","Banking exam","Class 10 CBSE","UPSC","SSC CGL","SynfraCore Academy"],
   path: "/learn",
 });

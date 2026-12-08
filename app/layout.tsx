@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SynfraCore — Learn DevOps, Cloud & AI",
-    description: "Master DevOps, Cloud, AI, and Security with interactive labs and real projects.",
+    description: "Learn DevOps, Cloud, AI, data and exam prep with practice questions, job simulators and simple explanations.",
     images: ["https://synfracore.com/og/default.png"],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },

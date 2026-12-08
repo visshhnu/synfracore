@@ -67,7 +67,7 @@ const roles = [
 
 // What you'll learn journey
 const journey = [
-  { step: "01", title: "Learn", desc: "Expert-written chapter-by-chapter content with real examples", icon: NotebookPen },
+  { step: "01", title: "Learn", desc: "Chapter-by-chapter content prepared by practitioners, with real examples", icon: NotebookPen },
   { step: "02", title: "Practice", desc: "Hands-on labs from beginner to production-grade scenarios", icon: FlaskConical },
   { step: "03", title: "Build", desc: "Real projects that go straight to your portfolio", icon: Construction },
   { step: "04", title: "Test Yourself", desc: "MCQs, PYQs, and scenario-based questions", icon: CheckCircle },
@@ -103,7 +103,7 @@ const totalChapters = educationBoards.reduce((sum, b) => sum + b.subjects.reduce
 const totalTechTopics = academies.reduce((sum, a) => sum + a.domains.reduce((s, d) => s + d.technologies.length, 0), 0);
 
 const proofPoints = [
-  { icon: FileText, stat: `${totalChapters}+`, label: "Education chapters", sub: "Class 10 to UPSC — expert-written" },
+  { icon: FileText, stat: `${totalChapters}+`, label: "Education chapters", sub: "Class 10 to UPSC — prepared by practitioners" },
   { icon: Code2, stat: `${totalTechTopics}+`, label: "Tech topics", sub: "Docker to Kubernetes to Platform Eng" },
   { icon: GraduationCap, stat: `${certifications.length}`, label: "Certifications", sub: "AWS, Azure, GCP, CKA, CKAD and more" },
   { icon: Map, stat: `${roadmaps.length}+`, label: "Career roadmaps", sub: "From beginner to architect" },
@@ -130,7 +130,7 @@ export default function Home() {
           </p>
 
           <p style={{ color: "var(--text-4)", fontSize: "15px", maxWidth: "620px", marginBottom: "40px" }}>
-            Expert-written content for DevOps, Cloud, AI · JEE, NEET, GATE, Banking, UPSC, SSC · Hands-on labs · Interview Q&As · PYQs · Certification prep — all free.
+            Content prepared by practitioners for DevOps, Cloud, AI · JEE, NEET, GATE, Banking, UPSC, SSC · Hands-on labs · Interview Q&As · PYQs · Certification prep — all free.
           </p>
 
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginBottom: "40px" }}>
