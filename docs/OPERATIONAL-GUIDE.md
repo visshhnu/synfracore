@@ -356,7 +356,7 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - *Start-of-care dates (fix round, 2026-12-09).* The visit date is read
       from "Visit date YYYY-MM-DD" in the SOC/ROC visit note. On a non-ROC
       case every "Start of care:" / "start of care requested" date on an
-      added page must equal it. On a ROC case `patient.rocDate` must equal
+      added page must equal it, and so must `patient.socDate` (shown in the banner and queue, and the base for Due — fixed 2026-12-09; case-09, a ROC, keeps its original SOC 2027-02-01). On a ROC case `patient.rocDate` must equal
       it, and every "Resumption of care:" date must too. A non-ROC case may
       not have `rocDate`.
 18. **`check:academy-mapping`** — guards against academy mis-grouping

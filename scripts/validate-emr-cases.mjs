@@ -57,7 +57,8 @@
 //      queryWorthy entries accept no-dx or have `supports`, and their reason
 //      says "query"; no other reason may say "query".
 //   9. (EMR v2.1 fix round) Start-of-care dates on added pages equal the
-//      visit date in the SOC/ROC visit note; a ROC case's rocDate and
+//      visit date in the SOC/ROC visit note; a non-ROC case's socDate equals
+//      it too; a ROC case's rocDate and
 //      "Resumption of care:" dates equal it too.
 //
 // Run with: npm run validate:emr-cases
@@ -279,6 +280,9 @@ function checkV21(c) {
   if (!visitDate) failures.push(`${label}: socVisitNote has no "Visit date YYYY-MM-DD"`);
   if (isRoc && c.patient.rocDate !== visitDate) failures.push(`${label}: ROC case needs patient.rocDate = ROC visit note date ${visitDate}, got ${c.patient.rocDate}`);
   if (!isRoc && c.patient.rocDate) failures.push(`${label}: rocDate is set on a ${c.episodeType} case`);
+  // socDate is shown in the banner and queue and drives Due, so it must be
+  // the SOC visit date too (a ROC case keeps its original episode SOC).
+  if (!isRoc && c.patient.socDate !== visitDate) failures.push(`${label}: patient.socDate ${c.patient.socDate} must equal the SOC visit note date ${visitDate}`);
   for (const p of extras) {
     if (p.docType === "duplicate") continue;
     for (const line of p.lines) {

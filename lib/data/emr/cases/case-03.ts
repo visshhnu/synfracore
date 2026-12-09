@@ -11,7 +11,7 @@ const case03: EmrCase = {
     sex: "F",
     mrn: "DEMO-0003",
     payer: "Medicare (demo)",
-    socDate: "2027-03-10",
+    socDate: "2027-03-11",
     attendingPhysician: "Dr. Samuel Okonjo, MD",
   },
   episodeType: "SOC",
