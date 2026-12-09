@@ -17,8 +17,15 @@ export function addDays(date: string, days: number): string {
   return new Date(toUtc(date) + days * 86400000).toISOString().slice(0, 10);
 }
 
-export function dueDate(socDate: string): string {
-  return addDays(socDate, DUE_DAYS_AFTER_SOC);
+export function dueDate(startDate: string): string {
+  return addDays(startDate, DUE_DAYS_AFTER_SOC);
+}
+
+/** The date the coding clock starts from: the resumption-of-care date for a
+ * ROC episode (coding restarts when care resumes), otherwise the
+ * start-of-care date. */
+export function dueBaseDate(patient: { socDate: string; rocDate?: string }, episodeType: string): string {
+  return episodeType === "ROC" && patient.rocDate ? patient.rocDate : patient.socDate;
 }
 
 /** Overdue = the due date is before the demo date. Due today is not overdue. */

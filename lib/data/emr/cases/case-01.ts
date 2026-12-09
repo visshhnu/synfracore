@@ -134,7 +134,7 @@ Plan: continue skilled nursing per plan of care, reinforce diet and weight-monit
       fromFax: "(555) 010-0142",
       callback: "(555) 010-0143",
       patient: "Margaret Whitfield",
-      re: "Home health referral, start of care requested 2027-01-14",
+      re: "Home health referral, start of care requested 2027-01-15",
       note: "Patient goes home today.",
     }),
     faceSheet({
@@ -194,7 +194,7 @@ Plan: continue skilled nursing per plan of care, reinforce diet and weight-monit
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Margaret Whitfield. MRN DEMO-0001. Start of care: 2027-01-14.",
+        "Patient: Margaret Whitfield. MRN DEMO-0001. Start of care: 2027-01-15.",
         "Skilled nursing (SN): 2 visits a week for 4 weeks. Planned days: Monday and Thursday.",
         "Physical therapy (PT): evaluation in week 1, then 1-2 visits a week for 3 weeks.",
         "Week 1: SN 2027-01-15 (done), SN 2027-01-18. PT evaluation 2027-01-19.",
@@ -242,14 +242,14 @@ Plan: continue skilled nursing per plan of care, reinforce diet and weight-monit
     {
       med: "Atorvastatin 20 mg by mouth once daily at bedtime",
       answer: "no-documented-dx",
-      reason: "The Medication Profile lists a statin, but no page documents a cholesterol or lipid diagnosis. Don't code one from the medicine; a query is the right step.",
+      reason: "The Medication Profile lists a statin, but no page documents a cholesterol or lipid diagnosis. Don't code it from the medicine.",
       sourceDoc: "Medication Profile",
       absentTerms: ["cholesterol", "lipid", "hyperlipidemia"],
     },
     {
       med: "Aspirin 81 mg by mouth once daily",
       answer: "no-documented-dx",
-      reason: "The Medication Profile lists aspirin, but no page says why she takes it. A medicine alone never supports a code; query if it matters.",
+      reason: "The Medication Profile lists aspirin, but no page says why she takes it. Don't code it from the medicine.",
       sourceDoc: "Medication Profile",
       absentTerms: ["coronary", "stroke", "infarction", "antiplatelet"],
     },

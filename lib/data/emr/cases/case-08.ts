@@ -119,7 +119,7 @@ Plan: continue skilled nursing per plan of care, await physician response to que
       fromFax: "(555) 010-0118",
       callback: "(555) 010-0119",
       patient: "Charles Dupree",
-      re: "Home health referral, start of care requested 2027-01-28",
+      re: "Home health referral, start of care requested 2027-01-29",
       note: "Patient goes home today. Some test reports were not ready to send.",
     }),
     faceSheet({
@@ -179,7 +179,7 @@ Plan: continue skilled nursing per plan of care, await physician response to que
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Charles Dupree. MRN DEMO-0008. Start of care: 2027-01-28.",
+        "Patient: Charles Dupree. MRN DEMO-0008. Start of care: 2027-01-29.",
         "Skilled nursing (SN): 2 visits a week for 4 weeks, then reassess.",
         "Week 1: SN 2027-01-29 (done), SN 2027-02-01.",
         "Week 2: SN 2027-02-04, SN 2027-02-08.",
@@ -195,6 +195,7 @@ Plan: continue skilled nursing per plan of care, await physician response to que
       answer: "supported",
       supports: "Heart failure (\"CHF\"), type and acuity not documented",
       reason: "The discharge summary documents CHF treated with furosemide. The medicine is supported, but it cannot tell you the type of heart failure. Still query.",
+      queryWorthy: true,
       sourceDoc: "Hospital Discharge Summary",
       evidence: "Treated with IV furosemide with good diuretic response.",
     },

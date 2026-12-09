@@ -47,12 +47,18 @@
 //      entry must itself be backed by the original documents
 //      (its key words must appear in them).
 //   8. (EMR v2.1) Medication review: exactly one entry per medicine in
-//      documents.medicationList, same order; reason is 30 words or fewer and
-//      names its sourceDoc; sourceDoc is a real page title in the packet.
+//      documents.medicationList, same order; reason is 30 words or fewer;
+//      sourceDoc is a real page title in the packet (sourceDoc is the
+//      citation — the reason doesn't have to repeat it).
 //      "supported" entries: `supports` is in documentedDiagnoses and
 //      `evidence` is an exact quote found on the sourceDoc page.
-//      "no-documented-dx" entries: none of `absentTerms` appears on any page
+//      Any entry with `absentTerms`: none of them appears on any page
 //      of the packet (the absence is checked, not assumed).
+//      queryWorthy entries accept no-dx or have `supports`, and their reason
+//      says "query"; no other reason may say "query".
+//   9. (EMR v2.1 fix round) Start-of-care dates on added pages equal the
+//      visit date in the SOC/ROC visit note; a ROC case's rocDate and
+//      "Resumption of care:" dates equal it too.
 //
 // Run with: npm run validate:emr-cases
 
@@ -228,11 +234,22 @@ function checkV21(c) {
     if (e.answer !== "supported" && e.answer !== "no-documented-dx") failures.push(`${where}: answer "${e.answer}" is not valid`);
     const words = wordCount(e.reason ?? "");
     if (words === 0 || words > 30) failures.push(`${where}: reason has ${words} words (must be 1-30)`);
+    // The citation is sourceDoc itself (shown as "Open: <page>" with the
+    // quoted document line). The fix round's owner-written reasons don't
+    // repeat the page name, so the reason is no longer required to.
     const page = pages.find((p) => p.pageTitle === e.sourceDoc);
     if (!page) failures.push(`${where}: sourceDoc "${e.sourceDoc}" is not a page title in this packet`);
-    else if (!(e.reason ?? "").toLowerCase().includes(sourceDocMention(e.sourceDoc))) {
-      failures.push(`${where}: reason does not name its sourceDoc ("${e.sourceDoc}")`);
+
+    // Query wording (fix round A4/A5): only a queryWorthy entry may mention
+    // a query, and a queryWorthy entry must say "query".
+    const mentionsQuery = /\bquer(y|ies|ied)\b/i.test(e.reason ?? "");
+    if (e.queryWorthy) {
+      if (!(e.answer === "no-documented-dx" || e.supports)) failures.push(`${where}: queryWorthy needs answer "no-documented-dx" or a supports entry`);
+      if (!mentionsQuery) failures.push(`${where}: queryWorthy entry's reason must contain the word "query"`);
+    } else if (mentionsQuery) {
+      failures.push(`${where}: reason mentions a query but the entry is not queryWorthy — say "don't code it from the medicine" instead`);
     }
+    if (e.queryWorthy !== undefined && typeof e.queryWorthy !== "boolean") failures.push(`${where}: queryWorthy must be true/false`);
     for (const alt of e.alsoAccept ?? []) {
       if (alt !== "no-documented-dx" && !documented.includes(alt)) failures.push(`${where}: alsoAccept "${alt}" is not in documentedDiagnoses`);
       if (alt === e.supports || (alt === "no-documented-dx" && e.answer === "no-documented-dx")) failures.push(`${where}: alsoAccept repeats the main answer`);
@@ -245,26 +262,36 @@ function checkV21(c) {
     } else if (e.answer === "no-documented-dx") {
       if (e.supports) failures.push(`${where}: a "no-documented-dx" answer must not set supports`);
       if (!Array.isArray(e.absentTerms) || e.absentTerms.length === 0) failures.push(`${where}: a "no-documented-dx" answer needs absentTerms`);
-      for (const term of e.absentTerms ?? []) {
-        if (allText.includes(term.toLowerCase())) failures.push(`${where}: absentTerms "${term}" does appear in the packet, so the diagnosis may be documented after all`);
-      }
+    }
+    // absentTerms are checked on every entry that has them: on a
+    // "supported" entry they prove a "don't add X" teaching point.
+    for (const term of e.absentTerms ?? []) {
+      if (allText.includes(term.toLowerCase())) failures.push(`${where}: absentTerms "${term}" does appear in the packet, so the diagnosis may be documented after all`);
     }
   });
-}
 
-// How a reason is expected to name its source page: the page title's main
-// words, lower-case ("Hospital Discharge Summary" -> "discharge summary").
-function sourceDocMention(title) {
-  const map = {
-    "Referral / Intake": "referral",
-    "Face-to-Face Encounter": "face-to-face",
-    "Hospital Discharge Summary": "discharge summary",
-    "History & Physical": "history & physical",
-    "Medication Profile": "medication profile",
-    "Physician Orders": "physician orders",
-    "SOC Visit Note": "soc visit note",
-  };
-  return map[title] ?? title.toLowerCase();
+  // Dates (fix round B1/B2): a "Start of care" date printed on an added
+  // packet page must equal the SOC visit note's date; a "Resumption of
+  // care" date must equal the ROC visit note's date. A ROC case needs
+  // patient.rocDate, equal to that same date.
+  const visitDate = (c.documents.socVisitNote.match(/Visit date (\d{4}-\d{2}-\d{2})/) ?? [])[1];
+  const isRoc = c.episodeType === "ROC";
+  if (!visitDate) failures.push(`${label}: socVisitNote has no "Visit date YYYY-MM-DD"`);
+  if (isRoc && c.patient.rocDate !== visitDate) failures.push(`${label}: ROC case needs patient.rocDate = ROC visit note date ${visitDate}, got ${c.patient.rocDate}`);
+  if (!isRoc && c.patient.rocDate) failures.push(`${label}: rocDate is set on a ${c.episodeType} case`);
+  for (const p of extras) {
+    if (p.docType === "duplicate") continue;
+    for (const line of p.lines) {
+      for (const m of line.matchAll(/start of care(?: requested)?:? (\d{4}-\d{2}-\d{2})/gi)) {
+        // On a ROC case the start of care is the original episode's, before
+        // this hospital stay; only the resumption date is tied to the note.
+        if (!isRoc && m[1] !== visitDate) failures.push(`${label}: packet page "${p.pageTitle}" says start of care ${m[1]}, but the SOC visit note is dated ${visitDate}`);
+      }
+      for (const m of line.matchAll(/resumption of care(?: requested)?:? (\d{4}-\d{2}-\d{2})/gi)) {
+        if (m[1] !== visitDate) failures.push(`${label}: packet page "${p.pageTitle}" says resumption of care ${m[1]}, but the ROC visit note is dated ${visitDate}`);
+      }
+    }
+  }
 }
 
 // CC-TASK-PHASE-D2-FIX Part D: the Excludes1 check above is a silent no-op

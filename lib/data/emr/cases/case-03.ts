@@ -109,7 +109,7 @@ Plan: continue skilled nursing per plan of care, coordinate with physical therap
       fromFax: "(555) 010-0162",
       callback: "(555) 010-0163",
       patient: "Dorothy Kessler",
-      re: "Home health referral, start of care requested 2027-03-10",
+      re: "Home health referral, start of care requested 2027-03-11",
       note: "Six-week follow-up note attached.",
     }),
     faceSheet({
@@ -166,7 +166,7 @@ Plan: continue skilled nursing per plan of care, coordinate with physical therap
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Dorothy Kessler. MRN DEMO-0003. Start of care: 2027-03-10.",
+        "Patient: Dorothy Kessler. MRN DEMO-0003. Start of care: 2027-03-11.",
         "Skilled nursing (SN): 1 visit a week for 3 weeks.",
         "Physical therapy (PT): 2-3 visits a week for 4 weeks.",
         "Week 1: SN 2027-03-11 (done). PT evaluation 2027-03-12, PT 2027-03-15.",
@@ -204,8 +204,8 @@ Plan: continue skilled nursing per plan of care, coordinate with physical therap
     {
       med: "Alendronate 70 mg by mouth once weekly",
       answer: "no-documented-dx",
-      alsoAccept: ["Closed fracture of the neck of the right femur, routine healing"],
-      reason: "Physician Orders say only \"bone health\". No page documents a bone-density diagnosis. Don't code one from the medicine; this is worth a query.",
+      reason: "An older patient with a hip fracture after a fall, on alendronate, may have osteoporosis. If confirmed, the fracture codes to M80 (I.C.13.d.2), changing the principal code. Query.",
+      queryWorthy: true,
       sourceDoc: "Physician Orders",
       absentTerms: ["osteoporosis", "osteopenia", "bone density"],
     },

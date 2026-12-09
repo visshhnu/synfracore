@@ -115,7 +115,7 @@ Plan: continue skilled nursing per plan of care, reassess wound measurements nex
       fromFax: "(555) 010-0172",
       callback: "(555) 010-0173",
       patient: "Gerald Thompson",
-      re: "Home health referral, start of care requested 2027-01-22",
+      re: "Home health referral, start of care requested 2027-01-23",
       note: "Wound care orders and clinic note attached.",
     }),
     faceSheet({
@@ -172,7 +172,7 @@ Plan: continue skilled nursing per plan of care, reassess wound measurements nex
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Gerald Thompson. MRN DEMO-0004. Start of care: 2027-01-22.",
+        "Patient: Gerald Thompson. MRN DEMO-0004. Start of care: 2027-01-23.",
         "Skilled nursing (SN): 3 visits a week for 4 weeks, then reassess.",
         "Week 1: SN 2027-01-23 (done), SN 2027-01-25, SN 2027-01-27.",
         "Week 2: SN 2027-01-29, SN 2027-02-01, SN 2027-02-03.",
@@ -186,14 +186,14 @@ Plan: continue skilled nursing per plan of care, reassess wound measurements nex
     {
       med: "Aspirin 81 mg by mouth once daily",
       answer: "no-documented-dx",
-      reason: "The Medication Profile lists aspirin, but no page says why he takes it. A medicine alone never supports a code; query if it matters.",
+      reason: "The Medication Profile lists aspirin, but no page says why he takes it. Don't code it from the medicine.",
       sourceDoc: "Medication Profile",
       absentTerms: ["coronary", "stroke", "infarction", "antiplatelet"],
     },
     {
       med: "Amlodipine 5 mg by mouth once daily",
       answer: "no-documented-dx",
-      reason: "No page documents hypertension. Blood pressure readings and the Medication Profile are not a diagnosis. Don't code it from the medicine; consider a query.",
+      reason: "No page documents hypertension. Blood pressure readings and the Medication Profile are not a diagnosis. Don't code it from the medicine.",
       sourceDoc: "Medication Profile",
       absentTerms: ["hypertension", "hypertensive"],
     },

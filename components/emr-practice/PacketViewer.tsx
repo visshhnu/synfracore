@@ -58,12 +58,15 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
     },
   }), [pages]);
 
-  // Ctrl+F / Cmd+F focuses the packet search. Pressing it again while the
-  // box already has focus lets the browser's own find through.
+  // "/" (when not typing in a field) or Ctrl+Shift+F focuses the packet
+  // search. Plain Ctrl+F is left to the browser's own Find.
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
-        if (document.activeElement === searchRef.current) return;
+      const t = e.target as HTMLElement | null;
+      const typing = !!t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
+      const slash = e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey;
+      const ctrlShiftF = (e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "f";
+      if (slash || ctrlShiftF) {
         e.preventDefault();
         searchRef.current?.focus();
         searchRef.current?.select();
@@ -73,11 +76,14 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Follow the active hit to its page and scroll it into view.
-  useEffect(() => {
-    if (!activeHit) return;
-    setPageIndex(activeHit.pageIndex);
-  }, [activeHit]);
+  // Moving to a hit also moves to its page. Done in the handlers (not in an
+  // effect) so a search never renders the wrong page first.
+  function goToHit(list: typeof hits, index: number) {
+    setHitIndex(index);
+    if (list[index]) setPageIndex(list[index].pageIndex);
+  }
+
+  // Scroll the active hit into view once its page is showing.
   useEffect(() => {
     if (!activeHit) return;
     const el = paperRef.current?.querySelector("[data-active-hit='true']");
@@ -86,7 +92,7 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
 
   function step(dir: 1 | -1) {
     if (hits.length === 0) return;
-    setHitIndex((i) => (Math.min(i, hits.length - 1) + dir + hits.length) % hits.length);
+    goToHit(hits, (Math.min(hitIndex, hits.length - 1) + dir + hits.length) % hits.length);
   }
 
   const page: BuiltPage = pages[Math.min(pageIndex, pages.length - 1)];
@@ -111,14 +117,18 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
           ref={searchRef}
           type="search"
           value={query}
-          placeholder="Ctrl+F — e.g. furosemide"
-          onChange={(e) => { setQuery(e.target.value); setHitIndex(0); }}
+          placeholder="e.g. furosemide"
+          aria-describedby="packet-search-hint"
+          onChange={(e) => { setQuery(e.target.value); goToHit(searchPacket(pages, e.target.value), 0); }}
           onKeyDown={(e) => {
             if (e.key === "Enter") { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
             if (e.key === "Escape") { setQuery(""); setHitIndex(0); }
           }}
           style={{ flex: "1 1 150px", minWidth: "120px", padding: "6px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-1)", fontSize: "13px" }}
         />
+        <span id="packet-search-hint" style={{ fontSize: "11px", color: "var(--text-3)", whiteSpace: "nowrap" }}>
+          <kbd style={kbdStyle}>/</kbd> or <kbd style={kbdStyle}>Ctrl+Shift+F</kbd>
+        </span>
         <span aria-live="polite" style={{ fontSize: "12px", color: "var(--text-3)", minWidth: "74px" }}>
           {searching ? (hits.length > 0 ? `${Math.min(hitIndex, hits.length - 1) + 1} of ${hits.length}` : "No matches") : ""}
         </span>
@@ -205,6 +215,11 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
 });
 
 export default PacketViewer;
+
+const kbdStyle: React.CSSProperties = {
+  fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "11px", padding: "0 4px",
+  border: "1px solid var(--border)", borderRadius: "3px", background: "var(--bg-2)", color: "var(--text-2)",
+};
 
 function PageBody({ page, pageIndex, hits, activeHit, searching }: {
   page: BuiltPage;

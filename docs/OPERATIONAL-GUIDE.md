@@ -341,12 +341,24 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       be found in the original documents. `DIAGNOSIS_TERMS` is a tripwire
       list, not a full medical dictionary — a human still reads new pages.
     - *Medication review.* One entry per medicine, same order as the
-      Medication Profile; reason ≤ 30 words and names its source page;
-      `sourceDoc` is a real packet page. A "supported" entry needs
-      `supports` from `documentedDiagnoses` and an `evidence` quote that is
-      found word-for-word on that page. A "no-documented-dx" entry needs
-      `absentTerms`, and none of them may appear anywhere in the packet —
-      so "not documented" is checked, not assumed.
+      Medication Profile; reason ≤ 30 words; `sourceDoc` is a real packet
+      page (the citation is that field — the old "reason names its source
+      page" rule was removed in the fix round, 2026-12-09). A "supported"
+      entry needs `supports` from `documentedDiagnoses` and an
+      `evidence` quote that is found word-for-word on that page. A
+      "no-documented-dx" entry needs `absentTerms`; on any entry that has
+      them, none may appear anywhere in the packet — so "not documented" is
+      checked, not assumed.
+    - *Query wording (fix round, 2026-12-09).* A `queryWorthy: true` entry
+      must accept "no-documented-dx" or have a `supports` entry, and its
+      reason must contain the word "query". No other reason may contain
+      "query" — the rest say "don't code it from the medicine".
+    - *Start-of-care dates (fix round, 2026-12-09).* The visit date is read
+      from "Visit date YYYY-MM-DD" in the SOC/ROC visit note. On a non-ROC
+      case every "Start of care:" / "start of care requested" date on an
+      added page must equal it. On a ROC case `patient.rocDate` must equal
+      it, and every "Resumption of care:" date must too. A non-ROC case may
+      not have `rocDate`.
 18. **`check:academy-mapping`** — guards against academy mis-grouping
     between the content filesystem layout and the academy that actually
     serves it on the live site (Phase-A Part 1); its "Check 4" is a
@@ -480,7 +492,9 @@ covered by the architecture overview above.
     build time, so the two can't drift. The viewer is
     `components/emr-practice/PacketViewer.tsx`: page list, "Page X of Y",
     scanned-paper look, "Received via fax" stamp, and find-in-packet
-    (Ctrl+F) with highlight and next/previous. The agency and every
+    with highlight and next/previous. It does **not** take over the
+    browser's Ctrl+F: focus it with "/" (when not typing in a box) or
+    Ctrl+Shift+F (Cmd+Shift+F on Mac); a hint next to the box says so. The agency and every
     phone number, address and member ID are fictional (`555-01xx`).
   - **`documentedDiagnoses`** — a required list per case of every
     diagnosis the original documents state. It is the only set of
@@ -496,19 +510,33 @@ covered by the architecture overview above.
     Excludes1, Includes, Excludes2 and "code also" notes are not loaded,
     and that real coders start in the Alphabetic Index. "Use this code"
     fills the coding row the learner last clicked into.
+  - **Typed-code lookup (fix round, 2026-12-09)** — a code typed into a
+    coding row is looked up first in `emr-codes.json` (this chart's
+    codes). If it isn't there, only that code's first-letter file
+    (`public/data/icd10/<letter>.json`) is loaded
+    (`lib/emr-practice/icdChunks.ts`, shared cache with code search). A
+    real code shows its official description plus "(not in this chart's
+    answer codes)"; anything else shows "Not a valid FY2027 ICD-10-CM
+    code". Logic: `describeTypedCode` in `lib/emr-practice/icdSearch.ts`,
+    tested by `test:icd-search`.
   - **Medication review** — a second tab in the right pane
     (`components/emr-practice/MedicationReview.tsx`, scoring in
     `lib/emr-practice/medicationScoring.ts`). For each medicine: supported
     by a documented diagnosis (pick which), or "No matching diagnosis
-    documented — don't code it; consider a query". Shown as
+    documented — don't code it from the medicine". An entry may set
+    `queryWorthy: true` when a query could change the codes; its feedback
+    then adds "Here a query could change the codes — send one." Only
+    case-03 alendronate (possible osteoporosis → M80, I.C.13.d.2) and
+    case-08 furosemide have it. Shown as
     "Medication review: x/y", never mixed into the coding score. Some
     entries have `alsoAccept` where the chart honestly allows two
     readings. **These answers are written from the chart text and have
     not been reviewed by a certified coder** (`reviewedBy: null`).
   - **Due date and timer** — the work queue has a "Due" column (start of
-    care + 2 days) and a fixed "Demo date" (`lib/emr-practice/demoDate.ts`,
+    care + 2 days; for a ROC episode, `patient.rocDate` + 2 — case-09's
+    ROC 2027-02-22 is due 2027-02-24) and a fixed "Demo date" (`lib/emr-practice/demoDate.ts`,
     2027-02-21) so charts are overdue or not in a stable way; a locked
-    chart is never shown as overdue. The case header has a "Time on
+    chart is never shown as overdue. Overdue text uses `--danger-text` (`app/globals.css`: #F87171 dark, #DC2626 light) so it passes 4.5:1 contrast in both themes; the queue table has a 900px minimum width and scrolls sideways inside its own box on phones and tablets. The case header has a "Time on
     chart" timer: browser-only, counts while the tab is visible, saved in
     `localStorage` with the draft, stops when the chart is locked. The
     result shows "You took N min".
@@ -895,13 +923,18 @@ writeup.
 - **Reviews pending** — a certified medical coder's review of the
   Practice EMR cases, and a native Hindi reader's review of the 8 `/hi`
   pilot pages (Section 5).
-- **The Navbar React `#418` hydration warning** — still open per the old
-  guide. Navbar's inline `<style>` tag (`components/layout/Navbar.tsx`)
-  is still present in source, unchanged by this task, so the warning's
-  likely cause hasn't been removed — but this wasn't independently
-  reproduced in a browser this session (docs-only task, no dev server
-  run). Verify it still reproduces before treating this as either closed
-  or still-root-caused.
+- **The Navbar React `#418` hydration warning** — root cause found and
+  fixed in source, **production confirmation still pending**. Cause: a
+  CSS comment inside Navbar's inline style block contained the literal
+  text of a style tag and a link tag, which React escapes on the server
+  but not on the client, so every page hit a text mismatch and
+  re-rendered the header. Fixed by commit `abfe14c` (comment wording
+  only). Checked 2026-12-09: live production (still on the old Navbar)
+  throws "Minified React error #418 (text)" on `/`, `/emr-practice` and
+  `/academies`; the dev server with the fix shows zero hydration errors
+  on those pages and on `/emr-practice/case-01`. No production build was
+  run (that task said not to build). After the next deploy, load `/` with
+  the console open and confirm #418 is gone; then delete this item.
 - **The Phase E items** — live jobs, backup, email, and payments, per the
   tech lead's 2026-12-07 verification. (The original Phase E scope in
   `docs/audit/07-roadmap-final.md` is broader — payments/entitlements,

@@ -5,9 +5,11 @@ import type { EmrCase } from "@/lib/data/emr/types";
 import { scoreCase, type CodeRow, type ScoreResult } from "@/lib/emr-practice/scoring";
 import { scoreMedicationReview, type MedicationAnswer, type MedicationScore } from "@/lib/emr-practice/medicationScoring";
 import { loadCaseState, saveCaseState } from "@/lib/emr-practice/storage";
-import { DEMO_DATE, dueDate, isOverdue } from "@/lib/emr-practice/demoDate";
+import { DEMO_DATE, dueBaseDate, dueDate, isOverdue } from "@/lib/emr-practice/demoDate";
 import { useCodeLookup } from "@/lib/emr-practice/useCodeLookup";
 import { normalizeIcdCode, leadingDigitCorrection, looksLikeMultipleCodes } from "@/lib/emr-practice/normalizeIcdCode";
+import { describeTypedCode, TYPED_CODE_TEXT } from "@/lib/emr-practice/icdSearch";
+import { useIcdChunk } from "@/lib/emr-practice/icdChunks";
 import PacketViewer, { type PacketViewerHandle } from "@/components/emr-practice/PacketViewer";
 import CodeSearchPanel from "@/components/emr-practice/CodeSearchPanel";
 import MedicationReview from "@/components/emr-practice/MedicationReview";
@@ -77,12 +79,9 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
   const [queryFeedback, setQueryFeedback] = useState<string | null>(null);
   const [returnModalOpen, setReturnModalOpen] = useState(false);
   const [returnFeedback, setReturnFeedback] = useState<string | null>(null);
-  const baseCodeLookup = useCodeLookup();
-  // Descriptions of codes picked in the Code Search panel. The row lookup
-  // file only holds the code families these charts use; a code picked from
-  // the full list still shows its real description.
-  const [pickedDescriptions, setPickedDescriptions] = useState<Record<string, string>>({});
-  const codeLookup = baseCodeLookup ? { ...baseCodeLookup, ...pickedDescriptions } : baseCodeLookup;
+  // This chart's code families. A code outside them is looked up in the
+  // full FY2027 list by the row itself (fix round B4).
+  const codeLookup = useCodeLookup();
 
   useEffect(() => {
     const saved = loadCaseState<SavedState>(emrCase.id);
@@ -231,8 +230,7 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
     ? "Principal diagnosis"
     : `Other pertinent diagnosis ${state.rows.filter((r) => r.slot === "secondary").indexOf(targetRow) + 1}`;
 
-  function applySearchedCode(code: string, description: string) {
-    setPickedDescriptions((prev) => ({ ...prev, [code]: description }));
+  function applySearchedCode(code: string) {
     updateRow(targetIdx, { code });
     setRightTab("coding");
   }
@@ -265,6 +263,7 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
     setReturnFeedback(feedback);
   }
 
+  const dueBase = dueBaseDate(emrCase.patient, emrCase.episodeType);
   const answerCodes = [emrCase.answer.primary, ...emrCase.answer.secondary];
 
   return (
@@ -279,10 +278,11 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
         <div><strong>{emrCase.patient.name}</strong> <span style={{ color: "var(--text-4)" }}>({emrCase.patient.age}{emrCase.patient.sex})</span></div>
         <div style={{ color: "var(--text-4)", fontSize: "13px" }}>MRN {emrCase.patient.mrn}</div>
         <div style={{ color: "var(--text-4)", fontSize: "13px" }}>Payer: {emrCase.patient.payer}</div>
-        <div style={{ color: "var(--text-4)", fontSize: "13px" }}>{emrCase.episodeType} date: {emrCase.patient.socDate}</div>
+        <div style={{ color: "var(--text-4)", fontSize: "13px" }}>SOC date: {emrCase.patient.socDate}</div>
+        {emrCase.patient.rocDate && <div style={{ color: "var(--text-4)", fontSize: "13px" }}>ROC date: {emrCase.patient.rocDate}</div>}
         <div style={{ color: "var(--text-4)", fontSize: "13px" }}>Attending: {emrCase.patient.attendingPhysician}</div>
-        <div title={`Due = start-of-care date + 2 days. Demo date: ${DEMO_DATE}.`} style={{ fontSize: "13px", color: isOverdue(emrCase.patient.socDate) && !locked ? "#DC2626" : "var(--text-4)", fontWeight: isOverdue(emrCase.patient.socDate) && !locked ? 700 : 400 }}>
-          Coding due: {dueDate(emrCase.patient.socDate)}{isOverdue(emrCase.patient.socDate) && !locked ? " (overdue)" : ""}
+        <div title={`Due = start-of-care date (resumption-of-care date for a ROC) + 2 days. Demo date: ${DEMO_DATE}.`} style={{ fontSize: "13px", color: isOverdue(dueBase) && !locked ? "var(--danger-text)" : "var(--text-4)", fontWeight: isOverdue(dueBase) && !locked ? 700 : 400 }}>
+          Coding due: {dueDate(dueBase)}{isOverdue(dueBase) && !locked ? " (overdue)" : ""}
         </div>
         <div data-testid="time-on-chart" title="Counts while this chart is open in a visible tab. Stops when the chart is locked." style={{ marginLeft: "auto", fontSize: "13px", color: "var(--text-3)", fontVariantNumeric: "tabular-nums" }}>
           Time on chart: <strong style={{ color: "var(--text-1)" }}>{clockLabel(elapsed)}</strong>
@@ -361,7 +361,7 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
                   <button type="button" aria-label={`Move diagnosis ${i + 1} down`} onClick={() => moveSecondaryRow(idx, 1)} disabled={i === secondaryRows.length - 1}
                     style={{ width: "26px", height: "26px", border: "1px solid var(--border)", borderRadius: "4px", background: "var(--bg-2)", cursor: "pointer" }}>↓</button>
                   <button type="button" aria-label={`Remove diagnosis ${i + 1}`} onClick={() => removeSecondaryRow(idx)}
-                    style={{ width: "26px", height: "26px", border: "1px solid var(--border)", borderRadius: "4px", background: "var(--bg-2)", cursor: "pointer", color: "#DC2626" }}>×</button>
+                    style={{ width: "26px", height: "26px", border: "1px solid var(--border)", borderRadius: "4px", background: "var(--bg-2)", cursor: "pointer", color: "var(--danger-text)" }}>×</button>
                 </div>
               </div>
             );
@@ -499,7 +499,11 @@ function CodeRowEditor({ row, label, onChange, onFocus, isTarget, codeLookup }: 
   // below, via normalizeIcdCode.
   const isMultiple = trimmed !== "" && looksLikeMultipleCodes(trimmed);
   const normalized = trimmed !== "" ? normalizeIcdCode(trimmed) : "";
-  const description = trimmed !== "" && !isMultiple ? codeLookup?.[normalized] : undefined;
+  // A typed code that isn't in this chart's list is looked up in the full
+  // FY2027 list: only the one chunk for its first letter is fetched.
+  const needsFullList = trimmed !== "" && !isMultiple && !!codeLookup && !codeLookup[normalized] && /^[A-Z]/.test(normalized);
+  const chunk = useIcdChunk(needsFullList ? normalized[0] : null);
+  const info = trimmed !== "" && !isMultiple && codeLookup ? describeTypedCode(normalized, codeLookup, chunk) : null;
   const digitFix = trimmed !== "" && !isMultiple ? leadingDigitCorrection(trimmed) : null;
 
   let statusMessage: string;
@@ -507,10 +511,16 @@ function CodeRowEditor({ row, label, onChange, onFocus, isTarget, codeLookup }: 
     statusMessage = "Type a code to look up its official description.";
   } else if (isMultiple) {
     statusMessage = "One code per row — use \"+ Add other pertinent diagnosis\" for the next code.";
-  } else if (description) {
-    statusMessage = description;
+  } else if (!info || info.kind === "loading") {
+    statusMessage = TYPED_CODE_TEXT.loading;
+  } else if (info.kind === "chart") {
+    statusMessage = info.description;
+  } else if (info.kind === "other") {
+    statusMessage = `${info.description} ${TYPED_CODE_TEXT.notInChart}`;
+  } else if (info.kind === "partial") {
+    statusMessage = TYPED_CODE_TEXT.partial;
   } else {
-    statusMessage = "Not a code used in this chart. Check the letter/number and the dot.";
+    statusMessage = `${TYPED_CODE_TEXT.invalid}. Check the letter/number and the dot.`;
   }
 
   return (
@@ -550,7 +560,7 @@ function CodeRowEditor({ row, label, onChange, onFocus, isTarget, codeLookup }: 
 
 function FeedbackPanel({ result, emrCase }: { result: ScoreResult; emrCase: EmrCase }) {
   const icon = { correct: "✓", "wrong-position": "⚠", wrong: "✗", empty: "—" };
-  const color = { correct: "#059669", "wrong-position": "#D97706", wrong: "#DC2626", empty: "var(--text-4)" };
+  const color = { correct: "#059669", "wrong-position": "#D97706", wrong: "var(--danger-text)", empty: "var(--text-4)" };
   return (
     <div style={{ marginTop: "8px", padding: "14px", borderRadius: "8px", border: "1px solid var(--border)", background: "var(--bg-2)" }}>
       <h3 style={{ fontSize: "14px", fontWeight: 800, marginBottom: "8px" }}>Score: {result.score}%</h3>

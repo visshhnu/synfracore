@@ -107,7 +107,7 @@ Plan: continue skilled nursing per plan of care, reassess wound staging and meas
       fromFax: "(555) 010-0102",
       callback: "(555) 010-0103",
       patient: "Irene Castellano",
-      re: "Home health referral, start of care requested 2027-03-02",
+      re: "Home health referral, start of care requested 2027-03-03",
       note: "Patient leaves the facility today at about noon.",
     }),
     faceSheet({
@@ -165,7 +165,7 @@ Plan: continue skilled nursing per plan of care, reassess wound staging and meas
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Irene Castellano. MRN DEMO-0007. Start of care: 2027-03-02.",
+        "Patient: Irene Castellano. MRN DEMO-0007. Start of care: 2027-03-03.",
         "Skilled nursing (SN): 3 visits a week for 4 weeks, then reassess.",
         "Physical therapy (PT): 2 visits a week for 4 weeks.",
         "Week 1: SN 2027-03-03 (done), SN 2027-03-05, SN 2027-03-08. PT evaluation 2027-03-04.",

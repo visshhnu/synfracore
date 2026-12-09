@@ -105,6 +105,24 @@ check("L89.153 shows its code-first note", notesForCode(notes, "L89.153").some((
 check("a repeated parent note is shown once", notesForCode(notes, "L89.153").filter((l) => l.notes.codeFirst).length === 1);
 check("a code with no notes returns none", notesForCode(notes, "A00.0").length === 0);
 
+// Fix round B4: what a coding row says about a typed code. Uses the real
+// chunk for the code's first letter, exactly as the row does.
+{
+  const { describeTypedCode, TYPED_CODE_TEXT } = loadModule(join(ROOT, "lib/emr-practice/icdSearch.ts"));
+  const chunkOf = (letter) => JSON.parse(readFileSync(join(ROOT, "public/data/icd10", `${letter}.json`), "utf8"));
+  const chart = JSON.parse(readFileSync(join(ROOT, "public/data/emr-codes.json"), "utf8"));
+  const inChart = describeTypedCode("I13.0", chart, null);
+  check("a chart code is described from the chart list, without a chunk", inChart.kind === "chart" && inChart.description === billableDescriptions.get("I13.0"));
+  const other = describeTypedCode("J45.909", chart, chunkOf("J"));
+  check("a real code outside the chart shows its real description", !chart["J45.909"] && other.kind === "other" && other.description === billableDescriptions.get("J45.909"), JSON.stringify(other));
+  check("an invalid code is reported as invalid", describeTypedCode("Q99.99", chart, chunkOf("Q")).kind === "invalid");
+  check("a made-up letter-digit code is invalid", describeTypedCode("U99.9", chart, chunkOf("U")).kind === "invalid");
+  check("a category like E10 is partial, not invalid", !chart["E10"] && describeTypedCode("E10", chart, chunkOf("E")).kind === "partial");
+  check("a code that doesn't start with a letter is invalid without a chunk", describeTypedCode("9", chart, null).kind === "invalid");
+  check("while the chunk loads, the row says loading", describeTypedCode("J45.909", chart, null).kind === "loading");
+  check("the row texts match the task wording", TYPED_CODE_TEXT.notInChart === "(not in this chart's answer codes)" && TYPED_CODE_TEXT.invalid === "Not a valid FY2027 ICD-10-CM code");
+}
+
 if (failures > 0) {
   console.error(`\ntest:icd-search — FAIL: ${failures} check(s) failed.`);
   process.exit(1);

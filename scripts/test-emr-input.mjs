@@ -155,6 +155,29 @@ check(
   check("a chart due after the demo date is not overdue", isOverdue("2027-03-10", "2027-02-21") === false);
   check("the demo date splits the queue (some overdue, some not)", emrCases.some((c) => isOverdue(c.patient.socDate, DEMO_DATE)) && emrCases.some((c) => !isOverdue(c.patient.socDate, DEMO_DATE)));
 
+  // Fix round: ROC due date, queryWorthy, the three corrected answers.
+  const { dueBaseDate } = loadModule(join(ROOT, "lib/emr-practice/demoDate.ts"));
+  const { NO_DX_LABEL, QUERY_WORTHY_NOTE } = loadModule(join(ROOT, "lib/emr-practice/medicationScoring.ts"));
+  const c9 = byId["case-09"];
+  check("case-09 (ROC) is due 2 days after the resumption date", dueDate(dueBaseDate(c9.patient, c9.episodeType)) === "2027-02-24");
+  check("case-09 is not overdue on the demo date", !isOverdue(dueBaseDate(c9.patient, c9.episodeType), DEMO_DATE));
+  check("a SOC case still counts from its SOC date", dueBaseDate(c1.patient, c1.episodeType) === c1.patient.socDate);
+  const qw = emrCases.flatMap((c) => c.medicationReview.filter((e) => e.queryWorthy).map((e) => `${c.id}:${e.med.split(" ")[0]}`));
+  check("queryWorthy is set only on case-03 alendronate and case-08 furosemide", qw.join() === "case-03:Alendronate,case-08:Furosemide", qw.join());
+  check("option (b) wording", NO_DX_LABEL === "No matching diagnosis documented — don't code it from the medicine");
+  check("query note wording", QUERY_WORTHY_NOTE === "Here a query could change the codes — send one.");
+  const c2 = byId["case-02"], c3 = byId["case-03"];
+  check("case-02 lisinopril: diabetic kidney disease is the key, no-dx also accepted",
+    scoreMedicationReview(c2, ["", "", "Type 2 diabetes mellitus with diabetic chronic kidney disease"]).rows[2].status === "correct"
+    && scoreMedicationReview(c2, ["", "", NO_DX]).rows[2].status === "correct");
+  check("case-03 alendronate: the fracture is no longer accepted",
+    scoreMedicationReview(c3, ["", "", "", "Closed fracture of the neck of the right femur, routine healing"]).rows[3].status === "wrong"
+    && scoreMedicationReview(c3, ["", "", "", NO_DX]).rows[3].status === "correct");
+  check("case-03 vitamin D still accepts the fracture", scoreMedicationReview(c3, ["", "Closed fracture of the neck of the right femur, routine healing"]).rows[1].status === "correct");
+  check("case-06 atorvastatin: the stroke is the key, no-dx also accepted",
+    scoreMedicationReview(c6, ["", "Cerebral infarction (stroke) with residual right dominant-side hemiplegia"]).rows[1].status === "correct"
+    && scoreMedicationReview(c6, ["", NO_DX]).rows[1].status === "correct");
+
   // Packet.
   const pages = buildPacket(c1);
   check("case-01 packet: page numbers run 1..N", pages.every((p, i) => p.pageNumber === i + 1));

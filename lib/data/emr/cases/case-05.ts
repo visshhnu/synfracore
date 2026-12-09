@@ -131,7 +131,7 @@ Plan: continue skilled nursing per plan of care, reassess steroid taper completi
       fromFax: "(555) 010-0182",
       callback: "(555) 010-0183",
       patient: "Ruth Alvarez",
-      re: "Home health referral, start of care requested 2027-04-05",
+      re: "Home health referral, start of care requested 2027-04-06",
       note: "Patient goes home today with her own oxygen equipment.",
     }),
     faceSheet({
@@ -190,7 +190,7 @@ Plan: continue skilled nursing per plan of care, reassess steroid taper completi
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Ruth Alvarez. MRN DEMO-0005. Start of care: 2027-04-05.",
+        "Patient: Ruth Alvarez. MRN DEMO-0005. Start of care: 2027-04-06.",
         "Skilled nursing (SN): 3 visits a week for 2 weeks, then reassess.",
         "Physical therapy (PT): 1-2 visits a week for 3 weeks.",
         "Week 1: SN 2027-04-06 (done), SN 2027-04-08, SN 2027-04-10. PT evaluation 2027-04-07.",

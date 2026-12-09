@@ -109,7 +109,7 @@ Plan: continue skilled nursing per plan of care, continue coordination with PT o
       fromFax: "(555) 010-0138",
       callback: "(555) 010-0139",
       patient: "Leonard Furukawa",
-      re: "Home health referral, start of care requested 2027-03-15",
+      re: "Home health referral, start of care requested 2027-03-16",
       note: "Clinic visit note and referral attached.",
     }),
     faceSheet({
@@ -166,7 +166,7 @@ Plan: continue skilled nursing per plan of care, continue coordination with PT o
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Leonard Furukawa. MRN DEMO-0010. Start of care: 2027-03-15.",
+        "Patient: Leonard Furukawa. MRN DEMO-0010. Start of care: 2027-03-16.",
         "Skilled nursing (SN): 2 visits a week for 3 weeks, then reassess.",
         "Physical therapy (PT): 2 visits a week for 3 weeks.",
         "Week 1: SN 2027-03-16 (done), SN 2027-03-19. PT evaluation 2027-03-17, PT 2027-03-20.",

@@ -130,7 +130,7 @@ Plan: continue skilled nursing per plan of care, reinforce insulin technique nex
       fromFax: "(555) 010-0152",
       callback: "(555) 010-0153",
       patient: "Harold Benson",
-      re: "Home health referral, start of care requested 2027-02-03",
+      re: "Home health referral, start of care requested 2027-02-04",
       note: "Clinic visit note and referral attached.",
     }),
     faceSheet({
@@ -187,7 +187,7 @@ Plan: continue skilled nursing per plan of care, reinforce insulin technique nex
       insertAfter: "socVisitNote",
       lines: [
         `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
-        "Patient: Harold Benson. MRN DEMO-0002. Start of care: 2027-02-03.",
+        "Patient: Harold Benson. MRN DEMO-0002. Start of care: 2027-02-04.",
         "Skilled nursing (SN): 3 visits a week for 2 weeks, then reassess.",
         "Dietitian: 1 evaluation visit.",
         "Week 1: SN 2027-02-04 (done), SN 2027-02-06, SN 2027-02-08. Dietitian 2027-02-09.",
@@ -218,10 +218,13 @@ Plan: continue skilled nursing per plan of care, reinforce insulin technique nex
     },
     {
       med: "Lisinopril 20 mg by mouth once daily",
-      answer: "no-documented-dx",
-      alsoAccept: ["Type 2 diabetes mellitus with diabetic chronic kidney disease"],
-      reason: "No page documents hypertension, and the Medication Profile gives no reason for lisinopril. Don't add a blood pressure diagnosis from the medicine; query the physician.",
-      sourceDoc: "Medication Profile",
+      answer: "supported",
+      supports: "Type 2 diabetes mellitus with diabetic chronic kidney disease",
+      alsoAccept: ["no-documented-dx"],
+      reason: "ACE inhibitors are standard for documented diabetic kidney disease. Supported. Never add a hypertension code because of this medicine.",
+      sourceDoc: "Referral / Intake",
+      evidence: "type 2 diabetes mellitus with diabetic chronic kidney disease, stage 3, on insulin",
+      // Proves "never add a hypertension code": hypertension is not documented anywhere.
       absentTerms: ["hypertension", "hypertensive"],
     },
     {
@@ -234,7 +237,7 @@ Plan: continue skilled nursing per plan of care, reinforce insulin technique nex
     {
       med: "Sodium bicarbonate 650 mg by mouth twice daily",
       answer: "no-documented-dx",
-      reason: "The Medication Profile lists it, but no page documents the condition it treats. Kidney disease alone doesn't explain it. Don't code from the medicine; query.",
+      reason: "The Medication Profile lists it, but no page documents the condition it treats. Kidney disease alone doesn't explain it. Don't code it from the medicine.",
       sourceDoc: "Medication Profile",
       absentTerms: ["acidosis", "acid-base"],
     },

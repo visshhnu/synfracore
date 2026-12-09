@@ -17,6 +17,7 @@ select:focus-visible {
 
 /* ── DARK MODE (default) ── */
 :root {
+  --danger-text: #F87171; /* red text that passes 4.5:1 on the dark backgrounds */
   --bg:        #04080F;
   --bg-1:      #080D18;
   --bg-2:      #0D1526;
@@ -72,6 +73,7 @@ select:focus-visible {
 
 /* ── LIGHT MODE ── */
 html.light {
+  --danger-text: #DC2626;
   --bg:        #F8FAFC;
   --bg-1:      #F1F5F9;
   --bg-2:      #FFFFFF;

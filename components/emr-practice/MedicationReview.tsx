@@ -5,7 +5,7 @@
 // Scored on its own ("Medication review: x/y"); the coding score is not
 // touched (lib/emr-practice/medicationScoring.ts).
 import type { EmrCase } from "@/lib/data/emr/types";
-import { NO_DX, NO_DX_LABEL, type MedicationAnswer, type MedicationScore } from "@/lib/emr-practice/medicationScoring";
+import { NO_DX, NO_DX_LABEL, QUERY_WORTHY_NOTE, type MedicationAnswer, type MedicationScore } from "@/lib/emr-practice/medicationScoring";
 
 export default function MedicationReview({ emrCase, answers, onChange, result, onCheck, onOpenPage }: {
   emrCase: EmrCase;
@@ -22,7 +22,7 @@ export default function MedicationReview({ emrCase, answers, onChange, result, o
       <p style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: 1.6, margin: "0 0 14px" }}>
         For each medicine, decide: does a diagnosis that is <strong>documented in this packet</strong> match it?
         A medicine on its own is never a reason to add a code. If no document names the matching diagnosis,
-        don&apos;t code it — a query to the physician is the right step.
+        don&apos;t code it from the medicine.
       </p>
 
       {emrCase.medicationReview.map((entry, i) => {
@@ -71,6 +71,7 @@ export default function MedicationReview({ emrCase, answers, onChange, result, o
                   <span>Answer: {row.expected === NO_DX ? NO_DX_LABEL : `supported by “${row.expected}”`}. </span>
                 )}
                 {entry.reason}{" "}
+                {entry.queryWorthy && <strong data-testid={`med-query-${i}`}>{QUERY_WORTHY_NOTE} </strong>}
                 <button
                   type="button"
                   onClick={() => onOpenPage(entry.sourceDoc)}

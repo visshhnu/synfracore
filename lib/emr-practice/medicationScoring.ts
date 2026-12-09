@@ -4,7 +4,9 @@
 import type { EmrCase, MedicationReviewEntry } from "@/lib/data/emr/types";
 
 export const NO_DX = "no-documented-dx";
-export const NO_DX_LABEL = "No matching diagnosis documented — don't code it; consider a query";
+export const NO_DX_LABEL = "No matching diagnosis documented — don't code it from the medicine";
+/** Added to the feedback of a queryWorthy entry only. */
+export const QUERY_WORTHY_NOTE = "Here a query could change the codes — send one.";
 
 /** One learner answer per medicine: "" (not answered), NO_DX, or the exact
  * text of a documented diagnosis. */

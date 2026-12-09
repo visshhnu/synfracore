@@ -82,6 +82,41 @@ export function searchIcd(entries: IcdEntry[], query: string, limit = ICD_SEARCH
   return { results: out.slice(0, limit), total: out.length };
 }
 
+/** What a coding row says about a typed code (fix round B4).
+ *  - "chart": in this chart's code list (public/data/emr-codes.json).
+ *  - "other": a real billable FY2027 code, just not one of this chart's.
+ *  - "partial": the start of real codes (e.g. "E11" or "E11.2") — not billable
+ *    on its own.
+ *  - "invalid": not an FY2027 ICD-10-CM code at all.
+ *  - "loading": the letter's chunk isn't loaded yet.
+ * `normalized` must already be normalizeIcdCode()'d. */
+export type TypedCodeInfo =
+  | { kind: "chart" | "other"; description: string }
+  | { kind: "partial" | "invalid" | "loading" };
+
+export function describeTypedCode(
+  normalized: string,
+  chartLookup: Record<string, string> | null | undefined,
+  chunk: IcdChunk | null | undefined,
+): TypedCodeInfo {
+  const fromChart = chartLookup?.[normalized];
+  if (fromChart) return { kind: "chart", description: fromChart };
+  if (!/^[A-Z]/.test(normalized)) return { kind: "invalid" };
+  if (!chunk) return { kind: "loading" };
+  const hit = chunk.codes.find(([code]) => code === normalized);
+  if (hit) return { kind: "other", description: hit[1] };
+  const bare = normalized.replace(/\./g, "");
+  if (bare.length >= 3 && chunk.codes.some(([code]) => code.replace(/\./g, "").startsWith(bare))) return { kind: "partial" };
+  return { kind: "invalid" };
+}
+
+export const TYPED_CODE_TEXT = {
+  notInChart: "(not in this chart's answer codes)",
+  invalid: "Not a valid FY2027 ICD-10-CM code",
+  partial: "Not a billable code on its own — real codes start like this but need more characters.",
+  loading: "Looking up this code…",
+};
+
 /** Notes that apply to a code: its own, then each parent's (E11.22 → E11.2 → E11). */
 export function notesForCode(notes: Record<string, IcdNotes>, code: string): { from: string; notes: IcdNotes }[] {
   const out: { from: string; notes: IcdNotes }[] = [];

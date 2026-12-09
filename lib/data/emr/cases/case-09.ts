@@ -12,6 +12,7 @@ const case09: EmrCase = {
     mrn: "DEMO-0009",
     payer: "Medicare (demo)",
     socDate: "2027-02-01",
+    rocDate: "2027-02-22",
     attendingPhysician: "Dr. Omar Siddiqui, MD",
   },
   episodeType: "ROC",

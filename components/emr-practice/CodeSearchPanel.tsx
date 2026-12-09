@@ -4,9 +4,10 @@
 // The 26 data files (public/data/icd10/A.json … Z.json) are fetched only
 // the first time the panel is opened, never with the page itself.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { loadIcdChunk } from "@/lib/emr-practice/icdChunks";
 import {
   ICD_CHUNK_LETTERS, ICD_SEARCH_LIMIT, notesForCode, searchIcd,
-  type IcdChunk, type IcdEntry, type IcdNotes,
+  type IcdEntry, type IcdNotes,
 } from "@/lib/emr-practice/icdSearch";
 
 type Loaded = { entries: IcdEntry[]; notes: Record<string, IcdNotes> };
@@ -19,11 +20,7 @@ function loadAllChunks(onProgress: (done: number) => void): Promise<Loaded> {
     let done = 0;
     cache = Promise.all(
       ICD_CHUNK_LETTERS.map((letter) =>
-        fetch(`/data/icd10/${letter}.json`)
-          .then((res) => {
-            if (!res.ok) throw new Error(`Could not load ${letter}.json`);
-            return res.json() as Promise<IcdChunk>;
-          })
+        loadIcdChunk(letter)
           .then((chunk) => {
             done++;
             onProgress(done);
@@ -47,7 +44,7 @@ function loadAllChunks(onProgress: (done: number) => void): Promise<Loaded> {
 export default function CodeSearchPanel({ open, onClose, onUse, targetLabel }: {
   open: boolean;
   onClose: () => void;
-  onUse: (code: string, description: string) => void;
+  onUse: (code: string) => void;
   targetLabel: string;
 }) {
   const [data, setData] = useState<Loaded | null>(null);
@@ -60,9 +57,8 @@ export default function CodeSearchPanel({ open, onClose, onUse, targetLabel }: {
   useEffect(() => {
     if (!open || data) return;
     let cancelled = false;
-    setFailed(false);
     loadAllChunks((n) => { if (!cancelled) setProgress(n); })
-      .then((d) => { if (!cancelled) setData(d); })
+      .then((d) => { if (!cancelled) { setData(d); setFailed(false); } })
       .catch(() => { if (!cancelled) setFailed(true); });
     return () => { cancelled = true; };
   }, [open, data]);
@@ -159,7 +155,7 @@ export default function CodeSearchPanel({ open, onClose, onUse, targetLabel }: {
               </p>
               <button
                 type="button"
-                onClick={() => { onUse(selectedEntry.code, selectedEntry.description); onClose(); }}
+                onClick={() => { onUse(selectedEntry.code); onClose(); }}
                 style={{ padding: "8px 14px", borderRadius: "7px", border: "none", background: "var(--accent-fill)", color: "white", fontWeight: 600, fontSize: "13px", cursor: "pointer" }}
               >
                 Use this code

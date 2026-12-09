@@ -87,8 +87,14 @@ export type MedicationReviewEntry = {
   sourceDoc: string;
   /** Required when answer is "supported": exact text from sourceDoc. */
   evidence?: string;
-  /** Required when answer is "no-documented-dx". */
+  /** Required when answer is "no-documented-dx". On a "supported" entry it
+   * is optional and proves a "don't add X" teaching point (X is nowhere in
+   * the packet). */
   absentTerms?: string[];
+  /** True only where a physician query could change the codes (e.g. a
+   * possible osteoporosis that would move a fracture to M80). The feedback
+   * then says to send one. Every other entry must not mention a query. */
+  queryWorthy?: boolean;
 };
 
 export type EmrCase = {
@@ -102,6 +108,10 @@ export type EmrCase = {
     mrn: string;
     payer: string;
     socDate: string;
+    /** EMR v2.1 fix round: resumption-of-care date, for episodeType "ROC".
+     * Must equal the ROC visit note's date; the work queue's due date
+     * counts from it. */
+    rocDate?: string;
     attendingPhysician: string;
   };
   episodeType: "SOC" | "ROC" | "Recert";
