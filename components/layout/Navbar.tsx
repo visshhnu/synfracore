@@ -637,8 +637,8 @@ export default function Navbar() {
            app/globals.css's opacity+position rules (the real crossfade fix,
            2026-08-12) -- this block used to also define a competing
            display:none/flex toggle for the same classes, which silently won
-           at equal specificity (this <style> tag renders after globals.css's
-           <link> in source order) and canceled the opacity transition before
+           at equal specificity (this style tag renders after globals.css's
+           link tag in source order) and canceled the opacity transition before
            it could ever animate, since a transition cannot run across a
            display:none boundary. Only the non-conflicting layout details
            globals.css doesn't already set (the compact mark's vertical
