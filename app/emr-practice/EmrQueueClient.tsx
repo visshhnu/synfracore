@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { emrCases } from "@/lib/data/emr";
 import { loadAllProgress } from "@/lib/emr-practice/storage";
+import { DEMO_DATE, dueDate, isOverdue } from "@/lib/emr-practice/demoDate";
 
 const DIFFICULTY_LABEL: Record<string, string> = { starter: "Starter", core: "Core", tricky: "Tricky" };
 const DIFFICULTY_COLOR: Record<string, string> = { starter: "#10B981", core: "#3B82F6", tricky: "#DC2626" };
@@ -21,7 +22,9 @@ export default function EmrQueueClient() {
   const rows = emrCases.map((c) => {
     const p = progress[c.id];
     const status = p?.status ?? "New referral";
-    return { case: c, status, bestScore: p?.bestScore ?? 0, attempts: p?.attempts ?? 0 };
+    // A locked chart is finished, so it is never shown as overdue.
+    const overdue = status !== "Locked" && isOverdue(c.patient.socDate);
+    return { case: c, status, overdue, bestScore: p?.bestScore ?? 0, attempts: p?.attempts ?? 0 };
   });
 
   const filtered = rows.filter((r) => {
@@ -45,7 +48,10 @@ export default function EmrQueueClient() {
         </p>
       </div>
 
-      <div style={{ display: "flex", gap: "12px", marginBottom: "16px", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: "12px", marginBottom: "16px", flexWrap: "wrap", alignItems: "center" }}>
+        <div data-testid="demo-date" style={{ fontSize: "13px", fontWeight: 700, padding: "6px 12px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-2)" }} title="These patients have fixed, fictional dates, so the queue uses a fixed 'today'. Coding is due 2 days after the start-of-care date.">
+          Demo date: {DEMO_DATE}
+        </div>
         <label style={{ fontSize: "13px", display: "flex", alignItems: "center", gap: "6px" }}>
           Status:
           <select aria-label="Filter by status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}
@@ -70,7 +76,7 @@ export default function EmrQueueClient() {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
           <thead>
             <tr style={{ background: "var(--bg-2)", textAlign: "left" }}>
-              {["Patient", "MRN", "Episode", "Referral/SOC Date", "Difficulty", "Status", "Assigned To", "Best Score"].map((h) => (
+              {["Patient", "MRN", "Episode", "Referral/SOC Date", "Due", "Difficulty", "Status", "Assigned To", "Best Score"].map((h) => (
                 <th key={h} style={{ padding: "10px 12px", fontWeight: 700, color: "var(--text-3)", borderBottom: "1px solid var(--border)", whiteSpace: "nowrap" }}>{h}</th>
               ))}
             </tr>
@@ -87,6 +93,9 @@ export default function EmrQueueClient() {
                 <td style={{ padding: "10px 12px", color: "var(--text-3)" }}>{r.case.patient.mrn}</td>
                 <td style={{ padding: "10px 12px", color: "var(--text-3)" }}>{r.case.episodeType}</td>
                 <td style={{ padding: "10px 12px", color: "var(--text-3)", whiteSpace: "nowrap" }}>{r.case.patient.socDate}</td>
+                <td data-testid={`due-${r.case.id}`} style={{ padding: "10px 12px", whiteSpace: "nowrap", color: r.overdue ? "#DC2626" : "var(--text-3)", fontWeight: r.overdue ? 700 : 400 }}>
+                  {dueDate(r.case.patient.socDate)}{r.overdue ? " · overdue" : ""}
+                </td>
                 <td style={{ padding: "10px 12px" }}>
                   <span style={{ fontSize: "11px", padding: "2px 8px", borderRadius: "10px", background: `${DIFFICULTY_COLOR[r.case.difficulty]}18`, color: DIFFICULTY_COLOR[r.case.difficulty], fontWeight: 700 }}>
                     {DIFFICULTY_LABEL[r.case.difficulty]}
@@ -98,7 +107,7 @@ export default function EmrQueueClient() {
               </tr>
             ))}
             {filtered.length === 0 && (
-              <tr><td colSpan={8} style={{ padding: "20px", textAlign: "center", color: "var(--text-4)" }}>No charts match these filters.</td></tr>
+              <tr><td colSpan={9} style={{ padding: "20px", textAlign: "center", color: "var(--text-4)" }}>No charts match these filters.</td></tr>
             )}
           </tbody>
         </table>

@@ -1,0 +1,268 @@
+"use client";
+// EMR v2.1 Part 1 — the referral packet viewer: a page list on the left,
+// one "scanned" page on the right, "Page X of Y", and a find-in-packet box
+// (Ctrl+F) with highlight and next/previous across every page.
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, forwardRef } from "react";
+import type { EmrCase } from "@/lib/data/emr/types";
+import { buildPacket, faxReceivedDate, searchPacket, type BuiltPage } from "@/lib/emr-practice/packet";
+import AbbreviatedText from "@/components/emr-practice/AbbreviatedText";
+
+export type PacketViewerHandle = { goToTitle: (pageTitle: string) => void };
+
+// Paper colours are fixed (not theme tokens): a scanned page is grey paper
+// with dark ink in both light and dark mode.
+const PAPER = "#EEEDE8";
+const PAPER_EDGE = "#C9C7BF";
+const INK = "#1F2328";
+const INK_SOFT = "#4B5058";
+const STAMP = "#9B1C1C";
+
+function HighlightedLine({ line, ranges, activeStart }: { line: string; ranges: { start: number; length: number }[]; activeStart: number | null }) {
+  if (ranges.length === 0) return <>{line}</>;
+  const out: React.ReactNode[] = [];
+  let at = 0;
+  ranges.forEach((r, i) => {
+    if (r.start > at) out.push(<span key={`t${i}`}>{line.slice(at, r.start)}</span>);
+    const active = r.start === activeStart;
+    out.push(
+      <mark
+        key={`m${i}`}
+        data-active-hit={active ? "true" : undefined}
+        style={{ background: active ? "#F59E0B" : "#FDE68A", color: "#1F2328", padding: "0 1px", borderRadius: "2px", outline: active ? "2px solid #92400E" : "none" }}
+      >
+        {line.slice(r.start, r.start + r.length)}
+      </mark>
+    );
+    at = r.start + r.length;
+  });
+  if (at < line.length) out.push(<span key="end">{line.slice(at)}</span>);
+  return <>{out}</>;
+}
+
+const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(function PacketViewer({ emrCase }, ref) {
+  const pages = useMemo(() => buildPacket(emrCase), [emrCase]);
+  const faxDate = useMemo(() => faxReceivedDate(emrCase), [emrCase]);
+  const [pageIndex, setPageIndex] = useState(0);
+  const [query, setQuery] = useState("");
+  const [hitIndex, setHitIndex] = useState(0);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const paperRef = useRef<HTMLDivElement>(null);
+
+  const hits = useMemo(() => searchPacket(pages, query), [pages, query]);
+  const activeHit = hits.length > 0 ? hits[Math.min(hitIndex, hits.length - 1)] : null;
+
+  useImperativeHandle(ref, () => ({
+    goToTitle(pageTitle: string) {
+      const i = pages.findIndex((p) => p.pageTitle === pageTitle);
+      if (i >= 0) setPageIndex(i);
+    },
+  }), [pages]);
+
+  // Ctrl+F / Cmd+F focuses the packet search. Pressing it again while the
+  // box already has focus lets the browser's own find through.
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+        if (document.activeElement === searchRef.current) return;
+        e.preventDefault();
+        searchRef.current?.focus();
+        searchRef.current?.select();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // Follow the active hit to its page and scroll it into view.
+  useEffect(() => {
+    if (!activeHit) return;
+    setPageIndex(activeHit.pageIndex);
+  }, [activeHit]);
+  useEffect(() => {
+    if (!activeHit) return;
+    const el = paperRef.current?.querySelector("[data-active-hit='true']");
+    if (el && "scrollIntoView" in el) (el as HTMLElement).scrollIntoView({ block: "center", behavior: "auto" });
+  }, [activeHit, pageIndex]);
+
+  function step(dir: 1 | -1) {
+    if (hits.length === 0) return;
+    setHitIndex((i) => (Math.min(i, hits.length - 1) + dir + hits.length) % hits.length);
+  }
+
+  const page: BuiltPage = pages[Math.min(pageIndex, pages.length - 1)];
+  const hitsPerPage = useMemo(() => {
+    const m = new Map<number, number>();
+    for (const h of hits) m.set(h.pageIndex, (m.get(h.pageIndex) ?? 0) + 1);
+    return m;
+  }, [hits]);
+  const searching = query.trim().length >= 2;
+
+  const smallBtn: React.CSSProperties = {
+    padding: "5px 9px", fontSize: "12px", borderRadius: "5px", border: "1px solid var(--border)", background: "var(--bg-2)", color: "var(--text-2)", cursor: "pointer",
+  };
+
+  return (
+    <div>
+      {/* Find in packet */}
+      <div style={{ display: "flex", gap: "6px", alignItems: "center", padding: "10px 12px", borderBottom: "1px solid var(--border)", flexWrap: "wrap" }}>
+        <label htmlFor="packet-search" style={{ fontSize: "12px", fontWeight: 600 }}>Find in packet</label>
+        <input
+          id="packet-search"
+          ref={searchRef}
+          type="search"
+          value={query}
+          placeholder="Ctrl+F — e.g. furosemide"
+          onChange={(e) => { setQuery(e.target.value); setHitIndex(0); }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
+            if (e.key === "Escape") { setQuery(""); setHitIndex(0); }
+          }}
+          style={{ flex: "1 1 150px", minWidth: "120px", padding: "6px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-1)", fontSize: "13px" }}
+        />
+        <span aria-live="polite" style={{ fontSize: "12px", color: "var(--text-3)", minWidth: "74px" }}>
+          {searching ? (hits.length > 0 ? `${Math.min(hitIndex, hits.length - 1) + 1} of ${hits.length}` : "No matches") : ""}
+        </span>
+        <button type="button" onClick={() => step(-1)} disabled={hits.length === 0} aria-label="Previous match" style={smallBtn}>↑ Prev</button>
+        <button type="button" onClick={() => step(1)} disabled={hits.length === 0} aria-label="Next match" style={smallBtn}>↓ Next</button>
+      </div>
+
+      <div className="emr-packet-grid" style={{ display: "grid", gridTemplateColumns: "minmax(150px, 190px) minmax(0, 1fr)" }}>
+        {/* Page list */}
+        <nav aria-label="Packet pages" style={{ borderRight: "1px solid var(--border)", maxHeight: "78vh", overflowY: "auto" }}>
+          <div style={{ padding: "8px 10px", fontSize: "11px", fontWeight: 700, color: "var(--text-3)", borderBottom: "1px solid var(--border)" }}>
+            Referral packet · {pages.length} pages
+          </div>
+          <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {pages.map((p, i) => {
+              const selected = i === pageIndex;
+              const n = hitsPerPage.get(i);
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    onClick={() => setPageIndex(i)}
+                    aria-current={selected ? "page" : undefined}
+                    style={{
+                      display: "flex", gap: "8px", width: "100%", textAlign: "left", padding: "7px 10px", fontSize: "12px", cursor: "pointer",
+                      border: "none", borderLeft: selected ? "3px solid var(--accent)" : "3px solid transparent",
+                      background: selected ? "var(--bg-2)" : "transparent", color: selected ? "var(--text-1)" : "var(--text-2)", fontWeight: selected ? 700 : 400,
+                    }}
+                  >
+                    <span style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", color: "var(--text-3)", minWidth: "18px" }}>{p.pageNumber}</span>
+                    <span style={{ flex: 1 }}>{p.pageTitle}</span>
+                    {n ? <span title={`${n} search matches`} style={{ fontSize: "10px", fontWeight: 700, background: "#FDE68A", color: "#1F2328", borderRadius: "8px", padding: "1px 6px", alignSelf: "center" }}>{n}</span> : null}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+
+        {/* The page */}
+        <div style={{ padding: "14px", maxHeight: "78vh", overflowY: "auto" }}>
+          <div
+            ref={paperRef}
+            data-testid="packet-page"
+            style={{
+              position: "relative", background: PAPER, color: INK, border: `1px solid ${PAPER_EDGE}`, borderRadius: "2px",
+              padding: "18px 20px 14px", boxShadow: "0 1px 4px rgba(0,0,0,0.18)", minHeight: "420px",
+              backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0px, rgba(0,0,0,0.012) 1px, transparent 1px, transparent 3px)",
+            }}
+          >
+            <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "11px", color: INK_SOFT, borderBottom: `1px dashed ${PAPER_EDGE}`, paddingBottom: "8px", marginBottom: "14px", display: "flex", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" }}>
+              <span>SYNFRACORE PRACTICE EMR — FICTIONAL RECORD — {page.pageTitle.toUpperCase()}</span>
+              <span>{page.origin === "fax" ? "FAXED PAGE" : "AGENCY RECORD"}{page.date ? ` · ${page.date}` : ""}</span>
+            </div>
+
+            {page.origin === "fax" && faxDate && (
+              <div
+                aria-label={`Stamp: received via fax ${faxDate}`}
+                style={{
+                  position: "absolute", top: "44px", right: "18px", transform: "rotate(-7deg)", border: `2px solid ${STAMP}`, color: STAMP,
+                  padding: "3px 9px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "11px", fontWeight: 700,
+                  letterSpacing: "0.06em", opacity: 0.8, borderRadius: "3px", background: "rgba(238,237,232,0.85)", pointerEvents: "none", textAlign: "center",
+                }}
+              >
+                RECEIVED VIA FAX<br />{faxDate}
+              </div>
+            )}
+
+            <PageBody page={page} pageIndex={Math.min(pageIndex, pages.length - 1)} hits={hits} activeHit={activeHit} searching={searching} />
+
+            <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "11px", color: INK_SOFT, textAlign: "right", marginTop: "18px", borderTop: `1px dashed ${PAPER_EDGE}`, paddingTop: "6px" }}>
+              Page {page.pageNumber} of {pages.length}
+            </div>
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: "10px" }}>
+            <button type="button" onClick={() => setPageIndex((i) => Math.max(0, i - 1))} disabled={pageIndex === 0} style={smallBtn}>← Previous page</button>
+            <button type="button" onClick={() => setPageIndex((i) => Math.min(pages.length - 1, i + 1))} disabled={pageIndex >= pages.length - 1} style={smallBtn}>Next page →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+export default PacketViewer;
+
+function PageBody({ page, pageIndex, hits, activeHit, searching }: {
+  page: BuiltPage;
+  pageIndex: number;
+  hits: { pageIndex: number; lineIndex: number; start: number; length: number }[];
+  activeHit: { pageIndex: number; lineIndex: number; start: number } | null;
+  searching: boolean;
+}) {
+  if (page.docType === "blank") {
+    return (
+      <div style={{ minHeight: "300px", display: "flex", alignItems: "center", justifyContent: "center", color: "#6B7078", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "12px" }}>
+        {page.lines[0]}
+      </div>
+    );
+  }
+
+  const isMedList = page.docKey === "medicationList";
+  const body = page.lines.map((line, lineIndex) => {
+    const ranges = hits.filter((h) => h.pageIndex === pageIndex && h.lineIndex === lineIndex);
+    const activeStart = activeHit && activeHit.pageIndex === pageIndex && activeHit.lineIndex === lineIndex ? activeHit.start : null;
+    const table = line.includes(" | ");
+    const style: React.CSSProperties = {
+      margin: table ? "0 0 3px 0" : "0 0 11px 0", lineHeight: 1.65, fontSize: table ? "12px" : "13px",
+      fontFamily: table ? "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" : undefined,
+      whiteSpace: table ? "pre-wrap" : undefined, overflowWrap: "anywhere",
+    };
+    // While searching, show plain text with highlights. Otherwise keep the
+    // abbreviation tooltips (h/o, s/p, SOB …).
+    const content = searching
+      ? <HighlightedLine line={line} ranges={ranges} activeStart={activeStart} />
+      : <AbbrLine text={line} />;
+    return isMedList
+      ? <li key={lineIndex} style={{ ...style, margin: "0 0 6px 0" }}>{content}</li>
+      : <p key={lineIndex} style={style}>{content}</p>;
+  });
+
+  return (
+    <>
+      {page.docType === "duplicate" && (
+        <p style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "11px", color: "#6B7078", margin: "0 0 10px 0" }}>
+          [This page was sent twice in the fax. It is the same as the earlier copy.]
+        </p>
+      )}
+      {page.docType === "unreadable" && (
+        <div aria-hidden="true" style={{ margin: "0 0 14px 0" }}>
+          {[92, 78, 96, 64, 88, 70, 94, 58].map((w, i) => (
+            <div key={i} style={{ height: "9px", width: `${w}%`, margin: "0 0 9px 0", borderRadius: "2px", background: "linear-gradient(90deg, rgba(31,35,40,0.34), rgba(31,35,40,0.10) 40%, rgba(31,35,40,0.28) 70%, rgba(31,35,40,0.06))", filter: "blur(2.5px)" }} />
+          ))}
+        </div>
+      )}
+      {isMedList ? <ul style={{ paddingLeft: "20px", margin: 0 }}>{body}</ul> : body}
+    </>
+  );
+}
+
+// One line with abbreviation tooltips. AbbreviatedText renders its own <p>
+// per paragraph; a single line is one paragraph, so unwrap it with a span
+// layout instead of nesting <p> inside <p>.
+function AbbrLine({ text }: { text: string }) {
+  return <AbbreviatedText text={text} inline />;
+}

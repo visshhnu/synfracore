@@ -109,6 +109,65 @@ check(
   codeMatchesAnswer("s72001d", "S72.001A", { "S72.001A": ["S72.001D"] }) === true
 );
 
+// ── EMR v2.1: medication review scoring, due dates, packet, coding score ──
+{
+  const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
+  const { scoreCase } = loadModule(join(ROOT, "lib/emr-practice/scoring.ts"));
+  const { scoreMedicationReview, expectedAnswer, NO_DX } = loadModule(join(ROOT, "lib/emr-practice/medicationScoring.ts"));
+  const { addDays, dueDate, isOverdue, DEMO_DATE } = loadModule(join(ROOT, "lib/emr-practice/demoDate.ts"));
+  const { buildPacket, searchPacket } = loadModule(join(ROOT, "lib/emr-practice/packet.ts"));
+  const byId = Object.fromEntries(emrCases.map((c) => [c.id, c]));
+
+  // Every case: the answer key earns full marks, blanks earn none.
+  for (const c of emrCases) {
+    const key = c.medicationReview.map(expectedAnswer);
+    const full = scoreMedicationReview(c, key);
+    check(`${c.id}: the medication answer key scores ${full.total}/${full.total}`, full.correct === full.total && full.total === c.documents.medicationList.length);
+    const none = scoreMedicationReview(c, []);
+    check(`${c.id}: no medication answers scores 0`, none.correct === 0 && none.rows.every((r) => r.status === "empty"));
+  }
+
+  const c1 = byId["case-01"];
+  const allNoDx = scoreMedicationReview(c1, c1.medicationReview.map(() => NO_DX));
+  check("case-01: answering \"no matching diagnosis\" for everything scores 2/5 (statin, aspirin)", allNoDx.correct === 2, `got ${allNoDx.correct}`);
+  const wrongDx = scoreMedicationReview(c1, ["Hypertension", "", "", "Hypertension", ""]);
+  check("case-01: furosemide marked as a blood pressure medicine is wrong", wrongDx.rows[0].status === "wrong");
+  check("case-01: a statin marked as supported is wrong", wrongDx.rows[3].status === "wrong");
+  const alt = scoreMedicationReview(c1, ["Hypertensive heart and chronic kidney disease with heart failure"]);
+  check("case-01: an alsoAccept diagnosis earns the mark", alt.rows[0].status === "correct");
+  const c6 = byId["case-06"];
+  check("case-06: aspirin accepts \"no matching diagnosis\" as well", scoreMedicationReview(c6, [NO_DX]).rows[0].status === "correct");
+
+  // The medication review must never move the coding score.
+  const rows = [
+    { slot: "primary", code: "I13.0", onsetOrExacerbation: "", date: "", codingNote: "" },
+    { slot: "secondary", code: "I50.32", onsetOrExacerbation: "", date: "", codingNote: "" },
+    { slot: "secondary", code: "N18.30", onsetOrExacerbation: "", date: "", codingNote: "" },
+  ];
+  check("case-01: the answer key still scores 100% on coding", scoreCase(c1, rows).score === 100, `got ${scoreCase(c1, rows).score}`);
+  check("scoreCase takes no medication input (2 parameters)", scoreCase.length === 2);
+
+  // Due dates.
+  check("addDays crosses a month end", addDays("2027-01-30", 2) === "2027-02-01");
+  check("dueDate is the start-of-care date + 2 days", dueDate("2027-01-14") === "2027-01-16");
+  check("a chart due before the demo date is overdue", isOverdue("2027-01-14", "2027-02-21") === true);
+  check("a chart due on the demo date is not overdue", isOverdue("2027-02-19", "2027-02-21") === false);
+  check("a chart due after the demo date is not overdue", isOverdue("2027-03-10", "2027-02-21") === false);
+  check("the demo date splits the queue (some overdue, some not)", emrCases.some((c) => isOverdue(c.patient.socDate, DEMO_DATE)) && emrCases.some((c) => !isOverdue(c.patient.socDate, DEMO_DATE)));
+
+  // Packet.
+  const pages = buildPacket(c1);
+  check("case-01 packet: page numbers run 1..N", pages.every((p, i) => p.pageNumber === i + 1));
+  check("case-01 packet: fax cover is page 1, visit schedule is last", pages[0].docType === "fax-cover" && pages[pages.length - 1].docType === "scheduling");
+  check("case-01 packet: the seven original documents are all present", pages.filter((p) => p.isOriginal).length === 7);
+  const dup = pages.find((p) => p.docType === "duplicate");
+  const orig = pages.find((p) => p.isOriginal && p.docKey === dup.docKey);
+  check("case-01 packet: the duplicate page is an exact copy", dup.lines.join("\n") === orig.lines.join("\n"));
+  const hits = searchPacket(pages, "FUROSEMIDE");
+  check("packet search is case-insensitive and finds every page", hits.length >= 4 && new Set(hits.map((h) => h.pageIndex)).size >= 3, `hits ${hits.length}`);
+  check("packet search ignores a 1-letter query", searchPacket(pages, "a").length === 0);
+}
+
 if (failures > 0) {
   console.error(`\n${failures} failure(s).`);
   process.exit(1);

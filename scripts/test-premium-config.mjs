@@ -114,6 +114,20 @@ const accessSrc = readFileSync(join(ROOT, "lib/billing/access.ts"), "utf8");
 const pyqListSrc = readFileSync(join(ROOT, "app/pyq-bank/page.tsx"), "utf8");
 check("pyq-bank/page.tsx shows the badge through <PremiumBadge>", /<PremiumBadge\b/.test(pyqListSrc) && !/>\s*Premium\s*</.test(pyqListSrc));
 
+// EMR v2.1 Part 6: the two messages in the "no access" box on
+// /pyq-bank/[slug] — signed out, and signed in without access.
+const PYQ_SIGN_IN_LAUNCH = "Sign in (free) to see the full model answers — premium is free during launch.";
+const pyqDetailSrc = readFileSync(join(ROOT, "app/pyq-bank/[slug]/page.tsx"), "utf8");
+check("pyqSignInPrompt(true) is the launch sign-in text", config.pyqSignInPrompt(true) === PYQ_SIGN_IN_LAUNCH, JSON.stringify(config.pyqSignInPrompt(true)));
+check("pyqSignInPrompt(false) does not say \"free\" or \"launch\"", !/free|launch/i.test(config.pyqSignInPrompt(false)), JSON.stringify(config.pyqSignInPrompt(false)));
+check("pyqSignInPrompt() follows the flag", config.pyqSignInPrompt() === config.pyqSignInPrompt(flag));
+check("pyq-bank/[slug]: signed-out text comes from pyqSignInPrompt()", /pyqSignInPrompt\(\)/.test(pyqDetailSrc) && !pyqDetailSrc.includes(PYQ_SIGN_IN_LAUNCH));
+check("pyq-bank/[slug]: locked text is premiumLabel(false).note", /userId \? premiumLabel\(false\)\.note : pyqSignInPrompt\(\)/.test(pyqDetailSrc));
+check(
+  "pyq-bank/[slug]: the old \"unlock full model answers\" texts are gone",
+  !/unlock full model answers/i.test(pyqDetailSrc) && !/This is premium content/i.test(pyqDetailSrc)
+);
+
 check("access.ts reads the flag from lib/billing/config.ts", /PREMIUM_FREE_DURING_LAUNCH/.test(accessSrc) && /from "\.\/config"/.test(accessSrc));
 
 if (failures > 0) {

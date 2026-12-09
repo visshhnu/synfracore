@@ -1,4 +1,5 @@
 import type { EmrCase } from "../types";
+import { DEMO_AGENCY, blankPage, duplicatePage, faceSheet, faxCover } from "../packetPages";
 
 const case04: EmrCase = {
   id: "case-04",
@@ -101,6 +102,111 @@ Plan: continue skilled nursing per plan of care, reassess wound measurements nex
     },
   ],
   reviewedBy: null,
+  documentedDiagnoses: [
+    "Chronic venous insufficiency of the right lower extremity",
+    "Venous ulcer of the right calf, limited to skin breakdown",
+  ],
+  packet: [
+    faxCover({
+      date: "2027-01-21",
+      time: "13:05",
+      fromFacility: "Fictional Oakhaven Wound Care Clinic",
+      fromDept: "Scheduling",
+      fromFax: "(555) 010-0172",
+      callback: "(555) 010-0173",
+      patient: "Gerald Thompson",
+      re: "Home health referral, start of care requested 2027-01-22",
+      note: "Wound care orders and clinic note attached.",
+    }),
+    faceSheet({
+      nameLastFirst: "Thompson, Gerald",
+      sex: "M",
+      dob: "1958-04-22",
+      age: 68,
+      mrn: "DEMO-0004",
+      address: "31 Sample Road, Demo City",
+      phone: "(555) 010-0141",
+      memberId: "DEMO-MBI-0004",
+      contact: "Linda Thompson (spouse)",
+      contactPhone: "(555) 010-0144",
+      physician: "Dr. Elaine Moss, MD",
+      extra: "Supplies: dressing and compression supplies to be shipped to the home address above.",
+    }),
+    {
+      pageTitle: "Clinic Vital Signs Log",
+      docType: "vitals-flowsheet",
+      date: "2027-01-21",
+      insertAfter: "dischargeSummary",
+      lines: [
+        "VITAL SIGNS LOG — Fictional Oakhaven Wound Care Clinic (training demo)",
+        "Patient: Gerald Thompson. MRN DEMO-0004.",
+        "Visit date | BP | HR | RR | Temp F | Pain score 0-10",
+        "2027-01-07 | 136/82 | 78 | 16 | 98.1 | 3",
+        "2027-01-14 | 138/84 | 76 | 16 | 98.0 | 3",
+        "2027-01-21 | 136/84 | 76 | 16 | 97.9 | 2",
+        "Taken by clinic staff at check-in. Initials on file.",
+      ],
+    },
+    {
+      pageTitle: "Clinic Nurse Note",
+      docType: "progress-note",
+      date: "2027-01-21",
+      insertAfter: "dischargeSummary",
+      lines: [
+        "CLINIC NURSE NOTE — Fictional Oakhaven Wound Care Clinic (training demo)",
+        "Date 2027-01-21. Nurse: W. Brandt, RN.",
+        "Patient walked in with his cane; spouse with him. Old dressing was dry and in place.",
+        "Wound cleaned and measured for the physician. Photo taken with the patient's consent and stored in the clinic record.",
+        "First compression wrap put on the right lower leg in clinic. Toes warm and pink afterward; patient says it feels snug, not tight.",
+        "Showed patient and spouse how to raise the leg on pillows. Both repeated the steps back.",
+        "Patient stands for long hours in his workshop. Talked about sitting breaks and a footstool.",
+        "Home health referral faxed today. Supply order placed for delivery to the home.",
+      ],
+    },
+    duplicatePage("referral", "Referral / Intake (second copy)", "dischargeSummary"),
+    blankPage("dischargeSummary"),
+    {
+      pageTitle: "Visit Schedule",
+      docType: "scheduling",
+      date: "2027-01-23",
+      insertAfter: "socVisitNote",
+      lines: [
+        `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
+        "Patient: Gerald Thompson. MRN DEMO-0004. Start of care: 2027-01-22.",
+        "Skilled nursing (SN): 3 visits a week for 4 weeks, then reassess.",
+        "Week 1: SN 2027-01-23 (done), SN 2027-01-25, SN 2027-01-27.",
+        "Week 2: SN 2027-01-29, SN 2027-02-01, SN 2027-02-03.",
+        "Supplies: check the wrap and dressing stock at every visit; reorder when fewer than 3 sets are left.",
+        "Preferred visit time: early afternoon. Spouse to be present for teaching.",
+        "Scheduler: D. Amari. Wound clinic recheck is in 4 weeks; do not book a nursing visit on that day.",
+      ],
+    },
+  ],
+  medicationReview: [
+    {
+      med: "Aspirin 81 mg by mouth once daily",
+      answer: "no-documented-dx",
+      reason: "The Medication Profile lists aspirin, but no page says why he takes it. A medicine alone never supports a code; query if it matters.",
+      sourceDoc: "Medication Profile",
+      absentTerms: ["coronary", "stroke", "infarction", "antiplatelet"],
+    },
+    {
+      med: "Amlodipine 5 mg by mouth once daily",
+      answer: "no-documented-dx",
+      reason: "No page documents hypertension. Blood pressure readings and the Medication Profile are not a diagnosis. Don't code it from the medicine; consider a query.",
+      sourceDoc: "Medication Profile",
+      absentTerms: ["hypertension", "hypertensive"],
+    },
+    {
+      med: "Acetaminophen 500 mg by mouth every 6 hours as needed for pain",
+      answer: "supported",
+      supports: "Venous ulcer of the right calf, limited to skin breakdown",
+      alsoAccept: ["Chronic venous insufficiency of the right lower extremity"],
+      reason: "The History & Physical documents aching in the right leg, the leg with the documented venous disease and ulcer. The pain medicine is supported.",
+      sourceDoc: "History & Physical",
+      evidence: "reports mild aching in the right leg, worse with standing, improved with elevation",
+    },
+  ],
 };
 
 export default case04;

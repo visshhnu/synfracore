@@ -1,26 +1,34 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import type { EmrCase } from "@/lib/data/emr/types";
 import { scoreCase, type CodeRow, type ScoreResult } from "@/lib/emr-practice/scoring";
+import { scoreMedicationReview, type MedicationAnswer, type MedicationScore } from "@/lib/emr-practice/medicationScoring";
 import { loadCaseState, saveCaseState } from "@/lib/emr-practice/storage";
+import { DEMO_DATE, dueDate, isOverdue } from "@/lib/emr-practice/demoDate";
 import { useCodeLookup } from "@/lib/emr-practice/useCodeLookup";
 import { normalizeIcdCode, leadingDigitCorrection, looksLikeMultipleCodes } from "@/lib/emr-practice/normalizeIcdCode";
-import AbbreviatedText from "@/components/emr-practice/AbbreviatedText";
+import PacketViewer, { type PacketViewerHandle } from "@/components/emr-practice/PacketViewer";
+import CodeSearchPanel from "@/components/emr-practice/CodeSearchPanel";
+import MedicationReview from "@/components/emr-practice/MedicationReview";
 
-type DocKey = "referral" | "faceToFace" | "dischargeSummary" | "historyAndPhysical" | "medicationList" | "planOfCareOrders" | "socVisitNote";
-
-const DOC_TABS: { key: DocKey; label: string }[] = [
-  { key: "referral", label: "Referral / Intake" },
-  { key: "faceToFace", label: "Face-to-Face Encounter" },
-  { key: "dischargeSummary", label: "Hospital Discharge Summary" },
-  { key: "historyAndPhysical", label: "History & Physical" },
-  { key: "medicationList", label: "Medication Profile" },
-  { key: "planOfCareOrders", label: "Physician Orders" },
-  { key: "socVisitNote", label: "SOC Visit Note" },
-];
+// EMR v2.1: "Time on chart" — whole minutes, never less than 1 once started.
+function minutesLabel(seconds: number): string {
+  return `${Math.max(1, Math.round(seconds / 60))} min`;
+}
+function clockLabel(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
 
 type SavedState = {
+  // EMR v2.1 additions are optional so a draft saved before v2.1 still loads.
+  medAnswers?: MedicationAnswer[];
+  /** Seconds the chart has been open (tab visible), until it is locked. */
+  elapsedSec?: number;
+  /** elapsedSec at the last Submit to QA. */
+  tookSec?: number;
   rows: CodeRow[];
   queryText: string;
   queryTo: string;
@@ -51,7 +59,16 @@ function initialState(emrCase: EmrCase): SavedState {
 }
 
 export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
-  const [activeDoc, setActiveDoc] = useState<DocKey>("referral");
+  const [rightTab, setRightTab] = useState<"coding" | "medications">("coding");
+  const [codeSearchOpen, setCodeSearchOpen] = useState(false);
+  // Index (in state.rows) of the coding row the learner last clicked into —
+  // the row "Use this code" fills. Starts on the principal diagnosis.
+  const [focusedRowIdx, setFocusedRowIdx] = useState(0);
+  const [medResult, setMedResult] = useState<MedicationScore | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  const elapsedRef = useRef(0);
+  const stateRef = useRef<SavedState | null>(null);
+  const packetRef = useRef<PacketViewerHandle>(null);
   const [state, setState] = useState<SavedState>(() => initialState(emrCase));
   const [loaded, setLoaded] = useState(false);
   const [lastResult, setLastResult] = useState<ScoreResult | null>(null);
@@ -60,18 +77,70 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
   const [queryFeedback, setQueryFeedback] = useState<string | null>(null);
   const [returnModalOpen, setReturnModalOpen] = useState(false);
   const [returnFeedback, setReturnFeedback] = useState<string | null>(null);
-  const codeLookup = useCodeLookup();
+  const baseCodeLookup = useCodeLookup();
+  // Descriptions of codes picked in the Code Search panel. The row lookup
+  // file only holds the code families these charts use; a code picked from
+  // the full list still shows its real description.
+  const [pickedDescriptions, setPickedDescriptions] = useState<Record<string, string>>({});
+  const codeLookup = baseCodeLookup ? { ...baseCodeLookup, ...pickedDescriptions } : baseCodeLookup;
 
   useEffect(() => {
     const saved = loadCaseState<SavedState>(emrCase.id);
-    if (saved) setState(saved);
+    if (saved) {
+      setState(saved);
+      elapsedRef.current = saved.elapsedSec ?? 0;
+      setElapsed(elapsedRef.current);
+    }
     setLoaded(true);
   }, [emrCase.id]);
 
   const persist = useCallback((next: SavedState) => {
-    setState(next);
-    saveCaseState(emrCase.id, next);
+    const withTime = { ...next, elapsedSec: elapsedRef.current };
+    // Set the ref now, not in an effect: the timer's cleanup can run before
+    // effects do, and it must never save an older state over this one.
+    stateRef.current = withTime;
+    setState(withTime);
+    saveCaseState(emrCase.id, withTime);
   }, [emrCase.id]);
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  // Time on chart: counts only while this tab is visible and the chart is
+  // not locked. Client-only; saved with the draft every 15 seconds and when
+  // the page is left, so a reload carries on from where it stopped.
+  const locked = state.status === "Locked";
+  useEffect(() => {
+    if (!loaded || locked) return;
+    const save = () => {
+      if (stateRef.current) saveCaseState(emrCase.id, { ...stateRef.current, elapsedSec: elapsedRef.current });
+    };
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      elapsedRef.current += 1;
+      setElapsed(elapsedRef.current);
+      if (elapsedRef.current % 15 === 0) save();
+    }, 1000);
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("pagehide", save);
+      save();
+    };
+  }, [loaded, locked, emrCase.id]);
+
+  // Ctrl+K / Cmd+K opens the Code Search panel.
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCodeSearchOpen(true);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const saveDraft = useCallback(() => {
     const next = { ...state, status: state.status === "New referral" ? "Coding pending" : state.status };
@@ -130,10 +199,42 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
 
   function submitToQA() {
     const result = runCheck();
+    // The medication review is scored and shown next to the coding result,
+    // but it never feeds into result.score.
+    setMedResult(scoreMedicationReview(emrCase, medAnswers));
     const attempts = state.attempts + 1;
     const bestScore = Math.max(state.bestScore, result.score);
     const status = result.score >= 90 ? "Locked" : "Returned";
-    persist({ ...state, status, attempts, bestScore });
+    persist({ ...state, status, attempts, bestScore, tookSec: elapsedRef.current });
+  }
+
+  const medAnswers: MedicationAnswer[] = state.medAnswers ?? [];
+
+  function setMedAnswer(index: number, answer: MedicationAnswer) {
+    const next = emrCase.medicationReview.map((_, i) => (i === index ? answer : medAnswers[i] ?? ""));
+    persist({ ...state, medAnswers: next });
+  }
+
+  function checkMedicationReview() {
+    setMedResult(scoreMedicationReview(emrCase, medAnswers));
+  }
+
+  function openPacketPage(pageTitle: string) {
+    packetRef.current?.goToTitle(pageTitle);
+  }
+
+  // "Use this code" fills the coding row the learner last clicked into. The
+  // text goes in as the code itself; lookup and scoring normalize it as usual.
+  const targetIdx = focusedRowIdx < state.rows.length ? focusedRowIdx : 0;
+  const targetRow = state.rows[targetIdx];
+  const targetLabel = !targetRow || targetRow.slot === "primary"
+    ? "Principal diagnosis"
+    : `Other pertinent diagnosis ${state.rows.filter((r) => r.slot === "secondary").indexOf(targetRow) + 1}`;
+
+  function applySearchedCode(code: string, description: string) {
+    setPickedDescriptions((prev) => ({ ...prev, [code]: description }));
+    updateRow(targetIdx, { code });
+    setRightTab("coding");
   }
 
   function submitQuery() {
@@ -164,7 +265,6 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
     setReturnFeedback(feedback);
   }
 
-  const docText = emrCase.documents[activeDoc as Exclude<DocKey, "medicationList">];
   const answerCodes = [emrCase.answer.primary, ...emrCase.answer.secondary];
 
   return (
@@ -181,55 +281,63 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
         <div style={{ color: "var(--text-4)", fontSize: "13px" }}>Payer: {emrCase.patient.payer}</div>
         <div style={{ color: "var(--text-4)", fontSize: "13px" }}>{emrCase.episodeType} date: {emrCase.patient.socDate}</div>
         <div style={{ color: "var(--text-4)", fontSize: "13px" }}>Attending: {emrCase.patient.attendingPhysician}</div>
-        <div style={{ marginLeft: "auto", fontSize: "13px", fontWeight: 700, color: "var(--accent)" }}>{state.status}</div>
+        <div title={`Due = start-of-care date + 2 days. Demo date: ${DEMO_DATE}.`} style={{ fontSize: "13px", color: isOverdue(emrCase.patient.socDate) && !locked ? "#DC2626" : "var(--text-4)", fontWeight: isOverdue(emrCase.patient.socDate) && !locked ? 700 : 400 }}>
+          Coding due: {dueDate(emrCase.patient.socDate)}{isOverdue(emrCase.patient.socDate) && !locked ? " (overdue)" : ""}
+        </div>
+        <div data-testid="time-on-chart" title="Counts while this chart is open in a visible tab. Stops when the chart is locked." style={{ marginLeft: "auto", fontSize: "13px", color: "var(--text-3)", fontVariantNumeric: "tabular-nums" }}>
+          Time on chart: <strong style={{ color: "var(--text-1)" }}>{clockLabel(elapsed)}</strong>
+        </div>
+        <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--accent)" }}>{state.status}</div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0" }}>
-        {/* Left: chart */}
+      {/* On a narrow screen the packet and the coding pane stack. */}
+      <style>{`@media (max-width: 900px) { .emr-split { grid-template-columns: minmax(0, 1fr) !important; } .emr-packet-grid { grid-template-columns: minmax(0, 1fr) !important; } .emr-packet-grid nav { max-height: 190px !important; border-right: none !important; border-bottom: 1px solid var(--border); } }`}</style>
+      <div className="emr-split" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 1fr)", gap: "0" }}>
+        {/* Left: referral packet */}
         <div style={{ borderRight: "1px solid var(--border)", minHeight: "70vh" }}>
-          <div role="tablist" aria-label="Chart documents" style={{ display: "flex", flexWrap: "wrap", borderBottom: "1px solid var(--border)" }}>
-            {DOC_TABS.map((tab) => (
-              <button
-                key={tab.key}
-                role="tab"
-                aria-selected={activeDoc === tab.key}
-                onClick={() => setActiveDoc(tab.key)}
-                style={{
-                  padding: "10px 14px", fontSize: "12px", fontWeight: 600, border: "none", borderBottom: activeDoc === tab.key ? "2px solid var(--accent)" : "2px solid transparent",
-                  background: "transparent", color: activeDoc === tab.key ? "var(--accent)" : "var(--text-3)", cursor: "pointer",
-                }}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          <div style={{ padding: "20px", background: "var(--bg-1)", margin: "16px", borderRadius: "4px", border: "1px solid var(--border)", boxShadow: "0 1px 3px rgba(0,0,0,0.08)" }}>
-            <div style={{ fontSize: "11px", color: "var(--text-4)", borderBottom: "1px dashed var(--border)", paddingBottom: "8px", marginBottom: "12px" }}>
-              SynfraCore Practice EMR — fictional record — {DOC_TABS.find((t) => t.key === activeDoc)?.label}
-            </div>
-            {activeDoc === "medicationList" ? (
-              <ul style={{ paddingLeft: "20px", lineHeight: 1.8, fontSize: "13px" }}>
-                {emrCase.documents.medicationList.map((m, i) => <li key={i}>{m}</li>)}
-              </ul>
-            ) : docText ? (
-              <div style={{ fontSize: "13px" }}>
-                <AbbreviatedText text={docText} />
-              </div>
-            ) : (
-              <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No document of this type on file for this chart.</p>
-            )}
-            <div style={{ fontSize: "10px", color: "var(--text-4)", textAlign: "right", marginTop: "16px", borderTop: "1px dashed var(--border)", paddingTop: "6px" }}>Page 1 of 1</div>
-          </div>
+          <PacketViewer ref={packetRef} emrCase={emrCase} />
         </div>
 
-        {/* Right: coding panel */}
-        <div style={{ padding: "20px" }}>
-          <h2 style={{ fontSize: "16px", fontWeight: 700, marginBottom: "12px" }}>Coding</h2>
+        {/* Right: coding + medication review */}
+        <div style={{ padding: "0 20px 20px" }}>
+          <div role="tablist" aria-label="Coder work" style={{ display: "flex", alignItems: "center", borderBottom: "1px solid var(--border)", margin: "0 -20px 16px", padding: "0 12px" }}>
+            {([["coding", "Coding"], ["medications", `Medication review (${emrCase.medicationReview.length})`]] as const).map(([key, label]) => (
+              <button
+                key={key}
+                role="tab"
+                aria-selected={rightTab === key}
+                onClick={() => setRightTab(key)}
+                style={{
+                  padding: "11px 14px", fontSize: "13px", fontWeight: 700, border: "none", borderBottom: rightTab === key ? "2px solid var(--accent)" : "2px solid transparent",
+                  background: "transparent", color: rightTab === key ? "var(--accent)" : "var(--text-3)", cursor: "pointer",
+                }}
+              >
+                {label}
+              </button>
+            ))}
+            <button type="button" onClick={() => setCodeSearchOpen(true)} style={{ ...btnStyle("secondary"), marginLeft: "auto", padding: "6px 12px" }}>
+              Code search (Ctrl+K)
+            </button>
+          </div>
 
+          {rightTab === "medications" && (
+            <MedicationReview
+              emrCase={emrCase}
+              answers={medAnswers}
+              onChange={setMedAnswer}
+              result={medResult}
+              onCheck={checkMedicationReview}
+              onOpenPage={openPacketPage}
+            />
+          )}
+
+          <div style={{ display: rightTab === "coding" ? "block" : "none" }}>
           <CodeRowEditor
             row={primaryRow}
             label="Principal diagnosis"
             onChange={(patch) => updateRow(state.rows.indexOf(primaryRow), patch)}
+            onFocus={() => setFocusedRowIdx(state.rows.indexOf(primaryRow))}
+            isTarget={targetRow === primaryRow}
             codeLookup={codeLookup}
           />
 
@@ -242,6 +350,8 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
                     row={row}
                     label={`Other pertinent diagnosis ${i + 1}`}
                     onChange={(patch) => updateRow(idx, patch)}
+                    onFocus={() => setFocusedRowIdx(idx)}
+                    isTarget={targetIdx === idx}
                     codeLookup={codeLookup}
                   />
                 </div>
@@ -292,8 +402,24 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
             <div style={feedbackBoxStyle(false)}>{returnFeedback}</div>
           )}
 
+          {state.attempts > 0 && state.tookSec !== undefined && (
+            <div data-testid="took-time" style={{ fontSize: "13px", marginBottom: "12px" }}>
+              You took <strong>{minutesLabel(state.tookSec)}</strong> on this chart.
+            </div>
+          )}
+
           {lastResult && (
             <FeedbackPanel result={lastResult} emrCase={emrCase} />
+          )}
+
+          {medResult && (
+            <div data-testid="med-score-summary" style={{ marginTop: "12px", padding: "12px 14px", borderRadius: "8px", border: "1px solid var(--border)", background: "var(--bg-2)", fontSize: "13px" }}>
+              <strong style={{ fontSize: "14px" }}>Medication review: {medResult.correct}/{medResult.total}</strong>
+              <span style={{ color: "var(--text-3)" }}> — scored separately; it does not change the coding score above. </span>
+              <button type="button" onClick={() => setRightTab("medications")} style={{ border: "none", background: "transparent", color: "var(--accent)", cursor: "pointer", fontSize: "13px", fontWeight: 600, padding: 0, textDecoration: "underline" }}>
+                See each medicine
+              </button>
+            </div>
           )}
 
           {showAnswer && (
@@ -312,8 +438,16 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
               )}
             </div>
           )}
+          </div>
         </div>
       </div>
+
+      <CodeSearchPanel
+        open={codeSearchOpen}
+        onClose={() => setCodeSearchOpen(false)}
+        onUse={applySearchedCode}
+        targetLabel={targetLabel}
+      />
 
       {queryModalOpen && (
         <QueryModal
@@ -349,10 +483,13 @@ function feedbackBoxStyle(positive: boolean): React.CSSProperties {
   };
 }
 
-function CodeRowEditor({ row, label, onChange, codeLookup }: {
+function CodeRowEditor({ row, label, onChange, onFocus, isTarget, codeLookup }: {
   row: CodeRow;
   label: string;
   onChange: (patch: Partial<CodeRow>) => void;
+  onFocus: () => void;
+  /** True for the row the Code Search panel's "Use this code" will fill. */
+  isTarget: boolean;
   codeLookup: Record<string, string> | null;
 }) {
   const id = `code-${label.replace(/\s+/g, "-").toLowerCase()}`;
@@ -377,8 +514,11 @@ function CodeRowEditor({ row, label, onChange, codeLookup }: {
   }
 
   return (
-    <div style={{ marginBottom: "12px", padding: "10px", border: "1px solid var(--border)", borderRadius: "8px", background: "var(--bg-2)" }}>
-      <label htmlFor={id} style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>{label}</label>
+    <div onFocusCapture={onFocus} data-code-target={isTarget ? "true" : undefined} style={{ marginBottom: "12px", padding: "10px", border: isTarget ? "1px solid var(--accent)" : "1px solid var(--border)", borderRadius: "8px", background: "var(--bg-2)" }}>
+      <label htmlFor={id} style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>
+        {label}
+        {isTarget && <span style={{ fontWeight: 400, color: "var(--text-3)", marginLeft: "8px" }}>· Code search fills this row</span>}
+      </label>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
         <input id={id} type="text" value={row.code} placeholder="ICD-10-CM code"
           onChange={(e) => onChange({ code: e.target.value })}

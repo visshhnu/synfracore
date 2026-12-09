@@ -41,5 +41,14 @@ export function premiumLabel(freeDuringLaunch: boolean = PREMIUM_FREE_DURING_LAU
  * app/api/question-bank/start/route.ts) — this only says so up front. */
 export const PREMIUM_SIGN_IN_PROMPT = "Sign in (free) to start this premium paper.";
 
+const PYQ_SIGN_IN_LAUNCH = "Sign in (free) to see the full model answers — premium is free during launch.";
+const PYQ_SIGN_IN_PAID = "Sign in to see the full model answers.";
+
+/** Shown to a signed-out visitor on a /pyq-bank/[slug] page. Follows the
+ * flag, so it stops saying "free during launch" the day the flag is false. */
+export function pyqSignInPrompt(freeDuringLaunch: boolean = PREMIUM_FREE_DURING_LAUNCH): string {
+  return freeDuringLaunch ? PYQ_SIGN_IN_LAUNCH : PYQ_SIGN_IN_PAID;
+}
+
 /** The page that explains what Premium is. */
 export const PREMIUM_INFO_PATH = "/premium";

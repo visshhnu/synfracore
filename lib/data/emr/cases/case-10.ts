@@ -1,4 +1,5 @@
 import type { EmrCase } from "../types";
+import { DEMO_AGENCY, blankPage, duplicatePage, faceSheet, faxCover } from "../packetPages";
 
 const case10: EmrCase = {
   id: "case-10",
@@ -94,6 +95,112 @@ Plan: continue skilled nursing per plan of care, continue coordination with PT o
     },
   ],
   reviewedBy: null,
+  documentedDiagnoses: [
+    "Pressure ulcer of the right buttock, stage 2",
+    "Gastro-esophageal reflux disease (GERD), stable, not treated this episode",
+    "Minor fall 3 weeks ago, no fracture",
+  ],
+  packet: [
+    faxCover({
+      date: "2027-03-14",
+      time: "15:55",
+      fromFacility: "Fictional Birchwood Family Practice",
+      fromDept: "Referrals Desk",
+      fromFax: "(555) 010-0138",
+      callback: "(555) 010-0139",
+      patient: "Leonard Furukawa",
+      re: "Home health referral, start of care requested 2027-03-15",
+      note: "Clinic visit note and referral attached.",
+    }),
+    faceSheet({
+      nameLastFirst: "Furukawa, Leonard",
+      sex: "M",
+      dob: "1949-08-08",
+      age: 77,
+      mrn: "DEMO-0010",
+      address: "3 Sample Close, Demo City",
+      phone: "(555) 010-0101",
+      memberId: "DEMO-MBI-0010",
+      contact: "Kenji Furukawa (son)",
+      contactPhone: "(555) 010-0104",
+      physician: "Dr. Natasha Bell, MD",
+      extra: "Equipment at home: cane, chair cushion. No hospital bed.",
+    }),
+    {
+      pageTitle: "Clinic Vital Signs Log",
+      docType: "vitals-flowsheet",
+      date: "2027-03-14",
+      insertAfter: "dischargeSummary",
+      lines: [
+        "VITAL SIGNS LOG — Fictional Birchwood Family Practice (training demo)",
+        "Patient: Leonard Furukawa. MRN DEMO-0010.",
+        "Visit date | BP | HR | RR | Temp F | Weight | Pain score 0-10",
+        "2026-10-12 | 126/76 | 70 | 16 | 97.9 | 162 lbs | 0",
+        "2027-02-22 | 130/78 | 76 | 16 | 98.0 | 160 lbs | 3",
+        "2027-03-14 | 128/76 | 72 | 16 | 97.9 | 159 lbs | 2",
+        "Taken by the medical assistant at check-in. Initials on file.",
+      ],
+    },
+    {
+      pageTitle: "Clinic Nurse Note",
+      docType: "progress-note",
+      date: "2027-03-14",
+      insertAfter: "dischargeSummary",
+      lines: [
+        "CLINIC NURSE NOTE — Fictional Birchwood Family Practice (training demo)",
+        "Date 2027-03-14. Nurse: M. Trask, RN.",
+        "Patient came with his son, walking with his cane. Sat down slowly and shifted his weight to the left side in the chair.",
+        "Says he has spent most days in his armchair since the fall and sleeps there some nights.",
+        "Wound cleaned and covered after the physician's exam. Spare dressings given for the weekend.",
+        "Showed patient and son how to shift weight in the chair every 15 minutes and to stand up once an hour.",
+        "Chair cushion ordered. Son will pick it up tomorrow.",
+        "Home health referral faxed today. Clinic recheck booked for 4 weeks from now.",
+      ],
+    },
+    duplicatePage("faceToFace", "Face-to-Face Encounter (second copy)", "dischargeSummary"),
+    blankPage("dischargeSummary"),
+    {
+      pageTitle: "Visit Schedule",
+      docType: "scheduling",
+      date: "2027-03-16",
+      insertAfter: "socVisitNote",
+      lines: [
+        `VISIT SCHEDULE — ${DEMO_AGENCY} (training demo)`,
+        "Patient: Leonard Furukawa. MRN DEMO-0010. Start of care: 2027-03-15.",
+        "Skilled nursing (SN): 2 visits a week for 3 weeks, then reassess.",
+        "Physical therapy (PT): 2 visits a week for 3 weeks.",
+        "Week 1: SN 2027-03-16 (done), SN 2027-03-19. PT evaluation 2027-03-17, PT 2027-03-20.",
+        "Week 2: SN 2027-03-23, SN 2027-03-26. PT 2027-03-24, PT 2027-03-27.",
+        "Preferred visit time: late afternoon, when his son visits.",
+        "Scheduler: D. Amari. Patient lives alone; knock loudly and wait.",
+      ],
+    },
+  ],
+  medicationReview: [
+    {
+      med: "Calcium carbonate / antacid, over-the-counter, as needed for heartburn (patient reports rare use, none in several months)",
+      answer: "supported",
+      supports: "Gastro-esophageal reflux disease (GERD), stable, not treated this episode",
+      reason: "The referral ties the antacid to documented GERD, so it is supported. Supported is not the same as coded: GERD is stable and unmanaged this episode.",
+      sourceDoc: "Referral / Intake",
+      evidence: "well controlled on an over-the-counter antacid as needed",
+    },
+    {
+      med: "Acetaminophen 500 mg by mouth every 6 hours as needed for pain",
+      answer: "supported",
+      supports: "Pressure ulcer of the right buttock, stage 2",
+      reason: "The History & Physical documents a tender wound site. The pain medicine is supported by the documented pressure ulcer.",
+      sourceDoc: "History & Physical",
+      evidence: "Wound site mildly tender.",
+    },
+    {
+      med: "Multivitamin, one tablet by mouth once daily",
+      answer: "no-documented-dx",
+      reason: "The Medication Profile lists a multivitamin, but no page documents a deficiency. A supplement is never a reason to add a code.",
+      sourceDoc: "Medication Profile",
+      absentTerms: ["deficiency", "malnutrition"],
+    },
+  ],
 };
 
 export default case10;

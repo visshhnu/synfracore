@@ -7,7 +7,7 @@ import { createServiceRoleClient } from "@/lib/supabase/serviceRole";
 import { getCollectionBySlug, getQuestionsForCollection, getModelAnswersForQuestions, examPaperLabel } from "@/lib/supabase/pyqBank";
 import { getAuthSafely } from "@/lib/clerk/authFallback";
 import { hasActivePremiumAccess } from "@/lib/billing/access";
-import { premiumLabel, PREMIUM_INFO_PATH } from "@/lib/billing/config";
+import { premiumLabel, pyqSignInPrompt, PREMIUM_INFO_PATH } from "@/lib/billing/config";
 import PremiumBadge from "@/components/question-bank/PremiumBadge";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -75,7 +75,9 @@ export default async function PyqCollectionPage({ params }: Props) {
       {!hasAccess && (
         <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "14px 18px", borderRadius: "10px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)", marginBottom: "32px", fontSize: "13px", color: "var(--text-2)" }}>
           <Lock size={15} color="#F59E0B" style={{ flexShrink: 0 }} />
-          <span>{userId ? "This is premium content — unlock full model answers." : "Sign in to unlock full model answers."} Questions themselves are free to read below.</span>
+          {/* Signed in but no access only happens once payments are live, so
+              that message is the flag-false ("paid") note on purpose. */}
+          <span>{userId ? premiumLabel(false).note : pyqSignInPrompt()} Questions themselves are free to read below.</span>
         </div>
       )}
 

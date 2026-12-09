@@ -1,0 +1,200 @@
+{
+  "_note": "Answer keys of the Practice EMR cases, as of main 2911e87 (before EMR v2.1). validate:emr-cases fails if any case's answer key differs from this file. Do not edit by hand: change the case on purpose, then run `node scripts/validate-emr-cases.mjs --update-answer-key-snapshot` and say so in the task report.",
+  "generatedFrom": "main 2911e87",
+  "cases": {
+    "case-01": {
+      "primary": {
+        "code": "I13.0",
+        "why": "The chart documents hypertensive heart disease and CKD together with heart failure, so the three-way combination code is used, not separate hypertension and heart-failure codes.",
+        "guideline": "I.C.9.a.3"
+      },
+      "secondary": [
+        {
+          "code": "I50.32",
+          "why": "I13.0 requires an additional code to show the type of heart failure. The chart's prior echo documents diastolic dysfunction and this is an ongoing chronic condition, not a new acute event.",
+          "guideline": "I.C.9.a.3",
+          "required": true
+        },
+        {
+          "code": "N18.30",
+          "why": "I13.0 also requires an additional code for the CKD stage. The chart states CKD stage 3 without a or b substage, so the unspecified stage-3 code is used.",
+          "guideline": "I.C.9.a.3",
+          "required": true
+        }
+      ],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-02": {
+      "primary": {
+        "code": "E11.22",
+        "why": "The chart documents type 2 diabetes together with chronic kidney disease, and the guidelines presume these are linked unless the chart says otherwise, so the combination code is used.",
+        "guideline": "I.A.15"
+      },
+      "secondary": [
+        {
+          "code": "N18.30",
+          "why": "E11.22 needs an additional code for the CKD stage. The chart documents stage 3 without an a or b substage, so the unspecified stage-3 code is used.",
+          "guideline": "I.A.15",
+          "required": true
+        },
+        {
+          "code": "Z79.4",
+          "why": "The chart documents long-term insulin use, 6 years, so the long-term drug use code is added per the guidelines' instruction to show insulin dependence.",
+          "guideline": "I.C.4.a.3",
+          "required": true
+        }
+      ],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-03": {
+      "primary": {
+        "code": "S72.001D",
+        "why": "The fracture is already being actively treated and is now healing as expected. The subsequent-encounter, routine-healing 7th character is used here, not an aftercare Z code and not the initial-encounter character.",
+        "guideline": "I.C.19.a"
+      },
+      "secondary": [],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-04": {
+      "primary": {
+        "code": "I87.2",
+        "why": "The ulcer is a complication of this patient's chronic venous insufficiency. The venous disease is coded first, and the ulcer is added as a secondary code for its site and severity, per the tabular instructional note at I87.2.",
+        "guideline": "I.A.13"
+      },
+      "secondary": [
+        {
+          "code": "L97.211",
+          "why": "The tabular instructional note at I87.2 says to add a code for the ulcer's site and severity. The chart documents the right calf with breakdown of the skin only, no fat layer exposed.",
+          "guideline": "I.A.13",
+          "required": true
+        }
+      ],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-05": {
+      "primary": {
+        "code": "J44.1",
+        "why": "The chart documents COPD together with an acute exacerbation, both at the hospital and on the home health referral, so the combined code for COPD with acute exacerbation is used.",
+        "guideline": "I.C.10.a"
+      },
+      "secondary": [
+        {
+          "code": "Z99.81",
+          "why": "The chart documents continuous home oxygen use, so the long-term oxygen dependence code is added to show this ongoing need, separate from the acute exacerbation itself.",
+          "guideline": "I.C.21.c.3",
+          "required": true
+        },
+        {
+          "code": "Z87.891",
+          "why": "The chart documents a former smoker who quit 5 years ago, supporting the history-of-tobacco-dependence code. This isn't required here — the FY2027 tabular data has no use-additional-code note under J44 tying it to this code — but it's accepted if submitted.",
+          "guideline": "Official Guidelines",
+          "required": false
+        }
+      ],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-06": {
+      "primary": {
+        "code": "I69.351",
+        "why": "The stroke is in the past and the hemiplegia is a lasting residual effect, so a sequela code is used. The chart confirms the patient is right-handed and the right side is affected, so the dominant-side code is correct.",
+        "guideline": "I.C.9.d"
+      },
+      "secondary": [
+        {
+          "code": "I69.320",
+          "why": "The chart documents expressive aphasia as a separate ongoing residual effect of the same stroke, directly addressed by speech therapy, so it is coded as its own sequela.",
+          "guideline": "I.C.9.d",
+          "required": true
+        },
+        {
+          "code": "I10",
+          "why": "The chart documents longstanding hypertension, and this episode's plan of care orders blood pressure monitoring, so it affects this episode's care and is coded.",
+          "guideline": "IV.J",
+          "required": true
+        }
+      ],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-07": {
+      "primary": {
+        "code": "L89.153",
+        "why": "The chart documents a pressure ulcer at the sacral region staged as full-thickness skin loss, which matches the stage-3 definition, so the site-and-stage-specific code is used.",
+        "guideline": "I.C.12.a"
+      },
+      "secondary": [],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-08": {
+      "primary": {
+        "code": "",
+        "why": "The hospital notes directly conflict on whether the ejection fraction is preserved or reduced, and the formal echo report isn't available. No systolic/diastolic heart failure code can be chosen from this documentation, and the guidelines require querying the physician instead of coding from conflicting notes.",
+        "guideline": "Official Guidelines"
+      },
+      "secondary": [],
+      "acceptAlso": null,
+      "queryNeeded": {
+        "reason": "The hospital documentation has two conflicting statements about the echo result (one note says preserved ejection fraction, another says reduced ejection fraction) and the formal echo report itself is missing from the referral packet. A non-leading query to Dr. Yvonne Tran, MD, asking her to confirm and document the specific type of heart failure (systolic or diastolic) and its acuity (acute, chronic, or acute on chronic), resolves this before any heart-failure-type code is chosen.",
+        "knownCodes": "What's already certain: hypertension with heart failure is presumed linked, so I11.0 is coded (I.C.9.a.1), plus E11.9 and Z79.84 (metformin). What needs the query: the type and acuity of heart failure (I50.-), because the two echo notes conflict.",
+        "compliantExample": "Please clarify the type and acuity of heart failure being treated, based on your clinical judgement: [ ] systolic/HFrEF  [ ] diastolic/HFpEF  [ ] combined  [ ] other  [ ] unable to determine."
+      }
+    },
+    "case-09": {
+      "primary": {
+        "code": "E11.621",
+        "why": "The diabetic foot ulcer remains the condition this home health episode has been built around. The hospital wound consult confirms it is unchanged, so it stays the focus of care and the primary diagnosis.",
+        "guideline": "I.A.15"
+      },
+      "secondary": [
+        {
+          "code": "L97.421",
+          "why": "E11.621 needs an additional code for the ulcer's site. The chart documents the left heel with breakdown of the skin only, unchanged from before the hospital stay.",
+          "guideline": "I.A.15",
+          "required": true
+        },
+        {
+          "code": "I48.91",
+          "why": "This is new since the last episode update, and it now requires its own monitoring and a new medication. That meets the outpatient guidelines' test for reporting an additional diagnosis: it affects patient care and requires added nursing monitoring.",
+          "guideline": "IV.J",
+          "required": true
+        },
+        {
+          "code": "Z79.4",
+          "why": "The chart documents ongoing long-term insulin use. The long-term drug use code stays on the diagnosis list at ROC, the same way it would have been coded at the original SOC.",
+          "guideline": "I.C.4.a.3",
+          "required": true
+        },
+        {
+          "code": "Z79.84",
+          "why": "The chart documents both insulin and metformin, an oral antidiabetic drug, used together. The guidelines call for coding both drug-use codes when a patient is on both insulin and an oral antidiabetic drug.",
+          "guideline": "I.C.4.a.3",
+          "required": true
+        },
+        {
+          "code": "Z79.01",
+          "why": "The chart documents apixaban newly started this hospitalization, with ongoing nursing monitoring for bleeding risk, so the long-term anticoagulant use status code is added.",
+          "guideline": "I.C.21.c.3",
+          "required": true
+        }
+      ],
+      "acceptAlso": null,
+      "queryNeeded": null
+    },
+    "case-10": {
+      "primary": {
+        "code": "L89.312",
+        "why": "The chart documents a right buttock pressure ulcer staged as partial-thickness skin loss, matching the stage-2 definition, and this is the reason home health was ordered.",
+        "guideline": "I.C.12.a"
+      },
+      "secondary": [],
+      "acceptAlso": null,
+      "queryNeeded": null
+    }
+  }
+}

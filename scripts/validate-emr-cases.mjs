@@ -32,6 +32,27 @@
 //   5. Every patient MRN starts with "DEMO-". A blocklist of real EMR
 //      vendor names must not appear anywhere under lib/data/emr/** or
 //      app/emr-practice/**.
+//   6. (EMR v2.1) Answer-key lock: every case's answer key (primary,
+//      secondary, acceptAlso, queryNeeded) must equal
+//      scripts/emr-answer-key-snapshot.json, taken from main before v2.1.
+//      Packet pages and the medication review may never change an answer.
+//      To change a key on purpose, edit the case and re-run with
+//      --update-answer-key-snapshot (and say so in the task report).
+//   7. (EMR v2.1) Packet pages: 8-14 pages per case; one fax cover whose
+//      "Pages: N" equals the number of faxed pages; a face sheet, vitals
+//      flowsheet, progress note, visit schedule, a duplicate and a blank or
+//      unreadable page. No extra page may contain an ICD-10-CM code pattern,
+//      a real EMR vendor name, or a diagnosis term (DIAGNOSIS_TERMS) that is
+//      not in the case's documentedDiagnoses. Every documentedDiagnoses
+//      entry must itself be backed by the original documents
+//      (its key words must appear in them).
+//   8. (EMR v2.1) Medication review: exactly one entry per medicine in
+//      documents.medicationList, same order; reason is 30 words or fewer and
+//      names its sourceDoc; sourceDoc is a real page title in the packet.
+//      "supported" entries: `supports` is in documentedDiagnoses and
+//      `evidence` is an exact quote found on the sourceDoc page.
+//      "no-documented-dx" entries: none of `absentTerms` appears on any page
+//      of the packet (the absence is checked, not assumed).
 //
 // Run with: npm run validate:emr-cases
 
@@ -60,8 +81,191 @@ function loadModule(entryPoint) {
 
 const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
 const { billableCodes, billableDescriptions, instructionalNotes } = loadIcd10Data(ROOT);
+const { buildPacket } = loadModule(join(ROOT, "lib/emr-practice/packet.ts"));
 
 const failures = [];
+
+// ── EMR v2.1 ────────────────────────────────────────────────────────────
+const SNAPSHOT_PATH = join(ROOT, "scripts/emr-answer-key-snapshot.json");
+const UPDATE_SNAPSHOT = process.argv.includes("--update-answer-key-snapshot");
+
+function answerKeyOf(c) {
+  return {
+    primary: c.answer.primary,
+    secondary: c.answer.secondary,
+    acceptAlso: c.answer.acceptAlso ?? null,
+    queryNeeded: c.answer.queryNeeded ?? null,
+  };
+}
+
+// An ICD-10-CM code shape: letter, digit, letter-or-digit, optional dot part.
+// Case-sensitive on purpose, so "A1c" (lab test) is not a match.
+const ICD_PATTERN = /\b[A-TV-Z][0-9][0-9A-Z](?:\.[0-9A-Z]{1,4})?\b/;
+
+// Diagnosis words an extra packet page may use only when the case's
+// documentedDiagnoses already contains them. Lower-case substring match.
+// Not a full medical dictionary: it is a tripwire for the diagnoses a
+// home-health packet is most likely to name by accident. Symptoms and
+// events (pain, swelling, fall, wound) are deliberately not listed.
+const DIAGNOSIS_TERMS = [
+  "hypertensi", "heart failure", "chf", "htn", "kidney disease", "ckd", "renal failure",
+  "diabet", "copd", "obstructive pulmonary", "emphysema", "asthma", "bronchitis", "pneumonia",
+  "stroke", "infarction", "hemiplegia", "hemiparesis", "aphasia", "fibrillation", "arrhythmia",
+  "angina", "coronary", "cardiomyopathy", "osteoporosis", "osteopenia", "arthritis", "gout",
+  "hyperlipidemia", "cholesterol", "lipid", "anemia", "depression", "anxiety", "dementia",
+  "alzheimer", "parkinson", "cancer", "carcinoma", "tumor", "gerd", "reflux", "constipation",
+  "incontinence", "neuropathy", "retinopathy", "cataract", "glaucoma", "fracture", "ulcer",
+  "venous insufficiency", "thrombosis", "embolism", "infection", "sepsis", "cellulitis",
+  "obesity", "malnutrition", "deficiency", "insomnia", "seizure", "epilepsy", "acidosis",
+  "hypothyroid", "hyperthyroid", "hypoglycemia", "hyperglycemia", "dehydration", "delirium",
+  "osteomyelitis", "gangrene", "amputation", "dysphagia", "deconditioning",
+];
+
+// Small words that don't help prove a documentedDiagnoses entry is backed by
+// the original documents.
+const DX_STOPWORDS = new Set([
+  "with", "and", "the", "of", "after", "not", "this", "type", "use", "term", "long", "new",
+  "onset", "stage", "side", "left", "right", "newly", "started", "treated", "episode", "weeks",
+  "ago", "minor", "limited", "skin", "region", "documented", "acuity", "stable", "former",
+  "chronic", "disease", "neck", "closed", "routine", "home", "lower", "extremity", "residual",
+  "dominant", "resolved", "hospitalization", "therapy", "supplemental", "breakdown",
+]);
+
+function wordsOf(text) {
+  return text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+function checkV21(c) {
+  const label = c.id;
+  const documented = Array.isArray(c.documentedDiagnoses) ? c.documentedDiagnoses : [];
+  if (documented.length === 0) {
+    failures.push(`${label}: documentedDiagnoses is missing or empty`);
+  }
+  const documentedLower = documented.join(" | ").toLowerCase();
+
+  const pages = buildPacket(c);
+  const originals = pages.filter((p) => p.isOriginal);
+  const extras = pages.filter((p) => !p.isOriginal);
+  const originalText = originals.map((p) => p.lines.join("\n")).join("\n").toLowerCase();
+  const allText = pages.map((p) => p.lines.join("\n")).join("\n").toLowerCase();
+
+  // documentedDiagnoses must be backed by the original documents.
+  for (const dx of documented) {
+    const key = wordsOf(dx).filter((w) => w.length > 3 && !DX_STOPWORDS.has(w));
+    const missing = key.filter((w) => !originalText.includes(w));
+    if (key.length === 0 || missing.length > 0) {
+      failures.push(`${label}: documentedDiagnoses entry "${dx}" is not backed by the original documents (not found: ${missing.join(", ") || "no key words"})`);
+    }
+  }
+
+  // Packet shape.
+  if (pages.length < 8 || pages.length > 14) {
+    failures.push(`${label}: packet has ${pages.length} pages, outside the 8-14 range`);
+  }
+  if (extras.length < 4 || extras.length > 8) {
+    failures.push(`${label}: ${extras.length} extra packet pages, outside the 4-8 range`);
+  }
+  const countType = (t) => extras.filter((p) => p.docType === t).length;
+  for (const t of ["fax-cover", "face-sheet", "vitals-flowsheet", "progress-note", "scheduling", "duplicate"]) {
+    if (countType(t) !== 1) failures.push(`${label}: packet needs exactly one "${t}" page, found ${countType(t)}`);
+  }
+  if (countType("blank") + countType("unreadable") !== 1) {
+    failures.push(`${label}: packet needs exactly one blank or unreadable page`);
+  }
+  const titles = pages.map((p) => p.pageTitle);
+  for (const t of new Set(titles)) {
+    if (titles.filter((x) => x === t).length > 1) failures.push(`${label}: two packet pages share the title "${t}"`);
+  }
+
+  // Fax cover page count must be true.
+  const cover = extras.find((p) => p.docType === "fax-cover");
+  const faxedCount = pages.filter((p) => p.origin === "fax").length;
+  if (cover) {
+    const m = cover.lines.join("\n").match(/Pages: (\d+)/);
+    if (!m) failures.push(`${label}: fax cover has no "Pages: N" line`);
+    else if (Number(m[1]) !== faxedCount) failures.push(`${label}: fax cover says ${m[1]} pages but the packet has ${faxedCount} faxed pages`);
+    if (!cover.date) failures.push(`${label}: fax cover has no date (needed for the "Received via fax" stamp)`);
+  }
+
+  // Vitals flowsheet: 3-5 readings (rows that start with a date).
+  const vitals = extras.find((p) => p.docType === "vitals-flowsheet");
+  if (vitals) {
+    const readings = vitals.lines.filter((l) => /^\d{4}-\d{2}-\d{2}/.test(l)).length;
+    if (readings < 3 || readings > 5) failures.push(`${label}: vitals flowsheet has ${readings} readings, expected 3-5`);
+  }
+
+  // Extra pages: no codes, no undocumented diagnoses, no vendor names.
+  // A duplicate page is a copy of an original document, so it is skipped.
+  for (const p of extras) {
+    if (p.docType === "duplicate") {
+      if (p.lines.length === 0) failures.push(`${label}: duplicate page "${p.pageTitle}" copies a document this case doesn't have`);
+      continue;
+    }
+    if (p.lines.length === 0) failures.push(`${label}: packet page "${p.pageTitle}" has no lines`);
+    for (const line of p.lines) {
+      const code = line.match(ICD_PATTERN);
+      if (code) failures.push(`${label}: packet page "${p.pageTitle}" contains an ICD-10 code pattern "${code[0]}"`);
+      const lower = line.toLowerCase();
+      for (const term of DIAGNOSIS_TERMS) {
+        if (lower.includes(term) && !documentedLower.includes(term)) {
+          failures.push(`${label}: packet page "${p.pageTitle}" uses diagnosis term "${term}", which is not in documentedDiagnoses`);
+        }
+      }
+    }
+  }
+
+  // Medication review.
+  const meds = c.documents.medicationList;
+  const review = Array.isArray(c.medicationReview) ? c.medicationReview : [];
+  if (review.length !== meds.length) {
+    failures.push(`${label}: medicationReview has ${review.length} entries for ${meds.length} medicines`);
+  }
+  meds.forEach((med, i) => {
+    const e = review[i];
+    if (!e) return;
+    const where = `${label} medicationReview[${i}]`;
+    if (e.med !== med) failures.push(`${where}: med "${e.med}" does not match medicationList[${i}] "${med}"`);
+    if (e.answer !== "supported" && e.answer !== "no-documented-dx") failures.push(`${where}: answer "${e.answer}" is not valid`);
+    const words = wordCount(e.reason ?? "");
+    if (words === 0 || words > 30) failures.push(`${where}: reason has ${words} words (must be 1-30)`);
+    const page = pages.find((p) => p.pageTitle === e.sourceDoc);
+    if (!page) failures.push(`${where}: sourceDoc "${e.sourceDoc}" is not a page title in this packet`);
+    else if (!(e.reason ?? "").toLowerCase().includes(sourceDocMention(e.sourceDoc))) {
+      failures.push(`${where}: reason does not name its sourceDoc ("${e.sourceDoc}")`);
+    }
+    for (const alt of e.alsoAccept ?? []) {
+      if (alt !== "no-documented-dx" && !documented.includes(alt)) failures.push(`${where}: alsoAccept "${alt}" is not in documentedDiagnoses`);
+      if (alt === e.supports || (alt === "no-documented-dx" && e.answer === "no-documented-dx")) failures.push(`${where}: alsoAccept repeats the main answer`);
+    }
+    if (e.answer === "supported") {
+      if (!e.supports || !documented.includes(e.supports)) failures.push(`${where}: supports "${e.supports}" is not in documentedDiagnoses`);
+      if (!e.evidence || e.evidence.trim().length < 12) failures.push(`${where}: a "supported" answer needs an evidence quote`);
+      else if (page && !page.lines.join("\n").includes(e.evidence)) failures.push(`${where}: evidence quote is not found on page "${e.sourceDoc}"`);
+      if (page && !page.isOriginal) failures.push(`${where}: evidence must come from an original document, not an added packet page`);
+    } else if (e.answer === "no-documented-dx") {
+      if (e.supports) failures.push(`${where}: a "no-documented-dx" answer must not set supports`);
+      if (!Array.isArray(e.absentTerms) || e.absentTerms.length === 0) failures.push(`${where}: a "no-documented-dx" answer needs absentTerms`);
+      for (const term of e.absentTerms ?? []) {
+        if (allText.includes(term.toLowerCase())) failures.push(`${where}: absentTerms "${term}" does appear in the packet, so the diagnosis may be documented after all`);
+      }
+    }
+  });
+}
+
+// How a reason is expected to name its source page: the page title's main
+// words, lower-case ("Hospital Discharge Summary" -> "discharge summary").
+function sourceDocMention(title) {
+  const map = {
+    "Referral / Intake": "referral",
+    "Face-to-Face Encounter": "face-to-face",
+    "Hospital Discharge Summary": "discharge summary",
+    "History & Physical": "history & physical",
+    "Medication Profile": "medication profile",
+    "Physician Orders": "physician orders",
+    "SOC Visit Note": "soc visit note",
+  };
+  return map[title] ?? title.toLowerCase();
+}
 
 // CC-TASK-PHASE-D2-FIX Part D: the Excludes1 check above is a silent no-op
 // whenever the FY2027 instructional-notes snapshot has no "excludes1" data
@@ -220,6 +424,35 @@ for (const c of emrCases) {
   // Why sentence length.
   checkWhySentences(`${label} primary.why`, c.answer.primary.why);
   for (const sec of c.answer.secondary) checkWhySentences(`${label} secondary ${sec.code}.why`, sec.why);
+
+  checkV21(c);
+}
+
+// Answer-key lock (check 6).
+{
+  const current = Object.fromEntries(emrCases.map((c) => [c.id, answerKeyOf(c)]));
+  if (UPDATE_SNAPSHOT) {
+    const prev = JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8"));
+    writeFileSync(SNAPSHOT_PATH, JSON.stringify({ ...prev, generatedFrom: "working tree, updated on purpose", cases: current }, null, 2) + "\n");
+    console.log("validate:emr-cases — answer-key snapshot rewritten from the working tree.");
+  } else {
+    let snapshot = null;
+    try {
+      snapshot = JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8"));
+    } catch {
+      failures.push("scripts/emr-answer-key-snapshot.json is missing or unreadable — the answer-key lock cannot run");
+    }
+    if (snapshot) {
+      const ids = new Set([...Object.keys(snapshot.cases), ...Object.keys(current)]);
+      for (const id of ids) {
+        if (!snapshot.cases[id]) failures.push(`${id}: no answer key in scripts/emr-answer-key-snapshot.json`);
+        else if (!current[id]) failures.push(`${id}: in the answer-key snapshot but no longer a case`);
+        else if (JSON.stringify(snapshot.cases[id]) !== JSON.stringify(current[id])) {
+          failures.push(`${id}: answer key differs from scripts/emr-answer-key-snapshot.json — answer keys must not change`);
+        }
+      }
+    }
+  }
 }
 
 // Vendor-name blocklist across lib/data/emr/** and app/emr-practice/**.
