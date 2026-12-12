@@ -319,6 +319,15 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     removed fact) instead of `old`, plus a safe verbatim `context` line from
     the old file and a `date`, so the audit trail never re-stores the unsafe
     text. `test:fact-corrections` covers the matching rules.
+    **SEC1 (2026-12-12):** `check:facts` also
+    runs `check:cert-facts` (`scripts/check-cert-facts.mjs`, also runnable
+    alone), which guards `lib/data/certFacts.ts`, the security
+    certification facts (CompTIA Security+/PenTest+/CySA+, CEH, OSCP+,
+    eJPT, PNPT, HTB CPTS). Every source must be https on the provider's own
+    domain. `verifiedOn` warns at 90 days and fails at 180, like
+    `check:exam-dates`. Domain weights must sum to 100. An unknown fact
+    must use the `CHECK_OFFICIAL` text ("check the official site"); guess
+    words such as "~", "approx", "expected" and "TBD" fail.
 15. **`check:icd10-sitewide`** — scans every healthcare content file (now
     including `lib/data/quizzes.ts`, per Cleanup-1) for any ICD-10-CM-
     looking token and fails on anything that isn't a real FY2027 code or a
@@ -879,6 +888,12 @@ covered by the architecture overview above.
 - **Every 90 days**: re-verify every entry in `data/exam-dates.json` —
   `check:exam-dates` warns at 90 days since `lastVerified` and fails the
   build at 180 days.
+- **Every 90 days**: re-verify `lib/data/certFacts.ts` against each
+  `sourceUrl`/`extraSources` page and bump `verifiedOn`.
+  `check:cert-facts` (inside `check:facts`) warns at 90 days and fails the
+  build at 180. Known dated changes to re-check: CEH Blueprint v6 on
+  1 Feb 2027 (v5 retires 2 Nov 2027) and Security+ V7 (SY0-701) English
+  retirement on 11 Jun 2027.
 - **Every October**: the ICD-10-CM fiscal-year update — add the new FY
   codes file, then re-run `check:icd10-sitewide` and `validate:emr-cases`
   against it.
