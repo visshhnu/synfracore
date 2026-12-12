@@ -17,24 +17,30 @@ TTPs (Tactics, Techniques, Procedures) mapped to MITRE ATT&CK framework
 Goal: behave like a real APT group to test if blue team detects you
 ```
 
-## Active Directory Attacks
+## Active Directory Attacks — Concepts, Detection and Fixes
 
-```bash
-# Kerberoasting: request TGS for service accounts, crack offline
-# GetUserSPNs.py domain/user:password -dc-ip DC-IP -request
-# hashcat -m 13100 hashes.txt wordlist.txt
+Practise these only in your own lab domain or in the Active Directory rooms on TryHackMe or Hack The Box. Only test systems you own or have written permission to test.
 
-# Pass-the-Ticket
-# mimikatz: sekurlsa::tickets /export
-# Rubeus.exe ptt /ticket:BASE64_TICKET
+**Concepts**
 
-# DCSync: dump all domain hashes (needs Domain Admin or equivalent)
-# mimikatz: lsadump::dcsync /domain:corp.local /all
+- **Kerberos tickets.** Active Directory proves identity with Kerberos tickets: a ticket-granting ticket (TGT) when a user signs in, then a service ticket for each service they open. Tickets are held in the memory of the signed-in machine (the LSASS process on Windows). Someone with administrator rights on that machine can copy tickets out of memory and reuse them elsewhere ("pass-the-ticket"). An ordinary domain user can also request service tickets for service accounts and try to crack weak service-account passwords offline ("Kerberoasting").
+- **DCSync.** Domain controllers keep each other up to date through directory replication. Any account that holds the directory-replication rights can ask a domain controller for that data — including password hashes — as if it were another domain controller. DCSync is the abuse of those rights by an account that is not a domain controller.
+- **Attack-path mapping.** Graph tools show which users, groups and machines lead to Domain Admin. Defenders use the same idea to find and close the shortest paths first.
 
-# BloodHound: visualize AD attack paths
-# SharpHound.exe -c All  → collect data
-# BloodHound (Neo4j) → visualize shortest path to Domain Admin
-```
+**How defenders detect it**
+
+- **DCSync:** Windows Security Event ID 4662 ("An operation was performed on an object") on a domain controller, where the properties accessed are the directory-replication rights (shown as GUIDs in the event) and the account is not a domain controller's computer account. Directory Service Access auditing must be on for this event to be written.
+- **Kerberoasting and ticket abuse:** unusual Event ID 4769 ("A Kerberos service ticket was requested") patterns — one account requesting tickets for many services in a short time, or tickets using older, weaker encryption types the domain no longer needs.
+- **Ticket theft from memory:** Sysmon Event ID 10 (ProcessAccess) where an unexpected process opens LSASS.
+
+**How to fix it**
+
+- **Restrict replication rights** to domain controllers only, and review who holds them on a schedule.
+- **Protected Users group** for privileged accounts: Windows stops caching their credentials on the devices they sign in to.
+- **Credential Guard:** virtualization-based security protects NTLM hashes and Kerberos tickets, so administrator access to the machine is no longer enough to read them.
+- **Windows LAPS:** every machine's local administrator password is unique, managed and backed up automatically, so one stolen password doesn't open every machine.
+- **Tiered admin model:** domain admin accounts sign in only to domain controllers and dedicated admin workstations — never to ordinary servers or laptops, where their tickets could be copied.
+- Give service accounts long random passwords, or use group Managed Service Accounts.
 
 ## Post-Exploitation and Pivoting
 
