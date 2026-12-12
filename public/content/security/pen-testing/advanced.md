@@ -56,19 +56,18 @@ ssh -D 1080 compromised-host
 # route add 10.0.0.0/24 SESSION_ID
 ```
 
-## Evasion Techniques
+## How Defenders Catch Evasion
 
-```bash
-# AV evasion: encode payloads, use HTTPS C2, living-off-the-land binaries
-# Process injection: inject shellcode into legitimate processes
-# Fileless malware: run entirely in memory (PowerShell, WMI)
+Attackers try to hide from security tools. Defenders do not need to know how to hide; they need to know which signals still show up when someone tries. These are the main ones on Windows:
 
-# AMSI bypass (Windows Antimalware Scan Interface)
-# [Ref].Assembly.GetType('System.Management.Automation.AmsiUtils').GetField('amsiInitFailed','NonPublic,Static').SetValue($null,$true)
+- **AMSI and EDR telemetry.** The Antimalware Scan Interface (AMSI) lets Windows hand scripts and in-memory content to the installed antimalware product before they run. An EDR (endpoint detection and response) agent records process, file, network and memory activity. A script that tries to switch AMSI off is itself a strong alert.
+- **PowerShell Script Block Logging (Event ID 4104).** Once enabled, PowerShell logs the text of each script block it runs to the Microsoft-Windows-PowerShell/Operational log, including code that arrived encoded or obfuscated. That makes hidden commands readable to the defender.
+- **Sysmon process-access and image-load events.** Sysmon Event ID 10 (ProcessAccess) records when one process opens another — the signal behind most credential-theft and injection alerts. Event ID 7 (Image loaded) records which DLLs a process loads; it is off by default and has to be turned on in the Sysmon configuration.
+- **Application allow-listing.** Windows Defender Application Control or AppLocker lets only approved programs and scripts run, so an unknown tool fails to start no matter how it is disguised.
+- **Constrained Language Mode.** PowerShell's ConstrainedLanguage mode blocks the language features (such as calling arbitrary .NET types) that most in-memory attack scripts depend on, while ordinary admin commands still work. Allow-listing enforces it.
+- **Tamper protection.** Attackers often try to switch protection off before acting. Microsoft Defender tamper protection keeps real-time protection and other security settings from being changed, even by an administrator account, so that step fails and is logged.
 
-# Obfuscation: Invoke-Obfuscation, PyFuscation
-# C2 frameworks: Cobalt Strike, Havoc, Sliver (open source)
-```
+Evasion techniques are taught only inside authorised, instructor-led programs.
 
 ## Bug Bounty Programs
 

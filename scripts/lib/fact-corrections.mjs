@@ -30,6 +30,16 @@
 // without its exact context also being present.
 
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+// SEC1b Part A (2026-12-12): a "safety-removal" entry records content
+// deleted because it is unsafe to publish (for example antivirus-bypass
+// code). Its removed fact is matched by `oldSha256` — the SHA-256 hex of
+// the exact old fact string — so the audit trail never stores the unsafe
+// text again. The entry still needs a verbatim `context` from the old file
+// (a safe line such as the removed section's heading), a real `source`
+// and a `date`. Only kind "safety-removal" may use `oldSha256`.
+export const sha256 = (text) => createHash("sha256").update(text, "utf8").digest("hex");
 
 // The one annotation line every certification page is allowed to add
 // without a fact-corrections.json entry — it's a verification DATE, not a
@@ -82,6 +92,21 @@ export function loadFactCorrections(path) {
     if (!entry.context || typeof entry.context !== "string" || entry.context.trim() === "") {
       throw new Error(`data/fact-corrections.json: entry missing a non-empty "context" — ${label}`);
     }
+    if (entry.oldSha256 != null) {
+      if (entry.kind !== "safety-removal") {
+        throw new Error(`data/fact-corrections.json: ${entry.file} uses "oldSha256" without kind "safety-removal" — ${label}`);
+      }
+      if (!/^[0-9a-f]{64}$/.test(entry.oldSha256)) {
+        throw new Error(`data/fact-corrections.json: ${entry.file}'s "oldSha256" is not a 64-character lowercase hex SHA-256 — ${label}`);
+      }
+      if (entry.old != null || entry.new != null) {
+        throw new Error(`data/fact-corrections.json: ${entry.file}'s safety-removal entry must not also carry "old"/"new" — ${label}`);
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date ?? "")) {
+        throw new Error(`data/fact-corrections.json: ${entry.file}'s safety-removal entry needs a YYYY-MM-DD "date" — ${label}`);
+      }
+      continue;
+    }
     if (entry.old != null && !entry.context.includes(entry.old)) {
       throw new Error(`data/fact-corrections.json: ${entry.file}'s context does not contain its own "old" fact — ${label}`);
     }
@@ -102,7 +127,12 @@ export function loadFactCorrections(path) {
 // sentence that used to be there, not just a bare value that happens to
 // match.
 export function isOldFactApproved(entries, file, fact, oldText) {
-  return entries.some((e) => e.file === file && e.old === fact && oldText.includes(e.context));
+  return entries.some(
+    (e) =>
+      e.file === file &&
+      oldText.includes(e.context) &&
+      (e.old === fact || (e.kind === "safety-removal" && e.oldSha256 != null && e.oldSha256 === sha256(fact)))
+  );
 }
 
 // Rule 2: is this NEW fact (one introduced outside a :::simple block)

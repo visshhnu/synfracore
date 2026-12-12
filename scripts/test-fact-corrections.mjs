@@ -12,6 +12,7 @@ import {
   loadFactCorrections,
   isOldFactApproved,
   isNewFactApproved,
+  sha256,
   isCertificationPage,
   stripAllowedAnnotationLines,
   LAST_VERIFIED_LINE_RE,
@@ -141,6 +142,33 @@ console.log("Testing data/fact-corrections.json matching logic...\n");
     "an entry with no source is rejected at load time",
     rejectsWith([{ file: "x.md", new: "3", context: "foo 3 bar" }], "non-empty \"source\"")
   );
+}
+
+// ── SEC1b Part A: safety-removal entries match by SHA-256, never by text ─
+{
+  const file = "public/content/security/x/advanced.md";
+  const removed = "```bash\n# unsafe example block\n```";
+  const oldText = `# X\n\n## Unsafe Section\n\n${removed}\n`;
+  const entry = { file, kind: "safety-removal", oldSha256: sha256(removed), context: "## Unsafe Section", date: "2026-12-12", source: "SEC1 safety rules" };
+  const rejectsWith = (entries, matchText) => {
+    try {
+      withTempCorrections(entries, (path) => loadFactCorrections(path));
+      return false;
+    } catch (err) {
+      return err.message.includes(matchText);
+    }
+  };
+
+  check("safety-removal: removed block approved by its SHA-256", isOldFactApproved([entry], file, removed, oldText));
+  check("safety-removal: a different removed block is NOT approved", !isOldFactApproved([entry], file, removed + " ", oldText));
+  check("safety-removal: NOT approved when the context line was never in the old file", !isOldFactApproved([entry], file, removed, oldText.replace("## Unsafe Section", "## Other")));
+  check("safety-removal: NOT approved for another file", !isOldFactApproved([entry], "public/content/other.md", removed, oldText));
+  check("safety-removal: never approves a NEW fact", !isNewFactApproved([entry], file, removed, oldText));
+  check("safety-removal: a valid entry loads", withTempCorrections([entry], (p) => loadFactCorrections(p)).length === 1);
+  check("oldSha256 without kind safety-removal is rejected", rejectsWith([{ ...entry, kind: undefined }], "without kind"));
+  check("a malformed oldSha256 is rejected", rejectsWith([{ ...entry, oldSha256: "abc" }], "not a 64-character"));
+  check("a safety-removal entry without a date is rejected", rejectsWith([{ ...entry, date: undefined }], "needs a YYYY-MM-DD"));
+  check("a safety-removal entry that also carries old text is rejected", rejectsWith([{ ...entry, old: "x", context: "x ## Unsafe Section" }], "must not also carry"));
 }
 
 // ── Last-Verified line allowance: exact pattern, certification pages only ─

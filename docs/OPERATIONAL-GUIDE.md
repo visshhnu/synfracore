@@ -312,7 +312,13 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (Phase-B1 Part 2).
 14. **`check:facts`** — PE-1 Part 2: a `:::simple` box enrichment must
     never change a page's actual facts (numbers, codes, URLs, code-block
-    text) versus `origin/main`.
+    text) versus `origin/main`. **Safety removals (SEC1b Part A,
+    2026-12-12):** when content is deleted because it is unsafe to publish
+    (e.g. antivirus-bypass code), its `data/fact-corrections.json` entry uses
+    `kind: "safety-removal"` and `oldSha256` (the SHA-256 of the exact
+    removed fact) instead of `old`, plus a safe verbatim `context` line from
+    the old file and a `date`, so the audit trail never re-stores the unsafe
+    text. `test:fact-corrections` covers the matching rules.
 15. **`check:icd10-sitewide`** — scans every healthcare content file (now
     including `lib/data/quizzes.ts`, per Cleanup-1) for any ICD-10-CM-
     looking token and fails on anything that isn't a real FY2027 code or a

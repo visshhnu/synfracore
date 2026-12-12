@@ -3225,5 +3225,44 @@
     "context": "```\nSTAGE 1 — CBT 1 (Common to all posts):\n  100 questions | 90 minutes | 100 marks\n  Qualifying test: top scorers called for CBT 2\n  Shortlisted for the next stage as per the notification\n\nSTAGE 2 — CBT 2 (Post-specific):\n  Separate CBT 2 for different categories of posts\n  120 questions | 90 minutes | 120 marks\n  Shortlisted for the next stage as per the notification\n\nSTAGE 3 — Skill/Typing Test (for select posts):\n  Typing test for: Junior Clerk cum Typist, Accounts Clerk cum Typist\n  Speed test for: Junior Time Keeper, Traffic Assistant\n  30 words per minute (English) or 25 wpm (Hindi) typically required\n\nSTAGE 4 — Document Verification:\n  Check original certificates: education, age, caste, medical fitness\n  Medical examination at Railway Hospital\n```",
     "source": "https://rrb.iitk.ac.in/sathee-railway-exams/rrb-exams/rrb-ntpc/rrb-details/exam-pattern",
     "note": "CC-TASK-PHASE-C6 Part 0: new wording for the CBT 1/CBT 2 stage blocks after removing the unverified 20x/8x multipliers — replaced with a plain statement that candidates are shortlisted per the official notification, not a fabricated ratio."
+  },
+  {
+    "file": "public/content/security/pen-testing/advanced.md",
+    "kind": "safety-removal",
+    "oldSha256": "4293eb3f09a1a1a378373ddde82c65558e49150a7fd88be3bb3cd83c5809d9b1",
+    "context": "## Evasion Techniques",
+    "date": "2026-12-12",
+    "source": "SEC1 safety rules, tech lead P0 decision 2026-12-12 (SEC1b Part A): antivirus/EDR-evasion code is not allowed anywhere in SynfraCore content",
+    "note": "SEC1b Part A hotfix: removed the whole 'Evasion Techniques' code block (AMSI-bypass one-liner, AV/EDR evasion, process injection, fileless malware, obfuscation tools, C2 framework list). Matched by SHA-256 so the removed code is not stored again. Replaced with the defensive section 'How Defenders Catch Evasion'."
+  },
+  {
+    "file": "public/content/security/pen-testing/advanced.md",
+    "kind": "safety-removal",
+    "oldSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "context": "## Evasion Techniques",
+    "date": "2026-12-12",
+    "source": "SEC1 safety rules, tech lead P0 decision 2026-12-12 (SEC1b Part A): antivirus/EDR-evasion code is not allowed anywhere in SynfraCore content",
+    "note": "The bare number '2' came only from 'C2' inside the removed block (NUMBER_RE matches it). It goes with the safety removal above."
+  },
+  {
+    "file": "public/content/security/pen-testing/advanced.md",
+    "new": "4104",
+    "context": "**PowerShell Script Block Logging (Event ID 4104).**",
+    "source": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows",
+    "note": "SEC1b Part A, 2026-12-12: Script Block Logging writes EventId 4104 to the PowerShell Operational log."
+  },
+  {
+    "file": "public/content/security/pen-testing/advanced.md",
+    "new": "10",
+    "context": "Sysmon Event ID 10 (ProcessAccess) records when one process opens another",
+    "source": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+    "note": "SEC1b Part A, 2026-12-12: Sysmon 'Event ID 10: ProcessAccess'."
+  },
+  {
+    "file": "public/content/security/pen-testing/advanced.md",
+    "new": "7",
+    "context": "Event ID 7 (Image loaded) records which DLLs a process loads; it is off by default",
+    "source": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+    "note": "SEC1b Part A, 2026-12-12: Sysmon 'Event ID 7: Image loaded' — disabled by default, enabled in configuration."
   }
 ]
