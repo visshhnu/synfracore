@@ -1,6 +1,6 @@
 {
   "_note": "Answer keys of the Practice EMR cases, as of main 2911e87 (before EMR v2.1). validate:emr-cases fails if any case's answer key differs from this file. Do not edit by hand: change the case on purpose, then run `node scripts/validate-emr-cases.mjs --update-answer-key-snapshot` and say so in the task report.",
-  "generatedFrom": "main 2911e87",
+  "generatedFrom": "main 2911e87 for cases; reviewCases added on purpose by EMR v3 (feat/emr-v3-oasis-poc)",
   "cases": {
     "case-01": {
       "primary": {
@@ -195,6 +195,124 @@
       "secondary": [],
       "acceptAlso": null,
       "queryNeeded": null
+    }
+  },
+  "reviewCases": {
+    "case-01": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "I13.0"
+          ]
+        ],
+        [
+          "M1023",
+          "consistent",
+          "no action",
+          [
+            "I50.32",
+            "N18.30"
+          ]
+        ],
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "3"
+          ]
+        ],
+        [
+          "M1033",
+          "inconsistent",
+          "flag to clinician",
+          [
+            "6",
+            "7"
+          ]
+        ],
+        [
+          "M1311",
+          "consistent",
+          "no action",
+          []
+        ],
+        [
+          "GG0130E",
+          "inconsistent",
+          "flag to clinician",
+          null
+        ],
+        [
+          "K0520",
+          "consistent",
+          "no action",
+          [
+            "D"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "inconsistent",
+          "fix code"
+        ],
+        [
+          "14",
+          "consistent",
+          "no action"
+        ],
+        [
+          "15",
+          "consistent",
+          "no action"
+        ],
+        [
+          "16",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "18A",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "inconsistent",
+          "flag to clinician"
+        ]
+      ],
+      "sdoh": [
+        "Z55.6"
+      ]
     }
   }
 }

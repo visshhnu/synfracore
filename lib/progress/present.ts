@@ -65,13 +65,23 @@ export function resultTitle(kind: string, itemId: string): string {
   }
 }
 
-/** e.g. "coding 80%, medications 100%" or "4/5 (80%)". */
+/** e.g. "coding 80%, medications 100%" or "4/5 (80%)". An EMR v3 review
+ * result (detail.overall set; score = overall) reads
+ * "overall 78% — coding 100%, medications 80%, OASIS 75%, POC 67%, SDOH 0%". */
 export function resultScoreText(r: ResultLike): string {
   if (r.kind === "emr") {
     const d = r.detail ?? {};
+    const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
     const medCorrect = Number(d.medCorrect), medTotal = Number(d.medTotal);
     const meds = Number.isFinite(medCorrect) && medTotal > 0 ? `, medications ${pct(medCorrect, medTotal)}%` : "";
-    return `coding ${pct(r.score, r.total)}%${meds}`;
+    const overall = num(d.overall);
+    if (overall === null) return `coding ${pct(r.score, r.total)}%${meds}`;
+    const parts = [`coding ${num(d.coding) ?? 0}%${meds}`];
+    for (const [key, name] of [["oasis", "OASIS"], ["poc", "POC"], ["sdoh", "SDOH"]] as const) {
+      const v = num(d[key]);
+      if (v !== null) parts.push(`${name} ${v}%`);
+    }
+    return `overall ${overall}% — ${parts.join(", ")}`;
   }
   if (r.total === 100) return `${r.score}%`;
   return `${r.score}/${r.total} (${pct(r.score, r.total)}%)`;

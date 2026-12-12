@@ -97,6 +97,91 @@ export type MedicationReviewEntry = {
   queryWorthy?: boolean;
 };
 
+// ── EMR v3: OASIS review, Plan of Care review, SDOH ─────────────────────
+// Three steps after coding and medications. The coder never changes an
+// OASIS answer: a wrong clinician answer is flagged to the assessing
+// clinician with evidence; a wrong code the coder fixes.
+//
+// The two review documents (an OASIS-E2 excerpt and a CMS-485-style Plan of
+// Care) are agency drafts. They show diagnosis codes, so the packet viewer
+// adds them only after the first Submit to QA (lib/emr-practice/packet.ts).
+//
+// Every rule below is machine-checked by scripts/validate-emr-cases.mjs.
+export type ReviewAction = "no action" | "flag to clinician" | "fix code";
+
+/** An exact quote that must appear on the named packet page. The "Show me"
+ * link opens that page and highlights the line. */
+export type ReviewEvidence = { page: string; quote: string };
+
+export type ReviewItem = {
+  /** OASIS item id ("M1028", "GG0130E") or, for the POC, the locator
+   * ("11", "18A"). */
+  itemId: string;
+  label: string;
+  /** What the fictional clinician (or the draft) shows. */
+  shownAnswer: string;
+  status: "consistent" | "inconsistent";
+  /** "no action" exactly when status is "consistent". */
+  correctAction: ReviewAction;
+  /** 2-3 plain sentences that name the packet page and line. */
+  whyPlain: string;
+  /** OASIS-E2 item, ICD-10-CM guideline or 42 CFR 484.60. */
+  source: string;
+  /** At least one quote; the first is the main "Show me" target. */
+  evidence: ReviewEvidence[];
+  /** What a senior coder does next. For a flag: a sample, non-leading
+   * note to the clinician. */
+  nextStep: string;
+  /** Structured key, for the validator's item rules: M1021/M1023 codes,
+   * M1028/M1033/K0520/O0110 response letters or numbers, M1311 rows with a
+   * count above 0. Optional elsewhere. */
+  keyResponses?: string[];
+};
+
+export type OasisItem = ReviewItem;
+export type PocLocator = ReviewItem;
+
+export type SdohAnswer = {
+  code: string;
+  /** "B1300" | "D0700" | "M1100" | "A1255" */
+  fromItem: string;
+  /** Exactly as printed on the OASIS excerpt page. */
+  response: string;
+  why: string;
+  source: string;
+};
+
+export type SdohNotCoded = {
+  fromItem: string;
+  response: string;
+  /** The code a learner might wrongly add from this item. */
+  wouldBeCode: string;
+  reason: string;
+};
+
+export type ReviewDocType = "oasis-excerpt" | "poc-485";
+
+export type ReviewDoc = {
+  pageTitle: string;
+  docType: ReviewDocType;
+  date: string;
+  /** One printed line per entry. A line starting "## " is a section
+   * heading; a line with " | " is a table row. */
+  lines: string[];
+};
+
+export type CaseReview = {
+  docs: ReviewDoc[];
+  oasisReview: OasisItem[];
+  pocReview: PocLocator[];
+  sdohAnswer: SdohAnswer[];
+  sdohNotCoded: SdohNotCoded[];
+  /** Exactly 3, shown on the Summary card. */
+  learningPoints: string[];
+  /** Stays "pending" until a working senior coder signs off (tracker D1). */
+  reviewedBy: "pending";
+};
+
 export type EmrCase = {
   id: string;
   title: string;
@@ -141,6 +226,9 @@ export type EmrCase = {
   packet: PacketPage[];
   /** One entry per medicine in documents.medicationList, same order. */
   medicationReview: MedicationReviewEntry[];
+  /** EMR v3. Optional while the cases are written one at a time;
+   * validate:emr-cases reports how many cases have it. */
+  review?: CaseReview;
 };
 
 // Abbreviations used across case documents — every one gets a tooltip in

@@ -52,6 +52,9 @@ for (const c of emrCases) {
     ...c.answer.secondary.map((s) => s.code),
     ...Object.entries(c.answer.acceptAlso ?? {}).flatMap(([k, alts]) => [k, ...alts]),
     ...c.commonMistakes.map((m) => m.wrongCode),
+    // EMR v3: the SDOH step looks codes up the same way.
+    ...(c.review?.sdohAnswer ?? []).map((x) => x.code),
+    ...(c.review?.sdohNotCoded ?? []).map((x) => x.wouldBeCode),
   ].filter(Boolean);
   for (const code of all) {
     citedCodes.add(code);

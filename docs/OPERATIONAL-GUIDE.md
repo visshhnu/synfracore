@@ -323,6 +323,27 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     accuracy and the "generic, clearly fictional" rule (Phase-D2 Part 2).
     The Excludes1 warning here is expected until the CDC's Excludes1
     tabular data file is added — see Section 5's maintenance calendar.
+    **EMR v3 (2026-12-12) added check 10 (OASIS / Plan of Care / SDOH)**,
+    for every case that has a `review` (the run prints "EMR v3 review:
+    n/10 case(s) have it"; a case without one is reported, not failed,
+    while the cases are written one at a time). The review pages must show
+    only billable codes, no SDOH code, no undocumented diagnosis word and
+    no answer-giveaway word (`V3_GIVEAWAY`: consistent, flag, error,
+    missing, should, measurable, query, fix, Z55–Z65 …). Every item needs
+    `whyPlain` (1–3 sentences, ≤ 30 words each), `source`,
+    `correctAction` ("no action" exactly when consistent; on OASIS,
+    "fix code" only for M1021/M1023), and evidence quotes found on one
+    line of the cited page. A clinician flag's `nextStep` must ask
+    "Please review" and must not be leading. 4–6 seeded findings per case.
+    Key rules: M1021 = the coding key's primary and never V/W/X/Y; M1023 =
+    the required secondaries; M1028 agrees with the codes (diabetes → 2,
+    PVD/PAD → 1, else 3); M1033 "10" is exclusive; M1311 never counts
+    Stage 1; O0110 oxygen/dialysis ⇔ Z99.81/Z99.2. SDOH codes are
+    billable, follow the mapping, are triggered only by 2/3/4, "alone" or
+    "Yes", their trigger line is on the excerpt, and are never primary. The
+    review keys are locked in the snapshot's `reviewCases` (same
+    `--update-answer-key-snapshot` procedure). Mutation-tested on
+    2026-12-12: 10 planted defects, all caught.
     **EMR v2.1 (2026-12-09) added three rules:**
     - *Answer-key lock.* Every case's answer key (primary, secondary,
       acceptAlso, queryNeeded) must equal
@@ -479,6 +500,14 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     Runs in `predeploy` **and at the start of `pages:build`**, so a build
     itself fails. A public page reaches the account only through Clerk's
     client `useAuth()` and `POST /api/progress`.
+42. **`test:emr-v3`** (EMR v3, 2026-12-12) — proves the Steps 3–5 scoring
+    (`lib/emr-practice/reviewScoring.ts`) on every case with a `review`:
+    perfect answers (100%), flag-everything (earns only the real clinician
+    flags), all-consistent, miss-everything, partial (right status, wrong
+    action = no point) and SDOH over-coding (−1 per wrong code, floor 0,
+    each wrong code explained). Also proves the packet gating: no review
+    page before Submit to QA, review pages last, earlier page numbers
+    unchanged. Runs in `predeploy` after `test:emr-input`.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -561,7 +590,49 @@ covered by the architecture overview above.
     chart" timer: browser-only, counts while the tab is visible, saved in
     `localStorage` with the draft, stops when the chart is locked. The
     result shows "You took N min".
-  - **OASIS is not in the demo.** It is planned as its own researched task.
+  - **EMR v3 (2026-12-12): OASIS review, Plan of Care review, SDOH.**
+    Three tabs after Coding and Medications, shown only on a case with
+    `review` (`lib/data/emr/cases/case-NN-review.ts`; types under
+    "EMR v3" in `lib/data/emr/types.ts`). **Only case-01 has one so far**
+    — the other nine wait for tech-lead review of case-01.
+    - The tabs and two agency drafts (OASIS-E2 excerpt, CMS-485-style Plan
+      of Care) unlock after the first Submit to QA. The drafts show
+      diagnosis codes, so `buildPacket(c, { includeReview })` adds them
+      only then, at the end of the packet, under "Agency drafts for
+      review"; no earlier page is renumbered.
+    - Step 3 OASIS / Step 4 POC: per item, Consistent or Inconsistent, and
+      for Inconsistent the action (flag to the clinician / fix the code).
+      The coder never changes an OASIS answer. 1 point per item with the
+      right status and action; consistent items count too.
+    - Step 5 SDOH: code rows with the same typed-code lookup and Code search
+      (Ctrl+K fills the SDOH row last clicked). +1 per right code, −1 per
+      wrong code, floor 0. Mapping (labelled "common agency mapping —
+      follow your agency's policy", behind a collapsed hint): B1300 2/3/4 →
+      Z55.6, D0700 2/3/4 → Z60.4, M1100 lives alone → Z60.2, A1255 lack of
+      transportation → Z59.82.
+    - Feedback per item: ✅/❌, your answer vs the key, Why, "Show me"
+      (opens the packet page and highlights the evidence line —
+      `PacketViewer.goToQuote`), Source, and what a senior coder does
+      next. Summary card: Coding · Medications · OASIS · POC · SDOH ·
+      Overall (plain average of the five) and 3 learning points.
+    - Saving: answers in `localStorage` with the draft. "Submit review"
+      also sends one G0 result (kind `emr`, score = overall, `detail`:
+      coding, medCorrect, medTotal, oasis, poc, sdoh, overall, locked — the
+      8-key limit). The dashboard reads it as "overall 78% — coding 100%,
+      medications 80%, OASIS 75%, POC 67%, SDOH 0%".
+    - Every case page says "Practice data — fictional patients." Each
+      review says "Reviewed by a working coder: pending" until a senior
+      coder signs off (tracker D1).
+    - **How to add a seeded finding:** in the case's `-review.ts`, put
+      the wrong value on the draft page (no giveaway words — the validator
+      lists them), add or change the item with `status: "inconsistent"`,
+      the action, a 1–3 sentence `whyPlain` that names the page, an
+      `evidence` quote copied exactly from one line of each page it
+      cites, `source`, and a non-leading `nextStep` ("Please review
+      …"). Keep 4–6 findings per case. Then run `npm run
+      validate:emr-cases` (it will fail on the review-key lock), re-run it
+      with `--update-answer-key-snapshot`, say so in the report, and run
+      `npm run test:emr-v3`.
 - **Daily 5** — `/daily`, reading the build-time-generated
   `public/data/daily-pool.json` (or the per-track
   `daily-pool-<track>.json` files once the pool is large enough to split),

@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, duplicatePage, faceSheet, faxCover, unreadablePage } from "../packetPages";
+import review from "./case-01-review";
 
 const case01: EmrCase = {
   id: "case-01",
@@ -254,6 +255,7 @@ Plan: continue skilled nursing per plan of care, reinforce diet and weight-monit
       absentTerms: ["coronary", "stroke", "infarction", "antiplatelet"],
     },
   ],
+  review,
 };
 
 export default case01;

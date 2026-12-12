@@ -60,6 +60,21 @@
 //      visit date in the SOC/ROC visit note; a non-ROC case's socDate equals
 //      it too; a ROC case's rocDate and
 //      "Resumption of care:" dates equal it too.
+//  10. (EMR v3) OASIS / Plan of Care / SDOH review, for every case that has
+//      `review`: OASIS-E2 excerpt + one CMS-485-style page, dated the visit
+//      date; their lines show only billable codes, no SDOH code, no
+//      undocumented diagnosis word and no answer-giveaway word. Every item
+//      has whyPlain (1-3 sentences, ≤30 words each), source, correctAction
+//      ("no action" ⇔ consistent; OASIS "fix code" only on M1021/M1023)
+//      and evidence quotes found on one line of the cited page; a clinician
+//      flag's nextStep asks "Please review" and is not leading. 4-6 seeded
+//      findings. Key rules: M1021 = coding primary, never V/W/X/Y; M1023 =
+//      required secondaries; M1028 agrees with the codes; M1033 10 is
+//      exclusive; M1311 never counts Stage 1; O0110 oxygen/dialysis ⇔
+//      Z99.81/Z99.2. SDOH: billable, mapped B1300→Z55.6, D0700→Z60.4,
+//      M1100→Z60.2, A1255→Z59.82, triggered only by 2/3/4, "alone", "Yes",
+//      and the trigger line is on the excerpt; never primary. Review keys
+//      are locked in the snapshot's "reviewCases".
 //
 // Run with: npm run validate:emr-cases
 
@@ -298,6 +313,214 @@ function checkV21(c) {
   }
 }
 
+// ── EMR v3: OASIS review, Plan of Care review, SDOH (check 10) ─────────
+// See the header of lib/data/emr/types.ts ("EMR v3"). A case without a
+// `review` is counted and reported, not failed, while the cases are
+// written one at a time.
+const V3_SDOH_MAP = { B1300: "Z55.6", D0700: "Z60.4", M1100: "Z60.2", A1255: "Z59.82" };
+const V3_OASIS_ITEMS = /^(M1021|M1023|M1028|M1033|M1311|GG0130[A-H]|GG0170[A-S]\d?|K0520|O0110|B1300|D0700|M1100|A1255)$/;
+const V3_POC_LOCATORS = /^(1[0-7]|18A|18B|19|2[0-2])$/;
+// Words that would give a review answer away if they were printed on the
+// OASIS excerpt or the Plan of Care draft.
+const V3_GIVEAWAY = /\b(inconsistent|consistent|flag(ged|s)?|errors?|incorrect|wrong|should|missing|measurable|quer(y|ies)|sdoh|fix(ed)?|z5[5-9]|z6[0-5])\b/i;
+// Standard OASIS item labels that contain a DIAGNOSIS_TERMS word.
+const V3_ALLOWED_LABELS = ["pressure ulcers/injuries"];
+const V3_LEADING = /\b(should be|change it to|isn't it|don't you think|wouldn't you say|please (mark|code|check) )/i;
+const SDOH_CATEGORY = /^Z(5[5-9]|6[0-5])/;
+const v3Missing = [];
+const v3ReviewKeys = {};
+
+function sentenceCount(text) {
+  return text.trim().split(/(?<=[.!?]["”]?)\s+/).filter((s) => s.trim()).length;
+}
+
+function checkV3(c) {
+  const label = `${c.id} review`;
+  const r = c.review;
+  if (!r) {
+    v3Missing.push(c.id);
+    return;
+  }
+  if (r.reviewedBy !== "pending") failures.push(`${label}: reviewedBy must stay "pending" until a working coder signs off`);
+  if (!Array.isArray(r.learningPoints) || r.learningPoints.length !== 3) failures.push(`${label}: needs exactly 3 learningPoints`);
+
+  const documentedLower = (c.documentedDiagnoses ?? []).join(" | ").toLowerCase();
+  const pages = buildPacket(c, { includeReview: true });
+  const reviewPages = pages.filter((p) => p.isReview);
+  const oasisPages = reviewPages.filter((p) => p.docType === "oasis-excerpt");
+  const pocPages = reviewPages.filter((p) => p.docType === "poc-485");
+  if (oasisPages.length < 1) failures.push(`${label}: needs an "oasis-excerpt" document`);
+  if (pocPages.length !== 1) failures.push(`${label}: needs exactly one "poc-485" document, found ${pocPages.length}`);
+  const titles = pages.map((p) => p.pageTitle);
+  for (const t of new Set(titles)) {
+    if (titles.filter((x) => x === t).length > 1) failures.push(`${label}: two packet pages share the title "${t}"`);
+  }
+  const visitDate = (c.documents.socVisitNote.match(/Visit date (\d{4}-\d{2}-\d{2})/) ?? [])[1];
+  const answerCodes = [c.answer.primary.code, ...c.answer.secondary.map((s) => s.code)].filter(Boolean);
+  const sdohKeyCodes = new Set((r.sdohAnswer ?? []).map((a) => a.code));
+
+  // Review pages: real codes only, no SDOH codes, no undocumented diagnosis
+  // words, no answer giveaways, dates tied to the visit note.
+  for (const p of reviewPages) {
+    if (p.lines.length === 0) failures.push(`${label}: page "${p.pageTitle}" has no lines`);
+    if (p.date !== visitDate) failures.push(`${label}: page "${p.pageTitle}" is dated ${p.date}, but the visit note is dated ${visitDate}`);
+    for (const line of p.lines) {
+      for (const m of line.matchAll(new RegExp(ICD_PATTERN.source, "g"))) {
+        if (!billableCodes.has(m[0])) failures.push(`${label}: page "${p.pageTitle}" shows "${m[0]}", which is not a billable FY2027 code`);
+        if (SDOH_CATEGORY.test(m[0])) failures.push(`${label}: page "${p.pageTitle}" shows SDOH code ${m[0]} — that gives Step 5 away`);
+      }
+      const g = line.match(V3_GIVEAWAY);
+      if (g) failures.push(`${label}: page "${p.pageTitle}" contains "${g[0]}", which gives a review answer away`);
+      let lower = line.toLowerCase();
+      for (const ok of V3_ALLOWED_LABELS) lower = lower.split(ok).join(" ");
+      for (const term of DIAGNOSIS_TERMS) {
+        if (lower.includes(term) && !documentedLower.includes(term)) {
+          failures.push(`${label}: page "${p.pageTitle}" uses diagnosis term "${term}", which is not in documentedDiagnoses`);
+        }
+      }
+      for (const m of line.matchAll(/start of care:? (\d{4}-\d{2}-\d{2})/gi)) {
+        if (c.episodeType !== "ROC" && m[1] !== visitDate) failures.push(`${label}: page "${p.pageTitle}" says start of care ${m[1]}, but the SOC visit note is dated ${visitDate}`);
+      }
+    }
+  }
+
+  // Items.
+  const checkItems = (items, kind) => {
+    if (!Array.isArray(items) || items.length === 0) {
+      failures.push(`${label}: ${kind} has no items`);
+      return;
+    }
+    const ids = new Set();
+    for (const it of items) {
+      const where = `${label} ${kind} ${it.itemId}`;
+      if (ids.has(it.itemId)) failures.push(`${where}: duplicate itemId`);
+      ids.add(it.itemId);
+      if (kind === "oasisReview" && !V3_OASIS_ITEMS.test(it.itemId)) failures.push(`${where}: not a known OASIS-E2 item id`);
+      if (kind === "pocReview" && !V3_POC_LOCATORS.test(it.itemId)) failures.push(`${where}: not a CMS-485 locator 10-22 (18A/18B)`);
+      if (!it.label?.trim() || !it.shownAnswer?.trim()) failures.push(`${where}: label and shownAnswer are required`);
+      if (it.status !== "consistent" && it.status !== "inconsistent") failures.push(`${where}: status "${it.status}" is not valid`);
+      if (!["no action", "flag to clinician", "fix code"].includes(it.correctAction)) failures.push(`${where}: correctAction "${it.correctAction}" is not valid`);
+      if ((it.status === "consistent") !== (it.correctAction === "no action")) failures.push(`${where}: "no action" goes with "consistent", and only with it`);
+      const n = sentenceCount(it.whyPlain ?? "");
+      if (n < 1 || n > 3) failures.push(`${where}: whyPlain has ${n} sentences (1-3)`);
+      checkWhySentences(`${where} whyPlain`, it.whyPlain ?? "");
+      const src = it.source ?? "";
+      if (kind === "oasisReview" && !src.includes(`OASIS-E2 Guidance Manual, ${it.itemId.slice(0, it.itemId.startsWith("GG") ? 6 : 5)}`)) {
+        failures.push(`${where}: source must cite "OASIS-E2 Guidance Manual, ${it.itemId.slice(0, it.itemId.startsWith("GG") ? 6 : 5)}"`);
+      }
+      if (kind === "pocReview" && !/42 CFR 484\.60|Official Guidelines/.test(src)) failures.push(`${where}: source must cite 42 CFR 484.60 or an Official Guideline`);
+      if (!Array.isArray(it.evidence) || it.evidence.length === 0) failures.push(`${where}: needs at least one evidence quote`);
+      for (const ev of it.evidence ?? []) {
+        const page = pages.find((p) => p.pageTitle === ev.page);
+        if (!page) failures.push(`${where}: evidence page "${ev.page}" is not in the packet`);
+        else if (!ev.quote || ev.quote.length < 6 || !page.lines.some((l) => l.includes(ev.quote))) failures.push(`${where}: evidence quote is not on one line of "${ev.page}": "${ev.quote}"`);
+      }
+      if (!it.nextStep?.trim()) failures.push(`${where}: nextStep is required`);
+      if (it.correctAction === "flag to clinician") {
+        if (!/please review/i.test(it.nextStep ?? "")) failures.push(`${where}: a clinician flag must ask the clinician to review ("Please review …")`);
+        const lead = (it.nextStep ?? "").match(V3_LEADING);
+        if (lead) failures.push(`${where}: nextStep reads as leading ("${lead[0]}")`);
+      }
+    }
+    return items;
+  };
+  checkItems(r.oasisReview, "oasisReview");
+  checkItems(r.pocReview, "pocReview");
+  const findings = [...(r.oasisReview ?? []), ...(r.pocReview ?? [])].filter((i) => i.status === "inconsistent").length;
+  if (findings < 4 || findings > 6) failures.push(`${label}: ${findings} seeded findings across OASIS and POC (needs 4-6)`);
+  for (const it of r.oasisReview ?? []) {
+    if (it.correctAction === "fix code" && !["M1021", "M1023"].includes(it.itemId)) {
+      failures.push(`${label} ${it.itemId}: the coder never changes an OASIS answer — only M1021/M1023 codes can be "fix code"`);
+    }
+  }
+
+  // Item rules on the key (keyResponses).
+  const item = (id) => (r.oasisReview ?? []).find((i) => i.itemId === id);
+  const keyOf = (id) => item(id)?.keyResponses;
+  const m1021 = keyOf("M1021");
+  if (item("M1021")) {
+    if (!m1021?.length) failures.push(`${label} M1021: keyResponses is required`);
+    for (const code of m1021 ?? []) {
+      if (/^[VWXY]/.test(code)) failures.push(`${label} M1021: ${code} — V, W, X and Y codes are not allowed in M1021`);
+      if (!billableCodes.has(code)) failures.push(`${label} M1021: ${code} is not a billable FY2027 code`);
+    }
+    if (c.answer.primary.code && JSON.stringify(m1021) !== JSON.stringify([c.answer.primary.code])) failures.push(`${label} M1021: key ${JSON.stringify(m1021)} must equal the coding key's primary ${c.answer.primary.code}`);
+  }
+  if (item("M1023")) {
+    const required = c.answer.secondary.filter((s) => s.required).map((s) => s.code).sort();
+    const key = [...(keyOf("M1023") ?? [])].sort();
+    for (const code of key) if (!billableCodes.has(code)) failures.push(`${label} M1023: ${code} is not a billable FY2027 code`);
+    if (JSON.stringify(key) !== JSON.stringify(required)) failures.push(`${label} M1023: key ${JSON.stringify(key)} must equal the coding key's required secondaries ${JSON.stringify(required)}`);
+  }
+  if (item("M1028")) {
+    const pvd = answerCodes.some((x) => /^(E1[013]\.5[12]|I70\.2|I73\.9)/.test(x));
+    const dm = answerCodes.some((x) => /^E(0[89]|1[013])/.test(x));
+    const expected = [pvd ? "1" : null, dm ? "2" : null].filter(Boolean);
+    if (expected.length === 0) expected.push("3");
+    if (JSON.stringify([...(keyOf("M1028") ?? [])].sort()) !== JSON.stringify(expected)) failures.push(`${label} M1028: key ${JSON.stringify(keyOf("M1028"))} does not agree with the coded diagnoses (expected ${JSON.stringify(expected)})`);
+  }
+  if (item("M1033")) {
+    const key = keyOf("M1033") ?? [];
+    if (key.length === 0) failures.push(`${label} M1033: keyResponses is required`);
+    if (key.some((k) => !/^([1-9]|10)$/.test(k))) failures.push(`${label} M1033: responses are 1-10`);
+    if (key.includes("10") && key.length > 1) failures.push(`${label} M1033: response 10 (None) is exclusive`);
+  }
+  if (item("M1311")) {
+    const key = keyOf("M1311");
+    if (!Array.isArray(key)) failures.push(`${label} M1311: keyResponses is required (empty when no row has a count)`);
+    for (const k of key ?? []) if (/stage 1\b/i.test(k)) failures.push(`${label} M1311: Stage 1 is never reported`);
+  }
+  if (item("O0110")) {
+    const key = keyOf("O0110") ?? [];
+    const has = (re) => key.some((k) => re.test(k));
+    if (answerCodes.includes("Z99.81") !== has(/oxygen/i)) failures.push(`${label} O0110: oxygen in the key must go with Z99.81 in the coding key, and the other way round`);
+    if (answerCodes.includes("Z99.2") !== has(/dialysis/i)) failures.push(`${label} O0110: dialysis in the key must go with Z99.2 in the coding key, and the other way round`);
+    if (key.includes("Z") && key.length > 1) failures.push(`${label} O0110: Z (None) is exclusive`);
+  }
+
+  // SDOH.
+  if (SDOH_CATEGORY.test(c.answer.primary.code)) failures.push(`${label}: an SDOH code is never the primary diagnosis`);
+  const oasisLines = oasisPages.flatMap((p) => p.lines);
+  const lineFor = (fromItem) => oasisLines.find((l) => l.startsWith(fromItem + " "));
+  const triggers = (fromItem, response) => {
+    if (fromItem === "B1300" || fromItem === "D0700") return /^[234]\b/.test(response);
+    if (fromItem === "M1100") return /alone/i.test(response);
+    if (fromItem === "A1255") return /^yes\b/i.test(response);
+    return false;
+  };
+  const accounted = new Set();
+  for (const a of r.sdohAnswer ?? []) {
+    const where = `${label} SDOH ${a.code}`;
+    accounted.add(a.fromItem);
+    if (!billableCodes.has(a.code)) failures.push(`${where}: not a billable FY2027 code`);
+    if (V3_SDOH_MAP[a.fromItem] !== a.code) failures.push(`${where}: ${a.fromItem} maps to ${V3_SDOH_MAP[a.fromItem] ?? "no SDOH code"} in the agency mapping`);
+    if (!triggers(a.fromItem, a.response)) failures.push(`${where}: response "${a.response}" does not trigger a code`);
+    const line = lineFor(a.fromItem);
+    if (!line || !line.includes(a.response)) failures.push(`${where}: the OASIS excerpt has no ${a.fromItem} line with "${a.response}"`);
+    if (!a.why?.trim()) failures.push(`${where}: why is required`);
+    if (!/I\.B\.14/.test(a.source ?? "")) failures.push(`${where}: source must cite guideline I.B.14`);
+  }
+  for (const n of r.sdohNotCoded ?? []) {
+    const where = `${label} SDOH not coded ${n.fromItem}`;
+    accounted.add(n.fromItem);
+    if (V3_SDOH_MAP[n.fromItem] !== n.wouldBeCode) failures.push(`${where}: wouldBeCode must be ${V3_SDOH_MAP[n.fromItem]}`);
+    if (triggers(n.fromItem, n.response)) failures.push(`${where}: response "${n.response}" WOULD trigger ${n.wouldBeCode} — it belongs in sdohAnswer`);
+    const line = lineFor(n.fromItem);
+    if (!line || !line.includes(n.response)) failures.push(`${where}: the OASIS excerpt has no ${n.fromItem} line with "${n.response}"`);
+    if (!n.reason?.trim()) failures.push(`${where}: reason is required`);
+    if (sdohKeyCodes.has(n.wouldBeCode)) failures.push(`${where}: ${n.wouldBeCode} is also in sdohAnswer`);
+  }
+  for (const id of Object.keys(V3_SDOH_MAP)) {
+    if (lineFor(id) && !accounted.has(id)) failures.push(`${label}: the OASIS excerpt shows ${id} but neither sdohAnswer nor sdohNotCoded covers it`);
+  }
+
+  v3ReviewKeys[c.id] = {
+    oasis: (r.oasisReview ?? []).map((i) => [i.itemId, i.status, i.correctAction, i.keyResponses ?? null]),
+    poc: (r.pocReview ?? []).map((i) => [i.itemId, i.status, i.correctAction]),
+    sdoh: [...sdohKeyCodes].sort(),
+  };
+}
+
 // CC-TASK-PHASE-D2-FIX Part D: the Excludes1 check above is a silent no-op
 // whenever the FY2027 instructional-notes snapshot has no "excludes1" data
 // at all (true today — the source CMS tabular XML needed to populate it
@@ -457,6 +680,7 @@ for (const c of emrCases) {
   for (const sec of c.answer.secondary) checkWhySentences(`${label} secondary ${sec.code}.why`, sec.why);
 
   checkV21(c);
+  checkV3(c);
 }
 
 // Answer-key lock (check 6).
@@ -464,7 +688,7 @@ for (const c of emrCases) {
   const current = Object.fromEntries(emrCases.map((c) => [c.id, answerKeyOf(c)]));
   if (UPDATE_SNAPSHOT) {
     const prev = JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8"));
-    writeFileSync(SNAPSHOT_PATH, JSON.stringify({ ...prev, generatedFrom: "working tree, updated on purpose", cases: current }, null, 2) + "\n");
+    writeFileSync(SNAPSHOT_PATH, JSON.stringify({ ...prev, generatedFrom: "working tree, updated on purpose", cases: current, reviewCases: v3ReviewKeys }, null, 2) + "\n");
     console.log("validate:emr-cases — answer-key snapshot rewritten from the working tree.");
   } else {
     let snapshot = null;
@@ -481,6 +705,14 @@ for (const c of emrCases) {
         else if (JSON.stringify(snapshot.cases[id]) !== JSON.stringify(current[id])) {
           failures.push(`${id}: answer key differs from scripts/emr-answer-key-snapshot.json — answer keys must not change`);
         }
+      }
+      // EMR v3: the review keys (OASIS/POC status + action + keyResponses,
+      // SDOH codes) are locked the same way, in "reviewCases".
+      const locked = snapshot.reviewCases ?? {};
+      for (const id of new Set([...Object.keys(locked), ...Object.keys(v3ReviewKeys)])) {
+        if (!locked[id]) failures.push(`${id}: review key is not in scripts/emr-answer-key-snapshot.json "reviewCases" — add it on purpose with --update-answer-key-snapshot`);
+        else if (!v3ReviewKeys[id]) failures.push(`${id}: in the review-key snapshot but the case has no review`);
+        else if (JSON.stringify(locked[id]) !== JSON.stringify(v3ReviewKeys[id])) failures.push(`${id}: review key differs from scripts/emr-answer-key-snapshot.json — review keys must not change`);
       }
     }
   }
@@ -506,6 +738,7 @@ for (const dir of scanDirs) {
 }
 
 console.log(`validate:emr-cases — ${emrCases.length} case(s) checked.`);
+console.log(`validate:emr-cases — EMR v3 review (OASIS/POC/SDOH): ${emrCases.length - v3Missing.length}/${emrCases.length} case(s) have it${v3Missing.length ? ` (not yet: ${v3Missing.join(", ")})` : ""}.`);
 
 if (!hasExcludes1Data) {
   console.warn(

@@ -7,7 +7,11 @@ import type { EmrCase } from "@/lib/data/emr/types";
 import { buildPacket, faxReceivedDate, searchPacket, type BuiltPage } from "@/lib/emr-practice/packet";
 import AbbreviatedText from "@/components/emr-practice/AbbreviatedText";
 
-export type PacketViewerHandle = { goToTitle: (pageTitle: string) => void };
+export type PacketViewerHandle = {
+  goToTitle: (pageTitle: string) => void;
+  /** EMR v3 "Show me": open the page and highlight the line holding quote. */
+  goToQuote: (pageTitle: string, quote: string) => void;
+};
 
 // Paper colours are fixed (not theme tokens): a scanned page is grey paper
 // with dark ink in both light and dark mode.
@@ -39,8 +43,12 @@ function HighlightedLine({ line, ranges, activeStart }: { line: string; ranges: 
   return <>{out}</>;
 }
 
-const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(function PacketViewer({ emrCase }, ref) {
-  const pages = useMemo(() => buildPacket(emrCase), [emrCase]);
+const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase; includeReview?: boolean }>(function PacketViewer({ emrCase, includeReview = false }, ref) {
+  // EMR v3: the OASIS excerpt and Plan of Care draft join the packet (at
+  // the end) only after the first Submit to QA — they show codes.
+  const pages = useMemo(() => buildPacket(emrCase, { includeReview }), [emrCase, includeReview]);
+  // The line a "Show me" link points at: highlighted until another page opens.
+  const [focusLine, setFocusLine] = useState<{ pageIndex: number; lineIndex: number } | null>(null);
   const faxDate = useMemo(() => faxReceivedDate(emrCase), [emrCase]);
   const [pageIndex, setPageIndex] = useState(0);
   const [query, setQuery] = useState("");
@@ -54,9 +62,24 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
   useImperativeHandle(ref, () => ({
     goToTitle(pageTitle: string) {
       const i = pages.findIndex((p) => p.pageTitle === pageTitle);
-      if (i >= 0) setPageIndex(i);
+      if (i >= 0) { setPageIndex(i); setFocusLine(null); }
+    },
+    goToQuote(pageTitle: string, quote: string) {
+      const i = pages.findIndex((p) => p.pageTitle === pageTitle);
+      if (i < 0) return;
+      const lineIndex = pages[i].lines.findIndex((l) => l.includes(quote));
+      setPageIndex(i);
+      setFocusLine(lineIndex >= 0 ? { pageIndex: i, lineIndex } : null);
     },
   }), [pages]);
+
+  // Bring a "Show me" line into view, in the packet pane and on a phone
+  // (where the packet sits above the review steps).
+  useEffect(() => {
+    if (!focusLine) return;
+    const el = paperRef.current?.querySelector("[data-focus-line='true']");
+    if (el && "scrollIntoView" in el) (el as HTMLElement).scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [focusLine, pageIndex]);
 
   // "/" (when not typing in a field) or Ctrl+Shift+F focuses the packet
   // search. Plain Ctrl+F is left to the browser's own Find.
@@ -146,11 +169,17 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
             {pages.map((p, i) => {
               const selected = i === pageIndex;
               const n = hitsPerPage.get(i);
+              const firstReview = p.isReview && !pages[i - 1]?.isReview;
               return (
                 <li key={p.id}>
+                  {firstReview && (
+                    <div style={{ padding: "8px 10px 4px", fontSize: "11px", fontWeight: 700, color: "var(--text-3)", borderTop: "1px solid var(--border)" }}>
+                      Agency drafts for review
+                    </div>
+                  )}
                   <button
                     type="button"
-                    onClick={() => setPageIndex(i)}
+                    onClick={() => { setPageIndex(i); setFocusLine(null); }}
                     aria-current={selected ? "page" : undefined}
                     style={{
                       display: "flex", gap: "8px", width: "100%", textAlign: "left", padding: "7px 10px", fontSize: "12px", cursor: "pointer",
@@ -181,7 +210,7 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
           >
             <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "11px", color: INK_SOFT, borderBottom: `1px dashed ${PAPER_EDGE}`, paddingBottom: "8px", marginBottom: "14px", display: "flex", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" }}>
               <span>SYNFRACORE PRACTICE EMR — FICTIONAL RECORD — {page.pageTitle.toUpperCase()}</span>
-              <span>{page.origin === "fax" ? "FAXED PAGE" : "AGENCY RECORD"}{page.date ? ` · ${page.date}` : ""}</span>
+              <span>{page.isReview ? "AGENCY DRAFT" : page.origin === "fax" ? "FAXED PAGE" : "AGENCY RECORD"}{page.date ? ` · ${page.date}` : ""}</span>
             </div>
 
             {page.origin === "fax" && faxDate && (
@@ -197,7 +226,8 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
               </div>
             )}
 
-            <PageBody page={page} pageIndex={Math.min(pageIndex, pages.length - 1)} hits={hits} activeHit={activeHit} searching={searching} />
+            <PageBody page={page} pageIndex={Math.min(pageIndex, pages.length - 1)} hits={hits} activeHit={activeHit} searching={searching}
+              focusLineIndex={focusLine && focusLine.pageIndex === Math.min(pageIndex, pages.length - 1) ? focusLine.lineIndex : null} />
 
             <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "11px", color: INK_SOFT, textAlign: "right", marginTop: "18px", borderTop: `1px dashed ${PAPER_EDGE}`, paddingTop: "6px" }}>
               Page {page.pageNumber} of {pages.length}
@@ -205,8 +235,8 @@ const PacketViewer = forwardRef<PacketViewerHandle, { emrCase: EmrCase }>(functi
           </div>
 
           <div style={{ display: "flex", justifyContent: "space-between", marginTop: "10px" }}>
-            <button type="button" onClick={() => setPageIndex((i) => Math.max(0, i - 1))} disabled={pageIndex === 0} style={smallBtn}>← Previous page</button>
-            <button type="button" onClick={() => setPageIndex((i) => Math.min(pages.length - 1, i + 1))} disabled={pageIndex >= pages.length - 1} style={smallBtn}>Next page →</button>
+            <button type="button" onClick={() => { setPageIndex((i) => Math.max(0, i - 1)); setFocusLine(null); }} disabled={pageIndex === 0} style={smallBtn}>← Previous page</button>
+            <button type="button" onClick={() => { setPageIndex((i) => Math.min(pages.length - 1, i + 1)); setFocusLine(null); }} disabled={pageIndex >= pages.length - 1} style={smallBtn}>Next page →</button>
           </div>
         </div>
       </div>
@@ -221,12 +251,13 @@ const kbdStyle: React.CSSProperties = {
   border: "1px solid var(--border)", borderRadius: "3px", background: "var(--bg-2)", color: "var(--text-2)",
 };
 
-function PageBody({ page, pageIndex, hits, activeHit, searching }: {
+function PageBody({ page, pageIndex, hits, activeHit, searching, focusLineIndex }: {
   page: BuiltPage;
   pageIndex: number;
   hits: { pageIndex: number; lineIndex: number; start: number; length: number }[];
   activeHit: { pageIndex: number; lineIndex: number; start: number } | null;
   searching: boolean;
+  focusLineIndex: number | null;
 }) {
   if (page.docType === "blank") {
     return (
@@ -241,19 +272,27 @@ function PageBody({ page, pageIndex, hits, activeHit, searching }: {
     const ranges = hits.filter((h) => h.pageIndex === pageIndex && h.lineIndex === lineIndex);
     const activeStart = activeHit && activeHit.pageIndex === pageIndex && activeHit.lineIndex === lineIndex ? activeHit.start : null;
     const table = line.includes(" | ");
+    // EMR v3 agency drafts: "## " starts a section heading.
+    const heading = page.isReview && line.startsWith("## ");
+    const focused = focusLineIndex === lineIndex;
     const style: React.CSSProperties = {
       margin: table ? "0 0 3px 0" : "0 0 11px 0", lineHeight: 1.65, fontSize: table ? "12px" : "13px",
       fontFamily: table ? "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" : undefined,
       whiteSpace: table ? "pre-wrap" : undefined, overflowWrap: "anywhere",
+      ...(heading ? { fontWeight: 700, fontSize: "12px", letterSpacing: "0.04em", textTransform: "uppercase", borderBottom: "1px solid #C9C7BF", margin: "14px 0 6px 0", paddingBottom: "2px" } : {}),
+      ...(focused ? { background: "#FDE68A", outline: "2px solid #92400E", borderRadius: "2px" } : {}),
     };
+    if (heading) {
+      return <p key={lineIndex} style={style} data-focus-line={focused ? "true" : undefined}>{line.slice(3)}</p>;
+    }
     // While searching, show plain text with highlights. Otherwise keep the
     // abbreviation tooltips (h/o, s/p, SOB …).
     const content = searching
       ? <HighlightedLine line={line} ranges={ranges} activeStart={activeStart} />
       : <AbbrLine text={line} />;
     return isMedList
-      ? <li key={lineIndex} style={{ ...style, margin: "0 0 6px 0" }}>{content}</li>
-      : <p key={lineIndex} style={style}>{content}</p>;
+      ? <li key={lineIndex} style={{ ...style, margin: "0 0 6px 0" }} data-focus-line={focused ? "true" : undefined}>{content}</li>
+      : <p key={lineIndex} style={style} data-focus-line={focused ? "true" : undefined}>{content}</p>;
   });
 
   return (

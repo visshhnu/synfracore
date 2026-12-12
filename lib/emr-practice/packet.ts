@@ -2,7 +2,7 @@
 // original documents plus the extra pages in `emrCase.packet`.
 // Used by the packet viewer and by scripts/validate-emr-cases.mjs, so the
 // page titles a medication-review entry cites are the same in both.
-import type { EmrCase, ExistingDocKey, PacketDocType } from "@/lib/data/emr/types";
+import type { EmrCase, ExistingDocKey, PacketDocType, ReviewDocType } from "@/lib/data/emr/types";
 
 export const ORIGINAL_DOCS: { key: ExistingDocKey; title: string; origin: "fax" | "agency" }[] = [
   { key: "referral", title: "Referral / Intake", origin: "fax" },
@@ -19,7 +19,7 @@ export type BuiltPage = {
   id: string;
   pageNumber: number;
   pageTitle: string;
-  docType: PacketDocType | "original";
+  docType: PacketDocType | ReviewDocType | "original";
   /** Set for original documents and for duplicates of them. */
   docKey?: ExistingDocKey;
   date?: string;
@@ -27,6 +27,8 @@ export type BuiltPage = {
   origin: "fax" | "agency";
   /** True for the seven original documents only. */
   isOriginal: boolean;
+  /** EMR v3: an OASIS excerpt or Plan of Care draft (emrCase.review.docs). */
+  isReview?: boolean;
 };
 
 function originalLines(emrCase: EmrCase, key: ExistingDocKey): string[] | null {
@@ -35,7 +37,10 @@ function originalLines(emrCase: EmrCase, key: ExistingDocKey): string[] | null {
   return text ? text.split("\n") : null;
 }
 
-export function buildPacket(emrCase: EmrCase): BuiltPage[] {
+/** EMR v3: the review documents (OASIS excerpt, Plan of Care draft) show
+ * diagnosis codes, so the viewer passes includeReview only after the first
+ * Submit to QA. They always go last, so every other page keeps its number. */
+export function buildPacket(emrCase: EmrCase, opts: { includeReview?: boolean } = {}): BuiltPage[] {
   const pages: Omit<BuiltPage, "pageNumber">[] = [];
   const extras = emrCase.packet ?? [];
 
@@ -73,6 +78,21 @@ export function buildPacket(emrCase: EmrCase): BuiltPage[] {
       });
     }
     pushExtras(doc.key);
+  }
+
+  if (opts.includeReview) {
+    (emrCase.review?.docs ?? []).forEach((d, i) => {
+      pages.push({
+        id: `review:${i}`,
+        pageTitle: d.pageTitle,
+        docType: d.docType,
+        date: d.date,
+        lines: d.lines,
+        origin: "agency",
+        isOriginal: false,
+        isReview: true,
+      });
+    });
   }
 
   return pages.map((p, i) => ({ ...p, pageNumber: i + 1 }));

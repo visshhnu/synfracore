@@ -91,6 +91,7 @@ console.log("\n== body validation");
 {
   const v = (o) => validateProgressBody(JSON.stringify(o), hasFixture);
   const ok = v({ type: "section", academy: "devops", technology: "docker", section: "overview", completed: true });
+  check("an EMR v3 review result (8 detail keys) passes", v({ type: "result", kind: "emr", itemId: "case-01", score: 78, total: 100, detail: { coding: 100, medCorrect: 4, medTotal: 5, oasis: 75, poc: 67, sdoh: 0, overall: 78, locked: true } }).ok === true);
   check("a valid section tick passes", ok.ok === true);
   check("a /learn section (technology with one '/') passes", v({ type: "section", academy: "education", technology: "cbse10/maths", section: "real-numbers", completed: true }).ok === true);
   const badSlug = v({ type: "section", academy: "DevOps!", technology: "docker", section: "overview", completed: true });
@@ -184,6 +185,7 @@ console.log("\n== real content registry");
 }
 
 console.log("\n== dashboard wording, links and localStorage keys");
+check("EMR v3 review line lists every sub-score", resultScoreText({ kind: "emr", item_id: "case-01", score: 78, total: 100, detail: { coding: 100, medCorrect: 4, medTotal: 5, oasis: 75, poc: 67, sdoh: 0, overall: 78, locked: true } }) === "overall 78% — coding 100%, medications 80%, OASIS 75%, POC 67%, SDOH 0%");
 check("EMR line reads 'coding 80%, medications 100%'", resultScoreText({ kind: "emr", item_id: "case-03", score: 80, total: 100, detail: { medCorrect: 4, medTotal: 4 } }) === "coding 80%, medications 100%");
 check("EMR title is 'EMR case 3'", resultTitle("emr", "case-03") === "EMR case 3");
 check("daily line reads '4/5 (80%)'", resultScoreText({ kind: "daily", item_id: "all:2026-12-01", score: 4, total: 5 }) === "4/5 (80%)");

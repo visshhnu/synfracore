@@ -14,6 +14,11 @@ import { useIcdChunk } from "@/lib/emr-practice/icdChunks";
 import PacketViewer, { type PacketViewerHandle } from "@/components/emr-practice/PacketViewer";
 import CodeSearchPanel from "@/components/emr-practice/CodeSearchPanel";
 import MedicationReview from "@/components/emr-practice/MedicationReview";
+import { ReviewItemsStep, ReviewSummary, SdohStep } from "@/components/emr-practice/ReviewSteps";
+import {
+  scoreReviewItems, scoreSdoh, subScores, percent,
+  type ReviewAnswer, type ReviewScore, type SdohScore, type SubScores,
+} from "@/lib/emr-practice/reviewScoring";
 
 // EMR v2.1: "Time on chart" — whole minutes, never less than 1 once started.
 function minutesLabel(seconds: number): string {
@@ -28,6 +33,11 @@ function clockLabel(seconds: number): string {
 type SavedState = {
   // EMR v2.1 additions are optional so a draft saved before v2.1 still loads.
   medAnswers?: MedicationAnswer[];
+  // EMR v3 (Steps 3-5), optional so older drafts still load.
+  oasisAnswers?: Record<string, ReviewAnswer>;
+  pocAnswers?: Record<string, ReviewAnswer>;
+  sdohCodes?: string[];
+  reviewAttempts?: number;
   /** Seconds the chart has been open (tab visible), until it is locked. */
   elapsedSec?: number;
   /** elapsedSec at the last Submit to QA. */
@@ -62,7 +72,9 @@ function initialState(emrCase: EmrCase): SavedState {
 }
 
 export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
-  const [rightTab, setRightTab] = useState<"coding" | "medications">("coding");
+  const [rightTab, setRightTab] = useState<"coding" | "medications" | "oasis" | "poc" | "sdoh">("coding");
+  const [sdohTarget, setSdohTarget] = useState(0);
+  const [review, setReview] = useState<{ oasis: ReviewScore; poc: ReviewScore; sdoh: SdohScore; scores: SubScores } | null>(null);
   const [codeSearchOpen, setCodeSearchOpen] = useState(false);
   // Index (in state.rows) of the coding row the learner last clicked into —
   // the row "Use this code" fills. Starts on the principal diagnosis.
@@ -217,6 +229,36 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
 
   const medAnswers: MedicationAnswer[] = state.medAnswers ?? [];
 
+  // EMR v3: Steps 3-5 open after the first Submit to QA, together with the
+  // OASIS excerpt and Plan of Care draft in the packet.
+  const caseReview = emrCase.review;
+  const reviewUnlocked = !!caseReview && state.attempts > 0;
+  const oasisAnswers = state.oasisAnswers ?? {};
+  const pocAnswers = state.pocAnswers ?? {};
+  const sdohCodes = state.sdohCodes ?? [];
+
+  function submitReview() {
+    if (!caseReview) return;
+    const coding = scoreCase(emrCase, state.rows).score;
+    const med = scoreMedicationReview(emrCase, medAnswers);
+    const oasis = scoreReviewItems(caseReview.oasisReview, oasisAnswers);
+    const poc = scoreReviewItems(caseReview.pocReview, pocAnswers);
+    const sdoh = scoreSdoh(caseReview, sdohCodes);
+    const scores = subScores({ coding, medications: percent(med.correct, med.total), oasis: oasis.percent, poc: poc.percent, sdoh: sdoh.percent });
+    setReview({ oasis, poc, sdoh, scores });
+    setMedResult(med);
+    persist({ ...state, reviewAttempts: (state.reviewAttempts ?? 0) + 1 });
+    // G0: one result with every sub-score (8 detail keys, numbers only).
+    saveProgress({
+      type: "result", kind: "emr", itemId: emrCase.id, score: scores.overall, total: 100,
+      detail: { coding, medCorrect: med.correct, medTotal: med.total, oasis: oasis.percent, poc: poc.percent, sdoh: sdoh.percent, overall: scores.overall, locked: state.status === "Locked" },
+    });
+  }
+
+  function showMe(page: string, quote: string) {
+    packetRef.current?.goToQuote(page, quote);
+  }
+
   function setMedAnswer(index: number, answer: MedicationAnswer) {
     const next = emrCase.medicationReview.map((_, i) => (i === index ? answer : medAnswers[i] ?? ""));
     persist({ ...state, medAnswers: next });
@@ -239,6 +281,13 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
     : `Other pertinent diagnosis ${state.rows.filter((r) => r.slot === "secondary").indexOf(targetRow) + 1}`;
 
   function applySearchedCode(code: string) {
+    // In Step 5 the search fills the SDOH row the learner last clicked into.
+    if (rightTab === "sdoh" && reviewUnlocked) {
+      const rows = sdohCodes.length > 0 ? [...sdohCodes] : [""];
+      rows[Math.min(sdohTarget, rows.length - 1)] = code;
+      persist({ ...state, sdohCodes: rows });
+      return;
+    }
     updateRow(targetIdx, { code });
     setRightTab("coding");
   }
@@ -277,7 +326,7 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
   return (
     <div style={{ maxWidth: "1300px", margin: "0 auto", padding: "0 0 60px" }}>
       <div style={{ background: "#FEF3C7", borderBottom: "1px solid #FDE68A", padding: "8px 16px", fontSize: "12px", color: "#92400E", textAlign: "center" }}>
-        Training demo with fictional patients. Not a real medical record system and not affiliated with any EMR vendor.
+        <strong>Practice data — fictional patients.</strong> Training demo with fictional patients. Not a real medical record system and not affiliated with any EMR vendor.
       </div>
 
       {/* Patient banner */}
@@ -303,30 +352,80 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
       <div className="emr-split" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 1fr)", gap: "0" }}>
         {/* Left: referral packet */}
         <div style={{ borderRight: "1px solid var(--border)", minHeight: "70vh" }}>
-          <PacketViewer ref={packetRef} emrCase={emrCase} />
+          <PacketViewer ref={packetRef} emrCase={emrCase} includeReview={reviewUnlocked} />
         </div>
 
         {/* Right: coding + medication review */}
         <div style={{ padding: "0 20px 20px" }}>
-          <div role="tablist" aria-label="Coder work" style={{ display: "flex", alignItems: "center", borderBottom: "1px solid var(--border)", margin: "0 -20px 16px", padding: "0 12px" }}>
-            {([["coding", "Coding"], ["medications", `Medication review (${emrCase.medicationReview.length})`]] as const).map(([key, label]) => (
+          <div role="tablist" aria-label="Coder work" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", borderBottom: "1px solid var(--border)", margin: "0 -20px 16px", padding: "0 12px" }}>
+            {([
+              ["coding", "Coding"],
+              ["medications", `Medication review (${emrCase.medicationReview.length})`],
+              ...(caseReview ? [
+                ["oasis", `3 · OASIS (${caseReview.oasisReview.length})`],
+                ["poc", `4 · Plan of Care (${caseReview.pocReview.length})`],
+                ["sdoh", "5 · SDOH"],
+              ] : []),
+            ] as [typeof rightTab, string][]).map(([key, label]) => {
+              const locked = (key === "oasis" || key === "poc" || key === "sdoh") && !reviewUnlocked;
+              return (
               <button
                 key={key}
                 role="tab"
                 aria-selected={rightTab === key}
+                aria-disabled={locked || undefined}
+                title={locked ? "Opens after your first Submit to QA" : undefined}
                 onClick={() => setRightTab(key)}
                 style={{
-                  padding: "11px 14px", fontSize: "13px", fontWeight: 700, border: "none", borderBottom: rightTab === key ? "2px solid var(--accent)" : "2px solid transparent",
-                  background: "transparent", color: rightTab === key ? "var(--accent)" : "var(--text-3)", cursor: "pointer",
+                  padding: "11px 12px", fontSize: "13px", fontWeight: 700, border: "none", borderBottom: rightTab === key ? "2px solid var(--accent)" : "2px solid transparent",
+                  background: "transparent", color: rightTab === key ? "var(--accent)" : "var(--text-3)", cursor: "pointer", opacity: locked ? 0.6 : 1,
                 }}
               >
-                {label}
+                {locked ? "🔒 " : ""}{label}
               </button>
-            ))}
+              );
+            })}
             <button type="button" onClick={() => setCodeSearchOpen(true)} style={{ ...btnStyle("secondary"), marginLeft: "auto", padding: "6px 12px" }}>
               Code search (Ctrl+K)
             </button>
           </div>
+
+          {(rightTab === "oasis" || rightTab === "poc" || rightTab === "sdoh") && caseReview && !reviewUnlocked && (
+            <p data-testid="review-locked" style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: 1.6 }}>
+              Steps 3-5 open after your first <strong>Submit to QA</strong> on the Coding tab. Then the OASIS-E2 excerpt and
+              the Plan of Care draft are added to the end of the packet.
+            </p>
+          )}
+          {caseReview && reviewUnlocked && (rightTab === "oasis" || rightTab === "poc" || rightTab === "sdoh") && (
+            <div>
+              {rightTab === "oasis" && (
+                <ReviewItemsStep kind="oasis" items={caseReview.oasisReview} answers={oasisAnswers}
+                  onChange={(id, a) => persist({ ...state, oasisAnswers: { ...oasisAnswers, [id]: a } })}
+                  result={review?.oasis ?? null} onShowMe={showMe} />
+              )}
+              {rightTab === "poc" && (
+                <ReviewItemsStep kind="poc" items={caseReview.pocReview} answers={pocAnswers}
+                  onChange={(id, a) => persist({ ...state, pocAnswers: { ...pocAnswers, [id]: a } })}
+                  result={review?.poc ?? null} onShowMe={showMe} />
+              )}
+              {rightTab === "sdoh" && (
+                <SdohStep review={caseReview} codes={sdohCodes} onChange={(codes) => persist({ ...state, sdohCodes: codes })}
+                  targetIndex={sdohTarget} onTarget={setSdohTarget} codeLookup={codeLookup}
+                  result={review?.sdoh ?? null} onShowMe={showMe} />
+              )}
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center", margin: "4px 0 0" }}>
+                {rightTab !== "sdoh" && (
+                  <button type="button" onClick={() => setRightTab(rightTab === "oasis" ? "poc" : "sdoh")} style={btnStyle("secondary")}>
+                    Next: {rightTab === "oasis" ? "Plan of Care" : "SDOH"} →
+                  </button>
+                )}
+                <button type="button" onClick={submitReview} style={btnStyle("primary")}>Submit review (Steps 3-5)</button>
+                <span style={{ fontSize: "12px", color: "var(--text-3)" }}>Scores OASIS, Plan of Care and SDOH together. Your coding score does not change.</span>
+              </div>
+              <p data-testid="reviewed-by" style={{ fontSize: "12px", color: "var(--text-3)", margin: "10px 0 0" }}>Reviewed by a working coder: {caseReview.reviewedBy}</p>
+              {review && <ReviewSummary scores={review.scores} review={caseReview} />}
+            </div>
+          )}
 
           {rightTab === "medications" && (
             <MedicationReview
@@ -454,7 +553,7 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
         open={codeSearchOpen}
         onClose={() => setCodeSearchOpen(false)}
         onUse={applySearchedCode}
-        targetLabel={targetLabel}
+        targetLabel={rightTab === "sdoh" && reviewUnlocked ? `SDOH code ${Math.min(sdohTarget, Math.max(0, sdohCodes.length - 1)) + 1}` : targetLabel}
       />
 
       {queryModalOpen && (
