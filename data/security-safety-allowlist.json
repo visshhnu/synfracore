@@ -1,0 +1,7 @@
+[
+  {
+    "file": "public/content/security/soc/real-world-scenarios.md",
+    "reason": "Level 2 'tool + attack verb' hit is defensive incident-response advice: the ransomware playbook says to isolate an infected endpoint and not turn it off, so memory evidence is preserved. No attack instruction.",
+    "reviewedOn": "2026-12-13"
+  }
+]

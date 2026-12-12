@@ -538,6 +538,44 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     proves the packet gating: no review
     page before Submit to QA, review pages last, earlier page numbers
     unchanged. Runs in `predeploy` after `test:emr-input`.
+43. **`test:security-safety`** (SEC1b Part C, 2026-12-13) — mutation test
+    for the security-safety pattern library
+    (`scripts/lib/security-safety-patterns.mjs`). It plants one violation per
+    Level 1 group, in a code block and in inline code, plus Level 2 and
+    scope-line cases, **in memory only**. It proves the false positives stay
+    clean: the word "keylogger" in prose, a container `/bin/sh -it`, a tool
+    named alone in inline code, a lab nmap scan. It also proves no file
+    under `public/content` changed, via a SHA-256 of the tree before and
+    after.
+44. **`check:security-safety`** (SEC1b Part C, 2026-12-13) — scans ALL of
+    `public/content`:
+    - **Level 1**, never allow-listed: attack/bypass signatures and
+      offensive tool commands in fenced or inline code. The groups are AMSI
+      tampering, Defender tampering, payload/handler, credential dumping,
+      reverse-shell one-liners, phishing kits, keylogger code (code only,
+      never the word), AD credential attacks, MITM/poisoning, brute
+      force/spraying, SQL injection tool, password cracking, and
+      exploitation frameworks.
+    - **Level 2**: a tool or target word plus an attack verb in one prose
+      sentence, or a banned phrase. It fails unless the file is in
+      `data/security-safety-allowlist.json` (`file`, `reason`,
+      `reviewedOn`; the tech lead reviews every entry).
+    - **Scope line**: every security technology's `overview.md`, read from
+      `lib/data/academies.ts`, must contain "Only test systems you own or
+      have written permission to test." So must each path in
+      `SCOPE_REQUIRED_EXTRA`, where SEC1 track pages go.
+
+    **Every pattern is assembled from fragments at runtime.** Never write a
+    full attack or bypass signature into any file, command line or scratch
+    file: endpoint protection on the build machine flags it (real
+    incident, 2026-12-12). Split every new pattern into pieces.
+
+    Output names the file, line, level and group only, never the matched
+    text. Allowed in security code blocks: recon/scanning only (nmap
+    discovery/port/version, dig/whois/nslookup, `curl -I`, gobuster/ffuf
+    directory mode, tcpdump on your own interface), aimed at the lab
+    placeholder `10.10.10.5` (`10.10.10.0/24`; `lab.example` for name
+    lookups) with the scope line.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
