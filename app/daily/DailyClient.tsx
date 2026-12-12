@@ -5,6 +5,7 @@ import { getISTDateString, getTodaysFive, msUntilNextISTMidnight, recordCompleti
 import { DEFAULT_TRACK, isTrackId, loadDailyPool, TRACKS, type DailyPoolQuestion, type TrackId } from "@/lib/daily/tracks";
 import { completionKey, EMPTY_DAILY_STATE, loadDailyState, pruneCompletions, saveDailyState, type DailyStorageState, type StorageAvailability } from "@/lib/daily/storage";
 import { formatCountdown, getExamsForTrack } from "@/lib/data/examDates";
+import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 
 const TRACK_STORAGE_KEY = "synfracore-daily:track-pref";
 
@@ -36,6 +37,7 @@ function formatHoursMinutes(ms: number): string {
 type Phase = "loading" | "already-done" | "quiz" | "finished";
 
 export default function DailyClient() {
+  const saveProgress = useSaveProgress();
   const [mounted, setMounted] = useState(false);
   const [track, setTrack] = useState<TrackId>(DEFAULT_TRACK);
   const [dailyState, setDailyState] = useState<DailyStorageState>(EMPTY_DAILY_STATE);
@@ -139,6 +141,8 @@ export default function DailyClient() {
     if (availability === "ok") saveDailyState(updated);
     setFinishedScore(finalScore);
     setPhase("finished");
+    // G0: signed in -> saved to the account; clientRef makes a repeat a no-op.
+    saveProgress({ type: "result", kind: "daily", itemId: key, score: finalScore, total: todaysFive.length, clientRef: `daily:${key}` });
   }
 
   async function copyResult() {

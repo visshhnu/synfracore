@@ -2721,6 +2721,17 @@ export function hasContent(a: string, t: string, s: string): boolean {
 export function getRegisteredContentCount(): number {
   return new Set(contentRegistry.values()).size;
 }
+// Registered sections per academy (registry keys, so a legacy alias root
+// counts under its own academy slug, never under the academy it points to).
+// Used by the dashboard's "% complete" (G0): completed sections ÷ this total.
+export function getSectionTotalsByAcademy(): Record<string, number> {
+  const totals: Record<string, number> = {};
+  for (const key of contentRegistry.keys()) {
+    const academy = key.slice(0, key.indexOf("/"));
+    totals[academy] = (totals[academy] ?? 0) + 1;
+  }
+  return totals;
+}
 // The physical file path behind a registry key — e.g. for looking up
 // git-derived last-updated data (lib/content/last-updated.ts), which is
 // keyed by physical path, not registry key, since an aliased key (like a

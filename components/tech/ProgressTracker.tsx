@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { CheckCircle, Circle, Trophy } from "lucide-react";
+import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 
 interface Props {
   academy: string;
@@ -18,6 +19,8 @@ export default function ProgressTracker({ academy, technology, section, techName
   const [completed, setCompleted] = useState(false);
   const [justDone, setJustDone] = useState(false);
   const [mounted, setMounted] = useState(false);
+  // G0: signed in -> also saved to the account (no-op when signed out).
+  const saveProgress = useSaveProgress();
 
   useEffect(() => {
     setMounted(true);
@@ -39,6 +42,7 @@ export default function ProgressTracker({ academy, technology, section, techName
       }
       setCompleted(next);
     } catch {}
+    saveProgress({ type: "section", academy, technology, section, completed: next });
   }
 
   if (!mounted) return null;

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Settings2, Zap } from "lucide-react";
 import type { InterviewQuestion, Level } from "@/lib/data/interview-bank/types";
 import SessionRunner from "./SessionRunner";
+import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 
 type SessionLevel = Level | "mixed";
 
@@ -68,6 +69,7 @@ export default function PracticeClient({
   const LEVEL_LABELS: Record<SessionLevel, string> = { ...DEFAULT_LEVEL_LABELS, ...levelLabels };
   const LEVEL_SHORT: Record<SessionLevel, string> = { ...DEFAULT_LEVEL_SHORT, ...levelLabels };
 
+  const saveProgress = useSaveProgress();
   const [started, setStarted] = useState(false);
   const [selectedLevel, setSelectedLevel] = useState<SessionLevel>("mixed");
   const [sessionLevel, setSessionLevel] = useState<SessionLevel>("mixed");
@@ -105,6 +107,8 @@ export default function PracticeClient({
   }
 
   function handleResultsShown(pct: number) {
+    // G0: signed in -> saved to the account (pct is already 0-100).
+    saveProgress({ type: "result", kind: "interview", itemId: `${role}:${sessionLevel}`, score: Math.round(pct), total: 100 });
     const existing = readBestScore(role, sessionLevel);
     if (existing === null || pct > existing) {
       writeBestScore(role, sessionLevel, pct);

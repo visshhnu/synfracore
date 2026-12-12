@@ -1,0 +1,217 @@
+// G0 — learner progress that follows the user. Every number the feature
+// relies on is proven here by a fixture: the sync merge (union only, no
+// deletes, duplicates ignored, the 2,000-row cap), the API body validation
+// (bad slug -> 400, score > total -> 400, oversize -> 413), the dashboard
+// % complete and the UTC streak (month end, year end, leap day, gap day),
+// and that every REAL item id in the repo passes the id rules.
+// Run with: npm run test:progress
+
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { buildSync } from "esbuild";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const ROOT = process.cwd();
+
+function loadModule(entryPoint) {
+  const tmpDir = mkdtempSync(join(tmpdir(), "synfracore-test-progress-"));
+  const outFile = join(tmpDir, "mod.cjs");
+  try {
+    const result = buildSync({
+      entryPoints: [entryPoint], bundle: true, platform: "node", format: "cjs", write: false,
+      alias: { "@": ROOT }, logLevel: "silent",
+    });
+    writeFileSync(outFile, result.outputFiles[0].contents);
+    return require(outFile);
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+const { validateProgressBody, validateSyncBody } = loadModule(join(ROOT, "lib/progress/validate.ts"));
+const { planSectionSync, dedupeResults } = loadModule(join(ROOT, "lib/progress/merge.ts"));
+const { percentComplete, streakDays } = loadModule(join(ROOT, "lib/progress/stats.ts"));
+const { isValidItemId, DAILY_TRACKS, INTERVIEW_LEVELS } = loadModule(join(ROOT, "lib/progress/itemIds.ts"));
+const { resultScoreText, resultTitle, resultHref, sectionHref, continueItems } = loadModule(join(ROOT, "lib/progress/present.ts"));
+const { parseSectionKey, sectionStorageKey } = loadModule(join(ROOT, "lib/progress/local.ts"));
+const { SYNC_ROW_CAP, MAX_BODY_BYTES } = loadModule(join(ROOT, "lib/progress/types.ts"));
+const { hasContent, getSectionTotalsByAcademy, getRegisteredContentCount } = loadModule(join(ROOT, "lib/content/index.ts"));
+const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
+const { getAllPracticeSlugs } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
+const { interviewRoles } = loadModule(join(ROOT, "lib/data/interview-bank/index.ts"));
+const { TRACKS } = loadModule(join(ROOT, "lib/daily/tracks.ts"));
+
+let failures = 0;
+function check(name, condition, detail) {
+  if (condition) console.log(`  ok - ${name}`);
+  else { failures++; console.error(`  FAIL - ${name}${detail ? `\n         ${detail}` : ""}`); }
+}
+const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// Fixture registry for validation tests (the real one is tested separately).
+const FIXTURE_SECTIONS = new Set(["devops/docker/overview", "devops/docker/fundamentals", "education/cbse10/maths/real-numbers"]);
+const hasFixture = (a, t, s) => FIXTURE_SECTIONS.has(`${a}/${t}/${s}`);
+const S = (academy, technology, section) => ({ academy, technology, section });
+
+console.log("\n== merge: union only");
+{
+  const local = [S("devops", "docker", "overview"), S("devops", "docker", "fundamentals"), S("devops", "docker", "overview"), S("cloud", "aws", "overview")];
+  const existing = [
+    { ...S("devops", "docker", "overview"), status: "completed" },      // already done
+    { ...S("cloud", "aws", "overview"), status: "in_progress" },          // un-ticked elsewhere
+    { ...S("devops", "k8s", "overview"), status: "completed" },           // only in DB
+  ];
+  const plan = planSectionSync(local, existing, 2000);
+  check("a section missing from the DB is inserted", eq(plan.insert, [S("devops", "docker", "fundamentals")]), JSON.stringify(plan.insert));
+  check("an in_progress DB row ticked locally is upgraded to completed", eq(plan.upgrade, [S("cloud", "aws", "overview")]), JSON.stringify(plan.upgrade));
+  check("already-completed and repeated payload rows are unchanged (2)", plan.unchanged === 2, String(plan.unchanged));
+  check("a plan never contains a delete", !("delete" in plan) && !("remove" in plan));
+  check("a DB-only completion is left alone (not in insert/upgrade)", ![...plan.insert, ...plan.upgrade].some((s) => s.technology === "k8s"));
+  const none = planSectionSync([], existing, 2000);
+  check("an empty browser changes nothing in the DB", none.insert.length === 0 && none.upgrade.length === 0);
+}
+{
+  const many = Array.from({ length: 2500 }, (_, i) => S("devops", `tech-${i}`, "overview"));
+  const plan = planSectionSync(many, [], 2000);
+  check("the cap is respected: 2,500 new rows -> 2,000 planned", plan.insert.length === 2000 && plan.overCap === 500, `${plan.insert.length} / over ${plan.overCap}`);
+  const dupes = Array.from({ length: 3000 }, () => S("devops", "docker", "overview"));
+  const d = planSectionSync(dupes, [], 2000);
+  check("3,000 copies of one row are one insert, not a cap hit", d.insert.length === 1 && d.overCap === 0 && d.unchanged === 2999);
+}
+{
+  const r = (ref, score = 1) => ({ kind: "daily", itemId: "all:2026-12-01", score, total: 5, clientRef: ref });
+  const out = dedupeResults([r("a"), r("b"), r("a", 5), r("c")], 2);
+  check("results: a repeated clientRef is ignored (first one kept)", out.duplicates === 1 && out.keep[0].score === 1);
+  check("results: the cap is respected", out.keep.length === 2 && out.overCap === 1, JSON.stringify(out));
+}
+
+console.log("\n== body validation");
+{
+  const v = (o) => validateProgressBody(JSON.stringify(o), hasFixture);
+  const ok = v({ type: "section", academy: "devops", technology: "docker", section: "overview", completed: true });
+  check("a valid section tick passes", ok.ok === true);
+  check("a /learn section (technology with one '/') passes", v({ type: "section", academy: "education", technology: "cbse10/maths", section: "real-numbers", completed: true }).ok === true);
+  const badSlug = v({ type: "section", academy: "DevOps!", technology: "docker", section: "overview", completed: true });
+  check("bad slug -> 400", badSlug.ok === false && badSlug.status === 400, JSON.stringify(badSlug));
+  const unknown = v({ type: "section", academy: "devops", technology: "docker", section: "nope", completed: true });
+  check("a slug that is not in the registry -> 400", unknown.ok === false && unknown.status === 400 && unknown.error === "unknown section");
+  const trav = v({ type: "section", academy: "devops", technology: "../etc", section: "overview", completed: true });
+  check("path tricks in a slug -> 400", trav.ok === false && trav.status === 400);
+  const over = v({ type: "result", kind: "emr", itemId: "case-03", score: 101, total: 100 });
+  check("score > total -> 400", over.ok === false && over.status === 400 && /greater than total/.test(over.error), JSON.stringify(over));
+  check("negative score -> 400", v({ type: "result", kind: "emr", itemId: "case-03", score: -1, total: 100 }).status === 400);
+  check("fractional score -> 400", v({ type: "result", kind: "emr", itemId: "case-03", score: 1.5, total: 100 }).status === 400);
+  check("total 0 -> 400", v({ type: "result", kind: "daily", itemId: "all:2026-12-01", score: 0, total: 0 }).status === 400);
+  check("total over 1000 -> 400", v({ type: "result", kind: "practice-set", itemId: "x", score: 1, total: 1001 }).status === 400);
+  check("a valid EMR result with sub-scores passes", v({ type: "result", kind: "emr", itemId: "case-03", score: 80, total: 100, detail: { coding: 80, medCorrect: 4, medTotal: 4, locked: false } }).ok === true);
+  check("free text in detail -> 400", v({ type: "result", kind: "emr", itemId: "case-03", score: 80, total: 100, detail: { note: "my typed note" } }).status === 400);
+  check("too many detail keys -> 400", v({ type: "result", kind: "emr", itemId: "case-03", score: 80, total: 100, detail: Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`k${i}`, 1])) }).status === 400);
+  check("a userId in the body is refused (unexpected field) -> 400", v({ type: "section", academy: "devops", technology: "docker", section: "overview", completed: true, userId: "user_evil" }).status === 400);
+  check("unknown kind -> 400", v({ type: "result", kind: "xp", itemId: "x", score: 1, total: 1 }).status === 400);
+  check("wrong itemId for kind -> 400", v({ type: "result", kind: "emr", itemId: "../case-03", score: 1, total: 100 }).status === 400);
+  check("unknown type -> 400", v({ type: "delete" }).status === 400);
+  check("client-sent server-only activity type -> 400", v({ type: "activity", activityType: "lesson_completed", academy: "devops", technology: "docker", section: "overview" }).status === 400);
+  check("a lesson_viewed activity passes", v({ type: "activity", activityType: "lesson_viewed", academy: "devops", technology: "docker", section: "overview" }).ok === true);
+  check("not JSON -> 400", validateProgressBody("{oops", hasFixture).status === 400);
+  const big = JSON.stringify({ type: "result", kind: "emr", itemId: "case-03", score: 1, total: 100, pad: "x".repeat(MAX_BODY_BYTES) });
+  const r413 = validateProgressBody(big, hasFixture);
+  check(`oversize (> ${MAX_BODY_BYTES} bytes) -> 413`, r413.ok === false && r413.status === 413, JSON.stringify(r413).slice(0, 120));
+  const multibyte = JSON.stringify({ type: "section", academy: "devops", technology: "docker", section: "overview", completed: true, x: "€".repeat(1400) });
+  check("the size limit counts bytes, not characters (1,400 x '€' = 4,200+ bytes) -> 413", validateProgressBody(multibyte, hasFixture).status === 413);
+}
+{
+  const sec = { academy: "devops", technology: "docker", section: "overview" };
+  const res = { kind: "daily", itemId: "all:2026-12-01", score: 3, total: 5, clientRef: "daily:all:2026-12-01" };
+  const ok = validateSyncBody(JSON.stringify({ sections: [sec, { ...sec, section: "gone" }], results: [res, { ...res, score: 9 }] }), hasFixture);
+  check("sync: bad rows are skipped, good rows kept", ok.ok && ok.value.sections.length === 1 && ok.value.results.length === 1 && ok.value.skipped === 2, JSON.stringify(ok));
+  const noRef = validateSyncBody(JSON.stringify({ sections: [], results: [{ ...res, clientRef: undefined }] }), hasFixture);
+  check("sync: a result without clientRef is skipped (needed for no-duplicate merges)", noRef.ok && noRef.value.results.length === 0 && noRef.value.skipped === 1);
+  const many = validateSyncBody(JSON.stringify({ sections: Array.from({ length: 2500 }, () => sec), results: [] }), hasFixture);
+  check(`sync: 2,500 rows -> only ${SYNC_ROW_CAP} read, truncated flag set`, many.ok && many.value.sections.length === SYNC_ROW_CAP && many.value.truncated === true);
+  const huge = validateSyncBody(JSON.stringify({ sections: [], results: [], pad: "x".repeat(600 * 1024) }), hasFixture);
+  check("sync: oversize (> 512 KB) -> 413", huge.ok === false && huge.status === 413);
+  check("sync: extra top-level field -> 400", validateSyncBody(JSON.stringify({ sections: [], results: [], userId: "x" }), hasFixture).status === 400);
+}
+
+console.log("\n== % complete");
+check("3 of 12 = 25%", percentComplete(3, 12) === 25);
+check("1 of 3 = 33% (rounded down, never overstated)", percentComplete(1, 3) === 33);
+check("2 of 3 = 66%", percentComplete(2, 3) === 66);
+check("12 of 12 = 100%", percentComplete(12, 12) === 100);
+check("more completed than registered (a section was removed) is capped at 100%", percentComplete(13, 12) === 100);
+check("unknown total -> 0%", percentComplete(5, 0) === 0);
+check("0 of 120 = 0%", percentComplete(0, 120) === 0);
+
+console.log("\n== streak (UTC days)");
+check("crossing a month end: 29 Nov, 30 Nov, 1 Dec -> 3", streakDays(["2026-11-29T08:00:00Z", "2026-11-30T23:59:00Z", "2026-12-01T00:01:00Z"], "2026-12-01T10:00:00Z") === 3);
+check("gap day: 28 Nov, (none 29), 30 Nov, 1 Dec -> 2", streakDays(["2026-11-28T10:00:00Z", "2026-11-30T10:00:00Z", "2026-12-01T10:00:00Z"], "2026-12-01T12:00:00Z") === 2);
+check("nothing yet today, yesterday active -> streak still stands", streakDays(["2026-11-30T10:00:00Z", "2026-12-01T10:00:00Z"], "2026-12-02T05:00:00Z") === 2);
+check("a whole day with nothing -> 0", streakDays(["2026-11-30T10:00:00Z"], "2026-12-02T05:00:00Z") === 0);
+check("crossing a year end: 31 Dec, 1 Jan -> 2", streakDays(["2026-12-31T20:00:00Z", "2027-01-01T01:00:00Z"], "2027-01-01T09:00:00Z") === 2);
+check("leap day: 28 Feb, 29 Feb, 1 Mar 2028 -> 3", streakDays(["2028-02-28T12:00:00Z", "2028-02-29T12:00:00Z", "2028-03-01T12:00:00Z"], "2028-03-01T13:00:00Z") === 3);
+check("many activities on one day count once", streakDays(["2026-12-01T01:00:00Z", "2026-12-01T02:00:00Z", "2026-12-01T03:00:00Z"], "2026-12-01T04:00:00Z") === 1);
+check("UTC, not local time: 23:30 IST on 1 Dec is 18:00Z on 1 Dec", streakDays(["2026-12-01T23:30:00+05:30"], "2026-12-01T19:00:00Z") === 1);
+check("UTC, not local time: 03:00 IST on 2 Dec is 21:30Z on 1 Dec", streakDays(["2026-12-02T03:00:00+05:30"], "2026-12-02T01:00:00Z") === 1);
+check("no activity at all -> 0", streakDays([], "2026-12-01T00:00:00Z") === 0);
+
+console.log("\n== item ids: every real id passes, junk fails");
+{
+  const caseIds = emrCases.map((c) => c.id);
+  check(`all ${caseIds.length} EMR case ids pass`, caseIds.length > 0 && caseIds.every((id) => isValidItemId("emr", id)), caseIds.filter((id) => !isValidItemId("emr", id)).join(", "));
+  const slugs = getAllPracticeSlugs();
+  check(`all ${slugs.length} practice-set slugs pass`, slugs.length > 0 && slugs.every((s) => isValidItemId("practice-set", s)), slugs.filter((s) => !isValidItemId("practice-set", s)).join(", "));
+  const roles = Object.keys(interviewRoles);
+  const ids = roles.flatMap((r) => INTERVIEW_LEVELS.map((l) => `${r}:${l}`));
+  check(`all ${roles.length} interview roles x ${INTERVIEW_LEVELS.length} levels pass`, ids.every((id) => isValidItemId("interview", id)), ids.filter((id) => !isValidItemId("interview", id)).join(", "));
+  const realTracks = TRACKS.map((t) => t.id);
+  check("the daily track list matches lib/daily/tracks.ts", eq([...realTracks].sort(), [...DAILY_TRACKS].sort()), `${realTracks} vs ${DAILY_TRACKS}`);
+  check("every daily track + date passes", realTracks.every((t) => isValidItemId("daily", `${t}:2026-12-12`)));
+  for (const [kind, id] of [["emr", "case-3"], ["emr", "case-03; drop"], ["daily", "all:12-12-2026"], ["daily", "nope:2026-12-12"], ["interview", "devops-engineer:expert"], ["practice-set", "Bad Slug"], ["question-bank", "x".repeat(101)]]) {
+    check(`junk ${kind} id "${id.slice(0, 24)}" fails`, !isValidItemId(kind, id));
+  }
+}
+
+console.log("\n== real content registry");
+{
+  const totals = getSectionTotalsByAcademy();
+  const sum = Object.values(totals).reduce((a, b) => a + b, 0);
+  check("section totals cover every registry key (sum >= unique files)", sum >= getRegisteredContentCount() && sum > 0, `${sum} vs ${getRegisteredContentCount()}`);
+  check("devops has sections registered", (totals.devops ?? 0) > 0, String(totals.devops));
+  check("hasContent accepts a real devops section", hasContent("devops", "docker", "overview"));
+  check("hasContent refuses a made-up section", !hasContent("devops", "docker", "no-such-section"));
+}
+
+console.log("\n== dashboard wording, links and localStorage keys");
+check("EMR line reads 'coding 80%, medications 100%'", resultScoreText({ kind: "emr", item_id: "case-03", score: 80, total: 100, detail: { medCorrect: 4, medTotal: 4 } }) === "coding 80%, medications 100%");
+check("EMR title is 'EMR case 3'", resultTitle("emr", "case-03") === "EMR case 3");
+check("daily line reads '4/5 (80%)'", resultScoreText({ kind: "daily", item_id: "all:2026-12-01", score: 4, total: 5 }) === "4/5 (80%)");
+check("interview links to its practice page", resultHref("interview", "devops-engineer:mid") === "/interview/devops-engineer/practice");
+check("/learn content links to /learn, not /academies", sectionHref("education", "cbse10/maths", "real-numbers") === "/learn/cbse10/maths/real-numbers");
+check("academy content links to /academies", sectionHref("devops", "docker", "overview") === "/academies/devops/docker/overview");
+{
+  const rows = [
+    { activity_type: "lesson_completed", academy_slug: "devops", technology_slug: "docker", section_slug: "overview" },
+    { activity_type: "quiz_attempted", academy_slug: "devops", technology_slug: "docker", section_slug: "overview" },
+    { activity_type: "onboarding_completed", academy_slug: null, technology_slug: null, section_slug: null },
+    { activity_type: "practice_completed", academy_slug: null, technology_slug: null, section_slug: null, metadata: { kind: "emr", itemId: "case-03" } },
+    { activity_type: "lesson_completed", academy_slug: "cloud", technology_slug: "aws", section_slug: "fundamentals" },
+    { activity_type: "lesson_completed", academy_slug: "ai", technology_slug: "ml", section_slug: "overview" },
+  ];
+  const items = continueItems(rows, 3);
+  check("Continue = last 3 DISTINCT places, skipping rows with no link", eq(items.map((i) => i.href), ["/academies/devops/docker/overview", "/emr-practice/case-03", "/academies/cloud/aws/fundamentals"]), JSON.stringify(items.map((i) => i.href)));
+}
+{
+  const s = S("devops", "docker", "overview");
+  check("a ProgressTracker key round-trips", eq(parseSectionKey(sectionStorageKey(s)), s));
+  check("the real ProgressTracker key format is parsed", eq(parseSectionKey("synfra_progress_devops_docker_overview"), s));
+  check("the sync flag key is not read as a section", parseSectionKey("synfra_progress_synced_user_123") === null);
+  check("the retry-queue key is not read as a section", parseSectionKey("synfra_progress_pending") === null);
+}
+
+if (failures > 0) {
+  console.error(`\ntest:progress — ${failures} check(s) failed.`);
+  process.exit(1);
+}
+console.log("\ntest:progress — all checks passed.");

@@ -1,10 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/data/practice/types";
+import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 
 type Props = {
   questions: PracticeQuestion[];
+  /** G0: the set's slug, so a signed-in finish is saved to the account. */
+  setSlug?: string;
   accentColor?: string;
 };
 
@@ -22,12 +25,24 @@ type Props = {
 // so the question text is there for a crawler before any JS runs; the
 // "use client" boundary only adds the interactive check/reveal behavior
 // on top once hydrated.
-export default function PracticeRunner({ questions, accentColor = "#8B5CF6" }: Props) {
+export default function PracticeRunner({ questions, setSlug, accentColor = "#8B5CF6" }: Props) {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [selected, setSelected] = useState<Record<string, number>>({});
 
   const checkedCount = Object.keys(checked).length;
   const score = questions.reduce((s, q) => s + (checked[q.id] && selected[q.id] === q.correct ? 1 : 0), 0);
+
+  // G0: when the last question is checked, a signed-in user's score is
+  // saved to their account (once per page view). Signed out: nothing is
+  // sent — the page stays a static, no-login tool.
+  const saveProgress = useSaveProgress();
+  const savedRef = useRef(false);
+  const finished = questions.length > 0 && checkedCount === questions.length;
+  useEffect(() => {
+    if (!finished || savedRef.current || !setSlug) return;
+    savedRef.current = true;
+    saveProgress({ type: "result", kind: "practice-set", itemId: setSlug, score, total: questions.length });
+  }, [finished, setSlug, score, questions.length, saveProgress]);
 
   return (
     <div>

@@ -111,6 +111,7 @@ export type ActivityRow = {
   academy_slug: string | null;
   technology_slug: string | null;
   section_slug: string | null;
+  metadata: Record<string, unknown> | null;
   created_at: string;
 };
 
@@ -118,7 +119,7 @@ export async function getRecentActivity(supabase: SupabaseClient, userId: string
   try {
     const { data, error } = await supabase
       .from("recent_activity")
-      .select("id, activity_type, academy_slug, technology_slug, section_slug, created_at")
+      .select("id, activity_type, academy_slug, technology_slug, section_slug, metadata, created_at")
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .limit(limit);

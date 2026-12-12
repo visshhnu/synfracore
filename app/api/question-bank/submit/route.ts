@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthSafely } from "@/lib/clerk/authFallback";
 import { createServiceRoleClient } from "@/lib/supabase/serviceRole";
 import { gradeAttempt } from "@/lib/supabase/questionBank";
+import { recordActivity } from "@/lib/supabase/queries";
 
 // Route Handler, not a Server Action — see docs/audit/06-roadmap.md's 6th
 // symptom entry (2026-07-13) for why. Returns { redirectTo } JSON instead
@@ -29,6 +30,13 @@ export async function POST(req: NextRequest) {
     const serviceClient = createServiceRoleClient();
     const result = await gradeAttempt(serviceClient, attemptId, userId);
     graded = result !== null;
+    // G0: the score itself is already in paper_attempts; this only adds the
+    // dashboard's activity row. recordActivity() never throws.
+    if (result && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(paperSlug)) {
+      await recordActivity(serviceClient, userId, "practice_completed", {
+        metadata: { kind: "question-bank", itemId: paperSlug, score: result.score, total: result.total },
+      });
+    }
   } catch (err) {
     console.error("POST /api/question-bank/submit: unexpected failure:", err);
   }

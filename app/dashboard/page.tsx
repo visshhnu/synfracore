@@ -10,6 +10,10 @@ import {
   getQuizSummary,
 } from "@/lib/supabase/queries";
 import { academies } from "@/lib/data/academies";
+import { getSectionTotalsByAcademy } from "@/lib/content";
+import { getActivityTimes, getPracticeResults } from "@/lib/progress/dashboard";
+import { continueItems, resultHref, resultScoreText, resultTitle } from "@/lib/progress/present";
+import { percentComplete, STREAK_RULE, streakDays } from "@/lib/progress/stats";
 
 export const metadata = { title: "Dashboard" };
 
@@ -19,6 +23,8 @@ const ACTIVITY_LABELS: Record<string, string> = {
   quiz_attempted: "Took a quiz in",
   bookmark_added: "Bookmarked",
   onboarding_completed: "Completed onboarding",
+  practice_completed: "Finished",
+  progress_synced: "Synced progress from a browser",
 };
 
 function timeAgo(iso: string): string {
@@ -61,16 +67,21 @@ export default async function DashboardPage() {
   let recentActivity: Awaited<ReturnType<typeof getRecentActivity>> = [];
   let bookmarks: Awaited<ReturnType<typeof getBookmarks>> = [];
   let quizSummary: Awaited<ReturnType<typeof getQuizSummary>> = EMPTY_QUIZ_SUMMARY;
+  let practiceResults: Awaited<ReturnType<typeof getPracticeResults>> = [];
+  let activityTimes: string[] = [];
 
   if (userId) {
     try {
       const supabase = createSupabaseServerClient();
-      [domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary] = await Promise.all([
+      [domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes] = await Promise.all([
         getDomainPreferences(supabase, userId),
         getProgressSummary(supabase, userId),
-        getRecentActivity(supabase, userId, 6),
+        // 20, not 6: "Continue" needs 3 DISTINCT places; the feed shows 6.
+        getRecentActivity(supabase, userId, 20),
         getBookmarks(supabase, userId, 5),
         getQuizSummary(supabase, userId),
+        getPracticeResults(supabase, userId, 5),
+        getActivityTimes(supabase, userId),
       ]);
     } catch (err) {
       console.error("Dashboard data fetch failed — rendering empty state instead of crashing:", err);
@@ -95,10 +106,12 @@ export default async function DashboardPage() {
   const touchedSlugs = new Set(progressSummary.map(p => p.academySlug));
   const progressAcademies = academies.filter(a => touchedSlugs.has(a.slug));
 
-  const mostRecentActivity = recentActivity[0];
-  const continueLink = mostRecentActivity?.academy_slug && mostRecentActivity?.technology_slug
-    ? `/academies/${mostRecentActivity.academy_slug}/${mostRecentActivity.technology_slug}/${mostRecentActivity.section_slug || "overview"}`
-    : null;
+  // G0: "Continue where you left off" = the last 3 distinct places, % complete
+  // = completed sections ÷ the academy's registered sections, and a UTC streak.
+  const continueList = continueItems(recentActivity, 3);
+  const sectionTotals = getSectionTotalsByAcademy();
+  const streak = streakDays(activityTimes, new Date().toISOString());
+  const feed = recentActivity.slice(0, 6);
 
   return (
     <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "40px 24px 64px" }}>
@@ -173,20 +186,24 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: "20px", marginBottom: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "20px", marginBottom: "20px" }}>
         {/* Continue learning */}
         <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px" }}>
-          <div style={{ fontWeight: 700, fontSize: "15px", marginBottom: "16px" }}>Continue learning</div>
-          {continueLink && mostRecentActivity ? (
-            <Link href={continueLink} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderRadius: "10px", background: "var(--bg-1)", border: "1px solid var(--border)", textDecoration: "none" }}>
-              <div>
-                <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-1)", textTransform: "capitalize" }}>
-                  {mostRecentActivity.technology_slug?.replace(/-/g, " ")} — {mostRecentActivity.section_slug}
-                </div>
-                <div style={{ fontSize: "11px", color: "var(--text-4)", marginTop: "2px", textTransform: "capitalize" }}>{mostRecentActivity.academy_slug}</div>
-              </div>
-              <span style={{ color: "#3B82F6", fontSize: "13px", fontWeight: 700 }}>Resume →</span>
-            </Link>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "16px" }}>
+            <div style={{ fontWeight: 700, fontSize: "15px" }}>Continue where you left off</div>
+            <span data-testid="streak" title={STREAK_RULE} style={{ fontSize: "12px", fontWeight: 700, color: streak > 0 ? "#F59E0B" : "var(--text-4)", cursor: "help", whiteSpace: "nowrap" }}>
+              🔥 {streak}-day streak
+            </span>
+          </div>
+          {continueList.length > 0 ? (
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              {continueList.map(item => (
+                <Link key={item.href} href={item.href} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "12px 16px", borderRadius: "10px", background: "var(--bg-1)", border: "1px solid var(--border)", textDecoration: "none" }}>
+                  <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-1)" }}>{item.label}</span>
+                  <span style={{ color: "var(--accent)", fontSize: "13px", fontWeight: 700, whiteSpace: "nowrap" }}>Resume →</span>
+                </Link>
+              ))}
+            </div>
           ) : (
             <div style={{ textAlign: "center", padding: "24px 16px" }}>
               <p style={{ color: "var(--text-4)", fontSize: "13px", marginBottom: "14px" }}>You haven&apos;t started a lesson yet — pick any academy and jump in.</p>
@@ -229,7 +246,8 @@ export default async function DashboardPage() {
             {progressAcademies.map(a => {
               const summary = progressSummary.find(p => p.academySlug === a.slug);
               if (!summary) return null;
-              const pct = summary.touched > 0 ? Math.round((summary.completed / summary.touched) * 100) : 0;
+              const total = sectionTotals[a.slug] ?? 0;
+              const pct = percentComplete(summary.completed, total);
               return (
                 <Link key={a.slug} href={`/academies/${a.slug}`} style={{ textDecoration: "none", display: "block", padding: "14px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--bg-1)" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
@@ -239,17 +257,39 @@ export default async function DashboardPage() {
                   <div style={{ height: "6px", borderRadius: "3px", background: "var(--bg-2)", overflow: "hidden", marginBottom: "6px" }}>
                     <div style={{ height: "100%", width: `${pct}%`, background: a.color, borderRadius: "3px" }} />
                   </div>
-                  <div style={{ fontSize: "11px", color: "var(--text-4)" }}>{summary.completed}/{summary.touched} sections completed</div>
+                  <div style={{ fontSize: "11px", color: "var(--text-4)" }}>{pct === 0 && summary.completed > 0 ? "<1" : pct}% · {summary.completed} of {total} sections completed</div>
                 </Link>
               );
             })}
           </div>
         ) : (
-          <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No progress recorded yet — this fills in as you complete lessons.</p>
+          <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No progress recorded yet — tick &quot;Mark Complete&quot; at the top of any lesson and it shows up here, on every device you sign in on.</p>
         )}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginBottom: "20px" }}>
+      {/* Practice results (G0) */}
+      <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px", marginBottom: "20px" }}>
+        <div style={{ fontWeight: 700, fontSize: "15px", marginBottom: "14px" }}>Practice results</div>
+        {practiceResults.length > 0 ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+            {practiceResults.map(r => {
+              const href = resultHref(r.kind, r.item_id);
+              const title = resultTitle(r.kind, r.item_id);
+              return (
+                <div key={r.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid var(--border)", fontSize: "13px", flexWrap: "wrap" }}>
+                  {href ? <Link href={href} style={{ fontWeight: 600, color: "var(--text-1)", textDecoration: "none" }}>{title}</Link> : <span style={{ fontWeight: 600, color: "var(--text-1)" }}>{title}</span>}
+                  <span style={{ color: "var(--text-3)" }}>— {resultScoreText(r)}</span>
+                  <span style={{ marginLeft: "auto", color: "var(--text-4)", fontSize: "11px" }}>{timeAgo(r.created_at)}</span>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No practice results yet — finish an EMR chart, a Daily 5, an interview session or a practice set and your score is kept here.</p>
+        )}
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "20px", marginBottom: "20px" }}>
         {/* Recommended domains */}
         <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px" }}>
           <div style={{ fontWeight: 700, fontSize: "15px", marginBottom: "4px" }}>
@@ -290,12 +330,15 @@ export default async function DashboardPage() {
       {/* Recent activity */}
       <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px", marginBottom: "28px" }}>
         <div style={{ fontWeight: 700, fontSize: "15px", marginBottom: "14px" }}>Recent activity</div>
-        {recentActivity.length > 0 ? (
+        {feed.length > 0 ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-            {recentActivity.map(item => (
+            {feed.map(item => (
               <div key={item.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid var(--border)", fontSize: "13px" }}>
                 <span style={{ color: "var(--text-3)" }}>{ACTIVITY_LABELS[item.activity_type] || item.activity_type}</span>
-                {item.technology_slug && <span style={{ fontWeight: 600, color: "var(--text-1)", textTransform: "capitalize" }}>{item.technology_slug.replace(/-/g, " ")}</span>}
+                {item.technology_slug && <span style={{ fontWeight: 600, color: "var(--text-1)", textTransform: "capitalize" }}>{item.technology_slug.replace(/[-/]/g, " ")}</span>}
+                {!item.technology_slug && typeof item.metadata?.kind === "string" && typeof item.metadata?.itemId === "string" && (
+                  <span style={{ fontWeight: 600, color: "var(--text-1)" }}>{resultTitle(item.metadata.kind, item.metadata.itemId)}</span>
+                )}
                 <span style={{ marginLeft: "auto", color: "var(--text-4)", fontSize: "11px" }}>{timeAgo(item.created_at)}</span>
               </div>
             ))}

@@ -459,6 +459,27 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     medication-review scoring, the due-date maths, the packet builder, and
     proves the coding score takes no medication input.
 
+40. **`test:progress`** (G0, 2026-12-12) — proves every number in the
+    learner-progress feature by fixture: the sync merge is union-only (no
+    delete, no downgrade of a completed row, duplicates ignored, the
+    2,000-row cap), the API body validation (bad or unregistered slug →
+    400, score > total → 400, free text in `detail` → 400, a `userId` in
+    the body → 400, over 4 KB → 413, counted in bytes), the dashboard %
+    complete (rounded down, capped at 100) and the UTC streak (month end,
+    year end, leap day, gap day, "nothing yet today"). It also proves every
+    REAL EMR case id, practice-set slug, interview role × level and Daily
+    track passes the id rules in `lib/progress/itemIds.ts` — so adding a
+    case, set or role can't be silently rejected by the API.
+41. **`check:static-no-auth`** (G0, 2026-12-12) — protects the Workers
+    CPU fix. Starting from `app/page.tsx`, `app/layout.tsx` and every
+    file under a `PUBLIC_STATIC_PREFIXES` route in `proxy.ts`, it follows
+    local imports transitively and fails if any reachable file imports
+    `auth`/`currentUser` from `@clerk/nextjs/server` or
+    `headers`/`cookies` from `next/headers`, printing the import chain.
+    Runs in `predeploy` **and at the start of `pages:build`**, so a build
+    itself fails. A public page reaches the account only through Clerk's
+    client `useAuth()` and `POST /api/progress`.
+
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
 at 75% of the 64 MiB budget — see Section 1) are both diagnostic reports,
@@ -617,6 +638,82 @@ covered by the architecture overview above.
     page promises; (4) run `test:premium` and `check:overclaims`.
     Setting the flag to `false` alone changes the labels but does not
     lock anything — `test:premium` fails the build in that state.
+
+- **Learner progress that follows the user (G0, 2026-12-12).** Signed in,
+  lesson ticks and practice scores are saved to the account; signed out,
+  everything works exactly as before (localStorage only, no network call).
+  - **Database:** `supabase/sql/2026-12-g0-progress.sql` — run it ONCE in
+    the Supabase SQL editor (Dashboard → SQL Editor → New query → paste →
+    Run). Idempotent: re-running changes nothing. It creates
+    `practice_results` (new), makes sure `lesson_progress` and
+    `recent_activity` exist with the columns the code uses, enables RLS,
+    adds one "read own rows" policy on `practice_results` (no anon
+    policy, no write policy) and grants. It never drops anything. Check:
+    the commented query at the bottom returns 3 rows. **Until it is run,
+    the feature is inert, not broken:** writes return 500 and stay in
+    localStorage; the dashboard shows its empty states.
+  - **API (the only new dynamic routes):** `POST /api/progress` — one
+    write: `{ type: "section" | "result" | "activity", ... }`, validated
+    by `lib/progress/validate.ts` (slugs must be in the content registry,
+    numbers range-checked, 4 KB max), 401 when signed out, 415 unless
+    the body is `application/json` (blocks cross-site form posts), 60 writes/min
+    per user per isolate (in-memory — **not** the KV limiter: KV's free
+    plan allows 1,000 writes/day for the whole account and a per-tick KV
+    write would starve blog likes and /api/subscribe). `POST
+    /api/progress/sync` — the one-time merge after sign-in: union only,
+    never deletes or downgrades a row, 2,000 rows per call (the client
+    chunks), KV-rate-limited (20/hour per user), returns every completed
+    section. Both take the user id from the Clerk session
+    (`getAuthSafely()`), never from the body, and write with the service
+    role (`lib/progress/server.ts`). There is no GET route: the dashboard
+    is already dynamic and reads server-side with the user's own JWT.
+  - **Write paths** (all through `lib/progress/useSaveProgress.ts`, never
+    blocking the UI): Mark complete / un-complete
+    (`components/tech/ProgressTracker.tsx`) → section; EMR Submit to QA →
+    result `emr` with `detail` coding %, medication correct/total,
+    attempt, locked; Daily 5 finish → result `daily` (`clientRef` makes a
+    repeat a no-op); interview session results → result `interview`;
+    practice set with every question checked → result `practice-set`.
+    The section quiz already wrote `quiz_attempts` + a `quiz_attempted`
+    activity row, so it is unchanged. Question-bank scores are already in
+    `paper_attempts`, so they are **not** copied to `practice_results`;
+    the submit route only adds a `practice_completed` activity row. Every
+    server write also records `recent_activity`. A failed write
+    (network, 429, 5xx) is queued in `synfra_progress_pending` and retried
+    once on the next page load; the feature's own localStorage copy is
+    never touched.
+  - **Sync on sign-in:** `components/progress/ProgressSync.tsx` (root
+    layout, renders nothing). First load after sign-in in a browser (no
+    `synfra_progress_synced_<userId>` flag): sends the browser's lesson
+    ticks, EMR best scores, Daily 5 scores and interview best scores
+    (`lib/progress/local.ts`) to `/api/progress/sync`, then writes every
+    completed section back into localStorage, so a second device shows
+    the ticks. The resume builder, theme and blog likes are never read.
+  - **Dashboard** (`app/dashboard/page.tsx`): "Continue where you left
+    off" = the last 3 distinct places from `recent_activity`; a streak =
+    UTC days in a row with any activity (tooltip explains: today counts
+    once you do something, yesterday's streak stands until midnight UTC,
+    a whole empty day resets it); "Progress by domain" = completed
+    sections ÷ the academy's registered sections
+    (`getSectionTotalsByAcademy()` in `lib/content/index.ts`, mirrored in
+    the generator template), shown only for academies the user touched,
+    "<1%" when something is done but under 1%; "Practice results" = the
+    last 5 (e.g. "EMR case 3 — coding 80%, medications 100%"). The two
+    card rows now wrap on phones. No XP, levels or badges (that's G1).
+  - **Privacy page** says it in one line: "When you are signed in, your
+    learning progress and practice scores are saved to your account so
+    they follow you across devices." The browser-storage section was
+    corrected to say this data is never sent *when signed out*.
+  - **How to verify (after deploy + the SQL):** sign in → tick "Mark
+    Complete" on any lesson → open `/dashboard` in another browser (sign
+    in there too) → the academy appears under "Progress by domain" and the
+    lesson under "Continue"; open the lesson in that browser → the tick
+    shows (after the first page load there). Finish an EMR chart → it
+    appears under "Practice results". Signed out, tick a lesson → DevTools
+    Network shows no `/api/progress` call.
+  - **Rollback:** revert the merge commit and redeploy. The tables can
+    stay — nothing reads them once the code is gone, and nothing else
+    depends on them. Users' localStorage is unaffected either way.
 
 ---
 
@@ -912,6 +1009,13 @@ writeup.
   needed again.
 
 ### Open items
+
+- **Delete-account button (not built).** When it is built it must delete,
+  for that user id, every row in `lesson_progress`, `practice_results`,
+  `recent_activity`, `quiz_attempts` and `bookmarks` (plus the `users`
+  row; the foreign keys are `ON DELETE CASCADE`, but delete explicitly
+  rather than rely on that), and the Clerk user. Added by G0 (2026-12-12),
+  which started writing `practice_results` and `lesson_progress`.
 
 - **The Supabase legacy-key check** (Section 1) — confirm whether
   `SUPABASE_SERVICE_ROLE_KEY` is still a legacy `eyJ…` key and, if so,

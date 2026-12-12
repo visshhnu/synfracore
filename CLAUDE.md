@@ -194,7 +194,12 @@ client-side builder with no server-side auth check anywhere in its route.
 `/practice/[slug]` page is static (`generateStaticParams`, no
 Supabase/auth anywhere in the route) — its one client component
 (`components/practice/PracticeRunner.tsx`) only tracks in-memory
-check-answer/score state, no network call, no login.
+check-answer/score state and needs no login. (G0, 2026-12-12: for a user
+who IS signed in, finishing a set also fires one client-side
+`POST /api/progress` via Clerk's client `useAuth()` — the page itself still
+never calls `auth()`/`headers()`/`cookies()`, which
+`npm run check:static-no-auth` enforces for every route in
+`PUBLIC_STATIC_PREFIXES`.)
 
 ## Free Practice Questions (`/practice`)
 Static, no-login practice-question sets — a separate system from the

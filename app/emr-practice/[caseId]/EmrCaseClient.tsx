@@ -5,6 +5,7 @@ import type { EmrCase } from "@/lib/data/emr/types";
 import { scoreCase, type CodeRow, type ScoreResult } from "@/lib/emr-practice/scoring";
 import { scoreMedicationReview, type MedicationAnswer, type MedicationScore } from "@/lib/emr-practice/medicationScoring";
 import { loadCaseState, saveCaseState } from "@/lib/emr-practice/storage";
+import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 import { DEMO_DATE, dueBaseDate, dueDate, isOverdue } from "@/lib/emr-practice/demoDate";
 import { useCodeLookup } from "@/lib/emr-practice/useCodeLookup";
 import { normalizeIcdCode, leadingDigitCorrection, looksLikeMultipleCodes } from "@/lib/emr-practice/normalizeIcdCode";
@@ -82,6 +83,7 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
   // This chart's code families. A code outside them is looked up in the
   // full FY2027 list by the row itself (fix round B4).
   const codeLookup = useCodeLookup();
+  const saveProgress = useSaveProgress();
 
   useEffect(() => {
     const saved = loadCaseState<SavedState>(emrCase.id);
@@ -200,11 +202,17 @@ export default function EmrCaseClient({ emrCase }: { emrCase: EmrCase }) {
     const result = runCheck();
     // The medication review is scored and shown next to the coding result,
     // but it never feeds into result.score.
-    setMedResult(scoreMedicationReview(emrCase, medAnswers));
+    const med = scoreMedicationReview(emrCase, medAnswers);
+    setMedResult(med);
     const attempts = state.attempts + 1;
     const bestScore = Math.max(state.bestScore, result.score);
     const status = result.score >= 90 ? "Locked" : "Returned";
     persist({ ...state, status, attempts, bestScore, tookSec: elapsedRef.current });
+    // G0: signed in -> saved to the account. Sub-scores only, no free text.
+    saveProgress({
+      type: "result", kind: "emr", itemId: emrCase.id, score: result.score, total: 100,
+      detail: { coding: result.score, medCorrect: med.correct, medTotal: med.total, attempt: attempts, locked: status === "Locked" },
+    });
   }
 
   const medAnswers: MedicationAnswer[] = state.medAnswers ?? [];

@@ -60,6 +60,10 @@ function makeStubs(tmpDir, { disableOverrides }) {
     `,
     "utf8"
   );
+  // G0: client pages import the progress hook (-> @clerk/nextjs); metadata
+  // generation never calls it, so a no-op stub keeps Clerk out of the bundle.
+  const progressStubPath = join(tmpDir, "progressStub.ts");
+  writeFileSync(progressStubPath, `export function useSaveProgress() { return () => {}; }`, "utf8");
   const navStubPath = join(tmpDir, "navstub.tsx");
   writeFileSync(navStubPath, `export function redirect() {} export function notFound() {}`, "utf8");
 
@@ -70,7 +74,7 @@ function makeStubs(tmpDir, { disableOverrides }) {
   const seoOverridesStubPath = join(tmpDir, "seoOverridesStub.ts");
   writeFileSync(seoOverridesStubPath, `export function getSeoOverride() { return undefined; }`, "utf8");
 
-  return { stubPath, navStubPath, seoOverridesStubPath, disableOverrides };
+  return { stubPath, navStubPath, seoOverridesStubPath, progressStubPath, disableOverrides };
 }
 
 // Loads a page module's generateMetadata from the CURRENT working tree,
@@ -79,7 +83,7 @@ function makeStubs(tmpDir, { disableOverrides }) {
 // anything.
 async function loadGenerateMetadata(relPath, { disableOverrides = false } = {}) {
   const tmpDir = mkdtempSync(join(tmpdir(), "synfracore-seo-"));
-  const { stubPath, navStubPath, seoOverridesStubPath } = makeStubs(tmpDir, { disableOverrides });
+  const { stubPath, navStubPath, seoOverridesStubPath, progressStubPath } = makeStubs(tmpDir, { disableOverrides });
   try {
     const result = await build({
       entryPoints: [join(ROOT, relPath)],
@@ -103,6 +107,7 @@ async function loadGenerateMetadata(relPath, { disableOverrides = false } = {}) 
         "@/components/tech/QuickQuiz": stubPath,
         "@/components/quiz/SectionQuiz": stubPath,
         "@/components/seo/JsonLd": stubPath,
+        "@/lib/progress/useSaveProgress": progressStubPath,
         "lucide-react": rootRequire.resolve("lucide-react"),
         "react/jsx-runtime": rootRequire.resolve("react/jsx-runtime"),
         "react": rootRequire.resolve("react"),

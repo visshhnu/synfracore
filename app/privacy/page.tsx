@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 // NOT reviewed by a lawyer (the page says so, visibly). Do not remove that
 // note until a real legal review has happened.
 
-const LAST_UPDATED = "8 December 2026";
+const LAST_UPDATED = "12 December 2026";
 const CONTACT_EMAIL = "hello@synfracore.com";
 
 const h2: CSSProperties = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "20px", color: "var(--text-1)", margin: "0 0 12px" };
@@ -75,8 +75,10 @@ export default function PrivacyPage() {
           <li>lesson progress, bookmarks and recently opened pages</li>
           <li>quiz attempts and scores</li>
           <li>question-bank attempts: the paper, your answers, your score and the time taken</li>
+          <li>practice scores from Practice EMR, Daily 5, interview practice and practice sets: the item, your score and sub-scores (for example coding and medication scores). Not the codes, notes or answers you typed.</li>
           <li>when you were last active</li>
         </ul>
+        <p style={p}>When you are signed in, your learning progress and practice scores are saved to your account so they follow you across devices.</p>
         <p style={p}>We use this to show your progress and results. We do not sell it or use it for advertising.</p>
 
         {/* app/contact/page.tsx (mailto links only), app/api/subscribe/route.ts */}
@@ -114,9 +116,10 @@ export default function PrivacyPage() {
 
         {/* lib/daily/storage.ts, lib/emr-practice/storage.ts, components/resume-builder/ResumeBuilderClient.tsx,
             components/interview/PracticeClient.tsx, components/tech/ProgressTracker.tsx, components/ThemeProvider.tsx,
+            lib/progress/* (G0: signed-in copies of ticks and scores),
             components/blog/BlogReactions.tsx — and `npm run check:resume-offline` */}
-        <h3 style={h3}>Data that stays only in your browser</h3>
-        <p style={p}>Some features save data in your browser&rsquo;s own storage (called localStorage). This data is never sent to us. It stays on your device, and you can delete it by clearing your browser&rsquo;s site data.</p>
+        <h3 style={h3}>Data saved in your browser</h3>
+        <p style={p}>Some features save data in your browser&rsquo;s own storage (called localStorage). If you are not signed in, this data is never sent to us. It stays on your device, and you can delete it by clearing your browser&rsquo;s site data. If you are signed in, your lesson ticks and practice scores from this list are also saved to your account (see &ldquo;Learning data&rdquo; above); the resume builder, your theme and blog likes never are.</p>
         <ul style={ul}>
           <li>Daily 5: your streak, your daily scores and your chosen track</li>
           <li>Practice EMR: your progress on each case</li>
@@ -124,7 +127,7 @@ export default function PrivacyPage() {
           <li>Interview practice: your best scores</li>
           <li>&ldquo;Mark as complete&rdquo; ticks on lessons, your light or dark theme, and which blog posts you liked</li>
         </ul>
-        <p style={p}>Because this data lives only in your browser, we cannot recover it for you, and it does not move to another device.</p>
+        <p style={p}>When you are signed out, this data lives only in your browser: we cannot recover it for you, and it does not move to another device.</p>
       </Section>
 
       {/* app/layout.tsx — beacon renders only when NEXT_PUBLIC_CF_BEACON_TOKEN is set at build time. No GA code anywhere. */}
