@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, blankPage, duplicatePage, faceSheet, faxCover } from "../packetPages";
+import review from "./case-04-review";
 
 const case04: EmrCase = {
   id: "case-04",
@@ -25,6 +26,7 @@ Compression therapy ordered, along with wound care supplies and dressing changes
 Home situation: lives with spouse, one-story home, ambulates independently with a cane for longer distances.
 Ordered services: skilled nursing for wound assessment, dressing changes, and application of compression therapy. Patient and caregiver teaching on leg elevation and compression.
 Clinic diagnosis section lists: "chronic venous insufficiency of the right lower extremity with an open venous ulcer of the right calf, limited to skin breakdown."
+Allergies: NKDA.
 Referring physician: Dr. Elaine Moss, MD, fictional Oakhaven Wound Care Clinic.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -207,6 +209,7 @@ Plan: continue skilled nursing per plan of care, reassess wound measurements nex
       evidence: "reports mild aching in the right leg, worse with standing, improved with elevation",
     },
   ],
+  review,
 };
 
 export default case04;

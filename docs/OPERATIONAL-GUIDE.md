@@ -334,16 +334,39 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     `correctAction` ("no action" exactly when consistent; on OASIS,
     "fix code" only for M1021/M1023), and evidence quotes found on one
     line of the cited page. A clinician flag's `nextStep` must ask
-    "Please review" and must not be leading. 4–6 seeded findings per case.
-    Key rules: M1021 = the coding key's primary and never V/W/X/Y; M1023 =
-    the required secondaries; M1028 agrees with the codes (diabetes → 2,
-    PVD/PAD → 1, else 3); M1033 "10" is exclusive; M1311 never counts
-    Stage 1; O0110 oxygen/dialysis ⇔ Z99.81/Z99.2. SDOH codes are
-    billable, follow the mapping, are triggered only by 2/3/4, "alone" or
-    "Yes", their trigger line is on the excerpt, and are never primary. The
+    "Please review" and must not be leading. Per case: 6–10 OASIS items,
+    7–10 POC locators, 2–5 seeded findings in total. Every OASIS `source`
+    cites its item's first page in the OASIS-E2 Guidance Manual
+    (`V3_MANUAL_PAGES`, CMS, effective 2026-04-01 — printed page numbers
+    equal PDF page numbers; verified 2026-12-12 against the downloaded
+    PDF); every POC `source` that cites 42 CFR 484.60(a)(2) names the
+    locator's sub-item (`V3_CFR_SUBITEM`: 10 (x), 11/13 (i), 14 (iii), 15
+    (xi), 16 (ix), 17 (xvi), 18A (vii), 18B (viii), 19 (ii), 21 (iv), 22
+    (xiv)). Key rules: M1021 = the coding key's primary and never V/W/X/Y;
+    M1023 = the required secondaries; the printed M1021/M1023 rows and POC
+    Locators 11/13 must agree with the item's status (equal to the key ⇔
+    consistent); a V–Z code row has no symptom control rating ("—");
+    M1028 agrees with the codes, or with documentedDiagnoses on a query case
+    (diabetes → 2, PVD/PAD → 1, else 3); M1033 "10" is exclusive (a
+    flagged M1033 may leave its key to the clinician); M1311 never counts
+    Stage 1; O0110 uses the instrument's row ids (C1 oxygen ⇔ Z99.81, J1
+    dialysis ⇔ Z99.2, Z1 none, exclusive); K0520 is A/B/C/D or Z. SDOH
+    interview answers must be printed as OASIS-E2 responses ("2 –
+    Sometimes", "0 – Yes", "A – Patient lives alone"), with the number
+    matching the label; codes are billable, follow the mapping, are
+    triggered only by B1300/D0700 2/3/4, M1100 row A or **A1255 = 0 (Yes —
+    0 means Yes in A1255)**, their trigger line is on the excerpt, and are
+    never primary. Once all 10 cases have a review, the set must keep at
+    least one case with zero OASIS findings, one with zero POC findings,
+    and each SDOH pattern (Z60.2, Z59.82 from A1255 = 0, Z60.4 from
+    D0700 = 3, Z55.6 from B1300 = 4, A1255 = 7 declined → no code). The
     review keys are locked in the snapshot's `reviewCases` (same
     `--update-answer-key-snapshot` procedure). Mutation-tested on
-    2026-12-12: 10 planted defects, all caught.
+    2026-12-12: 10 planted defects, all caught; the fix round added 14 more
+    (A1255 0 = Yes, response format, scale label, manual page, CFR
+    sub-item, O0110 row id, rating on a Z code, printed M1021 and Locator
+    11 vs status, the set-wide coverage, M1028 on the query case, K0520
+    letter, too few locators), all caught.
     **EMR v2.1 (2026-12-09) added three rules:**
     - *Answer-key lock.* Every case's answer key (primary, secondary,
       acceptAlso, queryNeeded) must equal
@@ -505,7 +528,8 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     perfect answers (100%), flag-everything (earns only the real clinician
     flags), all-consistent, miss-everything, partial (right status, wrong
     action = no point) and SDOH over-coding (−1 per wrong code, floor 0,
-    each wrong code explained). Also proves the packet gating: no review
+    each wrong code explained) — 284 checks across all 10 cases. Also
+    proves the packet gating: no review
     page before Submit to QA, review pages last, earlier page numbers
     unchanged. Runs in `predeploy` after `test:emr-input`.
 
@@ -593,8 +617,11 @@ covered by the architecture overview above.
   - **EMR v3 (2026-12-12): OASIS review, Plan of Care review, SDOH.**
     Three tabs after Coding and Medications, shown only on a case with
     `review` (`lib/data/emr/cases/case-NN-review.ts`; types under
-    "EMR v3" in `lib/data/emr/types.ts`). **Only case-01 has one so far**
-    — the other nine wait for tech-lead review of case-01.
+    "EMR v3" in `lib/data/emr/types.ts`; the fixed draft lines come from
+    `lib/data/emr/reviewPages.ts`). All 10 cases have one (case-01
+    approved with fixes 2026-12-12; cases 02–10 written the same day and
+    awaiting full tech-lead review). Every review stays
+    `reviewedBy: "pending"` until a working coder signs off.
     - The tabs and two agency drafts (OASIS-E2 excerpt, CMS-485-style Plan
       of Care) unlock after the first Submit to QA. The drafts show
       diagnosis codes, so `buildPacket(c, { includeReview })` adds them
@@ -608,8 +635,12 @@ covered by the architecture overview above.
       (Ctrl+K fills the SDOH row last clicked). +1 per right code, −1 per
       wrong code, floor 0. Mapping (labelled "common agency mapping —
       follow your agency's policy", behind a collapsed hint): B1300 2/3/4 →
-      Z55.6, D0700 2/3/4 → Z60.4, M1100 lives alone → Z60.2, A1255 lack of
-      transportation → Z59.82.
+      Z55.6, D0700 2/3/4 → Z60.4, M1100 row A (lives alone) → Z60.2,
+      A1255 = 0 (Yes) → Z59.82. A1255 is the reverse of B1300/D0700: 0 =
+      Yes, 1 = No (OASIS-E2 change table p. 1; manual pp. 50–51). Any 7
+      (declines) or 8 (unable) is never coded or filled in from other
+      sources. The hint also says Z60.4's official title is "Social
+      exclusion and rejection" and that some agencies don't code it.
     - Feedback per item: ✅/❌, your answer vs the key, Why, "Show me"
       (opens the packet page and highlights the evidence line —
       `PacketViewer.goToQuote`), Source, and what a senior coder does
@@ -629,7 +660,8 @@ covered by the architecture overview above.
       the action, a 1–3 sentence `whyPlain` that names the page, an
       `evidence` quote copied exactly from one line of each page it
       cites, `source`, and a non-leading `nextStep` ("Please review
-      …"). Keep 4–6 findings per case. Then run `npm run
+      …"). Keep 2–5 findings per case, and cite the manual page
+      (`V3_MANUAL_PAGES`) or the CFR sub-item. Then run `npm run
       validate:emr-cases` (it will fail on the review-key lock), re-run it
       with `--update-answer-key-snapshot`, say so in the report, and run
       `npm run test:emr-v3`.

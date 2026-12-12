@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, blankPage, duplicatePage, faceSheet, faxCover } from "../packetPages";
+import review from "./case-02-review";
 
 const case02: EmrCase = {
   id: "case-02",
@@ -25,6 +26,7 @@ Home situation: lives alone, daughter visits twice weekly, independent with most
 Clinic note states patient has been self-adjusting insulin doses based on how he "feels," rather than following the prescribed sliding scale.
 Ordered services: skilled nursing for diabetes self-management education, insulin administration technique review, and glucose monitoring teaching. Dietitian referral for renal-appropriate diabetic diet.
 Clinic diagnosis section lists: "type 2 diabetes mellitus with diabetic chronic kidney disease, stage 3, on insulin."
+Allergies: NKDA.
 Referring physician: Dr. Priya Anand, MD, fictional Lakeside Family Medicine Clinic.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -242,6 +244,7 @@ Plan: continue skilled nursing per plan of care, reinforce insulin technique nex
       absentTerms: ["acidosis", "acid-base"],
     },
   ],
+  review,
 };
 
 export default case02;

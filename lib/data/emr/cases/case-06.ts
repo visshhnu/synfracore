@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, blankPage, duplicatePage, faceSheet, faxCover } from "../packetPages";
+import review from "./case-06-review";
 
 const case06: EmrCase = {
   id: "case-06",
@@ -24,6 +25,7 @@ Residual deficits documented at discharge from rehab: right-sided hemiplegia (ri
 Home situation: lives with spouse, one-story home with a ramp already installed, uses a wheelchair for longer distances and a quad cane for short distances with assistance.
 Ordered services: skilled nursing for medication management and skin assessment given reduced mobility. Physical therapy for gait and strengthening. Occupational therapy for ADL retraining. Speech therapy for expressive aphasia.
 Rehab discharge summary diagnosis section lists: "cerebral infarction, now with residual right hemiplegia (dominant side) and expressive aphasia."
+Allergies: NKDA.
 Referring physician: Dr. Felicity Adeyemi, MD, fictional Northside Rehabilitation Hospital.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -220,6 +222,7 @@ Plan: continue skilled nursing per plan of care, coordinate closely with PT, OT,
       evidence: "reviewed blood pressure medications, including the importance of taking lisinopril consistently every day",
     },
   ],
+  review,
 };
 
 export default case06;

@@ -23,6 +23,7 @@ Reason for referral: skilled nursing for disease management following a hospital
 PMH: hypertension, diagnosed 15 years ago. Hypertensive heart disease with heart failure, diagnosed 3 years ago.
 Chronic kidney disease, stage 3, followed by nephrology for 2 years. No dialysis.
 Home situation: lives with spouse, two-story home, bedroom on main floor. Uses a cane for longer distances.
+Allergies: NKDA.
 Admitting complaint: increased shortness of breath and leg swelling over 5 days. Weight up 4 lbs in 3 days before admission.
 Hospital course: treated with IV diuretics, weaned to oral furosemide.
 Discharge weight: baseline, 2 lbs above dry weight.

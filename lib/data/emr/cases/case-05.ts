@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, duplicatePage, faceSheet, faxCover, unreadablePage } from "../packetPages";
+import review from "./case-05-review";
 
 const case05: EmrCase = {
   id: "case-05",
@@ -26,6 +27,7 @@ Discharge condition: improved, ambulating short distances with mild DOE, oxygen 
 Home situation: lives alone, one-story apartment, daughter visits several times weekly, uses a rolling walker with oxygen tank attachment.
 Ordered services: skilled nursing for respiratory assessment, medication teaching including the steroid taper and inhaler technique, and oxygen safety teaching. Physical therapy for endurance and energy conservation techniques.
 Discharge diagnosis section of the hospital paperwork lists: "chronic obstructive pulmonary disease with acute exacerbation, on home oxygen."
+Allergies: NKDA.
 Referring physician: Dr. Marcus Webb, MD, fictional Cedarbrook Community Hospital pulmonology service.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -243,6 +245,7 @@ Plan: continue skilled nursing per plan of care, reassess steroid taper completi
       evidence: "uses home oxygen 2 L/min continuously for the past year",
     },
   ],
+  review,
 };
 
 export default case05;

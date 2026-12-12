@@ -1,10 +1,14 @@
 // EMR v3 — case-01's OASIS review, Plan of Care review and SDOH key.
-// Fictional patient. Original wording: OASIS item labels are paraphrased,
-// not copied from the CMS manual or any vendor screen.
+// Fictional patient. Response labels follow the CMS OASIS-E2 Guidance Manual
+// (effective 2026-04-01; a US government work); everything else is original,
+// and nothing is copied from any vendor screen.
 //
 // Seeded findings (5): M1033, GG0130E (OASIS, flag to clinician);
 // Locator 13 (fix code); Locators 16 and 22 (flag to clinician).
 // Every other item is consistent on purpose.
+// Sources: OASIS-E2 Guidance Manual (CMS, effective 2026-04-01; printed page
+// numbers equal PDF page numbers), OASIS-E2 change table (A1255), and
+// 42 CFR 484.60(a)(2) sub-items as read 2026-12-12.
 import type { CaseReview } from "../types";
 
 const OASIS_1 = "OASIS-E2 Excerpt (1 of 2)";
@@ -51,16 +55,17 @@ const review: CaseReview = {
         "## GG0130 Self-care — SOC performance",
         "Item | Code",
         "GG0130E Shower/bathe self | 06",
-        "## K0520 Nutritional approaches — on admission",
-        "K0520 Nutritional approaches | Checked: D – Therapeutic diet",
-        "## O0110 Special treatments, procedures and programs — on admission",
-        "O0110 Special treatments | Checked: Z – None of the above",
+        "## K0520 Nutritional approaches",
+        "K0520 Nutritional approaches, column 1 On admission | Checked: D – Therapeutic diet",
+        "## O0110 Special treatments, procedures and programs",
+        "O0110 Special treatments, column a On admission | Checked: Z1 – None of the above",
         "## Patient interview items",
         "B1300 Health literacy | Response: 2 – Sometimes",
         "Clinician comment (B1300): patient says she sometimes asks her husband to explain the written instructions from the pharmacy.",
         "D0700 Social isolation | Response: 1 – Rarely",
-        "M1100 Patient living situation | Lives with other person(s) in the home (spouse)",
-        "A1255 Transportation | Response: No — spouse drives her to appointments",
+        "M1100 Patient living situation | B – Patient lives with other person(s) in the home; 06 – Around the clock (spouse)",
+        "A1255 Transportation | Response: 1 – No",
+        "Clinician comment (A1255): her spouse drives her to every appointment.",
       ],
     },
     {
@@ -79,7 +84,7 @@ const review: CaseReview = {
         "14. DME and supplies: single-point cane.",
         "15. Safety measures: fall precautions; non-skid footwear; grab-bar assessment in the bathroom.",
         "16. Nutritional requirements: regular diet.",
-        "17. Allergies: no known drug allergies.",
+        "17. Allergies: NKDA.",
         "18A. Functional limitations: 6 Endurance; 7 Ambulation.",
         "18B. Activities permitted: up as tolerated; cane for longer distances.",
         "19. Mental status: oriented.",
@@ -99,8 +104,8 @@ const review: CaseReview = {
       shownAnswer: "I13.0, rating 2",
       status: "consistent",
       correctAction: "no action",
-      whyPlain: "Row a of the OASIS excerpt (page 1) lists I13.0, the same principal code as the final coding. The discharge summary's discharge diagnosis line supports it, and a V, W, X or Y code never goes in M1021.",
-      source: "OASIS-E2 Guidance Manual, M1021; ICD-10-CM Official Guidelines I.C.9.a.3",
+      whyPlain: "Row a of the OASIS excerpt (page 1) lists I13.0, the same principal code as the final coding. The discharge summary's discharge diagnosis line supports it, and a V, W, X or Y code never goes in M1021. The symptom control rating is the clinician's judgment; the coder flags it only when the chart clearly contradicts it.",
+      source: "OASIS-E2 Guidance Manual, M1021, pp. 175–178; ICD-10-CM Official Guidelines I.C.9.a.3",
       evidence: [
         { page: OASIS_1, quote: "M1021 a | Hypertensive heart and chronic kidney disease with heart failure, stage 3 | I13.0 | 2" },
         { page: "Hospital Discharge Summary", quote: "Discharge diagnosis: hypertensive heart and chronic kidney disease, with heart failure and chronic kidney disease stage 3." },
@@ -115,7 +120,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "Rows b and c (OASIS excerpt, page 1) carry I50.32 and N18.30, the two codes I13.0 needs for the heart-failure type and the CKD stage. They match the final coding. SDOH codes are added in Step 5, not judged here.",
-      source: "OASIS-E2 Guidance Manual, M1023; ICD-10-CM Official Guidelines I.C.9.a.3",
+      source: "OASIS-E2 Guidance Manual, M1023, pp. 175–178; ICD-10-CM Official Guidelines I.C.9.a.3",
       evidence: [
         { page: OASIS_1, quote: "M1023 b | Chronic diastolic heart failure | I50.32 | 2" },
         { page: OASIS_1, quote: "M1023 c | Chronic kidney disease, stage 3 | N18.30 | 1" },
@@ -130,7 +135,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "M1028 must agree with the coded diagnoses. No page of this packet documents peripheral vascular disease or diabetes, and none of the final codes is from those groups, so 3 is right.",
-      source: "OASIS-E2 Guidance Manual, M1028",
+      source: "OASIS-E2 Guidance Manual, M1028, pp. 178–180",
       evidence: [
         { page: OASIS_1, quote: "M1028 Active diagnoses | Checked: 3 – None of the above" },
       ],
@@ -143,8 +148,8 @@ const review: CaseReview = {
       shownAnswer: "10 – None of the above",
       status: "inconsistent",
       correctAction: "flag to clinician",
-      whyPlain: "The Medication Profile lists five medicines, which fits response 7, and the face-to-face note documents medication non-adherence, which fits response 6. So 10 (None) conflicts with the chart. Two of responses 1–7 add no PDGM points, but the answer must still match the record.",
-      source: "OASIS-E2 Guidance Manual, M1033",
+      whyPlain: "The Medication Profile lists five medicines, which fits response 7, and the face-to-face note documents medication non-adherence, which fits response 6. So 10 (None) conflicts with the chart. Only 2 of responses 1–7 apply, below the 4 needed for PDGM functional points, but the answer must still match the record.",
+      source: "OASIS-E2 Guidance Manual, M1033, pp. 181–183",
       evidence: [
         { page: OASIS_1, quote: "M1033 Risk for hospitalization | Checked: 10 – None of the above" },
         { page: "Face-to-Face Encounter", quote: "related to dietary sodium intake and medication non-adherence during a family visit" },
@@ -160,7 +165,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "The SOC visit note says the skin is intact with no pressure areas, so every row is 0. Stage 1 and healed areas are never counted in M1311.",
-      source: "OASIS-E2 Guidance Manual, M1311",
+      source: "OASIS-E2 Guidance Manual, M1311, pp. 207–210",
       evidence: [
         { page: "SOC Visit Note", quote: "Skin: intact, no pressure areas, no breakdown." },
         { page: OASIS_2, quote: "A1 Stage 2 | 0" },
@@ -175,7 +180,7 @@ const review: CaseReview = {
       status: "inconsistent",
       correctAction: "flag to clinician",
       whyPlain: "06 means she bathes with no help at all. The SOC History & Physical says she needs minimal assist with bathing due to fatigue. The clinician must choose the code for her usual performance; the coder only points out the conflict.",
-      source: "OASIS-E2 Guidance Manual, GG0130",
+      source: "OASIS-E2 Guidance Manual, GG0130E, p. 151; coding scale pp. 146–147",
       evidence: [
         { page: OASIS_2, quote: "GG0130E Shower/bathe self | 06" },
         { page: "History & Physical", quote: "needs minimal assist with bathing due to fatigue" },
@@ -188,10 +193,10 @@ const review: CaseReview = {
       shownAnswer: "D – Therapeutic diet",
       status: "consistent",
       correctAction: "no action",
-      whyPlain: "The physician orders a 2 gram sodium diet with a fluid limit, which is a therapeutic diet. K0520 D matches the orders.",
-      source: "OASIS-E2 Guidance Manual, K0520",
+      whyPlain: "The physician orders a 2 gram sodium diet with a fluid limit, which is a therapeutic diet; the manual counts a prescribed fluid restriction as one too. K0520 D matches the orders.",
+      source: "OASIS-E2 Guidance Manual, K0520, pp. 198–201",
       evidence: [
-        { page: OASIS_2, quote: "K0520 Nutritional approaches | Checked: D – Therapeutic diet" },
+        { page: OASIS_2, quote: "K0520 Nutritional approaches, column 1 On admission | Checked: D – Therapeutic diet" },
         { page: "Physician Orders", quote: "Diet: low-sodium diet, 2 gram sodium restriction, fluid restriction 1.5 liters per day." },
       ],
       nextStep: "No action. Move on to the next item.",
@@ -200,17 +205,17 @@ const review: CaseReview = {
     {
       itemId: "O0110",
       label: "Special treatments, procedures and programs on admission",
-      shownAnswer: "Z – None of the above",
+      shownAnswer: "Z1 – None of the above",
       status: "consistent",
       correctAction: "no action",
-      whyPlain: "The H&P records oxygen saturation on room air, and the IV furosemide stopped in the hospital before discharge. No page shows oxygen, dialysis or IV therapy at home, so Z is right.",
-      source: "OASIS-E2 Guidance Manual, O0110",
+      whyPlain: "The H&P records oxygen saturation on room air, and the IV furosemide stopped in the hospital before discharge. No page shows oxygen, dialysis or IV therapy at home, so Z1 is right.",
+      source: "OASIS-E2 Guidance Manual, O0110, pp. 243–246",
       evidence: [
         { page: "History & Physical", quote: "O2 sat 96% room air" },
         { page: "Hospital Discharge Summary", quote: "Treated with IV furosemide, transitioned to oral furosemide 40 mg daily prior to discharge" },
       ],
       nextStep: "No action. Move on to the next item.",
-      keyResponses: ["Z"],
+      keyResponses: ["Z1"],
     },
   ],
 
@@ -222,7 +227,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "Locator 10 lists the same five medicines and doses as the Medication Profile. The plan of care must include all medications.",
-      source: "42 CFR 484.60(a)(2)",
+      source: "42 CFR 484.60(a)(2)(x)",
       evidence: [
         { page: POC, quote: "10. Medications: Furosemide 40 mg by mouth once daily" },
         { page: "Medication Profile", quote: "Furosemide 40 mg by mouth once daily" },
@@ -236,7 +241,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "Locator 11 shows I13.0, the same principal code as the final coding and M1021.",
-      source: "42 CFR 484.60(a)(2); ICD-10-CM Official Guidelines I.C.9.a.3",
+      source: "42 CFR 484.60(a)(2)(i); ICD-10-CM Official Guidelines I.C.9.a.3",
       evidence: [
         { page: POC, quote: "11. Principal diagnosis: I13.0" },
       ],
@@ -249,7 +254,7 @@ const review: CaseReview = {
       status: "inconsistent",
       correctAction: "fix code",
       whyPlain: "Locator 13 adds I10, but I13.0 already includes the hypertension, so I10 is never coded with it. M1023 on the OASIS excerpt and the final coding have only I50.32 and N18.30.",
-      source: "ICD-10-CM Official Guidelines I.C.9.a.3; 42 CFR 484.60(a)(2)",
+      source: "ICD-10-CM Official Guidelines I.C.9.a.3; 42 CFR 484.60(a)(2)(i)",
       evidence: [
         { page: POC, quote: "13. Other pertinent diagnoses: I10 Essential (primary) hypertension" },
         { page: OASIS_1, quote: "M1023 b | Chronic diastolic heart failure | I50.32 | 2" },
@@ -263,7 +268,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "The referral says she uses a cane for longer distances, and no other equipment is documented. Locator 14 matches.",
-      source: "42 CFR 484.60(a)(2)",
+      source: "42 CFR 484.60(a)(2)(iii)",
       evidence: [
         { page: "Referral / Intake", quote: "Uses a cane for longer distances." },
         { page: POC, quote: "14. DME and supplies: single-point cane." },
@@ -277,7 +282,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "Locator 15 lists the same safety measures as the physician orders. Nothing else in the chart calls for more.",
-      source: "42 CFR 484.60(a)(2)",
+      source: "42 CFR 484.60(a)(2)(xi)",
       evidence: [
         { page: "Physician Orders", quote: "Safety: fall precautions, non-skid footwear, grab bars assessment." },
         { page: POC, quote: "15. Safety measures: fall precautions; non-skid footwear; grab-bar assessment in the bathroom." },
@@ -291,12 +296,26 @@ const review: CaseReview = {
       status: "inconsistent",
       correctAction: "flag to clinician",
       whyPlain: "Locator 16 says regular diet, but the physician orders a 2 gram sodium diet and a 1.5 liter fluid limit. K0520 on the OASIS excerpt also marks a therapeutic diet.",
-      source: "42 CFR 484.60(a)(2)",
+      source: "42 CFR 484.60(a)(2)(ix)",
       evidence: [
         { page: POC, quote: "16. Nutritional requirements: regular diet." },
         { page: "Physician Orders", quote: "Diet: low-sodium diet, 2 gram sodium restriction, fluid restriction 1.5 liters per day." },
       ],
       nextStep: "Send the clinician: \"Locator 16 says regular diet. The physician orders say low-sodium diet, 2 gram sodium restriction, fluid restriction 1.5 liters per day. Please review Locator 16 against the orders.\"",
+    },
+    {
+      itemId: "17",
+      label: "Allergies",
+      shownAnswer: "NKDA",
+      status: "consistent",
+      correctAction: "no action",
+      whyPlain: "The referral records no known drug allergies (NKDA), and no other page lists an allergy. Locator 17 matches.",
+      source: "42 CFR 484.60(a)(2)(xvi); CMS-485 locator 17",
+      evidence: [
+        { page: "Referral / Intake", quote: "Allergies: NKDA." },
+        { page: POC, quote: "17. Allergies: NKDA." },
+      ],
+      nextStep: "No action. Move on to the next item.",
     },
     {
       itemId: "18A",
@@ -305,7 +324,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "The physician orders give PT for endurance and fall-risk reduction after deconditioning, and she walks with a cane. Endurance and ambulation fit.",
-      source: "42 CFR 484.60(a)(2)",
+      source: "42 CFR 484.60(a)(2)(vii)",
       evidence: [
         { page: "Physician Orders", quote: "Focus of care: endurance training, fall-risk reduction, home safety assessment" },
         { page: POC, quote: "18A. Functional limitations: 6 Endurance; 7 Ambulation." },
@@ -319,7 +338,7 @@ const review: CaseReview = {
       status: "consistent",
       correctAction: "no action",
       whyPlain: "Locator 21 matches the physician orders: nursing twice a week for 4 weeks, PT 1-2 times a week for 3 weeks, and the same call parameters.",
-      source: "42 CFR 484.60(a)(2)",
+      source: "42 CFR 484.60(a)(2)(iv)",
       evidence: [
         { page: "Physician Orders", quote: "Skilled nursing: twice weekly for 4 weeks, then reassess." },
         { page: POC, quote: "21. Orders: SN 2 visits a week for 4 weeks" },
@@ -333,7 +352,7 @@ const review: CaseReview = {
       status: "inconsistent",
       correctAction: "flag to clinician",
       whyPlain: "\"Patient will improve\" has no measure and no time frame, so nobody can tell when it is met. The physician orders already state measurable goals, such as verbalizing the weight parameters within 2 weeks.",
-      source: "42 CFR 484.60(a)(2)",
+      source: "42 CFR 484.60(a)(2)(xiv)",
       evidence: [
         { page: POC, quote: "22. Goals, rehab potential, discharge plans: Patient will improve." },
         { page: "Physician Orders", quote: "Goals: patient and caregiver verbalize understanding of weight-monitoring parameters and medication purpose/side effects within 2 weeks." },
@@ -348,7 +367,7 @@ const review: CaseReview = {
       fromItem: "B1300",
       response: "2 – Sometimes",
       why: "B1300 is 2 (Sometimes), and the clinician's comment says she asks her husband to explain written instructions. Common agency mapping: B1300 answers 2, 3 or 4 → Z55.6. Follow your agency's policy.",
-      source: "ICD-10-CM Official Guidelines I.B.14; OASIS-E2 Guidance Manual, B1300",
+      source: "ICD-10-CM Official Guidelines I.B.14; OASIS-E2 Guidance Manual, B1300, pp. 70–71",
     },
   ],
   sdohNotCoded: [
@@ -356,19 +375,19 @@ const review: CaseReview = {
       fromItem: "D0700",
       response: "1 – Rarely",
       wouldBeCode: "Z60.4",
-      reason: "D0700 is 1 (Rarely). In the common agency mapping only answers 2, 3 or 4 lead to Z60.4, so no code is added.",
+      reason: "D0700 is 1 (Rarely). In the common agency mapping only answers 2, 3 or 4 lead to Z60.4, so no code is added. Z60.4's official title is 'Social exclusion and rejection'. This is a common agency mapping for loneliness/isolation; some agencies don't code it. Follow your agency's policy.",
     },
     {
       fromItem: "M1100",
-      response: "Lives with other person(s) in the home (spouse)",
+      response: "B – Patient lives with other person(s) in the home",
       wouldBeCode: "Z60.2",
       reason: "M1100 shows she lives with her spouse. Z60.2 is for a patient who lives alone, so it does not apply.",
     },
     {
       fromItem: "A1255",
-      response: "No — spouse drives her to appointments",
+      response: "1 – No",
       wouldBeCode: "Z59.82",
-      reason: "A1255 is No: her spouse drives her. Without a lack of transportation there is nothing to code.",
+      reason: "A1255 is 1 (No): her spouse drives her. Only answer 0 (Yes) leads to Z59.82. Careful: in A1255, 0 means Yes and 1 means No.",
     },
   ],
 

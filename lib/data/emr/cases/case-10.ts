@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, blankPage, duplicatePage, faceSheet, faxCover } from "../packetPages";
+import review from "./case-10-review";
 
 const case10: EmrCase = {
   id: "case-10",
@@ -25,6 +26,7 @@ Past medical history also notes gastro-esophageal reflux disease, longstanding, 
 Home situation: lives alone, one-story home, uses a cane, son visits daily.
 Ordered services: skilled nursing for wound assessment and dressing changes. Physical therapy for mobility to reduce pressure-ulcer risk going forward.
 Clinic diagnosis section lists: "pressure ulcer of the right buttock, stage 2. PMH notable for GERD, stable, no intervention needed at this time."
+Allergies: NKDA.
 Referring physician: Dr. Natasha Bell, MD, fictional Birchwood Family Practice.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -201,6 +203,7 @@ Plan: continue skilled nursing per plan of care, continue coordination with PT o
       absentTerms: ["deficiency", "malnutrition"],
     },
   ],
+  review,
 };
 
 export default case10;

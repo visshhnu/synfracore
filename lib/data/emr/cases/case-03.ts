@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, duplicatePage, faceSheet, faxCover, unreadablePage } from "../packetPages";
+import review from "./case-03-review";
 
 const case03: EmrCase = {
   id: "case-03",
@@ -25,6 +26,7 @@ Orthopedic surgeon has now cleared patient to progress weight-bearing as tolerat
 Home situation: lives alone, one-story home, uses a front-wheeled walker, daughter checks in daily by phone and visits twice weekly.
 Ordered services: skilled nursing for medication management and fall-risk reassessment. Physical therapy for gait training, strengthening, and progression of weight-bearing status per orthopedic clearance.
 Clinic note states: "fracture healing routinely, no delayed union, no nonunion, no malunion. Continue aftercare."
+Allergies: NKDA.
 Referring physician: Dr. Samuel Okonjo, MD, fictional Maple Grove Orthopedic Surgery Center.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -210,6 +212,7 @@ Plan: continue skilled nursing per plan of care, coordinate with physical therap
       absentTerms: ["osteoporosis", "osteopenia", "bone density"],
     },
   ],
+  review,
 };
 
 export default case03;

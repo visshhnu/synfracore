@@ -320,6 +320,27 @@ function checkV21(c) {
 const V3_SDOH_MAP = { B1300: "Z55.6", D0700: "Z60.4", M1100: "Z60.2", A1255: "Z59.82" };
 const V3_OASIS_ITEMS = /^(M1021|M1023|M1028|M1033|M1311|GG0130[A-H]|GG0170[A-S]\d?|K0520|O0110|B1300|D0700|M1100|A1255)$/;
 const V3_POC_LOCATORS = /^(1[0-7]|18A|18B|19|2[0-2])$/;
+// Pages in the OASIS-E2 Guidance Manual (CMS, effective 2026-04-01; printed
+// page numbers equal PDF page numbers). Every OASIS source must cite the
+// first page of its item. Verified 2026-12-12 against the downloaded PDF.
+const V3_MANUAL_PAGES = {
+  M1021: 175, M1023: 175, M1028: 178, M1033: 181, M1311: 207, K0520: 198, O0110: 243,
+  GG0130E: 151, GG0170D: 158, GG0170J: 163, B1300: 70, D0700: 113, M1100: 117, A1255: 50,
+};
+// 42 CFR 484.60(a)(2) sub-item for each CMS-485 locator (eCFR text, read
+// 2026-12-12). Locator 17 (allergies) has no sub-item of its own: (xvi).
+const V3_CFR_SUBITEM = {
+  "10": "(x)", "11": "(i)", "12": "(i)", "13": "(i)", "14": "(iii)", "15": "(xi)", "16": "(ix)", "17": "(xvi)",
+  "18A": "(vii)", "18B": "(viii)", "19": "(ii)", "20": "(v)", "21": "(iv)", "22": "(xiv)",
+};
+// SDOH interview answers exactly as the excerpt prints them ("2 – Sometimes").
+const V3_SDOH_RESPONSE = {
+  B1300: /^([0-4]) – (Never|Rarely|Sometimes|Often|Always)$|^7 – Patient declines to respond$|^8 – Patient unable to respond$/,
+  D0700: /^([0-4]) – (Never|Rarely|Sometimes|Often|Always)$|^7 – Patient declines to respond$|^8 – Patient unable to respond$/,
+  A1255: /^(0 – Yes|1 – No|7 – Patient declines to respond|8 – Patient unable to respond)$/,
+  M1100: /^[ABC] – Patient (lives alone|lives with other person\(s\) in the home|lives in congregate situation)$/,
+};
+const SCALE = ["Never", "Rarely", "Sometimes", "Often", "Always"];
 // Words that would give a review answer away if they were printed on the
 // OASIS excerpt or the Plan of Care draft.
 const V3_GIVEAWAY = /\b(inconsistent|consistent|flag(ged|s)?|errors?|incorrect|wrong|should|missing|measurable|quer(y|ies)|sdoh|fix(ed)?|z5[5-9]|z6[0-5])\b/i;
@@ -329,6 +350,7 @@ const V3_LEADING = /\b(should be|change it to|isn't it|don't you think|wouldn't 
 const SDOH_CATEGORY = /^Z(5[5-9]|6[0-5])/;
 const v3Missing = [];
 const v3ReviewKeys = {};
+const v3Coverage = {};
 
 function sentenceCount(text) {
   return text.trim().split(/(?<=[.!?]["”]?)\s+/).filter((s) => s.trim()).length;
@@ -405,10 +427,16 @@ function checkV3(c) {
       if (n < 1 || n > 3) failures.push(`${where}: whyPlain has ${n} sentences (1-3)`);
       checkWhySentences(`${where} whyPlain`, it.whyPlain ?? "");
       const src = it.source ?? "";
-      if (kind === "oasisReview" && !src.includes(`OASIS-E2 Guidance Manual, ${it.itemId.slice(0, it.itemId.startsWith("GG") ? 6 : 5)}`)) {
-        failures.push(`${where}: source must cite "OASIS-E2 Guidance Manual, ${it.itemId.slice(0, it.itemId.startsWith("GG") ? 6 : 5)}"`);
+      if (kind === "oasisReview") {
+        const pg = V3_MANUAL_PAGES[it.itemId];
+        if (!pg) failures.push(`${where}: no verified manual page for this item — add it to V3_MANUAL_PAGES after checking the manual`);
+        else if (!new RegExp(`OASIS-E2 Guidance Manual, ${it.itemId}, pp?\\. ${pg}\\b`).test(src)) failures.push(`${where}: source must cite "OASIS-E2 Guidance Manual, ${it.itemId}, p. ${pg}…"`);
       }
-      if (kind === "pocReview" && !/42 CFR 484\.60|Official Guidelines/.test(src)) failures.push(`${where}: source must cite 42 CFR 484.60 or an Official Guideline`);
+      if (kind === "pocReview") {
+        const cfr = src.match(/42 CFR 484\.60\(a\)\(2\)(\([ivx]+\))?/);
+        if (!cfr && !/Official Guidelines/.test(src)) failures.push(`${where}: source must cite 42 CFR 484.60 or an Official Guideline`);
+        if (cfr && cfr[1] !== V3_CFR_SUBITEM[it.itemId]) failures.push(`${where}: cite 42 CFR 484.60(a)(2)${V3_CFR_SUBITEM[it.itemId]} for locator ${it.itemId}`);
+      }
       if (!Array.isArray(it.evidence) || it.evidence.length === 0) failures.push(`${where}: needs at least one evidence quote`);
       for (const ev of it.evidence ?? []) {
         const page = pages.find((p) => p.pageTitle === ev.page);
@@ -426,17 +454,61 @@ function checkV3(c) {
   };
   checkItems(r.oasisReview, "oasisReview");
   checkItems(r.pocReview, "pocReview");
+  const nO = r.oasisReview?.length ?? 0, nP = r.pocReview?.length ?? 0;
+  if (nO < 6 || nO > 10) failures.push(`${label}: ${nO} OASIS items (needs 6-10)`);
+  if (nP < 7 || nP > 10) failures.push(`${label}: ${nP} POC locators (needs 7-10)`);
   const findings = [...(r.oasisReview ?? []), ...(r.pocReview ?? [])].filter((i) => i.status === "inconsistent").length;
-  if (findings < 4 || findings > 6) failures.push(`${label}: ${findings} seeded findings across OASIS and POC (needs 4-6)`);
+  if (findings < 2 || findings > 5) failures.push(`${label}: ${findings} seeded findings across OASIS and POC (needs 2-5)`);
+  const item = (id) => (r.oasisReview ?? []).find((i) => i.itemId === id);
+  const keyOf = (id) => item(id)?.keyResponses;
+  v3Coverage[c.id] = {
+    oasisFindings: (r.oasisReview ?? []).filter((i) => i.status === "inconsistent").length,
+    pocFindings: (r.pocReview ?? []).filter((i) => i.status === "inconsistent").length,
+  };
+
+  // Printed codes on the drafts must agree with each item's status.
+  const oasisLinesAll = oasisPages.flatMap((p) => p.lines);
+  const rowCodes = (id) => oasisLinesAll.filter((l) => new RegExp(`^${id} [a-f] \\|`).test(l)).map((l) => l.split("|").map((x) => x.trim()));
+  for (const id of ["M1021", "M1023"]) {
+    for (const cols of rowCodes(id)) {
+      const [, , code, rating] = cols;
+      if (/^[V-Z]/.test(code ?? "") && rating !== "—") failures.push(`${label} ${id}: ${code} is a V-Z code — the manual says no symptom control rating (print "—")`);
+      if (!/^[V-Z]/.test(code ?? "") && !/^[0-4]$/.test(rating ?? "")) failures.push(`${label} ${id}: ${code} needs a symptom control rating 0-4`);
+    }
+    const it = item(id);
+    if (!it) continue;
+    const printed = rowCodes(id).map((cols) => cols[2]);
+    const same = JSON.stringify([...printed].sort()) === JSON.stringify([...(it.keyResponses ?? [])].sort());
+    if (same !== (it.status === "consistent")) failures.push(`${label} ${id}: printed codes ${JSON.stringify(printed)} vs key ${JSON.stringify(it.keyResponses)} disagree with status "${it.status}"`);
+  }
+  if (c.answer.primary.code) {
+    const pocLines = pocPages.flatMap((p) => p.lines);
+    const codesOn = (prefix) => {
+      const line = pocLines.find((l) => l.startsWith(prefix));
+      return line ? [...line.matchAll(new RegExp(ICD_PATTERN.source, "g"))].map((m) => m[0]) : null;
+    };
+    const l11 = codesOn("11. "), l13 = codesOn("13. ");
+    const it11 = (r.pocReview ?? []).find((i) => i.itemId === "11");
+    const it13 = (r.pocReview ?? []).find((i) => i.itemId === "13");
+    if (it11 && l11) {
+      const ok = JSON.stringify(l11) === JSON.stringify([c.answer.primary.code]);
+      if (ok !== (it11.status === "consistent")) failures.push(`${label} POC 11: shows ${JSON.stringify(l11)}, primary is ${c.answer.primary.code} — disagrees with status "${it11.status}"`);
+    }
+    if (it13 && l13) {
+      const order = c.answer.secondary.map((x) => x.code);
+      const required = c.answer.secondary.filter((x) => x.required).map((x) => x.code);
+      const inOrder = l13.every((x, i) => order.includes(x) && (i === 0 || order.indexOf(l13[i - 1]) < order.indexOf(x)));
+      const ok = inOrder && required.every((x) => l13.includes(x));
+      if (ok !== (it13.status === "consistent")) failures.push(`${label} POC 13: shows ${JSON.stringify(l13)}, coding key secondaries ${JSON.stringify(order)} — disagrees with status "${it13.status}"`);
+    }
+  }
   for (const it of r.oasisReview ?? []) {
     if (it.correctAction === "fix code" && !["M1021", "M1023"].includes(it.itemId)) {
       failures.push(`${label} ${it.itemId}: the coder never changes an OASIS answer — only M1021/M1023 codes can be "fix code"`);
     }
   }
 
-  // Item rules on the key (keyResponses).
-  const item = (id) => (r.oasisReview ?? []).find((i) => i.itemId === id);
-  const keyOf = (id) => item(id)?.keyResponses;
+
   const m1021 = keyOf("M1021");
   if (item("M1021")) {
     if (!m1021?.length) failures.push(`${label} M1021: keyResponses is required`);
@@ -453,15 +525,20 @@ function checkV3(c) {
     if (JSON.stringify(key) !== JSON.stringify(required)) failures.push(`${label} M1023: key ${JSON.stringify(key)} must equal the coding key's required secondaries ${JSON.stringify(required)}`);
   }
   if (item("M1028")) {
-    const pvd = answerCodes.some((x) => /^(E1[013]\.5[12]|I70\.2|I73\.9)/.test(x));
-    const dm = answerCodes.some((x) => /^E(0[89]|1[013])/.test(x));
+    // From the codes, or — when the key is a physician query and has no
+    // codes — from the documented diagnoses (manual p. 179: code what the
+    // physician documents as active).
+    const pvd = answerCodes.some((x) => /^(E1[013]\.5[12]|I70\.2|I73\.9)/.test(x)) || /peripheral (vascular|arter)/.test(documentedLower);
+    const dm = answerCodes.some((x) => /^E(0[89]|1[013])/.test(x)) || /diabetes mellitus/.test(documentedLower);
     const expected = [pvd ? "1" : null, dm ? "2" : null].filter(Boolean);
     if (expected.length === 0) expected.push("3");
     if (JSON.stringify([...(keyOf("M1028") ?? [])].sort()) !== JSON.stringify(expected)) failures.push(`${label} M1028: key ${JSON.stringify(keyOf("M1028"))} does not agree with the coded diagnoses (expected ${JSON.stringify(expected)})`);
   }
   if (item("M1033")) {
+    // A flagged M1033 goes back to the clinician, who picks the responses
+    // (like a GG code); a consistent one carries the key.
     const key = keyOf("M1033") ?? [];
-    if (key.length === 0) failures.push(`${label} M1033: keyResponses is required`);
+    if (key.length === 0 && item("M1033").status === "consistent") failures.push(`${label} M1033: keyResponses is required`);
     if (key.some((k) => !/^([1-9]|10)$/.test(k))) failures.push(`${label} M1033: responses are 1-10`);
     if (key.includes("10") && key.length > 1) failures.push(`${label} M1033: response 10 (None) is exclusive`);
   }
@@ -472,10 +549,15 @@ function checkV3(c) {
   }
   if (item("O0110")) {
     const key = keyOf("O0110") ?? [];
-    const has = (re) => key.some((k) => re.test(k));
-    if (answerCodes.includes("Z99.81") !== has(/oxygen/i)) failures.push(`${label} O0110: oxygen in the key must go with Z99.81 in the coding key, and the other way round`);
-    if (answerCodes.includes("Z99.2") !== has(/dialysis/i)) failures.push(`${label} O0110: dialysis in the key must go with Z99.2 in the coding key, and the other way round`);
-    if (key.includes("Z") && key.length > 1) failures.push(`${label} O0110: Z (None) is exclusive`);
+    if (key.some((k) => !/^([A-JO]\d{1,2}|Z1)$/.test(k))) failures.push(`${label} O0110: key uses the instrument's row ids (C1 oxygen, J1 dialysis, Z1 none)`);
+    if (answerCodes.includes("Z99.81") !== key.includes("C1")) failures.push(`${label} O0110: C1 oxygen in the key must go with Z99.81 in the coding key, and the other way round`);
+    if (answerCodes.includes("Z99.2") !== key.includes("J1")) failures.push(`${label} O0110: J1 dialysis in the key must go with Z99.2 in the coding key, and the other way round`);
+    if (key.includes("Z1") && key.length > 1) failures.push(`${label} O0110: Z1 (None of the above) is exclusive`);
+  }
+  if (item("K0520")) {
+    const key = keyOf("K0520") ?? [];
+    if (key.some((k) => !/^[ABCDZ]$/.test(k))) failures.push(`${label} K0520: responses are A, B, C, D or Z`);
+    if (key.includes("Z") && key.length > 1) failures.push(`${label} K0520: Z (None of the above) is exclusive`);
   }
 
   // SDOH.
@@ -483,11 +565,19 @@ function checkV3(c) {
   const oasisLines = oasisPages.flatMap((p) => p.lines);
   const lineFor = (fromItem) => oasisLines.find((l) => l.startsWith(fromItem + " "));
   const triggers = (fromItem, response) => {
-    if (fromItem === "B1300" || fromItem === "D0700") return /^[234]\b/.test(response);
-    if (fromItem === "M1100") return /alone/i.test(response);
-    if (fromItem === "A1255") return /^yes\b/i.test(response);
+    if (fromItem === "B1300" || fromItem === "D0700") return /^[234] /.test(response);
+    if (fromItem === "M1100") return /^A – Patient lives alone$/.test(response);
+    if (fromItem === "A1255") return response === "0 – Yes"; // 0 = Yes in A1255 (change table p. 1; manual p. 51)
     return false;
   };
+  for (const [id, re] of Object.entries(V3_SDOH_RESPONSE)) {
+    const line = lineFor(id);
+    if (!line) continue;
+    const resp = line.split("|").slice(1).join("|").replace(/^\s*Response:\s*/, "").replace(/;.*$/, "").trim();
+    if (!re.test(resp)) failures.push(`${label} ${id}: printed answer "${resp}" is not an OASIS-E2 response`);
+    const sm = resp.match(/^([0-4]) – (\w+)$/);
+    if (sm && (id === "B1300" || id === "D0700") && SCALE[+sm[1]] !== sm[2]) failures.push(`${label} ${id}: ${sm[1]} is "${SCALE[+sm[1]]}", not "${sm[2]}"`);
+  }
   const accounted = new Set();
   for (const a of r.sdohAnswer ?? []) {
     const where = `${label} SDOH ${a.code}`;
@@ -499,6 +589,7 @@ function checkV3(c) {
     if (!line || !line.includes(a.response)) failures.push(`${where}: the OASIS excerpt has no ${a.fromItem} line with "${a.response}"`);
     if (!a.why?.trim()) failures.push(`${where}: why is required`);
     if (!/I\.B\.14/.test(a.source ?? "")) failures.push(`${where}: source must cite guideline I.B.14`);
+    if (!new RegExp(`OASIS-E2 Guidance Manual, ${a.fromItem}, pp?\\. ${V3_MANUAL_PAGES[a.fromItem]}\\b`).test(a.source ?? "")) failures.push(`${where}: source must cite "OASIS-E2 Guidance Manual, ${a.fromItem}, p. ${V3_MANUAL_PAGES[a.fromItem]}…"`);
   }
   for (const n of r.sdohNotCoded ?? []) {
     const where = `${label} SDOH not coded ${n.fromItem}`;
@@ -735,6 +826,25 @@ for (const dir of scanDirs) {
       }
     }
   }
+}
+
+// EMR v3 coverage across the set (CC-TASK-EMR-v3-FIX Part B): once every
+// case has a review, the set must still teach that "all consistent" is a
+// valid answer, and must keep each SDOH pattern at least once.
+if (v3Missing.length === 0) {
+  const cov = Object.values(v3Coverage);
+  if (!cov.some((x) => x.oasisFindings === 0)) failures.push("EMR v3 coverage: no case has zero OASIS findings");
+  if (!cov.some((x) => x.pocFindings === 0)) failures.push("EMR v3 coverage: no case has zero Plan of Care findings");
+  const answers = emrCases.flatMap((c) => c.review?.sdohAnswer ?? []);
+  const notCoded = emrCases.flatMap((c) => c.review?.sdohNotCoded ?? []);
+  const need = [
+    ["Z60.2 from M1100 row A", answers.some((a) => a.code === "Z60.2")],
+    ["Z59.82 from A1255 = 0 (Yes)", answers.some((a) => a.code === "Z59.82" && a.response === "0 – Yes")],
+    ["Z60.4 from D0700 = 3", answers.some((a) => a.code === "Z60.4" && a.response.startsWith("3 "))],
+    ["Z55.6 from B1300 = 4", answers.some((a) => a.code === "Z55.6" && a.response.startsWith("4 "))],
+    ["A1255 = 7 (declined), not coded", notCoded.some((n) => n.fromItem === "A1255" && n.response.startsWith("7 "))],
+  ];
+  for (const [what, ok] of need) if (!ok) failures.push(`EMR v3 coverage: no case teaches ${what}`);
 }
 
 console.log(`validate:emr-cases — ${emrCases.length} case(s) checked.`);

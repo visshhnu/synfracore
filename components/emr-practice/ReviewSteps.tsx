@@ -150,10 +150,14 @@ export function SdohStep({ review, codes, onChange, targetIndex, onTarget, codeL
         <ul style={{ margin: "6px 0 0", paddingLeft: "18px", lineHeight: 1.6, listStyle: "disc" }}>
           <li>B1300 health literacy: answer 2, 3 or 4 → Z55.6</li>
           <li>D0700 social isolation: answer 2, 3 or 4 → Z60.4</li>
-          <li>M1100 lives alone → Z60.2</li>
-          <li>A1255 lack of transportation → Z59.82</li>
-          <li>Answers 0 or 1, declined, or unable to answer → no code</li>
+          <li>M1100 row A, patient lives alone → Z60.2</li>
+          <li>A1255 transportation: answer 0 (Yes) → Z59.82. Careful: in A1255, 0 means Yes and 1 means No.</li>
+          <li>B1300 or D0700 answer 0 or 1, A1255 answer 1 (No), or any 7 (declines) or 8 (unable to respond) → no code</li>
         </ul>
+        <p style={{ margin: "6px 0 0" }}>
+          Z60.4&apos;s official title is &apos;Social exclusion and rejection&apos;. This is a common agency mapping for
+          loneliness/isolation; some agencies don&apos;t code it. Follow your agency&apos;s policy.
+        </p>
       </details>
 
       {rows.map((code, i) => (

@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, blankPage, duplicatePage, faceSheet, faxCover } from "../packetPages";
+import review from "./case-08-review";
 
 const case08: EmrCase = {
   id: "case-08",
@@ -25,6 +26,7 @@ Hospital course: treated with IV diuretics with good response. The discharge dia
 Home situation: lives with adult son, one-story home, independent with a rolling walker.
 Ordered services: skilled nursing for cardiac disease management, vital signs, weight monitoring, medication teaching.
 Documentation note from intake coordinator: the discharge paperwork received with this referral does not specify whether the heart failure is systolic or diastolic, or whether it is acute, chronic, or acute on chronic. Two different hospital progress notes in the packet appear to describe the echocardiogram result differently from each other, and the formal echo report itself was not included with this referral packet.
+Allergies: NKDA.
 Referring physician: Dr. Yvonne Tran, MD, fictional Pinecrest General Hospital.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -224,6 +226,7 @@ Plan: continue skilled nursing per plan of care, await physician response to que
       absentTerms: ["cholesterol", "lipid", "hyperlipidemia"],
     },
   ],
+  review,
 };
 
 export default case08;

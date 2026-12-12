@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, duplicatePage, faceSheet, faxCover, unreadablePage } from "../packetPages";
+import review from "./case-09-review";
 
 const case09: EmrCase = {
   id: "case-09",
@@ -25,6 +26,7 @@ New diagnosis from the hospitalization: new-onset atrial fibrillation, not previ
 Wound status: the left heel ulcer was reassessed during the hospital stay by a wound consult; documented as unchanged from pre-admission, still limited to skin breakdown, no new findings.
 Referring facility for the ROC: fictional Hartwell Memorial Hospital.
 Ordered services at ROC: continue skilled nursing for wound care and diabetes management, add skilled nursing oversight for the new anticoagulant and atrial fibrillation monitoring.
+Allergies: NKDA.
 Referring physician: Dr. Omar Siddiqui, MD, fictional Hartwell Memorial Hospital.
 Please complete the ROC assessment within 48 hours of the patient's return home per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -241,6 +243,7 @@ Plan: continue skilled nursing per plan of care, reinforce anticoagulant teachin
       evidence: "type 2 diabetes mellitus with a diabetic foot ulcer of the left heel, on long-term insulin",
     },
   ],
+  review,
 };
 
 export default case09;

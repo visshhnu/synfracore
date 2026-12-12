@@ -1,5 +1,6 @@
 import type { EmrCase } from "../types";
 import { DEMO_AGENCY, duplicatePage, faceSheet, faxCover, unreadablePage } from "../packetPages";
+import review from "./case-07-review";
 
 const case07: EmrCase = {
   id: "case-07",
@@ -24,6 +25,7 @@ Wound status at discharge from the facility: sacral pressure ulcer, documented s
 Home situation: returning home with spouse as primary caregiver, has a hospital bed and pressure-redistribution mattress already in place.
 Ordered services: skilled nursing for wound assessment, dressing changes, and caregiver teaching on pressure-ulcer prevention. Physical therapy for mobility to reduce time spent in one position.
 Facility discharge note diagnosis section lists: "pressure ulcer of the sacral region, stage 3, improving with current treatment."
+Allergies: NKDA.
 Referring physician: Dr. Benjamin Ortiz, MD, fictional Willowbrook Skilled Nursing Facility.
 Please evaluate and establish plan of care within 48 hours of referral per agency policy.`,
     faceToFace: `Face-to-Face Encounter Documentation (fictional, for training only).
@@ -208,6 +210,7 @@ Plan: continue skilled nursing per plan of care, reassess wound staging and meas
       absentTerms: ["constipation", "bowel"],
     },
   ],
+  review,
 };
 
 export default case07;

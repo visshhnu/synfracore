@@ -1,6 +1,6 @@
 {
   "_note": "Answer keys of the Practice EMR cases, as of main 2911e87 (before EMR v2.1). validate:emr-cases fails if any case's answer key differs from this file. Do not edit by hand: change the case on purpose, then run `node scripts/validate-emr-cases.mjs --update-answer-key-snapshot` and say so in the task report.",
-  "generatedFrom": "main 2911e87 for cases; reviewCases added on purpose by EMR v3 (feat/emr-v3-oasis-poc)",
+  "generatedFrom": "main 2911e87 for cases (coding keys unchanged); reviewCases set on purpose by EMR v3 — case-01 fix round (O0110 Z1 row id, Locator 17) and cases 02-10 (feat/emr-v3-oasis-poc)",
   "cases": {
     "case-01": {
       "primary": {
@@ -259,7 +259,7 @@
           "consistent",
           "no action",
           [
-            "Z"
+            "Z1"
           ]
         ]
       ],
@@ -295,6 +295,11 @@
           "flag to clinician"
         ],
         [
+          "17",
+          "consistent",
+          "no action"
+        ],
+        [
           "18A",
           "consistent",
           "no action"
@@ -312,6 +317,865 @@
       ],
       "sdoh": [
         "Z55.6"
+      ]
+    },
+    "case-02": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "E11.22"
+          ]
+        ],
+        [
+          "M1023",
+          "consistent",
+          "no action",
+          [
+            "N18.30",
+            "Z79.4"
+          ]
+        ],
+        [
+          "M1028",
+          "inconsistent",
+          "flag to clinician",
+          [
+            "2"
+          ]
+        ],
+        [
+          "M1033",
+          "consistent",
+          "no action",
+          [
+            "6",
+            "7"
+          ]
+        ],
+        [
+          "M1311",
+          "consistent",
+          "no action",
+          []
+        ],
+        [
+          "K0520",
+          "consistent",
+          "no action",
+          [
+            "D"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "consistent",
+          "no action"
+        ],
+        [
+          "14",
+          "consistent",
+          "no action"
+        ],
+        [
+          "15",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "16",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z60.2"
+      ]
+    },
+    "case-03": {
+      "oasis": [
+        [
+          "M1021",
+          "inconsistent",
+          "fix code",
+          [
+            "S72.001D"
+          ]
+        ],
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "3"
+          ]
+        ],
+        [
+          "M1033",
+          "consistent",
+          "no action",
+          [
+            "1"
+          ]
+        ],
+        [
+          "GG0170J",
+          "inconsistent",
+          "flag to clinician",
+          null
+        ],
+        [
+          "K0520",
+          "consistent",
+          "no action",
+          [
+            "Z"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "consistent",
+          "no action"
+        ],
+        [
+          "14",
+          "consistent",
+          "no action"
+        ],
+        [
+          "15",
+          "consistent",
+          "no action"
+        ],
+        [
+          "18A",
+          "consistent",
+          "no action"
+        ],
+        [
+          "18B",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z55.6",
+        "Z60.2"
+      ]
+    },
+    "case-04": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "I87.2"
+          ]
+        ],
+        [
+          "M1023",
+          "consistent",
+          "no action",
+          [
+            "L97.211"
+          ]
+        ],
+        [
+          "M1311",
+          "consistent",
+          "no action",
+          []
+        ],
+        [
+          "GG0130E",
+          "consistent",
+          "no action",
+          null
+        ],
+        [
+          "GG0170J",
+          "consistent",
+          "no action",
+          null
+        ],
+        [
+          "K0520",
+          "consistent",
+          "no action",
+          [
+            "Z"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "consistent",
+          "no action"
+        ],
+        [
+          "14",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "18B",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z60.4"
+      ]
+    },
+    "case-05": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "J44.1"
+          ]
+        ],
+        [
+          "M1023",
+          "inconsistent",
+          "fix code",
+          [
+            "Z99.81"
+          ]
+        ],
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "3"
+          ]
+        ],
+        [
+          "M1033",
+          "consistent",
+          "no action",
+          [
+            "7"
+          ]
+        ],
+        [
+          "K0520",
+          "consistent",
+          "no action",
+          [
+            "Z"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "C1",
+            "C2"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "consistent",
+          "no action"
+        ],
+        [
+          "14",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "15",
+          "consistent",
+          "no action"
+        ],
+        [
+          "18A",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z59.82",
+        "Z60.2"
+      ]
+    },
+    "case-06": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "I69.351"
+          ]
+        ],
+        [
+          "M1023",
+          "consistent",
+          "no action",
+          [
+            "I69.320",
+            "I10"
+          ]
+        ],
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "3"
+          ]
+        ],
+        [
+          "M1311",
+          "consistent",
+          "no action",
+          []
+        ],
+        [
+          "GG0170D",
+          "inconsistent",
+          "flag to clinician",
+          null
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "11",
+          "inconsistent",
+          "fix code"
+        ],
+        [
+          "13",
+          "inconsistent",
+          "fix code"
+        ],
+        [
+          "14",
+          "consistent",
+          "no action"
+        ],
+        [
+          "18A",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "19",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": []
+    },
+    "case-07": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "L89.153"
+          ]
+        ],
+        [
+          "M1023",
+          "consistent",
+          "no action",
+          []
+        ],
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "3"
+          ]
+        ],
+        [
+          "M1311",
+          "inconsistent",
+          "flag to clinician",
+          [
+            "B1 Stage 3: 1"
+          ]
+        ],
+        [
+          "K0520",
+          "consistent",
+          "no action",
+          [
+            "Z"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "inconsistent",
+          "fix code"
+        ],
+        [
+          "14",
+          "consistent",
+          "no action"
+        ],
+        [
+          "15",
+          "consistent",
+          "no action"
+        ],
+        [
+          "16",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z55.6"
+      ]
+    },
+    "case-08": {
+      "oasis": [
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "2"
+          ]
+        ],
+        [
+          "M1033",
+          "inconsistent",
+          "flag to clinician",
+          null
+        ],
+        [
+          "M1311",
+          "consistent",
+          "no action",
+          []
+        ],
+        [
+          "GG0170J",
+          "consistent",
+          "no action",
+          null
+        ],
+        [
+          "K0520",
+          "inconsistent",
+          "flag to clinician",
+          [
+            "D"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "14",
+          "consistent",
+          "no action"
+        ],
+        [
+          "15",
+          "consistent",
+          "no action"
+        ],
+        [
+          "16",
+          "consistent",
+          "no action"
+        ],
+        [
+          "18A",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z55.6"
+      ]
+    },
+    "case-09": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "E11.621"
+          ]
+        ],
+        [
+          "M1023",
+          "inconsistent",
+          "fix code",
+          [
+            "L97.421",
+            "I48.91",
+            "Z79.4",
+            "Z79.84",
+            "Z79.01"
+          ]
+        ],
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "2"
+          ]
+        ],
+        [
+          "M1311",
+          "consistent",
+          "no action",
+          []
+        ],
+        [
+          "GG0170J",
+          "consistent",
+          "no action",
+          null
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "consistent",
+          "no action"
+        ],
+        [
+          "15",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "19",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z60.4"
+      ]
+    },
+    "case-10": {
+      "oasis": [
+        [
+          "M1021",
+          "consistent",
+          "no action",
+          [
+            "L89.312"
+          ]
+        ],
+        [
+          "M1023",
+          "inconsistent",
+          "fix code",
+          []
+        ],
+        [
+          "M1028",
+          "consistent",
+          "no action",
+          [
+            "3"
+          ]
+        ],
+        [
+          "M1311",
+          "consistent",
+          "no action",
+          [
+            "A1 Stage 2: 1"
+          ]
+        ],
+        [
+          "K0520",
+          "consistent",
+          "no action",
+          [
+            "Z"
+          ]
+        ],
+        [
+          "O0110",
+          "consistent",
+          "no action",
+          [
+            "Z1"
+          ]
+        ]
+      ],
+      "poc": [
+        [
+          "10",
+          "consistent",
+          "no action"
+        ],
+        [
+          "11",
+          "consistent",
+          "no action"
+        ],
+        [
+          "13",
+          "consistent",
+          "no action"
+        ],
+        [
+          "14",
+          "inconsistent",
+          "flag to clinician"
+        ],
+        [
+          "15",
+          "consistent",
+          "no action"
+        ],
+        [
+          "16",
+          "consistent",
+          "no action"
+        ],
+        [
+          "21",
+          "consistent",
+          "no action"
+        ],
+        [
+          "22",
+          "consistent",
+          "no action"
+        ]
+      ],
+      "sdoh": [
+        "Z60.2"
       ]
     }
   }
