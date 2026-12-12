@@ -1,5 +1,7 @@
 # Network Security
 
+> Only test systems you own or have written permission to test.
+
 **Before you start:** basic networking concepts (what an IP address, a port, and a firewall are) are assumed. No prior security-specific experience is required.
 
 Network security protects your infrastructure from unauthorized access, misuse, and attacks. For cloud and DevOps engineers, network security is foundational — every misconfigured security group, open port, or unencrypted connection is a potential breach.

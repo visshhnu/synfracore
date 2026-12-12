@@ -4,71 +4,60 @@
 
 ### Passive Reconnaissance (no contact with target)
 ```bash
+# Only test systems you own or have written permission to test.
 # WHOIS lookup
-whois target.com
+whois lab.example  # your lab DNS only
 
 # DNS enumeration
-dig target.com A AAAA MX NS TXT
-dig @8.8.8.8 target.com
-dnsrecon -d target.com -t std
-
-# Subdomain enumeration
-# theHarvester -d target.com -b google,bing
-# subfinder -d target.com
-# amass enum -d target.com
-
-# Find email addresses, documents with metadata
-# theHarvester -d target.com -b all
+dig lab.example A AAAA MX NS TXT  # your lab DNS only
+dig @10.10.10.5 lab.example  # your lab DNS only
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **OSINT and passive recon.** Public sources (DNS, certificate logs, search engines, internet-wide scan data) show what an organisation exposes. **Practise:** TryHackMe OSINT rooms, or a domain you have written permission to assess — and collect only what the engagement needs. **Detect:** passive recon is largely invisible to the target, so defenders watch their own attack surface instead. **Fix:** monitor certificate transparency and DNS for unknown hosts, remove stale subdomains, and limit the staff and system details published online.
+
+Only test systems you own or have written permission to test.
 
 ### Active Reconnaissance
 ```bash
+# Only test systems you own or have written permission to test.
 # Network discovery
-nmap -sn 192.168.1.0/24          # Ping sweep (host discovery)
-nmap -sV -sC target.com           # Service/version + default scripts
-nmap -p- --min-rate 5000 target.com  # All 65535 ports (fast)
-nmap -A target.com                # OS detection + traceroute
+nmap -sn 10.10.10.0/24          # your lab network only — Ping sweep (host discovery)
+nmap -sV -sC 10.10.10.5           # your lab VM only — Service/version + default scripts
+nmap -p- --min-rate 5000 10.10.10.5  # your lab VM only — All 65535 ports (fast)
+nmap -A 10.10.10.5                # your lab VM only — OS detection + traceroute
 
 # Web server fingerprinting
-curl -I https://target.com        # HTTP headers
-nikto -h https://target.com       # Web vulnerability scanner
+curl -I http://10.10.10.5        # your lab VM only — HTTP headers
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
+
+Only test systems you own or have written permission to test.
 
 ## Phase 2: Vulnerability Assessment
 
 ```bash
-# Check for known CVEs in services found
-searchsploit nginx 1.18           # Local exploit database
-searchsploit -x path/to/exploit   # Read exploit details
-
-# Web application vulnerabilities
-# SQLi test
-curl "https://target.com/page?id=1'"  # Single quote test
-curl "https://target.com/page?id=1 OR 1=1--"
-
+# Only test systems you own or have written permission to test.
 # Directory enumeration
-gobuster dir -u https://target.com -w /usr/share/wordlists/dirb/common.txt
-ffuf -u https://target.com/FUZZ -w wordlist.txt
+gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt  # your lab VM only
+ffuf -u http://10.10.10.5/FUZZ -w wordlist.txt  # your lab VM only
 
-# SSL/TLS check
-testssl.sh target.com
-nmap --script ssl-enum-ciphers -p 443 target.com
+nmap --script ssl-enum-ciphers -p 443 10.10.10.5  # your lab VM only
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **SQL injection.** The attacker puts SQL syntax into an input that the application pastes into a database query, so the database runs the attacker's logic. Testing tools automate this. **Practise:** PortSwigger Web Security Academy SQL injection labs, or DVWA / OWASP Juice Shop on your own lab VM. **Detect:** spikes in database errors, and WAF logs showing injection patterns. **Fix:** parameterised queries, input validation, least-privilege database accounts, and a WAF.
+- **Exploitation frameworks and exploit code.** See **Ethical Hacking › Intermediate › Metasploit Framework** for the concepts. **Practise:** TryHackMe / Hack The Box rooms, or your own lab VM. **Detect:** unusual outbound connections and odd child processes. **Fix:** patching, egress filtering, and least privilege.
+
+Only test systems you own or have written permission to test.
 
 ## Phase 3: Exploitation (Authorized Only)
 
-```bash
-# Metasploit basics
-# Concept only — see Ethical Hacking › Intermediate › Metasploit Framework.
-# Practise on TryHackMe / Hack The Box rooms or your own lab VM.
-# Detect: unusual outbound connections, odd child processes.
-# Fix: egress filtering, least privilege, patching.
-
-# SQL Injection with sqlmap (only on authorized targets)
-sqlmap -u "http://target.com/page?id=1" --batch --level=1
-sqlmap -u "http://target.com/page?id=1" --dbs       # List databases
-sqlmap -u "http://target.com/page?id=1" -D mydb --tables
-```
 
 ## Report Writing
 

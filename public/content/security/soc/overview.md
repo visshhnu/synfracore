@@ -1,5 +1,7 @@
 # SOC & SIEM — Security Operations
 
+> Only test systems you own or have written permission to test.
+
 **Before you start:** basic networking and general IT-operations familiarity is assumed. No prior security-operations experience is required — this page's companion technology, SIEM, goes deeper on the platform itself.
 
 A Security Operations Center (SOC) is the team and technology responsible for monitoring, detecting, analyzing, and responding to cybersecurity threats in real time. SIEM (Security Information and Event Management) is the core platform SOC analysts use to do their work.

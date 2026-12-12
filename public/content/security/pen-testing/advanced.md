@@ -44,23 +44,12 @@ Practise these only in your own lab domain or in the Active Directory rooms on T
 
 ## Post-Exploitation and Pivoting
 
-```bash
-# Establish persistence
-# Linux: crontab, systemd service, .bashrc
-# Windows: registry run keys, scheduled tasks, WMI subscriptions
+**Practise safely — concepts, detection and fixes (no commands):**
 
-# Port forwarding / pivoting
-# SSH local forward: access internal service through compromised host
-ssh -L 3306:internal-db:3306 compromised-host
+- **Exploitation frameworks and exploit code.** See **Ethical Hacking › Intermediate › Metasploit Framework** for the concepts. **Practise:** TryHackMe / Hack The Box rooms, or your own lab VM. **Detect:** unusual outbound connections and odd child processes. **Fix:** patching, egress filtering, and least privilege.
+- **Pivoting and lateral movement.** After a first foothold, an attacker uses that machine to reach internal systems it can see. **Practise:** TryHackMe / Hack The Box pivoting rooms. **Detect:** new tunnels or proxies on servers, internal connections from hosts that never made them before, and logons from unusual sources. **Fix:** network segmentation, least privilege, restricted admin protocols, and monitoring of internal (east-west) traffic.
 
-# SOCKS proxy through compromised host
-ssh -D 1080 compromised-host
-# Then: proxychains nmap -sT -p 80,443 internal-network/24
-
-# Metasploit pivoting
-# use post/multi/manage/shell_to_meterpreter
-# route add 10.0.0.0/24 SESSION_ID
-```
+Only test systems you own or have written permission to test.
 
 ## How Defenders Catch Evasion
 

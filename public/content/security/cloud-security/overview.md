@@ -1,5 +1,7 @@
 # Cloud Security — Overview
 
+> Only test systems you own or have written permission to test.
+
 **Before you start:** basic cloud fundamentals (what IAM, VPCs, and storage buckets are) and the concepts in [Network Security](/academies/security/network-security/overview) are assumed.
 
 ## Cloud Security for Security Engineers

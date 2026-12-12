@@ -51,23 +51,24 @@ openssl s_client -connect synfracore.com:443 </dev/null 2>/dev/null | openssl x5
 ## Network Scanning (Defensive)
 
 ```bash
+# Only test systems you own or have written permission to test.
 # Nmap — network discovery and port scanning
 # (Always get permission before scanning!)
 
 # Scan single host
-nmap -sV -sC 192.168.1.1
+nmap -sV -sC 10.10.10.5  # your lab VM only
 
 # Scan subnet for live hosts
-nmap -sn 192.168.1.0/24
+nmap -sn 10.10.10.0/24  # your lab network only
 
 # Service version detection + default scripts
-nmap -sV -sC -O target.host
+nmap -sV -sC -O 10.10.10.5  # your lab VM only
 
 # Scan specific ports
-nmap -p 22,80,443,3306,5432 192.168.1.0/24
+nmap -p 22,80,443,3306,5432 10.10.10.0/24  # your lab network only
 
 # Full port scan + version + scripts
-nmap -p- -sV -sC --min-rate=1000 target.host -oN scan.txt
+nmap -p- -sV -sC --min-rate=1000 10.10.10.5 -oN scan.txt  # your lab VM only
 
 # Nmap output types
 # -oN: Normal (human readable)

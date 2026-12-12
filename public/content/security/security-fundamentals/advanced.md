@@ -88,6 +88,7 @@ E — Elevation of Privilege: Gaining higher access
 ## Security Cheatsheet
 
 ```bash
+# Only test systems you own or have written permission to test.
 # ── TLS / CERTIFICATES ────────────────────────────────────
 openssl s_client -connect host:443 -servername host    # Inspect cert
 openssl x509 -in cert.pem -text -noout                 # Parse cert
@@ -112,8 +113,13 @@ trufflehog git https://github.com/...  # Scan GitHub repo
 trivy fs --security-checks secret .    # Trivy secret scan
 
 # ── NETWORK SECURITY ──────────────────────────────────────
-nmap -sV -sC target.host               # Service + script scan
-nmap -p- --min-rate=1000 target        # Full port scan
-nikto -h https://target.com            # Web vuln scanner
+nmap -sV -sC 10.10.10.5               # your lab VM only — Service + script scan
+nmap -p- --min-rate=1000 10.10.10.5        # your lab VM only — Full port scan
 sslyze --regular target.com:443        # SSL/TLS analysis
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
+
+Only test systems you own or have written permission to test.

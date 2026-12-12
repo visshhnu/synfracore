@@ -1,5 +1,7 @@
 # SIEM — Security Information and Event Management
 
+> Only test systems you own or have written permission to test.
+
 **Before you start:** basic networking and general IT-operations familiarity is assumed. The [SOC](/academies/security/soc/overview) page covers the team and workflow around this platform; this page goes deep on the platform itself.
 
 SIEM is the central nervous system of a Security Operations Center (SOC). It collects logs from every system in your infrastructure, correlates events across sources, detects threats, and enables incident response. Every enterprise security team runs a SIEM.

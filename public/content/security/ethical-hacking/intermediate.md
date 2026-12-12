@@ -3,6 +3,7 @@
 ## Web Application Testing
 
 ```bash
+# Only test systems you own or have written permission to test.
 # OWASP ZAP — automated web scanner (free)
 # Start proxy mode: java -jar zap.jar
 
@@ -11,29 +12,26 @@
 
 # Common manual tests:
 
-# 1. SQL Injection detection
-sqlmap -u "https://target.com/users?id=1" --dbs --batch
-sqlmap -u "https://target.com/login" --data="user=admin&pass=test" --level=5 --risk=3
-
 # 2. Directory bruteforcing
-gobuster dir -u https://target.com -w /usr/share/wordlists/dirb/common.txt -x php,txt,html,bak
-feroxbuster -u https://target.com -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt
-
-# 3. Subdomain enumeration
-subfinder -d target.com -silent
-amass enum -d target.com -passive
-# Find subdomains via certificate transparency:
-curl "https://crt.sh/?q=%.target.com&output=json" | jq '.[].name_value' | sort -u
+gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt -x php,txt,html,bak  # your lab VM only
 
 # 4. Parameter fuzzing (find hidden params)
-ffuf -u "https://target.com/api/FUZZ" -w /usr/share/seclists/Discovery/Web-Content/api/api-endpoints.txt
-ffuf -u "https://target.com/user?FUZZ=1" -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt
+ffuf -u "http://10.10.10.5/api/FUZZ" -w /usr/share/seclists/Discovery/Web-Content/api/api-endpoints.txt  # your lab VM only
 
 # 5. SSRF testing
 # Try: /api/fetch?url=http://169.254.169.254/latest/meta-data/
 # Try: /api/fetch?url=http://localhost/admin
 # Try: /api/fetch?url=file:///etc/passwd
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **SQL injection.** The attacker puts SQL syntax into an input that the application pastes into a database query, so the database runs the attacker's logic. Testing tools automate this. **Practise:** PortSwigger Web Security Academy SQL injection labs, or DVWA / OWASP Juice Shop on your own lab VM. **Detect:** spikes in database errors, and WAF logs showing injection patterns. **Fix:** parameterised queries, input validation, least-privilege database accounts, and a WAF.
+- **Web request tampering (path traversal, SSRF, command injection, parameter fuzzing).** The tester changes paths, parameters or URLs that the application trusts, to reach files, internal services or commands it should never expose. **Practise:** the matching PortSwigger Web Security Academy labs, or your own lab VM. **Detect:** web and WAF logs showing traversal sequences, internal addresses or unusual parameters, and outbound requests from the web server to internal or cloud-metadata addresses. **Fix:** strict allow-lists for paths and URLs, input validation, blocking the server's access to metadata and internal services, and least privilege for the web server account.
+- **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
+- **OSINT and passive recon.** Public sources (DNS, certificate logs, search engines, internet-wide scan data) show what an organisation exposes. **Practise:** TryHackMe OSINT rooms, or a domain you have written permission to assess — and collect only what the engagement needs. **Detect:** passive recon is largely invisible to the target, so defenders watch their own attack surface instead. **Fix:** monitor certificate transparency and DNS for unknown hosts, remove stale subdomains, and limit the staff and system details published online.
+
+Only test systems you own or have written permission to test.
 
 ## Metasploit Framework — Concepts, Detection and Fixes
 
@@ -57,25 +55,9 @@ Metasploit is an open-source framework that bundles known exploits, scanners and
 
 ## Password Attacks
 
-```bash
-# Hashcat — GPU password cracking
-# Dictionary attack
-hashcat -m 1000 hashes.txt /usr/share/wordlists/rockyou.txt
+**Practise safely — concepts, detection and fixes (no commands):**
 
-# Rules-based (mutate wordlist)
-hashcat -m 1000 hashes.txt /usr/share/wordlists/rockyou.txt -r rules/best64.rule
+- **Online password guessing and spraying.** Brute force tries many passwords against one account; spraying tries one common password against many accounts to stay under lockout limits. **Practise:** TryHackMe / Hack The Box rooms, or your own lab VM. **Detect:** bursts of failed logons (Windows Event ID 4625), Kerberos pre-authentication failures (Event ID 4771), and account lockouts. **Fix:** MFA, an account lockout policy, and banned-password lists.
+- **Offline password cracking.** Once password hashes are stolen, an attacker guesses passwords offline, where no lockout applies. **Practise:** TryHackMe / Hack The Box rooms, using only the hashes the room gives you. **Detect:** the cracking itself is invisible — detect the hash theft that comes first (unexpected access to credential stores or LSASS). **Fix:** slow, salted password hashing (for example bcrypt or Argon2), long passphrases, MFA, and banned-password lists.
 
-# Brute force (short passwords only)
-hashcat -m 1000 hashes.txt -a 3 '?u?l?l?l?d?d'
-
-# Hash types: 0=MD5, 1000=NTLM, 1800=SHA-512, 3200=bcrypt, 13400=KeePass
-
-# John the Ripper
-john --format=bcrypt --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
-john --show hashes.txt
-
-# Hydra — online brute force (VERY carefully, can lock accounts)
-hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://target.com
-hydra -L users.txt -P /usr/share/wordlists/rockyou.txt target.com http-post-form \
-    "/login:username=^USER^&password=^PASS^:Invalid credentials"
-```
+Only test systems you own or have written permission to test.

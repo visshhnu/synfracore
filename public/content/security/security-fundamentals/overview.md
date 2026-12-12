@@ -1,5 +1,7 @@
 # Security Fundamentals — Cybersecurity for Engineers
 
+> Only test systems you own or have written permission to test.
+
 **Before you start:** no prior security background is assumed — this is the entry point for the whole Security academy. Basic familiarity with how a web request reaches a server (client → network → server) helps for the later examples, but isn't required.
 
 Imagine a bank vault. It isn't protected by one lock — there's a guard at the door, a vault door itself, a time lock, cameras, an alarm tied to a monitoring center, and a safe deposit box inside that. Any single one of those failing (a guard falls asleep, a camera goes offline) doesn't mean the bank gets robbed, because the other layers are still there. A secure computer system works the same way: no single protection is ever assumed to be perfect, so real systems stack several independent defenses, and a failure in one layer is a warning, not a catastrophe. Security engineering is the discipline of designing and reasoning about those layers deliberately, instead of hoping nothing ever goes wrong.

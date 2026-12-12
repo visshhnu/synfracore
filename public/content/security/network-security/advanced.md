@@ -44,14 +44,14 @@ server {
 ## Network Security Cheatsheet
 
 ```bash
+# Only test systems you own or have written permission to test.
 # ── NMAP ──────────────────────────────────────────────────
-nmap -sn 192.168.1.0/24              # Host discovery (ping sweep)
-nmap -sV -sC target                   # Service versions + default scripts
-nmap -p- --min-rate=5000 target      # Fast full port scan
-nmap -A target                        # Aggressive: OS, version, scripts, traceroute
-nmap -sU target                       # UDP scan
-nmap --script vuln target             # Vulnerability scripts
-nmap -oN out.txt -oX out.xml target   # Output to files
+nmap -sn 10.10.10.0/24              # your lab network only — Host discovery (ping sweep)
+nmap -sV -sC 10.10.10.5                   # your lab VM only — Service versions + default scripts
+nmap -p- --min-rate=5000 10.10.10.5      # your lab VM only — Fast full port scan
+nmap -A 10.10.10.5                        # your lab VM only — Aggressive: OS, version, scripts, traceroute
+nmap -sU 10.10.10.5                       # your lab VM only — UDP scan
+nmap -oN out.txt -oX out.xml 10.10.10.5   # your lab VM only — Output to files
 
 # ── NETWORK ANALYSIS ──────────────────────────────────────
 wireshark                              # GUI packet capture
@@ -71,14 +71,19 @@ ufw enable && ufw allow 443/tcp && ufw status verbose
 
 # ── SSL/TLS TESTING ───────────────────────────────────────
 sslyze target.com:443                  # TLS analysis
-testssl.sh target.com                  # Comprehensive SSL test
 openssl s_client -connect t:443 -tls1_3  # Test TLS 1.3 support
-nmap --script ssl-enum-ciphers -p 443 target  # List ciphers
+nmap --script ssl-enum-ciphers -p 443 10.10.10.5  # your lab VM only — List ciphers
 
 # ── DNS SECURITY ──────────────────────────────────────────
-dig +dnssec target.com                 # DNSSEC validation
-dig @8.8.8.8 target.com               # Specific resolver
-dig -x 1.2.3.4                        # Reverse DNS
-nslookup -type=TXT target.com         # SPF/DKIM records
-whois target.com                       # Domain registration
+dig +dnssec lab.example                 # your lab DNS only — DNSSEC validation
+dig @10.10.10.5 lab.example               # your lab DNS only — Specific resolver
+dig -x 10.10.10.5                        # your lab DNS only — Reverse DNS
+nslookup -type=TXT lab.example         # your lab DNS only — SPF/DKIM records
+whois lab.example                       # your lab DNS only — Domain registration
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
+
+Only test systems you own or have written permission to test.

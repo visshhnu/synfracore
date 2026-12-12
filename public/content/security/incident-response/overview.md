@@ -1,5 +1,7 @@
 # Incident Response — Overview
 
+> Only test systems you own or have written permission to test.
+
 **Before you start:** the concepts in [SOC](/academies/security/soc/overview) (how alerts get triaged and escalated) are assumed — incident response is what happens after an alert is confirmed as a real incident.
 
 ## What is Incident Response?

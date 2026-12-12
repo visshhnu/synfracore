@@ -49,6 +49,7 @@ different things, not a difficulty ladder — see this course's FAQ):
 ## Key Tools — Quick Reference
 
 ```
+# Only test systems you own or have written permission to test.
 Recon:        nmap, Shodan, theHarvester, Recon-ng, dnsrecon, amass
 Web testing:  Burp Suite, OWASP ZAP, nikto, gobuster, ffuf
 Exploitation: Metasploit (msfconsole), sqlmap
@@ -58,10 +59,10 @@ AD-specific:  BloodHound (attack path viz), Rubeus, mimikatz, GetUserSPNs.py
 Privesc:      linpeas.sh (Linux), winPEAS.exe (Windows), GTFOBins (lookup)
 Reporting:    Dradis, Faraday, or plain Markdown
 
-nmap -sn 192.168.1.0/24        ping sweep (host discovery)
-nmap -sV -sC target            service/version + default scripts
+nmap -sn 10.10.10.0/24        ping sweep (host discovery)  # your lab network only
+nmap -sV -sC 10.10.10.5            service/version + default scripts  # your lab VM only
 nmap -p- --min-rate 5000       all 65535 ports, fast
-nmap -A target                 OS detection + traceroute + scripts
+nmap -A 10.10.10.5                 OS detection + traceroute + scripts  # your lab VM only
 ```
 
 ## OWASP Top 10 — CORRECTED: 2025 edition is current

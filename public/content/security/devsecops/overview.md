@@ -1,5 +1,7 @@
 # DevSecOps
 
+> Only test systems you own or have written permission to test.
+
 > **Vault, Trivy, SonarQube, OPA, Kyverno, Falco — security at every stage**
 
 **Category:** DevSecOps  

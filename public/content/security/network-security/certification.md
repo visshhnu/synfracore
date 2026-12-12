@@ -72,6 +72,7 @@ NETWORK SECURITY CONTROLS:
 ## Firewall & Network Commands
 
 ```bash
+# Only test systems you own or have written permission to test.
 # Linux iptables
 iptables -A INPUT -p tcp --dport 443 -j ACCEPT
 iptables -A INPUT -s 10.0.0.0/8 -j DROP
@@ -83,8 +84,7 @@ nft add rule inet filter input tcp dport 443 accept
 nft list ruleset
 
 # Firewall analysis
-nmap -sA target    # ACK scan — detect firewall rules
-nmap -f target     # Fragment packets — evade basic firewalls
+nmap -sA 10.10.10.5    # your lab VM only — ACK scan — detect firewall rules
 tcpdump -i eth0 'port 80 or port 443'   # Capture traffic
 wireshark          # GUI traffic analysis
 
@@ -93,6 +93,12 @@ ss -tlnp           # Open TCP listening ports
 netstat -an        # All connections
 arp -a             # ARP table (spot poisoning)
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
+
+Only test systems you own or have written permission to test.
 
 ---
 

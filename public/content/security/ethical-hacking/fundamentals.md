@@ -36,6 +36,7 @@ Always:
 ## Reconnaissance Techniques
 
 ```bash
+# Only test systems you own or have written permission to test.
 # Passive reconnaissance (no direct contact with target)
 
 # Google Dorks — advanced search operators
@@ -44,38 +45,22 @@ site:target.com inurl:admin              # Admin pages
 site:target.com "index of /"            # Directory listings
 "@target.com" filetype:xlsx             # Excel files with email addresses
 
-# Shodan — search engine for internet-exposed devices
-# shodan.io — search for: org:"Target Corp"
-# Shows: open ports, software versions, default creds
-
-# theHarvester — gather emails, subdomains, IPs
-theHarvester -d target.com -b google,bing,linkedin
-
-# Subdomain enumeration
-subfinder -d target.com
-amass enum -d target.com
-dnsrecon -d target.com -t std,brt
-
 # WHOIS
-whois target.com
+whois lab.example  # your lab DNS only
 whois 192.0.2.1  # Reverse WHOIS
-
-# Certificate Transparency — find subdomains
-curl "https://crt.sh/?q=%.target.com&output=json" | jq '.[].name_value' | sort -u
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **OSINT and passive recon.** Public sources (DNS, certificate logs, search engines, internet-wide scan data) show what an organisation exposes. **Practise:** TryHackMe OSINT rooms, or a domain you have written permission to assess — and collect only what the engagement needs. **Detect:** passive recon is largely invisible to the target, so defenders watch their own attack surface instead. **Fix:** monitor certificate transparency and DNS for unknown hosts, remove stale subdomains, and limit the staff and system details published online.
+
+Only test systems you own or have written permission to test.
 
 ## Web Application Testing
 
 ```bash
-# Nikto — web server scanner
-nikto -h https://target.com
-
-# Gobuster — directory/file brute force
-gobuster dir -u https://target.com -w /usr/share/wordlists/dirb/common.txt -x php,html,txt
-
-# SQLMap — SQL injection testing (on authorized targets only!)
-sqlmap -u "https://target.com/users?id=1" --dbs
-sqlmap -u "https://target.com/login" --data "user=admin&pass=test" --forms
+# Only test systems you own or have written permission to test.
+gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt -x php,html,txt  # your lab VM only
 
 # Common web vulnerabilities to test:
 # XSS: <script>alert('xss')</script> in input fields
@@ -85,9 +70,17 @@ sqlmap -u "https://target.com/login" --data "user=admin&pass=test" --forms
 # SSRF: img src="http://169.254.169.254/latest/meta-data/"
 ```
 
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **SQL injection.** The attacker puts SQL syntax into an input that the application pastes into a database query, so the database runs the attacker's logic. Testing tools automate this. **Practise:** PortSwigger Web Security Academy SQL injection labs, or DVWA / OWASP Juice Shop on your own lab VM. **Detect:** spikes in database errors, and WAF logs showing injection patterns. **Fix:** parameterised queries, input validation, least-privilege database accounts, and a WAF.
+- **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
+
+Only test systems you own or have written permission to test.
+
 ## Linux Privilege Escalation
 
 ```bash
+# Only test systems you own or have written permission to test.
 # After gaining initial access, escalate to root
 
 # Check sudo permissions
@@ -111,10 +104,13 @@ cat /etc/os-release
 # Misconfigured services
 ps aux                           # Services running as root?
 netstat -tlnp                    # Internal services not exposed externally?
-
-# LinPEAS — automated Linux privilege escalation script
-curl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh | sh
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **Running a script straight from the internet.** Piping a downloaded script into a shell runs code you haven't read. **Practise:** copy enumeration scripts into your lab VM, read them, then run them there. **Fix:** download, verify and read a script before you run it.
+
+Only test systems you own or have written permission to test.
 
 ## Burp Suite Workflow
 

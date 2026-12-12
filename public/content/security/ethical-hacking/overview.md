@@ -85,19 +85,17 @@ Phase 5: Reporting
 ## Reconnaissance — OSINT
 
 ```bash
+# Only test systems you own or have written permission to test.
 # DNS enumeration
-nslookup -type=MX target.com
-nslookup -type=TXT target.com        # SPF, DKIM records
-dig target.com ANY                    # All DNS records
-dnsrecon -d target.com               # Comprehensive DNS recon
-amass enum -d target.com             # Subdomain enumeration
-subfinder -d target.com              # Fast subdomain discovery
+nslookup -type=MX lab.example  # your lab DNS only
+nslookup -type=TXT lab.example        # your lab DNS only — SPF, DKIM records
+dig lab.example ANY                    # your lab DNS only — All DNS records
 
 # Find subdomains
 # target.com → api.target.com, admin.target.com, vpn.target.com
 
 # WHOIS
-whois target.com                      # Registration info, nameservers
+whois lab.example                      # your lab DNS only — Registration info, nameservers
 
 # Certificate transparency (reveals subdomains)
 # https://crt.sh/?q=%.target.com
@@ -107,67 +105,57 @@ whois target.com                      # Registration info, nameservers
 # site:target.com inurl:admin
 # site:target.com "index of"
 # "target.com" "password" site:pastebin.com
-
-# theHarvester — emails, hosts, subdomains
-theHarvester -d target.com -b google,linkedin,bing
-
-# Shodan — internet-connected device search
-shodan search "org:TargetCompany"
-shodan search "ssl:target.com"
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **OSINT and passive recon.** Public sources (DNS, certificate logs, search engines, internet-wide scan data) show what an organisation exposes. **Practise:** TryHackMe OSINT rooms, or a domain you have written permission to assess — and collect only what the engagement needs. **Detect:** passive recon is largely invisible to the target, so defenders watch their own attack surface instead. **Fix:** monitor certificate transparency and DNS for unknown hosts, remove stale subdomains, and limit the staff and system details published online.
+
+Only test systems you own or have written permission to test.
 
 ## Network Scanning with Nmap
 
 ```bash
+# Only test systems you own or have written permission to test.
 # Basic scans
-nmap target.com                       # Basic scan (top 1000 ports)
-nmap -sV target.com                   # Version detection
-nmap -sV -sC target.com              # Scripts + version (default scripts)
-nmap -A target.com                    # Aggressive (OS, version, script, traceroute)
-nmap -p- target.com                   # All 65535 ports
-nmap -p 80,443,8080,8443 target.com  # Specific ports
+nmap 10.10.10.5                       # your lab VM only — Basic scan (top 1000 ports)
+nmap -sV 10.10.10.5                   # your lab VM only — Version detection
+nmap -sV -sC 10.10.10.5              # your lab VM only — Scripts + version (default scripts)
+nmap -A 10.10.10.5                    # your lab VM only — Aggressive (OS, version, script, traceroute)
+nmap -p- 10.10.10.5                   # your lab VM only — All 65535 ports
+nmap -p 80,443,8080,8443 10.10.10.5  # your lab VM only — Specific ports
 
 # Scan types
-nmap -sS target.com                   # SYN scan (stealth, default root)
-nmap -sT target.com                   # TCP connect scan
-nmap -sU target.com                   # UDP scan (slow)
-nmap -sn 192.168.1.0/24              # Ping sweep (host discovery)
+nmap -sS 10.10.10.5                   # your lab VM only — SYN scan (stealth, default root)
+nmap -sT 10.10.10.5                   # your lab VM only — TCP connect scan
+nmap -sU 10.10.10.5                   # your lab VM only — UDP scan (slow)
+nmap -sn 10.10.10.0/24              # your lab network only — Ping sweep (host discovery)
 
 # Output
-nmap -oA results target.com           # All formats (XML, text, grepable)
-nmap -oX results.xml target.com      # XML only
+nmap -oA results 10.10.10.5           # your lab VM only — All formats (XML, text, grepable)
+nmap -oX results.xml 10.10.10.5      # your lab VM only — XML only
 
 # Timing (T1=slow/stealthy, T4=fast, T5=insane)
-nmap -T4 target.com                   # Fast scan
+nmap -T4 10.10.10.5                   # your lab VM only — Fast scan
 
 # Useful NSE scripts
-nmap --script=http-title target.com
-nmap --script=ssl-cert target.com
-nmap --script=smb-enum-shares target.com
-nmap --script vuln target.com         # Check for known vulnerabilities
+nmap --script=http-title 10.10.10.5  # your lab VM only
+nmap --script=ssl-cert 10.10.10.5  # your lab VM only
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
+
+Only test systems you own or have written permission to test.
 
 ## Web Application Testing
 
 ```bash
+# Only test systems you own or have written permission to test.
 # Directory/file enumeration
-gobuster dir -u https://target.com -w /usr/share/wordlists/dirb/common.txt
-feroxbuster -u https://target.com -w wordlist.txt
-ffuf -u https://target.com/FUZZ -w wordlist.txt
-
-# Parameter fuzzing
-ffuf -u "https://target.com/api?FUZZ=test" -w params.txt
-
-# Subdomain fuzzing
-ffuf -u https://FUZZ.target.com -w subdomains.txt -H "Host: FUZZ.target.com"
-
-# Nikto — web server scanner
-nikto -h https://target.com
-
-# SQL injection testing
-sqlmap -u "https://target.com/product?id=1" --dbs
-sqlmap -u "https://target.com/login" --data="user=admin&pass=test" --forms
-# ALWAYS get authorization before using sqlmap!
+gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt  # your lab VM only
+ffuf -u http://10.10.10.5/FUZZ -w wordlist.txt  # your lab VM only
 
 # XSS payloads (manual testing)
 # <script>alert('XSS')</script>
@@ -178,30 +166,21 @@ sqlmap -u "https://target.com/login" --data="user=admin&pass=test" --forms
 # Community edition is free — use for manual web testing
 ```
 
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **SQL injection.** The attacker puts SQL syntax into an input that the application pastes into a database query, so the database runs the attacker's logic. Testing tools automate this. **Practise:** PortSwigger Web Security Academy SQL injection labs, or DVWA / OWASP Juice Shop on your own lab VM. **Detect:** spikes in database errors, and WAF logs showing injection patterns. **Fix:** parameterised queries, input validation, least-privilege database accounts, and a WAF.
+- **Web request tampering (path traversal, SSRF, command injection, parameter fuzzing).** The tester changes paths, parameters or URLs that the application trusts, to reach files, internal services or commands it should never expose. **Practise:** the matching PortSwigger Web Security Academy labs, or your own lab VM. **Detect:** web and WAF logs showing traversal sequences, internal addresses or unusual parameters, and outbound requests from the web server to internal or cloud-metadata addresses. **Fix:** strict allow-lists for paths and URLs, input validation, blocking the server's access to metadata and internal services, and least privilege for the web server account.
+
+Only test systems you own or have written permission to test.
+
 ## Password Attacks
 
-```bash
-# Password spraying (one password, many users)
-# Less likely to trigger lockout than brute force
-crackmapexec smb 192.168.1.0/24 -u users.txt -p 'Summer2024!'
+**Practise safely — concepts, detection and fixes (no commands):**
 
-# Hash cracking with Hashcat
-hashcat -m 1000 hash.txt wordlist.txt           # NTLM hashes
-hashcat -m 0 hash.txt wordlist.txt              # MD5
-hashcat -m 1800 hash.txt wordlist.txt           # SHA-512 crypt
+- **Online password guessing and spraying.** Brute force tries many passwords against one account; spraying tries one common password against many accounts to stay under lockout limits. **Practise:** TryHackMe / Hack The Box rooms, or your own lab VM. **Detect:** bursts of failed logons (Windows Event ID 4625), Kerberos pre-authentication failures (Event ID 4771), and account lockouts. **Fix:** MFA, an account lockout policy, and banned-password lists.
+- **Offline password cracking.** Once password hashes are stolen, an attacker guesses passwords offline, where no lockout applies. **Practise:** TryHackMe / Hack The Box rooms, using only the hashes the room gives you. **Detect:** the cracking itself is invisible — detect the hash theft that comes first (unexpected access to credential stores or LSASS). **Fix:** slow, salted password hashing (for example bcrypt or Argon2), long passphrases, MFA, and banned-password lists.
 
-# Hash cracking with John
-john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
-john --rules --wordlist=wordlist.txt hash.txt   # With rules (mutations)
-
-# Common wordlists
-# /usr/share/wordlists/rockyou.txt (14M passwords)
-# SecLists: https://github.com/danielmiessler/SecLists
-
-# Default credentials
-# admin/admin, admin/password, root/root
-# Always check vendor defaults for network devices
-```
+Only test systems you own or have written permission to test.
 
 ## Privilege Escalation — Linux
 

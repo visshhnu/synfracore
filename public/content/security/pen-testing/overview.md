@@ -1,5 +1,7 @@
 # Penetration Testing — Overview
 
+> Only test systems you own or have written permission to test.
+
 **Before you start:** basic networking and Linux command-line familiarity is assumed. No prior offensive-security experience is required.
 
 ## What is Penetration Testing?

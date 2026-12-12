@@ -21,18 +21,22 @@ Legal requirements:
 
 Passive recon (no direct contact with target):
 ```bash
-whois target.com                    # Domain registration info
-dig target.com any                  # DNS records
-theHarvester -d target.com -b google  # Emails, subdomains
-shodan search hostname:target.com   # Internet-exposed assets
-# LinkedIn, GitHub for employee info, code leaks
-# Google dorks: site:target.com filetype:pdf
+# Only test systems you own or have written permission to test.
+whois lab.example                    # your lab DNS only — Domain registration info
+dig lab.example any                  # your lab DNS only — DNS records
 ```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **OSINT and passive recon.** Public sources (DNS, certificate logs, search engines, internet-wide scan data) show what an organisation exposes. **Practise:** TryHackMe OSINT rooms, or a domain you have written permission to assess — and collect only what the engagement needs. **Detect:** passive recon is largely invisible to the target, so defenders watch their own attack surface instead. **Fix:** monitor certificate transparency and DNS for unknown hosts, remove stale subdomains, and limit the staff and system details published online.
+
+Only test systems you own or have written permission to test.
 
 Active recon (direct contact):
 ```bash
-nmap -sn 192.168.1.0/24     # Ping sweep (live hosts)
-nmap -sV target.com          # Service version detection
+# Only test systems you own or have written permission to test.
+nmap -sn 10.10.10.0/24     # your lab network only — Ping sweep (live hosts)
+nmap -sV 10.10.10.5          # your lab VM only — Service version detection
 ```
 
 ---
@@ -55,11 +59,12 @@ SELECT * FROM users WHERE username = '' OR 1=1--' AND password = '...'
 ```
 
 **Command Injection:**
-```bash
-# Input: ; cat /etc/passwd
-ping -c 1 8.8.8.8; cat /etc/passwd
-# Fix: never pass user input to shell, use parameterised APIs
-```
+
+**Practise safely — concepts, detection and fixes (no commands):**
+
+- **Web request tampering (path traversal, SSRF, command injection, parameter fuzzing).** The tester changes paths, parameters or URLs that the application trusts, to reach files, internal services or commands it should never expose. **Practise:** the matching PortSwigger Web Security Academy labs, or your own lab VM. **Detect:** web and WAF logs showing traversal sequences, internal addresses or unusual parameters, and outbound requests from the web server to internal or cloud-metadata addresses. **Fix:** strict allow-lists for paths and URLs, input validation, blocking the server's access to metadata and internal services, and least privilege for the web server account.
+
+Only test systems you own or have written permission to test.
 
 ---
 

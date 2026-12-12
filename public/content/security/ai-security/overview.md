@@ -1,5 +1,7 @@
 # AI Security
 
+> Only test systems you own or have written permission to test.
+
 > **The attacker's input is just more text to the model — that's the whole problem**
 
 **Category:** Defensive Security & SOC
