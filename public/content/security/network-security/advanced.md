@@ -70,8 +70,8 @@ iptables-save > /etc/iptables/rules.v4
 ufw enable && ufw allow 443/tcp && ufw status verbose
 
 # ── SSL/TLS TESTING ───────────────────────────────────────
-sslyze target.com:443                  # TLS analysis
-openssl s_client -connect t:443 -tls1_3  # Test TLS 1.3 support
+sslyze yoursite.example:443            # your own domain (e.g. yoursite.example) — TLS analysis
+openssl s_client -connect yoursite.example:443 -tls1_3  # your own domain — Test TLS 1.3 support
 nmap --script ssl-enum-ciphers -p 443 10.10.10.5  # your lab VM only — List ciphers
 
 # ── DNS SECURITY ──────────────────────────────────────────

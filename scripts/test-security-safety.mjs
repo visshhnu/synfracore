@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
-import { LEVEL1, scanText, SCOPE_LINE } from "./lib/security-safety-patterns.mjs";
+import { LEVEL1, scanText, scanTsText, SCOPE_LINE } from "./lib/security-safety-patterns.mjs";
 
 const j = (...p) => p.join("");
 const fence = (line) => j("```", "bash\n", line, "\n```\n");
@@ -23,7 +23,7 @@ const check = (name, ok) => {
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const snapshot = () => {
   const h = createHash("sha256");
-  for (const f of walk(join(process.cwd(), "public/content")).sort()) h.update(f).update(readFileSync(f));
+  for (const f of [...walk(join(process.cwd(), "public/content")), ...walk(join(process.cwd(), "lib/data/labs")), join(process.cwd(), "lib/data/labs.ts")].sort()) h.update(f).update(readFileSync(f));
   return h.digest("hex");
 };
 const before = snapshot();
@@ -74,8 +74,28 @@ check("real overview page passes as-is", scanText(real).length === 0 && real.inc
 check("real page + planted code block fails", scanText(real + "\n" + fence(SAMPLES["Brute force / spraying"])).some((x) => x.level === 1));
 check("real page with the scope line removed fails the scope check", !real.split(SCOPE_LINE).join("").includes(SCOPE_LINE));
 
+// Real lab file, mutated in memory only (SEC1b follow-up: labs are scanned too).
+const labPath = join(process.cwd(), "lib/data/labs/security.ts");
+const lab = readFileSync(labPath, "utf8");
+check("real security lab file passes as-is", scanTsText(lab).length === 0);
+const labLines = lab.split(/\r?\n/);
+const at = labLines.findIndex((l) => l.includes('{ id: "eh2"'));
+check("planting anchor found in the lab file", at > 0);
+const tplStep = j('      { id: "x1", title: "Planted", type: "command", language: "bash", code: `', SAMPLES["SQL injection tool"], "`, description: \"planted\" },");
+const planted = [...labLines.slice(0, at), tplStep, ...labLines.slice(at)].join("\n");
+const hits = scanTsText(planted);
+check("real lab file + planted command step fails Level 1 on the planted line", hits.some((x) => x.level === 1 && x.line === at + 1));
+const quoted = [...labLines.slice(0, at), j('        code: "', SAMPLES["Password cracking"], '",'), ...labLines.slice(at)].join("\n");
+check("a command inside a one-line \"...\" string is caught", scanTsText(quoted).some((x) => x.level === 1 && x.line === at + 1));
+const multi = [...labLines.slice(0, at), "        code: `echo start", SAMPLES["Credential dumping"], "`,", ...labLines.slice(at)].join("\n");
+check("a command on its own line inside a multi-line template literal is caught", scanTsText(multi).some((x) => x.level === 1 && x.line === at + 2));
+const proseStep = [...labLines.slice(0, at), j('        description: "', l2.trim(), '",'), ...labLines.slice(at)].join("\n");
+check("Level 2 caught in a lab description string", scanTsText(proseStep).some((x) => x.level === 2));
+check("Level 2 in a lab is waived when allow-listed, Level 1 is not", !scanTsText(proseStep, { allowlisted: true }).some((x) => x.level === 2) && scanTsText(planted, { allowlisted: true }).some((x) => x.level === 1));
+check("a lab nmap step at the lab VM is allowed", scanTsText(j('        code: "nmap -sV ', LAB, '",')).length === 0);
+
 const after = snapshot();
-check("no file under public/content changed during the test (SHA-256 before = after)", before === after);
+check("no file under public/content or lib/data/labs changed during the test (SHA-256 before = after)", before === after);
 
 console.log(failures ? `\ntest:security-safety — FAIL: ${failures}` : "\ntest:security-safety — all checks passed.");
 process.exit(failures ? 1 : 0);

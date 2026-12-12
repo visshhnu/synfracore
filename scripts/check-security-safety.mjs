@@ -1,4 +1,5 @@
-// SEC1b Part C: check:security-safety — runs on ALL of public/content.
+// SEC1b Part C: check:security-safety — runs on ALL of public/content and
+// (SEC1b follow-up) on the lab data files lib/data/labs.ts + lib/data/labs/*.ts.
 //
 //   Level 1: banned patterns inside code (fenced blocks and inline code)
 //            anywhere — attack/bypass signatures and offensive tool
@@ -7,6 +8,9 @@
 //            sentence, or a banned phrase. Fails unless the file is on the
 //            reviewed allow-list data/security-safety-allowlist.json
 //            (each entry: file, reason, reviewedOn).
+//   Labs:    the same Level 1 and Level 2 rules on the lab .ts files, via
+//            scanTsText (raw lines + every string literal; Level 2 on
+//            prose-like strings: titles, descriptions, hints, explanations).
 //   Scope:   every security technology's overview page (from
 //            lib/data/academies.ts, academy "security") must contain the
 //            scope line, plus any path in SCOPE_REQUIRED_EXTRA (SEC1 track
@@ -21,10 +25,12 @@ import { join, relative } from "node:path";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { buildSync } from "esbuild";
-import { scanText, SCOPE_LINE } from "./lib/security-safety-patterns.mjs";
+import { scanText, scanTsText, SCOPE_LINE } from "./lib/security-safety-patterns.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = join(ROOT, "public/content");
+const LABS_DIR = join(ROOT, "lib/data/labs");
+const LAB_FILES = [join(ROOT, "lib/data/labs.ts"), ...readdirSync(LABS_DIR).filter((f) => f.endsWith(".ts")).map((f) => join(LABS_DIR, f))];
 const ALLOWLIST_PATH = join(ROOT, "data/security-safety-allowlist.json");
 export const SCOPE_REQUIRED_EXTRA = [];
 
@@ -70,17 +76,19 @@ const files = walk(CONTENT);
 let l1 = 0;
 let l2 = 0;
 const allowUsed = new Set();
-for (const f of files) {
+const scanFile = (f, scan) => {
   const rel = relative(ROOT, f).replace(/\\/g, "/");
   const text = readFileSync(f, "utf8");
   const isAllowed = allowed.has(rel);
-  for (const v of scanText(text, { allowlisted: isAllowed })) {
+  for (const v of scan(text, { allowlisted: isAllowed })) {
     errors.push(`${rel}:${v.line} — Level ${v.level} (${v.group})`);
     if (v.level === 1) l1++;
     else l2++;
   }
-  if (isAllowed && scanText(text).some((v) => v.level === 2)) allowUsed.add(rel);
-}
+  if (isAllowed && scan(text).some((v) => v.level === 2)) allowUsed.add(rel);
+};
+for (const f of files) scanFile(f, scanText);
+for (const f of LAB_FILES) scanFile(f, scanTsText);
 for (const a of allowed) if (!allowUsed.has(a)) warnings.push(`allow-list: ${a} no longer has any Level 2 hit — remove the entry`);
 
 const scopePaths = [...loadSecurityOverviewPaths(), ...SCOPE_REQUIRED_EXTRA];
@@ -95,7 +103,7 @@ for (const p of scopePaths) {
   }
 }
 
-console.log(`check:security-safety — ${files.length} content file(s) scanned; ${scopePaths.length} page(s) need the scope line; ${allowed.size} allow-listed file(s).`);
+console.log(`check:security-safety — ${files.length} content file(s) + ${LAB_FILES.length} lab file(s) scanned; ${scopePaths.length} page(s) need the scope line; ${allowed.size} allow-listed file(s).`);
 if (warnings.length) for (const w of warnings) console.warn(`  warning: ${w}`);
 if (errors.length) {
   console.error(`\ncheck:security-safety — FAIL: ${errors.length} issue(s) (Level 1: ${l1}, Level 2: ${l2}, scope: ${scopeMissing}):\n`);

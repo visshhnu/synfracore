@@ -546,9 +546,19 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     clean: the word "keylogger" in prose, a container `/bin/sh -it`, a tool
     named alone in inline code, a lab nmap scan. It also proves no file
     under `public/content` changed, via a SHA-256 of the tree before and
-    after.
+    after. Since the SEC1b follow-up (2026-12-13) it also loads the real
+    `lib/data/labs/security.ts` and, in memory only, plants a command step
+    in a template literal, a command in a one-line `"..."` string, a
+    command on its own line inside a multi-line template literal, and a
+    Level 2 description, each of which must be caught at the right line;
+    the before/after SHA-256 now covers `lib/data/labs.ts` and
+    `lib/data/labs/` too.
 44. **`check:security-safety`** (SEC1b Part C, 2026-12-13) — scans ALL of
-    `public/content`:
+    `public/content` and, since the SEC1b follow-up (2026-12-13), the lab
+    data files `lib/data/labs.ts` and `lib/data/labs/*.ts`. Lab files go
+    through `scanTsText`: Level 1 on every raw line and every string
+    literal, Level 2 on prose-like strings (titles, descriptions, hints,
+    explanations):
     - **Level 1**, never allow-listed: attack/bypass signatures and
       offensive tool commands in fenced or inline code. The groups are AMSI
       tampering, Defender tampering, payload/handler, credential dumping,

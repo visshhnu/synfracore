@@ -235,21 +235,9 @@ for path in admin login phpinfo.php .env config.php backup.sql; do
   echo "$code http://$TARGET/$path"
 done`,
         explanation: "Always obtain written permission before scanning. Only use these techniques on: your own systems, authorized bug bounty programs, or dedicated practice sites like HackTheBox, TryHackMe, DVWA." },
-      { id: "eh2", title: "SQL injection testing", type: "command",
-        description: "Test for SQL injection on the authorized vulnerable site.",
-        code: `TARGET="testphp.vulnweb.com"
-
-# Manual test: add ' to URL parameter
-curl "http://$TARGET/artists.php?artist=1'"
-# Look for SQL errors in response
-
-# Automated testing with sqlmap
-sqlmap -u "http://$TARGET/artists.php?artist=1" --batch --level 1 --risk 1 -p artist
-
-# If found: extract database info
-sqlmap -u "http://$TARGET/artists.php?artist=1" --batch --dbs
-sqlmap -u "http://$TARGET/artists.php?artist=1" --batch -D acuart --tables`,
-        explanation: "SQL injection: unsanitized user input is embedded in SQL queries. Prevention: parameterized queries / prepared statements (never string concatenation). sqlmap automates detection and exploitation. Use only on authorized targets." },
+      { id: "eh2", title: "SQL injection — concept, practice, detection and fixes", type: "info",
+        description: "SQL injection happens when an application pastes user input straight into a database query, so input containing SQL syntax changes what the query does — for example returning other users' rows or skipping a login check. This lab teaches it as a concept only: there are no commands here. Practise it on PortSwigger Web Security Academy's free SQL injection labs, which are built and authorised for exactly this. Only test systems you own or have written permission to test.",
+        explanation: "Detect: spikes in database errors, unusual query patterns in database logs, and WAF logs showing injection attempts. Fix: parameterised queries (prepared statements) for every query, input validation, a least-privilege database user so a successful injection reaches as little data as possible, and a WAF as an extra layer — never as the only fix." },
     ],
   },
 ],

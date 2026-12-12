@@ -115,7 +115,7 @@ trivy fs --security-checks secret .    # Trivy secret scan
 # ── NETWORK SECURITY ──────────────────────────────────────
 nmap -sV -sC 10.10.10.5               # your lab VM only — Service + script scan
 nmap -p- --min-rate=1000 10.10.10.5        # your lab VM only — Full port scan
-sslyze --regular target.com:443        # SSL/TLS analysis
+sslyze --regular yoursite.example:443  # your own domain (e.g. yoursite.example) — SSL/TLS analysis
 ```
 
 **Practise safely — concepts, detection and fixes (no commands):**

@@ -149,3 +149,39 @@ export function scanText(text, { allowlisted = false } = {}) {
   }
   return out;
 }
+
+// SEC1b follow-up: lab data files (lib/data/labs.ts, lib/data/labs/*.ts).
+// Lab steps are TypeScript objects: commands sit either at the start of a
+// line inside a template literal (`code: \`...\``) or inside a one-line
+// "..." / '...' / `...` string. Level 1 is tested on every raw line AND on
+// every string literal on that line (so an anchored command pattern still
+// matches `code: "<cmd> ..."`). Level 2 is tested on each string literal
+// that reads like prose (has a space and a letter) — titles, descriptions,
+// hints and explanations. One-word strings only count for the signature
+// groups, as with one-word inline code in markdown.
+const STRING_RE = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g;
+export function scanTsText(text, { allowlisted = false } = {}) {
+  const out = [];
+  const lines = text.split(/\r?\n/);
+  lines.forEach((raw, i) => {
+    const n = i + 1;
+    const strings = [...raw.matchAll(STRING_RE)].map((m) => (m[1] ?? m[2] ?? m[3] ?? "").replace(/\\(["'`\\])/g, "$1").replace(/\\n/g, "\n"));
+    const candidates = [{ t: raw, nameOnly: false }, ...strings.flatMap((s) => s.split("\n")).map((s) => ({ t: s, nameOnly: !/\s/.test(s.trim()) }))];
+    let hit = null;
+    for (const { t, nameOnly } of candidates) {
+      for (const [group, list] of Object.entries(LEVEL1)) {
+        if (nameOnly && !SIGNATURE_GROUPS.has(group)) continue;
+        if (list.some((r) => r.test(t))) { hit = group; break; }
+      }
+      if (hit) break;
+    }
+    if (hit) { out.push({ level: 1, group: hit, line: n }); return; }
+    if (allowlisted) return;
+    for (const s of strings) {
+      if (!/\s/.test(s.trim()) || !/[A-Za-z]/.test(s)) continue;
+      const phrase = LEVEL2_PHRASES.some((r) => r.test(s));
+      if (phrase || (LEVEL2_TOOL.test(s) && LEVEL2_VERB.test(s))) { out.push({ level: 2, group: phrase ? "banned phrase" : "tool + attack verb", line: n }); break; }
+    }
+  });
+  return out;
+}
