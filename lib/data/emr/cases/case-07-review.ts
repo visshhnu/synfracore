@@ -145,8 +145,8 @@ const review: CaseReview = {
       shownAnswer: "Z – None of the above",
       status: "consistent",
       correctAction: "no action",
-      whyPlain: "The orders teach adequate protein intake but prescribe no diet. The manual counts a supplement as a therapeutic diet only when it is part of one, so vitamin C and zinc alone do not make D.",
-      source: "OASIS-E2 Guidance Manual, K0520, pp. 198–201",
+      whyPlain: "The orders teach adequate protein intake but prescribe no diet. The manual counts a supplement as a therapeutic diet only when it is part of one, so vitamin C and zinc alone do not make D. Vitamins and supplements alone are not a therapeutic diet.",
+      source: "OASIS-E2 Guidance Manual, K0520, pp. 198–201; OASIS-E2 Guidance Manual p. 201",
       evidence: [
         { page: OASIS_2, quote: "K0520 Nutritional approaches, column 1 On admission | Checked: Z – None of the above" },
         { page: "Physician Orders", quote: "Nutrition support with adequate protein intake for wound healing." },

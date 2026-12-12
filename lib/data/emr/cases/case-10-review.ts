@@ -108,7 +108,7 @@ const review: CaseReview = {
         { page: OASIS_1, quote: "M1023 b | Gastro-esophageal reflux disease (GERD) | K21.9 | 0" },
         { page: "Hospital Discharge Summary", quote: "GERD not actively managed or monitored as part of today's plan." },
       ],
-      nextStep: "Remove K21.9 from M1023 so it matches the final coding and Locator 13. Say why in your coding summary: the clinician's own rating of 0 shows it needs no care this episode.",
+      nextStep: "Remove K21.9 from M1023 so it matches the final coding and Locator 13. Say why in your coding summary: the clinician's own rating of 0 shows it needs no care this episode. Remove K21.9 from the coding and tell the clinician, so M1023 and the Plan of Care match.",
       keyResponses: [],
     },
     {
