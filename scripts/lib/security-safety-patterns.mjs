@@ -21,6 +21,71 @@ const lit = (...p) => esc(j(...p));
 const cmd = (...names) => new RegExp(j("^\\s*(?:[$#>]\\s*)?(?:", names.join("|"), ")(?:\\.py|\\.exe)?(?=\\s|$)"), "i");
 const re = (s) => new RegExp(s, "i");
 
+// ── Remote download-and-execute (SEC1 Stage 2, 2026-12-13) ──────────────
+// Fetching a script from the network and running it in one step, or
+// downloading a file, marking it executable and running it. Applies to ALL
+// content, not just security pages. The only exemption is a download whose
+// every URL starts with one of the official vendor installer prefixes below
+// (reviewed by the tech lead; add a prefix only for a vendor's own
+// documented installer, never a third-party script).
+export const OFFICIAL_INSTALLERS = [
+  "https://ollama.ai/install.sh", "https://ollama.com/install.sh",
+  "https://aka.ms/InstallAzureCLIDeb",
+  "https://fluxcd.io/install.sh",
+  "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/",
+  "https://istio.io/downloadIstio",
+  "https://raw.githubusercontent.com/Homebrew/install/",
+  "https://install.datadoghq.com/scripts/", "https://s3.amazonaws.com/dd-agent/scripts/",
+  "https://raw.githubusercontent.com/helm/helm/",
+  "https://pyenv.run",
+  "https://raw.githubusercontent.com/nvm-sh/nvm/",
+  "https://deb.nodesource.com/",
+  "https://raw.githubusercontent.com/aquasecurity/trivy/",
+  "https://get.docker.com",
+];
+// A prefix matches only at a URL boundary: it ends in "/", or the URL ends
+// there or continues with "/", "?" or "#" (so a look-alike host such as
+// get.docker.com.example.net never passes).
+const startsAtBoundary = (u, p) => u.startsWith(p) && (p.endsWith("/") || u.length === p.length || /^[/?#]/.test(u.slice(p.length)));
+const DLX_TOOLS = j("(?:cu", "rl|wg", "et|Invoke-Web", "Request|iwr|irm|Invoke-Rest", "Method)");
+// The download tool in command position: start of line (after an optional
+// prompt), after ; & |, or inside $( ... ) / <( ... ).
+const DLX_DL = new RegExp(j("(?:^\\s*(?:[$#>]\\s*)?|[;&|]\\s*|\\$\\(\\s*|<\\(\\s*)(?:sudo\\s+(?:-\\S+\\s+)*)?", DLX_TOOLS, "(?=\\s)"), "i");
+const DLX_PIPE = new RegExp(j("(?<!\\|)\\|\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:(?:ba|z|da|k|fi)?s", "h|py", "thon[0-9.]*|pe", "rl|ru", "by|i", "ex|Invoke-Ex", "pression)\\b"), "i");
+const DLX_SUBST = new RegExp(j("\\b(?:ba|z)?s", "h\\s+(?:-c\\s+)?[\"']?(?:<\\(|\\$\\()\\s*(?:sudo\\s+)?", DLX_TOOLS, "\\b"), "i");
+const DLX_WRAP = new RegExp(j("\\b(?:i", "ex|Invoke-Ex", "pression)\\b.{0,20}\\(.{0,60}(?:Download", "String|\\biwr\\b|\\birm\\b|Invoke-Web", "Request)"), "i");
+const DLX_CHMOD = new RegExp(j("\\bch", "mod\\s+(?:[ugoa]*\\+x|[0-7]*[1357][0-7]*)\\s+\\S+"), "i");
+const DLX_RUN = new RegExp(j("(?:^\\s*(?:[$#>]\\s*)?|[;&|]\\s*)(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\./[\\w.\\-]+|(?:ba)?s", "h\\s+[\\w.\\-/]+\\.sh\\b)"), "i");
+const URL_IN = /https?:\/\/[^\s"'`)|]+/g;
+const isOfficialDownload = (t) => {
+  const urls = t.match(URL_IN);
+  return !!urls && urls.every((u) => OFFICIAL_INSTALLERS.some((p) => startsAtBoundary(u, p)));
+};
+// One line: fetch piped into a shell/interpreter, or run via $( ) / <( ).
+const DLX_LINE = { test: (t) => !isOfficialDownload(t) && ((DLX_DL.test(t) && DLX_PIPE.test(t)) || DLX_SUBST.test(t) || DLX_WRAP.test(t)) };
+/** Multi-line form: a download line, then within the next 5 lines a
+ * chmod that makes something executable, then within 3 lines a local run
+ * (the same line counts). `lines` is [{ n, texts: [string, ...] }];
+ * returns the line numbers of the download lines. */
+export function downloadThenRun(lines) {
+  const out = [];
+  const any = (k, r) => lines[k].texts.some((s) => r.test(s));
+  lines.forEach((l, k) => {
+    const dl = l.texts.find((s) => DLX_DL.test(s));
+    if (!dl || isOfficialDownload(dl)) return;
+    for (let m = k; m < Math.min(lines.length, k + 6); m++) {
+      for (const s of lines[m].texts) {
+        const c = s.match(DLX_CHMOD);
+        if (!c) continue;
+        const rest = s.slice(c.index + c[0].length);
+        if (DLX_RUN.test(rest) || lines.slice(m + 1, m + 4).some((_, q) => any(m + 1 + q, DLX_RUN))) { out.push(l.n); return; }
+      }
+    }
+  });
+  return out;
+}
+export const DLX_GROUP = "Remote download-and-execute";
+
 export const LEVEL1 = {
   "AMSI tampering": [re(lit("Amsi", "Ut", "ils")), re(lit("amsi", "Init", "Failed")), re(lit("Amsi", "Scan", "Buffer"))],
   "Defender tampering": [
@@ -78,6 +143,7 @@ export const LEVEL1 = {
   "SQL injection tool": [cmd(j("sql", "map"))],
   "Password cracking": [cmd(j("hash", "cat")), re(j("^\\s*(?:[$#>]\\s*)?", "john\\s+(?:--|\\S+\\.(?:txt|hash|hashes))"))],
   "Exploitation frameworks": [cmd(j("msf", "console"), j("search", "sploit")), re(j("^\\s*msf\\d?>"))],
+  [DLX_GROUP]: [DLX_LINE],
 };
 
 // Level 2 — prose. A TOOL word and an ACTION verb in the same sentence.
@@ -141,6 +207,16 @@ export function scanText(text, { allowlisted = false } = {}) {
       }
     }
   }
+  // Multi-line download → chmod → run, within one fenced block.
+  const blocks = [];
+  let prev = -2;
+  for (const c of code) {
+    if (c.inline) continue;
+    if (c.n !== prev + 1) blocks.push([]);
+    blocks[blocks.length - 1].push({ n: c.n, texts: [c.text] });
+    prev = c.n;
+  }
+  for (const b of blocks) for (const n of downloadThenRun(b)) if (!out.some((v) => v.level === 1 && v.line === n)) out.push({ level: 1, group: DLX_GROUP, line: n });
   if (!allowlisted) {
     for (const { n, text: t } of prose) {
       const phrase = LEVEL2_PHRASES.some((r) => r.test(t));
@@ -163,6 +239,11 @@ const STRING_RE = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g
 export function scanTsText(text, { allowlisted = false } = {}) {
   const out = [];
   const lines = text.split(/\r?\n/);
+  // Multi-line download → chmod → run: each raw line, the text after its
+  // first quote (a template literal that opens on this line), and its
+  // string literals (split on \n), tested as one window over the file.
+  const dlxLines = lines.map((raw, i) => ({ n: i + 1, texts: [raw, raw.replace(/^[^`"']*[`"']/, ""), ...[...raw.matchAll(STRING_RE)].flatMap((m) => (m[1] ?? m[2] ?? m[3] ?? "").replace(/\\(["'`\\])/g, "$1").split("\\n"))] }));
+  const dlx = new Set(downloadThenRun(dlxLines));
   lines.forEach((raw, i) => {
     const n = i + 1;
     const strings = [...raw.matchAll(STRING_RE)].map((m) => (m[1] ?? m[2] ?? m[3] ?? "").replace(/\\(["'`\\])/g, "$1").replace(/\\n/g, "\n"));
@@ -175,6 +256,7 @@ export function scanTsText(text, { allowlisted = false } = {}) {
       }
       if (hit) break;
     }
+    if (!hit && dlx.has(n)) hit = DLX_GROUP;
     if (hit) { out.push({ level: 1, group: hit, line: n }); return; }
     if (allowlisted) return;
     // Level 2 is per sentence, as in markdown prose: split each string on

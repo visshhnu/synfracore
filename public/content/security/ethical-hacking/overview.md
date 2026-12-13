@@ -214,10 +214,11 @@ uname -r                              # Kernel version
 echo $PATH
 # If writable dir in PATH before system dirs: place malicious binary
 
-# Automated enumeration
-wget https://raw.githubusercontent.com/carlospolop/PEASS-ng/master/linPEAS/linpeas.sh
-chmod +x linpeas.sh && ./linpeas.sh
 ```
+
+- **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.
+
+Only test systems you own or have written permission to test.
 
 ## Penetration Test Report Structure
 

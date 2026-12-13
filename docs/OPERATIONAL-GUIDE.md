@@ -681,8 +681,18 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       tampering, Defender tampering, payload/handler, credential dumping,
       reverse-shell one-liners, phishing kits, keylogger code (code only,
       never the word), AD credential attacks, MITM/poisoning, brute
-      force/spraying, SQL injection tool, password cracking, and
-      exploitation frameworks.
+      force/spraying, SQL injection tool, password cracking, exploitation
+      frameworks, and remote download-and-execute (SEC1 Stage 2,
+      2026-12-13).
+    - **Remote download-and-execute** applies to every page, not only
+      security pages. It catches a fetch piped into a shell or interpreter,
+      a fetch run through `$( )`/`<( )`, and a download followed within a
+      few lines by `chmod +x` and a local run. The only exemption is a
+      download whose every URL starts, at a URL boundary, with a prefix in
+      `OFFICIAL_INSTALLERS` (`scripts/lib/security-safety-patterns.mjs`):
+      vendors' own documented installers (Helm, nvm, Flux, Istio, Azure CLI,
+      Docker, Ollama, Datadog and others). Add a prefix only for a vendor's
+      own installer, after tech-lead review, never for a third-party script.
     - **Level 2**: a tool or target word plus an attack verb in one prose
       sentence, or a banned phrase. It fails unless the file is in
       `data/security-safety-allowlist.json` (`file`, `reason`,

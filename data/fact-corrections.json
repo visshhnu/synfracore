@@ -8937,5 +8937,79 @@
     "date": "2026-12-13",
     "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
     "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "kind": "safety-removal",
+    "oldSha256": "232149dc82974957053529551e33ae7c57bca3358428c7f4baae40ac0b576857",
+    "context": "## Privilege Escalation — Linux",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet. Old fact recorded by hash only."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "kind": "safety-removal",
+    "oldSha256": "7d90b50cb6e12849c0150dfeb5aa4a4a3a0dada8e6227cb227e9eb55265dd37d",
+    "context": "## Privilege Escalation — Linux",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet. Old fact recorded by hash only."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "new": "```bash\n# System information\nwhoami && id\nuname -a\ncat /etc/os-release\n\n# Find SUID binaries (run as owner)\nfind / -perm -4000 -type f 2>/dev/null\n# Check GTFOBins: https://gtfobins.github.io\n\n# Writable files/directories\nfind / -writable -type f 2>/dev/null | grep -v proc\nfind /etc -writable 2>/dev/null\n\n# Sudo permissions\nsudo -l                               # What can this user sudo?\n# If: (ALL) NOPASSWD: /usr/bin/vim\n# Then: sudo vim -c ':!/bin/bash'\n\n# Cron jobs\ncat /etc/crontab\nls -la /etc/cron.*\ncrontab -l\n\n# Kernel exploits\nuname -r                              # Kernel version\n# Search for CVEs against this version\n# DirtyCow (CVE-2016-5195), PwnKit (CVE-2021-4034)\n\n# PATH hijacking\necho $PATH\n# If writable dir in PATH before system dirs: place malicious binary\n\n```",
+    "context": "```bash\n# System information\nwhoami && id\nuname -a\ncat /etc/os-release\n\n# Find SUID binaries (run as owner)\nfind / -perm -4000 -type f 2>/dev/null\n# Check GTFOBins: https://gtfobins.github.io\n\n# Writable files/directories\nfind / -writable -type f 2>/dev/null | grep -v proc\nfind /etc -writable 2>/dev/null\n\n# Sudo permissions\nsudo -l                               # What can this user sudo?\n# If: (ALL) NOPASSWD: /usr/bin/vim\n# Then: sudo vim -c ':!/bin/bash'\n\n# Cron jobs\ncat /etc/crontab\nls -la /etc/cron.*\ncrontab -l\n\n# Kernel exploits\nuname -r                              # Kernel version\n# Search for CVEs against this version\n# DirtyCow (CVE-2016-5195), PwnKit (CVE-2021-4034)\n\n# PATH hijacking\necho $PATH\n# If writable dir in PATH before system dirs: place malicious binary\n\n```",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "new": "`find`",
+    "context": "- **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "new": "`/etc/crontab`",
+    "context": "- **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "new": "`/tmp`",
+    "context": "- **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "new": "`/dev/shm`",
+    "context": "- **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "new": "`PATH`",
+    "context": "- **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/overview.md",
+    "new": "`noexec`",
+    "context": "- **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.",
+    "date": "2026-12-13",
+    "source": "SEC1 Stage 2 pre-commit, tech lead decision 2026-12-13: remove download-and-run step for an enumeration script; detection/fix guidance per auditd and sudoers(5) man pages (https://man7.org/linux/man-pages/man8/auditd.8.html, https://www.sudo.ws/docs/man/sudoers.man/)",
+    "note": "SEC1 Stage 2 first commit: automated-enumeration download/run lines replaced with concept → lab-VM-only → detect → fix bullet."
   }
 ]
