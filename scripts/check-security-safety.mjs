@@ -27,7 +27,7 @@ import { join, relative } from "node:path";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { buildSync } from "esbuild";
-import { scanText, scanTsText, SCOPE_LINE } from "./lib/security-safety-patterns.mjs";
+import { scanText, scanTsText, SCOPE_LINE, labTargetViolations, LAB_TARGET_GROUP, TRACK_DIR } from "./lib/security-safety-patterns.mjs";
 
 const ROOT = process.cwd();
 const CONTENT = join(ROOT, "public/content");
@@ -41,6 +41,11 @@ export const SCOPE_REQUIRED_EXTRA = [
   "public/content/security/ethical-hacking/track/03-security-fundamentals.md",
   "public/content/security/ethical-hacking/track/04-law-ethics-scope.md",
   "public/content/security/ethical-hacking/track/05-safe-home-lab.md",
+  // SEC1 Stage 2 — Level 2 module lessons.
+  "public/content/security/ethical-hacking/track/06-recon-osint.md",
+  "public/content/security/ethical-hacking/track/07-scanning-enumeration.md",
+  "public/content/security/ethical-hacking/track/08-vulnerability-assessment-cvss.md",
+  "public/content/security/ethical-hacking/track/09-web-owasp-top10.md",
 ];
 
 function loadSecurityOverviewPaths() {
@@ -97,6 +102,18 @@ const scanFile = (f, scan) => {
   if (isAllowed && scan(text).some((v) => v.level === 2)) allowUsed.add(rel);
 };
 for (const f of files) scanFile(f, scanText);
+// Career-track lessons: recon/scanning commands may target only the lab
+// (10.10.10.0/24, 127.0.0.1, lab.example). Counted as Level 1.
+let trackFiles = 0;
+for (const f of files) {
+  const rel = relative(ROOT, f).replace(/\\/g, "/");
+  if (!rel.startsWith(TRACK_DIR)) continue;
+  trackFiles++;
+  for (const v of labTargetViolations(readFileSync(f, "utf8"))) {
+    errors.push(`${rel}:${v.line} — Level 1 (${LAB_TARGET_GROUP})`);
+    l1++;
+  }
+}
 for (const f of DATA_FILES) scanFile(f, scanTsText);
 for (const a of allowed) if (!allowUsed.has(a)) warnings.push(`allow-list: ${a} no longer has any Level 2 hit — remove the entry`);
 
@@ -112,7 +129,7 @@ for (const p of scopePaths) {
   }
 }
 
-console.log(`check:security-safety — ${files.length} content file(s) + ${DATA_FILES.length} lib/data .ts file(s) scanned; ${scopePaths.length} page(s) need the scope line; ${allowed.size} allow-listed file(s).`);
+console.log(`check:security-safety — ${files.length} content file(s) + ${DATA_FILES.length} lib/data .ts file(s) scanned; ${trackFiles} track lesson(s) checked for lab-only targets; ${scopePaths.length} page(s) need the scope line; ${allowed.size} allow-listed file(s).`);
 if (warnings.length) for (const w of warnings) console.warn(`  warning: ${w}`);
 if (errors.length) {
   console.error(`\ncheck:security-safety — FAIL: ${errors.length} issue(s) (Level 1: ${l1}, Level 2: ${l2}, scope: ${scopeMissing}):\n`);

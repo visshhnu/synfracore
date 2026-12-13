@@ -856,5 +856,69 @@
     "preparedBy": null,
     "reviewer": null,
     "note": "Sections 43 and 66 summarised from the official India Code PDF (Section 43 on PDF pages 18–19, Section 66 on pages 23–24). The PDF's amendment footnotes run to 2017; later amendments not yet checked. Not legal advice. DPDP Act 2023 s.44(2)(a) omits IT Act s.43A once in force; its commencement date was not confirmed from an official source on 2026-12-13."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/recon-osint": {
+    "sources": [
+      {
+        "name": "RFC 2606 — Reserved Top Level DNS Names (.example)",
+        "url": "https://www.rfc-editor.org/rfc/rfc2606"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "SEC1 Stage 2 Level 2. Recon is practised only on the learner's own footprint and a private lab DNS zone for lab.example on 127.0.0.1; no real organisation is researched."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/vulnerability-assessment-cvss": {
+    "sources": [
+      {
+        "name": "FIRST — Common Vulnerability Scoring System (current version)",
+        "url": "https://www.first.org/cvss/"
+      },
+      {
+        "name": "FIRST — CVSS v4.0 Specification Document",
+        "url": "https://www.first.org/cvss/v4-0/specification-document"
+      },
+      {
+        "name": "FIRST — Exploit Prediction Scoring System (EPSS)",
+        "url": "https://www.first.org/epss/"
+      },
+      {
+        "name": "CISA — Known Exploited Vulnerabilities Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "name": "CISA — Reducing the Significant Risk of Known Exploited Vulnerabilities (KEV criteria)",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities"
+      },
+      {
+        "name": "CISA — BOD 26-04: Prioritizing Security Updates Based on Risk",
+        "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "CVSS v4.0 metric groups, base metrics, nomenclature and the severity scale (Table 22) checked against FIRST's specification. KEV description, the three criteria and CISA's recommendation for all organisations checked against CISA's pages. BOD 26-04 (10 June 2026) supersedes BOD 22-01; its remediation-time table was not read, so the page gives no day counts."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/web-owasp-top10": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025 — list and introduction",
+        "url": "https://top10.owasp.org/2025/"
+      },
+      {
+        "name": "OWASP Top 10:2025 — A01 Broken Access Control (category pages A01–A10 on the same site)",
+        "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+      },
+      {
+        "name": "OWASP Juice Shop (official repository — Docker run command)",
+        "url": "https://github.com/juice-shop/juice-shop"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Category order, names and the 2021→2025 changes checked against top10.owasp.org/2025; prevention points paraphrased from the ten category pages. The site does not state a release date for the 2025 edition. No attack payloads on the page — concepts and fixes only."
   }
 }

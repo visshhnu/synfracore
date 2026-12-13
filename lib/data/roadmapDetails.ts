@@ -416,17 +416,21 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
   // step links (via `href`) to its own module lesson page,
   // /roadmaps/cybersecurity-ethical-hacking/<module> (lib/data/tracks/
   // cybersecurity.ts); techLink names the existing topic page the module
-  // builds on. Only Level 1 (modules 1–5) is written so far.
+  // builds on. Level 1 (modules 1–5) and Level 2 modules 6–9 are written.
   "cybersecurity-ethical-hacking": {
     description: "A structured, legal path into security: networks, operating systems, security basics, the law, and a safe home lab first — then methodology and job-ready skills.",
     whyChoose: "Every lesson teaches the concept, where to practise it legally, how defenders detect it and how to fix it. Hands-on work happens only in your own isolated lab or on authorised training platforms.",
-    skills: ["Networking for security", "Linux and Windows basics", "Security fundamentals", "IT Act 2000 and rules of engagement", "Safe lab setup"],
+    skills: ["Networking for security", "Linux and Windows basics", "Security fundamentals", "IT Act 2000 and rules of engagement", "Safe lab setup", "Recon and OSINT", "Scanning and enumeration", "Vulnerability assessment and CVSS", "OWASP Top 10:2025"],
     techLinks: [
       { name: "Network Security — Fundamentals", academy: "security", slug: "network-security", section: "fundamentals" },
       { name: "Ethical Hacking — Prerequisites", academy: "security", slug: "ethical-hacking", section: "prerequisites" },
       { name: "Security Fundamentals", academy: "security", slug: "security-fundamentals", section: "fundamentals" },
       { name: "Penetration Testing — Overview", academy: "security", slug: "pen-testing", section: "overview" },
       { name: "Ethical Hacking — Overview", academy: "security", slug: "ethical-hacking", section: "overview" },
+      { name: "Ethical Hacking — Fundamentals", academy: "security", slug: "ethical-hacking", section: "fundamentals" },
+      { name: "Network Security — Intermediate", academy: "security", slug: "network-security", section: "intermediate" },
+      { name: "Penetration Testing — Fundamentals", academy: "security", slug: "pen-testing", section: "fundamentals" },
+      { name: "Penetration Testing — Intermediate", academy: "security", slug: "pen-testing", section: "intermediate" },
     ],
     steps: [
       { label: "Module 1 — Networks for Security", techLink: { name: "Network Security — Fundamentals", academy: "security", slug: "network-security", section: "fundamentals" }, href: "/roadmaps/cybersecurity-ethical-hacking/networks-for-security" },
@@ -434,17 +438,21 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Module 3 — Security Fundamentals", techLink: { name: "Security Fundamentals", academy: "security", slug: "security-fundamentals", section: "fundamentals" }, href: "/roadmaps/cybersecurity-ethical-hacking/security-fundamentals" },
       { label: "Module 4 — Law, Ethics & Scope", techLink: { name: "Penetration Testing — Overview", academy: "security", slug: "pen-testing", section: "overview" }, href: "/roadmaps/cybersecurity-ethical-hacking/law-ethics-scope" },
       { label: "Module 5 — Safe Home Lab", techLink: { name: "Ethical Hacking — Overview", academy: "security", slug: "ethical-hacking", section: "overview" }, href: "/roadmaps/cybersecurity-ethical-hacking/safe-home-lab" },
+      { label: "Module 6 — Recon & OSINT", techLink: { name: "Ethical Hacking — Fundamentals", academy: "security", slug: "ethical-hacking", section: "fundamentals" }, href: "/roadmaps/cybersecurity-ethical-hacking/recon-osint" },
+      { label: "Module 7 — Scanning & Enumeration", techLink: { name: "Network Security — Intermediate", academy: "security", slug: "network-security", section: "intermediate" }, href: "/roadmaps/cybersecurity-ethical-hacking/scanning-enumeration" },
+      { label: "Module 8 — Vulnerability Assessment & CVSS", techLink: { name: "Penetration Testing — Fundamentals", academy: "security", slug: "pen-testing", section: "fundamentals" }, href: "/roadmaps/cybersecurity-ethical-hacking/vulnerability-assessment-cvss" },
+      { label: "Module 9 — Web Security & OWASP Top 10", techLink: { name: "Penetration Testing — Intermediate", academy: "security", slug: "pen-testing", section: "intermediate" }, href: "/roadmaps/cybersecurity-ethical-hacking/web-owasp-top10" },
     ],
     nextSteps: {
       learn: [{ label: "Security Engineer roadmap", href: "/roadmaps/security-engineer" }],
-      practice: [{ label: "Cybersecurity Level 1 Practice (50 questions)", href: "/practice/cybersecurity-level-1" }],
+      practice: [{ label: "Cybersecurity Level 1 Practice (50 questions)", href: "/practice/cybersecurity-level-1" }, { label: "Cybersecurity Level 2 Practice (modules 6–9, 40 questions so far)", href: "/practice/cybersecurity-level-2" }],
       interview: { label: "Security Engineer Interview Prep", href: "/interview/security-engineer" },
       resume: true,
     },
     salaryRange: "Pay depends on the role (SOC analyst, VAPT analyst, pen tester) and the city — check current listings. Cited ranges come in the career module.",
     jobTitles: ["SOC Analyst (L1)", "VAPT Analyst", "Penetration Tester", "Security Engineer"],
     topEmployers: ["IT services firms", "Banks and BFSI", "Security consultancies", "CERT-In empanelled audit firms"],
-    timelineNote: "Level 1 (Foundations, modules 1–5) is live. Levels 2 (methodology) and 3 (job-ready) are being written.",
+    timelineNote: "Level 1 (Foundations, modules 1–5) is live. Level 2 (methodology) is being written: modules 6–9 so far. Level 3 (job-ready) follows.",
     color: "#EF4444",
   },
   "database-engineer": {

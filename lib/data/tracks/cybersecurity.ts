@@ -6,8 +6,8 @@
 // module's 10 practice questions are the questions in the level's practice
 // set whose `domain` equals the module's `practiceDomain`.
 //
-// Only Level 1 (modules 1–5) is written so far. Levels 2 and 3 are added
-// here as they are approved (see the Part G module map in
+// Level 1 (modules 1–5) and Level 2 modules 6–9 are written. The rest of
+// Level 2 (10–13) and Level 3 are added here as they are approved (see the Part G module map in
 // docs/OPERATIONAL-GUIDE.md, "Cybersecurity track").
 
 export type TrackModule = {
@@ -37,7 +37,7 @@ const BASE = "security/ethical-hacking/track";
 export const cybersecurityTrack: Track = {
   slug: "cybersecurity-ethical-hacking",
   title: "Cybersecurity & Ethical Hacking",
-  practiceSetByLevel: { 1: "cybersecurity-level-1" },
+  practiceSetByLevel: { 1: "cybersecurity-level-1", 2: "cybersecurity-level-2" },
   modules: [
     {
       num: 1,
@@ -93,6 +93,50 @@ export const cybersecurityTrack: Track = {
       contentPath: `${BASE}/05-safe-home-lab`,
       home: { name: "Ethical Hacking — Overview", academy: "security", slug: "ethical-hacking", section: "overview" },
       practiceDomain: "Module 5 — Safe home lab",
+    },
+    {
+      num: 6,
+      slug: "recon-osint",
+      title: "Reconnaissance and OSINT",
+      seoTitle: "Recon & OSINT — Module 6",
+      description: "Passive and active reconnaissance, open sources, DNS records, SPF and DMARC, and building an attack-surface list — practised on your own lab zone only.",
+      level: 2,
+      contentPath: `${BASE}/06-recon-osint`,
+      home: { name: "Ethical Hacking — Fundamentals", academy: "security", slug: "ethical-hacking", section: "fundamentals" },
+      practiceDomain: "Module 6 — Recon and OSINT",
+    },
+    {
+      num: 7,
+      slug: "scanning-enumeration",
+      title: "Scanning and Enumeration",
+      seoTitle: "Scanning & Enumeration — Module 7",
+      description: "Host discovery, port states, service detection and enumeration of your own lab target, a service inventory, and how defenders see and reduce scans.",
+      level: 2,
+      contentPath: `${BASE}/07-scanning-enumeration`,
+      home: { name: "Network Security — Intermediate", academy: "security", slug: "network-security", section: "intermediate" },
+      practiceDomain: "Module 7 — Scanning and enumeration",
+    },
+    {
+      num: 8,
+      slug: "vulnerability-assessment-cvss",
+      title: "Vulnerability Assessment and CVSS",
+      seoTitle: "Vulnerability Assessment & CVSS — Module 8",
+      description: "CVE, CWE and the assessment cycle, CVSS v4.0 from FIRST, CISA's Known Exploited Vulnerabilities catalog, and a prioritised findings table for your lab.",
+      level: 2,
+      contentPath: `${BASE}/08-vulnerability-assessment-cvss`,
+      home: { name: "Penetration Testing — Fundamentals", academy: "security", slug: "pen-testing", section: "fundamentals" },
+      practiceDomain: "Module 8 — Vulnerability assessment and CVSS",
+    },
+    {
+      num: 9,
+      slug: "web-owasp-top10",
+      title: "Web Security and the OWASP Top 10:2025",
+      seoTitle: "Web Security & OWASP Top 10 — Module 9",
+      description: "How web apps handle requests, sessions and cookies, all ten OWASP Top 10:2025 categories with fixes, and a safe lab on OWASP Juice Shop.",
+      level: 2,
+      contentPath: `${BASE}/09-web-owasp-top10`,
+      home: { name: "Penetration Testing — Intermediate", academy: "security", slug: "pen-testing", section: "intermediate" },
+      practiceDomain: "Module 9 — Web security and OWASP Top 10",
     },
   ],
 };

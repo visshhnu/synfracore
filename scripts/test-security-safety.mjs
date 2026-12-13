@@ -11,7 +11,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
-import { LEVEL1, scanText, scanTsText, SCOPE_LINE, DLX_GROUP } from "./lib/security-safety-patterns.mjs";
+import { LEVEL1, scanText, scanTsText, SCOPE_LINE, DLX_GROUP, labTargetViolations, TRACK_DIR } from "./lib/security-safety-patterns.mjs";
 
 const j = (...p) => p.join("");
 const fence = (line) => j("```", "bash\n", line, "\n```\n");
@@ -132,6 +132,28 @@ check("download-and-execute: caught in a multi-line lab template literal, on the
 let prefix = null;
 try { prefix = execFileSync("git", ["show", "5e476eb:public/content/security/ethical-hacking/overview.md"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch {}
 check("download-and-execute: the real pre-fix overview page fails at line 218", prefix !== null && scanText(prefix).some((x) => x.group === DLX_GROUP && x.line === 218));
+
+// SEC1 Stage 2 Level 2: lab-target rule for track lessons. Planted in
+// memory only; the "outside" targets are reserved documentation names and
+// addresses (RFC 2606 / RFC 5737), never a real system.
+const lt = (line) => labTargetViolations(fence(line)).length;
+const SCAN = j("nm", "ap -sV ");
+check("lab-target: a scan of the lab VM is allowed", lt(j(SCAN, LAB)) === 0);
+check("lab-target: a scan of the lab network is allowed", lt(j(SCAN, "10.10.10.0/24")) === 0);
+check("lab-target: a scan of lab.example and its subdomains is allowed", lt(j(SCAN, "lab.example app.lab.example")) === 0);
+check("lab-target: an output file name is not a target", lt(j(SCAN, LAB, " -oN scan-results.txt")) === 0);
+check("lab-target: a scan of an address outside the lab fails", lt(j(SCAN, "192.0.2.10")) === 1);
+check("lab-target: a scan of a network outside the lab fails", lt(j(SCAN, "198.51.100.0/24")) === 1);
+check("lab-target: a scan of another host name fails", lt(j(SCAN, "target.example.com")) === 1);
+check("lab-target: a look-alike lab name fails", lt(j(SCAN, "lab.example.net")) === 1);
+check("lab-target: a DNS query to an outside server fails", lt(j("di", "g @192.0.2.53 lab.example")) === 1);
+check("lab-target: a web request to an outside host fails", lt(j("cu", "rl -I https://www.example.org/")) === 1);
+check("lab-target: a web request to the lab is allowed", lt(j("cu", "rl -I http://lab.example/")) === 0);
+check("lab-target: a sudo-prefixed scan outside the lab fails", lt(j("sudo ", SCAN, "203.0.113.7")) === 1);
+check("lab-target: an isolation ping is not a recon command", lt("ping -c 2 1.1.1.1") === 0);
+check("lab-target: a comment naming an outside host does not count", lt(j(SCAN, LAB, " # not www.example.org")) === 0);
+check("lab-target: inline code is checked too", labTargetViolations(j("Run `", SCAN, "192.0.2.10` now.\n")).length === 1);
+for (const f of readdirSync(join(process.cwd(), TRACK_DIR))) check(`lab-target: real track lesson ${f} passes as-is`, labTargetViolations(readFileSync(join(process.cwd(), TRACK_DIR, f), "utf8")).length === 0);
 
 const after = snapshot();
 check("no file under public/content or lib/data changed during the test (SHA-256 before = after)", before === after);

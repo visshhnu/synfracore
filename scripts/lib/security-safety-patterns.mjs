@@ -270,3 +270,48 @@ export function scanTsText(text, { allowlisted = false } = {}) {
   });
   return out;
 }
+
+// ── Lab-target rule (SEC1 Stage 2 Level 2, 2026-12-14) ───────────────────
+// Career-track lessons (public/content/security/ethical-hacking/track/)
+// may show recon, scanning and enumeration commands only against the
+// course's own lab: 10.10.10.0/24, 127.0.0.1, lab.example or a name under
+// it. Any other IPv4 address or host name on a recon-tool command line is
+// a violation. Connectivity checks (ping, traceroute) are not recon and are
+// not tested — Module 5 uses a ping that is meant to fail to prove
+// isolation. Tool names are joined from fragments, as above.
+const RECON_TOOLS = [
+  j("nm", "ap"), j("mass", "can"), j("rust", "scan"), j("nik", "to"), j("gob", "uster"), j("ff", "uf"), j("di", "rb"), j("ferox", "buster"),
+  j("what", "web"), j("wp", "scan"), j("enum4", "linux(?:-ng)?"), j("smb", "client"), j("smb", "map"), j("rpc", "client"), j("ldap", "search"),
+  "dig", j("ns", "lookup"), "host", "whois", j("cu", "rl"), j("wg", "et"), "nc", j("nc", "at"), "telnet", j("openssl\\s+s_", "client"), j("ssl", "scan"),
+  j("test", "ssl(?:\\.sh)?"), j("the", "Harvester"), j("am", "ass"), j("sub", "finder"), j("dns", "recon"), j("dns", "enum"),
+  j("snmp", "walk"), j("onesixty", "one"), j("show", "mount"), j("nuc", "lei"),
+];
+const RECON_CMD = new RegExp(j("(?:^\\s*(?:[$#>]\\s*)?|[;&|]\\s*)(?:sudo\\s+(?:-\\S+\\s+)*)?(?:", RECON_TOOLS.join("|"), ")(?=\\s|$)"), "i");
+const FILE_EXT = /\.(?:txt|xml|json|html?|csv|log|conf|cfg|pcap(?:ng)?|gnmap|nmap|md|sh|py|out|key|crt|pem|zone|ya?ml|ini)$/i;
+const isLabIp = (ip) => /^10\.10\.10\.\d{1,3}$/.test(ip) || ip === "127.0.0.1";
+const isLabHost = (h) => /^(?:[a-z0-9-]+\.)*lab\.example\.?$/i.test(h);
+/** Returns [{ line }] for every recon-tool command line in a track lesson
+ * that names a target outside the lab. Never returns the text itself. */
+export function labTargetViolations(text) {
+  const out = [];
+  const { code } = splitMarkdown(text);
+  for (const { n, text: t } of code) {
+    if (!RECON_CMD.test(t)) continue;
+    const cmdPart = t.replace(/\s#\s.*$/, "");
+    const tokens = cmdPart
+      .replace(/[a-z][a-z0-9+.-]*:\/\//gi, " ")
+      .split(/[\s,;|()'"=@<>]+/)
+      .map((s) => s.replace(/^[^a-z0-9]+/i, "").replace(/[/:?#].*$/, "").replace(/\.$/, ""))
+      .filter(Boolean);
+    const bad = tokens.some((tok) => {
+      if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(tok)) return !isLabIp(tok);
+      if (/^\d{1,3}(?:\.\d{1,3}){3}\/\d{1,2}$/.test(tok)) return !tok.startsWith("10.10.10.");
+      if (/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(tok) && !FILE_EXT.test(tok) && !/^-/.test(tok)) return !isLabHost(tok);
+      return false;
+    });
+    if (bad) out.push({ line: n });
+  }
+  return out;
+}
+export const LAB_TARGET_GROUP = "Recon target outside the lab";
+export const TRACK_DIR = "public/content/security/ethical-hacking/track/";

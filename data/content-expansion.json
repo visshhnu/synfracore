@@ -122,5 +122,9 @@
   "public/content/security/ethical-hacking/track/02-linux-windows-basics.md",
   "public/content/security/ethical-hacking/track/03-security-fundamentals.md",
   "public/content/security/ethical-hacking/track/04-law-ethics-scope.md",
-  "public/content/security/ethical-hacking/track/05-safe-home-lab.md"
+  "public/content/security/ethical-hacking/track/05-safe-home-lab.md",
+  "public/content/security/ethical-hacking/track/06-recon-osint.md",
+  "public/content/security/ethical-hacking/track/07-scanning-enumeration.md",
+  "public/content/security/ethical-hacking/track/08-vulnerability-assessment-cvss.md",
+  "public/content/security/ethical-hacking/track/09-web-owasp-top10.md"
 ]

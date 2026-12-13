@@ -748,8 +748,8 @@ covered by the architecture overview above.
     scope line, the TrustLine, the lesson (through
     `components/tracks/TrackLesson.tsx`, the same renderer as the academy
     pages) and the module's 10 practice questions. Those questions are the
-    level's practice set (`cybersecurity-level-1`, 50 questions) filtered by
-    `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
+    level's practice set (`cybersecurity-level-1`, 50 questions;
+    `cybersecurity-level-2`, 40 of 80 so far) filtered by `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
     in `lib/content/index.ts`.
   - **Roadmap steps:** each step has an optional `href` to its module page.
     `techLink` stays required and names the topic page the module builds
@@ -759,11 +759,24 @@ covered by the architecture overview above.
     whose lesson file exists.
   - **Guards:**
     - every lesson is in `SCOPE_REQUIRED_EXTRA` (`check:security-safety`);
+    - **lab-only targets** (Level 2, 2026-12-14): in any lesson under
+      `public/content/security/ethical-hacking/track/`, a recon or scanning
+      command (Nmap, `dig`, `curl`, `smbclient` and similar — the list is
+      `RECON_TOOLS` in `scripts/lib/security-safety-patterns.mjs`, built from
+      fragments) may name only 10.10.10.0/24, 127.0.0.1, `lab.example` or a
+      name under it. Anything else is a Level 1 failure. Ping and traceroute
+      are not checked (Module 5's isolation test pings an outside address on
+      purpose). `test:security-safety` plants outside targets in memory only;
+      they use reserved documentation names and addresses;
     - every lesson is in `data/content-expansion.json`, because these are
       new files;
     - each module page is in the sitemap, dated by its lesson file.
   - **Module 4 (law):** IT Act 2000 Sections 43 and 66 are summarised from
     the India Code PDF (`data/page-trust.json` has the source).
+  - **Level 2 sources:** Module 8 uses CVSS v4.0 (FIRST) and CISA's KEV
+    catalog. BOD 26-04 replaced BOD 22-01 on 10 June 2026. Module 9 uses
+    top10.owasp.org/2025. All of these are in `data/page-trust.json`. Re-check
+    them when FIRST, CISA or OWASP publish a new version.
   - **To add a module:**
     1. Write the lesson (goal, lesson, lab, detect and fix, checklist, scope
        line).
@@ -772,7 +785,7 @@ covered by the architecture overview above.
        file to `SCOPE_REQUIRED_EXTRA` and `content-expansion.json`.
     3. Add 10 questions with the module's `practiceDomain` to the level's
        practice set.
-  - **Not done yet:** Levels 2 and 3, module completion ticks (G0), the mock
+  - **Not done yet:** Level 2 modules 10–13 (and practice questions 41–80), Level 3, module completion ticks (G0), the mock
     exam and the certificate are later SEC1 stages.
 - **Career Tracks** — a roadmap's `nextSteps` block
   (`lib/data/roadmapDetails.ts`) is the live career-guidance content;
