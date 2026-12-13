@@ -178,14 +178,18 @@ On Windows, these Security log events show privilege changes (titles from Micros
 |---|---|
 | 4672 | Special privileges assigned to new logon |
 | 4720 | A user account was created |
+| 4728 | A member was added to a security-enabled global group |
 | 4732 | A member was added to a security-enabled local group |
+| 4756 | A member was added to a security-enabled universal group |
+
+The three member-added events differ by the group's scope: 4732 for local groups such as a computer's Administrators group, and — in an Active Directory domain (Module 12) — 4728 for global groups and 4756 for universal groups.
 
 | What a defender sees | What it might mean | How to fix or reduce it |
 |---|---|---|
 | A `sudo` log line for a user who doesn't normally use it, or a refused `sudo` attempt | Someone testing what an account can do | Alert on new or refused sudo use; review the account |
 | A new setuid file not owned by any package | A backdoor or a mistake | Compare against your baseline; remove the bit; investigate how it got there |
 | A script run by root that ordinary users can write to | An easy route to root | Owner root, permissions 755 or stricter |
-| 4732 — a user added to Administrators | Possible escalation or persistence | Alert on changes to admin groups; confirm each one against a change ticket |
+| 4732 — a user added to Administrators (or 4728 / 4756 for domain global or universal admin groups) | Possible escalation or persistence | Alert on changes to admin groups; confirm each one against a change ticket |
 | 4672 for an account that shouldn't be privileged | An account gained admin rights | Review group membership; least privilege |
 | The same local admin password on many machines | One stolen password opens them all | Windows LAPS |
 | Staff working daily as administrators | Every mistake runs with full rights | Separate admin accounts; standard accounts for daily work |
@@ -204,7 +208,8 @@ On Windows, these Security log events show privilege changes (titles from Micros
 ## Sources
 
 - Microsoft Learn — Windows LAPS overview: https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
-- Microsoft Learn — security audit events 4672, 4720 and 4732: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4732
+- Microsoft Learn — security audit events 4672 and 4720: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672
+- Microsoft Learn — Audit Security Group Management (events 4728, 4732 and 4756): https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-security-group-management
 - Linux manual pages: `sudo(8)`, `sudoers(5)`, `find(1)`, `dpkg(1)` — read them on your VM with `man sudoers`.
 - Checked on 14 December 2026.
 

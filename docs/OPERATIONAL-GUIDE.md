@@ -793,6 +793,15 @@ covered by the architecture overview above.
        practice set.
   - **Not done yet:** Level 3, module completion ticks (G0), the mock
     exam and the certificate are later SEC1 stages.
+  - **Open backlog (logged 2026-12-14):**
+    1. `public/content/security/pen-testing/notes.md` — the older cheat-sheet
+       code blocks (Active Directory and privilege-escalation quick checks)
+       still name attack tools and techniques without the concepts /
+       detection / fixes framing the rest of the security pages use. Rewrite
+       them in that style. (Module 13 links to this page.)
+    2. `public/content/security/ethical-hacking/projects.md` — still the
+       unedited generic projects template; replace it with real, lab-only
+       portfolio projects.
 - **Career Tracks** — a roadmap's `nextSteps` block
   (`lib/data/roadmapDetails.ts`) is the live career-guidance content;
   `/careers/[role]` (`app/careers/[role]/page.tsx`) is now a permanent

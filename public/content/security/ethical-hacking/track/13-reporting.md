@@ -90,7 +90,7 @@ NIST's **SP 800-115**, *Technical Guide to Information Security Testing and Asse
 > **Evidence:** On 12 December 2026 at 14:32, a share listing requested without credentials returned five share names (screenshot E-03). No share contents were opened.
 > **Impact:** Anyone on the office network, including a visitor on a wired port, learns where sensitive data is stored and which shares to target first.
 > **Remediation:** Require authentication for share listing; remove guest access; rename or restrict the *hr-archive* share. Owner: IT operations.
-> **References:** CWE-200 (Exposure of Sensitive Information to an Unauthorized Actor).
+> **References:** CWE-497 (Exposure of Sensitive System Information to an Unauthorized Control Sphere).
 > **Retest:** Repeat the unauthenticated listing; expect an access-denied response.
 
 - The **title** says what, not just where.
@@ -138,7 +138,7 @@ NIST's **SP 800-115**, *Technical Guide to Information Security Testing and Asse
 **Evidence:** The output of `sudo -l` for *webops* on 10 December 2026 at 15:20 (screenshot E-02). The rule was observed only; it was not used.
 **Impact:** Anyone who takes over the *webops* account — for example, through EXT-01 or a guessed password — becomes root on the server.
 **Remediation:** Replace the rule with the narrow commands *webops* actually needs (for example, restarting the web service). Review all sudo rules on the server (Module 11).
-**References:** CWE-269 (Improper Privilege Management).
+**References:** CWE-266 (Incorrect Privilege Assignment).
 **Retest:** `sudo -l` for *webops* lists only narrow, specific commands.
 
 *(EXT-03 is the strong example above. EXT-04 to EXT-06 would follow the same template.)*
@@ -204,7 +204,10 @@ Rewrite this weak title so a busy engineer knows exactly what's wrong: *"Web ser
 - NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (September 2008): https://csrc.nist.gov/pubs/sp/800/115/final
 - FIRST — CVSS v4.0 specification and calculator: https://www.first.org/cvss/v4-0/specification-document
 - FIRST — official CVSS v4.0 calculator source code (used for the sample report's scores, commit c5b0d40): https://github.com/FIRSTdotorg/cvss-v4-calculator
-- MITRE CWE — CWE-200, CWE-269 and CWE-1392: https://cwe.mitre.org/
+- MITRE CWE — CWE-497, Exposure of Sensitive System Information to an Unauthorized Control Sphere: https://cwe.mitre.org/data/definitions/497.html
+- MITRE CWE — CWE-266, Incorrect Privilege Assignment: https://cwe.mitre.org/data/definitions/266.html
+- MITRE CWE — CWE-1392, Use of Default Credentials: https://cwe.mitre.org/data/definitions/1392.html
+- (All three are marked "Allowed" for vulnerability mapping by MITRE.)
 - RFC 2606 — Reserved Top Level DNS Names: https://www.rfc-editor.org/rfc/rfc2606
 - Checked on 14 December 2026.
 

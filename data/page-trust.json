@@ -962,12 +962,16 @@
       {
         "name": "Microsoft Learn — Event 4672",
         "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672"
+      },
+      {
+        "name": "Microsoft Learn — Audit Security Group Management (events 4728, 4732, 4756)",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-security-group-management"
       }
     ],
     "lastChecked": "2026-12-14",
     "preparedBy": null,
     "reviewer": null,
-    "note": "LAPS quote and event titles 4672/4720/4732 checked on Microsoft Learn. Linux commands are standard audit checks run only on the learner VM; no exploitation steps on the page."
+    "note": "LAPS quote and event titles 4672/4720 and the 4728/4732/4756 group-scope events checked on Microsoft Learn. Linux commands are standard audit checks run only on the learner VM; no exploitation steps on the page."
   },
   "/roadmaps/cybersecurity-ethical-hacking/active-directory-basics": {
     "sources": [
@@ -986,12 +990,16 @@
       {
         "name": "Microsoft Evaluation Center — Windows Server 2025",
         "url": "https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025"
+      },
+      {
+        "name": "Microsoft Learn — Audit Security Group Management (events 4728, 4732, 4756)",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-security-group-management"
       }
     ],
     "lastChecked": "2026-12-14",
     "preparedBy": null,
     "reviewer": null,
-    "note": "Event titles 4625/4732/4740/4768/4769/4771 checked on Microsoft Learn (4728 and 4756 pages returned 404, so they are not used). Protected Users restrictions and the gMSA quote checked. Windows Server 2025 evaluation: 180 days, internet activation in the first 10 days — checked on the Evaluation Center page. Attack concepts only, no commands."
+    "note": "Event titles 4625/4732/4740/4768/4769/4771 checked on Microsoft Learn ; 4728 (global), 4732 (local/domain-local) and 4756 (universal) member-added events checked on Microsoft Learn's Audit Security Group Management page. Protected Users restrictions and the gMSA quote checked. Windows Server 2025 evaluation: 180 days, internet activation in the first 10 days — checked on the Evaluation Center page. Attack concepts only, no commands."
   },
   "/roadmaps/cybersecurity-ethical-hacking/reporting": {
     "sources": [
@@ -1010,11 +1018,19 @@
       {
         "name": "RFC 2606 — Reserved Top Level DNS Names",
         "url": "https://www.rfc-editor.org/rfc/rfc2606"
+      },
+      {
+        "name": "MITRE CWE-497 — Exposure of Sensitive System Information to an Unauthorized Control Sphere",
+        "url": "https://cwe.mitre.org/data/definitions/497.html"
+      },
+      {
+        "name": "MITRE CWE-266 — Incorrect Privilege Assignment",
+        "url": "https://cwe.mitre.org/data/definitions/266.html"
       }
     ],
     "lastChecked": "2026-12-14",
     "preparedBy": null,
     "reviewer": null,
-    "note": "Sample report is for a fictional company on reserved names and lab addresses. Its CVSS-B scores (9.3, 8.5, 6.3, 5.3) were computed by running FIRST's open-source v4.0 calculator code at commit c5b0d40. CWE titles 200, 269 and 1392 checked on cwe.mitre.org. NIST SP 800-115 title and date checked on CSRC."
+    "note": "Sample report is for a fictional company on reserved names and lab addresses. Its CVSS-B scores (9.3, 8.5, 6.3, 5.3) were computed by running FIRST's open-source v4.0 calculator code at commit c5b0d40. CWE-1392, CWE-266 and CWE-497 titles checked on cwe.mitre.org; all three are marked Allowed for vulnerability mapping (CWE-200 and CWE-269, which MITRE marks Discouraged, were replaced). NIST SP 800-115 title and date checked on CSRC."
   }
 }
