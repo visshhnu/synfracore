@@ -894,12 +894,16 @@
       {
         "name": "CISA — BOD 26-04: Prioritizing Security Updates Based on Risk",
         "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+      },
+      {
+        "name": "FIRST — official CVSS v4.0 calculator source code (commit c5b0d40)",
+        "url": "https://github.com/FIRSTdotorg/cvss-v4-calculator"
       }
     ],
     "lastChecked": "2026-12-14",
     "preparedBy": null,
     "reviewer": null,
-    "note": "CVSS v4.0 metric groups, base metrics, nomenclature and the severity scale (Table 22) checked against FIRST's specification. KEV description, the three criteria and CISA's recommendation for all organisations checked against CISA's pages. BOD 26-04 (10 June 2026) supersedes BOD 22-01; its remediation-time table was not read, so the page gives no day counts."
+    "note": "CVSS v4.0 metric groups, base metrics, nomenclature and the severity scale (Table 22) checked against FIRST's specification. KEV description, the three criteria and CISA's recommendation for all organisations checked against CISA's pages. BOD 26-04 (10 June 2026) supersedes and revokes BOD 19-02 and BOD 22-01, and sets urgency from four variables (asset exposure, KEV status, exploit automation, technical impact) — checked against CISA's directive page. Its Table 1 is an image and was not read, so the page gives no day counts. The worked vector's score (CVSS-B 8.7) was computed by running FIRST's open-source v4.0 calculator code at commit c5b0d40; the same code returns 9.3 for the all-High reference vector."
   },
   "/roadmaps/cybersecurity-ethical-hacking/web-owasp-top10": {
     "sources": [
@@ -920,5 +924,97 @@
     "preparedBy": null,
     "reviewer": null,
     "note": "Category order, names and the 2021→2025 changes checked against top10.owasp.org/2025; prevention points paraphrased from the ten category pages. The site does not state a release date for the 2025 edition. No attack payloads on the page — concepts and fixes only."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/passwords-authentication": {
+    "sources": [
+      {
+        "name": "NIST SP 800-63B-4 (Final, July 2025)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      },
+      {
+        "name": "NIST SP 800-63B-4 — HTML edition",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      },
+      {
+        "name": "OWASP Password Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      },
+      {
+        "name": "Microsoft Learn — Event 4625",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "SP 800-63B-4 rules checked against NIST's text: 15-character minimum as the only factor (8 with MFA), allow at least 64, no composition rules, no periodic changes except on evidence of compromise, blocklist, no hints or KBA, passwords not phishing-resistant, AAL2 must offer a phishing-resistant option. NIST's failed-attempt number and its wording on password managers/paste were not confirmed, so the page states neither. OWASP algorithm order and minimum parameters checked. Event titles 4624/4625/4740 checked on Microsoft Learn."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/privilege-escalation-concepts": {
+    "sources": [
+      {
+        "name": "Microsoft Learn — Windows LAPS overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+      },
+      {
+        "name": "Microsoft Learn — Event 4732",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4732"
+      },
+      {
+        "name": "Microsoft Learn — Event 4672",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "LAPS quote and event titles 4672/4720/4732 checked on Microsoft Learn. Linux commands are standard audit checks run only on the learner VM; no exploitation steps on the page."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/active-directory-basics": {
+    "sources": [
+      {
+        "name": "Microsoft Learn — Event 4769",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769"
+      },
+      {
+        "name": "Microsoft Learn — Protected Users security group",
+        "url": "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group"
+      },
+      {
+        "name": "Microsoft Learn — Group Managed Service Accounts overview",
+        "url": "https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview"
+      },
+      {
+        "name": "Microsoft Evaluation Center — Windows Server 2025",
+        "url": "https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Event titles 4625/4732/4740/4768/4769/4771 checked on Microsoft Learn (4728 and 4756 pages returned 404, so they are not used). Protected Users restrictions and the gMSA quote checked. Windows Server 2025 evaluation: 180 days, internet activation in the first 10 days — checked on the Evaluation Center page. Attack concepts only, no commands."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/reporting": {
+    "sources": [
+      {
+        "name": "NIST SP 800-115 (September 2008)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      },
+      {
+        "name": "FIRST — CVSS v4.0 calculator source code (commit c5b0d40)",
+        "url": "https://github.com/FIRSTdotorg/cvss-v4-calculator"
+      },
+      {
+        "name": "MITRE CWE-1392 — Use of Default Credentials",
+        "url": "https://cwe.mitre.org/data/definitions/1392.html"
+      },
+      {
+        "name": "RFC 2606 — Reserved Top Level DNS Names",
+        "url": "https://www.rfc-editor.org/rfc/rfc2606"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Sample report is for a fictional company on reserved names and lab addresses. Its CVSS-B scores (9.3, 8.5, 6.3, 5.3) were computed by running FIRST's open-source v4.0 calculator code at commit c5b0d40. CWE titles 200, 269 and 1392 checked on cwe.mitre.org. NIST SP 800-115 title and date checked on CSRC."
   }
 }

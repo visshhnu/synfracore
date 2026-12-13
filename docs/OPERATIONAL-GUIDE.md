@@ -749,7 +749,7 @@ covered by the architecture overview above.
     `components/tracks/TrackLesson.tsx`, the same renderer as the academy
     pages) and the module's 10 practice questions. Those questions are the
     level's practice set (`cybersecurity-level-1`, 50 questions;
-    `cybersecurity-level-2`, 40 of 80 so far) filtered by `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
+    `cybersecurity-level-2`, 80 questions) filtered by `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
     in `lib/content/index.ts`.
   - **Roadmap steps:** each step has an optional `href` to its module page.
     `techLink` stays required and names the topic page the module builds
@@ -774,9 +774,15 @@ covered by the architecture overview above.
   - **Module 4 (law):** IT Act 2000 Sections 43 and 66 are summarised from
     the India Code PDF (`data/page-trust.json` has the source).
   - **Level 2 sources:** Module 8 uses CVSS v4.0 (FIRST) and CISA's KEV
-    catalog. BOD 26-04 replaced BOD 22-01 on 10 June 2026. Module 9 uses
-    top10.owasp.org/2025. All of these are in `data/page-trust.json`. Re-check
-    them when FIRST, CISA or OWASP publish a new version.
+    catalog. BOD 26-04 (10 June 2026) superseded BOD 19-02 and BOD 22-01; KEV
+    status is one of its four risk factors. The Module 8 score (8.7) came
+    from FIRST's open-source v4.0 calculator code, commit c5b0d40. Module 9 uses
+    top10.owasp.org/2025. Module 10 uses NIST SP 800-63B-4 (July 2025) and
+    the OWASP Password Storage Cheat Sheet. Modules 11–12 use Microsoft Learn
+    (event titles, LAPS, Protected Users, gMSA). Module 13's sample report is
+    for a fictional company; its scores also came from that calculator code.
+    All of these are in `data/page-trust.json`. Re-check them when FIRST,
+    CISA, OWASP, NIST or Microsoft publish a new version.
   - **To add a module:**
     1. Write the lesson (goal, lesson, lab, detect and fix, checklist, scope
        line).
@@ -785,7 +791,7 @@ covered by the architecture overview above.
        file to `SCOPE_REQUIRED_EXTRA` and `content-expansion.json`.
     3. Add 10 questions with the module's `practiceDomain` to the level's
        practice set.
-  - **Not done yet:** Level 2 modules 10–13 (and practice questions 41–80), Level 3, module completion ticks (G0), the mock
+  - **Not done yet:** Level 3, module completion ticks (G0), the mock
     exam and the certificate are later SEC1 stages.
 - **Career Tracks** — a roadmap's `nextSteps` block
   (`lib/data/roadmapDetails.ts`) is the live career-guidance content;

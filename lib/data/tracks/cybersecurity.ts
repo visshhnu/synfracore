@@ -6,8 +6,8 @@
 // module's 10 practice questions are the questions in the level's practice
 // set whose `domain` equals the module's `practiceDomain`.
 //
-// Level 1 (modules 1–5) and Level 2 modules 6–9 are written. The rest of
-// Level 2 (10–13) and Level 3 are added here as they are approved (see the Part G module map in
+// Level 1 (modules 1–5) and Level 2 (modules 6–13) are written. Level 3 is
+// added here once approved (see the Part G module map in
 // docs/OPERATIONAL-GUIDE.md, "Cybersecurity track").
 
 export type TrackModule = {
@@ -137,6 +137,50 @@ export const cybersecurityTrack: Track = {
       contentPath: `${BASE}/09-web-owasp-top10`,
       home: { name: "Penetration Testing — Intermediate", academy: "security", slug: "pen-testing", section: "intermediate" },
       practiceDomain: "Module 9 — Web security and OWASP Top 10",
+    },
+    {
+      num: 10,
+      slug: "passwords-authentication",
+      title: "Passwords and Authentication",
+      seoTitle: "Passwords & Authentication — Module 10",
+      description: "Authentication factors, salted slow password hashing, password attacks as concepts with detection and fixes, NIST SP 800-63B-4 rules and phishing-resistant MFA.",
+      level: 2,
+      contentPath: `${BASE}/10-passwords-authentication`,
+      home: { name: "Ethical Hacking — Intermediate", academy: "security", slug: "ethical-hacking", section: "intermediate" },
+      practiceDomain: "Module 10 — Passwords and authentication",
+    },
+    {
+      num: 11,
+      slug: "privilege-escalation-concepts",
+      title: "Privilege Escalation Concepts",
+      seoTitle: "Privilege Escalation Concepts — Module 11",
+      description: "Vertical and horizontal escalation, least privilege, common Linux and Windows causes as concepts, and a hands-on audit of your own lab VM with detection and fixes.",
+      level: 2,
+      contentPath: `${BASE}/11-privilege-escalation-concepts`,
+      home: { name: "Penetration Testing — Advanced", academy: "security", slug: "pen-testing", section: "advanced" },
+      practiceDomain: "Module 11 — Privilege escalation concepts",
+    },
+    {
+      num: 12,
+      slug: "active-directory-basics",
+      title: "Active Directory Basics",
+      seoTitle: "Active Directory Basics — Module 12",
+      description: "Domains, domain controllers, OUs, groups and Group Policy; how Kerberos sign-in works; common AD weaknesses with detection and fixes; and a lab domain of your own.",
+      level: 2,
+      contentPath: `${BASE}/12-active-directory-basics`,
+      home: { name: "Ethical Hacking — Advanced", academy: "security", slug: "ethical-hacking", section: "advanced" },
+      practiceDomain: "Module 12 — Active Directory basics",
+    },
+    {
+      num: 13,
+      slug: "reporting",
+      title: "Reporting: Turning Findings into Fixes",
+      seoTitle: "Security Test Reporting — Module 13",
+      description: "Who reads a security report, how to structure it, how to write a finding engineers can fix, safe evidence handling, and a sample report for a fictional company.",
+      level: 2,
+      contentPath: `${BASE}/13-reporting`,
+      home: { name: "Penetration Testing — Notes", academy: "security", slug: "pen-testing", section: "notes" },
+      practiceDomain: "Module 13 — Reporting",
     },
   ],
 };

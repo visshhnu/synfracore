@@ -5,16 +5,21 @@
 // overlaps with every lesson). Ten questions per module; each module page
 // shows the questions whose `domain` matches its practiceDomain in
 // lib/data/tracks/cybersecurity.ts. No question is a real exam question.
-// Modules 6–9 are written; modules 10–13 are added in the next batch
-// (80 questions in total).
+// Modules 6–13 are all written (80 questions in total).
 // CVSS facts: FIRST CVSS v4.0 specification. KEV facts: CISA's catalog and
-// criteria pages. OWASP facts: top10.owasp.org/2025 — see `sources`.
+// criteria pages. OWASP facts: top10.owasp.org/2025. Password facts: NIST
+// SP 800-63B-4 and the OWASP Password Storage Cheat Sheet. Windows/AD
+// facts: Microsoft Learn — see `sources`.
 import type { PracticeSet } from "../types";
 
 const M6 = "Module 6 — Recon and OSINT";
 const M7 = "Module 7 — Scanning and enumeration";
 const M8 = "Module 8 — Vulnerability assessment and CVSS";
 const M9 = "Module 9 — Web security and OWASP Top 10";
+const M10 = "Module 10 — Passwords and authentication";
+const M11 = "Module 11 — Privilege escalation concepts";
+const M12 = "Module 12 — Active Directory basics";
+const M13 = "Module 13 — Reporting";
 
 export const cybersecurityLevel2Practice: PracticeSet = {
   slug: "cybersecurity-level-2",
@@ -29,6 +34,11 @@ export const cybersecurityLevel2Practice: PracticeSet = {
     { label: "CISA — Reducing the Significant Risk of Known Exploited Vulnerabilities (KEV criteria)", url: "https://www.cisa.gov/known-exploited-vulnerabilities" },
     { label: "OWASP Top 10:2025", url: "https://top10.owasp.org/2025/" },
     { label: "RFC 2606 — Reserved Top Level DNS Names", url: "https://www.rfc-editor.org/rfc/rfc2606" },
+    { label: "NIST SP 800-63B-4 — Authentication and Authenticator Management", url: "https://csrc.nist.gov/pubs/sp/800/63/b/4/final" },
+    { label: "OWASP Password Storage Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" },
+    { label: "Microsoft Learn — Protected Users security group", url: "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group" },
+    { label: "Microsoft Learn — Windows LAPS overview", url: "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" },
+    { label: "NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment", url: "https://csrc.nist.gov/pubs/sp/800/115/final" },
   ],
   questions: [
     // ── Module 6 ──────────────────────────────────────────────────────
@@ -484,6 +494,490 @@ export const cybersecurityLevel2Practice: PracticeSet = {
       ],
       correct: 1,
       explanation: "Publishing the port on 127.0.0.1 means only programs on the same VM can connect. Bridged or NAT networking would expose a deliberately vulnerable app.",
+    },
+    // ── Module 10 ─────────────────────────────────────────────────────
+    {
+      id: "cyb2-41", domain: M10,
+      question: "Which sign-in combination is genuine multi-factor authentication?",
+      options: [
+        "A password and a security question",
+        "A PIN and a password",
+        "A password and a hardware security key",
+        "Two different passwords",
+      ],
+      correct: 2,
+      explanation: "MFA needs factors of different kinds. A password is something you know and a hardware key is something you have. The other pairs are all knowledge, so they count as one factor.",
+    },
+    {
+      id: "cyb2-42", domain: M10,
+      question: "Why does a well-built system add a different random salt to each password before hashing it?",
+      options: [
+        "To make each hash quicker to compute",
+        "So identical passwords end up with different stored values, which defeats precomputed lookup tables",
+        "So administrators can decrypt passwords when users forget them",
+        "So that a fast general-purpose hash becomes safe to use",
+      ],
+      correct: 1,
+      explanation: "A unique salt changes every stored value, so an attacker can't reuse precomputed tables and must work on each account separately. Salting doesn't make a fast hash slow, and hashes can't be decrypted.",
+    },
+    {
+      id: "cyb2-43", domain: M10,
+      question: "Which password hashing algorithm does the OWASP Password Storage Cheat Sheet name as its first choice?",
+      options: [
+        "Argon2id",
+        "SHA-256",
+        "MD5",
+        "bcrypt",
+      ],
+      correct: 0,
+      explanation: "OWASP lists Argon2id first, then scrypt, then bcrypt for legacy systems, and PBKDF2 where FIPS-140 is required. SHA-256 and MD5 are fast general hashes, unsuitable for passwords on their own.",
+    },
+    {
+      id: "cyb2-44", domain: M10,
+      question: "A log shows one failed sign-in each for 300 different accounts, all from one address, over two hours. Which attack does this pattern suggest?",
+      options: [
+        "Offline cracking",
+        "Credential stuffing from a single leak",
+        "Brute force against one account",
+        "Password spraying",
+      ],
+      correct: 3,
+      explanation: "Spraying tries a few common passwords across many accounts, slowly, so no single account hits its lockout limit. Brute force targets one account, and offline cracking leaves no sign-in records at all.",
+    },
+    {
+      id: "cyb2-45", domain: M10,
+      question: "Under NIST SP 800-63B-4, what is the minimum length for a password that is the only authentication factor?",
+      options: [
+        "8 characters",
+        "12 characters",
+        "15 characters",
+        "64 characters",
+      ],
+      correct: 2,
+      explanation: "SP 800-63B-4 sets 15 characters when the password stands alone, and 8 when it is part of MFA. Sixty-four is the minimum maximum: verifiers should accept passwords at least that long.",
+    },
+    {
+      id: "cyb2-46", domain: M10,
+      question: "Which rule does NIST SP 800-63B-4 forbid verifiers from imposing?",
+      options: [
+        "Requiring a mix of character types such as capitals, digits and symbols",
+        "Checking new passwords against a list of breached passwords",
+        "Limiting how fast failed attempts can be repeated",
+        "Forcing a change when there is evidence of compromise",
+      ],
+      correct: 0,
+      explanation: "The guideline says verifiers shall not impose composition rules. Blocklists and rate limiting are required, and a forced change is required when compromise is suspected. Scheduled changes without evidence are also forbidden.",
+    },
+    {
+      id: "cyb2-47", domain: M10,
+      question: "Which second factor still protects a user who types their details into a perfect copy of the real login page?",
+      options: [
+        "A code sent by SMS",
+        "A six-digit code from an authenticator app",
+        "A push notification they approve",
+        "A FIDO2 security key or passkey",
+      ],
+      correct: 3,
+      explanation: "A FIDO2 key signs only for the genuine site's address, so a lookalike site gets nothing usable. Codes and push approvals can all be relayed or approved by a tricked user.",
+    },
+    {
+      id: "cyb2-48", domain: M10,
+      question: "Why does credential stuffing succeed so often?",
+      options: [
+        "Login pages encrypt passwords badly",
+        "Many people reuse the same password on several sites",
+        "Salts are usually published alongside hashes",
+        "Lockout policies make accounts easier to guess",
+      ],
+      correct: 1,
+      explanation: "Stuffing replays username and password pairs leaked from one site against another. It works only where a password was reused. Unique passwords from a password manager and MFA defeat it.",
+    },
+    {
+      id: "cyb2-49", domain: M10,
+      question: "An attacker copies a password database and tries guesses on their own computer. Where should defenders focus detection?",
+      options: [
+        "On spotting the theft of the database or its backups",
+        "On counting failed sign-ins at the login page",
+        "On the lockout events in the Security log",
+        "On alerts from the password reset service",
+      ],
+      correct: 0,
+      explanation: "Guesses made offline never touch the real login service, so they leave no failed sign-ins. Defenders must catch the theft itself, and slow salted hashing limits the damage if it happens.",
+    },
+    {
+      id: "cyb2-50", domain: M10,
+      question: "In the Module 10 lab, two test users get the same password, yet their /etc/shadow lines differ. Why?",
+      options: [
+        "The second account used a weaker algorithm",
+        "The file stores passwords encrypted with each user's name",
+        "Each entry was hashed with its own random salt",
+        "Linux adds the creation time to the password",
+      ],
+      correct: 2,
+      explanation: "Each new password gets a fresh random salt, so the stored values differ even for identical passwords. That's the protection against precomputed tables, visible in your own lab.",
+    },
+    // ── Module 11 ─────────────────────────────────────────────────────
+    {
+      id: "cyb2-51", domain: M11,
+      question: "Which example is horizontal privilege escalation?",
+      options: [
+        "A standard user gains root on a server",
+        "A shopper opens another shopper's order by changing a number in the URL",
+        "A service account becomes Domain Admin",
+        "An attacker installs a kernel update",
+      ],
+      correct: 1,
+      explanation: "Horizontal escalation reaches another account at the same level, like the IDOR case. Gaining root or Domain Admin is vertical escalation, because the rights go up.",
+    },
+    {
+      id: "cyb2-52", domain: M11,
+      question: "Which principle is the main defence against privilege escalation?",
+      options: [
+        "Longer log retention",
+        "Faster patch rollback",
+        "Network address translation",
+        "Least privilege",
+      ],
+      correct: 3,
+      explanation: "If every user, program and service holds only the rights it needs, there are far fewer powerful rights to misuse. Patching and logging help, but least privilege removes the routes themselves.",
+    },
+    {
+      id: "cyb2-53", domain: M11,
+      question: "A sudo rule lets the account webops run a text editor as root. How serious is this?",
+      options: [
+        "It effectively grants full root, because the editor can change any file and launch other programs",
+        "It is harmless, because editors only open text files",
+        "It matters only if the editor is outdated",
+        "It is safe as long as NOPASSWD is present",
+      ],
+      correct: 0,
+      explanation: "An editor running as root can edit sudoers, shadow or any script, and many editors can start a shell. Rules should name only narrow, specific commands.",
+    },
+    {
+      id: "cyb2-54", domain: M11,
+      question: "What does the setuid bit on a program owned by root mean?",
+      options: [
+        "Only root may start the program",
+        "The program cannot be modified",
+        "The program runs with root's rights, whoever starts it",
+        "The program runs inside a sandbox",
+      ],
+      correct: 2,
+      explanation: "A setuid program takes its owner's rights at run time. That's why passwd can update the shadow file, and why unexpected setuid files deserve investigation.",
+    },
+    {
+      id: "cyb2-55", domain: M11,
+      question: "You find a setuid file and want to know whether the distribution installed it. Which command on a Debian-based system answers that?",
+      options: [
+        "sudo -l",
+        "dpkg -S followed by the file's path",
+        "chmod 755 on the file",
+        "id",
+      ],
+      correct: 1,
+      explanation: "dpkg -S reports which package owns a file. If none claims it, treat that setuid program as suspicious until explained. sudo -l and id show your own rights instead.",
+    },
+    {
+      id: "cyb2-56", domain: M11,
+      question: "Why should membership of the docker group be treated like sudo access?",
+      options: [
+        "Docker logs every command to the cloud",
+        "The group is removed on reboot",
+        "Containers always run with no network",
+        "Its members can start containers with full access to the host's files",
+      ],
+      correct: 3,
+      explanation: "Anyone who can control the Docker daemon can mount the host's file system into a container as root. Keep the group as small as your list of administrators.",
+    },
+    {
+      id: "cyb2-57", domain: M11,
+      question: "What does Windows LAPS provide?",
+      options: [
+        "Single sign-on for cloud applications",
+        "Encryption of the system drive",
+        "A unique, automatically managed local administrator password on each machine",
+        "A replacement for Kerberos",
+      ],
+      correct: 2,
+      explanation: "LAPS manages and backs up each computer's local admin password, so one stolen password no longer opens every machine. It doesn't handle disk encryption or sign-in protocols.",
+    },
+    {
+      id: "cyb2-58", domain: M11,
+      question: "A Windows service path contains spaces and has no quotes. When does this actually become an escalation route?",
+      options: [
+        "Only when ordinary users can write to one of the folders in the shorter paths Windows tries",
+        "Whenever the service is set to start automatically",
+        "Only when the machine has no antivirus",
+        "Whenever the service runs as a standard user",
+      ],
+      correct: 0,
+      explanation: "Windows may try shorter paths first, but that matters only if an ordinary user can place a program there. Quote the path and keep system folders admin-writable only.",
+    },
+    {
+      id: "cyb2-59", domain: M11,
+      question: "Which Windows Security event shows that someone was added to a security-enabled local group such as Administrators?",
+      options: [
+        "4625",
+        "4740",
+        "4768",
+        "4732",
+      ],
+      correct: 3,
+      explanation: "Event 4732 records a member being added to a security-enabled local group. 4625 is a failed logon, 4740 a lockout and 4768 a Kerberos ticket-granting ticket request.",
+    },
+    {
+      id: "cyb2-60", domain: M11,
+      question: "A script that root runs every night is writable by every user. What is the correct fix?",
+      options: [
+        "Move it to the user's home folder",
+        "Make it owned by root and writable only by root",
+        "Rename it with a leading dot",
+        "Run it once a week instead",
+      ],
+      correct: 1,
+      explanation: "If anyone can edit a script root runs, anyone controls what root does. Root ownership with permissions such as 755 closes the route. Hiding or rescheduling it changes nothing.",
+    },
+    // ── Module 12 ─────────────────────────────────────────────────────
+    {
+      id: "cyb2-61", domain: M12,
+      question: "What is a domain controller?",
+      options: [
+        "A firewall placed between two domains",
+        "A workstation used only by help-desk staff",
+        "A DNS server for internet websites",
+        "A server holding the directory database that checks sign-ins for the domain",
+      ],
+      correct: 3,
+      explanation: "Domain controllers store the Active Directory database and run the services that authenticate users and computers. Most domains run at least two for resilience.",
+    },
+    {
+      id: "cyb2-62", domain: M12,
+      question: "In Active Directory, which structure is the real security boundary?",
+      options: [
+        "The forest",
+        "The organisational unit",
+        "The Group Policy Object",
+        "The site",
+      ],
+      correct: 0,
+      explanation: "Microsoft treats the forest as the security boundary: domains in one forest share a schema and trust each other. OUs and GPOs organise and configure objects inside a domain.",
+    },
+    {
+      id: "cyb2-63", domain: M12,
+      question: "What does a Kerberos ticket-granting ticket (TGT) let a user do?",
+      options: [
+        "Change their own password without the old one",
+        "Read every file share directly",
+        "Ask the KDC for service tickets without proving their identity again",
+        "Sign in to computers in other forests",
+      ],
+      correct: 2,
+      explanation: "The TGT proves a user already authenticated, so they can request a ticket for each service they need. Access is still decided by each service's own permissions.",
+    },
+    {
+      id: "cyb2-64", domain: M12,
+      question: "Why is a weak password on a service account an Active Directory risk, even with no failed sign-ins?",
+      options: [
+        "Service accounts cannot use Kerberos",
+        "Any domain user can request a ticket protected by a key derived from that password, then guess it offline",
+        "Service passwords are stored in DNS",
+        "Service accounts are excluded from auditing",
+      ],
+      correct: 1,
+      explanation: "Service tickets are protected using the service account's password-derived key. A weak password can be guessed offline from a requested ticket. Long random passwords or gMSAs prevent this.",
+    },
+    {
+      id: "cyb2-65", domain: M12,
+      question: "What does a group Managed Service Account (gMSA) change?",
+      options: [
+        "Windows manages the account's password instead of an administrator",
+        "The account can sign in interactively anywhere",
+        "The account no longer needs Kerberos",
+        "The account's password never expires and never changes",
+      ],
+      correct: 0,
+      explanation: "With a gMSA, the operating system generates and rotates a long password automatically. Nobody has to choose, remember or store it, which removes weak service passwords.",
+    },
+    {
+      id: "cyb2-66", domain: M12,
+      question: "Which change does Microsoft list for members of the Protected Users group?",
+      options: [
+        "They can sign in only from domain controllers",
+        "They must use SMS codes",
+        "They cannot authenticate with NTLM",
+        "They are hidden from LDAP searches",
+      ],
+      correct: 2,
+      explanation: "Protected Users members can't use NTLM, DES or RC4 in Kerberos pre-authentication, or delegation, and their credentials aren't cached. Test first, because old NTLM-only applications will stop working for them.",
+    },
+    {
+      id: "cyb2-67", domain: M12,
+      question: "In the tiered admin model, where may a Domain Admin account sign in?",
+      options: [
+        "Anywhere, as long as MFA is on",
+        "Any server, but no laptops",
+        "Only on cloud services",
+        "Only on domain controllers and dedicated admin workstations",
+      ],
+      correct: 3,
+      explanation: "Every sign-in leaves credentials on that machine. Restricting top-tier accounts to DCs and admin workstations means ordinary laptops never hold credentials worth stealing.",
+    },
+    {
+      id: "cyb2-68", domain: M12,
+      question: "Domain controller logs show event 4771 for dozens of accounts, each failing once or twice, all from one workstation. What is the likely cause?",
+      options: [
+        "Normal password expiry",
+        "Password spraying against the domain",
+        "A failed Group Policy update",
+        "Replication between controllers",
+      ],
+      correct: 1,
+      explanation: "Event 4771 records failed Kerberos pre-authentication. Few failures across many accounts from one source is the classic spraying pattern. Block common passwords, add MFA and alert on it.",
+    },
+    {
+      id: "cyb2-69", domain: M12,
+      question: "How does a domain computer find a domain controller?",
+      options: [
+        "It broadcasts to every address on the internet",
+        "It reads a list stored on the user's desktop",
+        "It asks DNS for the domain's service (SRV) records",
+        "It always uses the address 10.10.10.1",
+      ],
+      correct: 2,
+      explanation: "Domain controllers register SRV records such as the LDAP and Kerberos locator entries. Clients query DNS for them, so broken DNS means broken sign-ins.",
+    },
+    {
+      id: "cyb2-70", domain: M12,
+      question: "The Windows Server evaluation must be activated online soon after install. How does the Module 12 lab keep the lab isolated?",
+      options: [
+        "Activate and update over a temporary NAT adapter, then remove it before using the host-only lab network",
+        "Bridge the domain controller to the home network permanently",
+        "Skip activation and accept the shutdown",
+        "Share the host's internet connection with the target VM",
+      ],
+      correct: 0,
+      explanation: "Like the learner VM in Module 5, the server gets internet only briefly for activation and updates. Afterwards it lives on the host-only network, with no route outside the lab.",
+    },
+    // ── Module 13 ─────────────────────────────────────────────────────
+    {
+      id: "cyb2-71", domain: M13,
+      question: "Which section of a security report is written mainly for leadership?",
+      options: [
+        "The appendix of scan outputs",
+        "The executive summary",
+        "The detailed findings",
+        "The tool list",
+      ],
+      correct: 1,
+      explanation: "Leaders need a plain-language picture of exposure, the main risks and the decisions to make. Detailed findings and appendices serve engineers and reviewers.",
+    },
+    {
+      id: "cyb2-72", domain: M13,
+      question: "Which finding title is the most useful?",
+      options: [
+        "Weak security",
+        "Server issue found",
+        "Default administrator password accepted by the web admin panel",
+        "Multiple vulnerabilities",
+      ],
+      correct: 2,
+      explanation: "A good title names the flaw and the place, so an engineer understands it before reading further. The other titles force the reader to dig for basic facts.",
+    },
+    {
+      id: "cyb2-73", domain: M13,
+      question: "How should CVSS appear in each scored finding?",
+      options: [
+        "As a colour only",
+        "As the severity word only",
+        "As a score from any calculator, without a version",
+        "As the version, the score and the full vector",
+      ],
+      correct: 3,
+      explanation: "With the version and vector beside the score, anyone can check the scoring and compare findings. A bare number or colour hides the reasoning behind it.",
+    },
+    {
+      id: "cyb2-74", domain: M13,
+      question: "A screenshot that proves a finding also shows a working password. What should the report do?",
+      options: [
+        "Redact the password, say it was redacted, and still show the proof",
+        "Include it so engineers can reproduce the issue",
+        "Remove the whole finding",
+        "Move the screenshot to the appendix unchanged",
+      ],
+      correct: 0,
+      explanation: "Reports travel widely, so a live secret inside one is a new risk. Mask it, keep enough to prove the point, and note the redaction.",
+    },
+    {
+      id: "cyb2-75", domain: M13,
+      question: "During testing you find signs that someone else has already broken in. What should you do?",
+      options: [
+        "Finish testing first, then mention it in the final report",
+        "Investigate the intruder yourself",
+        "Delete the evidence to protect the client",
+        "Tell the client's named contact straight away, as the rules of engagement say",
+      ],
+      correct: 3,
+      explanation: "Urgent findings, including signs of a real compromise, need immediate escalation. Waiting weeks for the final report could let the damage grow.",
+    },
+    {
+      id: "cyb2-76", domain: M13,
+      question: "What is the difference between severity and priority in a report?",
+      options: [
+        "They are the same thing",
+        "Severity describes the flaw, while priority is the client's fix order using severity, KEV status, exposure and asset value",
+        "Priority comes only from the CVSS score",
+        "Severity is set by the client and priority by the tester",
+      ],
+      correct: 1,
+      explanation: "CVSS gives severity. Fix order also depends on exploitation evidence, exposure and the asset's importance. The tester recommends an order, and the client decides.",
+    },
+    {
+      id: "cyb2-77", domain: M13,
+      question: "How should informational findings, such as a missing security header with no clear impact, be handled?",
+      options: [
+        "Listed as good-practice observations without a CVSS score",
+        "Scored as Critical to make sure they are fixed",
+        "Left out of the report entirely",
+        "Merged into the executive summary as the main risks",
+      ],
+      correct: 0,
+      explanation: "Informational items are worth fixing but aren't vulnerabilities with a clear impact, so they aren't scored. Inflating them undermines trust in the real findings.",
+    },
+    {
+      id: "cyb2-78", domain: M13,
+      question: "A draft report pastes forty pages of unedited scanner output as its findings. What is the problem?",
+      options: [
+        "Scanner output is always accurate, so nothing",
+        "It makes the report too short",
+        "Unverified results, false positives included, are presented as findings",
+        "Scanner output cannot be included anywhere",
+      ],
+      correct: 2,
+      explanation: "Each finding should be verified by hand and written up properly. Raw output can sit in an appendix, with any secrets removed, for reference.",
+    },
+    {
+      id: "cyb2-79", domain: M13,
+      question: "Which is the safe way to deliver a finished report?",
+      options: [
+        "Plain email to the whole company",
+        "Encrypted, to the agreed recipients only, with the password sent through a different channel",
+        "A public file-sharing link",
+        "Printed copies left at reception",
+      ],
+      correct: 1,
+      explanation: "The report maps the client's weaknesses. Encrypt it, send it only to the distribution list, and share the password separately so one intercepted message isn't enough.",
+    },
+    {
+      id: "cyb2-80", domain: M13,
+      question: "When may a finding's status be changed to fixed?",
+      options: [
+        "When the client says the work is done",
+        "After thirty days",
+        "When the next report is issued",
+        "When a retest or other evidence shows the fix works",
+      ],
+      correct: 3,
+      explanation: "Closure needs proof. A retest confirms the change was applied everywhere it was needed, and the report's status column is updated with that evidence.",
     },
   ],
 };

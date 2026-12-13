@@ -46,6 +46,10 @@ export const SCOPE_REQUIRED_EXTRA = [
   "public/content/security/ethical-hacking/track/07-scanning-enumeration.md",
   "public/content/security/ethical-hacking/track/08-vulnerability-assessment-cvss.md",
   "public/content/security/ethical-hacking/track/09-web-owasp-top10.md",
+  "public/content/security/ethical-hacking/track/10-passwords-authentication.md",
+  "public/content/security/ethical-hacking/track/11-privilege-escalation-concepts.md",
+  "public/content/security/ethical-hacking/track/12-active-directory-basics.md",
+  "public/content/security/ethical-hacking/track/13-reporting.md",
 ];
 
 function loadSecurityOverviewPaths() {
