@@ -463,5 +463,370 @@
     "preparedBy": null,
     "reviewer": null,
     "note": "Every worked number on this page is recomputed from its dataset by an automated build check. No outside source is listed."
+  },
+  "/academies/security/devsecops/cheatsheets": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/ethical-hacking/advanced": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/ethical-hacking/certification": {
+    "sources": [
+      {
+        "name": "EC-Council CEH (official certification page)",
+        "url": "https://cert.eccouncil.org/certified-ethical-hacker.html"
+      },
+      {
+        "name": "EC-Council CEH blueprint v5 → v6 announcement",
+        "url": "https://cert.eccouncil.org/ceh-announcement-update.html"
+      },
+      {
+        "name": "OffSec OSCP Exam Guide",
+        "url": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide"
+      },
+      {
+        "name": "OffSec OSCP scaled scoring FAQ",
+        "url": "https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ"
+      },
+      {
+        "name": "OffSec PEN-200 (prices)",
+        "url": "https://www.offsec.com/courses/pen-200/"
+      },
+      {
+        "name": "TCM Security PNPT (official page)",
+        "url": "https://certifications.tcm-sec.com/pnpt/"
+      },
+      {
+        "name": "INE Security eJPT (official page)",
+        "url": "https://ine.com/security/certifications/ejpt-certification"
+      },
+      {
+        "name": "CompTIA PenTest+ (official exam page)",
+        "url": "https://www.comptia.org/en-us/certifications/pentest/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed (except the CEH domain weights, which are marked as needing verification), and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/ethical-hacking/cheatsheets": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/ethical-hacking/fundamentals": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/ethical-hacking/intermediate": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/ethical-hacking/interview": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/ethical-hacking/notes": {
+    "sources": [
+      {
+        "name": "EC-Council CEH (official certification page)",
+        "url": "https://cert.eccouncil.org/certified-ethical-hacker.html"
+      },
+      {
+        "name": "EC-Council CEH blueprint v5 → v6 announcement",
+        "url": "https://cert.eccouncil.org/ceh-announcement-update.html"
+      },
+      {
+        "name": "OffSec OSCP Exam Guide",
+        "url": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide"
+      },
+      {
+        "name": "OffSec PEN-200 (prices)",
+        "url": "https://www.offsec.com/courses/pen-200/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed (except the CEH domain weights, which are marked as needing verification), and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/ethical-hacking/overview": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/ethical-hacking/pyq": {
+    "sources": [
+      {
+        "name": "EC-Council CEH (official certification page)",
+        "url": "https://cert.eccouncil.org/certified-ethical-hacker.html"
+      },
+      {
+        "name": "EC-Council CEH blueprint v5 → v6 announcement",
+        "url": "https://cert.eccouncil.org/ceh-announcement-update.html"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/network-security/advanced": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/network-security/certification": {
+    "sources": [
+      {
+        "name": "CompTIA Security+ V8 (official exam page)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/network-security/fundamentals": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/pen-testing/advanced": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/pen-testing/cheatsheets": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/pen-testing/fundamentals": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/pen-testing/intermediate": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/pen-testing/interview": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/pen-testing/notes": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/pen-testing/overview": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/pen-testing/pyq": {
+    "sources": [
+      {
+        "name": "OffSec OSCP Exam Guide",
+        "url": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide"
+      },
+      {
+        "name": "OffSec OSCP scaled scoring FAQ",
+        "url": "https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ"
+      },
+      {
+        "name": "OffSec PEN-200 (prices)",
+        "url": "https://www.offsec.com/courses/pen-200/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/security-fundamentals/advanced": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): security-safety review only — attack commands removed, examples point at your own lab VM, and the page was read through for broken references. Facts on this page were not re-checked against external sources in this review."
+  },
+  "/academies/security/security-fundamentals/certification": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): prices on this page are not quoted — they change often, so check each provider's official site. The page passed the security-safety review."
+  },
+  "/academies/security/security-fundamentals/fundamentals": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/security-fundamentals/notes": {
+    "sources": [
+      {
+        "name": "CompTIA Security+ V8 (official exam page)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      },
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/security-fundamentals/overview": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/security-fundamentals/pyq": {
+    "sources": [
+      {
+        "name": "CompTIA Security+ V8 (official exam page)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/security-fundamentals/real-world-scenarios": {
+    "sources": [
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/siem/certification": {
+    "sources": [],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): prices on this page are not quoted — they change often, so check each provider's official site. The page passed the security-safety review."
+  },
+  "/academies/security/soc/certification": {
+    "sources": [
+      {
+        "name": "CompTIA CySA+ V4 (official exam page)",
+        "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/soc/notes": {
+    "sources": [
+      {
+        "name": "CompTIA CySA+ V4 (official exam page)",
+        "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/academies/security/soc/pyq": {
+    "sources": [
+      {
+        "name": "CompTIA CySA+ V4 (official exam page)",
+        "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
   }
 }
