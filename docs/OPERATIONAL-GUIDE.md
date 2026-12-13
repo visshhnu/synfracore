@@ -319,6 +319,13 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     removed fact) instead of `old`, plus a safe verbatim `context` line from
     the old file and a `date`, so the audit trail never re-stores the unsafe
     text. `test:fact-corrections` covers the matching rules.
+    **SEC1b Part F (2026-12-13):** a whole content file deleted on purpose
+    (for example an unreachable draft) needs a `kind: "file-deletion"`
+    entry. It carries `oldSha256`, the SHA-256 of the file's full old text
+    with LF line endings, so it pins exactly the file that was removed, plus
+    a `context` reason and a `date`, and never `old`/`new`. `check:facts`
+    still fails the deletion if `lib/content/index.ts` maps any route to
+    that file.
     **SEC1 (2026-12-12):** `check:facts` also
     runs `check:cert-facts` (`scripts/check-cert-facts.mjs`, also runnable
     alone), which guards `lib/data/certFacts.ts`, the security

@@ -7271,5 +7271,1445 @@
     "date": "2026-12-13",
     "source": "SEC1b follow-up, tech lead request 2026-12-13: eh-lab-1 step eh1 re-pointed to the lab VM",
     "note": "Step eh1 'Setup and reconnaissance': the third-party practice host in the description, the code comment and the TARGET variable replaced with the lab VM (10.10.10.5 / lab.example) plus the scope line. Hash = SHA-256 of the 3 old lines joined with \\n. Audit only; check:facts scans public/content."
+  },
+  {
+    "file": "public/content/security/banking-exams/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "9b7aa50c53d69c3e87e6be2345830c92f0ea4ef923586dae02e320523f1c8862",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/banking-exams/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "fa48e9a915d128d7ed95c2cf2a17e6fd04c1517c4681ae1c7b3672bb0de49107",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/banking-exams/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "95337a82cf9af77f52fd342065cf021615e5f84666b8f54337019d545ca2de43",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/banking-exams/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "17cdb48110806cb554bf7670debe8a1a27c956b13b7e334d60ac6a5d49d59a64",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/banking-exams/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "df4f673f323d363fa3a0f6d7cad70220f500ffa634c913b0e24f5a6e319f1ee9",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cn/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "d0649a1297382039608a3c4fff1003c88a9a2aafc131e43692d81cfc92d32a29",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cn/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "465ccb9e0ffd9274c8d79e4ddce62cf244495393bb6707129d5a80d769227884",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cn/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "85a7727663c960e069bbb3972c84c3fcb0a405222b290c6109f2e59b48310db5",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cn/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "b8734301e742abb696653ab5b54c7479a17494b6a62eadc5236c89aab4268ebd",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cn/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "d0ee730b0543585261872abe2f8d281a7a8811a9b6b53656bb1066425750366b",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/coding-guidelines/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "8745bb358ffc7ba5d95282aca9167174d457f3017b4548b29a36b31451cc6789",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/coding-guidelines/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "d85fce7111138b81ed7c201853fecedec7bc59ceb39dc88beee395a8cd7d72a0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/coding-guidelines/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "9885966f8546ef434bc95c9e781395bdbc23de3f1a12efeb489f8273512dc554",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/coding-guidelines/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "53cd3d21a7bbc8b59d8457d343adecde9975219d8cbc0dc25ebc25f09b0d474d",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/coding-guidelines/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "b24131001ec14e5e5f3fa966a4bd4c9327f5966b57e8863001e6d8939dfe946f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cpt/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "279a6dd560868f197d1b57bdf015960d726c0599c00170f103e00a2bbddec32f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cpt/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "aa94989b73994805080eb6704e058d6ad02abfe9f6b598aadb2dbc16a420a7f3",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cpt/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "2ca3e62bfe7bf0261c97456078da8604ca1364c2ef80a4009057988628b2f590",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cpt/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "4de5f724933119618145557d23a3118ec0670d9a9891fe4a05f95c4f0f01de02",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cpt/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "7752b2e86c64a033cf4d26166c2f76eb477b40d54eb357c58ae8c59a19023c86",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cs-school/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "09eb440f84884e23f6072006f3a9e7d15f3fe4b6166c95968140656b6517bc61",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cs-school/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "b127cb376ef82ca982b02b7a6c814dafcbd94e3d03c02576611132e91da8be9e",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cs-school/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "cd47bb061419fe4b55c8f294782f8884da7f69f153bc17b20688aebe9d11b366",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cs-school/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "5c792115cead8be62036526cd0f74e83af7b8a1799df59f94dd0accdf89aa81f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/cs-school/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "580152b8c2ad6164ea6f7f7bca0a88b0b72e1aff41495a8ca1ce04a690b10ee3",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dbms/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "6c1fd773be8b69a198b548ce03adc841c6b43c7e8d291f6bc6f6a0d6e9dae4fb",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dbms/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "c00bce0d74c86483b818a80ff85da8d32c4b7410efa99acfd2e99c2a9bdb5fc6",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dbms/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "c5562c1832af5a954794d04cb0ae536447e238d1d9672d0c294f86afb713f21d",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dbms/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "cad84ebd3695b086c806df2da0b49f25956912167fd82b5493924892981d89b6",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dbms/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "809b1237d7124175178b13acc5461083a9c869ac35ca1d39ebd02b423ab57aaf",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dsa/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "686d9c58fa2abf3f21b210c18529aa8232d26946f8c62c5c8851fc56ac49b96c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dsa/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "6c9b3419a40431ea1401581dbf1c79772ead503bc1746f73463bb97241b62433",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dsa/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "9a45e94bb1ceb7707dc391294340de682547f15d595f1ef7a84b847f94f1578f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dsa/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "34eb52c3d09ba098cc7bf79f01d62e7bc978c626bb21a17f17eeb351099e196f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/dsa/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "f52abdd9bf7f732bce4f84362ed87984f078c77e6826ebfc814209d7a5dc34e3",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/first-aid/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "598886861509088126639d786cdc979b54e8c4cdce58982c7b641244b51d3378",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/first-aid/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "3e639f185a1ce20880c948c10ae9f1f63a0452690f2901f55412bb773974ddad",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/first-aid/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "f0a6f9a972d17643afa42a120447dc82cc74532affdb6c1ab253be730e47f979",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/first-aid/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "c52f92f3cdee4c8ab0af3672264251056a74f53deac634318a732657f4e069d5",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/first-aid/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "076a68c502473c2b7bc19272d6d46ae96c94141415b23949af88780c4720c17a",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-cse/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "7299ba8d93c5c69176f8a12a7f54223d8ed74a996f7a20466626dc49a2b22800",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-cse/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "36b498bc75bc630e7435a3869971873c1c9ddcdcba04271142d1d8f9c8735972",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-cse/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "01c106789224d103d4330550560511e941cb5787efa70f14406abea681640b7f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-cse/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "2c4d3f3ab97b3f690ee5b8eb4c9aa29e38b6961a717eadf73a5e13614059c7e0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-cse/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "f2523e14d35b4313bc04505a433ad2167a1ba20bee4c382cd695b4a06855ed0c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-ece/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "8c6e5f704d8b482d8e13875cf594d976bac253210fc669b05c03aae8e6a928a0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-ece/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "d0c05659fdf5967fa3a93fe1163d86a4c40089b6527549473b1432536c0c7e5d",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-ece/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "608017b72b5f414f6dd52d387f16f72186fe5bfdf8ca5ee23e983d18d1323f72",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-ece/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "739522ec1551a738520cd87a16009be65976d8890c7400ee0e5f418cb52162b7",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gate-ece/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "39888d9889abe362758f5161b1c95aee8f2f387c0122f6bcc2cef9771844cd5c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gut-health/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "253c8a4a720e8dfb5c66779e70174fbde92afce6ef0170081a909efea57aa2c7",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gut-health/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "87ba13d8122262a5324d72406a0e7514fd8860a6428b270ff8e3ee9fdea7d955",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gut-health/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "4e5ca342e2172b92a1702dcfb21825b4eafb4178bc9d8ed95a79d42a329ccbba",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gut-health/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "fb8f52169c951b21265712f5d434626565f3860dff89c7983b78589cf80c582d",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/gut-health/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "336756dbbb309316d76874a52b60d856e924e3393134dceb5d7aa2d80526c380",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hcpcs/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "ee5a71ef9630abf0b5e17e35b5ae2a998b8ce1ab83f15a05297463aefeadb7b0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hcpcs/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "eab30d764c55b76ef3471844c3c579baf84809c764cacd4d90bcd9baa31652db",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hcpcs/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "5b61fd2c9051531c06d4fa2c0c0ba0f9d0892942f348d1127d8280f1df67701d",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hcpcs/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "f673d020cd9d9586a2a37d30d634c022ae953e61d5b1a85f7552dffaab4f39b3",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hcpcs/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "3fd845b0129f91fadd7eceef4ec24e2a88dcb54d0bcdbfc679b4199981d9c78e",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/healthcare-admin/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "30200e46c9e00307373c560242f12589e04bfa1bf844bd78a03bb6eaf86157a6",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/healthcare-admin/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "69c478cdcd720c753bc795b205958471ecb6262d677c4cbb883203e0eec37a15",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/healthcare-admin/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "f328fba2ff1ef2a31520de44bc45bc6804006a0bac0200c94ba05ad5908f511f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/healthcare-admin/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "fd386165fecf47c7b18111558832095c5af7eb83df280ba9d4f743d69d3c977c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/healthcare-admin/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "451b5192614ed46d1fe1fa322f0fc3de0422bc97e90d13bf8221bf9975799520",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hygiene/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "868f9da79519f7f965750a2568951fb5daeaa778c379c3ad546c02ee22721bfd",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hygiene/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "6e9573762357678d84b0d58c4b015f453bdb2914ee56ddabcfcf24f34ba2dd88",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hygiene/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "a7dbfd40619858235e43b484700b2cc6ea7f3d82f10620aedb789999de1ba9ba",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hygiene/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "0495c4b5b2aae870f22e847ca76531780dc85745d998eb74a870457c7a49921f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/hygiene/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "d6ff3291522794c092a1ca895c17c85e412ceda97fad5eceb93d107cda5db4b1",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/icd-10-cm/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "7347062ba1145abc16a8c8c793d765c090b4b4f4f8d5e32df78c702af7e09017",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/icd-10-cm/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "22a95da7ac67e4e585ce53e09cfaa8073ab7d0f161578e61976b9a5d57b2b939",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/icd-10-cm/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "13705967e0515c07daa6873097fccda566b061ff7d7a2e6a38cf9d7687f7685b",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/icd-10-cm/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "0e657575c8a19e4a7f69c99e9ed0d6bad76de7f0cc969c19c793829967ef05c4",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/icd-10-cm/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "3fa107c851d4c16031de9164eaaba1ba61b0da1f00dc55e68fdc02f33ea2d8c9",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-chemistry/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "4dd7a8a0e445a3faf77e6f8d6def38ac25b1df97dfc4629cba97d3c3003fa9e0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-chemistry/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "841729cff86fb96acd84fa54c0c7fac5ea1f495346a7f456dbbe9f8551065020",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-chemistry/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "c0f96aa78caea6f229ae9a2824026eea7e1eda8716416aa3fe72b2658853c44b",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-chemistry/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "d8359645d36751812aef99e6dd1222141bd9129a1c60198593123cfa159b8385",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-chemistry/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "ba9e02c639b2805d54a21eb919be0919f08b3b4d7c5dedd2ad916043d0f13988",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-maths/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "fd5764da7f7ec85962c259d68d080966a7d7323f1493907dd0da95339c248218",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-maths/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "8ce1b51f4baee51324954a1fe9f666a006c31d250c912800478dd007616b5256",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-maths/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "91ca4843c18de0dec248121316462080e792408deb328eac84d6be8c81af8ba6",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-maths/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "a73cfc34d55c6dd8c11426d9760548db15b4a8b5b429f8b7da802b665eb65aa2",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-maths/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "d399be036b6fc28de0a0079bcbcf7d018efd69c60d1f406ea131e354fb25e391",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-physics/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "c86f314f1ae37936fcd0c5cc2ffa3ddbbb6e6afce5ebd0c1117a02227f7e1a4c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-physics/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "4df030702ae8cc15a3e901f3f590261f018f84172ecab3faf198925b63d9555f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-physics/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "95e2e957771e3a12948ba9188619eb982332e127bb743c7930f33509d67cd402",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-physics/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "613e76ba571b5bf0dafd594584154d7d6b00c84aa0797e3b72142d5b6477fbc5",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/jee-physics/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "c6ab9ea383fdbf4b478e64a4820873777b6c7b586548dbfcbb54578cca0516e0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/maths/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "61f939fd051e123f9eae0dc2fdd5d8c19beb2317302ebb870c34a04a15a3e84a",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/maths/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "1f988be026ab9300b8fa0f195161b51e90af6a2391b8115af9b8f500cdd57806",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/maths/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "a6f7354465a97eeb146c9bffed52d584e37b75135488f46b55062d671ab8732e",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/maths/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "fdd8cec045f834d4b793d3c9e2aa1fadfa269aaa2952cdac383327b24de07f8c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/maths/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "153e1806979ef1f5eb93b56080b1c4bc2a4c449f0375ef69eb1a7636c89961d0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mental-health/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "9e965896387fa1f54baba24f00d42542270f5b29646d284882b7693061b071c3",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mental-health/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "1d7eb01309816f86fd3290e16f0420b9cc4801da14e4ead6ddbbc33ad873a01f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mental-health/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "863237116e989636c94370c0b1ac636a9a68e47b957e0a7cac6c82808df44000",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mental-health/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "2a59d6d70442a0177b0f77de121aaf5a388986fddfe88e99d876a9a4dbb58d3b",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mental-health/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "a705a356b081a410693ec112aa7419c1f83333a8c4570337f406ee52b5bec1a0",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mock-exams/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "0cae347cca96dcd70bc21f3f63385e6454d05d92b81228bdc1982737fa69b726",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mock-exams/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "cb7fd1f94e576695526328b370db40a31cd60eb28fea969b651abcd59d0fd838",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mock-exams/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "67545d6981bde5706150524c3647daa1f4a2d2740ecc279f8daf2281e20de0b9",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mock-exams/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "1db32438614d4a65296838e30387b1a66e1bac1e01d396a581f0d156924b1684",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/mock-exams/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "e4406c1f993d354ce18b0a0cab95ba1a116fc9c97e394c618ca3af3954a73f56",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/nutrition/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "083fbb982847798e192ba96912a2c319b444b743f3baaf2a9884762aa6fb848c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/nutrition/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "9d5ac8182a1f2dffa01f43a74ebdba85a3d08d46f3c15fd6e527f9e8343b1d8f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/nutrition/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "72af47a7d581c9c7a23c05e52dd71bf7a46c59e26bcd12baf9e21ad3f7976708",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/nutrition/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "ddb8c7d39fb150196cec68d45b88ba9f4ae7d5dfadf6e4ca6324ffec43ceb26b",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/nutrition/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "c63d2e1928eb72ef7ce8f1a2c00d85199b456010b0fa966e7911a1a7d6759275",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/os/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "6b1c051557cf8ed835e8abf229ba14f7506a21b13453d6b5839d94a1ed038604",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/os/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "dd57334004e4c692f57335eccfe58cc8ea6e1c37dcd1b5c2b469e9d4ca704997",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/os/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "bc8cd8c1b07985ebd061420e002e360b2bfaf16c3f0f00fb52ef82bac9acbc98",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/os/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "0401aec83876d0481686623fd2e141d387ccaec46ab43c18be8c301aaebbf324",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/os/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "3e8eadf2e07b9aa6816c094b88d1cd1de471016be709fd1f3920f0b559ff4847",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/patient-documentation/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "ffde2bc2c0018bd3ee1559cd1ad6b5063556c234262a3f8c1916ba40636ad661",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/patient-documentation/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "99f89ce9a31bf673d3ba3c5e9ae6a603a3cbb28bcd36bee5a319aba0023a7640",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/patient-documentation/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "d68217925460763d001dab69d2ab67ef09f8f30b301c4ac90d877ba3352397ad",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/patient-documentation/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "9a3702fc9041a5bed40018f0efe65c80492975002dc91421808eed5e76ebf069",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/patient-documentation/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "3f144affc3575547c248efc659c34fa0591d486472db6d34f6a04323b36107b7",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/personal-finance/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "73b74da602a8530476f54397e91861fc9c183cc606773f37a7434525d5aa574b",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/personal-finance/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "6f69ace653182123f11cb786553bbef3b3a601deb877f6ea2779f6b247677eb2",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/personal-finance/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "98d30a224fcde87e5521460fd45e1f05f0a0367308409d7266bf6b42aae4219c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/personal-finance/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "55cd44702fbce2776e2ca8769f7ff13ddaea0afaaca3a465b448402c4650ef76",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/personal-finance/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "bed80cd737b4e5bc4baf75a896e3749606f28041bb2b9dd97fb46c9319666eac",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/placement-prep/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "c8f50c50fa702da73ee265ee0eac26226c662f95fa38183e2a5282f8f14e5a62",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/placement-prep/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "edba1d29d3d6766f43c266c6454e8f852f45de6a7433230402de4dc9ce71058c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/placement-prep/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "80ffb65aa4d16e11683123213fb693ff31580be3c94dcf350aa865a0abd3c396",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/placement-prep/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "34c7a4cb62d84fcf77e8735afd66789e1975b83622041722b4f7943282f77259",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/placement-prep/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "db713529fe235fdfc93de53ac6a67ac29e5bb5d9d78100427272b2770ca97096",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/rrb-ntpc/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "1a18cccb283961f9d8a9cbfdf53bb5fdb06e6d56d93554e8aeceb5525d1fc354",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/rrb-ntpc/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "99b2125ea190d495211d73f7cd97a3f2c2973ce572003cb20e2ea38b3da34157",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/rrb-ntpc/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "b907446794cddb5f376ab7b531096a3f7e935b0875f5bf44e9269016dba3ae94",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/rrb-ntpc/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "ed4250db0b90f7deea4215a8b1c352170855a4d9f2cdaa1b1a3c43fd5cd07445",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/rrb-ntpc/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "6cd702fa537764329adeb0d2544cfec6953ee9b95a9604aa60b8c78b2be88eb5",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/science/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "846dc031f7c4e2be184f567bcd1d1235ede53e5f8b792a667e87823d3943763a",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/science/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "f960b6a8816912d1a93420a0a63d6b2da72b42d0ffe56cffcbb63fd14d4aa1ab",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/science/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "e2c54284f40a7dd63cd0adb2c3da95c2abad11780745f40a72ca6ea56e5329b3",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/science/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "8f6ce76e622eb15cc201d5e6d8ec2ab88622f432c6b0398ad697c5fc915515d9",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/science/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "c9af61352525de4a5f671fe8275968e83daa450e1cbb91cf208567aa7d2a2c44",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/ssc-cgl/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "5faad2e3d100edd9f84c53e2297f56370047b21a28a9e6175e2b848f6d59d1b6",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/ssc-cgl/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "2bc1c5d184723bbe465e872c12d3ec0646f08b4f73d0d5e2375b2e2421206a37",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/ssc-cgl/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "5b3dbc85180aa2208272dc66e777523cb3fcf08f8aca6b990fe83faf6efaa6e8",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/ssc-cgl/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "044d8647b37fb1be665171b84c993b3d29cb477cf6aaf489ba97c36cc8725332",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/ssc-cgl/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "b81871b2a262cfbea03063f8bf5426a51629acd607e3d8c69c3a6dc93678b28f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/system-design/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "7b47e72e599663c4333d645c20c765a0b2b64bace1018faad3be86527e52065f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/system-design/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "7c9631ea7eb7d503c9736f767a62c230a9486a8c50ed5dccdabc99c7c5f5195c",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/system-design/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "aaf65167872ff664e81b0f10e24352680480dd3fe5686a1ca75e9bdfb8350255",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/system-design/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "11fd78fe2edfcb260f770a3284285d2aa98a43ae3d03f912d6b0be27971c15ad",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/system-design/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "420ba903c0cef19cccb41858c68fd31b98c6650534d6db33d6a6dadbbe3a31ac",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-mains/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "6a80e35925e3720bdd035dab32fdbbccaf1b3322bb9ff17c25cd43ce3ec36329",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-mains/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "dd834e0e362c1cf3444b8472280f47a2f96c6708886c37f2cf777ec9d9b15ac6",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-mains/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "aff545ea6a4249c566aaf203bacb51b2adbcb776ec554e533ecac1cf933543ce",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-mains/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "77529c1df541ef3ef35ad966d39b6ca560046a65038aa2d4b76ef08372909daf",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-mains/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "9a7d07d9de0275b254b8622d27b2ad77b825fb328d3729f2fbfd0dd95098c2d2",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-prelims/advanced.md",
+    "kind": "file-deletion",
+    "oldSha256": "984f16b1546bb4fa8cf7aba5709cdbe654e925671506dedbb321842d2c0f4f4f",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-prelims/cheatsheets.md",
+    "kind": "file-deletion",
+    "oldSha256": "22bbd3c08045712a4c9f118cf77f9eea195272a1d5a0aeb77c1f243d69fa8ecd",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-prelims/fundamentals.md",
+    "kind": "file-deletion",
+    "oldSha256": "d989d147c57670879277d8fd335c8f427ea1f09422dc7c328632742fc8216425",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-prelims/intermediate.md",
+    "kind": "file-deletion",
+    "oldSha256": "dd4861d63bcecedc3d5fa615e2e82b11f2b0ce7db5c6ca82333c1ce2edd2d263",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "public/content/security/upsc-prelims/interview.md",
+    "kind": "file-deletion",
+    "oldSha256": "6109ab35215e26027466610587bee1be2eb29d13e93ac26937ec90e87c88836a",
+    "context": "Unreachable draft under public/content/security: not a security technology in lib/data/academies.ts, no entry in lib/content/index.ts, no route serves it",
+    "date": "2026-12-13",
+    "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
+    "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
   }
 ]

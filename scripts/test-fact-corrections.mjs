@@ -12,6 +12,7 @@ import {
   loadFactCorrections,
   isOldFactApproved,
   isNewFactApproved,
+  isFileDeletionApproved,
   sha256,
   isCertificationPage,
   stripAllowedAnnotationLines,
@@ -210,6 +211,30 @@ console.log("Testing data/fact-corrections.json matching logic...\n");
       "public/content/infrastructure/docker/certification.md"
     ).includes(extraTrailingText)
   );
+}
+
+// ── SEC1b Part F: file-deletion entries pin the whole old file by SHA-256 ─
+{
+  const file = "public/content/security/old-draft/overview.md";
+  const oldText = "# Old draft\n\nUnreachable text with 42 facts.\n";
+  const rejectsWith = (entries, matchText) => {
+    try {
+      withTempCorrections(entries, (path) => loadFactCorrections(path));
+      return false;
+    } catch (err) {
+      return err.message.includes(matchText);
+    }
+  };
+  const entry = { file, kind: "file-deletion", oldSha256: sha256(oldText), context: "Unreachable draft: no route serves this file", date: "2026-12-13", source: "SEC1b Part F, tech lead decision" };
+  check("file-deletion: the exact old file is approved", isFileDeletionApproved([entry], file, oldText));
+  check("file-deletion: CRLF old text is approved the same way", isFileDeletionApproved([entry], file, oldText.replace(/\n/g, "\r\n")));
+  check("file-deletion: a different old file is NOT approved", !isFileDeletionApproved([entry], file, oldText + "x"));
+  check("file-deletion: NOT approved for another file", !isFileDeletionApproved([entry], "public/content/security/other/overview.md", oldText));
+  check("file-deletion: a safety-removal entry never approves a deletion", !isFileDeletionApproved([{ ...entry, kind: "safety-removal" }], file, oldText));
+  check("file-deletion: a valid entry loads", withTempCorrections([entry], (p) => loadFactCorrections(p)).length === 1);
+  check("file-deletion: an entry without oldSha256 is rejected", rejectsWith([{ ...entry, oldSha256: undefined }], "file-deletion entry needs"));
+  check("file-deletion: an entry without a date is rejected", rejectsWith([{ ...entry, date: undefined }], "needs a YYYY-MM-DD"));
+  check("file-deletion: an entry carrying old text is rejected", rejectsWith([{ ...entry, old: "42" }], "must not carry"));
 }
 
 if (failures > 0) {

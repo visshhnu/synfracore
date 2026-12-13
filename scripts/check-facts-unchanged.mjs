@@ -46,6 +46,7 @@ import { loadIcd10Data, checkIcd10Codes, checkIcd10Descriptions, DOTTED_CODE_RE 
 import {
   loadFactCorrections,
   isOldFactApproved,
+  isFileDeletionApproved,
   isNewFactApproved,
   stripAllowedAnnotationLines,
 } from "./lib/fact-corrections.mjs";
@@ -266,6 +267,16 @@ function main() {
     const newText = existsSync(fullPath) ? normalizeKnownCorrections(normalizeEscapedFences(normalizeNewlines(readFileSync(fullPath, "utf8")))) : null;
 
     if (newText === null) {
+      if (oldText !== null && oldText.trim() !== "" && isFileDeletionApproved(corrections, relPath, oldText)) {
+        // An approved deletion still fails if any route can reach the file.
+        const key = relPath.replace(/\\/g, "/").replace(/^public\/content\//, "").replace(/\.md$/, "");
+        const registry = readFileSync(`${ROOT}/lib/content/index.ts`, "utf8");
+        if (registry.includes(`"${key}"`)) {
+          console.error(`FAIL ${relPath}: file-deletion entry exists, but lib/content/index.ts still maps a route to "${key}".`);
+          totalViolations++;
+        }
+        continue;
+      }
       if (oldText !== null && oldText.trim() !== "") {
         console.error(`FAIL ${relPath}: file was deleted — all its facts are now missing.`);
         totalViolations++;

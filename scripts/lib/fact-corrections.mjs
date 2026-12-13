@@ -92,6 +92,23 @@ export function loadFactCorrections(path) {
     if (!entry.context || typeof entry.context !== "string" || entry.context.trim() === "") {
       throw new Error(`data/fact-corrections.json: entry missing a non-empty "context" — ${label}`);
     }
+    if (entry.kind === "file-deletion") {
+      // SEC1b Part F: a whole content file deleted on purpose (e.g. an
+      // unreachable draft). Approves the deletion only when oldSha256 is the
+      // SHA-256 of the file's full old text (CRLF normalised to LF), so the
+      // entry pins exactly the file that was removed. check:facts also
+      // refuses it while the content registry still maps a route to the file.
+      if (!/^[0-9a-f]{64}$/.test(entry.oldSha256 ?? "")) {
+        throw new Error(`data/fact-corrections.json: ${entry.file}'s file-deletion entry needs a 64-character lowercase hex "oldSha256" — ${label}`);
+      }
+      if (entry.old != null || entry.new != null) {
+        throw new Error(`data/fact-corrections.json: ${entry.file}'s file-deletion entry must not carry "old"/"new" — ${label}`);
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date ?? "")) {
+        throw new Error(`data/fact-corrections.json: ${entry.file}'s file-deletion entry needs a YYYY-MM-DD "date" — ${label}`);
+      }
+      continue;
+    }
     if (entry.oldSha256 != null) {
       if (entry.kind !== "safety-removal") {
         throw new Error(`data/fact-corrections.json: ${entry.file} uses "oldSha256" without kind "safety-removal" — ${label}`);
@@ -133,6 +150,12 @@ export function isOldFactApproved(entries, file, fact, oldText) {
       oldText.includes(e.context) &&
       (e.old === fact || (e.kind === "safety-removal" && e.oldSha256 != null && e.oldSha256 === sha256(fact)))
   );
+}
+
+// Deleted file: approved only by a "file-deletion" entry for this exact
+// file whose oldSha256 matches the file's full old text (LF line endings).
+export function isFileDeletionApproved(entries, file, oldText) {
+  return entries.some((e) => e.kind === "file-deletion" && e.file === file && e.oldSha256 === sha256(oldText.replace(/\r\n/g, "\n")));
 }
 
 // Rule 2: is this NEW fact (one introduced outside a :::simple block)
