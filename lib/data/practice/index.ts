@@ -22,6 +22,7 @@ import { examStrategyPractice } from "./sets/exam-strategy-practice";
 import { seoPractice } from "./sets/seo-practice";
 import { paidAdsAnalyticsPractice } from "./sets/paid-ads-analytics-practice";
 import { contentEmailPractice } from "./sets/content-email-practice";
+import { cybersecurityLevel1Practice } from "./sets/cybersecurity-level-1";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -43,6 +44,7 @@ export const practiceSets: PracticeSet[] = [
   seoPractice,
   paidAdsAnalyticsPractice,
   contentEmailPractice,
+  cybersecurityLevel1Practice,
 ];
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {

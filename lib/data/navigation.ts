@@ -208,6 +208,9 @@ export const roadmaps = [
     steps: ["Excel Advanced", "SQL Mastery", "Python & Pandas", "Data Visualization", "BI Tool", "Dashboarding"] },
   { slug: "security-engineer", title: "Security Engineer", icon: "🛡️", color: "#EF4444", category: "tech", duration: "7 months",
     steps: ["Security Fundamentals", "Network Security", "Cloud Security", "SIEM & SOC", "Pen Testing", "Ethical Hacking", "Incident Response"] },
+  // SEC1 Stage 2 (2026-12-13): career track — see roadmapDetails.ts.
+  { slug: "cybersecurity-ethical-hacking", title: "Cybersecurity & Ethical Hacking", icon: "🎯", color: "#EF4444", category: "tech", duration: "Self-paced",
+    steps: ["Module 1 — Networks for Security", "Module 2 — Linux & Windows Basics", "Module 3 — Security Fundamentals", "Module 4 — Law, Ethics & Scope", "Module 5 — Safe Home Lab"] },
   { slug: "database-engineer", title: "Database Engineer", icon: "🗄️", color: "#10B981", category: "tech", duration: "6 months",
     steps: ["SQL Mastery", "PostgreSQL Advanced", "Redis & Caching", "MongoDB", "Database Design", "Performance Tuning", "Cloud Databases"] },
   { slug: "data-engineer", title: "Data Engineer", icon: "🔧", color: "#F59E0B", category: "tech", duration: "8 months",

@@ -38,7 +38,12 @@ export type RoadmapDetail = {
   // entirely for that case; the renderer already treats "no branch matches
   // recommendedSlug" as "no badge, no branch highlighted" with zero
   // special-casing needed.
-  steps: { label: string; techLink: RoadmapTechLink; fork?: { branches: RoadmapTechLink[]; recommendedSlug?: string } }[];
+  // `href` (optional, SEC1 Stage 2, 2026-12-13): the step links here instead
+  // of its techLink's academy page — used by a career track whose steps are
+  // its own module lesson pages (/roadmaps/<slug>/<module>). techLink stays
+  // required (validate-roadmaps still checks it) and names the existing
+  // topic page the module builds on. check:roadmap-links checks every href.
+  steps: { label: string; techLink: RoadmapTechLink; href?: string; fork?: { branches: RoadmapTechLink[]; recommendedSlug?: string } }[];
   // `trackGroups` (optional, added 2026-09-04) handles a genuinely
   // different shape from `fork`: a roadmap made of several fully
   // independent, NON-reconverging tracks (see "professional-certifications"
@@ -399,12 +404,48 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       { label: "Incident Response", techLink: { name: "Incident Response", academy: "security", slug: "incident-response" } },
     ],
     nextSteps: {
+      learn: [{ label: "Cybersecurity & Ethical Hacking track (Level 1)", href: "/roadmaps/cybersecurity-ethical-hacking" }],
       interview: { label: "Security Engineer Interview Prep", href: "/interview/security-engineer" },
       resume: true,
     },
     salaryRange: "Varies substantially by sub-specialty (SOC operations vs. penetration testing vs. cloud security architecture) and, in some sectors, by security-clearance or compliance requirements — check current listings for the specific sub-specialty rather than a blanket security-role figure.", jobTitles: ["Security Engineer", "SOC Analyst", "Pen Tester", "CISO track"],
     topEmployers: ["BFSI sector", "Defense", "IT services (HCL, Infosys)", "Banks", "Government"],
     timelineNote: "CEH, OSCP, CompTIA Security+ certifications are valued. OWASP, TryHackMe for practice.", color: "#EF4444",
+  },
+  // SEC1 Stage 2 (2026-12-13): a career TRACK, not a list of topics. Each
+  // step links (via `href`) to its own module lesson page,
+  // /roadmaps/cybersecurity-ethical-hacking/<module> (lib/data/tracks/
+  // cybersecurity.ts); techLink names the existing topic page the module
+  // builds on. Only Level 1 (modules 1–5) is written so far.
+  "cybersecurity-ethical-hacking": {
+    description: "A structured, legal path into security: networks, operating systems, security basics, the law, and a safe home lab first — then methodology and job-ready skills.",
+    whyChoose: "Every lesson teaches the concept, where to practise it legally, how defenders detect it and how to fix it. Hands-on work happens only in your own isolated lab or on authorised training platforms.",
+    skills: ["Networking for security", "Linux and Windows basics", "Security fundamentals", "IT Act 2000 and rules of engagement", "Safe lab setup"],
+    techLinks: [
+      { name: "Network Security — Fundamentals", academy: "security", slug: "network-security", section: "fundamentals" },
+      { name: "Ethical Hacking — Prerequisites", academy: "security", slug: "ethical-hacking", section: "prerequisites" },
+      { name: "Security Fundamentals", academy: "security", slug: "security-fundamentals", section: "fundamentals" },
+      { name: "Penetration Testing — Overview", academy: "security", slug: "pen-testing", section: "overview" },
+      { name: "Ethical Hacking — Overview", academy: "security", slug: "ethical-hacking", section: "overview" },
+    ],
+    steps: [
+      { label: "Module 1 — Networks for Security", techLink: { name: "Network Security — Fundamentals", academy: "security", slug: "network-security", section: "fundamentals" }, href: "/roadmaps/cybersecurity-ethical-hacking/networks-for-security" },
+      { label: "Module 2 — Linux & Windows Basics", techLink: { name: "Ethical Hacking — Prerequisites", academy: "security", slug: "ethical-hacking", section: "prerequisites" }, href: "/roadmaps/cybersecurity-ethical-hacking/linux-windows-basics" },
+      { label: "Module 3 — Security Fundamentals", techLink: { name: "Security Fundamentals", academy: "security", slug: "security-fundamentals", section: "fundamentals" }, href: "/roadmaps/cybersecurity-ethical-hacking/security-fundamentals" },
+      { label: "Module 4 — Law, Ethics & Scope", techLink: { name: "Penetration Testing — Overview", academy: "security", slug: "pen-testing", section: "overview" }, href: "/roadmaps/cybersecurity-ethical-hacking/law-ethics-scope" },
+      { label: "Module 5 — Safe Home Lab", techLink: { name: "Ethical Hacking — Overview", academy: "security", slug: "ethical-hacking", section: "overview" }, href: "/roadmaps/cybersecurity-ethical-hacking/safe-home-lab" },
+    ],
+    nextSteps: {
+      learn: [{ label: "Security Engineer roadmap", href: "/roadmaps/security-engineer" }],
+      practice: [{ label: "Cybersecurity Level 1 Practice (50 questions)", href: "/practice/cybersecurity-level-1" }],
+      interview: { label: "Security Engineer Interview Prep", href: "/interview/security-engineer" },
+      resume: true,
+    },
+    salaryRange: "Pay depends on the role (SOC analyst, VAPT analyst, pen tester) and the city — check current listings. Cited ranges come in the career module.",
+    jobTitles: ["SOC Analyst (L1)", "VAPT Analyst", "Penetration Tester", "Security Engineer"],
+    topEmployers: ["IT services firms", "Banks and BFSI", "Security consultancies", "CERT-In empanelled audit firms"],
+    timelineNote: "Level 1 (Foundations, modules 1–5) is live. Levels 2 (methodology) and 3 (job-ready) are being written.",
+    color: "#EF4444",
   },
   "database-engineer": {
     description: "Design, build, and maintain the databases that power modern applications.",

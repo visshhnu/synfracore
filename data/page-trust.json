@@ -836,5 +836,21 @@
     "preparedBy": null,
     "reviewer": null,
     "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/law-ethics-scope": {
+    "sources": [
+      {
+        "name": "The Information Technology Act, 2000 — updated text (India Code, Legislative Department, Ministry of Law and Justice)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
+      },
+      {
+        "name": "RFC 9116 — security.txt",
+        "url": "https://www.rfc-editor.org/rfc/rfc9116"
+      }
+    ],
+    "lastChecked": "2026-12-13",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Sections 43 and 66 summarised from the official India Code PDF (Section 43 on PDF pages 18–19, Section 66 on pages 23–24). The PDF's amendment footnotes run to 2017; later amendments not yet checked. Not legal advice."
   }
 }

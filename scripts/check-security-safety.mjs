@@ -34,7 +34,14 @@ const CONTENT = join(ROOT, "public/content");
 const walkTs = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkTs(join(d, e.name)) : e.name.endsWith(".ts") ? [join(d, e.name)] : []));
 const DATA_FILES = walkTs(join(ROOT, "lib/data"));
 const ALLOWLIST_PATH = join(ROOT, "data/security-safety-allowlist.json");
-export const SCOPE_REQUIRED_EXTRA = [];
+export const SCOPE_REQUIRED_EXTRA = [
+  // SEC1 Stage 2 — career-track Level 1 module lessons.
+  "public/content/security/ethical-hacking/track/01-networks-for-security.md",
+  "public/content/security/ethical-hacking/track/02-linux-windows-basics.md",
+  "public/content/security/ethical-hacking/track/03-security-fundamentals.md",
+  "public/content/security/ethical-hacking/track/04-law-ethics-scope.md",
+  "public/content/security/ethical-hacking/track/05-safe-home-lab.md",
+];
 
 function loadSecurityOverviewPaths() {
   const require = createRequire(import.meta.url);

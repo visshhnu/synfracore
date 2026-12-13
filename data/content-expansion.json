@@ -117,5 +117,10 @@
   "public/content/marketing/seo-fundamentals/interview.md",
   "public/content/marketing/seo-fundamentals/overview.md",
   "public/content/marketing/seo-fundamentals/projects.md",
-  "public/content/marketing/seo-fundamentals/roadmap.md"
+  "public/content/marketing/seo-fundamentals/roadmap.md",
+  "public/content/security/ethical-hacking/track/01-networks-for-security.md",
+  "public/content/security/ethical-hacking/track/02-linux-windows-basics.md",
+  "public/content/security/ethical-hacking/track/03-security-fundamentals.md",
+  "public/content/security/ethical-hacking/track/04-law-ethics-scope.md",
+  "public/content/security/ethical-hacking/track/05-safe-home-lab.md"
 ]

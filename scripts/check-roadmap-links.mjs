@@ -48,6 +48,12 @@ let checked = 0;
 
 for (const rm of roadmaps) {
   const detail = roadmapDetails[rm.slug];
+  // SEC1 Stage 2: a step's own `href` (career-track module pages).
+  for (const s of detail?.steps ?? []) {
+    if (!s.href) continue;
+    checked++;
+    if (!resolves(s.href)) failures.push(`[${rm.slug}] step "${s.label}" href -> ${s.href} does not resolve to a real route.`);
+  }
   const ns = detail?.nextSteps;
   if (!ns) continue;
 

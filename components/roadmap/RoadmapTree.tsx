@@ -29,7 +29,7 @@ function StepRow({ step, number, isFirst, isLast, color }: { step: RoadmapDetail
       </div>
       <div style={{ paddingBottom: "20px", flex: 1 }}>
         <Link
-          href={`/academies/${step.techLink.academy}/${step.techLink.slug}/${step.techLink.section || "overview"}`}
+          href={step.href ?? `/academies/${step.techLink.academy}/${step.techLink.slug}/${step.techLink.section || "overview"}`}
           prefetch={false}
           className="roadmap-step-link"
           style={{
@@ -131,7 +131,7 @@ export default function RoadmapTree({ steps, color, trackGroups }: Props) {
               <div style={{ paddingBottom: s.fork ? "8px" : "20px", flex: 1 }}>
                 {!s.fork ? (
                   <Link
-                    href={`/academies/${s.techLink.academy}/${s.techLink.slug}/${s.techLink.section || "overview"}`}
+                    href={s.href ?? `/academies/${s.techLink.academy}/${s.techLink.slug}/${s.techLink.section || "overview"}`}
                     prefetch={false}
                     className="roadmap-step-link"
                     style={{

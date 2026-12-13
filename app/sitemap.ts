@@ -10,6 +10,7 @@ import { practiceSets } from "@/lib/data/practice";
 import { emrCases } from "@/lib/data/emr";
 import { educationBoards } from "@/lib/data/education";
 import { hindiPilotPages } from "@/lib/data/hindiPilot";
+import { tracks } from "@/lib/data/tracks/cybersecurity";
 
 const BASE = "https://synfracore.com";
 
@@ -78,6 +79,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2. Every real roadmap detail page
   roadmaps.forEach((r) => {
     entries.push({ url: `${BASE}/roadmaps/${r.slug}`, lastModified: src("lib/data/navigation.ts", "lib/data/roadmapDetails.ts"), changeFrequency: "monthly", priority: 0.8 });
+  });
+
+  // 2b. Career-track module lesson pages (/roadmaps/<track>/<module>) —
+  // dated by the lesson file and the track data, whichever changed last.
+  tracks.forEach((t) => {
+    t.modules.forEach((m) => {
+      entries.push({ url: `${BASE}/roadmaps/${t.slug}/${m.slug}`, lastModified: newest(getLastUpdated(m.contentPath)?.date, src("lib/data/tracks/cybersecurity.ts")), changeFrequency: "monthly", priority: 0.7 });
+    });
   });
 
   // 3. Every real certification detail page

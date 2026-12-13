@@ -735,6 +735,45 @@ not build-failing gates.
 Quick pointers into the codebase for product-level features that aren't
 covered by the architecture overview above.
 
+- **Cybersecurity & Ethical Hacking track** (SEC1 Stage 2, 2026-12-13) —
+  a career track, not a topic list, at `/roadmaps/cybersecurity-ethical-hacking`
+  (linked from the `security-engineer` roadmap's "Learn" card).
+  - **Data:** `lib/data/tracks/cybersecurity.ts` lists the modules. Each
+    module has a slug, an SEO title of 47 characters or fewer, a level, a
+    `contentPath` and a `practiceDomain`. `contentPath` is a markdown
+    lesson under its home topic's folder, so Level 1 is under
+    `public/content/security/ethical-hacking/track/`.
+  - **Pages:** `app/roadmaps/[slug]/[module]/page.tsx` renders each module
+    as a fully static page with `dynamicParams = false`. The page shows the
+    scope line, the TrustLine, the lesson (through
+    `components/tracks/TrackLesson.tsx`, the same renderer as the academy
+    pages) and the module's 10 practice questions. Those questions are the
+    level's practice set (`cybersecurity-level-1`, 50 questions) filtered by
+    `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
+    in `lib/content/index.ts`.
+  - **Roadmap steps:** each step has an optional `href` to its module page.
+    `techLink` stays required and names the topic page the module builds
+    on, so `validate:roadmaps` is unchanged. `check:roadmap-links` checks
+    every step `href`. The shared route resolver
+    (`scripts/lib/route-resolver.mjs`) knows module paths, and only those
+    whose lesson file exists.
+  - **Guards:**
+    - every lesson is in `SCOPE_REQUIRED_EXTRA` (`check:security-safety`);
+    - every lesson is in `data/content-expansion.json`, because these are
+      new files;
+    - each module page is in the sitemap, dated by its lesson file.
+  - **Module 4 (law):** IT Act 2000 Sections 43 and 66 are summarised from
+    the India Code PDF (`data/page-trust.json` has the source).
+  - **To add a module:**
+    1. Write the lesson (goal, lesson, lab, detect and fix, checklist, scope
+       line).
+    2. Add the module to `cybersecurity.ts`, a step with `href` to both
+       `navigation.ts` and `roadmapDetails.ts` (labels must match), and the
+       file to `SCOPE_REQUIRED_EXTRA` and `content-expansion.json`.
+    3. Add 10 questions with the module's `practiceDomain` to the level's
+       practice set.
+  - **Not done yet:** Levels 2 and 3, module completion ticks (G0), the mock
+    exam and the certificate are later SEC1 stages.
 - **Career Tracks** — a roadmap's `nextSteps` block
   (`lib/data/roadmapDetails.ts`) is the live career-guidance content;
   `/careers/[role]` (`app/careers/[role]/page.tsx`) is now a permanent

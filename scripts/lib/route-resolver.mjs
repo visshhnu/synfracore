@@ -7,7 +7,7 @@
 // Branch-independent: reads only the current working tree passed in as
 // `root` (no git ref).
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { buildSync } from "esbuild";
 import { createRequire } from "node:module";
@@ -39,6 +39,7 @@ export function createResolver(root) {
   const { academies } = loadModule(root, join(root, "lib/data/academies.ts"));
   const { roadmaps } = loadModule(root, join(root, "lib/data/navigation.ts"));
   const { emrCases } = loadModule(root, join(root, "lib/data/emr/index.ts"));
+  const { tracks } = loadModule(root, join(root, "lib/data/tracks/cybersecurity.ts"));
 
   const registrySrc = readFileSync(join(root, "lib/content/index.ts"), "utf8");
   const registryKeys = new Set([...registrySrc.matchAll(/\["([^"]+)","([^"]+)"\]/g)].map((m) => m[1]));
@@ -48,6 +49,12 @@ export function createResolver(root) {
   const academySlugs = new Set(academies.map((a) => a.slug));
   const roadmapSlugs = new Set(roadmaps.map((r) => r.slug));
   const emrCaseIds = new Set(emrCases.map((c) => c.id));
+  // SEC1 Stage 2: career-track module pages, /roadmaps/<track>/<module>
+  // (app/roadmaps/[slug]/[module]/page.tsx). The module's lesson file must
+  // exist too — the page fails the build without it.
+  const trackModulePaths = new Set(
+    tracks.flatMap((t) => t.modules.filter((mod) => existsSync(join(root, "public/content", `${mod.contentPath}.md`))).map((mod) => `/roadmaps/${t.slug}/${mod.slug}`))
+  );
 
   // Static pages a link is allowed to point at directly.
   const STATIC_PAGES = new Set(["/resume-builder", "/roadmaps", "/practice", "/interview", "/emr-practice", "/daily"]);
@@ -65,6 +72,8 @@ export function createResolver(root) {
 
   return function resolves(href) {
     if (STATIC_PAGES.has(href)) return true;
+
+    if (trackModulePaths.has(href)) return true;
 
     let m = href.match(/^\/roadmaps\/([a-z0-9-]+)$/);
     if (m) return roadmapSlugs.has(m[1]);
