@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
+import { computeBuildId } from "./scripts/lib/build-id.mjs";
 
 const nextConfig: NextConfig = {
+  // Deterministic build ID (upload-size fix, 2026-12-13): a hash of the code
+  // inputs, excluding markdown content, so a content-only deploy keeps the
+  // same ID and wrangler uploads only the pages that really changed. See
+  // scripts/lib/build-id.mjs and docs/OPERATIONAL-GUIDE.md ("Build ID").
+  generateBuildId: async () => computeBuildId(process.cwd()),
   async redirects() {
     return [
       {

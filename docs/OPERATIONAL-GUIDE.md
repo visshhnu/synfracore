@@ -266,6 +266,96 @@ checklist is unchanged by this process rewrite.
   worth a quick grep over whatever changed before trusting a deploy that
   touched links/URLs.
 
+### Build ID — when it changes, and how to force a new one (2026-12-13)
+
+**Why it exists:** Next writes its build ID into every prerendered page,
+and OpenNext stores about 4,700 page files as static assets. With Next's
+random build ID every page file changed on every build, so each deploy
+re-uploaded about 4,950 assets (about 1.7 GB, about 19 minutes) even when
+nothing had changed. wrangler only uploads assets whose content hash is
+new, so `next.config.ts` now sets `generateBuildId` from
+`scripts/lib/build-id.mjs`.
+
+**How the ID is built:** it is a SHA-256 over every tracked or untracked
+(not git-ignored) file, excluding:
+- markdown (`*.md`, including all of `public/content/**`);
+- `docs/`, `reports/` and `scripts/`;
+- the two generated, server-only date files (`lib/content/last-updated.ts`
+  and `lib/content/source-dates.ts`);
+- the check-only `data/fact-corrections.json`,
+  `data/security-safety-allowlist.json` and `data/content-expansion.json`;
+- `next-env.d.ts` and every `.env*` file (secret values are never hashed).
+
+`tsconfig.json` counts only through the compiler options that change the
+bundle (`baseUrl`, `paths`, `jsxImportSource` and the decorator flags),
+because `next build` rewrites the rest of the file during the build.
+
+It also covers the `NEXT_PUBLIC_*` values and the Node major version. CRLF
+line endings are normalised, so a Windows checkout and the WSL folder
+agree.
+
+- **The ID changes on:** any change to code, config, `lib/data/**`,
+  `public/` assets outside `public/content`, `package-lock.json`, a
+  `NEXT_PUBLIC_*` value, the Node major version, or a markdown file being
+  **added or removed** (that regenerates `lib/content/index.ts`, which the
+  client bundle imports).
+- **The ID stays the same on:** edits to existing markdown files, and
+  check-only data. Only the pages that render that markdown change, plus
+  `sitemap.xml` (its lastmod) and the `.md` asset itself.
+- **To force a new ID** without a code change (for example to make every
+  open tab do a full reload): build with `BUILD_ID_SALT=<anything new>
+  npm run pages:build`.
+- **Guard:** `pages:build` ends with `scripts/check-build-id.mjs`. It fails
+  when:
+  - `.next/BUILD_ID` is missing or not the deterministic format;
+  - recomputing the ID twice doesn't give the build's ID;
+  - the route cache is stored under a different ID;
+  - the same ID was built before with different client chunks or server
+    actions.
+
+  The guard keeps a ledger at `~/.synfracore-build-ids.json`, outside the
+  rsync'd folder. If the last check fails, an input is missing from the
+  hash: set `BUILD_ID_SALT`, rebuild, and add the input to `build-id.mjs`.
+  `npm run test:build-id` (part of `predeploy`) pins these rules.
+
+**Measured (three clean local builds, 2026-12-13):** each build has 7,994
+assets after `populateCache local` (the deploy step that copies the route
+cache into `.open-next/assets/cdn-cgi/_next_cache`), 4,937 of them
+route-cache files.
+- **Build with no change:** 0 page files differ. 33 `__fetch` cache
+  entries (184 KB in total) still differ, because they are Supabase
+  responses saved with their per-request headers (`date`, `cf-ray`,
+  request ID).
+- **One markdown edit:** only that page's cache file, `sitemap.xml` and
+  the `.md` asset differ, plus the same 33 fetch entries.
+
+Before this change, every deploy uploaded about 4,950 files (about 1.7 GB).
+
+**Why client navigation stays correct after a content-only deploy:**
+- **Navigation fetches fresh content.** A soft navigation fetches the
+  target page's RSC payload from the server, which serves it from the new
+  deploy's route cache. The new content arrives even though the build ID
+  is unchanged.
+- **The open tab's JavaScript still fits.** The payload references client
+  chunks by content-hashed file names. A content-only deploy has the same
+  chunk set, which the ledger check proves, so the chunks the tab already
+  loaded match the payload.
+- **Code changes still force a reload.** A new ID still makes old tabs do
+  a full reload on their next navigation, exactly as before.
+- **The one caveat is unchanged:** Next's in-memory router cache can show
+  a page the tab already visited for up to 5 minutes (the default
+  `staleTimes.static`). Pages are served with `cache-control: max-age=0,
+  must-revalidate`, so a reload always shows the new version.
+
+**Sitemap:** `app/sitemap.ts` sets each page's `lastModified` from its last
+git change, never from the build time:
+- content pages use `lib/content/last-updated.ts`;
+- other pages use `lib/content/source-dates.ts`, both written by
+  `generate:content-dates`;
+- a page with no known date has no `lastModified`.
+
+So `sitemap.xml` only changes when a page did.
+
 ---
 
 ## 3. Build Guards
@@ -613,6 +703,15 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     directory mode, tcpdump on your own interface), aimed at the lab
     placeholder `10.10.10.5` (`10.10.10.0/24`; `lab.example` for name
     lookups) with the scope line.
+45. **`test:build-id`** (upload fix, 2026-12-13) — temp-folder tests for
+    `scripts/lib/build-id.mjs`. They check that the same inputs give the
+    same ID, and that markdown edits, the generated date files, check-only
+    data, Next's own `next-env.d.ts`/`tsconfig.json` rewrites, CRLF line
+    endings and non-public env values all keep it. They also check that a
+    code, `lib/data`, `tsconfig` `paths` or `NEXT_PUBLIC_*` change, or
+    `BUILD_ID_SALT`, gives a new ID. Its sibling `check:build-id` runs at
+    the end of `pages:build`, not in `predeploy` (see "Build ID" in
+    Section 2).
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns

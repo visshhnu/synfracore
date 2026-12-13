@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next";
 import { academies, getAllTechnologies } from "@/lib/data/academies";
 import { roadmaps, certifications, techSections, nonTechSections, nonTechAcademyIds } from "@/lib/data/navigation";
-import { hasContent } from "@/lib/content";
+import { hasContent, getContentFilePath } from "@/lib/content";
+import { getLastUpdated } from "@/lib/content/last-updated";
+import { getSourceDate } from "@/lib/content/source-dates";
 import { articles as blogArticles } from "@/lib/data/blogPosts";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import { practiceSets } from "@/lib/data/practice";
@@ -43,15 +45,31 @@ const staticPages = [
   { url: "/contact",       priority: 0.4, freq: "monthly" },
 ] as const;
 
+// lastModified = the page's last git change date, never the build time, so
+// sitemap.xml is byte-identical between builds unless a page changed (this
+// keeps the deploy upload small — see docs/OPERATIONAL-GUIDE.md, build ID).
+// Content pages use their markdown file's last commit (last-updated.ts);
+// other pages use the newest of their source files (source-dates.ts). A
+// page with no known date gets no lastModified at all — never a guess.
+const newest = (...dates: (string | null | undefined)[]) => {
+  const d = dates.filter((x): x is string => !!x).sort();
+  return d.length ? d[d.length - 1] : undefined;
+};
+const src = (...paths: string[]) => newest(...paths.map((p) => getSourceDate(p)));
+const contentDate = (a: string, t: string, s: string) => {
+  const f = getContentFilePath(a, t, s);
+  return f ? getLastUpdated(f)?.date : undefined;
+};
+const staticSource = (url: string) => (url === "/" ? "app/page.tsx" : `app${url}/page.tsx`);
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
   // 1. Static pages
   staticPages.forEach(({ url, priority, freq }) => {
     entries.push({
       url: `${BASE}${url}`,
-      lastModified: now,
+      lastModified: src(staticSource(url)),
       changeFrequency: freq as MetadataRoute.Sitemap[0]["changeFrequency"],
       priority,
     });
@@ -59,17 +77,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 2. Every real roadmap detail page
   roadmaps.forEach((r) => {
-    entries.push({ url: `${BASE}/roadmaps/${r.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
+    entries.push({ url: `${BASE}/roadmaps/${r.slug}`, lastModified: src("lib/data/navigation.ts", "lib/data/roadmapDetails.ts"), changeFrequency: "monthly", priority: 0.8 });
   });
 
   // 3. Every real certification detail page
   certifications.forEach((c) => {
-    entries.push({ url: `${BASE}/certifications/${c.id}`, lastModified: now, changeFrequency: "monthly", priority: 0.75 });
+    entries.push({ url: `${BASE}/certifications/${c.id}`, lastModified: src("lib/data/navigation.ts"), changeFrequency: "monthly", priority: 0.75 });
   });
 
   // 4. Every real academy hub page
   academies.forEach((a) => {
-    entries.push({ url: `${BASE}/academies/${a.slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+    entries.push({ url: `${BASE}/academies/${a.slug}`, lastModified: src("lib/data/academies.ts"), changeFrequency: "weekly", priority: 0.8 });
   });
 
   // 5. Every real technology hub page + every section that actually has
@@ -83,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const techKey = `${t.academy}/${t.slug}`;
     if (!seenTechPages.has(techKey)) {
       seenTechPages.add(techKey);
-      entries.push({ url: `${BASE}/academies/${t.academy}/${t.slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.75 });
+      entries.push({ url: `${BASE}/academies/${t.academy}/${t.slug}`, lastModified: src("lib/data/academies.ts"), changeFrequency: "weekly", priority: 0.75 });
     }
 
     const sections = nonTechAcademyIds.includes(t.academy) ? nonTechSections : techSections;
@@ -91,7 +109,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       if (hasContent(t.academy, t.slug, s.slug)) {
         entries.push({
           url: `${BASE}/academies/${t.academy}/${t.slug}/${s.slug}`,
-          lastModified: now,
+          lastModified: contentDate(t.academy, t.slug, s.slug),
           changeFrequency: "monthly",
           priority: 0.65,
         });
@@ -101,7 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 6. Every real blog post
   Object.keys(blogArticles).forEach((slug) => {
-    entries.push({ url: `${BASE}/blog/${slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+    entries.push({ url: `${BASE}/blog/${slug}`, lastModified: src("lib/data/blogPosts.ts"), changeFrequency: "monthly", priority: 0.7 });
   });
 
   // 7. Every role that has an interview bank (lib/data/interview-bank),
@@ -110,27 +128,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // generateStaticParams filters on, so this never lists a journey URL
   // that wouldn't actually prerender).
   Object.entries(interviewRoles).forEach(([role, r]) => {
-    entries.push({ url: `${BASE}/interview/${role}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
-    entries.push({ url: `${BASE}/interview/${role}/practice`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+    entries.push({ url: `${BASE}/interview/${role}`, lastModified: src(`lib/data/interview-bank/${role}.ts`), changeFrequency: "weekly", priority: 0.7 });
+    entries.push({ url: `${BASE}/interview/${role}/practice`, lastModified: src(`lib/data/interview-bank/${role}.ts`), changeFrequency: "weekly", priority: 0.6 });
     if (r.journey && r.journey.length > 0) {
-      entries.push({ url: `${BASE}/interview/${role}/journey`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+      entries.push({ url: `${BASE}/interview/${role}/journey`, lastModified: src(`lib/data/interview-bank/${role}.ts`), changeFrequency: "monthly", priority: 0.6 });
     }
   });
 
   // 8. JD Match — a static page, but a prominent one (banner on the
   // interview hub), hence the higher-than-role-page priority.
-  entries.push({ url: `${BASE}/interview/jd-match`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  entries.push({ url: `${BASE}/interview/jd-match`, lastModified: src("app/interview/jd-match/page.tsx"), changeFrequency: "weekly", priority: 0.8 });
 
   // 9. Every free, static practice set (Phase-B2) — /question-bank's
   // Supabase-backed papers stay completely separate and are not listed here.
   practiceSets.forEach((set) => {
-    entries.push({ url: `${BASE}/practice/${set.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+    entries.push({ url: `${BASE}/practice/${set.slug}`, lastModified: src(`lib/data/practice/sets/${set.slug}.ts`), changeFrequency: "monthly", priority: 0.7 });
   });
 
   // 9b. Every Practice EMR case (Phase-D2) — fictional-patient charts
   // under /emr-practice, separate from both /practice and /question-bank.
   emrCases.forEach((c) => {
-    entries.push({ url: `${BASE}/emr-practice/${c.id}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+    entries.push({ url: `${BASE}/emr-practice/${c.id}`, lastModified: src(`lib/data/emr/cases/${c.id}.ts`, `lib/data/emr/cases/${c.id}-review.ts`), changeFrequency: "monthly", priority: 0.6 });
   });
 
   // 10. /learn (lib/data/education.ts) — a board page, every subject page,
@@ -140,12 +158,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // before Phase-C5's fix round (CC-TASK-PHASE-C5-FIX Part 1) — about 309
   // real /learn content pages were never in the sitemap at all.
   educationBoards.forEach((b) => {
-    entries.push({ url: `${BASE}/learn/${b.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+    entries.push({ url: `${BASE}/learn/${b.slug}`, lastModified: src("lib/data/education.ts"), changeFrequency: "monthly", priority: 0.7 });
     b.subjects.forEach((s) => {
-      entries.push({ url: `${BASE}/learn/${b.slug}/${s.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.65 });
+      entries.push({ url: `${BASE}/learn/${b.slug}/${s.slug}`, lastModified: src("lib/data/education.ts"), changeFrequency: "monthly", priority: 0.65 });
       s.chapters.forEach((c) => {
         if (hasContent("education", `${b.slug}/${s.slug}`, c.slug)) {
-          entries.push({ url: `${BASE}/learn/${b.slug}/${s.slug}/${c.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+          entries.push({ url: `${BASE}/learn/${b.slug}/${s.slug}/${c.slug}`, lastModified: contentDate("education", `${b.slug}/${s.slug}`, c.slug), changeFrequency: "monthly", priority: 0.6 });
         }
       });
     });
@@ -161,7 +179,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const hiUrl = `${BASE}/hi/learn/${p.board}/${p.subject}/${p.chapter}`;
     entries.push({
       url: hiUrl,
-      lastModified: now,
+      lastModified: newest(contentDate("education", `${p.board}/${p.subject}`, p.chapter), src("lib/data/hindiPilot.ts")),
       changeFrequency: "monthly",
       priority: 0.6,
       alternates: { languages: { en: enUrl, hi: hiUrl } },
