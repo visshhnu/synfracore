@@ -80,10 +80,13 @@ The thread running through both sections is **permission**. Written authorisatio
 
 The same Act contains further offences that security learners should recognise by name, for example **66C** (identity theft), **66D** (cheating by personation using a computer resource), **66E** (violation of privacy) and **66F** (cyber terrorism), and **43A** (compensation when a company that handles sensitive personal data fails to protect it). Read the official text for each before relying on it.
 
+**Section 43A and the DPDP Act.** Section 44(2)(a) of the Digital Personal Data Protection Act, 2023 says "section 43A shall be omitted" from the IT Act. That happens when Section 44(2) comes into force — the DPDP Act lets the government bring different provisions into force on different dates — so check the current status before relying on Section 43A.
+
 ### Source
 
 - *The Information Technology Act, 2000* (updated text), India Code, Legislative Department, Ministry of Law and Justice, Government of India — https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf (Section 43 on PDF pages 18–19, Section 66 on PDF pages 23–24). Checked on 13 December 2026.
 - (needs verification) The footnotes in that PDF record amendments up to 2017. Section 43 was last amended, and Section 66 substituted, by the Information Technology (Amendment) Act, 2008 (Act 10 of 2009, in force from 27 October 2009). Check India Code for any later amendment before relying on these sections.
+- *The Digital Personal Data Protection Act, 2023* (No. 22 of 2023), official text published by the Ministry of Electronics and Information Technology — https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf (Section 44(2)(a) omits Section 43A; Section 1(2) allows different commencement dates). Checked on 13 December 2026. The date Section 44(2) comes into force could not be confirmed from an official source on that date — check the current status.
 
 ### Other countries
 

@@ -125,7 +125,7 @@ python3 test_setup.py
 ```bash
 # Install Ollama (runs open-source models locally)
 # macOS/Linux:
-curl -fsSL https://ollama.ai/install.sh | sh
+curl -fsSL https://ollama.com/install.sh | sh
 
 # Pull a model (llama3.2 is good and small)
 ollama pull llama3.2

@@ -846,11 +846,15 @@
       {
         "name": "RFC 9116 — security.txt",
         "url": "https://www.rfc-editor.org/rfc/rfc9116"
+      },
+      {
+        "name": "The Digital Personal Data Protection Act, 2023 — official text (MeitY)",
+        "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
       }
     ],
     "lastChecked": "2026-12-13",
     "preparedBy": null,
     "reviewer": null,
-    "note": "Sections 43 and 66 summarised from the official India Code PDF (Section 43 on PDF pages 18–19, Section 66 on pages 23–24). The PDF's amendment footnotes run to 2017; later amendments not yet checked. Not legal advice."
+    "note": "Sections 43 and 66 summarised from the official India Code PDF (Section 43 on PDF pages 18–19, Section 66 on pages 23–24). The PDF's amendment footnotes run to 2017; later amendments not yet checked. Not legal advice. DPDP Act 2023 s.44(2)(a) omits IT Act s.43A once in force; its commencement date was not confirmed from an official source on 2026-12-13."
   }
 }

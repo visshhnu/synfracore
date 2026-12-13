@@ -72,7 +72,7 @@ Check your provider's current docs for available models, pricing, and context-wi
 
 ## Ollama Local Setup
 ```bash
-curl https://ollama.ai/install.sh | sh
+curl https://ollama.com/install.sh | sh
 ollama pull llama3.1        # 4.7 GB
 ollama pull nomic-embed-text # embeddings
 

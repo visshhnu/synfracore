@@ -197,8 +197,7 @@ find /etc -writable 2>/dev/null
 
 # Sudo permissions
 sudo -l                               # What can this user sudo?
-# If: (ALL) NOPASSWD: /usr/bin/vim
-# Then: sudo vim -c ':!/bin/bash'
+# Look for rules that run editors, pagers or interpreters as root — see the note below
 
 # Cron jobs
 cat /etc/crontab
@@ -215,6 +214,8 @@ echo $PATH
 # If writable dir in PATH before system dirs: place malicious binary
 
 ```
+
+- **Sudo rules that allow an editor or interpreter.** If sudo lets a user run, as root, a program that can itself start other programs — a text editor, a pager or a scripting language — that user effectively has full root access. **Run checks only on your lab VM.** **Detect:** review `sudo -l` output and `/etc/sudoers` (plus `/etc/sudoers.d/`) for NOPASSWD rules on editors, pagers and interpreters, and alert when a sudo-launched program starts a shell (auditd records the process chain). **Fix:** grant sudo only for specific commands that cannot start other programs, use `sudoedit` to edit protected files instead of running an editor as root, and remove NOPASSWD wherever it is not essential.
 
 - **Automated enumeration scripts.** Scripts such as linPEAS (part of PEASS-ng) run all of the checks above in one pass and highlight the likely misconfigurations. **Run them only on your lab VM**, or inside a TryHackMe / Hack The Box room, never on a system you don't own or have written permission to test. **Detect:** one low-privileged account suddenly running many `find` processes and reading `/etc/crontab`, the sudo configuration and SUID files in quick succession; new executable files appearing in `/tmp` or `/dev/shm`; and auditd/EDR alerts on known enumeration-script hashes. **Fix:** remove SUID bits that aren't needed, never grant passwordless sudo to editors or interpreters, keep the kernel patched, keep writable directories out of `PATH`, and mount `/tmp` with `noexec`.
 

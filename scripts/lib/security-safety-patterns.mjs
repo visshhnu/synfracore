@@ -29,7 +29,7 @@ const re = (s) => new RegExp(s, "i");
 // (reviewed by the tech lead; add a prefix only for a vendor's own
 // documented installer, never a third-party script).
 export const OFFICIAL_INSTALLERS = [
-  "https://ollama.ai/install.sh", "https://ollama.com/install.sh",
+  "https://ollama.com/install.sh",
   "https://aka.ms/InstallAzureCLIDeb",
   "https://fluxcd.io/install.sh",
   "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/",
