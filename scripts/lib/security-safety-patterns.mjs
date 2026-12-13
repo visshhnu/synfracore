@@ -177,7 +177,10 @@ export function scanTsText(text, { allowlisted = false } = {}) {
     }
     if (hit) { out.push({ level: 1, group: hit, line: n }); return; }
     if (allowlisted) return;
-    for (const s of strings) {
+    // Level 2 is per sentence, as in markdown prose: split each string on
+    // line breaks and sentence ends before testing tool + verb together.
+    const sentences = strings.flatMap((s) => s.split(/\n+|(?<=[.!?])\s+/));
+    for (const s of sentences) {
       if (!/\s/.test(s.trim()) || !/[A-Za-z]/.test(s)) continue;
       const phrase = LEVEL2_PHRASES.some((r) => r.test(s));
       if (phrase || (LEVEL2_TOOL.test(s) && LEVEL2_VERB.test(s))) { out.push({ level: 2, group: phrase ? "banned phrase" : "tool + attack verb", line: n }); break; }

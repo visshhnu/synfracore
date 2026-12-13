@@ -113,7 +113,9 @@ for (const c of certFacts ?? []) {
     else {
       const sum = c.domains.reduce((a, d) => a + d.weight, 0);
       if (c.domains.some((d) => !Number.isInteger(d.weight) || d.weight <= 0 || !d.name)) errors.push(`${id}: every domain needs a name and a whole-number weight`);
-      if (sum !== 100) errors.push(`${id}: domain weights sum to ${sum}, not 100`);
+      // A provider may print weights that total 99 or 101 from rounding; allowed only with a domainsNote saying so.
+      const roundingOk = Math.abs(sum - 100) <= 1 && typeof c.domainsNote === "string" && /round/i.test(c.domainsNote);
+      if (sum !== 100 && !roundingOk) errors.push(`${id}: domain weights sum to ${sum}, not 100 (a ±1 rounding total needs a "domainsNote" that says so)`);
     }
   }
 }

@@ -23,7 +23,7 @@ const check = (name, ok) => {
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const snapshot = () => {
   const h = createHash("sha256");
-  for (const f of [...walk(join(process.cwd(), "public/content")), ...walk(join(process.cwd(), "lib/data/labs")), join(process.cwd(), "lib/data/labs.ts")].sort()) h.update(f).update(readFileSync(f));
+  for (const f of [...walk(join(process.cwd(), "public/content")), ...walk(join(process.cwd(), "lib/data"))].sort()) h.update(f).update(readFileSync(f));
   return h.digest("hex");
 };
 const before = snapshot();
@@ -94,8 +94,21 @@ check("Level 2 caught in a lab description string", scanTsText(proseStep).some((
 check("Level 2 in a lab is waived when allow-listed, Level 1 is not", !scanTsText(proseStep, { allowlisted: true }).some((x) => x.level === 2) && scanTsText(planted, { allowlisted: true }).some((x) => x.level === 1));
 check("a lab nmap step at the lab VM is allowed", scanTsText(j('        code: "nmap -sV ', LAB, '",')).length === 0);
 
+// Real blog file, mutated in memory only (SEC1b: lib/data/**/*.ts is scanned).
+const blogPath = join(process.cwd(), "lib/data/blogPosts.ts");
+const blog = readFileSync(blogPath, "utf8");
+check("real blogPosts.ts passes as-is", scanTsText(blog).length === 0);
+const blogLines = blog.split(/\r?\n/);
+const bAt = blogLines.findIndex((l) => l.includes('"## Tool Stack You Must Know'));
+check("blog planting anchor found", bAt > 0);
+const blogPlanted = [...blogLines.slice(0, bAt), j('      "## Planted\\n```bash\\n', SAMPLES["Exploitation frameworks"], '\\n```",'), ...blogLines.slice(bAt)].join("\n");
+check("real blog + planted command inside a body string fails Level 1 on that line", scanTsText(blogPlanted).some((x) => x.level === 1 && x.line === bAt + 1));
+const blogL2 = [...blogLines.slice(0, bAt), j('      "', l2.trim(), '",'), ...blogLines.slice(bAt)].join("\n");
+check("Level 2 caught in a blog body sentence", scanTsText(blogL2).some((x) => x.level === 2 && x.line === bAt + 1));
+check("tool word and attack verb in different sentences of one string is not Level 2", scanTsText(j('      "Analysts use EDR tools daily.\\n\\nHunters look for threats that ', "bypass", 'ed detection.",')).length === 0);
+
 const after = snapshot();
-check("no file under public/content or lib/data/labs changed during the test (SHA-256 before = after)", before === after);
+check("no file under public/content or lib/data changed during the test (SHA-256 before = after)", before === after);
 
 console.log(failures ? `\ntest:security-safety — FAIL: ${failures}` : "\ntest:security-safety — all checks passed.");
 process.exit(failures ? 1 : 0);

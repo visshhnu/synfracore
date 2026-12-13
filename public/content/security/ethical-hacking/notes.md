@@ -197,13 +197,17 @@ OSCP / OSCP+ — a pass awards both. OSCP+ expires three years from
   exam only $1,699 (as shown on offsec.com on 12 Dec 2026). Full detail
   is in this course's Pen Testing technology notes.
 
-CEH DOMAIN WEIGHTS (needs verification — recheck against current source;
-  from this course's own certification.md — these
-  percentages are the actual differentiator vs. Pen Testing's OSCP-
-  focused material):
-  Web Server/App Hacking 12% (largest single domain) | Footprinting 9%
-  | Scanning 9% | System Hacking 7% | Enumeration 6% | Intro 6% |
-  Vuln Analysis 5% | Sniffing 5% | SQL Injection 5% | Wireless 5% |
-  Cloud/IoT 5% | Social Engineering 4% | DoS 4% | Session Hijacking 4%
-  | Evading IDS/Firewalls 4% | Malware Threats 3%
+CEH DOMAIN WEIGHTS (EC-Council CEH Exam Blueprint v5, as printed —
+  they total 101% because of rounding):
+  Information Security and Ethical Hacking Overview: 6%
+  Reconnaissance Techniques: 17%
+  System Hacking Phases and Attack Techniques: 15%
+  Network and Perimeter Hacking: 24%
+  Web Application Hacking: 14%
+  Wireless Network Hacking: 5%
+  Mobile Platform, IoT, and OT Hacking: 10%
+  Cloud Computing: 5%
+  Cryptography: 5%
+  Largest: Network and Perimeter Hacking (24%), then Reconnaissance
+  Techniques (17%). Source: cert.eccouncil.org, CEH-Exam-Blueprint-v5.pdf
 ```

@@ -34,6 +34,8 @@ export type CertFact = {
   validity: string;
   /** Exam domains with weights, exactly as the official page lists them. */
   domains?: { name: string; weight: number }[];
+  /** Required when the official weights do not total exactly 100 (e.g. rounding); says why. */
+  domainsNote?: string;
   notes?: string[];
   sourceUrl: string;
   extraSources?: CertSource[];
@@ -148,6 +150,18 @@ export const certFacts: CertFact[] = [
     priceUSD: CHECK_OFFICIAL,
     priceINR: CHECK_OFFICIAL,
     validity: "Certificate validity is renewed for the period the annual CE fee (USD $80) is paid; 120 ECE credits are required in each three-year period.",
+    domains: [
+      { name: "Information Security and Ethical Hacking Overview", weight: 6 },
+      { name: "Reconnaissance Techniques", weight: 17 },
+      { name: "System Hacking Phases and Attack Techniques", weight: 15 },
+      { name: "Network and Perimeter Hacking", weight: 24 },
+      { name: "Web Application Hacking", weight: 14 },
+      { name: "Wireless Network Hacking", weight: 5 },
+      { name: "Mobile Platform, IoT, and OT Hacking", weight: 10 },
+      { name: "Cloud Computing", weight: 5 },
+      { name: "Cryptography", weight: 5 },
+    ],
+    domainsNote: "As printed in the CEH Exam Blueprint v5 PDF; the weights total 101% because of rounding.",
     notes: [
       "Vouchers must be used within 1 year of release.",
       "CEH (Practical): 20 practical challenges in 6 hours on the iLabs Cyber Range; passing score 60% to 85%.",
@@ -157,6 +171,7 @@ export const certFacts: CertFact[] = [
     sourceUrl: "https://cert.eccouncil.org/certified-ethical-hacker.html",
     extraSources: [
       { url: "https://cert.eccouncil.org/ceh-announcement-update.html", covers: "Blueprint v5 → v6 dates" },
+      { url: "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf", covers: "CEH Exam Blueprint v5 domains and weightage" },
       { url: "https://cert.eccouncil.org/continuing-education-fees.html", covers: "annual CE fee and ECE credits" },
       { url: "https://cert.eccouncil.org/certified-ethical-hacker-practical.html", covers: "CEH (Practical) format" },
     ],

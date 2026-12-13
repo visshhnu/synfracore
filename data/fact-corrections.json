@@ -8711,5 +8711,231 @@
     "date": "2026-12-13",
     "source": "SEC1b Part F, tech lead decision 2026-12-13: remove the 160 dead draft files (32 non-security folders) under public/content/security",
     "note": "Registry output, sitemap.xml and the route list were compared before and after the deletion and are identical."
+  },
+  {
+    "file": "lib/data/blogPosts.ts",
+    "kind": "safety-removal",
+    "oldSha256": "a0ec5b2e0bd015abf9f59d14b60c316433a9d5bf4701c311e854d5a7f6f78773",
+    "context": "title: \"Ethical Hacking Roadmap 2026: From Beginner to OSCP\",",
+    "date": "2026-12-13",
+    "source": "SEC1b follow-up, tech lead decision 2026-12-13: blog Tool Stack safety fix; OSCP/CEH facts from lib/data/certFacts.ts (help.offsec.com OSCP Exam Guide, cert.eccouncil.org)",
+    "note": "Post 'Ethical Hacking Roadmap 2026', Tool Stack block: exploitation and privilege-escalation tool lines and a vulnerability-scanner line removed; recon re-targeted to the lab VM (10.10.10.5) or the reader's own domain (yoursite.example) for public-source OSINT tools; concept → practise → detect → fix bullets and the scope line added. Hash = SHA-256 of the whole old body string line (trimmed). Audit only; check:facts scans public/content."
+  },
+  {
+    "file": "lib/data/blogPosts.ts",
+    "kind": "safety-removal",
+    "oldSha256": "1c31f906a79c13c47f152e8836b20486e561773724bbcc8604cc2fdedf1defb2",
+    "context": "title: \"Ethical Hacking Roadmap 2026: From Beginner to OSCP\",",
+    "date": "2026-12-13",
+    "source": "SEC1b follow-up, tech lead decision 2026-12-13: blog Tool Stack safety fix; OSCP/CEH facts from lib/data/certFacts.ts (help.offsec.com OSCP Exam Guide, cert.eccouncil.org)",
+    "note": "Same post, certification paragraph: eJPT price (not published by INE) → check the official site; OSCP format aligned with lib/data/certFacts.ts (23 h 45 min exam + 24 h report, 3 stand-alone machines + an AD set); CEH line aligned with certFacts. Hash = SHA-256 of the whole old body string line (trimmed). Audit only; check:facts scans public/content."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "old": "9%",
+    "context": "| Footprinting and Reconnaissance | 9% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "old": "7%",
+    "context": "| System Hacking | 7% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "old": "3%",
+    "context": "| Malware Threats | 3% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "old": "4%",
+    "context": "| Social Engineering | 4% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "old": "12%",
+    "context": "| Web Server/Application Hacking | 12% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf).",
+    "context": "Source: EC-Council, CEH Exam Blueprint v5 (https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf). The weights are as printed there; they add up to 101% because of rounding. The blueprint v6 exam starts 1 February 2027 — check cert.eccouncil.org for its weights.",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "17%",
+    "context": "| Reconnaissance Techniques | 17% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "15%",
+    "context": "| System Hacking Phases and Attack Techniques | 15% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "24%",
+    "context": "| Network and Perimeter Hacking | 24% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "14%",
+    "context": "| Web Application Hacking | 14% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "10%",
+    "context": "| Mobile Platform, IoT, and OT Hacking | 10% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "2024",
+    "context": "Source: EC-Council, CEH Exam Blueprint v5 (https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf). The weights are as printed there; they add up to 101% because of rounding. The blueprint v6 exam starts 1 February 2027 — check cert.eccouncil.org for its weights.",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "04",
+    "context": "Source: EC-Council, CEH Exam Blueprint v5 (https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf). The weights are as printed there; they add up to 101% because of rounding. The blueprint v6 exam starts 1 February 2027 — check cert.eccouncil.org for its weights.",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/certification.md",
+    "new": "101%",
+    "context": "Source: EC-Council, CEH Exam Blueprint v5 (https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf). The weights are as printed there; they add up to 101% because of rounding. The blueprint v6 exam starts 1 February 2027 — check cert.eccouncil.org for its weights.",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "old": "12%",
+    "context": "  Web Server/App Hacking 12% (largest single domain) | Footprinting 9%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "old": "9%",
+    "context": "  Web Server/App Hacking 12% (largest single domain) | Footprinting 9%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "old": "7%",
+    "context": "  | Scanning 9% | System Hacking 7% | Enumeration 6% | Intro 6% |",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "old": "4%",
+    "context": "  Cloud/IoT 5% | Social Engineering 4% | DoS 4% | Session Hijacking 4%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "old": "3%",
+    "context": "  | Evading IDS/Firewalls 4% | Malware Threats 3%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "Old CEH domain weights (19 module-level rows, unsourced) replaced with the 9 Blueprint v5 domains."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "new": "```\nCEH v13 (CEH AI) — exam 312-50, exam blueprint v5. 125 MCQ, 4 hours,\n  cut score 60% to 85% depending on the exam form. A new exam on\n  blueprint v6 is released 1 February 2027; the v5 exam can be taken\n  until 1 November 2027. Price: check the official site.\n  (cert.eccouncil.org)\n\nOSCP / OSCP+ — a pass awards both. OSCP+ expires three years from\n  issuance and can be maintained; OSCP has no expiration date.\n  Course + cert bundle $1,749 (90 days of course and lab access);\n  exam only $1,699 (as shown on offsec.com on 12 Dec 2026). Full detail\n  is in this course's Pen Testing technology notes.\n\nCEH DOMAIN WEIGHTS (EC-Council CEH Exam Blueprint v5, as printed —\n  they total 101% because of rounding):\n  Information Security and Ethical Hacking Overview: 6%\n  Reconnaissance Techniques: 17%\n  System Hacking Phases and Attack Techniques: 15%\n  Network and Perimeter Hacking: 24%\n  Web Application Hacking: 14%\n  Wireless Network Hacking: 5%\n  Mobile Platform, IoT, and OT Hacking: 10%\n  Cloud Computing: 5%\n  Cryptography: 5%\n  Largest: Network and Perimeter Hacking (24%), then Reconnaissance\n  Techniques (17%). Source: cert.eccouncil.org, CEH-Exam-Blueprint-v5.pdf\n```",
+    "context": "```\nCEH v13 (CEH AI) — exam 312-50, exam blueprint v5. 125 MCQ, 4 hours,\n  cut score 60% to 85% depending on the exam form. A new exam on\n  blueprint v6 is released 1 February 2027; the v5 exam can be taken\n  until 1 November 2027. Price: check the official site.\n  (cert.eccouncil.org)\n\nOSCP / OSCP+ — a pass awards both. OSCP+ expires three years from\n  issuance and can be maintained; OSCP has no expiration date.\n  Course + cert bundle $1,749 (90 days of course and lab access);\n  exam only $1,699 (as shown on offsec.com on 12 Dec 2026). Full detail\n  is in this course's Pen Testing technology notes.\n\nCEH DOMAIN WEIGHTS (EC-Council CEH Exam Blueprint v5, as printed —\n  they total 101% because of rounding):\n  Information Security and Ethical Hacking Overview: 6%\n  Reconnaissance Techniques: 17%\n  System Hacking Phases and Attack Techniques: 15%\n  Network and Perimeter Hacking: 24%\n  Web Application Hacking: 14%\n  Wireless Network Hacking: 5%\n  Mobile Platform, IoT, and OT Hacking: 10%\n  Cloud Computing: 5%\n  Cryptography: 5%\n  Largest: Network and Perimeter Hacking (24%), then Reconnaissance\n  Techniques (17%). Source: cert.eccouncil.org, CEH-Exam-Blueprint-v5.pdf\n```",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "new": "101%",
+    "context": "  they total 101% because of rounding):",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "new": "17%",
+    "context": "  Reconnaissance Techniques: 17%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "new": "15%",
+    "context": "  System Hacking Phases and Attack Techniques: 15%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "new": "24%",
+    "context": "  Network and Perimeter Hacking: 24%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "new": "14%",
+    "context": "  Web Application Hacking: 14%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/notes.md",
+    "new": "10%",
+    "context": "  Mobile Platform, IoT, and OT Hacking: 10%",
+    "date": "2026-12-13",
+    "source": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf (EC-Council CEH Exam Blueprint v5, linked as 'Blue Print' from https://cert.eccouncil.org/certified-ethical-hacker.html); tech lead decision 2026-12-13",
+    "note": "CEH Exam Blueprint v5 domain weights, as printed (total 101% from rounding)."
   }
 ]

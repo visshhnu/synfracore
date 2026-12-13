@@ -1390,16 +1390,21 @@ education,placement-prep,overview,false,education/placement-prep/overview,/acade
 education,placement-prep,projects,false,education/placement-prep/projects,/academies/education/placement-prep/projects,false,854,20.8,10,46.4,4.3,1,ATS,1,1,false,29.9
 education,placement-prep,roadmap,false,education/placement-prep/roadmap,/academies/education/placement-prep/roadmap,false,653,29.7,8,17.1,7.7,7,HR|DSA|CS|OOP|FAANG|ATS|STAR,0,0,true,52.4
 education,police,exam-guide/physical-test-preparation,false,education/police/exam-guide/physical-test-preparation,/academies/education/police/exam-guide/physical-test-preparation,true,681,19.5,7,42.4,4,0,,0,0,false,23.5
+(orphan — unreachable),police,exam-guide/ssc-gd-pattern.hi,true,education/police/exam-guide/ssc-gd-pattern.hi,/academies/education/police/exam-guide/ssc-gd-pattern.hi,true,28,3.1,0,94.9,7.1,4,SSC|GD|CBE|RRB,0,0,true,9
 education,police,exam-guide/ssc-gd-pattern,false,education/police/exam-guide/ssc-gd-pattern,/academies/education/police/exam-guide/ssc-gd-pattern,true,328,13.1,1,60.9,4.3,4,SSC|GD|CBE|RRB,0,0,true,18.2
 education,police,exam-guide/telangana-constable-pattern,false,education/police/exam-guide/telangana-constable-pattern,/academies/education/police/exam-guide/telangana-constable-pattern,true,473,13.9,3,48.9,4.2,2,PWT|SSC,0,0,true,19.5
 education,police,general-studies/indian-polity-basics,false,education/police/general-studies/indian-polity-basics,/academies/education/police/general-studies/indian-polity-basics,true,756,17.6,6,39.6,4.5,0,,0,0,false,20.5
 education,police,general-studies/law-basics-for-police-exams,false,education/police/general-studies/law-basics-for-police-exams,/academies/education/police/general-studies/law-basics-for-police-exams,true,731,18.3,9,52.3,3.8,0,,0,0,false,23
 education,police,overview,false,education/police/overview,/academies/education/police/overview,false,363,15.1,0,35.1,8,3,SSC|GD|RRB,0,0,false,19
+(orphan — unreachable),railway,exam-guide/negative-marking-strategy.hi,true,education/railway/exam-guide/negative-marking-strategy.hi,/academies/education/railway/exam-guide/negative-marking-strategy.hi,true,31,2.2,0,106.3,0,5,RRB|SSC|GD|CTET|NTPC,0,0,true,10
 education,railway,exam-guide/negative-marking-strategy,false,education/railway/exam-guide/negative-marking-strategy,/academies/education/railway/exam-guide/negative-marking-strategy,true,632,11.5,0,72.3,1.7,4,SSC|GD|CTET|NTPC,0,0,true,13.5
+(orphan — unreachable),railway,exam-guide/rrb-group-d-pattern.hi,true,education/railway/exam-guide/rrb-group-d-pattern.hi,/academies/education/railway/exam-guide/rrb-group-d-pattern.hi,true,50,3.1,0,100.5,4,5,CBT|RRB|SSC|NTPC|CEN,0,0,true,10
 education,railway,exam-guide/rrb-group-d-pattern,false,education/railway/exam-guide/rrb-group-d-pattern,/academies/education/railway/exam-guide/rrb-group-d-pattern,true,417,13,0,57.3,5.3,4,RRB|SSC|NTPC|CEN,0,0,true,16.5
+(orphan — unreachable),railway,exam-guide/rrb-ntpc-pattern.hi,true,education/railway/exam-guide/rrb-ntpc-pattern.hi,/academies/education/railway/exam-guide/rrb-ntpc-pattern.hi,true,40,2.7,0,119.5,0,4,CBT|RRB|NTPC|SSC,0,0,true,8
 education,railway,exam-guide/rrb-ntpc-pattern,false,education/railway/exam-guide/rrb-ntpc-pattern,/academies/education/railway/exam-guide/rrb-ntpc-pattern,true,407,12,0,59.2,4.4,3,CBT|RRB|SSC,0,0,true,14.2
 education,railway,general-science/biology-basics,false,education/railway/general-science/biology-basics,/academies/education/railway/general-science/biology-basics,true,1315,18.3,9,40,5.2,1,RRB,0,0,false,21.5
 education,railway,general-science/chemistry-basics,false,education/railway/general-science/chemistry-basics,/academies/education/railway/general-science/chemistry-basics,true,958,17.7,7,46.7,4.2,1,RRB,0,0,true,20.4
+(orphan — unreachable),railway,general-science/physics-basics.hi,true,education/railway/general-science/physics-basics.hi,/academies/education/railway/general-science/physics-basics.hi,true,67,3.4,0,91.1,4.5,1,RRB,0,0,false,3.8
 education,railway,general-science/physics-basics,false,education/railway/general-science/physics-basics,/academies/education/railway/general-science/physics-basics,true,1194,15.3,6,58.2,3.5,1,RRB,0,1,false,17.8
 education,railway,overview,false,education/railway/overview,/academies/education/railway/overview,false,360,14.4,1,48.9,4.4,3,RRB|SSC|CBT,0,0,false,18.6
 education,class-10,english/a-letter-to-god,false,education/school/class-10/english/a-letter-to-god,/academies/education/class-10/english/a-letter-to-god,true,984,11.1,4,68.1,2.2,0,,0,2,false,13.2
@@ -1495,9 +1500,12 @@ education,system-design,overview,false,education/system-design/overview,/academi
 education,system-design,projects,false,education/system-design/projects,/academies/education/system-design/projects,false,853,26.7,12,29.2,7.5,1,URL,1,1,false,41.4
 education,system-design,roadmap,false,education/system-design/roadmap,/academies/education/system-design/roadmap,false,607,28.9,8,18.7,5.3,2,URL|CAP,1,0,true,44.5
 education,teaching,child-development-pedagogy/assessment-and-pedagogy,false,education/teaching/child-development-pedagogy/assessment-and-pedagogy,/academies/education/teaching/child-development-pedagogy/assessment-and-pedagogy,true,928,17.5,5,40.6,4.1,1,CTET,0,0,false,19.5
+(orphan — unreachable),teaching,child-development-pedagogy/child-development-principles.hi,true,education/teaching/child-development-pedagogy/child-development-principles.hi,/academies/education/teaching/child-development-pedagogy/child-development-principles.hi,true,13,2.6,0,-49.6,46.2,0,,0,0,false,20
 education,teaching,child-development-pedagogy/child-development-principles,false,education/teaching/child-development-pedagogy/child-development-principles,/academies/education/teaching/child-development-pedagogy/child-development-principles,true,959,14.8,4,37.7,6.2,0,,0,0,false,16.1
 education,teaching,child-development-pedagogy/inclusive-education,false,education/teaching/child-development-pedagogy/inclusive-education,/academies/education/teaching/child-development-pedagogy/inclusive-education,true,950,21.6,11,42.6,5.5,1,RTE,0,0,true,28.5
+(orphan — unreachable),teaching,child-development-pedagogy/learning-theories.hi,true,education/teaching/child-development-pedagogy/learning-theories.hi,/academies/education/teaching/child-development-pedagogy/learning-theories.hi,true,45,2.8,0,8.5,24.4,3,ZPD|MKO|CTET,0,0,true,24.3
 education,teaching,child-development-pedagogy/learning-theories,false,education/teaching/child-development-pedagogy/learning-theories,/academies/education/teaching/child-development-pedagogy/learning-theories,true,1476,20.5,13,43.5,6.2,1,CTET,0,0,true,24.1
+(orphan — unreachable),teaching,exam-guide/ctet-pattern.hi,true,education/teaching/exam-guide/ctet-pattern.hi,/academies/education/teaching/exam-guide/ctet-pattern.hi,true,6,1.5,0,120.7,0,1,CTET,0,0,true,2
 education,teaching,exam-guide/ctet-pattern,false,education/teaching/exam-guide/ctet-pattern,/academies/education/teaching/exam-guide/ctet-pattern,true,418,15.5,2,56.7,3.8,1,CTET,0,1,true,20.7
 education,teaching,overview,false,education/teaching/overview,/academies/education/teaching/overview,false,324,14.1,1,45.3,7.7,4,TET|II|EVS|RTE,0,0,false,21.6
 education,teaching,subject-pedagogy/evs-pedagogy,false,education/teaching/subject-pedagogy/evs-pedagogy,/academies/education/teaching/subject-pedagogy/evs-pedagogy,true,909,21.6,10,45.7,4.2,1,CTET,0,0,false,27.1
@@ -1755,7 +1763,7 @@ exams,reasoning-ability,pyq,false,exams/reasoning-ability/pyq,/academies/exams/r
 exams,rrb-ntpc,advanced,false,exams/rrb-ntpc/advanced,/academies/exams/rrb-ntpc/advanced,false,86,14.3,2,25.1,7,3,CBT|RRB|GK,0,0,false,41
 exams,rrb-ntpc,certification,false,exams/rrb-ntpc/certification,/academies/exams/rrb-ntpc/certification,false,18,3.6,0,57.5,0,5,CBT|RRB|NTPC|GK|TOPICS,0,0,true,18.5
 exams,rrb-ntpc,cheatsheets,false,exams/rrb-ntpc/cheatsheets,/academies/exams/rrb-ntpc/cheatsheets,false,266,20.5,1,23.9,8.6,3,RRB|NTPC|MCQ,1,0,true,28.2
-exams,rrb-ntpc,fundamentals,false,exams/rrb-ntpc/fundamentals,/academies/exams/rrb-ntpc/fundamentals,false,83,10.4,1,40.4,4.8,5,OBC|SC|ST|GK|CBT,0,0,false,29.4
+exams,rrb-ntpc,fundamentals,false,exams/rrb-ntpc/fundamentals,/academies/exams/rrb-ntpc/fundamentals,false,84,10.5,1,38.1,3.6,5,OBC|SC|ST|GK|CBT,0,0,false,29.9
 exams,rrb-ntpc,intermediate,false,exams/rrb-ntpc/intermediate,/academies/exams/rrb-ntpc/intermediate,false,47,11.8,1,27.5,6.4,7,RRB|NTPC|TSA|HCF|LCM|CP|AB,0,0,false,43.5
 exams,rrb-ntpc,interview,false,exams/rrb-ntpc/interview,/academies/exams/rrb-ntpc/interview,false,68,5.7,0,59.3,1.5,6,HCF|LCM|MARBLE|RRB|NTPC|CBT,0,0,false,20.1
 exams,rrb-ntpc,overview,false,exams/rrb-ntpc/overview,/academies/exams/rrb-ntpc/overview,false,114,12.7,1,41.8,6.1,8,RRB|CBT|STAGE|SSC|CGL|GK|UPSC|PSC,0,0,true,34.3
@@ -2011,7 +2019,7 @@ healthcare,home-health-coding,fundamentals,false,healthcare/home-health-coding/f
 healthcare,home-health-coding,intermediate,false,healthcare/home-health-coding/intermediate,/academies/healthcare/home-health-coding/intermediate,false,52,13,1,40.7,7.7,3,OASIS|ICD|FOR,0,0,false,32.9
 healthcare,home-health-coding,interview,false,healthcare/home-health-coding/interview,/academies/healthcare/home-health-coding/interview,false,902,11.1,2,43.6,7.4,10,CKD|OASIS|DM|HTN|CHF|NOS|VAC|NEC|BCHHC|HH,0,2,false,44
 healthcare,home-health-coding,labs,false,healthcare/home-health-coding/labs,/academies/healthcare/home-health-coding/labs,false,516,19.8,2,25.7,11.4,5,COPD|PT|CKD|UTI|CVA,2,0,true,38
-healthcare,home-health-coding,overview,false,healthcare/home-health-coding/overview,/academies/healthcare/home-health-coding/overview,false,656,13.7,5,41.2,3.4,9,MMTA|COPD|PPS|ADL|CMS|SOC|ROC|REC|DC,0,1,true,38.1
+healthcare,home-health-coding,overview,false,healthcare/home-health-coding/overview,/academies/healthcare/home-health-coding/overview,false,673,13.7,5,41.3,3.4,9,MMTA|COPD|PPS|ADL|CMS|SOC|ROC|REC|DC,0,1,true,37.9
 healthcare,home-health-coding,projects,false,healthcare/home-health-coding/projects,/academies/healthcare/home-health-coding/projects,false,565,43.5,5,8.2,6.9,6,PDGM|OASIS|ICD|CM|CMS|HIPPS,0,0,false,53.4
 healthcare,home-health-coding,roadmap,false,healthcare/home-health-coding/roadmap,/academies/healthcare/home-health-coding/roadmap,false,587,117.4,5,-71.6,5.6,3,PDGM|ICD|CM,0,0,false,56
 healthcare,icd-10-cm,advanced,false,healthcare/icd-10-cm/advanced,/academies/healthcare/icd-10-cm/advanced,false,48,12,1,32.5,4.2,4,HIV|ICD|CM|AAPC,0,0,false,36.5
@@ -2328,13 +2336,13 @@ law,legal-fundamentals,fundamentals,false,law/legal-fundamentals/fundamentals,/a
 law,legal-fundamentals,interview,false,law/legal-fundamentals/interview,/academies/law/legal-fundamentals/interview,false,774,12.1,3,41.3,7.5,2,BNS|IPC,0,1,true,21
 law,legal-fundamentals,overview,false,law/legal-fundamentals/overview,/academies/law/legal-fundamentals/overview,false,833,18.5,8,37.3,4.3,10,BNS|BNSS|CPC|FIR|BSA|CEO|OF|RERA|POSH|SC,1,1,true,45.1
 marketing,content-social-email,advanced,false,marketing/content-social-email/advanced,/academies/marketing/content-social-email/advanced,false,1012,19.5,10,47.1,4.2,0,,0,0,false,22.1
-marketing,content-social-email,cheatsheets,false,marketing/content-social-email/cheatsheets,/academies/marketing/content-social-email/cheatsheets,false,127,7.1,0,44.5,3.9,1,DPDP,0,0,true,13.1
+marketing,content-social-email,cheatsheets,false,marketing/content-social-email/cheatsheets,/academies/marketing/content-social-email/cheatsheets,false,134,7.4,0,42.1,5.2,1,DPDP,0,0,true,13.6
 marketing,content-social-email,fundamentals,false,marketing/content-social-email/fundamentals,/academies/marketing/content-social-email/fundamentals,false,909,22.2,11,38.1,5.3,0,,0,0,false,28.5
-marketing,content-social-email,intermediate,false,marketing/content-social-email/intermediate,/academies/marketing/content-social-email/intermediate,false,919,23,10,40.9,4.8,1,DPDP,0,0,false,28.8
-marketing,content-social-email,interview,false,marketing/content-social-email/interview,/academies/marketing/content-social-email/interview,false,904,17.7,4,47.1,4.8,1,DPDP,0,0,false,17.3
+marketing,content-social-email,intermediate,false,marketing/content-social-email/intermediate,/academies/marketing/content-social-email/intermediate,false,1026,22.3,11,42.1,5.2,1,DPDP,0,0,false,27.9
+marketing,content-social-email,interview,false,marketing/content-social-email/interview,/academies/marketing/content-social-email/interview,false,911,17.9,4,46.5,4.9,1,DPDP,0,0,false,17.4
 marketing,content-social-email,overview,false,marketing/content-social-email/overview,/academies/marketing/content-social-email/overview,false,901,22.5,9,41.3,5,0,,0,0,false,25.2
-marketing,content-social-email,projects,false,marketing/content-social-email/projects,/academies/marketing/content-social-email/projects,false,181,13.9,2,60.4,1.7,0,,0,0,false,17.1
-marketing,content-social-email,roadmap,false,marketing/content-social-email/roadmap,/academies/marketing/content-social-email/roadmap,false,157,15.7,0,63.2,1.3,0,,0,0,false,7.4
+marketing,content-social-email,projects,false,marketing/content-social-email/projects,/academies/marketing/content-social-email/projects,false,189,14.5,2,57.8,2.6,0,,0,0,false,17.7
+marketing,content-social-email,roadmap,false,marketing/content-social-email/roadmap,/academies/marketing/content-social-email/roadmap,false,165,16.5,0,59.9,2.4,0,,0,0,false,8
 marketing,marketing-analytics,advanced,false,marketing/marketing-analytics/advanced,/academies/marketing/marketing-analytics/advanced,false,936,22.3,10,47,3.1,1,LTV,0,0,false,26.9
 marketing,marketing-analytics,cheatsheets,false,marketing/marketing-analytics/cheatsheets,/academies/marketing/marketing-analytics/cheatsheets,false,99,6.6,0,48.9,3,2,CAC|LTV,0,0,true,14.2
 marketing,marketing-analytics,fundamentals,false,marketing/marketing-analytics/fundamentals,/academies/marketing/marketing-analytics/fundamentals,false,926,22.6,10,42.7,3.8,1,UTM,0,0,true,28.1
@@ -2387,12 +2395,7 @@ security,ai-security,cheatsheets,false,security/ai-security/cheatsheets,/academi
 security,ai-security,fundamentals,false,security/ai-security/fundamentals,/academies/security/ai-security/fundamentals,false,494,23.5,8,39.1,4,3,OWASP|AI|LLM,0,0,true,41
 security,ai-security,intermediate,false,security/ai-security/intermediate,/academies/security/ai-security/intermediate,false,521,24.8,8,27.1,4.8,1,URL,0,0,true,39.4
 security,ai-security,interview,false,security/ai-security/interview,/academies/security/ai-security/interview,false,968,27.7,13,32.4,6.2,2,SQL|LLM,0,0,false,39.8
-security,ai-security,overview,false,security/ai-security/overview,/academies/security/ai-security/overview,false,1120,19.6,12,40.4,5.4,3,LLM|AI|SQL,0,2,true,35.6
-(orphan — unreachable),banking-exams,advanced,true,security/banking-exams/advanced,/academies/security/banking-exams/advanced,false,225,16.1,1,11.5,12,3,RBI|SO|NABARD,0,0,true,28
-(orphan — unreachable),banking-exams,cheatsheets,true,security/banking-exams/cheatsheets,/academies/security/banking-exams/cheatsheets,false,80,5.3,0,33.3,2.5,6,CP|RBI|SBI|IBPS|SP|PO,0,0,false,25.3
-(orphan — unreachable),banking-exams,fundamentals,true,security/banking-exams/fundamentals,/academies/security/banking-exams/fundamentals,false,208,13.9,1,20.7,7.2,4,IBPS|SBI|RBI|NABARD,0,0,true,27.9
-(orphan — unreachable),banking-exams,intermediate,true,security/banking-exams/intermediate,/academies/security/banking-exams/intermediate,false,252,15.8,2,26.7,7.5,4,RBI|DI|CRR|SLR,0,0,true,30.2
-(orphan — unreachable),banking-exams,interview,true,security/banking-exams/interview,/academies/security/banking-exams/interview,false,951,11.3,2,41.5,8.5,10,RBI|UPI|NPA|CASA|SBI|NBFC|NEFT|RTGS|IMPS|PSL,1,1,false,42.4
+security,ai-security,overview,false,security/ai-security/overview,/academies/security/ai-security/overview,false,1131,19.5,12,40.7,5.4,3,LLM|AI|SQL,0,2,true,35.3
 security,cloud-security,advanced,false,security/cloud-security/advanced,/academies/security/cloud-security/advanced,false,606,37.9,9,2.7,8.7,2,API|IAM,2,0,false,58.9
 security,cloud-security,certification,false,security/cloud-security/certification,/academies/security/cloud-security/certification,false,418,23.2,6,5.6,8.6,3,AWS|IAM|AZ,0,0,false,44.9
 security,cloud-security,cheatsheets,false,security/cloud-security/cheatsheets,/academies/security/cloud-security/cheatsheets,false,77,8.6,1,24.6,5.2,6,IAM|AWS|NACL|SLA|GET|PUT,0,0,true,33.8
@@ -2402,251 +2405,96 @@ security,cloud-security,installation,false,security/cloud-security/installation,
 security,cloud-security,intermediate,false,security/cloud-security/intermediate,/academies/security/cloud-security/intermediate,false,682,31,10,18.2,7.8,6,IAM|SSRF|CSPM|URL|AWS|GET,0,1,false,60.1
 security,cloud-security,interview,false,security/cloud-security/interview,/academies/security/cloud-security/interview,false,788,29.2,12,19.7,8.4,4,IAM|API|CSPM|SSRF,1,0,false,54.5
 security,cloud-security,notes,false,security/cloud-security/notes,/academies/security/cloud-security/notes,false,307,27.9,5,16.5,9.4,0,,1,0,false,59
-security,cloud-security,overview,false,security/cloud-security/overview,/academies/security/cloud-security/overview,false,580,23.2,9,31.6,3.8,10,AWS|IAM|MFA|SIEM|TLS|VPC|ML|API|NSG|NIC,0,0,true,55.3
+security,cloud-security,overview,false,security/cloud-security/overview,/academies/security/cloud-security/overview,false,591,22.7,9,32.6,3.7,10,AWS|IAM|MFA|SIEM|TLS|VPC|ML|API|NSG|NIC,0,0,true,54.2
 security,cloud-security,prerequisites,false,security/cloud-security/prerequisites,/academies/security/cloud-security/prerequisites,false,323,20.2,4,25.8,7.7,2,IAM|CSPM,1,0,false,37.6
 security,cloud-security,projects,false,security/cloud-security/projects,/academies/security/cloud-security/projects,false,546,26,7,30.5,6,3,CSPM|IAM|SSRF,0,0,false,39.9
 security,cloud-security,real-world-scenarios,false,security/cloud-security/real-world-scenarios,/academies/security/cloud-security/real-world-scenarios,false,576,44.3,8,3.7,9.2,3,SSRF|AWS|CSPM,1,2,false,73.3
 security,cloud-security,roadmap,false,security/cloud-security/roadmap,/academies/security/cloud-security/roadmap,false,484,23,9,18.1,9.9,3,IAM|CSPM|SSRF,0,0,false,48.1
 security,cloud-security,troubleshooting,false,security/cloud-security/troubleshooting,/academies/security/cloud-security/troubleshooting,false,547,30.4,9,24.6,4.8,2,SCP|NACL,0,0,false,49.1
-(orphan — unreachable),cn,advanced,true,security/cn/advanced,/academies/security/cn/advanced,false,123,5.9,0,21.4,3.3,10,IP|MPLS|BGP|SDN|RTT|API|VPN|PQ|CBWFQ|LOCAL,0,0,false,35.7
-(orphan — unreachable),cn,cheatsheets,true,security/cn/cheatsheets,/academies/security/cn/cheatsheets,false,22,2.8,0,34.8,0,10,ACK|DNS|SYN|FIN|HTTP|HTTPS|SSH|SMTP|TCP|IP,0,0,false,33
-(orphan — unreachable),cn,fundamentals,true,security/cn/fundamentals,/academies/security/cn/fundamentals,false,103,6.9,1,47.9,2.9,10,DNS|IP|TCP|HTTP|FTP|UDP|SMTP|ISP|OSI|SYN,0,0,true,34.4
-(orphan — unreachable),cn,intermediate,true,security/cn/intermediate,/academies/security/cn/intermediate,false,198,10.4,1,33,4,6,TCP|NAT|TLS|VLAN|AES|PAT,0,0,true,28.6
-(orphan — unreachable),cn,interview,true,security/cn/interview,/academies/security/cn/interview,false,1616,12.4,2,42,7.4,10,IP|HTTP|NAT|UDP|MAC|TLS|TLD|HTML|CSS|AES,0,0,false,32.5
-(orphan — unreachable),coding-guidelines,advanced,true,security/coding-guidelines/advanced,/academies/security/coding-guidelines/advanced,false,350,20.6,3,18.2,9.4,5,CKD|CMS|MA|HEDIS|COVID,0,0,false,37
-(orphan — unreachable),coding-guidelines,cheatsheets,true,security/coding-guidelines/cheatsheets,/academies/security/coding-guidelines/cheatsheets,false,65,8.1,1,25.5,7.7,4,HTN|HF|CKD|POA,0,0,true,30.4
-(orphan — unreachable),coding-guidelines,fundamentals,true,security/coding-guidelines/fundamentals,/academies/security/coding-guidelines/fundamentals,false,278,15.4,3,22,7.2,4,ICD|CM|NEC|NOS,0,0,true,33.6
-(orphan — unreachable),coding-guidelines,intermediate,true,security/coding-guidelines/intermediate,/academies/security/coding-guidelines/intermediate,false,379,25.3,7,8.2,7.9,5,HIV|CKD|HTN|COVID|HF,0,0,false,56.4
-(orphan — unreachable),coding-guidelines,interview,true,security/coding-guidelines/interview,/academies/security/coding-guidelines/interview,false,1017,10.7,2,42.7,6.5,7,POA|ICD|CM|NEVER|AFTER|DM|DRG,0,0,false,26.7
-(orphan — unreachable),cpt,advanced,true,security/cpt/advanced,/academies/security/cpt/advanced,false,339,19.9,7,4.2,6.2,3,III|CPT|TC,0,0,false,49.9
-(orphan — unreachable),cpt,cheatsheets,true,security/cpt/cheatsheets,/academies/security/cpt/cheatsheets,false,23,3.3,0,67.4,0,2,CPT|MDM,0,0,true,10.5
-(orphan — unreachable),cpt,fundamentals,true,security/cpt/fundamentals,/academies/security/cpt/fundamentals,false,176,12.6,3,34.5,5.1,2,CPT|MDM,0,0,true,30
-(orphan — unreachable),cpt,intermediate,true,security/cpt/intermediate,/academies/security/cpt/intermediate,false,198,14.1,2,9.6,7.1,0,,0,0,true,26.6
-(orphan — unreachable),cpt,interview,true,security/cpt/interview,/academies/security/cpt/interview,false,986,11.7,2,41,8,5,CPT|SAME|HCPCS|TC|TIME,0,0,false,23.2
-(orphan — unreachable),cs-school,advanced,true,security/cs-school/advanced,/academies/security/cs-school/advanced,false,231,15.4,2,29.7,7.8,4,HTTPS|HTTP|SSL|TLS,0,0,true,30.1
-(orphan — unreachable),cs-school,cheatsheets,true,security/cs-school/cheatsheets,/academies/security/cs-school/cheatsheets,false,16,3.2,0,60.8,0,3,KB|MB|GB,0,0,true,13.8
-(orphan — unreachable),cs-school,fundamentals,true,security/cs-school/fundamentals,/academies/security/cs-school/fundamentals,false,255,25.5,5,18.7,4.7,2,CPU|RAM,0,0,false,50.3
-(orphan — unreachable),cs-school,intermediate,true,security/cs-school/intermediate,/academies/security/cs-school/intermediate,false,158,19.8,2,38.5,3.2,1,OOP,0,0,false,29.3
-(orphan — unreachable),cs-school,interview,true,security/cs-school/interview,/academies/security/cs-school/interview,false,1067,11.9,3,48,6.1,1,WWW,2,0,false,18.2
-(orphan — unreachable),dbms,advanced,true,security/dbms/advanced,/academies/security/dbms/advanced,false,433,6.9,0,43.6,3.9,1,MVCC,0,0,false,13.3
-(orphan — unreachable),dbms,cheatsheets,true,security/dbms/cheatsheets,/academies/security/dbms/cheatsheets,false,46,3.3,0,26.9,6.5,3,READ|INT|COLUMN,0,0,true,20.6
-(orphan — unreachable),dbms,fundamentals,true,security/dbms/fundamentals,/academies/security/dbms/fundamentals,false,321,7.3,0,36.8,8.4,2,SQL|INT,0,0,false,16.6
-(orphan — unreachable),dbms,intermediate,true,security/dbms/intermediate,/academies/security/dbms/intermediate,false,222,7.7,0,32.2,7.7,3,READ|BEGIN|INT,0,0,true,19.6
-(orphan — unreachable),dbms,interview,true,security/dbms/interview,/academies/security/dbms/interview,false,495,8.1,0,49.4,5.3,4,DBMS|DDL|OLTP|OLAP,0,0,false,18.1
-security,devsecops,cheatsheets,false,security/devsecops/cheatsheets,/academies/security/devsecops/cheatsheets,false,36,9,0,-11.4,11.1,2,SAST|OWASP,0,0,true,24
+security,devsecops,cheatsheets,false,security/devsecops/cheatsheets,/academies/security/devsecops/cheatsheets,false,50,10,1,2.1,10,2,SAST|OWASP,0,0,true,35.6
 security,devsecops,fundamentals,false,security/devsecops/fundamentals,/academies/security/devsecops/fundamentals,false,793,33,13,22.8,5.9,0,,1,0,true,47.2
 security,devsecops,intermediate,false,security/devsecops/intermediate,/academies/security/devsecops/intermediate,false,871,34.8,15,19.4,6,5,SBOM|PR|SLSA|SAST|STRIDE,3,1,false,65.9
 security,devsecops,interview,false,security/devsecops/interview,/academies/security/devsecops/interview,false,397,9.2,0,35.1,11.3,3,CI|OWASP|ZAP,0,0,false,19
-security,devsecops,overview,false,security/devsecops/overview,/academies/security/devsecops/overview,false,2215,17.7,19,29.2,5.1,10,OPA|PR|CI|KV|CD|HIGH|AWS|COPY|YAML|TLS,3,1,true,46.1
-(orphan — unreachable),dsa,advanced,true,security/dsa/advanced,/academies/security/dsa/advanced,false,42,3.5,0,32.1,0,0,,0,0,false,13.6
-(orphan — unreachable),dsa,cheatsheets,true,security/dsa/cheatsheets,/academies/security/dsa/cheatsheets,false,20,2.5,0,43.6,0,2,BFS|DFS,0,0,false,15.3
-(orphan — unreachable),dsa,fundamentals,true,security/dsa/fundamentals,/academies/security/dsa/fundamentals,false,78,6,0,41.3,7.7,1,DSA,0,0,true,13.7
-(orphan — unreachable),dsa,intermediate,true,security/dsa/intermediate,/academies/security/dsa/intermediate,false,31,3.9,0,20.1,3.2,4,WHITE|BST|GRAY|BLACK,0,0,false,24
-(orphan — unreachable),dsa,interview,true,security/dsa/interview,/academies/security/dsa/interview,false,321,7.8,0,78.7,1.9,2,BFS|DFS,0,0,false,8.3
-security,ethical-hacking,advanced,false,security/ethical-hacking/advanced,/academies/security/ethical-hacking/advanced,false,9,3,0,-3,0,3,DOMAIN|DC|FUZZ,0,0,false,26
-security,ethical-hacking,certification,false,security/ethical-hacking/certification,/academies/security/ethical-hacking/certification,false,76,7.6,1,34.4,9.2,3,MCQ|TCM|SQL,0,0,true,25.1
-security,ethical-hacking,cheatsheets,false,security/ethical-hacking/cheatsheets,/academies/security/ethical-hacking/cheatsheets,false,3,3,0,6.4,0,1,CVSS,0,0,false,20.7
+security,devsecops,overview,false,security/devsecops/overview,/academies/security/devsecops/overview,false,2226,17.7,19,29.4,5.1,10,OPA|PR|CI|KV|CD|HIGH|AWS|COPY|YAML|TLS,3,1,true,45.9
+security,ethical-hacking,advanced,false,security/ethical-hacking/advanced,/academies/security/ethical-hacking/advanced,false,467,11.1,0,49,5.4,7,VM|ID|DNS|SQL|LSASS|WAF|OSINT,2,0,false,30.9
+security,ethical-hacking,certification,false,security/ethical-hacking/certification,/academies/security/ethical-hacking/certification,false,466,11.1,1,47.8,5.2,9,VM|MCQ|DNS|EC|TCM|SQL|WAF|OSINT|ID,1,0,true,31.5
+security,ethical-hacking,cheatsheets,false,security/ethical-hacking/cheatsheets,/academies/security/ethical-hacking/cheatsheets,false,387,13.3,0,43.3,7.8,8,VM|DNS|WAF|SQL|CVSS|OWASP|XSS|OSINT,1,0,false,34.8
 security,ethical-hacking,faq,false,security/ethical-hacking/faq,/academies/security/ethical-hacking/faq,false,1319,40,21,10.5,6.9,4,CEH|HR|IT|IDS,6,0,false,65.4
-security,ethical-hacking,fundamentals,false,security/ethical-hacking/fundamentals,/academies/security/ethical-hacking/fundamentals,false,17,2.8,0,-29.9,0,3,WHOIS|XSS|SUID,0,0,false,26
-security,ethical-hacking,intermediate,false,security/ethical-hacking/intermediate,/academies/security/ethical-hacking/intermediate,false,10,2.5,0,-15.7,0,2,ZAP|FUZZ,0,0,false,24
-security,ethical-hacking,interview,false,security/ethical-hacking/interview,/academies/security/ethical-hacking/interview,false,161,6.2,1,27.7,7.5,2,XSS|SUID,0,0,false,20.8
-security,ethical-hacking,notes,false,security/ethical-hacking/notes,/academies/security/ethical-hacking/notes,false,140,9.3,1,37.8,1.4,10,CEH|OSCP|IDS|AP|PTES|MCQ|YOUR|OTHER|ARP|MITM,0,0,false,36.4
-security,ethical-hacking,overview,false,security/ethical-hacking/overview,/academies/security/ethical-hacking/overview,false,577,16,6,30.3,5.4,8,DNS|FUZZ|PATH|OSINT|XSS|CVE|XML|SUID,0,2,true,44
+security,ethical-hacking,fundamentals,false,security/ethical-hacking/fundamentals,/academies/security/ethical-hacking/fundamentals,false,467,11.1,0,44.1,4.3,10,VM|XSS|SQL|WAF|OSINT|WHOIS|DNS|SSRF|OWASP|SUID,1,0,false,33.2
+security,ethical-hacking,intermediate,false,security/ethical-hacking/intermediate,/academies/security/ethical-hacking/intermediate,false,771,12.9,0,50.3,4.2,9,ZAP|SQL|WAF|OWASP|SSRF|OSINT|DNS|ID|MFA,3,0,false,33.6
+security,ethical-hacking,interview,false,security/ethical-hacking/interview,/academies/security/ethical-hacking/interview,false,372,9.3,1,37.3,7.5,5,DNS|OSINT|VM|XSS|SUID,0,0,false,24
+security,ethical-hacking,notes,false,security/ethical-hacking/notes,/academies/security/ethical-hacking/notes,false,131,8.7,1,37.8,2.3,10,CEH|OSCP|AP|PTES|MCQ|YOUR|OTHER|ARP|MITM|MAC,0,0,false,36.4
+security,ethical-hacking,overview,false,security/ethical-hacking/overview,/academies/security/ethical-hacking/overview,false,1131,14.1,6,38.6,5.4,10,VM|DNS|OSINT|WAF|PATH|XSS|SQL|OWASP|CVE|SSRF,2,2,true,42.6
 security,ethical-hacking,prerequisites,false,security/ethical-hacking/prerequisites,/academies/security/ethical-hacking/prerequisites,false,684,29.7,8,11.5,9.2,3,AP|RF|SSID,0,0,false,44.6
 security,ethical-hacking,projects,false,security/ethical-hacking/projects,/academies/security/ethical-hacking/projects,false,432,8.8,4,51,6,1,README,0,0,false,16.7
-security,ethical-hacking,pyq,false,security/ethical-hacking/pyq,/academies/security/ethical-hacking/pyq,false,1792,35.8,28,13.5,6.6,6,AI|MAC|IDS|EC|ARP|IP,8,0,false,66.6
+security,ethical-hacking,pyq,false,security/ethical-hacking/pyq,/academies/security/ethical-hacking/pyq,false,1783,34.3,28,15.8,6.5,5,AI|MAC|IDS|ARP|IP,8,0,false,64.1
 security,ethical-hacking,real-world-scenarios,false,security/ethical-hacking/real-world-scenarios,/academies/security/ethical-hacking/real-world-scenarios,false,1127,38.9,19,10,8.7,6,IT|SSID|AP|CEH|HVAC|OT,3,0,false,65.3
 security,ethical-hacking,roadmap,false,security/ethical-hacking/roadmap,/academies/security/ethical-hacking/roadmap,false,256,13.5,3,32.9,7.4,0,,0,0,true,22.9
-(orphan — unreachable),first-aid,advanced,true,security/first-aid/advanced,/academies/security/first-aid/advanced,false,308,17.1,4,29.6,7.1,2,CPR|EMS,0,0,true,31.4
-(orphan — unreachable),first-aid,cheatsheets,true,security/first-aid/cheatsheets,/academies/security/first-aid/cheatsheets,false,98,12.3,1,35.6,5.1,2,CPR|AED,0,0,true,24.4
-(orphan — unreachable),first-aid,fundamentals,true,security/first-aid/fundamentals,/academies/security/first-aid/fundamentals,false,326,15.5,2,41.6,5.2,1,AED,0,0,false,19.4
-(orphan — unreachable),first-aid,intermediate,true,security/first-aid/intermediate,/academies/security/first-aid/intermediate,false,417,23.2,8,31.4,6.5,1,RICE,0,0,false,42.4
-(orphan — unreachable),first-aid,interview,true,security/first-aid/interview,/academies/security/first-aid/interview,false,725,11.7,3,53.4,5.4,0,,0,0,false,12.2
-(orphan — unreachable),gate-cse,advanced,true,security/gate-cse/advanced,/academies/security/gate-cse/advanced,false,225,14.1,0,18.5,9.3,1,NP,0,0,false,18.3
-(orphan — unreachable),gate-cse,cheatsheets,true,security/gate-cse/cheatsheets,/academies/security/gate-cse/cheatsheets,false,152,16.9,3,47.2,7.9,1,RE,0,0,true,32.6
-(orphan — unreachable),gate-cse,fundamentals,true,security/gate-cse/fundamentals,/academies/security/gate-cse/fundamentals,false,297,19.8,3,2.2,13.8,4,NP|CSE|TCP|IP,0,0,false,39.6
-(orphan — unreachable),gate-cse,intermediate,true,security/gate-cse/intermediate,/academies/security/gate-cse/intermediate,false,247,9.1,1,53,4.9,3,CFL|SYN|ACK,0,0,false,17.6
-(orphan — unreachable),gate-cse,interview,true,security/gate-cse/interview,/academies/security/gate-cse/interview,false,1070,11,0,47.2,6.2,9,OS|BCNF|NFA|DFA|DP|BFS|DFS|MST|CPI,0,2,false,43.6
-(orphan — unreachable),gate-ece,advanced,true,security/gate-ece/advanced,/academies/security/gate-ece/advanced,false,280,16.5,2,29.4,7.1,1,CA,0,0,false,23.2
-(orphan — unreachable),gate-ece,cheatsheets,true,security/gate-ece/cheatsheets,/academies/security/gate-ece/cheatsheets,false,40,4,0,63.2,0,5,IC|AB|ID|VGS|VT,0,0,true,17.4
-(orphan — unreachable),gate-ece,fundamentals,true,security/gate-ece/fundamentals,/academies/security/gate-ece/fundamentals,false,319,19.9,3,-4.9,15.4,2,GATE|ECE,0,0,false,35.3
-(orphan — unreachable),gate-ece,intermediate,true,security/gate-ece/intermediate,/academies/security/gate-ece/intermediate,false,217,15.5,3,39.4,4.6,7,VGS|ID|VDS|ZL|RC|FM|SWR,0,0,true,39
-(orphan — unreachable),gate-ece,interview,true,security/gate-ece/interview,/academies/security/gate-ece/interview,false,1031,11.5,1,44.5,7.7,10,NF|SNR|VDS|VCE|ADC|DC|FIR|VGS|IC|RF,0,2,false,46.8
-(orphan — unreachable),gut-health,advanced,true,security/gut-health/advanced,/academies/security/gut-health/advanced,false,684,12.9,2,11.4,13.5,4,UC|ID|GI|SLO,0,1,true,29.7
-(orphan — unreachable),gut-health,cheatsheets,true,security/gut-health/cheatsheets,/academies/security/gut-health/cheatsheets,false,171,12.2,3,28.2,9.9,5,FODMAP|IBS|UC|DEBUG|CPU,0,0,true,37.2
-(orphan — unreachable),gut-health,fundamentals,true,security/gut-health/fundamentals,/academies/security/gut-health/fundamentals,false,633,15.1,5,30.6,8.7,0,,0,1,true,22.6
-(orphan — unreachable),gut-health,intermediate,true,security/gut-health/intermediate,/academies/security/gut-health/intermediate,false,351,18.5,5,14.8,10.3,3,IBS|FODMAP|GABA,0,0,true,38.8
-(orphan — unreachable),gut-health,interview,true,security/gut-health/interview,/academies/security/gut-health/interview,false,1217,11.9,1,32.2,9.9,6,IBS|SIBO|GABA|IBD|FODMAP|GF,0,0,false,26.1
-(orphan — unreachable),hcpcs,advanced,true,security/hcpcs/advanced,/academies/security/hcpcs/advanced,false,318,18.7,2,14.4,11.3,4,HCPCS|BLS|CMN|ALS,0,0,false,32.2
-(orphan — unreachable),hcpcs,cheatsheets,true,security/hcpcs/cheatsheets,/academies/security/hcpcs/cheatsheets,false,61,7.6,0,29.9,3.3,4,HCPCS|CMN|SNF|MD,0,0,true,22
-(orphan — unreachable),hcpcs,fundamentals,true,security/hcpcs/fundamentals,/academies/security/hcpcs/fundamentals,false,503,14.4,3,39.9,7.2,5,DME|II|HCPCS|CPAP|CMN,0,1,true,28.9
-(orphan — unreachable),hcpcs,intermediate,true,security/hcpcs/intermediate,/academies/security/hcpcs/intermediate,false,211,15.1,2,28.8,8.1,3,HCPCS|DME|MD,0,0,true,28.8
-(orphan — unreachable),hcpcs,interview,true,security/hcpcs/interview,/academies/security/hcpcs/interview,false,1359,14.3,7,38,7.7,10,DME|CMS|HCPCS|CPT|LCD|MAC|NCD|II|AMA|IV,1,0,false,38.2
-(orphan — unreachable),healthcare-admin,advanced,true,security/healthcare-admin/advanced,/academies/security/healthcare-admin/advanced,false,342,14.3,3,12.5,7.9,3,CMS|BPCI|CDI,0,0,true,31
-(orphan — unreachable),healthcare-admin,cheatsheets,true,security/healthcare-admin/cheatsheets,/academies/security/healthcare-admin/cheatsheets,false,28,3.5,0,37.1,0,6,CO|SNF|CMS|HIPAA|CC|ICD,0,0,true,24.6
-(orphan — unreachable),healthcare-admin,fundamentals,true,security/healthcare-admin/fundamentals,/academies/security/healthcare-admin/fundamentals,false,279,16.4,2,0.1,9.3,3,CMS|HHS|RCM,0,0,false,33
-(orphan — unreachable),healthcare-admin,intermediate,true,security/healthcare-admin/intermediate,/academies/security/healthcare-admin/intermediate,false,273,15.2,1,12,8.4,5,CMS|SNF|CC|MCC|OIG,0,0,true,30.9
-(orphan — unreachable),healthcare-admin,interview,true,security/healthcare-admin/interview,/academies/security/healthcare-admin/interview,false,1168,11.6,4,32.1,9.7,6,DRG|CDI|CMS|MAC|VBC|OIG,0,0,false,28
-(orphan — unreachable),hygiene,advanced,true,security/hygiene/advanced,/academies/security/hygiene/advanced,false,427,25.1,6,30.2,7,0,,0,0,true,35.1
-(orphan — unreachable),hygiene,cheatsheets,true,security/hygiene/cheatsheets,/academies/security/hygiene/cheatsheets,false,64,9.1,1,46.9,3.1,1,SPF,0,0,true,21.2
-(orphan — unreachable),hygiene,fundamentals,true,security/hygiene/fundamentals,/academies/security/hygiene/fundamentals,false,324,16.2,2,38.9,4.6,0,,0,0,false,18.2
-(orphan — unreachable),hygiene,intermediate,true,security/hygiene/intermediate,/academies/security/hygiene/intermediate,false,362,20.1,6,20.7,6.6,0,,0,0,true,35.9
-(orphan — unreachable),hygiene,interview,true,security/hygiene/interview,/academies/security/hygiene/interview,false,1452,12.6,5,40.6,7.6,2,FDA|SPF,0,0,false,18.5
-(orphan — unreachable),icd-10-cm,advanced,true,security/icd-10-cm/advanced,/academies/security/icd-10-cm/advanced,false,326,23.3,6,22.3,6.7,1,COVID,0,0,true,43.3
-(orphan — unreachable),icd-10-cm,cheatsheets,true,security/icd-10-cm/cheatsheets,/academies/security/icd-10-cm/cheatsheets,false,43,6.1,0,53,2.3,3,HTN|CKD|HF,0,0,true,15.4
-(orphan — unreachable),icd-10-cm,fundamentals,true,security/icd-10-cm/fundamentals,/academies/security/icd-10-cm/fundamentals,false,197,12.3,2,29.9,4.6,2,ICD|CM,0,0,true,25.5
-(orphan — unreachable),icd-10-cm,intermediate,true,security/icd-10-cm/intermediate,/academies/security/icd-10-cm/intermediate,false,290,15.3,2,28.3,11.4,0,,0,0,false,20.7
-(orphan — unreachable),icd-10-cm,interview,true,security/icd-10-cm/interview,/academies/security/icd-10-cm/interview,false,1122,12.3,4,42.3,7.4,7,COVID|CKD|ICD|CM|DM|HTN|GI,0,0,false,28.2
 security,incident-response,advanced,false,security/incident-response/advanced,/academies/security/incident-response/advanced,false,727,36.4,12,7.5,8.4,3,IR|SRE|US,2,0,false,58.8
 security,incident-response,cheatsheets,false,security/incident-response/cheatsheets,/academies/security/incident-response/cheatsheets,false,111,7.9,0,18.2,8.1,6,IR|GDPR|HIPAA|DPDP|SIEM|SOAR,0,0,true,28.4
 security,incident-response,fundamentals,false,security/incident-response/fundamentals,/academies/security/incident-response/fundamentals,false,581,30.6,11,21.7,5.5,3,SLA|WEB|SIEM,0,0,false,51.7
 security,incident-response,intermediate,false,security/incident-response/intermediate,/academies/security/incident-response/intermediate,false,622,31.1,11,7,8.2,5,SIEM|IP|IOC|EDR|IR,0,0,false,58.6
 security,incident-response,interview,false,security/incident-response/interview,/academies/security/incident-response/interview,false,881,30.4,12,20.8,7.6,1,MTTD,4,0,false,57.7
 security,incident-response,notes,false,security/incident-response/notes,/academies/security/incident-response/notes,false,548,20.3,8,14.1,11.3,0,,0,0,false,35
-security,incident-response,overview,false,security/incident-response/overview,/academies/security/incident-response/overview,false,710,16.1,9,38.4,4.9,7,IR|SLA|SIEM|EDR|SOAR|MFA|BEFORE,0,1,true,40.2
+security,incident-response,overview,false,security/incident-response/overview,/academies/security/incident-response/overview,false,721,16,9,39,4.9,7,IR|SLA|SIEM|EDR|SOAR|MFA|BEFORE,0,1,true,39.8
 security,incident-response,troubleshooting,false,security/incident-response/troubleshooting,/academies/security/incident-response/troubleshooting,false,771,38.6,14,7.8,7.5,1,SIEM,5,2,false,73.1
-(orphan — unreachable),jee-chemistry,advanced,true,security/jee-chemistry/advanced,/academies/security/jee-chemistry/advanced,false,363,27.9,6,0.4,10.7,8,OH|NH|NO|CH|CO|DNA|RNA|SO,0,0,true,63.6
-(orphan — unreachable),jee-chemistry,cheatsheets,true,security/jee-chemistry/cheatsheets,/academies/security/jee-chemistry/cheatsheets,false,47,6.7,0,3.8,6.4,0,,0,0,true,19.2
-(orphan — unreachable),jee-chemistry,fundamentals,true,security/jee-chemistry/fundamentals,/academies/security/jee-chemistry/fundamentals,false,360,25.7,7,16.2,10.3,2,OH|NH,0,0,true,50.8
-(orphan — unreachable),jee-chemistry,intermediate,true,security/jee-chemistry/intermediate,/academies/security/jee-chemistry/intermediate,false,293,26.6,6,28.5,8.5,3,RT|HA|CO,0,0,true,50.3
-(orphan — unreachable),jee-chemistry,interview,true,security/jee-chemistry/interview,/academies/security/jee-chemistry/interview,false,888,11.2,3,38,9.2,5,RX|CHI|OH|II|IE,0,0,false,24.7
-(orphan — unreachable),jee-maths,advanced,true,security/jee-maths/advanced,/academies/security/jee-maths/advanced,false,293,17.2,5,62.6,2,0,,0,0,false,25.1
-(orphan — unreachable),jee-maths,cheatsheets,true,security/jee-maths/cheatsheets,/academies/security/jee-maths/cheatsheets,false,19,2.4,0,-13.8,0,1,GP,0,0,true,22
-(orphan — unreachable),jee-maths,fundamentals,true,security/jee-maths/fundamentals,/academies/security/jee-maths/fundamentals,false,215,16.5,2,33,6.5,0,,0,0,false,22.6
-(orphan — unreachable),jee-maths,intermediate,true,security/jee-maths/intermediate,/academies/security/jee-maths/intermediate,false,185,13.2,2,64.9,1.1,1,AB,0,0,false,17.6
-(orphan — unreachable),jee-maths,interview,true,security/jee-maths/interview,/academies/security/jee-maths/interview,false,710,13.1,2,60,5.6,1,JEE,0,0,false,12.2
-(orphan — unreachable),jee-physics,advanced,true,security/jee-physics/advanced,/academies/security/jee-physics/advanced,false,319,26.6,6,33.2,5.3,4,FM|IC|AM|KE,0,0,false,51.4
-(orphan — unreachable),jee-physics,cheatsheets,true,security/jee-physics/cheatsheets,/academies/security/jee-physics/cheatsheets,false,14,2,0,17.5,0,4,JEE|GM|EMF|LC,0,0,true,24.5
-(orphan — unreachable),jee-physics,fundamentals,true,security/jee-physics/fundamentals,/academies/security/jee-physics/fundamentals,false,551,19,7,52.9,5.8,2,JEE|KE,0,1,true,29.5
-(orphan — unreachable),jee-physics,intermediate,true,security/jee-physics/intermediate,/academies/security/jee-physics/intermediate,false,75,5.8,0,49.8,0,2,PV|EMF,0,0,false,14
-(orphan — unreachable),jee-physics,interview,true,security/jee-physics/interview,/academies/security/jee-physics/interview,false,1257,10.8,3,42.3,7.9,1,KE,0,0,false,15.1
-(orphan — unreachable),maths,advanced,true,security/maths/advanced,/academies/security/maths/advanced,false,493,27.4,10,20.8,7.7,0,,0,0,false,45.8
-(orphan — unreachable),maths,cheatsheets,true,security/maths/cheatsheets,/academies/security/maths/cheatsheets,false,12,1.7,0,-76.9,0,2,GP|AB,0,0,true,24
-(orphan — unreachable),maths,fundamentals,true,security/maths/fundamentals,/academies/security/maths/fundamentals,false,345,23,5,38.8,7,3,LCM|SSS|SAS,0,0,false,38.2
-(orphan — unreachable),maths,intermediate,true,security/maths/intermediate,/academies/security/maths/intermediate,false,161,12.4,2,60.3,2.5,0,,0,0,false,17.2
-(orphan — unreachable),maths,interview,true,security/maths/interview,/academies/security/maths/interview,false,1032,10.8,3,45.3,10.7,2,DOESN|MATTER,0,0,false,16.8
-(orphan — unreachable),mental-health,advanced,true,security/mental-health/advanced,/academies/security/mental-health/advanced,false,815,13.4,3,9.3,14,2,ID|SLO,0,0,true,25.1
-(orphan — unreachable),mental-health,cheatsheets,true,security/mental-health/cheatsheets,/academies/security/mental-health/cheatsheets,false,198,14.1,4,31.4,4.5,3,CBT|DEBUG|CPU,0,0,true,36.9
-(orphan — unreachable),mental-health,fundamentals,true,security/mental-health/fundamentals,/academies/security/mental-health/fundamentals,false,702,13.8,4,18.5,12.3,2,ADHD|HPA,0,1,true,26.5
-(orphan — unreachable),mental-health,intermediate,true,security/mental-health/intermediate,/academies/security/mental-health/intermediate,false,852,10.8,1,16.7,11.9,2,CBT|PTSD,0,2,true,24.2
-(orphan — unreachable),mental-health,interview,true,security/mental-health/interview,/academies/security/mental-health/interview,false,1351,13.1,8,27.3,10.6,3,CBT|MBSR|MBCT,0,0,false,25.2
-(orphan — unreachable),mock-exams,advanced,true,security/mock-exams/advanced,/academies/security/mock-exams/advanced,false,382,20.1,6,27,5.2,2,GATE|JEE,0,0,false,37.6
-(orphan — unreachable),mock-exams,cheatsheets,true,security/mock-exams/cheatsheets,/academies/security/mock-exams/cheatsheets,false,85,10.6,1,25.9,3.5,1,UPSC,0,0,true,24.3
-(orphan — unreachable),mock-exams,fundamentals,true,security/mock-exams/fundamentals,/academies/security/mock-exams/fundamentals,false,260,21.7,3,36.8,4.6,0,,0,0,false,27.6
-(orphan — unreachable),mock-exams,intermediate,true,security/mock-exams/intermediate,/academies/security/mock-exams/intermediate,false,332,18.4,5,20.4,9,0,,0,0,false,32.6
-(orphan — unreachable),mock-exams,interview,true,security/mock-exams/interview,/academies/security/mock-exams/interview,false,1353,11.2,3,44.8,7.7,0,,0,0,false,12.5
-security,network-security,advanced,false,security/network-security/advanced,/academies/security/network-security/advanced,false,9,3,0,-21.8,0,5,TLS|IP|INPUT|SSL|DNS,0,0,false,30
-security,network-security,certification,false,security/network-security/certification,/academies/security/network-security/certification,false,26,3.3,0,18.1,0,10,ARP|MCQ|DNS|VLAN|DMZ|VPN|CCNA|CISSP|ISC|ATTACK,0,0,true,36.4
+security,network-security,advanced,false,security/network-security/advanced,/academies/security/network-security/advanced,false,79,7.9,0,44.6,3.8,5,VM|DNS|TLS|IP|INPUT,0,0,false,21.1
+security,network-security,certification,false,security/network-security/certification,/academies/security/network-security/certification,false,135,7.5,0,53.8,2.2,10,ARP|DNS|VLAN|MCQ|DMZ|VPN|CCNA|CISSP|ISC|ATTACK,0,0,true,29.2
 security,network-security,cheatsheets,false,security/network-security/cheatsheets,/academies/security/network-security/cheatsheets,false,307,23.6,1,21.7,5.5,1,MCQ,1,1,true,27.4
-security,network-security,fundamentals,false,security/network-security/fundamentals,/academies/security/network-security/fundamentals,false,22,3.1,0,49.8,0,3,DNS|VPN|ZTNA,0,0,false,16
+security,network-security,fundamentals,false,security/network-security/fundamentals,/academies/security/network-security/fundamentals,false,22,3.1,0,49.8,0,4,DNS|VPN|VM|ZTNA,0,0,false,18
 security,network-security,intermediate,false,security/network-security/intermediate,/academies/security/network-security/intermediate,false,15,3.8,0,-11.3,0,3,VPN|DNS|ACCEPT,0,0,false,26
 security,network-security,interview,false,security/network-security/interview,/academies/security/network-security/interview,false,222,5.8,0,32.1,6.8,10,IDS|TLS|WAF|SSL|RTT|DMZ|IP|NGFW|HTTP|OWASP,0,0,true,33.6
-security,network-security,overview,false,security/network-security/overview,/academies/security/network-security/overview,false,534,17.2,5,42.3,4.5,10,INPUT|AWS|ACCEPT|WAF|SSH|EOF|IP|HTTP|HTTPS|VPN,0,2,true,46.2
+security,network-security,overview,false,security/network-security/overview,/academies/security/network-security/overview,false,545,17,5,43,4.4,10,INPUT|AWS|ACCEPT|WAF|SSH|EOF|IP|HTTP|HTTPS|VPN,0,2,true,45.8
 security,network-security,projects,false,security/network-security/projects,/academies/security/network-security/projects,false,432,8.8,4,49.1,5.8,1,README,0,0,false,17.1
 security,network-security,roadmap,false,security/network-security/roadmap,/academies/security/network-security/roadmap,false,256,13.5,3,32.6,7,0,,0,0,true,23
-(orphan — unreachable),nutrition,advanced,true,security/nutrition/advanced,/academies/security/nutrition/advanced,false,320,24.6,6,-18.3,15.3,0,,0,0,false,47.7
-(orphan — unreachable),nutrition,cheatsheets,true,security/nutrition/cheatsheets,/academies/security/nutrition/cheatsheets,false,52,5.2,0,53.5,1.9,3,EPA|DHA|PUFA,0,0,true,15.3
-(orphan — unreachable),nutrition,fundamentals,true,security/nutrition/fundamentals,/academies/security/nutrition/fundamentals,false,798,12.9,3,25.4,10.5,0,,0,1,true,19.6
-(orphan — unreachable),nutrition,intermediate,true,security/nutrition/intermediate,/academies/security/nutrition/intermediate,false,216,18,3,27.2,3.7,1,GL,0,0,true,31.6
-(orphan — unreachable),nutrition,interview,true,security/nutrition/interview,/academies/security/nutrition/interview,false,1286,12.5,5,37.1,9.7,1,MUFA,0,0,false,17.5
-(orphan — unreachable),os,advanced,true,security/os/advanced,/academies/security/os/advanced,false,504,8.3,0,37.1,5,5,OS|ISR|PCB|TLB|VFS,0,0,false,22.6
-(orphan — unreachable),os,cheatsheets,true,security/os/cheatsheets,/academies/security/os/cheatsheets,false,55,5.5,0,33.6,1.8,1,PID,0,0,true,15.3
-(orphan — unreachable),os,fundamentals,true,security/os/fundamentals,/academies/security/os/fundamentals,false,395,12,3,33.2,5.3,2,CPU|OS,0,0,false,22.8
-(orphan — unreachable),os,intermediate,true,security/os/intermediate,/academies/security/os/intermediate,false,373,7.3,0,40.2,5.4,2,OS|LRU,0,0,false,16
-(orphan — unreachable),os,interview,true,security/os/interview,/academies/security/os/interview,false,630,7.8,0,51.2,5.4,6,OS|CPU|PID|RAM|LRU|FIFO,0,0,false,21.8
-(orphan — unreachable),patient-documentation,advanced,true,security/patient-documentation/advanced,/academies/security/patient-documentation/advanced,false,266,16.6,2,10.9,7.9,5,CDI|EHR|DRG|DM|CKD,0,0,false,35.3
-(orphan — unreachable),patient-documentation,cheatsheets,true,security/patient-documentation/cheatsheets,/academies/security/patient-documentation/cheatsheets,false,91,13,2,3.1,5.5,0,,0,0,true,36.5
-(orphan — unreachable),patient-documentation,fundamentals,true,security/patient-documentation/fundamentals,/academies/security/patient-documentation/fundamentals,false,199,15.3,2,8.9,6.5,1,SOAP,0,0,false,29.4
-(orphan — unreachable),patient-documentation,intermediate,true,security/patient-documentation/intermediate,/academies/security/patient-documentation/intermediate,false,236,12.4,2,23.6,6.4,0,,0,0,true,21.6
-(orphan — unreachable),patient-documentation,interview,true,security/patient-documentation/interview,/academies/security/patient-documentation/interview,false,1274,13.1,5,32.2,7.8,5,CDI|NEVER|HCC|MCC|HPI,0,0,false,26.7
-security,pen-testing,advanced,false,security/pen-testing/advanced,/academies/security/pen-testing/advanced,false,17,2.8,0,-5.1,0,1,WMI,0,0,false,22
-security,pen-testing,cheatsheets,false,security/pen-testing/cheatsheets,/academies/security/pen-testing/cheatsheets,false,3,3,0,-21.8,0,2,OS|CVSS,0,0,false,24
+security,pen-testing,advanced,false,security/pen-testing/advanced,/academies/security/pen-testing/advanced,false,845,12.8,2,46.3,5.7,3,ID|AMSI|LSASS,2,0,false,21.7
+security,pen-testing,cheatsheets,false,security/pen-testing/cheatsheets,/academies/security/pen-testing/cheatsheets,false,265,11,0,47.8,6.4,7,VM|SQL|WAF|DNS|CVSS|OWASP|XSS,1,0,false,31.9
 security,pen-testing,faq,false,security/pen-testing/faq,/academies/security/pen-testing/faq,false,1307,33.5,21,15.4,7.3,1,XSS,3,0,false,53.2
-security,pen-testing,fundamentals,false,security/pen-testing/fundamentals,/academies/security/pen-testing/fundamentals,false,30,3.3,0,8.9,0,2,HTTP|SQL,0,0,false,22.2
-security,pen-testing,intermediate,false,security/pen-testing/intermediate,/academies/security/pen-testing/intermediate,false,26,3.3,0,-1.5,0,4,XSS|SQL|JWT|NTLM,0,0,false,28
-security,pen-testing,interview,false,security/pen-testing/interview,/academies/security/pen-testing/interview,false,166,10.4,1,14.4,9.6,3,ID|OWASP|CVSS,0,0,false,26.9
-security,pen-testing,notes,false,security/pen-testing/notes,/academies/security/pen-testing/notes,false,69,5.3,0,38.4,1.4,10,CVSS|OWASP|PEN|TEST|DNS|ONLY|NEW|XSS|IDOR|AWS,0,0,false,32.3
-security,pen-testing,overview,false,security/pen-testing/overview,/academies/security/pen-testing/overview,false,474,17.6,4,29.5,6.8,2,OWASP|SQL,0,1,true,30.2
+security,pen-testing,fundamentals,false,security/pen-testing/fundamentals,/academies/security/pen-testing/fundamentals,false,431,10.5,1,46.4,4.4,6,VM|DNS|SQL|OSINT|HTTP|WAF,0,0,false,24.2
+security,pen-testing,intermediate,false,security/pen-testing/intermediate,/academies/security/pen-testing/intermediate,false,495,12.4,0,47.8,4.6,10,ID|XSS|ARP|LLMNR|NBT|NS|SQL|JWT|VM|MFA,1,0,false,32.2
+security,pen-testing,interview,false,security/pen-testing/interview,/academies/security/pen-testing/interview,false,395,11,1,34.2,6.6,7,VM|SSRF|OWASP|SQL|ID|WAF|CVSS,1,0,false,30.2
+security,pen-testing,notes,false,security/pen-testing/notes,/academies/security/pen-testing/notes,false,69,5.3,0,38.4,1.4,10,CVSS|OWASP|PEN|TEST|DNS|ONLY|VM|NEW|XSS|IDOR,0,0,false,32.3
+security,pen-testing,overview,false,security/pen-testing/overview,/academies/security/pen-testing/overview,false,503,17.3,4,32.1,6,2,OWASP|SQL,0,1,true,29.1
 security,pen-testing,prerequisites,false,security/pen-testing/prerequisites,/academies/security/pen-testing/prerequisites,false,772,32.2,11,19.6,7.4,5,OSCP|OS|SSRF|FAQ|CVE,0,0,false,53.6
-security,pen-testing,pyq,false,security/pen-testing/pyq,/academies/security/pen-testing/pyq,false,1637,32.1,23,18.6,5.6,5,OSCP|SQL|CVSS|CEH|AD,3,0,false,56.1
+security,pen-testing,pyq,false,security/pen-testing/pyq,/academies/security/pen-testing/pyq,false,1652,31.2,23,21,5.4,4,OSCP|SQL|CVSS|CEH,4,0,false,53.5
 security,pen-testing,real-world-scenarios,false,security/pen-testing/real-world-scenarios,/academies/security/pen-testing/real-world-scenarios,false,1051,42,18,10.9,7.9,2,SSRF|URL,3,1,false,64.6
-(orphan — unreachable),personal-finance,advanced,true,security/personal-finance/advanced,/academies/security/personal-finance/advanced,false,824,12.1,2,34.7,6.2,3,ID|AMC|SLO,0,0,true,20.8
-(orphan — unreachable),personal-finance,cheatsheets,true,security/personal-finance/cheatsheets,/academies/security/personal-finance/cheatsheets,false,31,3.4,0,34.1,0,3,FD|PPF|NPS,0,0,true,19.2
-(orphan — unreachable),personal-finance,fundamentals,true,security/personal-finance/fundamentals,/academies/security/personal-finance/fundamentals,false,795,12.4,3,38.5,6.7,1,TIME,0,2,true,19.6
-(orphan — unreachable),personal-finance,intermediate,true,security/personal-finance/intermediate,/academies/security/personal-finance/intermediate,false,453,15.1,4,38.4,6,5,NPS|NAV|MF|LTCG|HRA,0,0,true,30.3
-(orphan — unreachable),personal-finance,interview,true,security/personal-finance/interview,/academies/security/personal-finance/interview,false,1422,12.3,3,45,5.7,1,FI,2,0,false,17.3
-(orphan — unreachable),placement-prep,advanced,true,security/placement-prep/advanced,/academies/security/placement-prep/advanced,false,219,18.3,3,21.8,4.6,1,GC,0,0,false,32.6
-(orphan — unreachable),placement-prep,cheatsheets,true,security/placement-prep/cheatsheets,/academies/security/placement-prep/cheatsheets,false,93,15.5,2,27.4,7.5,3,BFS|DFS|LCS,0,0,true,40.5
-(orphan — unreachable),placement-prep,fundamentals,true,security/placement-prep/fundamentals,/academies/security/placement-prep/fundamentals,false,218,14.5,1,11.6,6.9,1,TCP,0,0,false,23.7
-(orphan — unreachable),placement-prep,intermediate,true,security/placement-prep/intermediate,/academies/security/placement-prep/intermediate,false,199,13.3,1,19.5,7,1,DSA,0,0,false,22.1
-(orphan — unreachable),placement-prep,interview,true,security/placement-prep/interview,/academies/security/placement-prep/interview,false,1024,11.1,0,38.6,9.4,6,REST|TLS|CA|AES|CP|AP,0,0,false,24.3
-(orphan — unreachable),rrb-ntpc,advanced,true,security/rrb-ntpc/advanced,/academies/security/rrb-ntpc/advanced,false,215,15.4,1,21.7,7.9,3,NTPC|CBT|CP,0,0,false,26
-(orphan — unreachable),rrb-ntpc,cheatsheets,true,security/rrb-ntpc/cheatsheets,/academies/security/rrb-ntpc/cheatsheets,false,72,7.2,1,58.5,1.4,3,SP|CP|CI,0,0,false,20.3
-(orphan — unreachable),rrb-ntpc,fundamentals,true,security/rrb-ntpc/fundamentals,/academies/security/rrb-ntpc/fundamentals,false,295,21.1,3,3.1,10.8,0,,0,0,false,32.2
-(orphan — unreachable),rrb-ntpc,intermediate,true,security/rrb-ntpc/intermediate,/academies/security/rrb-ntpc/intermediate,false,197,16.4,2,21.8,9.1,0,,0,0,true,25.6
-(orphan — unreachable),rrb-ntpc,interview,true,security/rrb-ntpc/interview,/academies/security/rrb-ntpc/interview,false,862,9.8,3,51.1,6,5,RRB|NTPC|CBT|RDSO|BG,0,1,false,29.3
-(orphan — unreachable),science,advanced,true,security/science/advanced,/academies/security/science/advanced,false,427,35.6,8,-15.1,12.9,1,DNA,0,0,false,52
-(orphan — unreachable),science,cheatsheets,true,security/science/cheatsheets,/academies/security/science/cheatsheets,false,21,2.6,0,10.8,0,3,DNA|ATP|RNA,0,0,true,23.8
-(orphan — unreachable),science,fundamentals,true,security/science/fundamentals,/academies/security/science/fundamentals,false,325,23.2,6,18.2,7.7,1,DNA,0,0,false,44.1
-(orphan — unreachable),science,intermediate,true,security/science/intermediate,/academies/security/science/intermediate,false,389,29.9,9,0.5,10.8,1,HR,0,0,false,51.9
-(orphan — unreachable),science,interview,true,security/science/interview,/academies/security/science/interview,false,1552,13.3,12,33.1,10.2,7,DNA|CO|CRISPR|GHE|HIGH|LOW|HCO,2,0,false,36.3
-security,security-fundamentals,advanced,false,security/security-fundamentals/advanced,/academies/security/security-fundamentals/advanced,false,11,2.8,0,-19,0,2,SQL|TLS,0,0,false,24
-security,security-fundamentals,certification,false,security/security-fundamentals/certification,/academies/security/security-fundamentals/certification,false,56,8,1,6.9,3.6,10,SHA|RSA|ISC|MFA|AES|CIA|TRIAD|OTP|ATTACK|RISK,0,0,true,47.2
+security,security-fundamentals,advanced,false,security/security-fundamentals/advanced,/academies/security/security-fundamentals/advanced,false,81,7.4,0,43.7,3.7,3,VM|SQL|TLS,0,0,false,17.3
+security,security-fundamentals,certification,false,security/security-fundamentals/certification,/academies/security/security-fundamentals/certification,false,76,9.5,1,23.5,2.6,10,SHA|RSA|ISC|MFA|AES|CIA|TRIAD|OTP|ATTACK|RISK,0,0,true,42.8
 security,security-fundamentals,cheatsheets,false,security/security-fundamentals/cheatsheets,/academies/security/security-fundamentals/cheatsheets,false,3,3,0,-78.2,0,3,SSH|HTTP|INPUT,0,0,false,26
 security,security-fundamentals,faq,false,security/security-fundamentals/faq,/academies/security/security-fundamentals/faq,false,1405,36,23,22.2,6.8,6,AES|SHA|SIM|IAM|SAST|DAST,7,1,false,69.8
-security,security-fundamentals,fundamentals,false,security/security-fundamentals/fundamentals,/academies/security/security-fundamentals/fundamentals,false,19,2.7,0,-5.2,0,6,AES|TLS|URL|SQL|CI|CD,0,0,false,32
+security,security-fundamentals,fundamentals,false,security/security-fundamentals/fundamentals,/academies/security/security-fundamentals/fundamentals,false,33,4.1,0,28.3,0,6,AES|TLS|OWASP|SQL|CI|CD,0,0,false,26.3
 security,security-fundamentals,intermediate,false,security/security-fundamentals/intermediate,/academies/security/security-fundamentals/intermediate,false,13,3.3,0,-17.7,0,6,CA|SAN|CN|EXTEOF|DNS|ROLES,0,0,false,32
 security,security-fundamentals,interview,false,security/security-fundamentals/interview,/academies/security/security-fundamentals/interview,false,439,8.4,2,26.6,5.2,10,MFA|OWASP|AWS|CI|ZAP|CIA|AAA|CSP|SPIFFE|SOPS,0,0,false,37
-security,security-fundamentals,notes,false,security/security-fundamentals/notes,/academies/security/security-fundamentals/notes,false,94,6.3,0,30.4,2.1,10,MFA|OWASP|AWS|NEVER|CIA|SHA|WHO|OTP|WHAT|FAQ,0,0,false,33.9
-security,security-fundamentals,overview,false,security/security-fundamentals/overview,/academies/security/security-fundamentals/overview,false,572,13,7,34.6,5.2,6,MFA|SQL|STRIDE|SIEM|IAM|SSH,1,0,true,35.9
+security,security-fundamentals,notes,false,security/security-fundamentals/notes,/academies/security/security-fundamentals/notes,false,88,5.9,0,25.9,3.4,10,MFA|OWASP|AWS|NEVER|CIA|SHA|WHO|OTP|WHAT|FAQ,0,0,false,34.8
+security,security-fundamentals,overview,false,security/security-fundamentals/overview,/academies/security/security-fundamentals/overview,false,605,13.2,7,37,4.6,7,MFA|SQL|STRIDE|SIEM|OWASP|IAM|SSH,1,0,true,36.9
 security,security-fundamentals,prerequisites,false,security/security-fundamentals/prerequisites,/academies/security/security-fundamentals/prerequisites,false,598,24.9,10,35.1,5.5,6,SSRF|API|IDOR|IAM|AWS|ID,0,0,false,50
 security,security-fundamentals,projects,false,security/security-fundamentals/projects,/academies/security/security-fundamentals/projects,false,107,10.7,1,28.4,2.8,2,SAST|HTML,0,0,false,24.3
-security,security-fundamentals,pyq,false,security/security-fundamentals/pyq,/academies/security/security-fundamentals/pyq,false,1350,28.7,17,21.9,4.7,5,ISC|SIEM|DR|IP|TLS,0,0,false,47.3
-security,security-fundamentals,real-world-scenarios,false,security/security-fundamentals/real-world-scenarios,/academies/security/security-fundamentals/real-world-scenarios,false,1267,38.4,22,22.3,5.5,8,SSRF|IAM|AWS|URL|OWASP|IP|GET|CI,3,0,false,66.5
+security,security-fundamentals,pyq,false,security/security-fundamentals/pyq,/academies/security/security-fundamentals/pyq,false,1328,27.7,15,23.3,4.6,6,ISC|CC|SIEM|DR|IP|TLS,0,0,false,46.1
+security,security-fundamentals,real-world-scenarios,false,security/security-fundamentals/real-world-scenarios,/academies/security/security-fundamentals/real-world-scenarios,false,1265,38.3,22,22.5,5.5,8,SSRF|IAM|AWS|URL|OWASP|IP|GET|CI,3,0,false,66.5
 security,security-fundamentals,roadmap,false,security/security-fundamentals/roadmap,/academies/security/security-fundamentals/roadmap,false,256,13.5,3,31.9,7,0,,0,0,true,23.1
 security,siem,advanced,false,security/siem/advanced,/academies/security/siem/advanced,false,34,5.7,0,64.2,0,6,SIEM|MITRE|ATT|CK|DNS|KQL,0,0,false,19.2
-security,siem,certification,false,security/siem/certification,/academies/security/siem/certification,false,23,3.3,0,38,0,10,SIEM|SC|SOAR|SOC|IBM|IP|MITRE|ATT|CK|CTF,0,0,true,32.4
+security,siem,certification,false,security/siem/certification,/academies/security/siem/certification,false,39,4.9,0,56.5,0,10,SIEM|SC|SOAR|SOC|IBM|IP|MITRE|ATT|CK|CTF,0,0,true,28.7
 security,siem,cheatsheets,false,security/siem/cheatsheets,/academies/security/siem/cheatsheets,false,2,2,0,77.9,0,1,IP,0,0,false,6.4
 security,siem,fundamentals,false,security/siem/fundamentals,/academies/security/siem/fundamentals,false,174,11.6,1,39.5,8,0,,0,0,true,16.1
 security,siem,intermediate,false,security/siem/intermediate,/academies/security/siem/intermediate,false,118,10.7,2,37.5,6.8,3,IP|SIEM|OUTPUT,0,0,false,29.4
 security,siem,interview,false,security/siem/interview,/academies/security/siem/interview,false,173,9.1,1,33.8,8.1,6,SIEM|SOC|EDR|MITRE|ATT|CK,0,0,false,28.4
-security,siem,overview,false,security/siem/overview,/academies/security/siem/overview,false,582,14.6,5,47.6,3.3,10,SOC|AD|GB|IP|DNS|EDR|ELK|IBM|MITRE|ATT,0,2,true,41
+security,siem,overview,false,security/siem/overview,/academies/security/siem/overview,false,593,14.5,5,48.1,3.2,10,SOC|AD|GB|IP|DNS|EDR|ELK|IBM|MITRE|ATT,0,2,true,40.7
 security,siem,projects,false,security/siem/projects,/academies/security/siem/projects,false,422,8.6,4,55.8,6.2,2,SIEM|README,0,0,false,17.7
 security,siem,roadmap,false,security/siem/roadmap,/academies/security/siem/roadmap,false,255,13.4,3,33.6,7.5,0,,0,0,true,22.7
 security,soc,advanced,false,security/soc/advanced,/academies/security/soc/advanced,false,8,2.7,0,3.2,0,6,SOC|AV|SIEM|SOAR|IR|IP,0,0,false,31.4
-security,soc,certification,false,security/soc/certification,/academies/security/soc/certification,false,22,3.7,0,41.6,0,10,SOC|MCQ|EC|IBM|TIERS|SIEM|IR|TRIAGE|CVSS|FTK,0,0,true,31.7
+security,soc,certification,false,security/soc/certification,/academies/security/soc/certification,false,53,5.9,0,68.4,0,10,SOC|MCQ|EC|IBM|TIERS|SIEM|IR|TRIAGE|CVSS|FTK,0,0,true,26.3
 security,soc,cheatsheets,false,security/soc/cheatsheets,/academies/security/soc/cheatsheets,false,3,3,0,6.4,0,2,NF|UAC,0,0,false,22.7
 security,soc,faq,false,security/soc/faq,/academies/security/soc/faq,false,1194,30.6,19,28.7,6.5,8,SIEM|SOC|ATT|IPS|MTTD|API|MITRE|MSSP,1,0,false,60.9
 security,soc,fundamentals,false,security/soc/fundamentals,/academies/security/soc/fundamentals,false,20,3.3,0,34.3,0,8,SOC|SIEM|IP|MTTD|MTTR|IR|RDP|SOAR,0,0,false,29.1
 security,soc,intermediate,false,security/soc/intermediate,/academies/security/soc/intermediate,false,9,3,0,25.2,0,0,,0,0,false,15
 security,soc,interview,false,security/soc/interview,/academies/security/soc/interview,false,131,8.7,1,21.7,11.5,8,IP|SIEM|MTTR|SOAR|IR|MTTD|API|EDR,0,0,true,35.7
-security,soc,notes,false,security/soc/notes,/academies/security/soc/notes,false,83,6.9,0,41.8,2.4,10,SOC|AI|ATT|CK|TP|FP|FAQ|IR|VPN|MITRE,0,0,false,31.6
-security,soc,overview,false,security/soc/overview,/academies/security/soc/overview,false,712,15.1,6,42.1,4.4,10,ATT|CK|ML|EDR|AWS|AD|IBM|AQL|MITRE|CISO,0,1,true,41.1
+security,soc,notes,false,security/soc/notes,/academies/security/soc/notes,false,79,6.6,0,42.7,3.8,10,SOC|ATT|CK|AI|TP|FP|FAQ|IR|VPN|MITRE,0,0,false,31.5
+security,soc,overview,false,security/soc/overview,/academies/security/soc/overview,false,723,15.1,6,42.6,4.3,10,ATT|CK|ML|EDR|AWS|AD|IBM|AQL|MITRE|CISO,0,1,true,40.9
 security,soc,prerequisites,false,security/soc/prerequisites,/academies/security/soc/prerequisites,false,668,29,8,35.6,6,4,SOC|IT|OS|DNS,0,0,false,41.7
 security,soc,projects,false,security/soc/projects,/academies/security/soc/projects,false,432,8.8,4,51,6,2,SOC|README,0,0,false,18.7
-security,soc,pyq,false,security/soc/pyq,/academies/security/soc/pyq,false,1393,30.3,18,19.4,5.5,6,AI|SOC|CVSS|SIEM|MFA|IP,1,0,false,52.5
+security,soc,pyq,false,security/soc/pyq,/academies/security/soc/pyq,false,1378,29.3,17,20.2,5.6,6,AI|SOC|CVSS|SIEM|MFA|IP,1,0,false,50.6
 security,soc,real-world-scenarios,false,security/soc/real-world-scenarios,/academies/security/soc/real-world-scenarios,false,1101,32.4,16,27.4,6,3,SOC|SIEM|IP,3,0,false,53.5
 security,soc,roadmap,false,security/soc/roadmap,/academies/security/soc/roadmap,false,256,13.5,3,32.9,7.4,0,,0,0,true,22.9
-(orphan — unreachable),ssc-cgl,advanced,true,security/ssc-cgl/advanced,/academies/security/ssc-cgl/advanced,false,390,15.6,3,26.4,6.9,2,SSC|CGL,0,0,false,25.9
-(orphan — unreachable),ssc-cgl,cheatsheets,true,security/ssc-cgl/cheatsheets,/academies/security/ssc-cgl/cheatsheets,false,72,7.2,1,58.5,1.4,3,SP|CP|CI,0,0,false,20.3
-(orphan — unreachable),ssc-cgl,fundamentals,true,security/ssc-cgl/fundamentals,/academies/security/ssc-cgl/fundamentals,false,296,21.1,3,3.9,10.1,0,,0,0,false,32.1
-(orphan — unreachable),ssc-cgl,intermediate,true,security/ssc-cgl/intermediate,/academies/security/ssc-cgl/intermediate,false,197,16.4,2,21.8,9.1,0,,0,0,true,25.6
-(orphan — unreachable),ssc-cgl,interview,true,security/ssc-cgl/interview,/academies/security/ssc-cgl/interview,false,859,10,2,41.9,9.2,7,SSC|CGL|CP|CEC|CSS|MEA|CBT,0,1,false,34.5
-(orphan — unreachable),system-design,advanced,true,security/system-design/advanced,/academies/security/system-design/advanced,false,525,9.2,2,33.8,6.5,4,SLO|DB|SLA|SLI,0,0,false,23.4
-(orphan — unreachable),system-design,cheatsheets,true,security/system-design/cheatsheets,/academies/security/system-design/cheatsheets,false,69,6.9,0,44.1,1.4,3,QPS|SSD|GET,0,0,true,17.2
-(orphan — unreachable),system-design,fundamentals,true,security/system-design/fundamentals,/academies/security/system-design/fundamentals,false,404,7.3,0,35,7.4,2,RAM|IP,0,0,false,17
-(orphan — unreachable),system-design,intermediate,true,security/system-design/intermediate,/academies/security/system-design/intermediate,false,493,7.1,1,37.2,5.5,6,DB|REST|TTL|API|DNS|HTTP,0,0,false,25.4
-(orphan — unreachable),system-design,interview,true,security/system-design/interview,/academies/security/system-design/interview,false,381,9.3,2,38.6,8.7,1,API,0,0,false,17.2
-(orphan — unreachable),upsc-mains,advanced,true,security/upsc-mains/advanced,/academies/security/upsc-mains/advanced,false,287,19.1,3,4.9,13.9,4,GS|IV|II|III,0,0,false,39
-(orphan — unreachable),upsc-mains,cheatsheets,true,security/upsc-mains/cheatsheets,/academies/security/upsc-mains/cheatsheets,false,72,7.2,1,58.5,1.4,3,SP|CP|CI,0,0,false,20.3
-(orphan — unreachable),upsc-mains,fundamentals,true,security/upsc-mains/fundamentals,/academies/security/upsc-mains/fundamentals,false,297,21.2,3,4.7,10.4,1,UPSC,0,0,false,33.9
-(orphan — unreachable),upsc-mains,intermediate,true,security/upsc-mains/intermediate,/academies/security/upsc-mains/intermediate,false,197,16.4,2,21.8,9.1,0,,0,0,true,25.6
-(orphan — unreachable),upsc-mains,interview,true,security/upsc-mains/interview,/academies/security/upsc-mains/interview,false,1146,12.5,3,25.2,11.3,4,GS|VII|NITI|UPSC,0,2,false,36.2
-(orphan — unreachable),upsc-prelims,advanced,true,security/upsc-prelims/advanced,/academies/security/upsc-prelims/advanced,false,293,22.5,4,6.4,7.2,2,UPSC|CSAT,0,0,false,41.2
-(orphan — unreachable),upsc-prelims,cheatsheets,true,security/upsc-prelims/cheatsheets,/academies/security/upsc-prelims/cheatsheets,false,72,7.2,1,57.4,1.4,3,SP|CP|CI,0,0,false,20.5
-(orphan — unreachable),upsc-prelims,fundamentals,true,security/upsc-prelims/fundamentals,/academies/security/upsc-prelims/fundamentals,false,296,21.1,3,3.9,10.8,1,UPSC,0,0,false,34.1
-(orphan — unreachable),upsc-prelims,intermediate,true,security/upsc-prelims/intermediate,/academies/security/upsc-prelims/intermediate,false,197,16.4,2,21.4,9.1,0,,0,0,true,25.7
-(orphan — unreachable),upsc-prelims,interview,true,security/upsc-prelims/interview,/academies/security/upsc-prelims/interview,false,1150,11.2,3,33.5,10.1,2,RBI|GDP,0,2,false,30.3
 state-psc,appsc,advanced,false,state-psc/appsc/advanced,/academies/state-psc/appsc/advanced,false,388,29.8,5,-16,16.8,4,APPSC|II|IV|PSC,0,0,false,51.1
 state-psc,appsc,cheatsheets,false,state-psc/appsc/cheatsheets,/academies/state-psc/appsc/cheatsheets,false,27,3.9,0,36.9,0,4,APPSC|II|IV|AP,0,0,true,20.6
 state-psc,appsc,fundamentals,false,state-psc/appsc/fundamentals,/academies/state-psc/appsc/fundamentals,false,348,20.5,4,6.4,13.8,6,APPSC|II|TNPSC|KPSC|MPSC|TSPSC,0,0,false,44.8

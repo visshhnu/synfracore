@@ -516,12 +516,16 @@
       {
         "name": "CompTIA PenTest+ (official exam page)",
         "url": "https://www.comptia.org/en-us/certifications/pentest/"
+      },
+      {
+        "name": "EC-Council CEH Exam Blueprint v5 (PDF)",
+        "url": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf"
       }
     ],
     "lastChecked": "2026-12-13",
     "preparedBy": null,
     "reviewer": null,
-    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed (except the CEH domain weights, which are marked as needing verification), and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
   },
   "/academies/security/ethical-hacking/cheatsheets": {
     "sources": [],
@@ -568,12 +572,16 @@
       {
         "name": "OffSec PEN-200 (prices)",
         "url": "https://www.offsec.com/courses/pen-200/"
+      },
+      {
+        "name": "EC-Council CEH Exam Blueprint v5 (PDF)",
+        "url": "https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf"
       }
     ],
     "lastChecked": "2026-12-13",
     "preparedBy": null,
     "reviewer": null,
-    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed (except the CEH domain weights, which are marked as needing verification), and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
+    "note": "Tech lead review (SEC1b, December 2026): certification and OWASP facts on this page were checked against the official sources listed, and the page passed the security-safety review (no attack commands; practice only on your own lab or authorised platforms). Prices change often — check the official site before you buy."
   },
   "/academies/security/ethical-hacking/overview": {
     "sources": [],

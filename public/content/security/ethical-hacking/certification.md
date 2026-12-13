@@ -16,28 +16,21 @@ Prices are as shown on each provider's official page on 12 December 2026; provid
 
 ---
 
-## CEH Exam Domains
-
-_(needs verification — recheck against current source: these weights are not yet confirmed on cert.eccouncil.org.)_
+## CEH Exam Domains (Exam Blueprint v5)
 
 | Domain | Weight |
 |--------|--------|
-| Introduction to Ethical Hacking | 6% |
-| Footprinting and Reconnaissance | 9% |
-| Scanning Networks | 9% |
-| Enumeration | 6% |
-| Vulnerability Analysis | 5% |
-| System Hacking | 7% |
-| Malware Threats | 3% |
-| Sniffing | 5% |
-| Social Engineering | 4% |
-| Denial of Service | 4% |
-| Session Hijacking | 4% |
-| Evading IDS/Firewalls | 4% |
-| Web Server/Application Hacking | 12% |
-| SQL Injection | 5% |
-| Wireless Networks | 5% |
-| Cloud/IoT Hacking | 5% |
+| Information Security and Ethical Hacking Overview | 6% |
+| Reconnaissance Techniques | 17% |
+| System Hacking Phases and Attack Techniques | 15% |
+| Network and Perimeter Hacking | 24% |
+| Web Application Hacking | 14% |
+| Wireless Network Hacking | 5% |
+| Mobile Platform, IoT, and OT Hacking | 10% |
+| Cloud Computing | 5% |
+| Cryptography | 5% |
+
+Source: EC-Council, CEH Exam Blueprint v5 (https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf). The weights are as printed there; they add up to 101% because of rounding. The blueprint v6 exam starts 1 February 2027 — check cert.eccouncil.org for its weights.
 
 ---
 

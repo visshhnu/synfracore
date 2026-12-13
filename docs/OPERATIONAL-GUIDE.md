@@ -575,14 +575,17 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     in a template literal, a command in a one-line `"..."` string, a
     command on its own line inside a multi-line template literal, and a
     Level 2 description, each of which must be caught at the right line;
-    the before/after SHA-256 now covers `lib/data/labs.ts` and
-    `lib/data/labs/` too.
+    the before/after SHA-256 now covers all of `lib/data/` too. It also
+    plants a command and a Level 2 sentence inside a real `blogPosts.ts`
+    body string, and proves that a tool word and an attack verb in two
+    different sentences of one string are not Level 2.
 44. **`check:security-safety`** (SEC1b Part C, 2026-12-13) — scans ALL of
-    `public/content` and, since the SEC1b follow-up (2026-12-13), the lab
-    data files `lib/data/labs.ts` and `lib/data/labs/*.ts`. Lab files go
-    through `scanTsText`: Level 1 on every raw line and every string
-    literal, Level 2 on prose-like strings (titles, descriptions, hints,
-    explanations):
+    `public/content` and, since the SEC1b follow-ups (2026-12-13), every
+    TypeScript data file under `lib/data/**/*.ts` (82 files: labs, blog
+    posts, interview banks, practice sets, quizzes, EMR cases, roadmaps,
+    navigation and the rest). These go through `scanTsText`: Level 1 on
+    every raw line and every string literal, Level 2 per sentence of
+    prose-like strings:
     - **Level 1**, never allow-listed: attack/bypass signatures and
       offensive tool commands in fenced or inline code. The groups are AMSI
       tampering, Defender tampering, payload/handler, credential dumping,
