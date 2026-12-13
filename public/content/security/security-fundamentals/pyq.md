@@ -2,7 +2,7 @@
 
 **Framing note:** Same as other technologies in this course — CompTIA Security+ and ISC² CC are proctored, confidential exams with no public past-paper archive. What follows is built from the **current, live exam versions and domain structures**, verified against official sources rather than assumed from an older version.
 
-**Corrections worth noting up front:** this course's `certification.md` lists Security+ at $392 — the current verified voucher price is **$425 USD** through Pearson VUE (pricing does vary by region/academic discount). It also lists ISC² CC as "free (2024 promo)" — that promotion (rebranded "One Million Certified in Cybersecurity") actually ran through **May 20, 2026** and is now closed to new enrollments; CC is a standard paid exam again at **$199 + $50/year maintenance**. Both certs' current domain structures are used below: **Security+ SY0-701** (General Security Concepts 12%, Threats/Vulnerabilities/Mitigations 22%, Security Architecture 18%, Security Operations 28%, Security Program Management & Oversight 20%) and **ISC² CC** (Security Principles 26%, Business Continuity/DR/IR Concepts, Access Controls, Network Security, Security Operations).
+**Current exam facts (from the official provider pages):** Security+ is now **V8 (exam SY0-801)**, launched November 17, 2026; V7 (SY0-701) retires June 11, 2027 for the English exam. V8 domains: **General Security Concepts 16%, Threats, Vulnerabilities, and Attacks 24%, Security Architecture 19%, Security Operations 27%, Security Program Management and Oversight 14%**. For prices, and for ISC² CC's price, offers and exam outline, check the official site — they change often. The ISC² CC questions below use its five domains: Security Principles, Business Continuity/DR/Incident Response Concepts, Access Controls Concepts, Network Security, and Security Operations.
 
 ---
 
@@ -12,7 +12,7 @@
 
 ---
 
-### 2. (Security+ Domain 2: Threats, Vulnerabilities, and Mitigations) What distinguishes a "vulnerability" from a "threat" from "risk," using a concrete example?
+### 2. (Security+ Domain 2: Threats, Vulnerabilities, and Attacks) What distinguishes a "vulnerability" from a "threat" from "risk," using a concrete example?
 
 **Answer:** An unpatched server is a **vulnerability** (a weakness). An attacker actively scanning the internet for that specific unpatched service is a **threat** (a potential source of harm). **Risk** is the combination — the likelihood that threat actually exploits that vulnerability, multiplied by the impact if it does. This distinction matters practically: an organization can reduce risk either by fixing the vulnerability (patching) or by reducing exposure to the threat (network segmentation, taking the service offline), and Security+ scenario questions often test whether you pick the right lever for the situation described.
 
@@ -36,7 +36,7 @@
 
 ---
 
-### 6. (ISC² CC Domain: Security Principles, largest domain at 26%) What's the actual difference between authentication and authorization, and where does "accounting" fit alongside them?
+### 6. (ISC² CC Domain: Security Principles) What's the actual difference between authentication and authorization, and where does "accounting" fit alongside them?
 
 **Answer:** Authentication answers "who are you" (verifying identity — password, certificate, biometric); authorization answers "what are you allowed to do" (RBAC, ABAC, ACLs) — these are separate steps that happen in sequence, and a system can authenticate someone correctly while still denying them access to a specific resource they're not authorized for. **Accounting** (the third part of the "AAA" framework alongside Authentication and Authorization) is the ongoing record of what was actually done — audit logs, access trails — which matters specifically because it's what makes an incident investigable after the fact, independent of whether the original access was properly authorized.
 

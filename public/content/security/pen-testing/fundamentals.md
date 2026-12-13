@@ -58,6 +58,11 @@ Only test systems you own or have written permission to test.
 
 ## Phase 3: Exploitation (Authorized Only)
 
+In this phase the tester uses the vulnerabilities confirmed in Phase 2 to show their real impact — for example reading data an account should never see — strictly inside the written scope and rules of engagement. The goal is evidence for the report, not damage: the tester stops at proof, records every step with timestamps, and never touches systems outside the scope.
+
+This course teaches exploitation as concepts, detection and fixes, not commands: see **Ethical Hacking › Intermediate › Metasploit Framework** and **Penetration Testing › Advanced › Active Directory Attacks**. Practise on TryHackMe / Hack The Box rooms or your own lab VM.
+
+Only test systems you own or have written permission to test.
 
 ## Report Writing
 

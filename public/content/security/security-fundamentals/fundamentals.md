@@ -71,49 +71,55 @@ hash = ph.hash("user_password")
 ph.verify(hash, "user_password")  # raises VerifyMismatchError if wrong
 ```
 
-## OWASP Top 10 — Quick Reference
+## OWASP Top 10:2025 — Quick Reference
 
 ```
-A01 Broken Access Control
-  Attack: Accessing other users' data by changing an ID in the URL
-  Defense: Always check authorization server-side, never trust client input
-  
-A02 Cryptographic Failures
-  Attack: Sensitive data in plaintext, weak encryption (MD5, SHA1 for passwords)
-  Defense: TLS everywhere, AES-256, bcrypt/argon2 for passwords
-  
-A03 Injection (SQL, Command, LDAP)
-  Attack: ' OR 1=1 -- in login form, ; rm -rf / in OS commands
-  Defense: Parameterized queries, input validation, principle of least privilege
+A01 Broken Access Control (includes SSRF since 2025)
+  Risk: Reading other users' data by changing an ID in the URL; a server
+        fetching internal URLs (metadata API, internal APIs) on request
+  Defense: Check authorization server-side on every request; allow-list
+           outbound URLs and block private IP ranges
 
-A04 Insecure Design
-  Attack: Logic flaws, missing rate limiting, no fraud checks
-  Defense: Threat modeling, security requirements in design phase
-
-A05 Security Misconfiguration
-  Attack: Default credentials, debug mode on, unnecessary services running
+A02 Security Misconfiguration
+  Risk: Default credentials, debug mode on, unnecessary services running
   Defense: Hardening guides, CIS benchmarks, security baselines
 
-A06 Vulnerable Components
-  Attack: Known CVEs in libraries (Log4Shell, Struts, etc.)
-  Defense: SCA tools (Snyk, Dependabot), keep dependencies updated
+A03 Software Supply Chain Failures
+  Risk: Known CVEs in libraries (Log4Shell, Struts), tampered packages
+        or build tools
+  Defense: SCA tools (Snyk, Dependabot), pinned and verified dependencies,
+           a secured build pipeline
 
-A07 Auth/Session Failures
-  Attack: Brute force, weak passwords, session fixation, credential stuffing
+A04 Cryptographic Failures
+  Risk: Sensitive data in plaintext, weak hashing (MD5, SHA1 for passwords)
+  Defense: TLS everywhere, AES-256, bcrypt/argon2 for passwords
+
+A05 Injection (SQL, Command, LDAP)
+  Risk: User input pasted into a query or OS command changes what it does
+  Defense: Parameterized queries, input validation, principle of least privilege
+
+A06 Insecure Design
+  Risk: Logic flaws, missing rate limiting, no fraud checks
+  Defense: Threat modeling, security requirements in design phase
+
+A07 Authentication Failures
+  Risk: Weak passwords, session fixation, credential stuffing
   Defense: MFA, lockouts, strong session management, password policies
 
-A08 Integrity Failures
-  Attack: Tampered serialized objects, malicious CI/CD pipeline
+A08 Software or Data Integrity Failures
+  Risk: Tampered serialized objects, unsigned updates, malicious CI/CD steps
   Defense: Digital signatures, verify checksums, secure CI/CD
 
-A09 Logging Failures
-  Attack: Attacks go undetected, no forensic evidence
+A09 Security Logging and Alerting Failures
+  Risk: Attacks go undetected, no forensic evidence
   Defense: Centralized logging, alerting on anomalies, tamper-evident logs
 
-A10 SSRF (Server-Side Request Forgery)
-  Attack: Server makes requests to internal services (metadata API, internal APIs)
-  Defense: Allowlist external URLs, block private IP ranges, disable unnecessary URL schemes
+A10 Mishandling of Exceptional Conditions
+  Risk: Errors that fail open, leak details, or leave the app in a bad state
+  Defense: Fail closed, handle every error path, log without leaking secrets
 ```
+
+Source: OWASP Top 10:2025, top10.owasp.org/2025 — check the official site for the current edition.
 
 ## SQL Injection — Prevention
 

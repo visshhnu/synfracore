@@ -11,11 +11,17 @@
 //   4. Unknowns use the CHECK_OFFICIAL text. A field may not say "TBD",
 //      "approx", "~" or "expected": a fact is either on the official page
 //      or it is not stated.
+//   5. (SEC1b Part D) Lesson prices: every "$<amount>" in a security
+//      markdown page (public/content/security/**/*.md) that has one of a
+//      cert's names (certFacts "aliases") within 60 characters on the same
+//      line must appear in that cert's certFacts entry. Otherwise the page
+//      states a price the official source does not — write
+//      "Check the official site" or add the fact to certFacts first.
 // Run with: npm run check:cert-facts (also part of npm run check:facts)
 
 import { buildSync } from "esbuild";
 import { createRequire } from "node:module";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -100,6 +106,8 @@ for (const c of certFacts ?? []) {
   }
   for (const n of c.notes ?? []) if (VAGUE.test(n.replace(/estimated 3 years after launch|estimated 2026/gi, ""))) errors.push(`${id}: a note contains a guess word: "${n}"`);
 
+  if (!Array.isArray(c.aliases) || c.aliases.length === 0 || c.aliases.some((a) => typeof a !== "string" || !a.trim())) errors.push(`${id}: "aliases" must be a non-empty array of names`);
+  if (c.courseVersion !== undefined && (typeof c.courseVersion !== "string" || !c.courseVersion.trim())) errors.push(`${id}: "courseVersion" must be a non-empty string when present`);
   if (c.domains !== undefined) {
     if (!Array.isArray(c.domains) || c.domains.length === 0) errors.push(`${id}: "domains" must be a non-empty array when present`);
     else {
@@ -110,6 +118,32 @@ for (const c of certFacts ?? []) {
   }
 }
 
+// 5. $ amounts near a cert name in security markdown.
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const normAmount = (s) => s.replace(/,/g, "");
+const certMatchers = (certFacts ?? []).filter((c) => Array.isArray(c.aliases)).map((c) => ({
+  id: c.id,
+  re: new RegExp(c.aliases.map((a) => `(?<![A-Za-z0-9])${esc(a)}(?![A-Za-z0-9])`).join("|")),
+  amounts: new Set([...JSON.stringify(c).matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)].map((m) => normAmount(m[1]))),
+}));
+const SEC_DIR = join(ROOT, "public/content/security");
+const walkMd = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkMd(join(d, e.name)) : e.name.endsWith(".md") ? [join(d, e.name)] : []));
+let priceChecks = 0;
+for (const f of walkMd(SEC_DIR)) {
+  const rel = f.slice(ROOT.length + 1).replace(/\\/g, "/");
+  readFileSync(f, "utf8").split(/\r?\n/).forEach((line, i) => {
+    for (const m of line.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)) {
+      const win = line.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60);
+      for (const c of certMatchers) {
+        if (!c.re.test(win)) continue;
+        priceChecks++;
+        if (!c.amounts.has(normAmount(m[1]))) errors.push(`${rel}:${i + 1}: "$${m[1]}" is within 60 characters of ${c.id} but is not in its certFacts entry — use "Check the official site" or add the fact to certFacts`);
+      }
+    }
+  });
+}
+
+console.log(`check:cert-facts — ${priceChecks} lesson price mention(s) near a cert name checked against certFacts.`);
 console.log(`check:cert-facts — ${certFacts?.length ?? 0} certification entr${certFacts?.length === 1 ? "y" : "ies"} checked.`);
 if (warnings.length) {
   console.warn(`\ncheck:cert-facts — ${warnings.length} warning(s):`);

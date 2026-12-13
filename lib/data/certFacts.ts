@@ -22,6 +22,10 @@ export type CertFact = {
   examCode: string;
   /** Current version, plus the retiring one if both are live. */
   version: string;
+  /** Course/product version where the provider markets one separately from the exam (e.g. CEH v13). */
+  courseVersion?: string;
+  /** Names the cert goes by in lesson text; check:cert-facts uses them to find $ amounts near the cert. */
+  aliases: string[];
   format: string;
   duration: string;
   passingScore: string;
@@ -45,6 +49,7 @@ const COMPTIA_CE: CertSource = {
 export const certFacts: CertFact[] = [
   {
     id: "comptia-security-plus",
+    aliases: ["Security+", "SY0-701", "SY0-801"],
     name: "CompTIA Security+",
     provider: "CompTIA",
     examCode: "SY0-801 (V8). SY0-701 (V7) is still available until it retires.",
@@ -76,6 +81,7 @@ export const certFacts: CertFact[] = [
   },
   {
     id: "comptia-pentest-plus",
+    aliases: ["PenTest+", "PT0-003"],
     name: "CompTIA PenTest+",
     provider: "CompTIA",
     examCode: "PT0-003",
@@ -103,6 +109,7 @@ export const certFacts: CertFact[] = [
   },
   {
     id: "comptia-cysa-plus",
+    aliases: ["CySA+", "CS0-003", "CS0-004"],
     name: "CompTIA CySA+",
     provider: "CompTIA",
     examCode: "CS0-004 (V4). CS0-003 (V3) also still has a CompTIA page.",
@@ -129,10 +136,12 @@ export const certFacts: CertFact[] = [
   },
   {
     id: "ec-council-ceh",
+    aliases: ["CEH", "312-50"],
     name: "Certified Ethical Hacker (CEH)",
     provider: "EC-Council",
     examCode: "312-50",
-    version: "Current exam is based on CEH Exam Blueprint v5 (marketed as 'CEH AI'). A new exam on Blueprint v6 is released on 1st February 2027; the v5 exam can be taken until 1st November 2027 and retires on 2nd November 2027.",
+    courseVersion: "v13 (CEH AI)",
+    version: "Exam Blueprint v5. A new exam on Blueprint v6 is released on 1st February 2027; the v5 exam can be taken until 1st November 2027 and retires on 2nd November 2027.",
     format: "125 multiple-choice questions.",
     duration: "4 hours",
     passingScore: "Cut scores range from 60% to 85%, depending on which exam form is taken.",
@@ -155,6 +164,7 @@ export const certFacts: CertFact[] = [
   },
   {
     id: "offsec-oscp-plus",
+    aliases: ["OSCP", "OSCP+", "PEN-200"],
     name: "OffSec Certified Professional (OSCP / OSCP+)",
     provider: "OffSec",
     examCode: "PEN-200 (course) → OSCP+ exam",
@@ -175,6 +185,7 @@ export const certFacts: CertFact[] = [
   },
   {
     id: "ine-ejpt",
+    aliases: ["eJPT"],
     name: "eJPT (eLearnSecurity Junior Penetration Tester)",
     provider: "INE Security",
     examCode: CHECK_OFFICIAL,
@@ -197,6 +208,7 @@ export const certFacts: CertFact[] = [
   },
   {
     id: "tcm-pnpt",
+    aliases: ["PNPT"],
     name: "PNPT (Practical Network Penetration Tester)",
     provider: "TCM Security",
     examCode: CHECK_OFFICIAL,
@@ -213,6 +225,7 @@ export const certFacts: CertFact[] = [
   },
   {
     id: "htb-cpts",
+    aliases: ["CPTS"],
     name: "HTB Certified Penetration Testing Specialist (HTB CPTS)",
     provider: "Hack The Box",
     examCode: CHECK_OFFICIAL,

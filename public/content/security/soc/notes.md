@@ -170,27 +170,26 @@ SOAR:        Splunk SOAR, Palo Alto XSOAR, Microsoft Sentinel Playbooks
 Ticketing:   ServiceNow, Jira, TheHive (open source)
 ```
 
-## Certifications — CORRECTED (time-sensitive: exam version changed 3 weeks before this note was written)
+## Certifications — current facts (from the official provider pages)
 
 ```
-CompTIA CySA+ — this course's own certification.md still references
-CS0-003. AS OF JUNE 23, 2026, CompTIA retired CS0-003 and launched
-CS0-004 as the current live exam (confirmed on CompTIA's own site).
+CompTIA CySA+ — current exam is CS0-004 (V4), launched June 23, 2026.
+  CompTIA's page for CS0-003 (V3) gives its retirement as "usually three
+  years after launch (estimated 2026)", with no exact date.
 
-CURRENT (CS0-004): 85 questions max, 165 min, 750/900 passing (unchanged
-  format), 4 domains rebalanced from CS0-003:
-    Security Operations:            34% (was 33%)
-    Vulnerability Management:       26% (was 30%)
-    Incident Response & Management: 24% (was 20% — biggest single shift)
-    Reporting & Communication:      16% (was 17%)
-  New in CS0-004: explicit AI content (AI use in SOC ops, AI governance,
-  AI-specific risks) — CS0-003 had no direct AI coverage at all.
-  Voucher price: ~$425 (third-party sources show some variance $370-$439;
-  confirm current price directly at CompTIA's store before purchasing).
+CS0-004: maximum of 85 questions, 165 min, 750 on a 100–900 scale.
+  4 domains:
+    Security Operations:              34%
+    Vulnerability Management:         26%
+    Incident Response and Management: 24%
+    Reporting and Communication:      16%
+  CS0-004 adds explicit AI content (AI use in SOC operations, AI
+  governance, AI-specific risks).
+  Price: check the official site (CompTIA's store; it varies by country).
 
-Other SOC-relevant certs (pricing/format not re-verified this pass —
-  confirm before relying on if planning to sit these):
-  EC-Council CND, SC-200 (Microsoft Sentinel), BTL1 (24hr practical,
+Other SOC-relevant certs (check the official site for price and format
+  before you plan to sit them):
+  EC-Council CND, SC-200 (Microsoft Sentinel), BTL1 (practical exam,
   well-regarded for hands-on proof), IBM Cybersecurity Analyst, GIAC GCIH
 ```
 

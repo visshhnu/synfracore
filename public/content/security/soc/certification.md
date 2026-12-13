@@ -4,12 +4,14 @@
 
 | Cert | Provider | Level | Cost | Format |
 |------|----------|-------|------|--------|
-| **CompTIA CySA+ (CS0-003)** | CompTIA | Intermediate | $392 | MCQ + performance, 165 min |
-| **EC-Council CND** | EC-Council | Entry | $350 | MCQ |
-| **SC-200 Sentinel Analyst** | Microsoft | Intermediate | $165 | MCQ |
-| **BTL1 (Blue Team Labs Level 1)** | Security Blue Team | Intermediate | $520 | 24hr practical |
-| **IBM Cybersecurity Analyst** | IBM/Coursera | Entry | ~$300 | Project-based |
-| **GIAC GCIH** | SANS | Advanced | $979 | MCQ |
+| **CompTIA CySA+ (CS0-004, V4)** | CompTIA | Intermediate | Check the official site | Max 85 questions, 165 min |
+| **EC-Council CND** | EC-Council | Entry | Check the official site | MCQ |
+| **SC-200 Sentinel Analyst** | Microsoft | Intermediate | Check the official site | MCQ |
+| **BTL1 (Blue Team Labs Level 1)** | Security Blue Team | Intermediate | Check the official site | Practical |
+| **IBM Cybersecurity Analyst** | IBM/Coursera | Entry | Check the official site | Project-based |
+| **GIAC GCIH** | SANS | Advanced | Check the official site | MCQ |
+
+Prices and formats change often and vary by country, so check each provider's own page before you book.
 
 ---
 
@@ -82,31 +84,30 @@ curl -s "https://otx.alienvault.com/api/v1/indicators/IPv4/1.2.3.4/general"   -H
 
 ---
 
-## CompTIA CySA+ Domain Focus
+## CompTIA CySA+ (CS0-004) Domain Focus
 
 ```
-Threat Intelligence (10%):
+Security Operations (34%):
   IoC types: IP, domain, hash, URL, email, TTPs
   MITRE ATT&CK framework — map detections to techniques
   STIX/TAXII for threat intel sharing
+  Network segmentation, zero trust, defense in depth; cloud security controls
 
-Vulnerability Management (22%):
+Vulnerability Management (26%):
   CVE, CVSS scoring (0-10 scale)
   Vulnerability scanning: Nessus, OpenVAS, Qualys
   Prioritise: CVSS + asset criticality + exploitability
 
-Incident Response (29%):
+Incident Response and Management (24%):
   Phases, evidence collection, chain of custody
   Digital forensics: acquire (dd/FTK) → analyse → report
 
-Security Architecture (16%):
-  Network segmentation, zero trust, defense in depth
-  Cloud security controls
-
-Reporting and Communication (23%):
+Reporting and Communication (16%):
   Technical vs executive reports
   Metrics: MTTD (Mean Time to Detect), MTTR (Mean Time to Respond)
 ```
+
+Domain weights from comptia.org (CySA+ V4 page). CS0-004 (V4) launched June 23, 2026.
 
 ## Revision Notes
 ```
@@ -127,6 +128,6 @@ METRICS:
   MTTD: time from compromise to detection (goal: < 24hr)
   MTTR: time from detection to containment/resolution
 
-CySA+: 165 min, MCQ + performance, 750/900 passing
-BTL1: 24-hour practical exam — highly respected for hands-on proof
+CySA+ (CS0-004): max 85 questions, 165 min, 750 on a 100–900 scale
+BTL1: practical exam — highly respected for hands-on proof (check the official site for the current format)
 ```

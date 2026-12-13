@@ -39,11 +39,11 @@ Always:
 # Only test systems you own or have written permission to test.
 # Passive reconnaissance (no direct contact with target)
 
-# Google Dorks — advanced search operators
-site:target.com filetype:pdf             # PDF files on site
-site:target.com inurl:admin              # Admin pages
-site:target.com "index of /"            # Directory listings
-"@target.com" filetype:xlsx             # Excel files with email addresses
+# Search-engine operators — run them only against your own domain, to see what it exposes
+site:yoursite.example filetype:pdf        # your own domain only — PDF files on the site
+site:yoursite.example inurl:admin         # your own domain only — admin pages indexed by mistake
+site:yoursite.example "index of /"       # your own domain only — open directory listings
+"@yoursite.example" filetype:xlsx        # your own domain only — spreadsheets exposing staff emails
 
 # WHOIS
 whois lab.example  # your lab DNS only
@@ -62,17 +62,15 @@ Only test systems you own or have written permission to test.
 # Only test systems you own or have written permission to test.
 gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt -x php,html,txt  # your lab VM only
 
-# Common web vulnerabilities to test:
-# XSS: <script>alert('xss')</script> in input fields
-# SQLi: ' OR '1'='1 in login forms
-# IDOR: Change /api/users/123 to /api/users/124
-# Path traversal: ../../etc/passwd
-# SSRF: img src="http://169.254.169.254/latest/meta-data/"
+# Common web vulnerability classes — XSS, SQL injection, path traversal, SSRF:
+# see the concepts, detection and fixes below (no test inputs here).
 ```
 
 **Practise safely — concepts, detection and fixes (no commands):**
 
 - **SQL injection.** The attacker puts SQL syntax into an input that the application pastes into a database query, so the database runs the attacker's logic. Testing tools automate this. **Practise:** PortSwigger Web Security Academy SQL injection labs, or DVWA / OWASP Juice Shop on your own lab VM. **Detect:** spikes in database errors, and WAF logs showing injection patterns. **Fix:** parameterised queries, input validation, least-privilege database accounts, and a WAF.
+- **Cross-site scripting (XSS).** Untrusted input is shown in a page without encoding, so the browser runs it as script in the victim's session. **Practise:** PortSwigger Web Security Academy XSS labs, or OWASP Juice Shop on your own lab VM. **Detect:** WAF logs and Content-Security-Policy violation reports. **Fix:** context-aware output encoding, a strict Content-Security-Policy, and input validation.
+- **Web request tampering (path traversal, SSRF, command injection, parameter fuzzing).** The tester changes paths, parameters or URLs that the application trusts, to reach files, internal services or commands it should never expose. **Practise:** the matching PortSwigger Web Security Academy labs, or your own lab VM. **Detect:** web and WAF logs showing traversal sequences, internal addresses or unusual parameters, and outbound requests from the web server to internal or cloud-metadata addresses. **Fix:** strict allow-lists for paths and URLs, input validation, blocking the server's access to metadata and internal services, and least privilege for the web server account.
 - **Automated vulnerability and service scanners.** These tools send many requests to find known weaknesses or misconfigurations. **Practise:** against your own lab VM only. **Detect:** bursts of requests and errors, scanner signatures in web logs, and IDS alerts. **Fix:** patch known issues, remove default content and unused services, and rate-limit and monitor.
 
 Only test systems you own or have written permission to test.

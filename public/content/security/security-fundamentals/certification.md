@@ -4,11 +4,13 @@
 
 | Cert | Provider | Best For | Cost |
 |------|----------|----------|------|
-| **CompTIA Security+** | CompTIA | IT professionals entering security | $392 |
-| **CompTIA CySA+** | CompTIA | Security analysts (blue team) | $392 |
-| **Google Cybersecurity Certificate** | Google/Coursera | Career changers | $300 total |
-| **ISC² CC (Certified in Cybersecurity)** | ISC² | Absolute beginners | Free exam (2024 promo) |
-| **Microsoft SC-900** | Microsoft | Microsoft security basics | $165 |
+| **CompTIA Security+** | CompTIA | IT professionals entering security | Check the official site |
+| **CompTIA CySA+** | CompTIA | Security analysts (blue team) | Check the official site |
+| **Google Cybersecurity Certificate** | Google/Coursera | Career changers | Check the official site |
+| **ISC² CC (Certified in Cybersecurity)** | ISC² | Absolute beginners | Check the official site |
+| **Microsoft SC-900** | Microsoft | Microsoft security basics | Check the official site |
+
+Prices change often and vary by country, so this table links you to the provider instead of quoting a number.
 
 ---
 

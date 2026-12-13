@@ -4,12 +4,14 @@
 
 | Cert | SIEM Platform | Level | Cost |
 |------|---------------|-------|------|
-| **Splunk Core Certified User** | Splunk | Beginner | $130 |
-| **Splunk Core Certified Power User** | Splunk | Intermediate | $130 |
-| **Splunk Enterprise Certified Admin** | Splunk | Advanced | $130 |
-| **IBM QRadar SIEM Analyst** | IBM QRadar | Intermediate | Varies |
-| **Microsoft SC-200** | Microsoft Sentinel | Intermediate | $165 |
-| **Elastic Security Analyst** | Elastic SIEM | Intermediate | $400 |
+| **Splunk Core Certified User** | Splunk | Beginner | Check the official site |
+| **Splunk Core Certified Power User** | Splunk | Intermediate | Check the official site |
+| **Splunk Enterprise Certified Admin** | Splunk | Advanced | Check the official site |
+| **IBM QRadar SIEM Analyst** | IBM QRadar | Intermediate | Check the official site |
+| **Microsoft SC-200** | Microsoft Sentinel | Intermediate | Check the official site |
+| **Elastic Security Analyst** | Elastic SIEM | Intermediate | Check the official site |
+
+Prices change often and vary by country, so check each provider's own page before you book.
 
 ---
 

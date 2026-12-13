@@ -2,7 +2,7 @@
 
 **Framing note:** Like the certifications covered in other technologies in this course, SOC-relevant certifications (CySA+, GCIH, BTL1) are proctored and confidential — no public past-paper archive exists. What follows is built from the **current, live exam objectives** rather than an older or invented version.
 
-**Time-sensitive correction:** this course's own `certification.md` lists CompTIA CySA+ as CS0-003 with a 5-domain breakdown. As of **June 23, 2026**, CompTIA retired CS0-003 and launched **CS0-004** as the current live exam (confirmed directly on CompTIA's own certification page) — same format (85 questions max, 165 minutes, 750/900 passing), but rebalanced to 4 domains: **Security Operations (34%), Vulnerability Management (26%), Incident Response and Management (24%), Reporting and Communication (16%)**. CS0-004 also adds explicit AI-related content (AI use in security operations, AI governance, AI-specific risks) that CS0-003 didn't cover at all. The questions below are framed around the current CS0-004 domains.
+**Current exam:** CompTIA CySA+ is now **CS0-004 (V4)**, launched **June 23, 2026** (comptia.org). CompTIA's CS0-003 page gives that exam's retirement as "usually three years after launch (estimated 2026)". CS0-004: maximum of 85 questions, 165 minutes, 750 on a 100–900 scale, in 4 domains: **Security Operations (34%), Vulnerability Management (26%), Incident Response and Management (24%), Reporting and Communication (16%)**. CS0-004 also adds explicit AI-related content (AI use in security operations, AI governance, AI-specific risks). The questions below are framed around the current CS0-004 domains.
 
 ---
 

@@ -92,19 +92,18 @@ nslookup -type=TXT lab.example        # your lab DNS only — SPF, DKIM records
 dig lab.example ANY                    # your lab DNS only — All DNS records
 
 # Find subdomains
-# target.com → api.target.com, admin.target.com, vpn.target.com
+# yoursite.example → api.yoursite.example, admin.yoursite.example (your own domain only)
 
 # WHOIS
 whois lab.example                      # your lab DNS only — Registration info, nameservers
 
 # Certificate transparency (reveals subdomains)
-# https://crt.sh/?q=%.target.com
+# https://crt.sh/?q=%.yoursite.example   (your own domain only)
 
 # Google dorking
-# site:target.com filetype:pdf
-# site:target.com inurl:admin
-# site:target.com "index of"
-# "target.com" "password" site:pastebin.com
+# site:yoursite.example filetype:pdf   (your own domain only)
+# site:yoursite.example inurl:admin    (your own domain only)
+# site:yoursite.example "index of"     (your own domain only)
 ```
 
 **Practise safely — concepts, detection and fixes (no commands):**
@@ -157,10 +156,7 @@ Only test systems you own or have written permission to test.
 gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt  # your lab VM only
 ffuf -u http://10.10.10.5/FUZZ -w wordlist.txt  # your lab VM only
 
-# XSS payloads (manual testing)
-# <script>alert('XSS')</script>
-# <img src=x onerror=alert(1)>
-# javascript:alert(1)
+# Cross-site scripting: see the concept, detection and fixes below.
 
 # Burp Suite for intercepting and modifying requests
 # Community edition is free — use for manual web testing
@@ -169,6 +165,7 @@ ffuf -u http://10.10.10.5/FUZZ -w wordlist.txt  # your lab VM only
 **Practise safely — concepts, detection and fixes (no commands):**
 
 - **SQL injection.** The attacker puts SQL syntax into an input that the application pastes into a database query, so the database runs the attacker's logic. Testing tools automate this. **Practise:** PortSwigger Web Security Academy SQL injection labs, or DVWA / OWASP Juice Shop on your own lab VM. **Detect:** spikes in database errors, and WAF logs showing injection patterns. **Fix:** parameterised queries, input validation, least-privilege database accounts, and a WAF.
+- **Cross-site scripting (XSS).** Untrusted input is shown in a page without encoding, so the browser runs it as script in the victim's session. **Practise:** PortSwigger Web Security Academy XSS labs, or OWASP Juice Shop on your own lab VM. **Detect:** WAF logs and Content-Security-Policy violation reports. **Fix:** context-aware output encoding, a strict Content-Security-Policy, and input validation.
 - **Web request tampering (path traversal, SSRF, command injection, parameter fuzzing).** The tester changes paths, parameters or URLs that the application trusts, to reach files, internal services or commands it should never expose. **Practise:** the matching PortSwigger Web Security Academy labs, or your own lab VM. **Detect:** web and WAF logs showing traversal sequences, internal addresses or unusual parameters, and outbound requests from the web server to internal or cloud-metadata addresses. **Fix:** strict allow-lists for paths and URLs, input validation, blocking the server's access to metadata and internal services, and least privilege for the web server account.
 
 Only test systems you own or have written permission to test.

@@ -4,26 +4,28 @@
 
 | Cert | Provider | Level | Cost | Format |
 |------|----------|-------|------|--------|
-| **CompTIA Security+** | CompTIA | Entry | $392 | MCQ + performance, 90 min |
-| **CCNA Security / CyberOps** | Cisco | Intermediate | $330 | MCQ |
-| **CCNP Security** | Cisco | Advanced | $400 | Multiple exams |
-| **CEH** | EC-Council | Intermediate | $1,200 | MCQ, 4 hrs |
-| **CISSP** | ISC² | Advanced | $749 | 250 Q, 6 hrs |
-| **CompTIA Network+** | CompTIA | Entry | $358 | MCQ + performance |
+| **CompTIA Security+** | CompTIA | Entry | Check the official site | Max 90 questions (multiple-choice + performance-based), 90 min |
+| **CCNA Security / CyberOps** | Cisco | Intermediate | Check the official site | MCQ |
+| **CCNP Security** | Cisco | Advanced | Check the official site | Multiple exams |
+| **CEH** | EC-Council | Intermediate | Check the official site | 125 MCQ, 4 hrs |
+| **CISSP** | ISC² | Advanced | Check the official site | Check the official site |
+| **CompTIA Network+** | CompTIA | Entry | Check the official site | MCQ + performance |
+
+Prices and formats change often and vary by country, so check each provider's own page before you book.
 
 ---
 
-## CompTIA Security+ (SY0-701) — Exam Domains
+## CompTIA Security+ (SY0-801, V8) — Exam Domains
 
 | Domain | Weight |
 |--------|--------|
-| General Security Concepts | 12% |
-| Threats, Vulnerabilities & Mitigations | 22% |
-| Security Architecture | 18% |
-| Security Operations | 28% |
-| Security Program Management & Oversight | 20% |
+| General Security Concepts | 16% |
+| Threats, Vulnerabilities, and Attacks | 24% |
+| Security Architecture | 19% |
+| Security Operations | 27% |
+| Security Program Management and Oversight | 14% |
 
-**Format:** Max 90 questions, 90 minutes, 750/900 passing score.
+**Format:** Max 90 questions, 90 minutes, 750 on a scale of 100 to 900. V8 launched November 17, 2026; V7 (SY0-701) retires June 11, 2027 for the English exam. Source: comptia.org (Security+ V8 page).
 
 ---
 
@@ -122,7 +124,7 @@ Advanced → CISSP:
 
 ## Revision Notes
 ```
-Security+ SY0-701: entry level, broad coverage, good first cert
+Security+ SY0-801 (V8): entry level, broad coverage, good first cert
   Passing: 750/900 | 90 min | MCQ + performance
 
 ATTACK TYPES TO MEMORISE:

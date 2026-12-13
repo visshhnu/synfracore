@@ -182,26 +182,23 @@ Container escape: breaking out of a container's isolation to the host
   Containers) specifically for this threat model
 ```
 
-## Certifications — CORRECTED (same OSCP pricing update as this
-## course's Pen Testing technology; CEH pricing was already accurate)
+## Certifications — current facts (from the official provider pages)
 
 ```
-CEH v13 (current version, verified) — $1,199 Pearson VUE / ~$950
-  EC-Council remote proctoring, 125 MCQ, 4 hours, variable 60-85% cut
-  score depending on question pool difficulty. Requires 2 years
-  security experience OR official training to sit. This course's own
-  "~$1,200" figure was already accurate — no correction needed here.
-  CEH v13 specifically integrated AI-driven attack/defense content
-  across the curriculum (not a separate module — woven throughout).
+CEH v13 (CEH AI) — exam 312-50, exam blueprint v5. 125 MCQ, 4 hours,
+  cut score 60% to 85% depending on the exam form. A new exam on
+  blueprint v6 is released 1 February 2027; the v5 exam can be taken
+  until 1 November 2027. Price: check the official site.
+  (cert.eccouncil.org)
 
-OSCP — this course's own certification.md lists $1,499; CURRENT
-  VERIFIED price is $1,749 for the standard PEN-200 bundle (course +
-  90-day labs + 1 attempt). Also: OSCP+ was introduced Nov 2024 as a
-  3-year-renewable companion designation issued alongside the
-  traditional LIFETIME OSCP — both awarded together on a pass. Full
-  detail on this split is in this course's Pen Testing technology notes.
+OSCP / OSCP+ — a pass awards both. OSCP+ expires three years from
+  issuance and can be maintained; OSCP has no expiration date.
+  Course + cert bundle $1,749 (90 days of course and lab access);
+  exam only $1,699 (as shown on offsec.com on 12 Dec 2026). Full detail
+  is in this course's Pen Testing technology notes.
 
-CEH DOMAIN WEIGHTS (from this course's own certification.md — these
+CEH DOMAIN WEIGHTS (needs verification — recheck against current source;
+  from this course's own certification.md — these
   percentages are the actual differentiator vs. Pen Testing's OSCP-
   focused material):
   Web Server/App Hacking 12% (largest single domain) | Footprinting 9%

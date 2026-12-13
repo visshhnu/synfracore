@@ -4,17 +4,21 @@
 
 | Cert | Provider | Level | Cost | Format |
 |------|----------|-------|------|--------|
-| **CEH (Certified Ethical Hacker)** | EC-Council | Intermediate | ~$1,200 | 125 MCQ, 4 hrs |
-| **OSCP (Offensive Security Certified Professional)** | OffSec | Advanced | $1,499 | 24hr hands-on lab |
-| **PNPT (Practical Network Penetration Tester)** | TCM Security | Intermediate | $399 | 5-day practical |
-| **eJPT (eLearnSecurity Junior PT)** | INE | Beginner | $200 | Practical |
-| **CompTIA PenTest+** | CompTIA | Intermediate | $392 | MCQ + performance |
+| **CEH v13 (CEH AI)** — exam 312-50, exam blueprint v5 | EC-Council | Intermediate | Check the official site | 125 MCQ, 4 hrs |
+| **OSCP / OSCP+** | OffSec | Advanced | $1,749 course + cert bundle; $1,699 exam only | 23 h 45 min hands-on exam + 24 h for the report |
+| **PNPT (Practical Network Penetration Tester)** | TCM Security | Intermediate | $499 (includes one free retake) | 5-day practical + 2 days for the report |
+| **eJPT (eLearnSecurity Junior PT)** | INE Security | Beginner | Check the official site | Practical |
+| **CompTIA PenTest+** (PT0-003) | CompTIA | Intermediate | Check the official site | Max 90 questions, 165 min |
+
+Prices are as shown on each provider's official page on 12 December 2026; providers change prices and run offers often, so check before you buy. CEH: EC-Council releases a new exam on blueprint v6 on 1 February 2027 (cert.eccouncil.org).
 
 **Industry ranking:** OSCP > CEH for serious red team roles. OSCP is hands-on (real boxes); CEH is theory-heavy MCQ.
 
 ---
 
 ## CEH Exam Domains
+
+_(needs verification — recheck against current source: these weights are not yet confirmed on cert.eccouncil.org.)_
 
 | Domain | Weight |
 |--------|--------|
@@ -76,14 +80,17 @@ Only test systems you own or have written permission to test.
 ## OSCP Preparation Path
 
 ```
-OSCP is entirely hands-on — no MCQ. 24-hour exam on a lab network.
-Must own 3 machines (get flags) + submit report.
+OSCP is entirely hands-on — no MCQ. 23 h 45 min exam on a private lab
+network: 3 stand-alone machines (60 points) + 1 Active Directory set of
+3 machines (40 points). Then 24 hours to upload the report.
+Pass mark: 70 raw points for exams before 1 Dec 2026; from 1 Dec 2026,
+a scaled score of 400 on a 100–500 scale (OffSec scaled-scoring FAQ).
 
 Recommended path (4-6 months):
   Week 1-4:   TryHackMe — learning paths (Jr Penetration Tester)
   Week 5-8:   HackTheBox — easy/medium machines
   Week 9-12:  TCM Security courses (Practical Ethical Hacking)
-  Week 13-20: OffSec PEN-200 course + labs (included with OSCP)
+  Week 13-20: OffSec PEN-200 course + labs (in the course + cert bundle)
   Week 21-24: Proving Grounds Practice boxes
 
 Key skills:

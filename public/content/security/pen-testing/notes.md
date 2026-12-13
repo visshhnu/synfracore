@@ -68,10 +68,8 @@ nmap -A 10.10.10.5                 OS detection + traceroute + scripts  # your l
 ## OWASP Top 10 — CORRECTED: 2025 edition is current
 
 ```
-This course's own overview.md and interview.md present the 2021 list,
-with interview.md even explicitly (and now incorrectly) labeled "(2021)."
-OWASP released the Top 10:2025 (finalized January 2026) — first major
-revision since 2021:
+OWASP Top 10:2025 is the current edition (top10.owasp.org/2025); SSRF is
+no longer a separate item:
 
 A01:2025  Broken Access Control        (stable at #1, now ABSORBS SSRF —
                                          SSRF is not less relevant, just
@@ -83,7 +81,7 @@ A05:2025  Injection                    (was #3)
 A06:2025  Insecure Design              (was #4)
 A07:2025  Authentication Failures      (stable)
 A08:2025  Software/Data Integrity Failures  (stable)
-A09:2025  Security Logging & Alerting Failures (renamed from Monitoring)
+A09:2025  Security Logging and Alerting Failures (renamed from Monitoring)
 A10:2025  Mishandling of Exceptional Conditions (NEW — replaces the old
                                          standalone SSRF slot)
 ```

@@ -12,16 +12,13 @@
 
 # Common manual tests:
 
-# 2. Directory bruteforcing
+# 1. Directory bruteforcing
 gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt -x php,txt,html,bak  # your lab VM only
 
-# 4. Parameter fuzzing (find hidden params)
+# 2. Parameter fuzzing (find hidden params)
 ffuf -u "http://10.10.10.5/api/FUZZ" -w /usr/share/seclists/Discovery/Web-Content/api/api-endpoints.txt  # your lab VM only
 
-# 5. SSRF testing
-# Try: /api/fetch?url=http://169.254.169.254/latest/meta-data/
-# Try: /api/fetch?url=http://localhost/admin
-# Try: /api/fetch?url=file:///etc/passwd
+# 3. SSRF — see the web request tampering concept below.
 ```
 
 **Practise safely — concepts, detection and fixes (no commands):**

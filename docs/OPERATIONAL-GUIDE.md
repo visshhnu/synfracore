@@ -328,6 +328,14 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     `check:exam-dates`. Domain weights must sum to 100. An unknown fact
     must use the `CHECK_OFFICIAL` text ("check the official site"); guess
     words such as "~", "approx", "expected" and "TBD" fail.
+    **SEC1b Part D (2026-12-13):** every certFacts entry now has `aliases`
+    (the names the cert goes by in lessons) and may have `courseVersion`
+    (CEH: "v13 (CEH AI)"). `check:cert-facts` also scans
+    `public/content/security/**/*.md`: a `$` amount within 60 characters of
+    one of a cert's aliases, on the same line, must appear in that cert's
+    certFacts entry. Otherwise it fails. To quote a new price, add it to
+    certFacts with its official source first; otherwise write "Check the
+    official site".
 15. **`check:icd10-sitewide`** — scans every healthcare content file (now
     including `lib/data/quizzes.ts`, per Cleanup-1) for any ICD-10-CM-
     looking token and fails on anything that isn't a real FY2027 code or a

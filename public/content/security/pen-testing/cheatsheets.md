@@ -15,11 +15,6 @@ curl -I http://10.10.10.5            # your lab VM only — Headers fingerprinti
 gobuster dir -u http://10.10.10.5 -w /usr/share/wordlists/dirb/common.txt -x php,html,txt  # your lab VM only
 ffuf -u http://10.10.10.5/FUZZ -w wordlist.txt  # your lab VM only
 
-# ── XSS TEST PAYLOADS ─────────────────────────────────────
-<script>alert(1)</script>
-"><img src=x onerror=alert(1)>
-<svg onload=alert(1)>
-
 # ── METASPLOIT ────────────────────────────────────────────
 # Concept only — practise on TryHackMe / Hack The Box rooms or your own lab VM.
 # Exploit → payload → handler. A reverse shell makes the target connect OUT

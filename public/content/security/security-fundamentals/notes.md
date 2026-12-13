@@ -38,10 +38,9 @@ MFA factors: know (password) + have (OTP/hardware key) + are (biometric)
 ## OWASP Top 10 — CORRECTED: 2025 edition is current (2021 list is outdated)
 
 ```
-This course's own overview.md and fundamentals.md present the 2021 list as
-current. OWASP released the Top 10:2025 (finalized January 2026) — the
-first major revision since 2021. Two categories are entirely new, and
-SSRF is no longer standalone:
+OWASP Top 10:2025 is the current edition (top10.owasp.org/2025). OWASP
+describes "two new categories and one consolidation" compared with 2021,
+and SSRF is no longer a separate item:
 
 A01:2025  Broken Access Control        (was A01:2021 — stable at #1,
                                          now ABSORBS SSRF)
@@ -53,7 +52,7 @@ A05:2025  Injection                    (was A03:2021)
 A06:2025  Insecure Design              (was A04:2021)
 A07:2025  Authentication Failures      (was A07:2021 — stable)
 A08:2025  Software/Data Integrity Failures (was A08:2021 — stable)
-A09:2025  Security Logging & Alerting Failures (renamed from
+A09:2025  Security Logging and Alerting Failures (renamed from
                                          "...Monitoring Failures")
 A10:2025  Mishandling of Exceptional Conditions (NEW — replaces the
                                          old standalone SSRF slot)
@@ -189,32 +188,24 @@ RPO (Recovery Point Objective): max tolerable DATA LOSS, measured in time
   larger one
 ```
 
-## Certifications — CORRECTED (both entries in this course's own
-## certification.md were out of date)
+## Certifications — current facts (from the official provider pages)
 
 ```
-CompTIA Security+ — CURRENT VERSION IS SY0-701 (launched Nov 2023,
-  still the only active version as of mid-2026; SY0-801 in preview
-  ~Oct 2026, expect real transition window after that, not before).
-  90 questions max, 90 min, 750/900 passing.
-  Domains (this course's own material didn't list these explicitly —
-  adding for completeness): General Security Concepts 12%, Threats/
-  Vulnerabilities/Mitigations 22%, Security Architecture 18%, Security
-  Operations 28% (largest, most PBQ-heavy), Security Program Management
-  & Oversight 20%.
-  CORRECTED price: ~$425 (course listed $392 — verify current price at
-  CompTIA's site before purchasing; regional/academic pricing varies).
+CompTIA Security+ — current version is V8 (exam SY0-801), launched
+  November 17, 2026. V7 (SY0-701) retires June 11, 2027 for the English
+  exam and August 13, 2027 for translated exams.
+  Maximum of 90 questions, 90 minutes, 750 on a scale of 100 to 900.
+  V8 domains: General Security Concepts 16% | Threats, Vulnerabilities,
+  and Attacks 24% | Security Architecture 19% | Security Operations 27%
+  (largest) | Security Program Management and Oversight 14%.
+  Price: check the official site (CompTIA's store; it varies by country).
 
-ISC² CC (Certified in Cybersecurity) — CORRECTED: course listed this as
-  "free (2024 promo)." The free program (One Million Certified in
-  Cybersecurity) actually ran through May 20, 2026 for new enrollments
-  and is now CLOSED — CC is a standard paid exam again: $199 + $50/year
-  maintenance. Also worth flagging: ISC² has announced the CC exam
-  OUTLINE itself changes September 1, 2026 — check for further drift
-  if referencing this cert again after that date.
-  5 domains: Security Principles (26%, largest) | BC/DR/IR Concepts
-  (10%, smallest — don't skip it, questions can still come from it) |
-  Access Controls | Network Security | Security Operations.
+ISC² CC (Certified in Cybersecurity) — price, any free-exam offer and
+  the exam outline change over time: check the official site (isc2.org)
+  before you plan around them.
+  Domains: Security Principles | Business Continuity, Disaster Recovery
+  and Incident Response Concepts | Access Controls Concepts | Network
+  Security | Security Operations.
 ```
 
 ## Incident Response (PICERL) — see this course's SOC/incident-response

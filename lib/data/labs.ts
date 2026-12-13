@@ -4637,9 +4637,10 @@ pre-commit install`,
     interface: "terminal",
     steps: [
       { id: "eh1", title: "Setup and reconnaissance", type: "command",
-        description: "Use testphp.vulnweb.com — an authorized vulnerable practice site.",
-        code: `# AUTHORIZED TARGET: testphp.vulnweb.com (deliberately vulnerable for practice)
-TARGET="testphp.vulnweb.com"
+        description: "Run this only against your own lab VM (10.10.10.5, or lab.example in your lab DNS) — for example DVWA or OWASP Juice Shop running locally. Only test systems you own or have written permission to test.",
+        code: `# Only test systems you own or have written permission to test.
+# TARGET: your lab VM only (10.10.10.5 — e.g. DVWA or OWASP Juice Shop)
+TARGET="10.10.10.5"  # your lab VM only
 
 # Port scan
 nmap -sV -sC $TARGET

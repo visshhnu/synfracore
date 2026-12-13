@@ -73,17 +73,19 @@ Never rely on a single security control — the vault-with-many-layers idea from
 
 ## Common Attack Vectors
 
-**OWASP Top 10 (Web Applications):**
-1. Broken Access Control
-2. Cryptographic Failures
-3. Injection (SQL, Command, LDAP)
-4. Insecure Design
-5. Security Misconfiguration
-6. Vulnerable & Outdated Components
-7. Identification & Authentication Failures
-8. Software & Data Integrity Failures
-9. Security Logging & Monitoring Failures
-10. Server-Side Request Forgery (SSRF)
+**OWASP Top 10:2025 (Web Applications):**
+1. Broken Access Control (now includes SSRF — Server-Side Request Forgery)
+2. Security Misconfiguration
+3. Software Supply Chain Failures
+4. Cryptographic Failures
+5. Injection (SQL, Command, LDAP)
+6. Insecure Design
+7. Authentication Failures
+8. Software or Data Integrity Failures
+9. Security Logging and Alerting Failures
+10. Mishandling of Exceptional Conditions
+
+Source: OWASP Top 10:2025, top10.owasp.org/2025 — check the official site for the current edition.
 
 **Cloud Security Misconfigurations (most breaches):**
 - S3 buckets publicly accessible

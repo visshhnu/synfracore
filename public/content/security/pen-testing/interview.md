@@ -45,18 +45,20 @@ Only test systems you own or have written permission to test.
 
 ---
 
-**Q: OWASP Top 10 (2021) — must know.**
+**Q: OWASP Top 10:2025 — must know.**
 
-1. Broken Access Control (IDOR, privilege escalation)
-2. Cryptographic Failures (weak crypto, plaintext sensitive data)
-3. Injection (SQLi, command injection, XSS)
-4. Insecure Design (missing threat modelling)
-5. Security Misconfiguration (default creds, exposed admin)
-6. Vulnerable Components (known CVEs in dependencies)
-7. Auth Failures (weak passwords, no MFA)
-8. Software Integrity Failures (unsigned updates)
-9. Logging/Monitoring Failures (no audit logs)
-10. SSRF (server-side request forgery)
+1. Broken Access Control (IDOR, privilege escalation — and SSRF, which is no longer a separate item)
+2. Security Misconfiguration (default creds, exposed admin)
+3. Software Supply Chain Failures (known CVEs in dependencies, tampered packages)
+4. Cryptographic Failures (weak crypto, plaintext sensitive data)
+5. Injection (SQLi, command injection, XSS)
+6. Insecure Design (missing threat modelling)
+7. Authentication Failures (weak passwords, no MFA)
+8. Software or Data Integrity Failures (unsigned updates)
+9. Security Logging and Alerting Failures (no audit logs, no alerts)
+10. Mishandling of Exceptional Conditions (errors that fail open or leak details)
+
+The 2021 edition (previous) had SSRF as its own item at #10. Source: OWASP Top 10:2025, top10.owasp.org/2025 — check the official site for the current edition.
 
 ---
 
