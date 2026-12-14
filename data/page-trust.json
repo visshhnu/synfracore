@@ -1032,5 +1032,125 @@
     "preparedBy": null,
     "reviewer": null,
     "note": "Sample report is for a fictional company on reserved names and lab addresses. Its CVSS-B scores (9.3, 8.5, 6.3, 5.3) were computed by running FIRST's open-source v4.0 calculator code at commit c5b0d40. CWE-1392, CWE-266 and CWE-497 titles checked on cwe.mitre.org; all three are marked Allowed for vulnerability mapping (CWE-200 and CWE-269, which MITRE marks Discouraged, were replaced). NIST SP 800-115 title and date checked on CSRC."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/cloud-testing-concepts": {
+    "sources": [
+      {
+        "name": "AWS — Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "name": "AWS — Penetration Testing policy",
+        "url": "https://aws.amazon.com/security/penetration-testing/"
+      },
+      {
+        "name": "AWS — CloudTrail User Guide",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      },
+      {
+        "name": "Microsoft Learn — Shared responsibility in the cloud",
+        "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
+      },
+      {
+        "name": "Microsoft Learn — Penetration testing (Azure)",
+        "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/pen-testing"
+      },
+      {
+        "name": "Microsoft — Security Testing Rules of Engagement",
+        "url": "https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement"
+      },
+      {
+        "name": "Microsoft Learn — Azure Monitor activity log",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log"
+      },
+      {
+        "name": "Google Cloud — Shared responsibilities and shared fate",
+        "url": "https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate"
+      },
+      {
+        "name": "Google Cloud — Cloud Security FAQ",
+        "url": "https://support.google.com/cloud/answer/6262505"
+      },
+      {
+        "name": "Google Cloud — Cloud Audit Logs overview",
+        "url": "https://docs.cloud.google.com/logging/docs/audit"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Every provider statement is quoted from that provider's own page, read on 14 December 2026: shared responsibility wording, testing rules (AWS permitted services and prohibited activities, Azure no pre-approval plus the Rules of Engagement, Google Cloud no contact needed but AUP/ToS apply) and log defaults (CloudTrail Event history 90 days, Azure activity log 90 days, Google Admin Activity logs always written). The Google Cloud FAQ is older guidance (it still names Stackdriver) — re-check it. Free-tier terms are deliberately not stated."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/blue-team-view": {
+    "sources": [
+      {
+        "name": "MITRE ATT&CK (content v20.1)",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "name": "MITRE ATT&CK — T1110.003 Password Spraying",
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      },
+      {
+        "name": "MITRE ATT&CK — T1098.007 Additional Local or Domain Groups",
+        "url": "https://attack.mitre.org/techniques/T1098/007/"
+      },
+      {
+        "name": "Microsoft Learn — Audit Security Group Management",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-security-group-management"
+      },
+      {
+        "name": "Microsoft Learn — Event 4625",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "ATT&CK names checked on each technique page on 14 December 2026 (content v20.1): T1593, T1595, T1046, T1190, T1110, T1110.003, T1078, T1078.004, T1548.003, T1068, T1136, T1098.007, T1558.003, T1530; none deprecated or revoked. Windows event IDs are only those verified in Modules 10–12 (4624, 4625, 4740, 4768, 4769, 4771, 4672, 4720, 4728, 4732, 4756). The rule card is product-neutral; its thresholds are illustrative starting points."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/capstone-lab-assessment": {
+    "sources": [
+      {
+        "name": "NIST SP 800-115 (September 2008)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      },
+      {
+        "name": "FIRST — CVSS v4.0",
+        "url": "https://www.first.org/cvss/v4-0/"
+      },
+      {
+        "name": "CISA — Known Exploited Vulnerabilities Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "name": "OWASP Top 10:2025",
+        "url": "https://top10.owasp.org/2025/"
+      },
+      {
+        "name": "MITRE ATT&CK — T1046 Network Service Discovery",
+        "url": "https://attack.mitre.org/techniques/T1046/"
+      },
+      {
+        "name": "Nmap reference guide",
+        "url": "https://nmap.org/book/man.html"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "Lab-only: every scan targets 10.10.10.0/24 or 10.10.10.5 (lab.example) from Module 5. No walkthroughs, hints or answers for any training-platform machine or room."
+  },
+  "/roadmaps/cybersecurity-ethical-hacking/security-careers": {
+    "sources": [
+      {
+        "name": "Ethical Hacking — Certification (cites each provider's official site)",
+        "url": "https://synfracore.com/academies/security/ethical-hacking/certification"
+      }
+    ],
+    "lastChecked": "2026-12-14",
+    "preparedBy": null,
+    "reviewer": null,
+    "note": "No salary figures: none could be checked against a current, dated official source on 14 December 2026, so the page says salaries vary and points to current job listings. No certification prices or formats are stated here; they live on the certification page, backed by lib/data/certFacts.ts."
   }
 }

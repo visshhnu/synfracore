@@ -24,6 +24,7 @@ import { paidAdsAnalyticsPractice } from "./sets/paid-ads-analytics-practice";
 import { contentEmailPractice } from "./sets/content-email-practice";
 import { cybersecurityLevel1Practice } from "./sets/cybersecurity-level-1";
 import { cybersecurityLevel2Practice } from "./sets/cybersecurity-level-2";
+import { cybersecurityLevel3Practice } from "./sets/cybersecurity-level-3";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -47,6 +48,7 @@ export const practiceSets: PracticeSet[] = [
   contentEmailPractice,
   cybersecurityLevel1Practice,
   cybersecurityLevel2Practice,
+  cybersecurityLevel3Practice,
 ];
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {

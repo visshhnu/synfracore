@@ -749,7 +749,7 @@ covered by the architecture overview above.
     `components/tracks/TrackLesson.tsx`, the same renderer as the academy
     pages) and the module's 10 practice questions. Those questions are the
     level's practice set (`cybersecurity-level-1`, 50 questions;
-    `cybersecurity-level-2`, 80 questions) filtered by `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
+    `cybersecurity-level-2`, 80 questions; `cybersecurity-level-3`, 40 questions) filtered by `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
     in `lib/content/index.ts`.
   - **Roadmap steps:** each step has an optional `href` to its module page.
     `techLink` stays required and names the topic page the module builds
@@ -783,6 +783,27 @@ covered by the architecture overview above.
     for a fictional company; its scores also came from that calculator code.
     All of these are in `data/page-trust.json`. Re-check them when FIRST,
     CISA, OWASP, NIST or Microsoft publish a new version.
+  - **Level 3 sources (2026-12-14):**
+    - Module 14 quotes each cloud provider's own pages: the AWS, Azure and
+      Google Cloud shared-responsibility pages; the AWS penetration-testing
+      policy; Azure's pen-testing page and Microsoft's Rules of Engagement;
+      the Google Cloud Security FAQ; and the CloudTrail, Azure activity log
+      and Cloud Audit Logs docs.
+    - The Google FAQ is older guidance (it still names Stackdriver), so
+      re-check it first.
+    - Free-tier terms are deliberately not stated.
+    - Module 15 uses MITRE ATT&CK content v20.1: 14 technique pages were
+      checked, and none is deprecated. It uses only the Windows event IDs
+      already verified in Levels 1–2.
+    - Module 16 uses NIST SP 800-115, CVSS v4.0, KEV, NVD and the OWASP Top
+      10:2025. It is lab-only (10.10.10.0/24) and gives no platform
+      walkthroughs.
+    - Module 17 gives **no salary figures**, because none could be checked
+      against a current, dated source; it says "salaries vary; check
+      current job listings". Certification facts stay on the certification
+      page, backed by `certFacts.ts`.
+    - Re-check Module 14 before each engagement: provider testing rules
+      and permitted-service lists change.
   - **To add a module:**
     1. Write the lesson (goal, lesson, lab, detect and fix, checklist, scope
        line).
@@ -791,8 +812,8 @@ covered by the architecture overview above.
        file to `SCOPE_REQUIRED_EXTRA` and `content-expansion.json`.
     3. Add 10 questions with the module's `practiceDomain` to the level's
        practice set.
-  - **Not done yet:** Level 3, module completion ticks (G0), the mock
-    exam and the certificate are later SEC1 stages.
+  - **Not done yet:** module completion ticks (G0), the mock exam and the
+    certificate are later SEC1 stages.
   - **Open backlog (logged 2026-12-14):**
     1. `public/content/security/pen-testing/notes.md` — the older cheat-sheet
        code blocks (Active Directory and privilege-escalation quick checks)

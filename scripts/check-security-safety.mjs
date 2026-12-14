@@ -50,6 +50,10 @@ export const SCOPE_REQUIRED_EXTRA = [
   "public/content/security/ethical-hacking/track/11-privilege-escalation-concepts.md",
   "public/content/security/ethical-hacking/track/12-active-directory-basics.md",
   "public/content/security/ethical-hacking/track/13-reporting.md",
+  "public/content/security/ethical-hacking/track/14-cloud-testing-concepts.md",
+  "public/content/security/ethical-hacking/track/15-blue-team-view.md",
+  "public/content/security/ethical-hacking/track/16-capstone-lab-assessment.md",
+  "public/content/security/ethical-hacking/track/17-security-careers.md",
 ];
 
 function loadSecurityOverviewPaths() {

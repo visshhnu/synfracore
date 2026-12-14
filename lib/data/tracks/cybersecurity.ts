@@ -6,9 +6,8 @@
 // module's 10 practice questions are the questions in the level's practice
 // set whose `domain` equals the module's `practiceDomain`.
 //
-// Level 1 (modules 1–5) and Level 2 (modules 6–13) are written. Level 3 is
-// added here once approved (see the Part G module map in
-// docs/OPERATIONAL-GUIDE.md, "Cybersecurity track").
+// Level 1 (modules 1–5), Level 2 (modules 6–13) and Level 3 (modules
+// 14–17) are written (see docs/OPERATIONAL-GUIDE.md, "Cybersecurity track").
 
 export type TrackModule = {
   num: number;
@@ -37,7 +36,7 @@ const BASE = "security/ethical-hacking/track";
 export const cybersecurityTrack: Track = {
   slug: "cybersecurity-ethical-hacking",
   title: "Cybersecurity & Ethical Hacking",
-  practiceSetByLevel: { 1: "cybersecurity-level-1", 2: "cybersecurity-level-2" },
+  practiceSetByLevel: { 1: "cybersecurity-level-1", 2: "cybersecurity-level-2", 3: "cybersecurity-level-3" },
   modules: [
     {
       num: 1,
@@ -181,6 +180,50 @@ export const cybersecurityTrack: Track = {
       contentPath: `${BASE}/13-reporting`,
       home: { name: "Penetration Testing — Notes", academy: "security", slug: "pen-testing", section: "notes" },
       practiceDomain: "Module 13 — Reporting",
+    },
+    {
+      num: 14,
+      slug: "cloud-testing-concepts",
+      title: "Cloud Security Testing Concepts",
+      seoTitle: "Cloud Security Testing — Module 14",
+      description: "The shared responsibility model, what AWS, Azure and Google Cloud allow you to test, IAM mistakes as concepts, and cloud audit logs — with a review of your own account.",
+      level: 3,
+      contentPath: `${BASE}/14-cloud-testing-concepts`,
+      home: { name: "Cloud Security — Fundamentals", academy: "security", slug: "cloud-security", section: "fundamentals" },
+      practiceDomain: "Module 14 — Cloud security testing concepts",
+    },
+    {
+      num: 15,
+      slug: "blue-team-view",
+      title: "The Blue-Team View: Detection, SIEM and MITRE ATT&CK",
+      seoTitle: "Blue Team, SIEM & ATT&CK — Module 15",
+      description: "What a SOC and a SIEM do, how alerts are triaged, how Modules 6–13's detections map to logs, Windows event IDs and MITRE ATT&CK, and a detection rule you test yourself.",
+      level: 3,
+      contentPath: `${BASE}/15-blue-team-view`,
+      home: { name: "SOC — Fundamentals", academy: "security", slug: "soc", section: "fundamentals" },
+      practiceDomain: "Module 15 — The blue-team view",
+    },
+    {
+      num: 16,
+      slug: "capstone-lab-assessment",
+      title: "Capstone: A Full Assessment of Your Own Lab",
+      seoTitle: "Capstone Lab Assessment — Module 16",
+      description: "Plan, run and report a complete security assessment of your own lab — scope, scanning, CVSS, web and configuration review, detection check, report and retest.",
+      level: 3,
+      contentPath: `${BASE}/16-capstone-lab-assessment`,
+      home: { name: "Penetration Testing — Real-World Scenarios", academy: "security", slug: "pen-testing", section: "real-world-scenarios" },
+      practiceDomain: "Module 16 — Capstone assessment",
+    },
+    {
+      num: 17,
+      slug: "security-careers",
+      title: "Security Careers: Roles, Skills and Your First Job",
+      seoTitle: "Security Careers — Module 17",
+      description: "SOC analyst, VAPT analyst, penetration tester and cloud security engineer roles; choosing certifications; building a portfolio from your own lab; and interview practice.",
+      level: 3,
+      contentPath: `${BASE}/17-security-careers`,
+      home: { name: "Ethical Hacking — Certification", academy: "security", slug: "ethical-hacking", section: "certification" },
+      practiceDomain: "Module 17 — Security careers",
     },
   ],
 };
