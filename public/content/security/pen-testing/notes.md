@@ -86,28 +86,16 @@ A10:2025  Mishandling of Exceptional Conditions (NEW — replaces the old
                                          standalone SSRF slot)
 ```
 
-## Web Application Testing — Quick Patterns
+## Web Application Testing — Concept → Practise → Detect → Fix
 
-```
-SQL injection test progression:
-  ' OR '1'='1                    basic auth bypass test
-  ' AND 1=1--  vs  ' AND 1=2--    boolean-based blind (compare responses)
-  ' AND SLEEP(5)--                time-based blind (delay confirms SQLi)
-  UNION SELECT username,password FROM users--   direct extraction, if
-                                                  error-based/visible
+| Concept | Practise (legally) | Detect | Fix |
+|---|---|---|---|
+| **Injection (SQL and similar).** User input is treated as part of a database query or command, so the input can change what the query does | PortSwigger Web Security Academy's free SQL injection labs (portswigger.net/web-security), or OWASP Juice Shop in your own lab | Database errors in responses or logs; unusual characters and keywords in parameters in web server or WAF logs; sudden spikes in 500 errors | Parameterised queries (prepared statements) everywhere; least-privilege database accounts; input validation as a second layer |
+| **Cross-site scripting (XSS).** A page includes user input without encoding it, so the browser runs it as script — the real risk is session theft or actions taken as the victim, not a pop-up | PortSwigger Web Security Academy's XSS labs, or Juice Shop in your own lab | Script-like content in stored fields or URL parameters; Content Security Policy violation reports | Context-aware output encoding (use the framework's default escaping); a strict Content Security Policy; HttpOnly session cookies |
+| **Broken access control / IDOR.** The server trusts an ID in the request without checking that the user may see that record | PortSwigger's access-control labs | One account requesting many sequential record IDs; 403 spikes; access to records outside a user's normal set | An authorisation check on every request, on the server; deny by default; random IDs only as extra defence, never as the control |
+| **Server-side request forgery (SSRF).** The server fetches a URL the user supplies, so it can be pointed at internal services or cloud metadata. In OWASP Top 10:2025 it falls under A01 Broken Access Control | PortSwigger's SSRF labs | Outbound requests from app servers to internal addresses or the cloud metadata service | Allow-list outbound destinations; block internal ranges at the network layer; on AWS, require IMDSv2 for instance metadata |
 
-XSS test payloads: <script>alert(1)</script> | <img src=x onerror=alert(1)>
-  Real impact: session cookie theft, redirect, keylogging — NOT just
-  a popup box; the alert is a confirmation signal, not the actual risk
-
-IDOR: /api/orders/1234 → /api/orders/5678 (someone else's data)
-  Fix: authz check on EVERY request, GUIDs instead of sequential IDs
-
-SSRF: server fetches a URL you control → point it at cloud metadata
-  endpoint (169.254.169.254 on AWS) or internal services (Redis, etc.)
-  Fix: allowlist destinations (blocklists get bypassed via DNS rebinding);
-  IMDSv2 on AWS specifically hardens against basic GET-only SSRF
-```
+Study list (names only): PortSwigger Web Security Academy, Burp Suite Community Edition, OWASP ZAP, OWASP Juice Shop, the OWASP Cheat Sheet Series. Track Module 9 covers the OWASP Top 10:2025 with detection and fixes.
 
 ## Active Directory — Concept → Practise → Detect → Fix
 

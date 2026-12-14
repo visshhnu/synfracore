@@ -8960,5 +8960,59 @@
     "date": "2026-12-14",
     "source": "SEC1 backlog item 2 (logged 2026-12-14, tech lead task queue): replace the unedited generic projects template with five lab-only portfolio projects",
     "note": "Placeholder repository name from the unedited template (Project 3). Template replaced in full."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "a3b15f197a4517d4afc6ebddc55801665fbf420d264ae9d490241eab699f9533",
+    "context": "## Web Application Testing — Quick Patterns",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog (tech lead review 2026-12-14): rewrite the 'Web Application Testing — Quick Patterns' block into concept → practise (PortSwigger labs) → detect → fix, with no injection/XSS test strings",
+    "note": "Removed the old 'Web Application Testing — Quick Patterns' code block (injection and XSS test strings). Replaced with a concept/practise/detect/fix table pointing to PortSwigger Web Security Academy labs. Matched by SHA-256 so the removed text is not stored again."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "67c1a3695e65b2b9fba51d833f1f74ca98eeb0b5bb19ab6aed9b4ca77a4ec1cf",
+    "context": "## Web Application Testing — Quick Patterns",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog (tech lead review 2026-12-14): rewrite the 'Web Application Testing — Quick Patterns' block into concept → practise (PortSwigger labs) → detect → fix, with no injection/XSS test strings",
+    "note": "A function-call-shaped fragment from inside the removed web block's test strings. Goes with the removal above."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "4b77927e9223c71f68576533d6cacd505e24ef712af6e0ab9c0fa15bf9013444",
+    "context": "## Web Application Testing — Quick Patterns",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog (tech lead review 2026-12-14): rewrite the 'Web Application Testing — Quick Patterns' block into concept → practise (PortSwigger labs) → detect → fix, with no injection/XSS test strings",
+    "note": "A SQL-statement-shaped line from inside the removed web block. Goes with the removal above."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "context": "## Web Application Testing — Quick Patterns",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog (tech lead review 2026-12-14): rewrite the 'Web Application Testing — Quick Patterns' block into concept → practise (PortSwigger labs) → detect → fix, with no injection/XSS test strings",
+    "note": "A bare number (an example record ID) from inside the removed web block. Goes with the removal above."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "f8638b979b2f4f793ddb6dbd197e0ee25a7a6ea32b0ae22f5e3c5d119d839e75",
+    "context": "## Web Application Testing — Quick Patterns",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog (tech lead review 2026-12-14): rewrite the 'Web Application Testing — Quick Patterns' block into concept → practise (PortSwigger labs) → detect → fix, with no injection/XSS test strings",
+    "note": "A bare number (an example record ID) from inside the removed web block. Goes with the removal above."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "9bfcccaac8a3b91b1cc04df8b35699821251b7a3ec3d571f07be01aac3ec0959",
+    "context": "## Web Application Testing — Quick Patterns",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog (tech lead review 2026-12-14): rewrite the 'Web Application Testing — Quick Patterns' block into concept → practise (PortSwigger labs) → detect → fix, with no injection/XSS test strings",
+    "note": "A number fragment of an address from inside the removed web block. Goes with the removal above."
   }
 ]

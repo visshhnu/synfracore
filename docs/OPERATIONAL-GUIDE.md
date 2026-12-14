@@ -824,10 +824,11 @@ covered by the architecture overview above.
        - Removed text is logged in `data/fact-corrections.json` as
          hash-only `safety-removal` entries.
        - Both files are on the content-expansion list.
-    3. **Open:** `pen-testing/notes.md`'s "Web Application Testing — Quick
-       Patterns" block still lists injection and XSS test strings. It was
-       outside this batch's scope. Rewrite it in the same style (concept,
-       where to practise, detect, fix) in a later batch.
+    3. **Done (same branch, after review):** `pen-testing/notes.md`'s
+       "Web Application Testing" block is now a concept → practise
+       (PortSwigger Web Security Academy labs) → detect → fix table, with
+       no injection or XSS test strings. Its removed text is logged as
+       hash-only `safety-removal` entries.
 - **Career Tracks** — a roadmap's `nextSteps` block
   (`lib/data/roadmapDetails.ts`) is the live career-guidance content;
   `/careers/[role]` (`app/careers/[role]/page.tsx`) is now a permanent
