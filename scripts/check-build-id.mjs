@@ -13,13 +13,18 @@
 //      to old browser tabs without the full reload Next does on a new ID.
 //      The ledger lives outside the build folder ($HOME), so rsync --delete
 //      never wipes it.
+//   5. (2026-12-14, route-cache stability) BUILD_ID_REUSE=<id> was set and
+//      that ID is not in the ledger with a content fingerprint, or its
+//      client output (JS/CSS bytes, server actions) is not byte-identical to
+//      this build's. After a normal build it prints a note when an earlier
+//      ID could be reused. See scripts/lib/build-fingerprint.mjs.
 // Run with: node scripts/check-build-id.mjs (wired into pages:build)
 
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { BUILD_ID_RE, computeBuildId } from "./lib/build-id.mjs";
+import { clientFingerprint, findReusableId, ledgerErrors } from "./lib/build-fingerprint.mjs";
 
 const ROOT = process.cwd();
 const errors = [];
@@ -34,10 +39,12 @@ if (!built) errors.push(".next/BUILD_ID is missing or empty — run the build fi
 else if (!BUILD_ID_RE.test(built)) errors.push(`.next/BUILD_ID "${built}" is not a deterministic ID — next.config.ts generateBuildId was not used`);
 if (errors.length) fail();
 
+const reuse = process.env.BUILD_ID_REUSE?.trim() || "";
 const a = computeBuildId(ROOT);
 const b = computeBuildId(ROOT);
 if (a !== b) errors.push(`the build ID is not deterministic: two computations gave ${a} and ${b}`);
-if (a !== built) errors.push(`the build used ${built} but the inputs now hash to ${a} — a source file changed during the build; rebuild`);
+if (reuse && reuse !== built) errors.push(`BUILD_ID_REUSE is ${reuse} but the build used ${built}`);
+if (!reuse && a !== built) errors.push(`the build used ${built} but the inputs now hash to ${a} — a source file changed during the build; rebuild`);
 
 // OpenNext writes the route cache to .open-next/cache/<id>; `populateCache
 // local` (deploy step) copies it to .open-next/assets/cdn-cgi/_next_cache.
@@ -50,16 +57,10 @@ for (const d of cacheRoots) {
 if (!cacheRoots.length) errors.push(".open-next/cache is missing — run the OpenNext build first");
 if (errors.length) fail();
 
-// Client fingerprint: every client asset name under .next/static (names are
-// content hashes) plus the server-action manifest.
-const walk = (d, rel = "") =>
-  readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name), `${rel}${e.name}/`) : [`${rel}${e.name}`]));
-const staticDir = join(ROOT, ".next/static");
-const names = existsSync(staticDir) ? walk(staticDir).filter((n) => !n.startsWith(`${built}/`)).sort() : [];
-const fp = createHash("sha256").update(names.join("\n"));
-const sam = join(ROOT, ".next/server/server-reference-manifest.json");
-if (existsSync(sam)) fp.update(readFileSync(sam));
-const fingerprint = fp.digest("hex").slice(0, 32);
+// Client fingerprint: every client asset under .next/static (names are
+// content hashes; the content fingerprint also hashes the bytes) plus the
+// server-action manifest.
+const fp = clientFingerprint(ROOT, built);
 
 const ledgerPath = process.env.BUILD_ID_LEDGER ?? join(homedir(), ".synfracore-build-ids.json");
 let ledger = {};
@@ -69,13 +70,21 @@ try {
   ledger = {};
 }
 const seen = ledger[built];
-if (seen && seen.fingerprint !== fingerprint) {
-  errors.push(
-    `build ID ${built} was built before (${seen.at}) with different client chunks or server actions — an input the hash does not cover changed. ` +
-      "Set BUILD_ID_SALT to any new value and rebuild, then add the missed input to scripts/lib/build-id.mjs."
-  );
-  fail();
-}
-ledger[built] = { fingerprint, at: seen?.at ?? new Date().toISOString(), clientFiles: names.length };
+errors.push(...ledgerErrors(ledger, built, fp, Boolean(reuse)));
+if (errors.length) fail();
+const now = new Date().toISOString();
+ledger[built] = { ...seen, fingerprint: fp.fingerprint, contentFingerprint: fp.contentFingerprint, at: seen?.at ?? now, lastBuilt: now, clientFiles: fp.files };
 writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
-console.log(`check:build-id — ${built}: deterministic (recomputed twice), matches .next/BUILD_ID${existsSync(cacheRoot) ? " and the route cache" : ""}; client fingerprint ${fingerprint} (${names.length} files) ${seen ? "matches the earlier build with this ID" : "recorded"}. Pass.`);
+const how = reuse
+  ? `reused (the inputs hash to ${a}; client output is byte-identical to the earlier build with this ID)`
+  : "deterministic (recomputed twice), matches .next/BUILD_ID";
+console.log(
+  `check:build-id — ${built}: ${how}${cacheRoot ? " and the route cache" : ""}; client fingerprint ${fp.fingerprint}/${fp.contentFingerprint} (${fp.files} files) ${seen ? "matches the earlier build with this ID" : "recorded"}. Pass.`
+);
+if (!reuse) {
+  const other = findReusableId(ledger, fp, built);
+  if (other)
+    console.log(
+      `check:build-id — note: the client output is byte-identical to earlier build ${other}. To keep unchanged pages byte-identical (smaller upload), rebuild with: BUILD_ID_REUSE=${other} npm run pages:build`
+    );
+}

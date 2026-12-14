@@ -119,3 +119,17 @@ export function computeBuildId(root = process.cwd()) {
 }
 
 export const BUILD_ID_RE = /^c-[0-9a-f]{20}$/;
+
+// Route-cache stability (2026-12-14): BUILD_ID_REUSE=<earlier id> makes the
+// build use an earlier ID instead of the hash. Only safe when the client
+// output is byte-identical to that earlier build; scripts/check-build-id.mjs
+// fails the build otherwise and, after a normal build, says when it
+// applies. See docs/OPERATIONAL-GUIDE.md ("Build ID").
+export function resolveBuildId(root = process.cwd()) {
+  const reuse = process.env.BUILD_ID_REUSE?.trim();
+  if (reuse) {
+    if (!BUILD_ID_RE.test(reuse)) throw new Error(`BUILD_ID_REUSE "${reuse}" is not a deterministic build ID (c-<20 hex>)`);
+    return reuse;
+  }
+  return computeBuildId(root);
+}
