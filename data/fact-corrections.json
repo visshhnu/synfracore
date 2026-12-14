@@ -8906,5 +8906,59 @@
     "date": "2026-12-13",
     "source": "SEC1 Stage 2 review fix, tech lead decision 2026-12-13: remove the editor-based privilege-escalation step (sudoers(5): https://www.sudo.ws/docs/man/sudoers.man/)",
     "note": "Audit record for the removed overview.md:201 comment line (SHA-256 of the trimmed line). Old fact recorded by hash only."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "bf888d92b7cc6c143d6e2d5ccc4f354666cc8986d3bbb64a5e9000b7527bb94e",
+    "context": "## Active Directory Attacks",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog item 1 (logged 2026-12-14, tech lead task queue): rewrite the older AD and privilege-escalation cheat-sheet blocks in the concept → practise → detect → fix style; no attack commands",
+    "note": "Removed the old 'Active Directory Attacks' code block (attack-technique one-liners naming credential tools). Replaced with a concept/practise/detect/fix table. Matched by SHA-256 so the removed text is not stored again."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "0d04fb48089c4bdbcc026792928fe5b767edabda1509c10fc77e84d96d6cce5a",
+    "context": "## Privilege Escalation — Quick Checks",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog item 1 (logged 2026-12-14, tech lead task queue): rewrite the older AD and privilege-escalation cheat-sheet blocks in the concept → practise → detect → fix style; no attack commands",
+    "note": "Removed the old 'Privilege Escalation — Quick Checks' code block. Replaced with a concept/practise/detect/fix table that points to track Module 11's lab-only audit."
+  },
+  {
+    "file": "public/content/security/pen-testing/notes.md",
+    "kind": "safety-removal",
+    "oldSha256": "b090147020e033534635010c4f7eb6fc270d44e5df67ea9e744a8087df9ca106",
+    "context": "## Privilege Escalation — Quick Checks",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog item 1 (logged 2026-12-14, tech lead task queue): rewrite the older AD and privilege-escalation cheat-sheet blocks in the concept → practise → detect → fix style; no attack commands",
+    "note": "A bare number that came only from a permission mask inside the removed privilege-escalation block. It goes with the removal above."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/projects.md",
+    "kind": "safety-removal",
+    "oldSha256": "19016814a163087b69f77572e5f4a1ccb08d56e5fd45131fc07f16019f44dde2",
+    "context": "## Project 1: Ethical Hacking Beginner Project",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog item 2 (logged 2026-12-14, tech lead task queue): replace the unedited generic projects template with five lab-only portfolio projects",
+    "note": "Placeholder repository name from the unedited template (Project 1). Template replaced in full."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/projects.md",
+    "kind": "safety-removal",
+    "oldSha256": "2f6caf6f79ae352c455bcbb539ced53885f7945023d7b74bd0e0d2931b2fd219",
+    "context": "## Project 2: Ethical Hacking Intermediate Project",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog item 2 (logged 2026-12-14, tech lead task queue): replace the unedited generic projects template with five lab-only portfolio projects",
+    "note": "Placeholder repository name from the unedited template (Project 2). Template replaced in full."
+  },
+  {
+    "file": "public/content/security/ethical-hacking/projects.md",
+    "kind": "safety-removal",
+    "oldSha256": "cbea52689370009f05ad97dbf3a6c2dce8060b984af6afbbaf6abaa9049afa2d",
+    "context": "## Project 3: Ethical Hacking Capstone Project",
+    "date": "2026-12-14",
+    "source": "SEC1 backlog item 2 (logged 2026-12-14, tech lead task queue): replace the unedited generic projects template with five lab-only portfolio projects",
+    "note": "Placeholder repository name from the unedited template (Project 3). Template replaced in full."
   }
 ]

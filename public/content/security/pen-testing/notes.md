@@ -109,37 +109,28 @@ SSRF: server fetches a URL you control → point it at cloud metadata
   IMDSv2 on AWS specifically hardens against basic GET-only SSRF
 ```
 
-## Active Directory Attacks
+## Active Directory — Concept → Practise → Detect → Fix
 
-```
-Kerberoasting:  request TGS for a SERVICE account (has an SPN), crack
-                its password hash offline — targets service accounts
-                specifically because they often have weaker/older
-                passwords than regular user accounts under normal policy
-Pass-the-Ticket: reuse an exported Kerberos ticket (mimikatz/Rubeus)
-DCSync:          dump ALL domain hashes — requires Domain Admin or
-                 equivalent rights already
-BloodHound:      visualizes the shortest attack path to Domain Admin
-                 from a given starting foothold
-```
+| Concept | Practise (legally) | Detect | Fix |
+|---|---|---|---|
+| **Weak service-account passwords.** Any domain user can request a Kerberos service ticket, and the ticket is protected by a key derived from the service account's password, so a weak password can be guessed offline | Track Module 12 lab domain (your own `dc01`), or an authorised platform's AD room | Event 4769 (Kerberos service ticket requested): one account requesting tickets for many services, or older encryption types | Long random service passwords or group Managed Service Accounts (gMSA); AES-only encryption |
+| **Ticket reuse.** A stolen Kerberos ticket can be replayed from another machine until it expires | Read about it on the ATT&CK page for Steal or Forge Kerberos Tickets (T1558); practise only on authorised platforms | Logons whose ticket and source machine don't match the user's normal pattern; 4768 / 4769 from unexpected hosts | Protected Users group for admins, short ticket lifetimes, admin tiering so admin credentials never touch ordinary machines |
+| **Directory replication abuse.** Accounts with replication rights can request every password hash from a domain controller — which is why those rights must be rare | Review who holds replication rights in your own lab domain | Replication requests coming from a machine that is not a domain controller | Grant replication rights only to domain controllers; review privileged groups regularly |
+| **Attack-path mapping.** Graph tools such as BloodHound show how group memberships and sessions chain to Domain Admins | Run the defender's view in your own lab domain, then remove the risky chains you find | Large volumes of directory (LDAP) queries from one workstation | Fewer admins, tiered admin accounts, no admin sessions on workstations |
 
-## Privilege Escalation — Quick Checks
+Study list (names only — read each tool's own documentation in your lab): BloodHound, PingCastle, Microsoft's AD security guidance. Track Module 12 covers Kerberos, privileged groups and these events in depth.
 
-```
-Linux:
-  sudo -l                          what can I run as root?
-  find / -perm /4000 2>/dev/null   SUID binaries
-  cat /etc/cron*                   cron jobs running as root
-  GTFOBins (gtfobins.github.io)    lookup: does this binary + sudo/SUID
-                                    grant a shell?
+## Privilege Escalation — Concept → Practise → Detect → Fix
 
-Windows:
-  Unquoted service paths: C:\Program Files\App\svc.exe (no quotes) →
-    Windows tries C:\Program.exe first if writable — ONLY exploitable
-    because of the unquoted path + spaces combination
-  AlwaysInstallElevated, weak service permissions, token impersonation
-  winPEAS.exe → automated check script
-```
+| Concept | Practise (legally) | Detect | Fix |
+|---|---|---|---|
+| **Over-broad sudo rules.** A rule allowing an editor, a scripting language or "ALL" effectively grants root | On your own learner VM: list your rules with `sudo -l` and judge each one | `journalctl _COMM=sudo` for new or refused sudo use | Narrow, specific sudo rules; review `/etc/sudoers.d/` |
+| **Unneeded setuid programs** run with their owner's rights | List them on your own VM and check which package installed each (track Module 11) | A setuid file that no package owns, compared with your baseline | Remove the setuid bit from anything the distribution didn't ship |
+| **Writable scripts run by root** (cron jobs, boot scripts) | Module 11's lab: plant a world-writable test script, find it, fix it | World-writable files under system folders | Owner root, permissions 755 or stricter |
+| **Windows service weaknesses** — weak service permissions and unquoted service paths with spaces | Review services on your own Windows lab VM | Service configuration changes and new files in service folders, in Windows logs | Only administrators may change services; quote service paths |
+| **Elevated installer and token settings** | Check your own lab VM's Group Policy for installer elevation settings | Policy changes enabling elevated installs | Keep installer elevation disabled; least privilege |
+
+Study list (names only): GTFOBins (to understand why certain programs are dangerous in sudo rules), LinPEAS and WinPEAS (audit scripts — run only on your own lab VMs). Track Module 11 covers these causes with a hands-on audit, detection and fixes.
 
 ## Report Structure
 
