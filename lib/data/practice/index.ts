@@ -25,6 +25,7 @@ import { contentEmailPractice } from "./sets/content-email-practice";
 import { cybersecurityLevel1Practice } from "./sets/cybersecurity-level-1";
 import { cybersecurityLevel2Practice } from "./sets/cybersecurity-level-2";
 import { cybersecurityLevel3Practice } from "./sets/cybersecurity-level-3";
+import { cybersecurityMockExam } from "./sets/cybersecurity-mock-exam";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -50,6 +51,16 @@ export const practiceSets: PracticeSet[] = [
   cybersecurityLevel2Practice,
   cybersecurityLevel3Practice,
 ];
+
+// SEC1 Stage 3: timed mock exams. Validated like every set (the sets folder
+// is what validate:practice reads) but deliberately NOT in practiceSets:
+// no untimed /practice page and no Daily-pool questions. Each is linked
+// from its track (lib/data/tracks/*.ts, `mockExam.setSlug`).
+export const mockExamSets: PracticeSet[] = [cybersecurityMockExam];
+
+export function getMockExamSet(slug: string): PracticeSet | undefined {
+  return mockExamSets.find((s) => s.slug === slug);
+}
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {
   return practiceSets.find((s) => s.slug === slug);

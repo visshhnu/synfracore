@@ -838,8 +838,48 @@ covered by the architecture overview above.
       the maths and validation.
     - Renaming a module slug orphans its ticks, exactly like a section
       rename (see CLAUDE.md, "Renaming a slug").
-  - **Not done yet:** the mock exam and the certificate are later SEC1
-    stages.
+  - **Mock exam and certificate (2026-12-14, branch `feat/sec1-mock-cert`,
+    not merged yet):**
+    - Mock exam: `/roadmaps/<track>/mock-exam` (static page plus the
+      client component `components/tracks/MockExamRunner.tsx`). It has 60
+      new original questions in
+      `lib/data/practice/sets/cybersecurity-mock-exam.ts` (15 from
+      Level 1, 32 from Level 2, 13 from Level 3; no question text is shared
+      with the 170 module questions). The time limit is 90 minutes. The
+      exam is scored by level and by module, with an explanation for every
+      question.
+      - The set is listed in `mockExamSets`, NOT `practiceSets`. So
+        `validate:practice` checks it, but it has no untimed `/practice`
+        page and is not in the Daily pool.
+      - The attempt in progress is kept in sessionStorage, so a reload
+        keeps the same clock. When time runs out, the answers are
+        submitted automatically.
+      - A signed-in finish saves one `practice-set` result through
+        `useSaveProgress`, with `detail` {level1, level2, level3,
+        minutes} and a `clientRef` set to the attempt's start time. No
+        new result kind and no migration are needed.
+    - Certificate: `/roadmaps/<track>/certificate`. It is a static shell
+      (noindex) plus `components/tracks/CertificateView.tsx`.
+      - Signed-in users only. `GET /api/certificate/<track>` checks two
+        things with the user's own RLS-scoped client: all modules ticked
+        in `lesson_progress`, and the best mock result in
+        `practice_results` is at or above `mockExam.passPct` (70).
+      - The response holds no name or email. The name comes from the
+        Clerk profile in the browser.
+      - The certificate ID is `SC-<code>-xxxx-xxxx-xxxx`: 12 hex
+        characters of SHA-256(userId:track). It stays the same each time
+        and contains nothing personal.
+      - The URL holds only the track slug.
+      - Wording: "SynfraCore course completion — not an industry
+        certification".
+      - A mock exam taken while signed out is not counted.
+      - There is no public lookup for a certificate ID yet; that needs a
+        stored-certificates table.
+    - `npm run test:mock-cert` (in predeploy) pins the set's shape,
+      scoring, the saved body, the eligibility boundaries and the
+      certificate ID.
+    - Premium split: a proposal only, not applied. See
+      `docs/proposals/sec1-premium-split.md`.
   - **Backlog (logged 2026-12-14):**
     1. **Done (branch `fix/sec-backlog-1`):** `pen-testing/notes.md`'s
        Active Directory and privilege-escalation blocks are now concept →

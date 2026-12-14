@@ -87,6 +87,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     t.modules.forEach((m) => {
       entries.push({ url: `${BASE}/roadmaps/${t.slug}/${m.slug}`, lastModified: newest(getLastUpdated(m.contentPath)?.date, src("lib/data/tracks/cybersecurity.ts")), changeFrequency: "monthly", priority: 0.7 });
     });
+    // SEC1 Stage 3: the track's mock exam (the certificate page is per-user and noindex).
+    if (t.mockExam) {
+      entries.push({ url: `${BASE}/roadmaps/${t.slug}/mock-exam`, lastModified: src(`lib/data/practice/sets/${t.mockExam.setSlug}.ts`, "lib/data/tracks/cybersecurity.ts"), changeFrequency: "monthly", priority: 0.6 });
+    }
   });
 
   // 3. Every real certification detail page

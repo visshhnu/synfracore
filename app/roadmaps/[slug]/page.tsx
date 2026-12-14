@@ -87,6 +87,24 @@ export default async function RoadmapDetailPage({ params }: Props) {
       {/* Career tracks only: module ticks from this browser (client-side). */}
       {getTrack(slug) && <TrackProgressBar trackSlug={slug} moduleSlugs={getTrack(slug)!.modules.map((m) => m.slug)} color={color} />}
 
+      {/* SEC1 Stage 3: the track's timed mock exam and completion certificate. */}
+      {getTrack(slug)?.mockExam && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px", marginBottom: "24px" }}>
+          <Link href={`/roadmaps/${slug}/mock-exam`} style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px 20px", textDecoration: "none" }}>
+            <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-1)", marginBottom: "4px" }}>Mock exam →</div>
+            <div style={{ fontSize: "13px", color: "var(--text-3)", lineHeight: 1.6 }}>
+              60 new questions across all three levels, {getTrack(slug)!.mockExam!.minutes} minutes, scored by level and module.
+            </div>
+          </Link>
+          <Link href={`/roadmaps/${slug}/certificate`} style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "18px 20px", textDecoration: "none" }}>
+            <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-1)", marginBottom: "4px" }}>Completion certificate →</div>
+            <div style={{ fontSize: "13px", color: "var(--text-3)", lineHeight: 1.6 }}>
+              Tick all {getTrack(slug)!.modules.length} modules and score {getTrack(slug)!.mockExam!.passPct}% or more on the mock exam. A course completion record, not an industry certification.
+            </div>
+          </Link>
+        </div>
+      )}
+
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginBottom: "28px" }}>
         <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "14px", padding: "24px" }}>
           <div style={{ fontWeight: 700, fontSize: "14px", marginBottom: "10px", color }}>Why this path</div>

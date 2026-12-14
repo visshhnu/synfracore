@@ -1,5 +1,6 @@
 // G0 dashboard wording and links. Pure (no DB), fixture-tested.
 import type { ResultKind } from "./types";
+import { getTrackByMockSet } from "@/lib/data/tracks/cybersecurity";
 
 export type ActivityLike = {
   activity_type: string;
@@ -42,7 +43,11 @@ export function resultHref(kind: string, itemId: string): string | null {
     case "emr": return `/emr-practice/${itemId}`;
     case "daily": return "/daily";
     case "interview": return `/interview/${itemId.split(":")[0]}/practice`;
-    case "practice-set": return `/practice/${itemId}`;
+    case "practice-set": {
+      // A track's timed mock exam has no /practice page of its own.
+      const track = getTrackByMockSet(itemId);
+      return track ? `/roadmaps/${track.slug}/mock-exam` : `/practice/${itemId}`;
+    }
     case "question-bank": return `/question-bank/${itemId}`;
     default: return null;
   }
@@ -65,6 +70,8 @@ export function resultTitle(kind: string, itemId: string, detail?: Record<string
       return `Interview practice: ${words(role)} (${level})`;
     }
     case "practice-set": {
+      const track = getTrackByMockSet(itemId);
+      if (track) return `Mock exam: ${track.title}`;
       const mod = detail?.module;
       return typeof mod === "number" && Number.isInteger(mod) ? `Practice set: ${words(itemId)} — module ${mod}` : `Practice set: ${words(itemId)}`;
     }

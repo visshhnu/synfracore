@@ -28,6 +28,10 @@ export type Track = {
   slug: string;
   title: string;
   practiceSetByLevel: Partial<Record<1 | 2 | 3, string>>;
+  /** SEC1 Stage 3: the timed mock exam (its questions are a set in
+   * lib/data/practice/sets, listed in mockExamSets) and the completion
+   * certificate's pass mark. */
+  mockExam?: { setSlug: string; minutes: number; passPct: number; certificateCode: string };
   modules: TrackModule[];
 };
 
@@ -37,6 +41,7 @@ export const cybersecurityTrack: Track = {
   slug: "cybersecurity-ethical-hacking",
   title: "Cybersecurity & Ethical Hacking",
   practiceSetByLevel: { 1: "cybersecurity-level-1", 2: "cybersecurity-level-2", 3: "cybersecurity-level-3" },
+  mockExam: { setSlug: "cybersecurity-mock-exam", minutes: 90, passPct: 70, certificateCode: "SEC" },
   modules: [
     {
       num: 1,
@@ -236,4 +241,9 @@ export function getTrack(slug: string): Track | undefined {
 
 export function getTrackModule(trackSlug: string, moduleSlug: string): TrackModule | undefined {
   return getTrack(trackSlug)?.modules.find((m) => m.slug === moduleSlug);
+}
+
+/** The track whose mock exam uses this practice-set id, if any. */
+export function getTrackByMockSet(setSlug: string): Track | undefined {
+  return tracks.find((x) => x.mockExam?.setSlug === setSlug);
 }
