@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthSafely } from "@/lib/clerk/authFallback";
 import { createServiceRoleClient } from "@/lib/supabase/serviceRole";
 import { hasContent } from "@/lib/content";
+import { withTrackModules } from "@/lib/progress/trackProgress";
 import { validateProgressBody } from "@/lib/progress/validate";
 import { writeActivity, writeResult, writeSection } from "@/lib/progress/server";
 import { isMemoryRateLimited } from "@/lib/progress/memoryLimit";
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
   }
 
   const raw = await req.text();
-  const parsed = validateProgressBody(raw, hasContent);
+  const parsed = validateProgressBody(raw, withTrackModules(hasContent));
   if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: parsed.status });
 
   try {

@@ -31,6 +31,9 @@ const TRACK_LABELS: Record<string, string> = {
  * a "board/subject" technology slug (see app/learn/[board]/[subject]/[chapter]). */
 export function sectionHref(academy: string, technology: string, section: string): string {
   if (academy === "education" && technology.includes("/")) return `/learn/${technology}/${section}`;
+  // Career-track module ticks are stored under the pseudo-academy "roadmaps"
+  // (lib/progress/trackProgress.ts): /roadmaps/<track>/<module>.
+  if (academy === "roadmaps") return `/roadmaps/${technology}/${section}`;
   return `/academies/${academy}/${technology}/${section}`;
 }
 
@@ -45,7 +48,9 @@ export function resultHref(kind: string, itemId: string): string | null {
   }
 }
 
-export function resultTitle(kind: string, itemId: string): string {
+/** `detail.module` (a track module's number) marks a result for one
+ * module's questions from a larger practice set. */
+export function resultTitle(kind: string, itemId: string, detail?: Record<string, unknown> | null): string {
   switch (kind as ResultKind) {
     case "emr": {
       const n = Number(itemId.replace("case-", ""));
@@ -59,7 +64,10 @@ export function resultTitle(kind: string, itemId: string): string {
       const [role, level] = itemId.split(":");
       return `Interview practice: ${words(role)} (${level})`;
     }
-    case "practice-set": return `Practice set: ${words(itemId)}`;
+    case "practice-set": {
+      const mod = detail?.module;
+      return typeof mod === "number" && Number.isInteger(mod) ? `Practice set: ${words(itemId)} — module ${mod}` : `Practice set: ${words(itemId)}`;
+    }
     case "question-bank": return `Question bank: ${words(itemId)}`;
     default: return words(itemId);
   }

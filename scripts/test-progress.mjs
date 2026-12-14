@@ -38,6 +38,8 @@ const { resultScoreText, resultTitle, resultHref, sectionHref, continueItems } =
 const { parseSectionKey, sectionStorageKey } = loadModule(join(ROOT, "lib/progress/local.ts"));
 const { SYNC_ROW_CAP, MAX_BODY_BYTES } = loadModule(join(ROOT, "lib/progress/types.ts"));
 const { hasContent, getSectionTotalsByAcademy, getRegisteredContentCount } = loadModule(join(ROOT, "lib/content/index.ts"));
+const { isTrackModuleSection, withTrackModules, trackProgress, trackProgressFromRows, trackProgressLabel, TRACK_ACADEMY } = loadModule(join(ROOT, "lib/progress/trackProgress.ts"));
+const { tracks } = loadModule(join(ROOT, "lib/data/tracks/cybersecurity.ts"));
 const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
 const { getAllPracticeSlugs } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
 const { interviewRoles } = loadModule(join(ROOT, "lib/data/interview-bank/index.ts"));
@@ -210,6 +212,47 @@ check("academy content links to /academies", sectionHref("devops", "docker", "ov
   check("the real ProgressTracker key format is parsed", eq(parseSectionKey("synfra_progress_devops_docker_overview"), s));
   check("the sync flag key is not read as a section", parseSectionKey("synfra_progress_synced_user_123") === null);
   check("the retry-queue key is not read as a section", parseSectionKey("synfra_progress_pending") === null);
+}
+
+// ── Career-track module ticks (SEC1, 2026-12-14) ─────────────────────
+{
+  const track = tracks[0];
+  const n = track.modules.length;
+  const first = track.modules[0].slug, second = track.modules[1].slug;
+  check("track modules are stored under the pseudo-academy \"roadmaps\"", TRACK_ACADEMY === "roadmaps");
+  check("a real track module is a valid section", isTrackModuleSection("roadmaps", track.slug, first));
+  check("an unknown module is not", !isTrackModuleSection("roadmaps", track.slug, "no-such-module"));
+  check("an unknown track is not", !isTrackModuleSection("roadmaps", "no-such-track", first));
+  check("a module slug under a real academy is not a track module", !isTrackModuleSection("security", track.slug, first));
+  const gate = withTrackModules(() => false);
+  const tick = (section, academy = "roadmaps") => validateProgressBody(JSON.stringify({ type: "section", academy, technology: track.slug, section, completed: true }), gate);
+  check("POST body: a module tick passes validation", tick(first).ok === true);
+  check("POST body: an unknown module tick is rejected (400)", tick("no-such-module").ok === false && tick("no-such-module").status === 400);
+  check("withTrackModules still accepts ordinary content sections", withTrackModules((a, t, s) => a === "devops" && t === "docker" && s === "overview")("devops", "docker", "overview"));
+  const sync = validateSyncBody(JSON.stringify({ sections: [{ academy: "roadmaps", technology: track.slug, section: first }, { academy: "roadmaps", technology: track.slug, section: "gone" }], results: [] }), gate);
+  check("sync: module ticks are kept, a stale module is skipped", sync.ok && sync.value.sections.length === 1 && sync.value.skipped === 1, JSON.stringify(sync));
+
+  check("progress maths: none done = 0%", eq(trackProgress(track, []), { done: 0, total: n, pct: 0, doneSlugs: [] }));
+  const two = trackProgress(track, [second, first, first, "stale-slug"]);
+  check("progress maths: duplicates and unknown slugs are ignored; order follows the track", two.done === 2 && eq(two.doneSlugs, [first, second]), JSON.stringify(two));
+  check("progress maths: floor, never rounds up to look finished", trackProgress({ modules: Array.from({ length: 3 }, (_, i) => ({ slug: "m" + i })) }, ["m0", "m1"]).pct === 66);
+  check("progress maths: all done = 100%", trackProgress(track, track.modules.map((m) => m.slug)).pct === 100);
+  check("progress maths: works for any module count (13 and 17)", trackProgress({ modules: Array.from({ length: 13 }, (_, i) => ({ slug: "m" + i })) }, ["m0"]).pct === 7 && trackProgress({ modules: Array.from({ length: 17 }, (_, i) => ({ slug: "m" + i })) }, ["m0"]).pct === 5);
+  check("progress maths: an empty track is 0%, not NaN", trackProgress({ modules: [] }, ["x"]).pct === 0);
+  check("label: \"x of N modules complete\"", trackProgressLabel({ done: 3, total: n }) === `3 of ${n} modules complete`);
+  const rows = [
+    { academy_slug: "roadmaps", technology_slug: track.slug, section_slug: first },
+    { academy_slug: "roadmaps", technology_slug: "other-track", section_slug: first },
+    { academy_slug: "security", technology_slug: track.slug, section_slug: second },
+  ];
+  const list = trackProgressFromRows(rows);
+  check("dashboard: only this track's \"roadmaps\" rows count", list.length === 1 && list[0].slug === track.slug && list[0].done === 1 && list[0].total === n, JSON.stringify(list));
+  check("dashboard: no rows = no track card", trackProgressFromRows([]).length === 0);
+  check("module tick key round-trips through the G0 sync parser", eq(parseSectionKey(sectionStorageKey(S("roadmaps", track.slug, first))), S("roadmaps", track.slug, first)));
+  check("module link goes to the module page", sectionHref("roadmaps", track.slug, first) === `/roadmaps/${track.slug}/${first}`);
+  check("module practice result title names the module", resultTitle("practice-set", "cybersecurity-level-2", { module: 10 }) === "Practice set: cybersecurity level 2 — module 10");
+  check("practice result title without a module is unchanged", resultTitle("practice-set", "cybersecurity-level-2") === "Practice set: cybersecurity level 2");
+  check("every track practice set id passes the practice-set id rule", Object.values(track.practiceSetByLevel).every((id) => isValidItemId("practice-set", id)));
 }
 
 if (failures > 0) {

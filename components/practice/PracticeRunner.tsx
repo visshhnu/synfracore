@@ -8,6 +8,9 @@ type Props = {
   questions: PracticeQuestion[];
   /** G0: the set's slug, so a signed-in finish is saved to the account. */
   setSlug?: string;
+  /** Optional sub-scores saved with the result, e.g. { module: 14 } when a
+   * track module page shows only that module's questions from the set. */
+  detail?: Record<string, number>;
   accentColor?: string;
 };
 
@@ -25,7 +28,7 @@ type Props = {
 // so the question text is there for a crawler before any JS runs; the
 // "use client" boundary only adds the interactive check/reveal behavior
 // on top once hydrated.
-export default function PracticeRunner({ questions, setSlug, accentColor = "#8B5CF6" }: Props) {
+export default function PracticeRunner({ questions, setSlug, detail, accentColor = "#8B5CF6" }: Props) {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [selected, setSelected] = useState<Record<string, number>>({});
 
@@ -41,8 +44,8 @@ export default function PracticeRunner({ questions, setSlug, accentColor = "#8B5
   useEffect(() => {
     if (!finished || savedRef.current || !setSlug) return;
     savedRef.current = true;
-    saveProgress({ type: "result", kind: "practice-set", itemId: setSlug, score, total: questions.length });
-  }, [finished, setSlug, score, questions.length, saveProgress]);
+    saveProgress({ type: "result", kind: "practice-set", itemId: setSlug, score, total: questions.length, ...(detail ? { detail } : {}) });
+  }, [finished, setSlug, score, questions.length, saveProgress, detail]);
 
   return (
     <div>

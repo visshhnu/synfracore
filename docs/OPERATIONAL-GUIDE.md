@@ -812,8 +812,34 @@ covered by the architecture overview above.
        file to `SCOPE_REQUIRED_EXTRA` and `content-expansion.json`.
     3. Add 10 questions with the module's `practiceDomain` to the level's
        practice set.
-  - **Not done yet:** module completion ticks (G0), the mock exam and the
-    certificate are later SEC1 stages.
+  - **Module ticks (2026-12-14, branch `feat/track-progress`):**
+    - Each module page has G0's `ProgressTracker` ("Mark this module as
+      complete").
+    - A tick is stored exactly like a section tick, under the pseudo-academy
+      `roadmaps`:
+      - localStorage key: `synfra_progress_roadmaps_<track>_<module>`;
+      - `lesson_progress` row: `("roadmaps", <track>, <module>)`.
+    - So `useSaveProgress`, the retry queue and the one-time browser sync
+      work unchanged. No SQL migration is needed.
+    - `/api/progress` and `/api/progress/sync` accept a section when it is
+      either content (`hasContent`) or a real module in
+      `lib/data/tracks`. This is `withTrackModules` in
+      `lib/progress/trackProgress.ts`.
+    - `roadmaps` is not an academy, so these rows never change an
+      academy's % complete.
+    - The track page shows "x of N modules complete"
+      (`components/tracks/TrackProgressBar.tsx`, client-side). N comes from
+      the track data, so it works for 13, 17 or any other count.
+    - The dashboard shows a "Career tracks" card with each touched track's %.
+    - Finishing a module's 10 questions saves a `practice-set` result for
+      the level's set, with `detail.module` set to the module number. The
+      dashboard titles it "… — module N".
+    - The pages stay static (`check:static-no-auth`). `test:progress` pins
+      the maths and validation.
+    - Renaming a module slug orphans its ticks, exactly like a section
+      rename (see CLAUDE.md, "Renaming a slug").
+  - **Not done yet:** the mock exam and the certificate are later SEC1
+    stages.
   - **Backlog (logged 2026-12-14):**
     1. **Done (branch `fix/sec-backlog-1`):** `pen-testing/notes.md`'s
        Active Directory and privilege-escalation blocks are now concept →

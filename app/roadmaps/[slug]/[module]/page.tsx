@@ -9,6 +9,8 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import TrackLesson from "@/components/tracks/TrackLesson";
 import PracticeRunner from "@/components/practice/PracticeRunner";
 import TrustLine from "@/components/trust/TrustLine";
+import ProgressTracker from "@/components/tech/ProgressTracker";
+import { TRACK_ACADEMY } from "@/lib/progress/trackProgress";
 
 // SEC1 Stage 2: one lesson page per career-track module, prerendered at
 // build time like the roadmap page above it. Fully static: no auth(),
@@ -78,6 +80,11 @@ export default async function TrackModulePage({ params }: Props) {
       </div>
       <TrustLine path={path} />
 
+      {/* Module tick: localStorage when signed out, saved to the account
+          when signed in (G0 ProgressTracker, client-side only — the page
+          stays static). Stored under the pseudo-academy "roadmaps". */}
+      <ProgressTracker academy={TRACK_ACADEMY} technology={slug} section={m.slug} techName={`Module ${m.num}`} accentColor={COLOR} unit="module" />
+
       <TrackLesson content={content} />
 
       {questions.length > 0 && (
@@ -89,7 +96,7 @@ export default async function TrackModulePage({ params }: Props) {
             Original practice questions written for SynfraCore, not real exam questions. All {levelModules.length} Level {m.level} modules together:{" "}
             {set && <Link href={`/practice/${set.slug}`} style={{ color: COLOR }}>{set.title}</Link>}.
           </p>
-          <PracticeRunner questions={questions} accentColor={COLOR} />
+          <PracticeRunner questions={questions} setSlug={set?.slug} detail={{ module: m.num }} accentColor={COLOR} />
         </section>
       )}
 

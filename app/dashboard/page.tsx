@@ -11,7 +11,8 @@ import {
 } from "@/lib/supabase/queries";
 import { academies } from "@/lib/data/academies";
 import { getSectionTotalsByAcademy } from "@/lib/content";
-import { getActivityTimes, getPracticeResults } from "@/lib/progress/dashboard";
+import { getActivityTimes, getPracticeResults, getTrackModuleRows } from "@/lib/progress/dashboard";
+import { trackProgressFromRows, trackProgressLabel } from "@/lib/progress/trackProgress";
 import { continueItems, resultHref, resultScoreText, resultTitle } from "@/lib/progress/present";
 import { percentComplete, STREAK_RULE, streakDays } from "@/lib/progress/stats";
 
@@ -69,11 +70,12 @@ export default async function DashboardPage() {
   let quizSummary: Awaited<ReturnType<typeof getQuizSummary>> = EMPTY_QUIZ_SUMMARY;
   let practiceResults: Awaited<ReturnType<typeof getPracticeResults>> = [];
   let activityTimes: string[] = [];
+  let trackRows: Awaited<ReturnType<typeof getTrackModuleRows>> = [];
 
   if (userId) {
     try {
       const supabase = createSupabaseServerClient();
-      [domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes] = await Promise.all([
+      [domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows] = await Promise.all([
         getDomainPreferences(supabase, userId),
         getProgressSummary(supabase, userId),
         // 20, not 6: "Continue" needs 3 DISTINCT places; the feed shows 6.
@@ -82,6 +84,7 @@ export default async function DashboardPage() {
         getQuizSummary(supabase, userId),
         getPracticeResults(supabase, userId, 5),
         getActivityTimes(supabase, userId),
+        getTrackModuleRows(supabase, userId),
       ]);
     } catch (err) {
       console.error("Dashboard data fetch failed — rendering empty state instead of crashing:", err);
@@ -112,6 +115,7 @@ export default async function DashboardPage() {
   const sectionTotals = getSectionTotalsByAcademy();
   const streak = streakDays(activityTimes, new Date().toISOString());
   const feed = recentActivity.slice(0, 6);
+  const trackProgressList = trackProgressFromRows(trackRows);
 
   return (
     <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "40px 24px 64px" }}>
@@ -267,6 +271,22 @@ export default async function DashboardPage() {
         )}
       </div>
 
+      {/* Career tracks: % of modules ticked (any module count). */}
+      {trackProgressList.length > 0 && (
+        <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px", marginBottom: "20px" }}>
+          <div style={{ fontWeight: 700, fontSize: "15px", marginBottom: "14px" }}>Career tracks</div>
+          {trackProgressList.map(t => (
+            <Link key={t.slug} href={`/roadmaps/${t.slug}`} style={{ textDecoration: "none", display: "block", padding: "14px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--bg-1)", marginBottom: "10px" }}>
+              <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-1)", marginBottom: "8px" }}>{t.title}</div>
+              <div style={{ height: "6px", borderRadius: "3px", background: "var(--bg-2)", overflow: "hidden", marginBottom: "6px" }}>
+                <div style={{ height: "100%", width: `${t.pct}%`, background: "#EF4444", borderRadius: "3px" }} />
+              </div>
+              <div style={{ fontSize: "11px", color: "var(--text-4)" }}>{t.pct}% · {trackProgressLabel(t)}</div>
+            </Link>
+          ))}
+        </div>
+      )}
+
       {/* Practice results (G0) */}
       <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px", marginBottom: "20px" }}>
         <div style={{ fontWeight: 700, fontSize: "15px", marginBottom: "14px" }}>Practice results</div>
@@ -274,7 +294,7 @@ export default async function DashboardPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
             {practiceResults.map(r => {
               const href = resultHref(r.kind, r.item_id);
-              const title = resultTitle(r.kind, r.item_id);
+              const title = resultTitle(r.kind, r.item_id, r.detail);
               return (
                 <div key={r.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid var(--border)", fontSize: "13px", flexWrap: "wrap" }}>
                   {href ? <Link href={href} style={{ fontWeight: 600, color: "var(--text-1)", textDecoration: "none" }}>{title}</Link> : <span style={{ fontWeight: 600, color: "var(--text-1)" }}>{title}</span>}

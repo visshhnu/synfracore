@@ -9,13 +9,15 @@ interface Props {
   section: string;
   techName: string;
   accentColor?: string;
+  /** What is being ticked, for the labels: "section" (default) or "module". */
+  unit?: string;
 }
 
 function getKey(academy: string, technology: string, section: string) {
   return `synfra_progress_${academy}_${technology}_${section}`;
 }
 
-export default function ProgressTracker({ academy, technology, section, techName, accentColor = "#3B82F6" }: Props) {
+export default function ProgressTracker({ academy, technology, section, techName, accentColor = "#3B82F6", unit = "section" }: Props) {
   const [completed, setCompleted] = useState(false);
   const [justDone, setJustDone] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -61,7 +63,7 @@ export default function ProgressTracker({ academy, technology, section, techName
           : <Circle size={18} style={{ color: "var(--text-4)", flexShrink: 0 }} />
         }
         <span style={{ fontSize: "13px", color: completed ? accentColor : "var(--text-3)", fontWeight: completed ? 600 : 400 }}>
-          {justDone ? `✨ ${techName} — this section complete!` : completed ? "Section completed" : "Mark this section as complete"}
+          {justDone ? `✨ ${techName} — this ${unit} complete!` : completed ? `${unit.charAt(0).toUpperCase()}${unit.slice(1)} completed` : `Mark this ${unit} as complete`}
         </span>
       </div>
       <button

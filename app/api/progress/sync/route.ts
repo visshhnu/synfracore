@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthSafely } from "@/lib/clerk/authFallback";
 import { createServiceRoleClient } from "@/lib/supabase/serviceRole";
 import { hasContent } from "@/lib/content";
+import { withTrackModules } from "@/lib/progress/trackProgress";
 import { getBlogKv, isRateLimited } from "@/lib/rateLimit";
 import { validateSyncBody } from "@/lib/progress/validate";
 import { syncProgress } from "@/lib/progress/server";
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "too many requests" }, { status: 429 });
   }
 
-  const parsed = validateSyncBody(await req.text(), hasContent);
+  const parsed = validateSyncBody(await req.text(), withTrackModules(hasContent));
   if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: parsed.status });
 
   try {
