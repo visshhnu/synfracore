@@ -177,7 +177,7 @@ Find your `m14-test` event: who made the call, when, and from which IP address. 
 - Microsoft — Microsoft Security Testing Rules of Engagement: https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement
 - Microsoft Learn — Azure Monitor activity log: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log
 - Google Cloud — Shared responsibilities and shared fate: https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate
-- Google Cloud — Cloud Security FAQ (penetration testing): https://support.google.com/cloud/answer/6262505
+- Google Cloud — Cloud Security FAQ (penetration testing), checked on 14 December 2026 (older guidance — the page still names Stackdriver, so re-check it before relying on it): https://support.google.com/cloud/answer/6262505
 - Google Cloud — Cloud Audit Logs overview: https://docs.cloud.google.com/logging/docs/audit
 - Checked on 14 December 2026. Provider rules and lists of permitted services change; re-read each page before any engagement.
 
