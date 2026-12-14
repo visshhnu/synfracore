@@ -347,6 +347,49 @@ Before this change, every deploy uploaded about 4,950 files (about 1.7 GB).
   `staleTimes.static`). Pages are served with `cache-control: max-age=0,
   must-revalidate`, so a reload always shows the new version.
 
+**Code-only changes and the route cache (2026-12-14, branch
+`fix/stable-route-cache`, not yet proven by a real build):**
+- **Where the ID sits in a route-cache file:** in the RSC payload's `"b"`
+  field. Each `APP_PAGE` cache file carries it once in `html` (the
+  inlined flight data), once in `rsc`, and once in every `segmentData`
+  entry (`/_tree`, `/_index`, `/_full`, each `__PAGE__`). Checked on
+  a real OpenNext build's `privacy` cache file. So any new ID changes
+  every page file.
+- **Why the field can't be normalised:** the browser router compares
+  `"b"` with the ID the tab loaded with, and does a full reload on a
+  mismatch. That is Next's version-skew guard. Stripping or fixing the
+  field would let a tab running old JavaScript accept a payload that
+  points at new chunks. Rejected.
+- **When the ID can safely stay the same:** only when the client output is
+  byte-identical, meaning every file under `.next/static` (except the
+  build's own `<id>/` folder) and the server-action manifest. That is the
+  same situation as a content-only deploy, which already keeps its ID.
+  - A change to any client code changes the webpack runtime chunk, which
+    every page's HTML loads, so all pages re-upload anyway. No safe scheme
+    avoids that.
+  - The saving is therefore limited to **server-only** code changes
+    (server components, API routes, server-only `lib/`).
+- **What the branch adds:**
+  - `check:build-id` now also records a **content fingerprint** (file
+    bytes, not only names). After a normal build, it prints a note when the
+    client output is byte-identical to an earlier build in the ledger.
+  - `BUILD_ID_REUSE=<that id> npm run pages:build` then rebuilds under the
+    earlier ID.
+  - The guard **fails** that build unless the ID is in the ledger with a
+    content fingerprint and both fingerprints match exactly. Entries
+    written before 2026-12-14 have no content fingerprint, so they can
+    never be reused.
+  - `npm run test:build-id` pins these rules.
+- **Cost:** one extra build, only when the note appears.
+- **Not proven yet (needs verification):** the two-build proof (a
+  server-only change, then a count of changed route-cache files, and a
+  check that the changed page still uploads) was not run. The queue said
+  "build nothing" and the local build was refused. It is also unverified
+  how often a server-only change really leaves `.next/static`
+  byte-identical, since each page has its own small client chunk. Until a
+  proof build is run, keep building normally: without `BUILD_ID_REUSE`,
+  behaviour is exactly as before.
+
 **Sitemap:** `app/sitemap.ts` sets each page's `lastModified` from its last
 git change, never from the build time:
 - content pages use `lib/content/last-updated.ts`;
