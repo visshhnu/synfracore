@@ -21,7 +21,7 @@ ARG NODE_IMAGE=node:22.23.2-bookworm-slim
 
 FROM ${NODE_IMAGE} AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 # --ignore-scripts: no install script is needed for the build (native
 # binaries such as esbuild/sharp come as optional platform packages).
 RUN npm ci --ignore-scripts --no-audit --no-fund

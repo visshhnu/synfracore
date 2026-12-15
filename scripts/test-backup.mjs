@@ -12,7 +12,7 @@
 // restore drill (docs/DISASTER-RECOVERY.md, "Restore drill").
 
 import { createHmac } from "node:crypto";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, appendFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, readdirSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -174,6 +174,9 @@ try {
   const wr = readFileSync(join(ROOT, "wrangler.jsonc"), "utf8");
   ok(!/OFFLINE_MODE|SYNFRA_BUILD_TARGET|KV_BACKEND|AI_BACKEND|CRON_SECRET|SUPABASE_INTERNAL_URL/.test(wr), "wrangler.jsonc sets none of the E1 switches");
   ok(readFileSync(join(ROOT, "deploy/docker/Dockerfile"), "utf8").includes("npm run build:node"), "Dockerfile uses build:node, not pages:build");
+  // The repo's .npmrc (legacy-peer-deps) must reach the image's npm ci, or the
+  // install fails on the lock file (found by the E1 Docker drill).
+  ok(!existsSync(join(ROOT, ".npmrc")) || /^COPY [^\n]*\.npmrc/m.test(readFileSync(join(ROOT, "deploy/docker/Dockerfile"), "utf8")), "Dockerfile copies .npmrc into the npm ci stage");
   ok(!readFileSync(join(ROOT, "deploy/docker/Dockerfile"), "utf8").split("\n").some((l) => /^\s*RUN\b.*(wrangler|opennextjs|pages:build)/.test(l)), "Dockerfile never runs wrangler/OpenNext");
 }
 
@@ -228,6 +231,8 @@ try {
   ok(/rm -rf "\$KIT"/.test(sh) && /decrypt check OK/.test(sh), "plain kit deleted only after the decrypt check");
   const cron = readFileSync(join(ROOT, "app/api/cron/telegram-dispatch/route.ts"), "utf8");
   ok(/status: 404/.test(cron) && /MIN_SECRET_LENGTH/.test(cron), "cron route is inert (404) without a long CRON_SECRET");
+  const ai = readFileSync(join(ROOT, "app/api/ai/route.ts"), "utf8");
+  ok(ai.indexOf("aiBackend()") > 0 && ai.indexOf("aiBackend()") < ai.indexOf('process.env.AI_ASSISTANT_ENABLED !== "true"'), "/api/ai gives the offline/off message before the launch-flag message");
   const compat = readFileSync(join(ROOT, "scripts/backup/sql/supabase-compat.sql"), "utf8");
   ok(!/PASSWORD\s+'/i.test(compat), "compat SQL holds no password");
 }

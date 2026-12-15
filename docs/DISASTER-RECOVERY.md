@@ -200,7 +200,7 @@ prerenders pages that read the database):
 
 ```bash
 cd ~/synfracore-restore/synfracore
-npm run build:offline      # about 3 minutes; next build with SYNFRA_BUILD_TARGET=offline
+SYNFRA_FONT_CACHE=../kit/deps/google-fonts npm run build:offline   # ~2 min; fonts from the kit, no download
 npm run start:offline      # http://127.0.0.1:3000 — loopback only
 ```
 
@@ -404,6 +404,95 @@ Do shared steps 1–5 (code and dependencies) first. Then:
 
 ## 5. Restore drill record
 
-See the section "Restore drill — 2026-12-15" below, which records what was
-run, timings, and what failed and how it was fixed. Repeat the drill after
-any change to `scripts/backup/`, `deploy/docker/` or `lib/offline/`.
+Repeat the drill after any change to `scripts/backup/`, `deploy/docker/`
+or `lib/offline/`. The harness is in `scripts/backup/drill/`:
+- `drill-source.sh` builds a **fake** "production": Postgres 17 made
+  Supabase-like, the repo's schema files, made-up rows on `.test` e-mail
+  addresses, and 4 sample KV keys in a local Miniflare store.
+- `drill-restore.sh` restores and runs offline mode inside `unshare -rn`.
+
+### Restore drill — 2026-12-15 (Claude Code, WSL2 Ubuntu 24.04, Docker Desktop 29.2.1)
+
+**What was used.** Separate folders under `~/e1-drill`, never the repo.
+Only fake data: 3 made-up users, 37 tables, 20 rows, 4 KV keys, and a
+3-row fake Clerk CSV. Nothing touched production.
+
+**How "network disabled" was done.** The restore and the running site were
+inside `unshare -rn`, a network namespace with only loopback. Inside it,
+curl to registry.npmjs.org fails. Docker still worked over its Unix socket.
+Exactly two local ports were carried in through `netns-bridge.mjs`: the
+database gateway, and the app port (for the browser check). The three
+database-stack images were **deleted from Docker first**, so they had to
+come from the kit.
+
+| Step | Time | Result |
+|---|---|---|
+| Fake source (DB + KV) | 17s | 37 tables; 3 users; 4 KV keys |
+| `backup:full` (online) | 2m35s | 495 MB encrypted kit; 2,863 files; decrypt check OK; plain folder deleted |
+| — code bundle | 4s | 171 refs, 35 MB |
+| — Node tarball + SHA-256 | 7s | v22.23.2, matches nodejs.org SHASUMS256 |
+| — Google fonts | 2s | 1 font, 3 woff2 files |
+| — npm cache + offline proof | 1m50s | 340 MB; `npm ci --offline` OK |
+| — pg_dump / KV / Clerk / config / images | 2s / 4s / 0s / 0s / 6s | 37 tables, 20 rows / 4 keys / 3 rows / 29 names / 145 MB |
+| — encrypt (gpg AES-256) | 18s | |
+| **Restore, network disabled** (steps 1–9) | **2m46s** | |
+| — decrypt, SHA-256 check, Node, code | 5s, 0s, 3s, 3s | 31/31 files match; main hash matches |
+| — `npm ci --offline` | 36s | OK |
+| — DB: images from kit, pg_restore, counts | 14s | **37 tables, 20 rows match the backup** |
+| — KV → `kv_store` | 0s | 3 keys (the rate-limit key was skipped by design) |
+| — `build:offline` (webpack, kit fonts) | 1m45s | OK |
+| Offline site start | 1s | |
+
+**Offline checks.** All of these ran inside the namespace, then again in
+Chromium from outside:
+- `/`, `/academies/devops/docker/overview`, `/emr-practice` and
+  `/practice/argo-capa-practice` all returned 200 with content.
+- `/dashboard` returned 200 as "Drill Owner", showing the restored progress
+  (Docker — fundamentals, Kubernetes — overview, 80% quiz average). This was
+  read through PostgREST and RLS with the local owner token.
+- `/sign-in` explained offline mode.
+- `/api/blog` returned the restored likes and comments from `kv_store`.
+- The "Offline mode — local only" label was on every page, and there were
+  0 page errors.
+
+**Docker target (B) against the same restored sample database.**
+- Image build: 5m32s; image size **2.7 GB** (mostly the 4,950 prerendered
+  pages).
+- Container start to first answer: **about 2.1s**.
+- `/`, the lesson, `/emr-practice` and the practice set returned 200, with
+  0 page errors in Chromium.
+- Blog KV came through `SUPABASE_INTERNAL_URL` → gateway.
+- `/api/cron/telegram-dispatch` returned 404 without `CRON_SECRET`.
+- `/dashboard` returned 307 to `/sign-in`. This is expected: the drill had
+  no Clerk server key, because the live Clerk keys only work on
+  synfracore.com. **Signed-in Clerk on a VPS is untested** (needs
+  verification on the real domain).
+
+**User-id remap** (`remap-user-ids.sql`) was run on a copy of the restored
+data, with a fake "new Clerk" CSV:
+- 2 users were matched by e-mail (case-insensitive) and moved together with
+  all their rows: lesson_progress 5, recent_activity 3, practice_results 2,
+  bookmarks 2, quiz_attempts 2.
+- 0 orphan rows; all 17 foreign keys were restored.
+- The unmatched user was listed.
+
+**What failed during the drill, and the fix (all now in the code):**
+1. **The offline build needed the internet for a font.** `next/font/google`
+   downloads Noto Sans Devanagari, used by the `/hi` pages, at build time.
+   - Fix: the kit now saves the font CSS and woff2 files
+     (`fonts-fetch.mjs`), and `build:offline` feeds them through Next's
+     `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` hook.
+   - Turbopack can't read a local font file, so that build uses webpack.
+   - Production font loading is unchanged.
+   - Caveat: Next documents the hook as a test hook, and the Next version is
+     pinned. Re-run the drill after any Next upgrade.
+2. **`tar` failed to restore file owners when run as root** (namespace or
+   `sudo`). Fixed with `--no-same-owner`.
+3. **Restored code was unreadable to the database container.** `umask
+   077` made the init SQL files private. Code is now cloned with `umask 022`.
+4. **The Docker `npm ci` failed on the lock file.** The repo's `.npmrc`
+   (`legacy-peer-deps=true`) wasn't copied into the image. The Dockerfile
+   now copies it, and `test:backup` checks this.
+5. **`/api/ai` offline said "launching soon"** instead of the offline
+   message. The offline check now runs first; it's still a no-op on
+   Cloudflare.

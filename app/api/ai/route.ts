@@ -85,6 +85,17 @@ export async function POST(request: Request) {
     );
   }
 
+  // E1: AI_BACKEND=off (and offline mode) answers with a clear message and
+  // never calls a model. Checked before the launch flag so offline mode always says why;
+  // unset on Cloudflare → "workers-ai", so production is unchanged.
+  const backend = aiBackend();
+  if (backend === "off") {
+    return Response.json(
+      { status: "coming_soon", message: aiOffMessage() },
+      { status: 200, headers: corsHeaders() }
+    );
+  }
+
   // Zero-cost stopgap: while the real SynfraAI tutor (per-user metering,
   // academy-scoped prompts, content boundaries) is being verified end-to-end,
   // this flag keeps the endpoint fully closed — no Workers AI call happens at
@@ -93,16 +104,6 @@ export async function POST(request: Request) {
   if (process.env.AI_ASSISTANT_ENABLED !== "true") {
     return Response.json(
       { status: "coming_soon", message: "SynfraCore AI Assistant launching soon" },
-      { status: 200, headers: corsHeaders() }
-    );
-  }
-
-  // E1: AI_BACKEND=off (and offline mode) answers with a clear message and
-  // never calls a model. Unset on Cloudflare → Workers AI, unchanged.
-  const backend = aiBackend();
-  if (backend === "off") {
-    return Response.json(
-      { status: "coming_soon", message: aiOffMessage() },
       { status: 200, headers: corsHeaders() }
     );
   }
