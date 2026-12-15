@@ -2,7 +2,7 @@
 # SynfraCore E1 — full backup kit, run by the OWNER in WSL (never by CI).
 #
 #   export SUPABASE_DB_URL='postgresql://...'   # Session pooler string, from the password manager
-#   npm run backup:full -- --out ~/synfracore-backups/$(date +%F) --clerk-csv ~/Downloads/clerk-users.csv
+#   npm run backup:full -- --out ~/synfracore-backups/$(date +%F) --clerk-csv "/mnt/c/Users/<windows-user>/Downloads/<clerk-export>.csv"
 #
 # Produces, in --out:
 #   synfracore-kit-YYYY-MM-DD.tar.gpg   (or .tar.age) the encrypted kit
@@ -104,6 +104,40 @@ done_step() { local s=$(( $(date +%s) - STEP_T )); log "   done: $STEP_NAME (${s
 
 log "SynfraCore backup $DATE → $OUT_ABS"
 
+# ---------- 0. read-only database pre-check (before anything is written) ----------
+# Prints the server's SELECT version() and stops early if this kit's pg_dump
+# (PostgreSQL 17, from $PG_IMAGE) cannot produce a dump the restore stack
+# (also PostgreSQL 17) is drilled on. Runs inside BEGIN READ ONLY — it cannot
+# change anything on the server.
+#   PG_MIN_MAJOR 15: oldest major the restore drill and supabase-compat.sql
+#                    are maintained for (Supabase projects run 15 or 17).
+#   PG_MAX_MAJOR 17: pg_dump cannot dump a server newer than itself.
+PG_MIN_MAJOR=15
+PG_MAX_MAJOR=17
+NET=()
+[[ -n "${BACKUP_DOCKER_NETWORK:-}" ]] && NET=(--network "$BACKUP_DOCKER_NETWORK")
+if [[ $SKIP_DB -eq 0 ]]; then
+  step "pre-check: server PostgreSQL version (read-only)"
+  node "$SCRIPT_DIR/pg-env.mjs" "$DB_URL_VAR" "$TMPD/pg.env" | tee -a "$LOG"
+  PRE="$(docker run --rm "${NET[@]}" --env-file "$TMPD/pg.env" "$PG_IMAGE" \
+    psql -X -q -At -v ON_ERROR_STOP=1 -c "begin transaction read only" \
+      -c "select version()" -c "show server_version_num" -c "commit" 2>>"$LOG")" \
+    || die "pre-check could not connect — nothing was dumped. See $LOG (check the Session pooler URL and that the DB password is current)"
+  SERVER_VERSION="$(printf '%s\n' "$PRE" | sed -n 1p)"
+  SERVER_NUM="$(printf '%s\n' "$PRE" | sed -n 2p)"
+  [[ "$SERVER_NUM" =~ ^[0-9]+$ ]] || die "pre-check: could not read server_version_num — nothing was dumped"
+  SERVER_MAJOR=$(( SERVER_NUM / 10000 ))
+  log "   server: $SERVER_VERSION"
+  if (( SERVER_MAJOR > PG_MAX_MAJOR )); then
+    die "UNSUPPORTED: the server is PostgreSQL $SERVER_MAJOR, newer than this kit's pg_dump ($PG_MAX_MAJOR). Nothing was dumped. Update PG_IMAGE/STACK_IMAGES and PG_MAX_MAJOR in scripts/backup/backup-full.sh to postgres:$SERVER_MAJOR, re-run the restore drill (DISASTER-RECOVERY.md Part 4), then back up."
+  fi
+  if (( SERVER_MAJOR < PG_MIN_MAJOR )); then
+    die "UNSUPPORTED: the server is PostgreSQL $SERVER_MAJOR, older than $PG_MIN_MAJOR, which this kit's restore is drilled on. Nothing was dumped. Run the restore drill against a $SERVER_MAJOR dump first, then lower PG_MIN_MAJOR."
+  fi
+  log "   supported (PostgreSQL $PG_MIN_MAJOR–$PG_MAX_MAJOR)"
+  done_step
+fi
+
 # ---------- 1. code ----------
 step "code: git bundle of every branch and tag"
 cd "$REPO"
@@ -152,9 +186,6 @@ fi
 DB_STATUS="skipped"
 if [[ $SKIP_DB -eq 0 ]]; then
   step "database: pg_dump of schema public via $PG_IMAGE (URL from \$$DB_URL_VAR, never printed)"
-  node "$SCRIPT_DIR/pg-env.mjs" "$DB_URL_VAR" "$TMPD/pg.env" | tee -a "$LOG"
-  NET=()
-  [[ -n "${BACKUP_DOCKER_NETWORK:-}" ]] && NET=(--network "$BACKUP_DOCKER_NETWORK")
   docker run --rm "${NET[@]}" --env-file "$TMPD/pg.env" --user "$(id -u):$(id -g)" \
     -v "$KIT/db:/out" -v "$SCRIPT_DIR/sql:/sql:ro" "$PG_IMAGE" sh -euc '
       v=$(psql -X -At -c "show server_version_num")

@@ -1224,8 +1224,17 @@ the top). This is the summary.
     cron; it answers 404 without the secret.
   - `SUPABASE_INTERNAL_URL` is the server-side Supabase URL inside Docker.
 - **New Clerk account:** run `scripts/backup/sql/remap-user-ids.sql`
-  before anyone signs in. `relink_user_id()` only moves 4 tables (see
-  Known-Open Items).
+  before anyone signs in. `relink_user_id()` can't re-link a user who
+  has progress (see Known-Open Items).
+- **Cloudflare can't switch these on:** `next.config.ts` compiles the build
+  target into the bundle (`SYNFRA_BUILD_TARGET`, "cloudflare" for
+  `pages:build`), and every switch above is gated on `offCloudflare()`
+  (`lib/runtime/target.ts`). The Cloudflare build **fails** if
+  `OFFLINE_MODE=true` or any other E1 variable is set in its build env, or
+  appears in `wrangler.jsonc` `vars` / `env.<name>.vars`
+  (`scripts/lib/build-target.mjs`). A variable added later in the
+  Cloudflare dashboard can't fail a build that already happened; it is
+  ignored at runtime instead.
 - **Guards:** `npm run test:backup` (in predeploy). The restore drill
   (`scripts/backup/drill/`) needs Docker and is run by hand. It is not in
   predeploy.
@@ -1244,8 +1253,9 @@ the top). This is the summary.
 - **Every October**: the ICD-10-CM fiscal-year update — add the new FY
   codes file, then re-run `check:icd10-sitewide` and `validate:emr-cases`
   against it.
-- **Monthly (owner)**: the E1 backup — Clerk user export, then
-  `npm run backup:full -- --out ~/synfracore-backups/$(date +%F) --clerk-csv <export>.csv`
+- **Monthly, and before any production DB migration (owner)**: the E1
+  backup — Clerk user export, then
+  `npm run backup:full -- --out ~/synfracore-backups/$(date +%F) --clerk-csv "/mnt/c/Users/<windows-user>/Downloads/<clerk-export>.csv"`
   in the WSL build folder, then copy the encrypted kit + `.sha256` to the
   external drive and the cloud location; keep the last 6.
   `docs/DISASTER-RECOVERY.md` §2 has the exact steps.
@@ -1532,13 +1542,25 @@ writeup.
 
 ### Open items
 
-- **`relink_user_id()` moves only 4 tables** (found by E1, 2026-12-15):
-  `users`, `user_domain_preferences`, `recent_activity` and
-  `paper_attempts`. When `ensureUser` re-links a user after an e-mail
-  collision (for example a Clerk instance change), it leaves
-  `lesson_progress`, `practice_results`, `bookmarks`, `quiz_attempts`,
-  `social_connections` and `scheduled_posts` on the old id. The live
-  function is unchanged. For a planned move to a new Clerk account, use
+- **`relink_user_id()` fails for any user with progress** (found by E1,
+  2026-12-15; corrected the same day — an earlier note here said it
+  "orphans" rows, which is wrong). It updates `users.id` first, then only
+  `user_domain_preferences`, `recent_activity` and `paper_attempts` (the
+  only 3 foreign keys made `DEFERRABLE`). Every other foreign key to
+  `users(id)` is `NO ACTION`, not deferrable, so if the user has even one
+  row in `lesson_progress`, `practice_results`, `bookmarks`,
+  `quiz_attempts`, `social_connections` or `scheduled_posts`, the first
+  UPDATE fails and the whole call rolls back (reproduced on a scratch
+  Postgres 17 with the repo schema). Result: **no data is lost**, but that
+  learner is stuck — the old data stays under the old id, `ensureUser`
+  logs `relink_user_id RPC failed`, and the new id has no `users` row, so
+  new progress can't be saved. It only runs on an e-mail collision (same
+  e-mail, different Clerk id: account deleted and re-created, or a Clerk
+  instance change). Live occurrence unknown — check Workers logs for
+  `relink_user_id RPC failed`, and after the first backup compare the
+  Clerk CSV ids with `users.id`. The live function and FK settings are
+  assumed to match the repo SQL (needs verification). The live function is
+  unchanged. For a planned move to a new Clerk account, use
   `scripts/backup/sql/remap-user-ids.sql`, which moves every referencing
   column. Fixing the function itself is a separate, reviewed DB change.
 - **E1 owner steps outstanding:**

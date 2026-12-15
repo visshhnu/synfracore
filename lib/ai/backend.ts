@@ -9,11 +9,13 @@
 // Offline mode always resolves to "off" unless an OpenAI-compatible base URL
 // on this machine is configured (a local model needs no internet).
 
-import { isOfflineMode } from "@/lib/runtime/target";
+import { isOfflineMode, offCloudflare } from "@/lib/runtime/target";
 
 export type AiBackend = "workers-ai" | "off" | "openai-compatible";
 
 export function aiBackend(): AiBackend {
+  // Cloudflare build: always Workers AI, whatever AI_BACKEND says.
+  if (!offCloudflare()) return "workers-ai";
   const v = process.env.AI_BACKEND;
   if (v === "openai-compatible" && process.env.AI_OPENAI_BASE_URL) {
     if (!isOfflineMode()) return "openai-compatible";

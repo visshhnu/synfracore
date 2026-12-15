@@ -30,18 +30,26 @@ Claude Code builds and maintains everything in this runbook. **The owner only:**
    Clerk Dashboard → the production instance → **Settings → User exports** →
    Export, then Download. The Dashboard export is available to workspace
    admins and owners and asks you to verify your identity first.
-   **The CSV contains password digests and TOTP secrets.** It goes straight
-   into the backup command and is then deleted from Downloads. Never e-mail
-   it or upload it anywhere unencrypted.
-3. **Runs `npm run backup:full`** every month, and before any big change.
-4. **Keeps the encryption passphrase and every secret value in the password
-   manager.** The kit itself holds secret *names* only. The password manager
-   needs these values, all in one entry: `CERT_ID_SECRET`, `CLERK_SECRET_KEY`,
+   **The CSV contains password digests and TOTP secrets.** The browser saves
+   it in the Windows Downloads folder, which WSL sees as
+   `/mnt/c/Users/<windows-user>/Downloads/<clerk-export>.csv`. It goes straight into the backup command and is then deleted
+   from Downloads. Never e-mail it or upload it anywhere unencrypted.
+3. **Runs `npm run backup:full` on the schedule below.**
+4. **Keeps every secret value in the password manager.** The kit itself
+   holds secret *names* only. One password-manager entry holds:
+   `CERT_ID_SECRET` (must survive any rebuild unchanged, or every issued
+   certificate ID stops verifying), `CLERK_SECRET_KEY`,
    `CLERK_WEBHOOK_SIGNING_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, the Supabase
-   DB password, `RESEND_API_KEY`, `DIGEST_SECRET`, `TELEGRAM_BOT_TOKEN`,
-   `INSTAGRAM_APP_SECRET`, and the kit passphrase.
-5. **Copies each kit** to an external drive and one cloud location.
-6. **Does one restore drill personally**, on target A, after the first real
+   DB password, the Session pooler connection string, `RESEND_API_KEY`,
+   `DIGEST_SECRET`, `TELEGRAM_BOT_TOKEN` and `INSTAGRAM_APP_SECRET`.
+5. **Keeps the kit passphrase apart from those secrets:**
+   - in its **own** password-manager entry, not the secrets entry above, so
+     one leaked entry never exposes both a kit and the key to open it; and
+   - **one offline copy** — written on paper or on a drive that never
+     connects to the internet — kept somewhere other than the external
+     backup drive, so losing the password manager doesn't lock every kit.
+6. **Copies each kit** to an external drive and one cloud location.
+7. **Does one restore drill personally**, on target A, after the first real
    backup, following this runbook, and writes down anything unclear.
 
 ---
@@ -82,7 +90,19 @@ folder.
 
 ---
 
-## 2. Making a backup (monthly)
+## 2. Making a backup
+
+### Schedule
+
+| When | Why |
+| --- | --- |
+| **Monthly**, first week of the month | Caps data loss at about one month. |
+| **Before any database migration** — any SQL run against production (`docs/*.sql`, `supabase/sql/*.sql`, a dashboard SQL-editor change, a slug-rename backfill) | A migration is the most likely way to damage data; the kit made just before it is the way back. Name the folder `$(date +%F)-pre-<change>`. |
+| Before a Clerk, Supabase or Cloudflare account/plan change | Same reason. |
+
+A pre-migration kit counts as that month's kit only if it was a full run
+(no `--skip-*`, no `--no-clerk`).
+
 
 ### One-time setup (WSL)
 
@@ -90,8 +110,10 @@ folder.
    `docs/OPERATIONAL-GUIDE.md` §2). The backup only reads from it.
 2. Docker Desktop must be running, with WSL integration on. The backup runs
    `pg_dump` from the `postgres:17-alpine` image, so the PostgreSQL client
-   version always matches. It refuses to run against a server newer than
-   17.
+   version always matches. Before dumping, a read-only pre-check prints the
+   server's `SELECT version()` and stops with a clear message if the server
+   is newer than 17 (pg_dump can't dump a newer server) or older than 15
+   (the restore isn't drilled on it).
 3. `npx wrangler login` (once) so the KV export can read `BLOG_KV`.
 4. **Supabase Session pooler connection string.** In the Supabase dashboard,
    open the project, click **Connect** (top bar), and choose **Session
@@ -103,7 +125,7 @@ folder.
    (port 5432) for `pg_dump` over IPv4. The Transaction pooler (port 6543) is
    not suitable for dumps.
 
-### Every month
+### Each backup
 
 ```bash
 cd ~/synfracore-build && git pull --ff-only
@@ -111,9 +133,12 @@ cd ~/synfracore-build && git pull --ff-only
 # 2. Put the connection string in this shell only (paste from the password manager; it is not saved):
 read -rs SUPABASE_DB_URL && export SUPABASE_DB_URL
 # 3. Run the backup. gpg asks for the passphrase twice, then once more to check the file.
-npm run backup:full -- --out ~/synfracore-backups/$(date +%F) --clerk-csv ~/Downloads/<clerk-export>.csv
+#    The first step is a read-only check: it prints the server's SELECT version()
+#    and stops, before anything is dumped, if the server is outside PostgreSQL 15–17.
+#    The browser saved the Clerk CSV on Windows; WSL sees Windows' Downloads under /mnt/c:
+npm run backup:full -- --out ~/synfracore-backups/$(date +%F) --clerk-csv "/mnt/c/Users/<windows-user>/Downloads/<clerk-export>.csv"
 unset SUPABASE_DB_URL
-rm ~/Downloads/<clerk-export>.csv
+rm "/mnt/c/Users/<windows-user>/Downloads/<clerk-export>.csv"
 ```
 
 Options: `--no-clerk` (if there is no export this time; recorded as missing),
@@ -362,8 +387,12 @@ Do shared steps 1–5 (code and dependencies) first. Then:
 4. **C4, Remap user ids. Do this before anyone signs in.** A new Clerk
    account gives every user a **new id**. `users.id` and every `user_id`
    column hold the old ones.
-   - **Do not rely on `relink_user_id()`:** it only moves 4 tables and
-     orphans `lesson_progress`, `practice_results`, `bookmarks` and others.
+   - **Do not rely on `relink_user_id()`:** it updates `users.id` and only
+     3 child tables. For any user who has rows in `lesson_progress`,
+     `practice_results`, `bookmarks` and other tables whose foreign key is
+     not deferrable, the call fails on that foreign key and rolls back
+     completely (tested on a scratch database, 2026-12-15): nothing moves,
+     the user keeps the old id, and the new sign-in can't save progress.
    - Export the **new** account's users (CSV), then:
      ```bash
      node scripts/backup/build-user-map.mjs new-clerk-users.csv > new-ids.csv

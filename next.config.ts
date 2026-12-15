@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { computeBuildId } from "./scripts/lib/build-id.mjs";
 import { resolveBuildTarget, buildTargetConfig } from "./scripts/lib/build-target.mjs";
 
@@ -6,7 +8,9 @@ import { resolveBuildTarget, buildTargetConfig } from "./scripts/lib/build-targe
 // returned unchanged. "node"/"offline" add Node standalone output (Docker /
 // local machine). Throws if OFFLINE_MODE is set for any non-offline build —
 // see scripts/lib/build-target.mjs and docs/DISASTER-RECOVERY.md.
-const buildTarget = resolveBuildTarget();
+const buildTarget = resolveBuildTarget(process.env, {
+  wranglerText: readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"),
+});
 
 const nextConfig: NextConfig = {
   // Deterministic build ID (upload-size fix, 2026-12-13): a hash of the code

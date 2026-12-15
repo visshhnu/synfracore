@@ -11,7 +11,7 @@
 
 import { createServiceRoleClient } from "@/lib/supabase/serviceRole";
 import { dispatchDueTelegramPosts } from "@/lib/social/telegramDispatch";
-import { isOfflineMode } from "@/lib/runtime/target";
+import { isOfflineMode, offCloudflare } from "@/lib/runtime/target";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +25,9 @@ function sameSecret(a: string, b: string): boolean {
 }
 
 export async function POST(request: Request) {
+  // Cloudflare build: always 404 (the Cron Trigger in custom-worker.ts does
+  // this job there), even if a CRON_SECRET variable is added.
+  if (!offCloudflare()) return new Response(null, { status: 404 });
   const secret = process.env.CRON_SECRET;
   if (!secret || secret.length < MIN_SECRET_LENGTH) {
     return new Response(null, { status: 404 });

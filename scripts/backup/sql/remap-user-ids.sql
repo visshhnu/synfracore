@@ -8,10 +8,12 @@
 -- an empty dashboard.
 --
 -- Why not relink_user_id(): that function (docs/relink-user-id-fix.sql)
--- only moves users, user_domain_preferences, recent_activity and
--- paper_attempts. It leaves lesson_progress, practice_results, bookmarks,
--- quiz_attempts, social_connections, scheduled_posts and any later table
--- behind. This script finds the columns itself: every foreign key that
+-- updates users.id and then only user_domain_preferences, recent_activity
+-- and paper_attempts (the only deferrable foreign keys). For a user with
+-- rows in lesson_progress, practice_results, bookmarks, quiz_attempts,
+-- social_connections or scheduled_posts, the users update fails on that
+-- table's NO ACTION foreign key and the whole call rolls back — nothing
+-- moves. This script finds the columns itself: every foreign key that
 -- points at users(id), plus every TEXT column named user_id in public.
 --
 -- How (docs/DISASTER-RECOVERY.md, "Rebuild online", step "Remap users"):

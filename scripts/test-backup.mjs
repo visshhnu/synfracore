@@ -22,7 +22,7 @@ import {
   envNamesFrom, secretsTemplate, signJwtHS256, sha256File,
 } from "./backup/lib.mjs";
 import { kvToSql } from "./backup/kv-to-sql.mjs";
-import { resolveBuildTarget, buildTargetConfig, CLERK_ALIASES } from "./lib/build-target.mjs";
+import { resolveBuildTarget, buildTargetConfig, CLERK_ALIASES, E1_OVERRIDE_VARS, stripJsonc, wranglerVarViolations } from "./lib/build-target.mjs";
 import { parseEnvText } from "./portable/env-file.mjs";
 import { writeFontMocks } from "./portable/font-mocks.mjs";
 
@@ -146,6 +146,48 @@ try {
   ok(!sql.includes("ratelimit:"), "KV: rate-limit keys never loaded");
 }
 
+// ---------- E1 override variables can't reach the Cloudflare build ----------
+{
+  for (const v of E1_OVERRIDE_VARS.filter((x) => x !== "OFFLINE_MODE")) {
+    throws(() => resolveBuildTarget({ [v]: "x" }), `Cloudflare build fails with ${v} in the build env`, /Cloudflare/);
+    ok(resolveBuildTarget({ [v]: "x", SYNFRA_BUILD_TARGET: "node" }) === "node", `node build accepts ${v}`);
+  }
+  ok(resolveBuildTarget({ KV_BACKEND: "" }) === "cloudflare", "empty override var is allowed");
+  const realWrangler = readFileSync(join(ROOT, "wrangler.jsonc"), "utf8");
+  ok(wranglerVarViolations(realWrangler).length === 0, "real wrangler.jsonc has no E1 vars");
+  ok(resolveBuildTarget({}, { wranglerText: realWrangler }) === "cloudflare", "real wrangler.jsonc passes the guard");
+  // Planted in memory only, never on disk.
+  for (const v of [...E1_OVERRIDE_VARS, "SYNFRA_BUILD_TARGET"]) {
+    const planted = realWrangler.replace(/"vars"\s*:\s*\{/, `"vars": { "${v}": "x",`);
+    ok(planted !== realWrangler, `plant of ${v} applied`);
+    throws(() => resolveBuildTarget({}, { wranglerText: planted }), `wrangler.jsonc vars with ${v} fails the build`, /wrangler/);
+  }
+  const envPlant = realWrangler.replace(/^\{/, `{ "env": { "staging": { "vars": { "KV_BACKEND": "postgres" } } },`);
+  ok(wranglerVarViolations(envPlant).includes("env.staging.vars.KV_BACKEND"), "env.<name>.vars is checked too");
+  ok(wranglerVarViolations('{ /* "vars": {"KV_BACKEND":"x"} */ "name": "a" }').length === 0, "commented-out var is ignored");
+  ok(stripJsonc('{"u":"https://x.dev/a"} // c').includes("https://x.dev/a"), "stripJsonc keeps // inside strings");
+  // Every adapter is statically gated on offCloudflare().
+  const gated = {
+    "lib/rateLimit.ts": /offCloudflare\(\)\s*&&\s*process\.env\.KV_BACKEND/,
+    "lib/ai/backend.ts": /if \(!offCloudflare\(\)\) return "workers-ai"/,
+    "lib/supabase/url.ts": /offCloudflare\(\)\s*&&\s*process\.env\.SUPABASE_INTERNAL_URL/,
+    "app/api/cron/telegram-dispatch/route.ts": /if \(!offCloudflare\(\)\) return new Response\(null, \{ status: 404 \}\)/,
+  };
+  for (const [file, re] of Object.entries(gated)) ok(re.test(readFileSync(join(ROOT, file), "utf8")), `${file} gated on offCloudflare()`);
+  const tgt = readFileSync(join(ROOT, "lib/runtime/target.ts"), "utf8");
+  ok(/isOfflineMode[\s\S]*runtimeTarget\(\) === "offline" && process\.env\.OFFLINE_MODE === "true"/.test(tgt), "isOfflineMode needs the compiled-in offline target");
+}
+
+// ---------- backup-full.sh: read-only version pre-check runs first ----------
+{
+  const sh = readFileSync(join(ROOT, "scripts/backup/backup-full.sh"), "utf8");
+  const pre = sh.indexOf("pre-check: server PostgreSQL version");
+  ok(pre > 0 && pre < sh.indexOf('step "code:') && pre < sh.indexOf('step "database:'), "version pre-check runs before code/database steps");
+  ok(/begin transaction read only/.test(sh) && /select version\(\)/.test(sh), "pre-check is read-only and prints SELECT version()");
+  ok(/SERVER_MAJOR > PG_MAX_MAJOR/.test(sh) && /SERVER_MAJOR < PG_MIN_MAJOR/.test(sh) && /UNSUPPORTED/.test(sh), "pre-check stops on unsupported majors");
+  ok(/PG_MAX_MAJOR=17/.test(sh) && /PG_IMAGE="postgres:17-alpine"/.test(sh), "PG_MAX_MAJOR matches the pg_dump image");
+}
+
 // ---------- OFFLINE_MODE build guard ----------
 {
   ok(resolveBuildTarget({}) === "cloudflare", "no variables → Cloudflare build");
@@ -160,7 +202,8 @@ try {
   throws(() => resolveBuildTarget({ SYNFRA_BUILD_TARGET: "vercel" }), "unknown target fails", /not valid/);
   ok(resolveBuildTarget({ OFFLINE_MODE: "true", SYNFRA_BUILD_TARGET: "offline", npm_lifecycle_event: "build:offline" }) === "offline", "npm run build:offline is allowed");
   ok(resolveBuildTarget({ SYNFRA_BUILD_TARGET: "node" }) === "node", "node target allowed");
-  ok(Object.keys(buildTargetConfig("cloudflare")).length === 0, "Cloudflare config gets NO extra fields");
+  ok(JSON.stringify(buildTargetConfig("cloudflare")) === JSON.stringify({ env: { SYNFRA_BUILD_TARGET: "cloudflare" } }), "Cloudflare config gets only the compiled-in target");
+  ok(buildTargetConfig("node").env?.SYNFRA_BUILD_TARGET === "node" && buildTargetConfig("offline").env?.SYNFRA_BUILD_TARGET === "offline", "node/offline compile in their target");
   ok(buildTargetConfig("node").output === "standalone" && !buildTargetConfig("node").turbopack, "node: standalone, no Clerk aliases");
   ok(buildTargetConfig("offline").turbopack?.resolveAlias?.["@clerk/nextjs/server"] === "./lib/offline/clerk-server.ts", "offline: Clerk aliased");
 }
