@@ -1,0 +1,92 @@
+# SynfraCore E1 — self-hosted stack (offline mode, or any Linux VPS).
+# docs/DISASTER-RECOVERY.md explains every step. This file is NEVER part of
+# the Cloudflare deploy.
+#
+# Services
+#   db       PostgreSQL 17 + Supabase-compatible roles and auth.jwt()
+#   rest     PostgREST — the same REST API supabase-js talks to on Supabase
+#   gateway  nginx: serves PostgREST under /rest/v1, like Supabase's URL
+#   app      (profile "app") the Next.js Node build of SynfraCore
+#
+# Secrets come from an env file made by scripts/backup/make-local-keys.mjs
+# (.env.offline or .env.selfhost, both gitignored):
+#   docker compose --env-file .env.offline -f deploy/docker/docker-compose.yml up -d db rest gateway
+#
+# Every port is bound to 127.0.0.1 only. On a VPS, Caddy (Caddyfile.example)
+# is the only thing listening publicly.
+
+name: synfracore
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: synfracore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing — create the env file with scripts/backup/make-local-keys.mjs}
+      AUTHENTICATOR_PASSWORD: ${AUTHENTICATOR_PASSWORD:?missing}
+    volumes:
+      - synfra-db:/var/lib/postgresql/data
+      - ../../scripts/backup/sql/supabase-compat.sql:/docker-entrypoint-initdb.d/01-supabase-compat.sql:ro
+      - ./db-init/02-authenticator.sh:/docker-entrypoint-initdb.d/02-authenticator.sh:ro
+      - ${RESTORE_DIR:-./empty-restore}:/restore:ro
+    ports:
+      - "127.0.0.1:54322:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d synfracore"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  rest:
+    image: postgrest/postgrest:v13.0.7
+    restart: unless-stopped
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${AUTHENTICATOR_PASSWORD}@db:5432/synfracore
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${PGRST_JWT_SECRET:?missing}
+      PGRST_DB_CHANNEL_ENABLED: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  gateway:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    volumes:
+      - ./gateway.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:54321:8000"
+    depends_on:
+      - rest
+
+  app:
+    profiles: ["app"]
+    image: synfracore-app:${APP_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      args:
+        # NEXT_PUBLIC_* values are baked into the browser bundle at build
+        # time (Next.js rule), so the image is built for one domain/project.
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?missing}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?missing}
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:-}
+        NEXT_PUBLIC_CF_BEACON_TOKEN: ${NEXT_PUBLIC_CF_BEACON_TOKEN:-}
+    restart: unless-stopped
+    env_file:
+      - ${APP_ENV_FILE:-../../.env.selfhost}
+    environment:
+      SYNFRA_BUILD_TARGET: node
+      # Server-side calls go straight to the gateway inside the network.
+      # Remove this line when using Supabase cloud instead of the local db.
+      SUPABASE_INTERNAL_URL: ${SUPABASE_INTERNAL_URL:-http://gateway:8000}
+      KV_BACKEND: postgres
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - gateway
+
+volumes:
+  synfra-db:

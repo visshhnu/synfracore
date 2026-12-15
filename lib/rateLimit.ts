@@ -13,6 +13,7 @@
 // take down the endpoint.
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { createPostgresKv } from "@/lib/kv/postgresKv";
 
 // Confirmed live (2026-07-08) that (globalThis as any).BLOG_KV — the access
 // pattern app/api/blog/route.ts had used since before this file existed —
@@ -35,6 +36,16 @@ declare global {
 }
 
 export function getBlogKv(): KVNamespaceLike | undefined {
+  // E1 portable/offline hosting: KV_BACKEND=postgres swaps Cloudflare KV for
+  // the kv_store table (lib/kv/postgresKv.ts). Unset on Cloudflare, so the
+  // production path below is unchanged.
+  if (process.env.KV_BACKEND === "postgres") {
+    try {
+      return createPostgresKv();
+    } catch {
+      return undefined;
+    }
+  }
   try {
     return getCloudflareContext().env.BLOG_KV;
   } catch {

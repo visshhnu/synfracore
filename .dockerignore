@@ -1,0 +1,19 @@
+# SynfraCore E1 — keep the Docker build context small and secret-free.
+# Only deploy/docker/Dockerfile uses this; the Cloudflare build never does.
+node_modules
+.next
+.open-next
+.wrangler
+.vercel
+.git
+.claude
+.env
+.env.*
+!.env.example
+backups
+*.age
+*.gpg
+*.dump
+docs
+reports
+tsconfig.tsbuildinfo

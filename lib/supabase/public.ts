@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { serverSupabaseUrl } from "./url";
 import { getFirstPaperByExamType, type QuestionPaper } from "@/lib/supabase/questionBank";
 import { getCollectionsBySubject, type PyqCollection } from "@/lib/supabase/pyqBank";
 
@@ -19,7 +20,7 @@ let publicClient: SupabaseClient | null = null;
 export function createSupabasePublicClient(): SupabaseClient {
   if (!publicClient) {
     publicClient = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      serverSupabaseUrl(),
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
       { auth: { persistSession: false, autoRefreshToken: false } }
     );

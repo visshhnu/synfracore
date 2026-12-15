@@ -1,5 +1,12 @@
 import type { NextConfig } from "next";
 import { computeBuildId } from "./scripts/lib/build-id.mjs";
+import { resolveBuildTarget, buildTargetConfig } from "./scripts/lib/build-target.mjs";
+
+// E1 (disaster recovery): unset SYNFRA_BUILD_TARGET = the Cloudflare build,
+// returned unchanged. "node"/"offline" add Node standalone output (Docker /
+// local machine). Throws if OFFLINE_MODE is set for any non-offline build —
+// see scripts/lib/build-target.mjs and docs/DISASTER-RECOVERY.md.
+const buildTarget = resolveBuildTarget();
 
 const nextConfig: NextConfig = {
   // Deterministic build ID (upload-size fix, 2026-12-13): a hash of the code
@@ -124,6 +131,7 @@ const nextConfig: NextConfig = {
       // silently no-op in production despite working in local `next dev`.
     ];
   },
+  ...buildTargetConfig(buildTarget),
 };
 
 export default nextConfig;
@@ -133,4 +141,5 @@ export default nextConfig;
 // getCloudflareContext() calls (lib/rateLimit.ts) would silently return no
 // bindings, masking a real config issue until it's actually deployed.
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
-initOpenNextCloudflareForDev();
+// Cloudflare target only: the Node/offline builds have no Worker bindings.
+if (buildTarget === "cloudflare") initOpenNextCloudflareForDev();

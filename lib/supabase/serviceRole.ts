@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { serverSupabaseUrl } from "./url";
 
 // Service-role Supabase client — bypasses RLS entirely (Postgres/Supabase
 // BYPASSRLS on the service_role connection). Server-only; SUPABASE_SERVICE_
@@ -39,7 +40,7 @@ export function createServiceRoleClient() {
     );
   }
   return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    serverSupabaseUrl(),
     process.env.SUPABASE_SERVICE_ROLE_KEY
   );
 }

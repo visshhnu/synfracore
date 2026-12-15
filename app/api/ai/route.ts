@@ -1,6 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getBlogKv, isRateLimited } from "@/lib/rateLimit";
+import { aiBackend, aiOffMessage, openAiCompatibleRunner } from "@/lib/ai/backend";
 
 // Locked to the site's own origin — this endpoint is never meant to be
 // called cross-origin. (Note: CORS headers only govern whether a *browser*
@@ -96,6 +97,16 @@ export async function POST(request: Request) {
     );
   }
 
+  // E1: AI_BACKEND=off (and offline mode) answers with a clear message and
+  // never calls a model. Unset on Cloudflare → Workers AI, unchanged.
+  const backend = aiBackend();
+  if (backend === "off") {
+    return Response.json(
+      { status: "coming_soon", message: aiOffMessage() },
+      { status: 200, headers: corsHeaders() }
+    );
+  }
+
   // Sitewide daily-quota gate — reuses the same KV namespace and rate-limit
   // primitive already used for blog-comment abuse deterrence
   // (lib/rateLimit.ts), just keyed by UTC date instead of by IP. Fails open
@@ -116,7 +127,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const ai = getAiBinding();
+    const ai = backend === "openai-compatible" ? openAiCompatibleRunner() : getAiBinding();
     if (!ai) {
       return Response.json(
         { error: { message: "AI binding unavailable" } },

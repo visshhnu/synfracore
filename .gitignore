@@ -18,3 +18,12 @@ docs/Vishnu prepared content/
 docs/learnwithsynfracore/
 docs/CPC & HHCoder/
 docs/HAL/
+
+# E1 disaster recovery — backup output and local-only keys never enter the
+# repo (it is public). Kits live outside the repo; these are a safety net.
+backups/
+*.age
+*.gpg
+*.dump
+.env.offline
+.env.selfhost

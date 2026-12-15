@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { serverSupabaseUrl } from "./url";
 import { getAuthSafely } from "@/lib/clerk/authFallback";
 
 // Server-side Supabase client (Server Components, Route Handlers, Server
@@ -6,7 +7,7 @@ import { getAuthSafely } from "@/lib/clerk/authFallback";
 // See CLAUDE.md: RLS policies must check auth.jwt()->>'sub', not auth.uid().
 export function createSupabaseServerClient() {
   return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    serverSupabaseUrl(),
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       // getAuthSafely() already swallows auth() failures and falls back to
