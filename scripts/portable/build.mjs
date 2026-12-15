@@ -10,9 +10,11 @@
 // next.config.ts refuses OFFLINE_MODE outside `npm run build:offline`.
 
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { loadEnvFile } from "./env-file.mjs";
+import { writeFontMocks } from "./font-mocks.mjs";
+import { tmpdir } from "node:os";
 
 const mode = process.argv[2];
 if (mode !== "node" && mode !== "offline") {
@@ -37,6 +39,14 @@ if (mode === "offline" && env.OFFLINE_MODE !== "true") {
 }
 if (mode === "node") delete env.OFFLINE_MODE;
 
+// No internet: next/font/google cannot download its fonts. SYNFRA_FONT_CACHE
+// points at the kit's saved copy (deps/google-fonts, made by
+// scripts/backup/fonts-fetch.mjs); see scripts/portable/font-mocks.mjs.
+if (env.SYNFRA_FONT_CACHE) {
+  env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES = writeFontMocks(env.SYNFRA_FONT_CACHE, mkdtempSync(join(tmpdir(), "synfra-fonts-")));
+  console.log(`build: Google fonts from ${env.SYNFRA_FONT_CACHE} (no download)`);
+}
+
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const steps = pkg.scripts["pages:build"].split("&&").map((s) => s.trim());
 const preSteps = steps.slice(0, steps.findIndex((s) => s.startsWith("opennextjs-cloudflare")));
@@ -56,7 +66,12 @@ for (const step of preSteps) {
   run(cmd, args);
 }
 rmSync(join(root, ".next"), { recursive: true, force: true });
-run(process.execPath, [join(root, "node_modules", "next", "dist", "bin", "next"), "build"]);
+// With the saved fonts, build with webpack: its next/font loader reads a
+// font file from a local path, Turbopack's does not (tested 2026-12-15:
+// "Can't resolve '@vercel/turbopack-next/internal/font/google/font'").
+// The webpack build is already the dev-server path (npm run dev uses it).
+const nextArgs = env.SYNFRA_FONT_CACHE ? ["build", "--webpack"] : ["build"];
+run(process.execPath, [join(root, "node_modules", "next", "dist", "bin", "next"), ...nextArgs]);
 
 // Standalone output does not include public/ or .next/static — copy them in
 // so `node .next/standalone/server.js` works on its own (the Dockerfile

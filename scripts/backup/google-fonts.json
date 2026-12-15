@@ -1,0 +1,11 @@
+{
+  "_comment": "E1: every next/font/google font the app uses, with the exact CSS URL Next.js requests at build time. backup:full saves these (CSS + woff2) into the kit so an OFFLINE build works; test:backup fails if a next/font/google import is added without an entry here.",
+  "fonts": [
+    {
+      "family": "Noto Sans Devanagari",
+      "import": "Noto_Sans_Devanagari",
+      "source": "app/hi/learn/[board]/[subject]/[chapter]/page.tsx",
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@100..900&display=swap"
+    }
+  ]
+}

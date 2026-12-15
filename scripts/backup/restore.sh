@@ -55,11 +55,11 @@ done_step() { log "   ok ($(( $(date +%s) - STEP_T ))s)"; }
 step "1/9 decrypt $(basename "$KIT_FILE")"
 if [[ -f "$KIT_FILE.sha256" ]]; then (cd "$(dirname "$KIT_FILE")" && sha256sum -c --quiet "$(basename "$KIT_FILE").sha256") || die "encrypted file does not match its .sha256 — corrupted copy"; fi
 case "$KIT_FILE" in
-  *.age) command -v age >/dev/null || die "age is not installed"; age -d "$KIT_FILE" | tar -x -C "$INTO" ;;
+  *.age) command -v age >/dev/null || die "age is not installed"; age -d "$KIT_FILE" | tar --no-same-owner -x -C "$INTO" ;;
   *.gpg)
     GPG=(gpg --quiet --no-symkey-cache)
     [[ -n "$PASSFILE" ]] && GPG+=(--batch --pinentry-mode loopback --passphrase-file "$PASSFILE")
-    "${GPG[@]}" --decrypt "$KIT_FILE" | tar -x -C "$INTO" ;;
+    "${GPG[@]}" --decrypt "$KIT_FILE" | tar --no-same-owner -x -C "$INTO" ;;
   *) die "unknown kit type (expected .tar.gpg or .tar.age)" ;;
 esac
 KIT="$INTO/kit"
@@ -75,7 +75,7 @@ done_step
 step "3/9 install Node.js from the kit"
 TARBALL="$(ls "$KIT"/deps/node-v*-linux-x64.tar.xz 2>/dev/null | head -1)"
 if [[ -n "$TARBALL" ]]; then
-  mkdir -p "$INTO/node" && tar -xJf "$TARBALL" -C "$INTO/node" --strip-components 1
+  mkdir -p "$INTO/node" && tar --no-same-owner -xJf "$TARBALL" -C "$INTO/node" --strip-components 1
   export PATH="$INTO/node/bin:$PATH"
 fi
 command -v node >/dev/null || die "no Node.js: the kit has no tarball and none is installed"
@@ -84,7 +84,10 @@ done_step
 
 # 4. code
 step "4/9 restore code from the git bundle"
-git clone -q -b main "$KIT/code/synfracore.bundle" "$INTO/synfracore"
+# Code is public: clone it world-readable (umask 022) so the database
+# container's init scripts (run as the postgres user) can read the files
+# mounted from deploy/ and scripts/backup/sql/. Kit files and keys stay 0600.
+(umask 022 && git clone -q -b main "$KIT/code/synfracore.bundle" "$INTO/synfracore")
 cd "$INTO/synfracore"
 [[ "$(git rev-parse HEAD)" == "$(cat "$KIT/code/main-hash.txt")" ]] || die "restored main does not match the kit's main hash"
 node scripts/backup/manifest.mjs verify "$KIT"
@@ -139,7 +142,11 @@ fi
 # 9. build
 if [[ $SKIP_BUILD -eq 0 ]]; then
   step "9/9 npm run build:offline"
-  npm run build:offline
+  if [[ -f "$KIT/deps/google-fonts/fonts.json" ]]; then
+    SYNFRA_FONT_CACHE="$KIT/deps/google-fonts" npm run build:offline
+  else
+    npm run build:offline
+  fi
   done_step
 fi
 

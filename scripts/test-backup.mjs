@@ -24,6 +24,7 @@ import {
 import { kvToSql } from "./backup/kv-to-sql.mjs";
 import { resolveBuildTarget, buildTargetConfig, CLERK_ALIASES } from "./lib/build-target.mjs";
 import { parseEnvText } from "./portable/env-file.mjs";
+import { writeFontMocks } from "./portable/font-mocks.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let pass = 0;
@@ -229,6 +230,39 @@ try {
   ok(/status: 404/.test(cron) && /MIN_SECRET_LENGTH/.test(cron), "cron route is inert (404) without a long CRON_SECRET");
   const compat = readFileSync(join(ROOT, "scripts/backup/sql/supabase-compat.sql"), "utf8");
   ok(!/PASSWORD\s+'/i.test(compat), "compat SQL holds no password");
+}
+
+// ---------- Google fonts for offline builds ----------
+{
+  const list = JSON.parse(readFileSync(join(ROOT, "scripts/backup/google-fonts.json"), "utf8")).fonts;
+  const found = [];
+  const walk = (d) => {
+    for (const e of readdirSync(join(ROOT, d), { withFileTypes: true })) {
+      const p = `${d}/${e.name}`;
+      if (e.isDirectory()) walk(p);
+      else if (/\.(tsx?|jsx?)$/.test(e.name)) {
+        const t = readFileSync(join(ROOT, p), "utf8");
+        for (const m of t.matchAll(/import\s*\{([^}]+)\}\s*from\s*["']next\/font\/google["']/g)) {
+          for (const n of m[1].split(",").map((x) => x.trim()).filter(Boolean)) found.push({ file: p, name: n });
+        }
+      }
+    }
+  };
+  ["app", "components", "lib"].forEach(walk);
+  for (const { file, name } of found) {
+    ok(list.some((f) => f.import === name && f.source === file), `google-fonts.json covers ${name} in ${file} (offline build needs it)`);
+  }
+  ok(list.every((f) => f.url.startsWith("https://fonts.googleapis.com/css2?")), "font URLs are Google Fonts CSS2 URLs");
+  const t2 = mkdtempSync(join(tmpdir(), "synfra-test-fonts-"));
+  try {
+    mkdirSync(join(t2, "cache/files"), { recursive: true });
+    writeFileSync(join(t2, "cache/fonts.json"), JSON.stringify({ "https://fonts.googleapis.com/css2?family=X": { css: "src: url(https://fonts.gstatic.com/s/x/a.woff2) format('woff2');", files: { "https://fonts.gstatic.com/s/x/a.woff2": "abc.woff2" } } }));
+    const mockPath = writeFontMocks(join(t2, "cache"), t2);
+    const text = readFileSync(mockPath, "utf8");
+    ok(text.startsWith("module.exports =") && !text.includes("fonts.gstatic.com") && /\/cache\/files\/abc\.woff2/.test(text), "font mock points at the local file, not Google");
+  } finally {
+    rmSync(t2, { recursive: true, force: true });
+  }
 }
 
 console.log(`test:backup — ${pass} passed, ${fail} failed`);

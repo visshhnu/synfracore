@@ -1184,6 +1184,52 @@ covered by the architecture overview above.
 
 ---
 
+### Disaster recovery: backup kit, offline mode and portable hosting (E1, 2026-12-15)
+
+Full runbook: **`docs/DISASTER-RECOVERY.md`** (owner responsibilities at
+the top). This is the summary.
+
+- **Backup:** `npm run backup:full` (`scripts/backup/backup-full.sh`) is
+  run by the owner in WSL, monthly. It writes one encrypted kit OUTSIDE the
+  repo. The kit holds the git bundle (every branch and tag), the Node
+  tarball and npm cache, a pg_dump of `public` with row counts, the BLOG_KV
+  export, the Clerk CSV, config, secret names, the stack images, and
+  manifest.json and SHA256SUMS.
+  - Encryption is gpg AES-256 (age if it is installed).
+  - The DB URL comes from `SUPABASE_DB_URL` (the Session pooler string)
+    and is never printed or stored.
+  - Secret values live in the password manager only.
+- **Restore:** `scripts/backup/restore.sh` decrypts the kit, checks
+  SHA-256, installs Node from the kit, clones the code, runs
+  `npm ci --offline`, starts local Postgres 17 + PostgREST + gateway
+  (`deploy/docker/docker-compose.yml`), runs `pg_restore` with a row-count
+  comparison, loads the KV data, and builds offline.
+- **Three run targets, one code base. The Cloudflare build is unchanged**
+  (every switch below is unset there):
+  - `SYNFRA_BUILD_TARGET=offline` + `OFFLINE_MODE=true` (`npm run
+    build:offline` / `start:offline`): Clerk is replaced by one local
+    owner (`lib/offline/`, via a bundler alias). The label "Offline mode —
+    local only" is shown, and the server binds to 127.0.0.1 only.
+  - `SYNFRA_BUILD_TARGET=node` (`npm run build:node`,
+    `deploy/docker/Dockerfile`): Next standalone output for any Linux VPS,
+    with real Clerk.
+  - **Guard:** `scripts/lib/build-target.mjs` (loaded by `next.config.ts`)
+    fails any build where `OFFLINE_MODE` is set, unless it was started by
+    `npm run build:offline`. `test:backup` checks this.
+- **Adapters, all defaulting to Cloudflare behaviour:**
+  - `KV_BACKEND=postgres` uses the `kv_store` table
+    (`supabase/sql/2026-12-e1-kv-store.sql`; not needed on Cloudflare).
+  - `AI_BACKEND=off|openai-compatible` (`lib/ai/backend.ts`).
+  - `CRON_SECRET` enables `POST /api/cron/telegram-dispatch` for a system
+    cron; it answers 404 without the secret.
+  - `SUPABASE_INTERNAL_URL` is the server-side Supabase URL inside Docker.
+- **New Clerk account:** run `scripts/backup/sql/remap-user-ids.sql`
+  before anyone signs in. `relink_user_id()` only moves 4 tables (see
+  Known-Open Items).
+- **Guards:** `npm run test:backup` (in predeploy). The restore drill
+  (`scripts/backup/drill/`) needs Docker and is run by hand. It is not in
+  predeploy.
+
 ## 5. Recurring Maintenance Calendar
 
 - **Every 90 days**: re-verify every entry in `data/exam-dates.json` —
@@ -1198,8 +1244,11 @@ covered by the architecture overview above.
 - **Every October**: the ICD-10-CM fiscal-year update — add the new FY
   codes file, then re-run `check:icd10-sitewide` and `validate:emr-cases`
   against it.
-- **Monthly**: run the E1 backup job, then `check-backup.sh`, once E1 is
-  merged (not merged as of this writing — see Known-Open Items).
+- **Monthly (owner)**: the E1 backup — Clerk user export, then
+  `npm run backup:full -- --out ~/synfracore-backups/$(date +%F) --clerk-csv <export>.csv`
+  in the WSL build folder, then copy the encrypted kit + `.sha256` to the
+  external drive and the cloud location; keep the last 6.
+  `docs/DISASTER-RECOVERY.md` §2 has the exact steps.
 - **Monthly**: review Search Console.
 - **Monthly: check premium demand** (P1). Run this read-only query in the
   Supabase SQL editor. It counts attempts started in the last 30 days on
@@ -1482,6 +1531,21 @@ writeup.
   needed again.
 
 ### Open items
+
+- **`relink_user_id()` moves only 4 tables** (found by E1, 2026-12-15):
+  `users`, `user_domain_preferences`, `recent_activity` and
+  `paper_attempts`. When `ensureUser` re-links a user after an e-mail
+  collision (for example a Clerk instance change), it leaves
+  `lesson_progress`, `practice_results`, `bookmarks`, `quiz_attempts`,
+  `social_connections` and `scheduled_posts` on the old id. The live
+  function is unchanged. For a planned move to a new Clerk account, use
+  `scripts/backup/sql/remap-user-ids.sql`, which moves every referencing
+  column. Fixing the function itself is a separate, reviewed DB change.
+- **E1 owner steps outstanding:**
+  - reset the Supabase DB password (tracker C1);
+  - the first real `backup:full`;
+  - one personal restore drill on the offline target
+    (`docs/DISASTER-RECOVERY.md`).
 
 - **Delete-account button (not built).** When it is built it must delete,
   for that user id, every row in `lesson_progress`, `practice_results`,

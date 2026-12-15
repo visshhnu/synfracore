@@ -1,0 +1,30 @@
+# SynfraCore E1 — Caddy reverse proxy with automatic HTTPS (Let's Encrypt).
+# Copy to /etc/caddy/Caddyfile on the VPS. docs/DISASTER-RECOVERY.md, B4.
+#
+# Caddy is the only public listener (ports 80/443). The app (3000) and the
+# Supabase-style gateway (54321) are bound to 127.0.0.1 by docker-compose.
+
+synfracore.com {
+	encode zstd gzip
+
+	# Self-hosted database only (DISASTER-RECOVERY.md B1b): the browser's
+	# supabase-js calls https://synfracore.com/rest/v1/... Remove this block
+	# when using Supabase cloud.
+	handle /rest/v1/* {
+		reverse_proxy 127.0.0.1:54321
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+www.synfracore.com {
+	redir https://synfracore.com{uri} permanent
+}

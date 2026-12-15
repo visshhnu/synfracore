@@ -12,7 +12,8 @@
 #
 # Kit contents (inside the encrypted file):
 #   code/    synfracore.bundle (every branch and tag), git-log.txt, refs.txt, main-hash.txt
-#   deps/    node-vX-linux-x64.tar.xz + SHASUMS256.txt, npm-cache/ (npm ci --offline works), versions.json
+#   deps/    node-vX-linux-x64.tar.xz + SHASUMS256.txt, npm-cache/ (npm ci --offline works), versions.json,
+#            google-fonts/ (next/font/google CSS + woff2, for an offline build)
 #   db/      schema.sql, data.sql, public.dump (custom format), policies-and-grants.sql,
 #            row-counts.json, server-version.txt
 #   kv/      blog-kv.json (every BLOG_KV key and value)
@@ -39,7 +40,7 @@ usage: backup-full.sh --out DIR [options]
   --skip-db              no database dump (recorded in the manifest)
   --kv-local DIR         read KV from a local Miniflare store (drill) instead of the real namespace
   --skip-kv              no KV export (recorded in the manifest)
-  --skip-node            do not download the Node.js tarball
+  --skip-node            do not download the Node.js tarball or the Google fonts
   --skip-npm             do not fill the npm cache
   --skip-images          do not save the Docker images
   --passphrase-file F    encrypt non-interactively (gpg); default: gpg/age asks for the passphrase
@@ -128,6 +129,11 @@ if [[ $SKIP_NODE -eq 0 ]]; then
   curl -fsSL "https://nodejs.org/dist/$NODE_VER/$TARBALL" -o "$KIT/deps/$TARBALL"
   (cd "$KIT/deps" && grep " $TARBALL\$" SHASUMS256.txt | sha256sum -c --quiet -) || die "Node tarball SHA-256 does not match nodejs.org's SHASUMS256.txt"
   log "   $TARBALL verified against SHASUMS256.txt"
+  done_step
+fi
+if [[ $SKIP_NODE -eq 0 ]]; then
+  step "fonts: Google Fonts used by next/font/google (an offline build cannot download them)"
+  node "$SCRIPT_DIR/fonts-fetch.mjs" "$KIT/deps/google-fonts" | tee -a "$LOG" || die "font download failed"
   done_step
 fi
 if [[ $SKIP_NPM -eq 0 ]]; then
