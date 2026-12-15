@@ -80,15 +80,28 @@ export function bestPct(rows: { score: number; total: number }[]): number | null
   return best;
 }
 
+/** Minimum length for CERT_ID_SECRET. A shorter value is treated as missing. */
+export const CERT_ID_SECRET_MIN_LENGTH = 32;
+
+/** True only for a secret long enough to use. */
+export function isUsableCertSecret(secret: string | undefined | null): secret is string {
+  return typeof secret === "string" && secret.length >= CERT_ID_SECRET_MIN_LENGTH;
+}
+
 /** Certificate ID: "SC-" + a track code + 12 hex characters of
- * SHA-256(userId + ":" + trackSlug), grouped for reading. It is the same
- * every time for one user and track, says nothing about the person, and
- * cannot be turned back into the user id. Web Crypto only (browser and
- * Worker). */
-export async function certificateId(userId: string, trackSlug: string, trackCode: string): Promise<string> {
-  const data = new TextEncoder().encode(`${userId}:${trackSlug}`);
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-  const hex = Array.from(digest.slice(0, 6), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+ * HMAC-SHA-256(secret, userId + ":" + trackSlug), grouped for reading.
+ * The secret is the server-only CERT_ID_SECRET (a Workers secret, never in
+ * the repo). The ID is the same every time for one user and track, says
+ * nothing about the person, and without the secret nobody can compute it
+ * from a user id or check a guess. Changing the secret changes EVERY ID.
+ * Throws if the secret is missing or too short: there is deliberately no
+ * plain-hash fallback. Web Crypto only (Worker and Node). */
+export async function certificateId(userId: string, trackSlug: string, trackCode: string, secret: string): Promise<string> {
+  if (!isUsableCertSecret(secret)) throw new Error("CERT_ID_SECRET is missing or too short");
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(`${userId}:${trackSlug}`)));
+  const hex = Array.from(mac.slice(0, 6), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
   return `SC-${trackCode}-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
 }
 

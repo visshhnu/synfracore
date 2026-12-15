@@ -1,15 +1,17 @@
 # SEC1 premium split — proposal (NOT applied)
 
-Status: proposal only, 2026-12-14, branch `feat/sec1-mock-cert`. No code in
-this branch reads any of the flags below.
+Status: proposal only, 2026-12-14, branch `feat/sec1-mock-cert`. No code
+reads any of the flags below yet. The owner's decisions (2026-12-15) are
+recorded under "Decisions" at the end and override the options above them.
 
 ## The split
 
 | Part of the Cybersecurity track | Proposed tier |
 |---|---|
 | Level 1 — modules 1–5, their practice questions | Free, always |
-| Level 2 — modules 6–13, practice set `cybersecurity-level-2` | Premium |
-| Level 3 — modules 14–17, practice set `cybersecurity-level-3` | Premium |
+| Level 2 — modules 6–13 (lessons) | Premium |
+| Level 3 — modules 14–17 (lessons) | Premium |
+| Level 2–3 practice sets `cybersecurity-level-2/3` | Free, as a sampler (decided 2026-12-15) |
 | Mock exam (`/roadmaps/<track>/mock-exam`) | Premium |
 | Completion certificate (`/roadmaps/<track>/certificate`) | Premium |
 
@@ -119,12 +121,30 @@ client mock rows), `app/api/certificate/[track]/route.ts`,
 the module page, `scripts/check-security-safety.mjs` (moved paths), and the
 content-registry generator if the markdown leaves `public/content`.
 
-## Open questions for the owner
+## Decisions (owner, 2026-12-15)
 
-- Should Level 2–3 practice questions stay free as a sampler (recommended)?
-- Should certificates issued during launch stay valid after payments start?
-  The recommendation is yes: issued is issued.
-- Is a public certificate-ID lookup wanted? It needs a small
-  `issued_certificates` table (id, user_id, track, issued_on) and a
-  migration. Nothing personal would be shown on lookup, only "valid, track,
-  issued on".
+1. **Level 2–3 practice questions stay free, as a sampler.** The
+   `cybersecurity-level-2` and `cybersecurity-level-3` sets stay on
+   `/practice` and on the module pages with no gate, both now and after
+   payments go live. Phase B step 5 therefore changes nothing in code.
+2. **Certificates issued during the launch period stay valid forever.** A
+   certificate earned while `PREMIUM_FREE_DURING_LAUNCH` was `true` is not
+   withdrawn, hidden or re-gated when payments start.
+   - In code: the Phase B access check in
+     `app/api/certificate/[track]/route.ts` must let through any user who
+     was already eligible before the cut-over date.
+   - Simplest form: record the cut-over date in `lib/billing/config.ts`
+     and skip the premium check when the certificate's `issuedOn` is
+     before it.
+   - This also requires that `CERT_ID_SECRET` never changes (see
+     `docs/OPERATIONAL-GUIDE.md`), so that every issued ID stays the same.
+3. **Public certificate-ID lookup goes to the backlog.** It is not built
+   now. When it is picked up, it needs an `issued_certificates` table (id,
+   user_id, track, issued_on) and a migration. A lookup shows only
+   "valid, track, issued on", never a name.
+4. **Server-side mock marking is REQUIRED before payments go live.** Phase
+   B step 2 is a hard prerequisite, not an option. Until the server marks
+   the mock exam, a signed-in user can post a passing score for their own
+   account. That is acceptable for a free completion record, but not for a
+   paid one. `PREMIUM_FREE_DURING_LAUNCH` must not be set to `false` while
+   the certificate still trusts a score reported by the client.

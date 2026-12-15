@@ -8,12 +8,15 @@
 //     validator (kind practice-set, detail keys, clientRef);
 //   * certificate rules: all modules AND best mock >= pass mark, at the
 //     exact boundary, with stale module slugs ignored;
-//   * the certificate ID: stable, per user and track, no user id inside,
-//     matches its format; and the disclaimer wording;
+//   * the certificate ID: HMAC-SHA-256 with CERT_ID_SECRET (checked
+//     against node:crypto), stable, per user, track and secret, no user id
+//     inside; a missing or short secret throws and the route answers 503,
+//     with no plain-hash fallback; and the disclaimer wording;
 //   * the dashboard links a mock result to the mock page, not /practice.
 // Run with: npm run test:mock-cert
 
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash, createHmac } from "node:crypto";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { buildSync } from "esbuild";
@@ -109,15 +112,36 @@ check("0 modules in a track never eligible", M.certificateEligibility(0, 0, 100,
 check("best score = highest attempt", M.bestPct([{ score: 30, total: 60 }, { score: 45, total: 60 }, { score: 40, total: 60 }]) === 75);
 check("no attempts = null", M.bestPct([]) === null);
 
-console.log("Certificate ID");
+console.log("Certificate ID (HMAC-SHA-256 with CERT_ID_SECRET)");
+// Test-only secrets, made up here and never used anywhere else.
+const secretA = "test-secret-A-".padEnd(48, "a");
+const secretB = "test-secret-B-".padEnd(48, "b");
 const uid = "user_2abcDEFghiJKLmnoPQRstuVWxyz";
-const id1 = await M.certificateId(uid, track.slug, track.mockExam.certificateCode);
-const id2 = await M.certificateId(uid, track.slug, track.mockExam.certificateCode);
-const other = await M.certificateId("user_2zzzZZZzzzZZZzzzZZZzzzZZZzz", track.slug, track.mockExam.certificateCode);
+const code = track.mockExam.certificateCode;
+const id1 = await M.certificateId(uid, track.slug, code, secretA);
+const id2 = await M.certificateId(uid, track.slug, code, secretA);
+const other = await M.certificateId("user_2zzzZZZzzzZZZzzzZZZzzzZZZzz", track.slug, code, secretA);
+const otherSecret = await M.certificateId(uid, track.slug, code, secretB);
 check("matches the format", M.CERTIFICATE_ID_RE.test(id1), id1);
-check("stable for one user and track", id1 === id2);
+check("stable for one user, track and secret", id1 === id2);
 check("different for another user", id1 !== other);
+check("different with another secret (so the secret must never change)", id1 !== otherSecret);
+const expectedHex = createHmac("sha256", secretA).update(`${uid}:${track.slug}`).digest("hex").slice(0, 12).toUpperCase();
+check("equals HMAC-SHA-256(secret, userId:track), first 12 hex", id1 === `SC-${code}-${expectedHex.slice(0, 4)}-${expectedHex.slice(4, 8)}-${expectedHex.slice(8, 12)}`, id1);
+const plainHex = createHash("sha256").update(`${uid}:${track.slug}`).digest("hex").slice(0, 12).toUpperCase();
+check("is NOT the old plain SHA-256 of userId:track", !id1.replace(/-/g, "").endsWith(plainHex));
 check("contains no part of the user id", !id1.toLowerCase().includes(uid.slice(5, 11).toLowerCase()) && !id1.includes("user"));
+for (const [label, bad] of [["missing", undefined], ["empty", ""], ["too short (31)", "x".repeat(31)]]) {
+  let threw = false;
+  try { await M.certificateId(uid, track.slug, code, bad); } catch { threw = true; }
+  check(`secret ${label}: throws, no fallback ID`, threw && !M.isUsableCertSecret(bad));
+}
+check("32-character secret is usable", M.isUsableCertSecret("x".repeat(32)));
+const routeSrc = readFileSync(join(ROOT, "app/api/certificate/[track]/route.ts"), "utf8");
+const libSrc = readFileSync(join(ROOT, "lib/tracks/mockExam.ts"), "utf8");
+check("route answers 503 when the secret is unusable, before any read", /if \(!isUsableCertSecret\(secret\)\)[\s\S]{0,200}status: 503/.test(routeSrc) && routeSrc.indexOf("status: 503") < routeSrc.indexOf("createSupabaseServerClient()"));
+check("route reads the secret only from CERT_ID_SECRET", routeSrc.includes("process.env.CERT_ID_SECRET"));
+check("no plain-digest fallback anywhere in the ID code", !/subtle\.digest\(/.test(libSrc) && !/subtle\.digest\(/.test(routeSrc));
 check("disclaimer wording is exact", M.CERTIFICATE_DISCLAIMER === "SynfraCore course completion — not an industry certification");
 
 console.log("Dashboard");

@@ -214,7 +214,7 @@ const byModule: PracticeQuestion[][] = [
       question: "On the CVSS v4.0 qualitative rating scale, which score range is rated Medium?",
       options: ["0.1 to 3.9", "7.0 to 8.9", "4.0 to 6.9", "9.0 to 10.0"],
       correct: 2,
-      explanation: "FIRST's scale puts Medium between 4.0 and 6.9. Lower scores, from 0.1, are Low; 7.0 up to 8.9 is High; 9.0 and above is Critical. The rating is a summary only; the full vector explains why a score is what it is.",
+      explanation: "FIRST's CVSS v4.0 specification (Qualitative Severity Rating Scale, Table 22) puts Medium between 4.0 and 6.9. Lower scores, from 0.1, are Low; 7.0 up to 8.9 is High; 9.0 and above is Critical. The rating is a summary only; the full vector explains why a score is what it is.",
     },
     {
       id: "csm-25", domain: M8,
@@ -505,9 +505,9 @@ export const cybersecurityMockExam: PracticeSet = {
   academy: "security",
   technology: "ethical-hacking",
   level: "Intermediate",
-  lastVerified: "2026-12-14",
+  lastVerified: "2026-12-15",
   sources: [
-    { label: "FIRST — CVSS v4.0 Specification Document", url: "https://www.first.org/cvss/v4-0/specification-document" },
+    { label: "FIRST — CVSS v4.0 Specification Document, Qualitative Severity Rating Scale (Table 22; checked 15 December 2026)", url: "https://www.first.org/cvss/v4-0/specification-document#Qualitative-Severity-Rating-Scale" },
     { label: "FIRST — Exploit Prediction Scoring System (EPSS)", url: "https://www.first.org/epss/" },
     { label: "NIST SP 800-63B-4 — Authentication and Authenticator Management", url: "https://pages.nist.gov/800-63-4/sp800-63b.html" },
     { label: "Microsoft Learn — Event 4720: A user account was created", url: "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4720" },

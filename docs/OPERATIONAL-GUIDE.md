@@ -838,8 +838,8 @@ covered by the architecture overview above.
       the maths and validation.
     - Renaming a module slug orphans its ticks, exactly like a section
       rename (see CLAUDE.md, "Renaming a slug").
-  - **Mock exam and certificate (2026-12-14, branch `feat/sec1-mock-cert`,
-    not merged yet):**
+  - **Mock exam and certificate (2026-12-14/15, branch `feat/sec1-mock-cert`,
+    merged to main 2026-12-15; not deployed yet — set CERT_ID_SECRET first):**
     - Mock exam: `/roadmaps/<track>/mock-exam` (static page plus the
       client component `components/tracks/MockExamRunner.tsx`). It has 60
       new original questions in
@@ -867,19 +867,33 @@ covered by the architecture overview above.
       - The response holds no name or email. The name comes from the
         Clerk profile in the browser.
       - The certificate ID is `SC-<code>-xxxx-xxxx-xxxx`: 12 hex
-        characters of SHA-256(userId:track). It stays the same each time
-        and contains nothing personal.
+        characters of HMAC-SHA-256(CERT_ID_SECRET, userId:track). It stays
+        the same each time and contains nothing personal. Without the
+        secret, nobody can work an ID out from a user id.
+      - **Owner step (once, before the certificate goes live):** run
+        `npx wrangler secret put CERT_ID_SECRET` and paste a long random
+        value of at least 32 characters, for example the output of
+        `openssl rand -hex 32`. It is a Workers secret: never put it in
+        the repo, in `wrangler.jsonc` vars or in chat. For local work, add
+        it to `.env.local`.
+      - **The value must never change.** A new value changes every
+        certificate ID ever issued, and every ID already shared stops
+        matching.
+      - If the secret is missing or shorter than 32 characters,
+        `/api/certificate` returns 503. It never falls back to a plain
+        hash. `test:mock-cert` pins this.
       - The URL holds only the track slug.
       - Wording: "SynfraCore course completion — not an industry
         certification".
       - A mock exam taken while signed out is not counted.
-      - There is no public lookup for a certificate ID yet; that needs a
-        stored-certificates table.
+      - Public certificate-ID lookup is on the backlog (it needs a
+        stored-certificates table).
     - `npm run test:mock-cert` (in predeploy) pins the set's shape,
       scoring, the saved body, the eligibility boundaries and the
       certificate ID.
-    - Premium split: a proposal only, not applied. See
-      `docs/proposals/sec1-premium-split.md`.
+    - Premium split: a proposal only, not applied; the owner's answers are
+      recorded in `docs/proposals/sec1-premium-split.md`. Server-side
+      mock marking is REQUIRED before payments go live.
   - **Backlog (logged 2026-12-14):**
     1. **Done (branch `fix/sec-backlog-1`):** `pen-testing/notes.md`'s
        Active Directory and privilege-escalation blocks are now concept →
