@@ -1560,7 +1560,19 @@ writeup.
   `relink_user_id RPC failed`, and after the first backup compare the
   Clerk CSV ids with `users.id`. The live function and FK settings are
   assumed to match the repo SQL (needs verification). The live function is
-  unchanged. For a planned move to a new Clerk account, use
+  unchanged.
+  - **Proposed fix (not run):** `docs/relink-user-id-cascade.md`. Every
+    FK to `users(id)` becomes `ON UPDATE CASCADE` and the function becomes
+    one `UPDATE`; stuck learners then heal at their next visit. It comes
+    with a migration, a rollback (`docs/relink-user-id-cascade-*.sql`), a
+    full-backup-first runbook, and a scratch-only test
+    (`scripts/backup/drill/relink-cascade-test.sh`, all 7 steps pass on
+    PostgreSQL 17.12).
+  - **How to check who is affected:** Workers Logs keep only **7 days**
+    (Cloudflare limit), so no 30-day log search is possible; the log
+    search for those 7 days is in §2a of that doc. For any age, compare
+    the backup kit's Clerk CSV with `users` on the restored local copy
+    (§2b of that doc). For a planned move to a new Clerk account, use
   `scripts/backup/sql/remap-user-ids.sql`, which moves every referencing
   column. Fixing the function itself is a separate, reviewed DB change.
 - **E1 owner steps outstanding:**

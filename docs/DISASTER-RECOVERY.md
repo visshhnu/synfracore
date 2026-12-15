@@ -525,3 +525,26 @@ data, with a fake "new Clerk" CSV:
 5. **`/api/ai` offline said "launching soon"** instead of the offline
    message. The offline check now runs first; it's still a no-op on
    Cloudflare.
+
+### Re-run — 2026-12-15, commit 4e71e5a (after the compiled-in build target)
+
+Re-run after the build target became compiled in and every E1 switch was
+gated on `offCloudflare()`. The setup was the same as the first drill:
+a fresh clone in `~/e1-drill`, fake data only, and the three
+database-stack images deleted before the restore. Everything was deleted
+afterwards.
+
+| Step | Time | Result |
+|---|---|---|
+| `build:node` (public drill env only) | 2m27s | OK, 1.9 GB standalone, no raw `SYNFRA_BUILD_TARGET` left in server code |
+| `build:offline` | 2m26s | OK, 1.9 GB standalone |
+| Fake source | 18s | 37 tables, 3 users, 4 KV keys |
+| `backup:full` | 2m37s | 495 MB kit, exit 0. Pre-check printed `PostgreSQL 17.12 …`, "supported (PostgreSQL 15–17)" |
+| **Restore, network disabled** | **2m53s** | 31/31 files match; **37 tables, 20 rows match**; images loaded from the kit |
+| Offline checks | — | `/`, lesson, `/emr-practice`, practice set, `/dashboard` (Drill Owner, Docker, Kubernetes, 80%) and `/sign-in` all 200. AI shows the offline message; `/api/blog` reads `kv_store`. In Chromium: 5 pages 200, offline label on every page, **0 page errors** |
+| Docker image | 5m54s build, 2.7 GB, first answer 2.5s | 4 pages 200, 0 page errors. KV via `kv_store` works, which proves `offCloudflare()` is true in the node build. Cron without a secret returns 404. `/dashboard` returns 307 to `/sign-in` (no Clerk secret key in the drill, as before) |
+
+**Still open.** Without a Clerk secret key, `/api/ai` in the Docker
+target logs "auth() was called but Clerk can't detect usage of
+clerkMiddleware()" and answers 401. Signed-in Clerk on a VPS stays
+untested (needs verification on the real domain).

@@ -188,6 +188,23 @@ try {
   ok(/PG_MAX_MAJOR=17/.test(sh) && /PG_IMAGE="postgres:17-alpine"/.test(sh), "PG_MAX_MAJOR matches the pg_dump image");
 }
 
+// ---------- relink_user_id cascade proposal stays a proposal ----------
+{
+  const mig = readFileSync(join(ROOT, "docs/relink-user-id-cascade-migration.sql"), "utf8");
+  const rb = readFileSync(join(ROOT, "docs/relink-user-id-cascade-rollback.sql"), "utf8");
+  const t = readFileSync(join(ROOT, "scripts/backup/drill/relink-cascade-test.sh"), "utf8");
+  const pkg = readFileSync(join(ROOT, "package.json"), "utf8");
+  ok(/PROPOSED MIGRATION — NOT RUN/.test(mig) && /NOT RUN/.test(rb), "cascade migration/rollback are marked NOT RUN");
+  ok(!/relink-user-id-cascade|relink-cascade-test/.test(pkg), "nothing in package.json runs the cascade migration or its test");
+  ok(/^BEGIN;/m.test(mig) && /^COMMIT;/m.test(mig) && /lock_timeout/.test(mig) && /still not ON UPDATE CASCADE/.test(mig), "migration: one transaction, lock_timeout, final check");
+  ok(/synfra_migrations\.relink_fk_backup/.test(mig) && /synfra_migrations\.relink_fk_backup/.test(rb), "rollback restores from the migration's saved originals");
+  // The SQL heredoc uses $1 as a bind parameter, and the q() helper passes
+  // its own "$@" to psql; neither is a script argument.
+  const shellPart = t.split("<<'SQL'")[0].replace(/^q\(\) \{.*$/m, "");
+  ok(t.includes("<<'SQL'") && !/postgres(ql)?:\/\/|SUPABASE_DB_URL|DB_URL/.test(t) && !/\$\{?[1-9@*]/.test(shellPart), "cascade test takes no connection string or argument");
+  ok(/postgres:17-alpine/.test(t) && /trap cleanup EXIT/.test(t), "cascade test uses its own throwaway container");
+}
+
 // ---------- OFFLINE_MODE build guard ----------
 {
   ok(resolveBuildTarget({}) === "cloudflare", "no variables → Cloudflare build");
