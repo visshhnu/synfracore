@@ -1396,6 +1396,43 @@ function) and no longer matched the repo's SQL files. Full list:
   roles, Supabase dashboard settings (Third-Party Auth for Clerk, Data
   API exposed schemas, network restrictions, backups/PITR).
 
+### Measuring page speed (PERF1, 2026-12-16)
+
+Full findings: `docs/perf/slow-pages-2026-12.md`. Short version: pages
+are served from the prerendered cache (`x-opennext-cache: HIT`); most of
+the delay seen from India is the network path to the European Cloudflare
+data centre this site is served from, not the Worker.
+
+- **Script (read-only, public GETs only):** `bash scripts/perf/measure.sh`
+  (WSL or Git Bash). Defaults: 5 URLs × 3 runs; `RUNS=5` or your own
+  paths as arguments (`bash scripts/perf/measure.sh / /blog`).
+- **How to read it:**
+  - `colo:` line — the data centre serving synfracore.com vs
+    cloudflare.com from your connection. Different (e.g. CDG vs BLR) means
+    every request crosses continents; check from a second ISP too.
+  - `/cdn-cgi/trace (edge only)` — never runs the Worker: the network
+    floor. If this is slow, the site is not the cause.
+  - Per page: `ttfb` (first byte), `total`, `bytes` (compressed, as a
+    browser gets them), and `x-opennext-cache`. **HIT** is expected on
+    every public page; MISS or missing on a prerendered page means the
+    deploy's cache step went wrong (§2 Step 2: `populateCache local`
+    before `versions upload`).
+  - Warm block — one reused connection. Page `ttfb` minus the trace's
+    `ttfb` there is roughly the Worker's own time (~0.05–0.2 s on
+    2026-12-16).
+  - Always send `Accept-Encoding` when measuring by hand
+    (`curl -H 'Accept-Encoding: br, gzip'`): without it the homepage is
+    360 KB instead of ~47 KB and the total time is not what visitors see.
+- **Worker CPU and wall time (owner, read-only):** Cloudflare dashboard →
+  Workers & Pages → synfracore → Metrics: CPU Time and Wall Time per
+  execution (quantiles), Errors → Invocation Statuses ("Exceeded CPU Time
+  Limits" = error 1102; Free plan limit 10 ms CPU per request).
+- **Real visitors:** Cloudflare dashboard → Web Analytics → synfracore.com
+  (Core Web Vitals, by country).
+- When to run: after any change aimed at speed (before/after, same time of
+  day, same connection), and alongside the monthly checks if visitors
+  report slowness.
+
 ## 5. Recurring Maintenance Calendar
 
 - **Every 90 days**: re-verify every entry in `data/exam-dates.json` —
