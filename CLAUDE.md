@@ -158,7 +158,13 @@ still apply, the exact commands are superseded.
    and activate it → copy the Clerk domain it reveals.
 3. Supabase: Authentication → Sign In / Providers → Add provider → Clerk →
    paste the Clerk domain from step 2.
-4. Run `synfracore-schema.sql` (in `/docs`) against the Supabase database.
+4. Build the schema from `supabase/schema/baseline.sql` + the `applied`
+   migrations in `supabase/migrations/` (scratch/self-host only — never run
+   the baseline on production). The `docs/*-schema.sql` files are history,
+   not production's schema (2026-12-16 drift report,
+   `docs/db-drift-report-2026-12-16.md`). Rule: no SQL Editor changes to
+   production except running a reviewed migration file from the repo;
+   monthly `npm run check:db-drift` (docs/OPERATIONAL-GUIDE.md §4).
 5. Add RLS policies per table using the `auth.jwt()->>'sub'` pattern above —
    do this for every table that has a `user_id` column.
 6. Install packages: `@clerk/nextjs` and `@supabase/supabase-js`.
@@ -294,7 +300,9 @@ happened to orphan zero rows — that was luck, not a safeguard.
 Whenever a slug is renamed, do **all** of these, not just the code change:
 1. Update the slug in code (`academies.ts`/`navigation.ts`/wherever it's defined).
 2. Insert a row into `slug_aliases` recording the rename (see
-   `docs/slug-aliases-schema.sql`):
+   `docs/slug-aliases-schema.sql`). **As of 2026-12-16 production has no
+   `slug_aliases` table** (drift report): create it first, as a reviewed
+   migration in `supabase/migrations/`, or this INSERT fails:
    ```sql
    INSERT INTO slug_aliases (slug_type, old_slug, new_slug)
    VALUES ('academy', 'old-slug-here', 'new-slug-here');

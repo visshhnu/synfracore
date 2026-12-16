@@ -1,45 +1,62 @@
-# relink_user_id() fix: ON UPDATE CASCADE (proposal, not run)
+# relink_user_id() fix: ON UPDATE CASCADE — migration 0001 (proposed, not run)
 
 Status: **proposed, not applied to production.** Nothing in this document
-has been run against Supabase. Written 2026-12-15 (E1 follow-up).
+has been run against Supabase. Written 2026-12-15 (E1 follow-up); re-based
+on production's real schema 2026-12-16 (`supabase/schema/baseline.sql`,
+from the owner's schema-only dump `supabase/schema/prod-schema-2026-12-16.sql`).
 
 Files:
-- `docs/relink-user-id-cascade-migration.sql` — the migration.
-- `docs/relink-user-id-cascade-rollback.sql` — the rollback.
-- `scripts/backup/drill/relink-cascade-test.sh` — the test. It runs on a
-  throwaway Postgres 17 container only, and takes no connection string.
+- `supabase/migrations/0001_relink_user_id_cascade.sql` — the migration
+  (header line `-- status: proposed`).
+- `supabase/migrations/rollback/0001_relink_user_id_cascade.sql` — the rollback.
+- `scripts/backup/drill/relink-cascade-test.sh` — the test. It builds a
+  throwaway Postgres 17 container from the baseline (production's schema
+  and grants), takes no connection string and has no network.
+- `npm run check:db-drift` — proves a production dump equals the baseline
+  plus applied migrations (`docs/OPERATIONAL-GUIDE.md`, "Database schema:
+  source of truth and monthly drift check").
 
 ## 1. The defect
 
-`relink_user_id(old_id, new_id)` (`docs/relink-user-id-fix.sql`) runs when
-a sign-in arrives with an e-mail that already belongs to a `users` row under
-a **different** Clerk id. That happens when an account is deleted and
-re-created, on a Clerk instance change, or on an e-mail change. The function
-is called from `lib/supabase/ensureUser.ts`:
+`relink_user_id(old_id, new_id)` runs when a sign-in arrives with an
+e-mail that already belongs to a `users` row under a **different** Clerk
+id: an account deleted and re-created, a Clerk instance change, or an
+e-mail change. It is called only from `lib/supabase/ensureUser.ts`, both
+times through the service-role client (`createServiceRoleClient()` →
+`.rpc("relink_user_id", { old_id, new_id })`, lines 95 and 167):
 - `ensureUserRecord` → `tryRelinkByEmail` (dashboard, onboarding, admin,
   settings/social);
 - `ensureUserRowExists` (`/api/ensure-user`, `/api/question-bank/start`,
   every progress write).
 
-What the function does, and why it fails:
-- It first runs `UPDATE users SET id = new_id`.
-- All **17** foreign keys to `users(id)` are `ON UPDATE NO ACTION`.
-- Only 3 of them are `DEFERRABLE`: `user_domain_preferences`,
-  `recent_activity` and `paper_attempts`.
-- So for a learner with even one row in any of the other 14 tables, the
-  `UPDATE` fails with SQLSTATE **23503**, and the whole call rolls back.
-  The other 14 are `progress`, `lesson_progress`, `practice_results`,
-  `bookmarks`, `quiz_attempts`, `certificates`, `xp_ledger`, `streaks`,
-  `challenge_submissions`, `user_badges`, `subscriptions`,
-  `roadmap_progress`, `social_connections` and `scheduled_posts`.
+Production's state (baseline, dump of 2026-12-16):
+- All **17** foreign keys to `users(id)` are `ON UPDATE NO ACTION`,
+  `ON DELETE CASCADE`, with default names `<table>_user_id_fkey`.
+- **7** are `DEFERRABLE INITIALLY DEFERRED`: `bookmarks`,
+  `lesson_progress`, `paper_attempts`, `quiz_attempts`, `recent_activity`,
+  `roadmap_progress`, `user_domain_preferences`.
+- **10** are not deferrable: `certificates`, `challenge_submissions`,
+  `practice_results`, `progress`, `scheduled_posts`, `social_connections`,
+  `streaks`, `subscriptions`, `user_badges`, `xp_ledger`.
+- The function updates `users`, then exactly those 7 tables. It is
+  `plpgsql`, `SECURITY INVOKER`, no `search_path`; its body has CRLF line
+  endings (pasted from Windows). EXECUTE: `service_role` only
+  (`REVOKE ALL … FROM PUBLIC`, `GRANT ALL … TO service_role`).
+- The repo's older `docs/relink-user-id-fix.sql` (3 deferrable keys,
+  3-table body) is **not** what production runs; see
+  `docs/db-drift-report-2026-12-16.md`.
+
+Why it fails: the function's first statement is
+`UPDATE users SET id = new_id`. For a learner with even one row in one of
+the 10 not-deferrable tables, that `UPDATE` fails at once with SQLSTATE
+**23503**, and the whole call rolls back. A learner with rows only in the
+7 deferrable tables relinks fine (the function moves those rows before the
+deferred check at commit). Reproduced in step 2 of the test.
 
 What the learner sees:
 - **Nothing is lost.** The old data stays under the old id.
-- The learner is **stuck**:
-  - the new id has no `users` row;
-  - the dashboard shows the sync error;
-  - new progress cannot be saved.
-- Reproduced in step 2 of the test.
+- The learner is **stuck**: the new id has no `users` row, the dashboard
+  shows the sync error, and new progress cannot be saved.
 
 ## 2. Is anyone affected? (report only)
 
@@ -54,9 +71,10 @@ https://developers.cloudflare.com/workers/observability/query-builder/
 
 **A 30-day log search is not possible.** For anything older, use 2b.
 
-`wrangler.jsonc` has no `observability` block. Cloudflare says Workers
-created recently have it on by default, but an existing Worker without the
-setting may not be writing logs at all (needs verification — check step 1).
+`wrangler.jsonc` has no `observability` block. Cloudflare's page says
+"You must add the observability setting for your Worker to write logs to
+Workers Logs", so logs may be off, or on only through a dashboard setting
+(needs verification — check step 1; listed in the drift report).
 
 1. Cloudflare dashboard → **Workers & Pages** → **synfracore** →
    **Observability**.
@@ -79,7 +97,7 @@ How to read the results:
 | Logs enabled, 0 events in all three queries | No learner hit this in the last 7 days. Says nothing about older. |
 | Query 1 events whose error has `code: "23503"` and `… violates foreign key constraint "<table>_user_id_fkey" on table "<table>"` | **A stuck learner.** The error's `details` reads `Key (id)=(user_…) is still referenced from table …`: that is the learner's **old** id. Every page view logs it again, so count **distinct old ids**, not events. |
 | Query 2 event with `code: "23505"` / `users_email_key`, right after a query 1 event | The same learner's dashboard showing the sync error. Not a second learner. |
-| Query 1 with another code (`42883` function missing, `42501` permission) | A different fault: the function or its grant is missing in production. |
+| Query 1 with another code (`42883` function missing, `42501` permission) | A different fault: the function or a grant is missing in production. |
 | Query 2 with codes other than 23505 | Unrelated to relink; investigate separately. |
 
 How the error object (the second `console.error` argument) is shown in the
@@ -115,29 +133,51 @@ docker exec synfracore-restore-db-1 rm /tmp/clerk-ids.csv; rm /tmp/clerk-ids.csv
 
 Reading:
 - 0 rows = nobody is affected.
-- Each row is one learner. `lessons > 0` means the current function cannot
-  relink them.
+- Each row is one learner. A learner with rows in any of the 10
+  not-deferrable tables cannot be relinked by today's function.
 
 The container name `synfracore-restore-db-1` is the one `restore.sh` creates
 (compose project `synfracore-restore`).
 
 ## 3. The fix
 
-`docs/relink-user-id-cascade-migration.sql`, in one transaction:
+`supabase/migrations/0001_relink_user_id_cascade.sql`, in one transaction:
 
-1. Saves the current definition of every foreign key that references
-   `public.users(id)` in `synfra_migrations.relink_fk_backup`. That schema
-   is not exposed by PostgREST, and `anon`/`authenticated` are revoked.
-2. Re-creates each of those foreign keys with **`ON UPDATE CASCADE`**. The
+1. Saves, before changing anything, the definition of every foreign key
+   that references `public.users(id)` (`synfra_migrations.relink_fk_backup`)
+   and the function exactly as it is, byte for byte, with its grants
+   (`synfra_migrations.relink_fn_backup`). That schema is not exposed by
+   PostgREST, `anon`/`authenticated` are revoked, and a public-schema dump
+   does not include it.
+2. Re-creates each of those foreign keys with **`ON UPDATE CASCADE`**. Name,
    columns, `ON DELETE CASCADE`, `MATCH` and `DEFERRABLE`/`INITIALLY` stay
    exactly as they are. The keys are found from the catalog, so a table
    added later is covered too.
-3. Replaces `relink_user_id()` with one `UPDATE users SET id`. Postgres then
-   moves every child row in every table atomically. `error_logs.user_id`
-   (no foreign key; diagnostic only) is updated explicitly. Grants stay
-   `service_role` only.
-4. Aborts, and so changes nothing, if any foreign key to `users(id)` is
+3. Replaces `relink_user_id()` with one `UPDATE public.users SET id`
+   (plus `SET search_path = public`). Postgres then moves every child row
+   in every table atomically.
+4. Restates the grants: EXECUTE for `service_role` only.
+5. Aborts, and so changes nothing, if any foreign key to `users(id)` is
    still not cascading.
+
+**`error_logs` is not updated.** The first version of this proposal (on
+`main` until this change) also ran `UPDATE public.error_logs SET user_id`.
+In production `service_role` has no UPDATE privilege on `error_logs`
+(baseline: INSERT, SELECT, REFERENCES, TRIGGER, TRUNCATE, MAINTAIN), so
+that statement failed **every** call with `permission denied for table
+error_logs` (42501) — reproduced on the baseline on 2026-12-16. It would
+have turned a rare failure into a total one. Old log rows keep the old id;
+they are diagnostics only and have no foreign key.
+
+Privileges — why the app's service-role RPC keeps working (tested on the
+baseline's real grants, step 4):
+- The function stays `SECURITY INVOKER`, so it runs as `service_role`,
+  which has UPDATE on `users` (production: ALL) and EXECUTE on the function.
+- The cascaded child updates are run by Postgres's referential-integrity
+  triggers as the owner of each child table, so `service_role` needs no
+  UPDATE on the child tables — it has none on `certificates`, `progress`,
+  `xp_ledger` and seven others, and the relink still moves their rows.
+- `anon` and `authenticated` get 42501 before and after.
 
 Operational properties:
 - `lock_timeout` is 5 s: if a table is busy, the migration stops instead of
@@ -151,6 +191,9 @@ Operational properties:
 
 ## 4. Runbook (owner, when approved)
 
+Rule (docs/OPERATIONAL-GUIDE.md): no SQL Editor changes to production
+except running a reviewed migration file from the repo. This is one.
+
 ### Step 0 — full backup first (mandatory)
 
 Per the schedule in `docs/DISASTER-RECOVERY.md` §2, every production DB
@@ -158,7 +201,7 @@ migration is preceded by a **full** kit: no `--skip-*`, no `--no-clerk`.
 
 ```bash
 cd ~/synfracore-build && git pull --ff-only
-read -rs SUPABASE_DB_URL && export SUPABASE_DB_URL
+read -rs SUPABASE_DB_URL && export SUPABASE_DB_URL   # paste; not echoed
 npm run backup:full -- --out ~/synfracore-backups/$(date +%F)-pre-relink-cascade \
   --clerk-csv "/mnt/c/Users/<windows-user>/Downloads/<clerk-export>.csv"
 ```
@@ -167,34 +210,54 @@ npm run backup:full -- --out ~/synfracore-backups/$(date +%F)-pre-relink-cascade
   `supported (PostgreSQL 15–17)`, the table and row counts, the decrypt
   check, and exit 0.
 - Copy the kit and its `.sha256` to the external drive.
-- Keep `SUPABASE_DB_URL` set for step 1, then `unset` it.
+- Keep `SUPABASE_DB_URL` set for steps 1–3, then `unset` it.
 
-### Step 1 — record the before state (read-only)
+### Step 1 — production must equal the baseline (read-only)
 
 ```bash
-docker run --rm -i postgres:17-alpine psql "$SUPABASE_DB_URL" -X -At <<'SQL'
-SELECT conrelid::regclass, conname, confupdtype, confdeltype, condeferrable
+node scripts/backup/pg-env.mjs SUPABASE_DB_URL /tmp/pg.env    # URL never on a command line
+docker run --rm --env-file /tmp/pg.env postgres:17-alpine \
+  pg_dump --schema-only --schema=public --no-owner > supabase/schema/prod-schema-$(date +%F).sql
+npm run check:db-drift -- supabase/schema/prod-schema-$(date +%F).sql
+```
+
+Expected: `check:db-drift: PASS`. That proves every table, key, grant and
+function equals `supabase/schema/baseline.sql`, which means for this
+migration:
+- 17 foreign keys to `users(id)`, all `ON UPDATE NO ACTION`
+  (`confupdtype` `a`) and `ON DELETE CASCADE` (`confdeltype` `c`), named
+  `<table>_user_id_fkey`;
+- 7 `DEFERRABLE INITIALLY DEFERRED` (`bookmarks`, `lesson_progress`,
+  `paper_attempts`, `quiz_attempts`, `recent_activity`, `roadmap_progress`,
+  `user_domain_preferences`), 10 not deferrable;
+- the function: 7-table body (users + the 7 tables above), `plpgsql`,
+  `SECURITY INVOKER`, no `search_path`;
+- function grants `{postgres=X/postgres,service_role=X/postgres}`;
+- `service_role` has UPDATE on `users`, none on `error_logs`.
+
+Quick manual check of the same, if wanted:
+
+```bash
+docker run --rm -i --env-file /tmp/pg.env postgres:17-alpine psql -X -At <<'SQL'
+SELECT conrelid::regclass, conname, confupdtype, confdeltype, condeferrable, condeferred
 FROM pg_constraint WHERE contype = 'f' AND confrelid = 'public.users'::regclass ORDER BY 1;
+SELECT proacl FROM pg_proc WHERE oid = 'public.relink_user_id(text,text)'::regprocedure;
 SELECT pg_get_functiondef('public.relink_user_id(text,text)'::regprocedure);
 SQL
 ```
 
-Expected:
-- 17 rows, all `a` (NO ACTION) on update and `c` on delete;
-- 3 of them deferrable;
-- the function body from `docs/relink-user-id-fix.sql`.
-
-**If production differs from this, stop and report it.** The test was run
-against the repo schema, not the live one.
+**If check:db-drift fails, stop and report it.** Production has drifted
+again and the test no longer describes it.
 
 ### Step 2 — apply, at a quiet time
 
-Either paste `docs/relink-user-id-cascade-migration.sql` into the Supabase
+Run the file from the repo, unchanged. Either paste the **whole** of
+`supabase/migrations/0001_relink_user_id_cascade.sql` into the Supabase
 **SQL Editor** and run it, or:
 
 ```bash
-docker run --rm -i -v "$PWD/docs:/d:ro" postgres:17-alpine \
-  psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -f /d/relink-user-id-cascade-migration.sql
+docker run --rm -i --env-file /tmp/pg.env -v "$PWD/supabase/migrations:/m:ro" postgres:17-alpine \
+  psql -X -v ON_ERROR_STOP=1 -f /m/0001_relink_user_id_cascade.sql
 ```
 
 - **On a lock timeout or any error:** nothing changed. Re-run later.
@@ -202,28 +265,43 @@ docker run --rm -i -v "$PWD/docs:/d:ro" postgres:17-alpine \
   (needs verification on Supabase). Run it from the SQL Editor, which uses
   `postgres`.
 
-### Step 3 — verify
+### Step 3 — verify, and record it in the repo
 
-1. Re-run the step 1 queries:
-   - every row now shows `c` on update; delete actions and deferrable flags
-     are unchanged;
-   - the function is the new one-statement body.
-2. Over the next days:
+1. A new dump must now match the baseline **plus** 0001:
+   ```bash
+   docker run --rm --env-file /tmp/pg.env postgres:17-alpine \
+     pg_dump --schema-only --schema=public --no-owner > supabase/schema/prod-schema-$(date +%F)-after-0001.sql
+   npm run check:db-drift -- supabase/schema/prod-schema-$(date +%F)-after-0001.sql --with-proposed
+   rm -f /tmp/pg.env; unset SUPABASE_DB_URL
+   ```
+   Expected: PASS. Without `--with-proposed` it must FAIL with exactly 18
+   differences (17 keys + the function) — that is the migration.
+2. In a PR: change 0001's header to `-- status: applied YYYY-MM-DD` and
+   commit the after-0001 dump. From then on, `check:db-drift` without
+   flags passes again.
+3. Over the next days:
    - Workers logs (2a) should show **no new** `relink_user_id RPC failed`
      events;
    - re-running 2b on the next monthly kit should return 0 rows.
-3. Run the CLAUDE.md post-deploy checks on production. Pay particular
+4. Run the CLAUDE.md post-deploy checks on production. Pay particular
    attention to the question-bank Start flow signed-in, which writes through
    `ensureUserRowExists`.
 
 ### Rollback
 
-Run `docs/relink-user-id-cascade-rollback.sql` the same way as step 2.
+Run `supabase/migrations/rollback/0001_relink_user_id_cascade.sql` the same
+way as step 2.
 
 What it does:
-- restores every saved constraint and the previous function word for word;
-- drops `synfra_migrations`;
+- restores every saved constraint, and the previous function byte for byte
+  (CRLF included) with its grants;
+- drops its two backup tables, and `synfra_migrations` only if nothing else
+  is left in it;
 - aborts if anything does not match.
+
+After a rollback, a new dump passes `check:db-drift` (without
+`--with-proposed`) against the baseline again; leave 0001 at
+`status: proposed`. The test proves this byte for byte (step 8).
 
 Data needs no rollback: relinks done under the new function moved every
 child row with the user, so the data is consistent under either version.
@@ -236,29 +314,33 @@ bash scripts/backup/drill/relink-cascade-test.sh
 ```
 
 How it runs:
-- It creates `postgres:17-alpine` as container `e1-relink-test`.
-- It applies `supabase-compat.sql` and the same schema files as the restore
-  drill, which include today's `relink_user_id`.
+- It starts its own `postgres:17-alpine` container with no network.
+- It builds production's schema from `supabase/schema/baseline.sql` (+ any
+  migration already `applied`), with `supabase-compat.sql` providing the
+  Supabase roles. Real grants, real deferrable flags, real function body.
 - It seeds one learner with **at least one row in every table that
-  references `users(id)`, plus `error_logs`**, and a control learner.
-- It checks each step below, stops at the first failure, and deletes the
-  container on exit.
+  references `users(id)`, plus `error_logs`**, one learner with rows only
+  in the 7 deferrable tables, and a control learner.
+- It stops at the first failure and deletes the container on exit.
 
 | Step | Check |
 |---|---|
-| 1 | The seeded learner has rows in all 18 tables (17 FK tables + `error_logs`). |
-| 2 | Today's `relink_user_id`, called as `service_role`, fails with 23503 and changes nothing. This is the bug. |
-| 3 | The migration, run **twice**, leaves 17 FKs `ON UPDATE CASCADE`. Each constraint differs from its original only by `ON UPDATE CASCADE`. The saved originals equal the real originals. |
-| 4 | `relink_user_id` as `service_role` moves the learner. Every table has the same count under the new id, 0 rows remain on the old id, and there are 0 orphans anywhere. The control learner is unchanged. |
+| 0 | The database is production's state: 17 keys, 7 `DEFERRABLE INITIALLY DEFERRED`, 7-table body with CRLF, `service_role` UPDATE on `users` but not on `error_logs`/`certificates`. |
+| 1 | The full learner has rows in all 18 tables (17 key tables + `error_logs`). |
+| 2 | Production's function, called as `service_role`: the full learner fails with 23503 (`certificates_user_id_fkey`) and nothing changes — the bug; the deferrable-only learner relinks. |
+| 3 | The migration, run **twice**: 17 keys `ON UPDATE CASCADE`, each differing from its original only by that clause (7 still `INITIALLY DEFERRED`); originals saved; function grants unchanged (EXECUTE: `service_role` only). |
+| 4 | `relink_user_id` as `service_role` **with production's grants** moves both learners: same counts under the new ids in all 17 tables, 0 left on the old ids, 0 orphans, control unchanged; `error_logs` stays on the old id; `anon` and `authenticated` get 42501. |
 | 5 | Deleting a user still cascades to every child table. |
-| 6 | Rollback restores all 17 constraints and the function word for word (line endings normalised), drops `synfra_migrations`, and the 23503 failure is back. |
+| 6 | Rollback restores all 17 constraints, the function byte for byte (CRLF) and its grant, drops `synfra_migrations`; the 23503 failure is back. |
 | 7 | The migration applies cleanly again after a rollback. |
+| 8 | On a second, empty database: `pg_dump` of the public schema after migration + rollback is byte-identical to the baseline, and the migration alone changes only the 17 keys and the function. |
 
-Result on 2026-12-15 (WSL2, Docker Desktop 29.2.1, PostgreSQL 17.12):
-**ALL PASS**. The SQL ran in about 1.0 s, about 11 s including the
-container start.
+Result on 2026-12-16 (Windows 11 / Git Bash, Docker 29.2.1, PostgreSQL
+17.12): **ALL PASS**, about 28 s including two container databases.
 
 What the test can't prove:
-- that production's constraints and function match the repo schema (step 1
-  of the runbook checks this);
-- the lock behaviour under live traffic.
+- that production still equals the baseline on the day (runbook step 1,
+  `check:db-drift`, proves it);
+- the lock behaviour under live traffic;
+- table ownership on Supabase (ALTER TABLE needs the owner; needs
+  verification — see step 2).

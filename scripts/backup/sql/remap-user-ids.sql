@@ -7,13 +7,13 @@
 -- column store the old one, so without this every learner would sign in to
 -- an empty dashboard.
 --
--- Why not relink_user_id(): that function (docs/relink-user-id-fix.sql)
--- updates users.id and then only user_domain_preferences, recent_activity
--- and paper_attempts (the only deferrable foreign keys). For a user with
--- rows in lesson_progress, practice_results, bookmarks, quiz_attempts,
--- social_connections or scheduled_posts, the users update fails on that
--- table's NO ACTION foreign key and the whole call rolls back — nothing
--- moves. This script finds the columns itself: every foreign key that
+-- Why not relink_user_id(): in production (supabase/schema/baseline.sql)
+-- that function updates users.id and then only the 7 tables whose foreign
+-- key is DEFERRABLE INITIALLY DEFERRED. For a user with rows in
+-- practice_results, progress, certificates or another of the 10 tables
+-- with a NOT DEFERRABLE, NO ACTION foreign key, the users update fails
+-- and the whole call rolls back — nothing moves (until migration 0001,
+-- supabase/migrations/0001_relink_user_id_cascade.sql, is applied). This script finds the columns itself: every foreign key that
 -- points at users(id), plus every TEXT column named user_id in public.
 --
 -- How (docs/DISASTER-RECOVERY.md, "Rebuild online", step "Remap users"):

@@ -387,12 +387,16 @@ Do shared steps 1–5 (code and dependencies) first. Then:
 4. **C4, Remap user ids. Do this before anyone signs in.** A new Clerk
    account gives every user a **new id**. `users.id` and every `user_id`
    column hold the old ones.
-   - **Do not rely on `relink_user_id()`:** it updates `users.id` and only
-     3 child tables. For any user who has rows in `lesson_progress`,
-     `practice_results`, `bookmarks` and other tables whose foreign key is
-     not deferrable, the call fails on that foreign key and rolls back
-     completely (tested on a scratch database, 2026-12-15): nothing moves,
-     the user keeps the old id, and the new sign-in can't save progress.
+   - **Do not rely on `relink_user_id()`:** in production (baseline,
+     2026-12-16) it updates `users.id` and only the 7 child tables whose
+     foreign key is `DEFERRABLE INITIALLY DEFERRED`. For any user who has
+     rows in `practice_results`, `progress`, `certificates` or another of
+     the 10 tables whose foreign key is not deferrable, the call fails on
+     that foreign key and rolls back completely (tested on a scratch
+     database built from the baseline, 2026-12-16): nothing moves, the
+     user keeps the old id, and the new sign-in can't save progress.
+     (Migration 0001, `docs/relink-user-id-cascade.md`, fixes this if it
+     has been applied.)
    - Export the **new** account's users (CSV), then:
      ```bash
      node scripts/backup/build-user-map.mjs new-clerk-users.csv > new-ids.csv

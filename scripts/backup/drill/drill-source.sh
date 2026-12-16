@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # SynfraCore E1 restore drill — build a FAKE "production" to back up:
 #   * a Postgres 17 container on its own docker network, made Supabase-like
-#     (scripts/backup/sql/supabase-compat.sql), with the repo's schema files
-#     applied and FAKE sample rows (seed-sample.sql);
+#     (scripts/backup/sql/supabase-compat.sql), with production's schema
+#     (supabase/schema/baseline.sql + applied migrations) and FAKE sample
+#     rows (seed-sample.sql);
 #   * a local Miniflare KV store with a few sample BLOG_KV keys.
 # Nothing here touches the real Supabase project or the real KV namespace.
 #
@@ -26,15 +27,12 @@ sleep 2
 q() { docker exec -i "$DB" psql -X -q -U postgres -d postgres "$@"; }
 
 q -v ON_ERROR_STOP=1 < "$REPO/scripts/backup/sql/supabase-compat.sql"
-# The repo's schema history, oldest first. Errors are tolerated (later files
-# re-declare earlier objects); the seed below is the real check.
-for f in docs/synfracore-schema.sql docs/learner-platform-schema.sql docs/question-bank-schema.sql \
-         docs/pyq-bank-schema.sql docs/social-integrations-schema.sql docs/error-logs-schema.sql \
-         docs/slug-aliases-schema.sql docs/government-schemes-schema.sql docs/add-numeric-answer-type.sql \
-         docs/add-paper-time-limit.sql docs/add-question-subject-marking.sql docs/rls-policies.sql \
-         docs/grants-fix.sql docs/relink-user-id-fix.sql supabase/sql/2026-12-g0-progress.sql; do
-  [[ -f "$REPO/$f" ]] && q < "$REPO/$f" > /dev/null 2>> "$DRILL/source-schema-errors.log" || true
-done
+# Production's real schema: supabase/schema/baseline.sql + every migration
+# marked "status: applied" (the same set check:db-drift proves against a
+# production dump). Any error stops the drill.
+source "$REPO/scripts/db/scratch-lib.sh"
+q -v ON_ERROR_STOP=1 < "$REPO/supabase/schema/baseline.sql" > /dev/null
+for f in $(scratch_migrations); do q -v ON_ERROR_STOP=1 < "$f" > /dev/null; done
 q -v ON_ERROR_STOP=1 < "$REPO/scripts/backup/drill/seed-sample.sql"
 echo "source db: $(q -At -c "select count(*) from information_schema.tables where table_schema='public'") tables, $(q -At -c 'select count(*) from users') users, $(q -At -c 'select count(*) from lesson_progress') lesson_progress rows"
 

@@ -19,3 +19,6 @@
 # Recorded production schema dumps: stored byte-for-byte (function bodies
 # in production contain CRLF; normalising would change the record).
 supabase/schema/prod-schema-*.sql -text
+# The baseline is production's dump with the same CRLF bytes in two
+# function bodies; check:db-drift compares it byte-for-byte.
+supabase/schema/baseline.sql -text

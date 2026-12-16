@@ -1111,7 +1111,10 @@ covered by the architecture overview above.
   everything works exactly as before (localStorage only, no network call).
   - **Database:** `supabase/sql/2026-12-g0-progress.sql` — run it ONCE in
     the Supabase SQL editor (Dashboard → SQL Editor → New query → paste →
-    Run). Idempotent: re-running changes nothing. It creates
+    Run). (Done: `practice_results` is in the 2026-12-16 production dump,
+    so it is part of `supabase/schema/baseline.sql`; production grants
+    `authenticated` ALL on it, not the SELECT this file grants — see the
+    drift report.) Idempotent: re-running changes nothing. It creates
     `practice_results` (new), makes sure `lesson_progress` and
     `recent_activity` exist with the columns the code uses, enables RLS,
     adds one "read own rows" policy on `practice_results` (no anon
@@ -1239,6 +1242,97 @@ the top). This is the summary.
   (`scripts/backup/drill/`) needs Docker and is run by hand. It is not in
   predeploy.
 
+### Database schema: source of truth and monthly drift check (2026-12-16)
+
+**Owner decision (2026-12-16): GitHub is the single source of truth for
+everything, including the database schema.** Production had been changed
+by hand (relink_user_id's body, 4 deferrable keys, grants, a helper
+function) and no longer matched the repo's SQL files. Full list:
+`docs/db-drift-report-2026-12-16.md`.
+
+- **Production = `supabase/schema/baseline.sql` + every
+  `supabase/migrations/NNNN_name.sql` whose header says
+  `-- status: applied YYYY-MM-DD`, in number order.**
+  - `baseline.sql` is production's public schema exactly as dumped on
+    2026-12-16 (`supabase/schema/prod-schema-2026-12-16.sql`, schema only,
+    no data): 36 tables, 17 keys to `users(id)` (7 `DEFERRABLE INITIALLY
+    DEFERRED`), 52 policies, every grant, 3 functions. Idempotent (does
+    nothing if `public.users` exists), one transaction, for an EMPTY
+    Postgres 17 only (scratch, self-host, DR). Never run it on production.
+  - `supabase/migrations/NNNN_name.sql`: numbered from `0001`, one change
+    each, one transaction, header line `-- status: proposed` until the
+    owner has run it on production, then `-- status: applied <date>` in
+    the PR that records the next dump. Rollbacks live in
+    `supabase/migrations/rollback/NNNN_name.sql` (no status line).
+    Production's default privileges give `service_role` only REFERENCES,
+    TRIGGER, TRUNCATE, MAINTAIN on new tables, so **a migration that adds
+    a table must GRANT what the server code needs explicitly**.
+  - `docs/*-schema.sql`, `docs/add-*.sql`, `docs/extend-*.sql`,
+    `docs/rls-policies.sql`, `docs/grants-fix.sql`,
+    `docs/relink-user-id-fix.sql` and `supabase/sql/2026-12-g0-progress.sql`
+    are **history**: what was run in the past, not what production is.
+    Do not run them against production. `supabase/sql/2026-12-e1-kv-store.sql`
+    stays: it is for the self-hosted target only (`kv_store` is not in
+    production by design).
+  - Content seed files (`docs/*_seed.sql`, `docs/quiz-questions-*.sql`,
+    the §6 seed scripts) are data, not schema; they are not migrations
+    (needs owner confirmation that they stay outside the rule below).
+- **The rule: no SQL Editor changes to production except running a
+  reviewed migration file from the repo.** Write the change as the next
+  `supabase/migrations/NNNN_name.sql` (+ rollback), get it reviewed and
+  merged, test it on a scratch database built from the baseline (see
+  `scripts/backup/drill/relink-cascade-test.sh` for the pattern), take a
+  full backup, run the file unchanged (pasted whole into the SQL Editor,
+  or `psql -f`), then record it (next point). Read-only queries (the
+  monthly premium-demand count, the checks in runbooks) are fine.
+- **Monthly owner step (same day as the backup): dump the schema and run
+  the drift check.** In WSL, in your working copy (`/mnt/d/synfracore`)
+  or the build folder:
+  ```bash
+  read -rs SUPABASE_DB_URL && export SUPABASE_DB_URL   # Session pooler string, pasted from the password manager; not echoed
+  node scripts/backup/pg-env.mjs SUPABASE_DB_URL /tmp/pg.env   # libpq env file, 0600: the URL is never on a command line
+  docker run --rm --env-file /tmp/pg.env postgres:17-alpine \
+    pg_dump --schema-only --schema=public --no-owner > supabase/schema/prod-schema-$(date +%F).sql
+  rm -f /tmp/pg.env; unset SUPABASE_DB_URL
+  npm run check:db-drift -- supabase/schema/prod-schema-$(date +%F).sql
+  ```
+  - These are the flags of the recorded 2026-12-16 dump (public schema
+    only, `Owner: -`, grants included, no data; pg_dump 17.12 is what
+    `postgres:17-alpine` ships today).
+  - **PASS:** production equals baseline + applied migrations. Commit the
+    dump (`supabase/schema/prod-schema-*.sql`, stored byte-for-byte by
+    `.gitattributes`) in a small PR, or delete it — either is fine.
+  - **FAIL:** someone changed production outside a migration, or a
+    migration was run but not marked `applied`. The output lists every
+    difference ("prod has, repo missing" / "repo has, prod missing" /
+    "both, different") and the pg_dump diff. Decide which side is right,
+    then either write a migration that makes production match the repo,
+    or record production's change as a new migration marked `applied`.
+    Never edit `baseline.sql`.
+- **What check:db-drift does** (`scripts/db/check-db-drift.sh`, Docker,
+  ~20 s): one throwaway `postgres:17-alpine` with no network; database 1 =
+  Supabase-like roles (`scripts/backup/sql/supabase-compat.sql`) +
+  baseline + applied migrations; database 2 = the same roles + your dump;
+  then `pg_dump` of both with the same flags and a byte-for-byte diff (only
+  the per-dump `\restrict` key lines and the "Dumped from/by" version lines
+  are ignored), plus a catalog comparison that names each difference
+  (`scripts/db/schema-catalog.sql`, `scripts/db/catalog-diff.mjs`). It
+  never connects to production, takes no connection string, and refuses a
+  file with data rows, sequence values or a connection string. Exit 0 =
+  same, 1 = different, 2 = bad input. `--with-proposed` also applies the
+  `proposed` migrations (used right after running one). Not in predeploy
+  (it needs your dump); `test:backup` (in predeploy) checks its wiring.
+- **Verified 2026-12-16:** PASS against the recorded dump; FAIL (1
+  difference each, correctly named) when a dump copy had one key's
+  `DEFERRABLE` removed, an extra grant, one policy removed, or a function
+  body's CRLF changed to LF; refused a dump with a `COPY` block;
+  `--with-proposed` reports exactly migration 0001's 17 keys + function.
+- **Not covered by a public-schema dump** (owner to confirm separately;
+  listed in the drift report): the event trigger that calls
+  `public.rls_auto_enable()`, the `auth`/`storage`/`extensions` schemas,
+  roles, Supabase dashboard settings (Third-Party Auth for Clerk, Data
+  API exposed schemas, network restrictions, backups/PITR).
+
 ## 5. Recurring Maintenance Calendar
 
 - **Every 90 days**: re-verify every entry in `data/exam-dates.json` —
@@ -1259,6 +1353,13 @@ the top). This is the summary.
   in the WSL build folder, then copy the encrypted kit + `.sha256` to the
   external drive and the cloud location; keep the last 6.
   `docs/DISASTER-RECOVERY.md` §2 has the exact steps.
+- **Monthly, same day as the backup (owner)**: the schema drift check —
+  `pg_dump --schema-only --schema=public --no-owner` of production into
+  `supabase/schema/prod-schema-$(date +%F).sql`, then
+  `npm run check:db-drift -- <that file>`. Exact commands and what to do
+  on FAIL: §4, "Database schema: source of truth and monthly drift check".
+  Rule: no SQL Editor changes to production except running a reviewed
+  migration file from `supabase/migrations/`.
 - **Monthly**: review Search Console.
 - **Monthly: check premium demand** (P1). Run this read-only query in the
   Supabase SQL editor. It counts attempts started in the last 30 days on
@@ -1542,32 +1643,40 @@ writeup.
 
 ### Open items
 
-- **`relink_user_id()` fails for any user with progress** (found by E1,
-  2026-12-15; corrected the same day — an earlier note here said it
-  "orphans" rows, which is wrong). It updates `users.id` first, then only
-  `user_domain_preferences`, `recent_activity` and `paper_attempts` (the
-  only 3 foreign keys made `DEFERRABLE`). Every other foreign key to
-  `users(id)` is `NO ACTION`, not deferrable, so if the user has even one
-  row in `lesson_progress`, `practice_results`, `bookmarks`,
-  `quiz_attempts`, `social_connections` or `scheduled_posts`, the first
-  UPDATE fails and the whole call rolls back (reproduced on a scratch
-  Postgres 17 with the repo schema). Result: **no data is lost**, but that
-  learner is stuck — the old data stays under the old id, `ensureUser`
-  logs `relink_user_id RPC failed`, and the new id has no `users` row, so
-  new progress can't be saved. It only runs on an e-mail collision (same
-  e-mail, different Clerk id: account deleted and re-created, or a Clerk
-  instance change). Live occurrence unknown — check Workers logs for
-  `relink_user_id RPC failed`, and after the first backup compare the
-  Clerk CSV ids with `users.id`. The live function and FK settings are
-  assumed to match the repo SQL (needs verification). The live function is
+- **`relink_user_id()` fails for any user with progress in a
+  not-deferrable table** (found by E1, 2026-12-15; re-checked against
+  production's real schema 2026-12-16). Production (baseline) has 7 of the
+  17 foreign keys to `users(id)` `DEFERRABLE INITIALLY DEFERRED`
+  (`bookmarks`, `lesson_progress`, `paper_attempts`, `quiz_attempts`,
+  `recent_activity`, `roadmap_progress`, `user_domain_preferences`) and the
+  function moves exactly those 7 — not the repo's older 3-table
+  `docs/relink-user-id-fix.sql`. If the user has even one row in
+  `practice_results`, `progress`, `certificates`, `xp_ledger`, `streaks`,
+  `challenge_submissions`, `user_badges`, `subscriptions`,
+  `social_connections` or `scheduled_posts`, the first UPDATE fails and
+  the whole call rolls back (reproduced on the baseline). Result: **no
+  data is lost**, but that learner is stuck — the old data stays under the
+  old id, `ensureUser` logs `relink_user_id RPC failed`, and the new id
+  has no `users` row, so new progress can't be saved. G0 writes
+  `practice_results` on every practice result, so any learner who has
+  finished a practice set is in this group. It only runs on an e-mail
+  collision (same e-mail, different Clerk id: account deleted and
+  re-created, or a Clerk instance change). Live occurrence unknown — check
+  Workers logs for `relink_user_id RPC failed`, and after the first backup
+  compare the Clerk CSV ids with `users.id`. The live function is
   unchanged.
-  - **Proposed fix (not run):** `docs/relink-user-id-cascade.md`. Every
-    FK to `users(id)` becomes `ON UPDATE CASCADE` and the function becomes
-    one `UPDATE`; stuck learners then heal at their next visit. It comes
-    with a migration, a rollback (`docs/relink-user-id-cascade-*.sql`), a
-    full-backup-first runbook, and a scratch-only test
-    (`scripts/backup/drill/relink-cascade-test.sh`, all 7 steps pass on
-    PostgreSQL 17.12).
+  - **Proposed fix (not run): migration 0001,
+    `supabase/migrations/0001_relink_user_id_cascade.sql`**, runbook
+    `docs/relink-user-id-cascade.md`. Every FK to `users(id)` becomes
+    `ON UPDATE CASCADE` (deferrable flags kept) and the function becomes
+    one `UPDATE`; stuck learners then heal at their next visit. Rollback in
+    `supabase/migrations/rollback/`. Test:
+    `scripts/backup/drill/relink-cascade-test.sh`, built from the baseline
+    (production's grants): all 8 steps pass on PostgreSQL 17.12, including
+    the app's service-role RPC under production's table grants and a
+    byte-exact schema round trip. The first version of the proposal also
+    updated `error_logs`; production's `service_role` has no UPDATE there,
+    so it would have failed every call (42501) — removed.
   - **How to check who is affected:** Workers Logs keep only **7 days**
     (Cloudflare limit), so no 30-day log search is possible; the log
     search for those 7 days is in §2a of that doc. For any age, compare

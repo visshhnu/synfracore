@@ -188,21 +188,46 @@ try {
   ok(/PG_MAX_MAJOR=17/.test(sh) && /PG_IMAGE="postgres:17-alpine"/.test(sh), "PG_MAX_MAJOR matches the pg_dump image");
 }
 
-// ---------- relink_user_id cascade proposal stays a proposal ----------
+// ---------- relink_user_id cascade: migration 0001 stays "proposed" ----------
 {
-  const mig = readFileSync(join(ROOT, "docs/relink-user-id-cascade-migration.sql"), "utf8");
-  const rb = readFileSync(join(ROOT, "docs/relink-user-id-cascade-rollback.sql"), "utf8");
+  const mig = readFileSync(join(ROOT, "supabase/migrations/0001_relink_user_id_cascade.sql"), "utf8");
+  const rb = readFileSync(join(ROOT, "supabase/migrations/rollback/0001_relink_user_id_cascade.sql"), "utf8");
   const t = readFileSync(join(ROOT, "scripts/backup/drill/relink-cascade-test.sh"), "utf8");
   const pkg = readFileSync(join(ROOT, "package.json"), "utf8");
-  ok(/PROPOSED MIGRATION — NOT RUN/.test(mig) && /NOT RUN/.test(rb), "cascade migration/rollback are marked NOT RUN");
-  ok(!/relink-user-id-cascade|relink-cascade-test/.test(pkg), "nothing in package.json runs the cascade migration or its test");
+  ok(/^-- status: proposed$/m.test(mig) && /NOT RUN/.test(mig) && /NOT RUN/.test(rb), "migration 0001 is status: proposed; migration/rollback marked NOT RUN");
+  ok(!/^-- status:/m.test(rb), "rollback has no status line (check:db-drift never applies it)");
+  ok(!/0001_relink|relink-cascade-test/.test(pkg), "nothing in package.json runs migration 0001 or its test");
   ok(/^BEGIN;/m.test(mig) && /^COMMIT;/m.test(mig) && /lock_timeout/.test(mig) && /still not ON UPDATE CASCADE/.test(mig), "migration: one transaction, lock_timeout, final check");
   ok(/synfra_migrations\.relink_fk_backup/.test(mig) && /synfra_migrations\.relink_fk_backup/.test(rb), "rollback restores from the migration's saved originals");
+  // Production: service_role has no UPDATE on error_logs (baseline), so the
+  // function must not write there, or every relink call fails with 42501.
+  const fnBody = mig.slice(mig.indexOf("CREATE OR REPLACE FUNCTION public.relink_user_id"));
+  ok(!/UPDATE\s+(public\.)?error_logs/i.test(fnBody.slice(0, fnBody.indexOf("$$;"))), "relink_user_id() does not UPDATE error_logs");
+  ok(!/DROP SCHEMA synfra_migrations CASCADE/.test(rb), "rollback never drops synfra_migrations with CASCADE");
   // The SQL heredoc uses $1 as a bind parameter, and the q() helper passes
   // its own "$@" to psql; neither is a script argument.
   const shellPart = t.split("<<'SQL'")[0].replace(/^q\(\) \{.*$/m, "");
   ok(t.includes("<<'SQL'") && !/postgres(ql)?:\/\/|SUPABASE_DB_URL|DB_URL/.test(t) && !/\$\{?[1-9@*]/.test(shellPart), "cascade test takes no connection string or argument");
-  ok(/postgres:17-alpine/.test(t) && /trap cleanup EXIT/.test(t), "cascade test uses its own throwaway container");
+  ok(/scratch_start/.test(t) && /trap cleanup EXIT/.test(t) && /scratch_expected "\$C" relink/.test(t), "cascade test uses its own throwaway container built from the baseline");
+}
+
+// ---------- database source of truth: baseline, migrations, drift check ----------
+{
+  const base = readFileSync(join(ROOT, "supabase/schema/baseline.sql"), "utf8");
+  const lib = readFileSync(join(ROOT, "scripts/db/scratch-lib.sh"), "utf8");
+  const chk = readFileSync(join(ROOT, "scripts/db/check-db-drift.sh"), "utf8");
+  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  const attrs = readFileSync(join(ROOT, ".gitattributes"), "utf8");
+  ok(/NEVER run this against production/.test(base) && /\\if :synfra_baseline_present/.test(base) && /^BEGIN;$/m.test(base) && /^COMMIT;$/m.test(base), "baseline: guarded, one transaction, never-production header");
+  ok(!/^\\(un)?restrict /m.test(base), "baseline has no per-dump \\restrict key lines");
+  ok(!/^(COPY [^ ]+ .*FROM stdin;|INSERT INTO )/m.test(base) && !/pg_catalog\.setval\(/.test(base), "baseline holds no data rows");
+  ok(base.includes("\r\n"), "baseline keeps production's CRLF function bodies byte-for-byte");
+  ok(/^supabase\/schema\/baseline\.sql -text$/m.test(attrs) && /^supabase\/schema\/prod-schema-\*\.sql -text$/m.test(attrs), ".gitattributes stores baseline and prod dumps byte-for-byte");
+  ok(pkg.scripts["check:db-drift"] === "bash scripts/db/check-db-drift.sh", "npm run check:db-drift is wired");
+  ok(!/check:db-drift|check-db-drift/.test(pkg.scripts.predeploy), "check:db-drift is not in predeploy (needs the owner's dump)");
+  ok(/--network none/.test(lib) && !/postgres(ql)?:\/\/|SUPABASE_DB_URL/.test(lib + chk), "drift check: no network, no connection string");
+  ok(/refusing: .* contains data rows/.test(chk) && /refusing: .* contains a connection string/.test(chk), "drift check refuses dumps with data or a connection string");
+  ok(/status: \(applied\|proposed\)/.test(lib), "migrations need a status: applied|proposed line");
 }
 
 // ---------- OFFLINE_MODE build guard ----------
