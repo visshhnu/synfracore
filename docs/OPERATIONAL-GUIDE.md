@@ -1287,10 +1287,16 @@ function) and no longer matched the repo's SQL files. Full list:
     comments went missing is (needs verification); the CRLF points to a
     Windows clipboard paste). Everything 0002 and 0003 changed matches the
     repo. Owner decision (2026-12-16): option (b), migration
-    `0004_relink_user_id_exact_body.sql` (proposed) re-creates 0001's
-    exact body; run it with `psql -f` (next point). Until it is applied
-    the drift check is expected to show this one difference and nothing
-    else — any other difference is new drift.
+    `0004_relink_user_id_exact_body.sql` re-creates 0001's exact body.
+  - **State on 2026-12-16 (after 0001-0004) — production = repo.** 0004
+    applied by the owner with `psql -f` (from main fce2cb2; output BEGIN,
+    SET, CREATE FUNCTION, REVOKE, GRANT, DO, DO, COMMIT). Dump
+    `supabase/schema/prod-schema-2026-12-16c.sql` (no data, no secrets).
+    `npm run check:db-drift -- supabase/schema/prod-schema-2026-12-16c.sql`
+    (no `--with-proposed`): **PASS**, 719/719 catalog objects, 0
+    differences, public schema byte-identical (2686 lines). The
+    relink_user_id difference is closed. From here, any difference the
+    monthly check reports is new drift.
   - **Line endings count.** `check:db-drift` compares bytes, CR
     included. Since 2026-12-16 its dumps are filtered inside the
     container (`scratch_dump` in `scripts/db/scratch-lib.sh`): a
@@ -1323,7 +1329,7 @@ function) and no longer matched the repo's SQL files. Full list:
   `eol=lf`), after a full backup (`npm run backup:full`):
   ```bash
   cd /mnt/d/synfracore && git switch main && git pull --ff-only
-  MIG=0004_relink_user_id_exact_body.sql                # the reviewed file, by name
+  MIG=NNNN_name.sql                                     # the reviewed file, by name
   read -rs SUPABASE_DB_URL && export SUPABASE_DB_URL     # Session pooler string, from the password manager; not echoed
   node scripts/backup/pg-env.mjs SUPABASE_DB_URL /tmp/pg.env   # libpq env file, 0600: the URL is never on a command line
   docker run --rm --env-file /tmp/pg.env \
@@ -1340,10 +1346,8 @@ function) and no longer matched the repo's SQL files. Full list:
     `npm run check:db-drift -- <dump> --with-proposed`; it must PASS.
     Then a PR marks the migration `status: applied <date>` and commits
     the dump.
-  - For 0004 specifically: before running it, the drift check on a
-    fresh dump must show only the `relink_user_id` difference above;
-    after it, `check:db-drift --with-proposed` must PASS with nothing
-    different.
+  - First used for 0004 on 2026-12-16: output BEGIN … COMMIT, then
+    `check:db-drift` PASS (byte-identical, CR included).
 - **Monthly owner step (same day as the backup): dump the schema and run
   the drift check.** In WSL, in your working copy (`/mnt/d/synfracore`)
   or the build folder:

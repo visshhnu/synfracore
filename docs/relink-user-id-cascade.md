@@ -25,10 +25,10 @@ Status: **applied to production on 2026-12-16 by the owner.** Written
   added CR (needs verification of why). Options were: record
   production's body in a 0004, or re-create 0001's body via `psql -f`.
   Decided 2026-12-16: the latter, migration
-  `supabase/migrations/0004_relink_user_id_exact_body.sql` (proposed).
-- **Still to do (owner):** run 0004 with `psql -f`
-  (`docs/OPERATIONAL-GUIDE.md` §4), new dump, drift check PASS; then 3.3
-  (logs / next kit) and 3.4.
+  `supabase/migrations/0004_relink_user_id_exact_body.sql`, applied
+  2026-12-16 with `psql -f`. Dump `supabase/schema/prod-schema-2026-12-16c.sql`:
+  `check:db-drift` PASS, byte-identical. Step 3.1 is complete.
+- **Still to do (owner):** 3.3 (logs / next kit) and 3.4.
 - The rollback stays available
   (`supabase/migrations/rollback/0001_relink_user_id_cascade.sql`); it
   needs the `synfra_migrations` backup tables, so do not drop them.

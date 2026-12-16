@@ -453,6 +453,12 @@ findings this report lists as fixed by 0001-0003 match the repo. Owner
 decision: proposed migration 0004 re-creates 0001's exact body, run with
 `psql -f`.
 
+**Follow-up 3 (2026-12-16): closed.** 0004 applied by the owner with
+`psql -f`. Dump `supabase/schema/prod-schema-2026-12-16c.sql`:
+`check:db-drift` (applied migrations only) PASS — 719/719 objects, 0
+differences, byte-identical. The relink_user_id difference is closed;
+production equals `baseline.sql` + migrations 0001-0004.
+
 
 1. F3 `slug_aliases`: create by migration, or drop CLAUDE.md step 2.
 2. F4 Instagram columns: apply by migration, or record Instagram as not

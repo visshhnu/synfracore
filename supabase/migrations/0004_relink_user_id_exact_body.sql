@@ -1,13 +1,15 @@
 -- =====================================================================
 -- Migration 0004 — relink_user_id(): put 0001's exact function body back
--- status: proposed
+-- status: applied 2026-12-16
 -- =====================================================================
 -- (The line above is read by scripts/db/scratch-lib.sh.)
 --
--- NOT RUN on production. Proposed 2026-12-16 (owner decision: option b).
--- Run it with psql -f (docs/OPERATIONAL-GUIDE.md §4, "Running a migration
--- with psql -f"), not by pasting into the SQL Editor: the point of this
--- migration is that the stored body is byte-for-byte the file.
+-- APPLIED on production 2026-12-16 by the owner (from main fce2cb2), with
+-- psql -f (docs/OPERATIONAL-GUIDE.md §4, "Running a migration with
+-- psql -f"). Output: BEGIN, SET, CREATE FUNCTION, REVOKE, GRANT, DO, DO,
+-- COMMIT. Schema dump after: supabase/schema/prod-schema-2026-12-16c.sql;
+-- check:db-drift PASS (719/719 objects, byte-identical). Never edit this
+-- file.
 -- Rollback: supabase/migrations/rollback/0004_relink_user_id_exact_body.sql.
 -- Test:     bash scripts/db/test-migrations.sh 0004 (scratch Postgres 17).
 --
