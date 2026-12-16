@@ -1,0 +1,113 @@
+// SynfraCore — page-weight budget (PERF2, 2026-12-16).
+//
+// Every cache hit on the live Worker parses the page's whole prerendered
+// entry (HTML + RSC) and hashes the body (docs/perf/slow-pages-2026-12.md,
+// Q4/Q5), so page weight is CPU on Workers Free (10 ms per request). This
+// check reads the build output (.next/server/app, which the OpenNext build
+// produces too) and fails when a budgeted page grows past its budget + 10 %.
+//
+//   node scripts/check-page-weight.mjs                 check (needs a build)
+//   node scripts/check-page-weight.mjs --if-built      check, or SKIP when there is no build output
+//   node scripts/check-page-weight.mjs --measure       print the table only
+//   node scripts/check-page-weight.mjs --write-budget  record the current sizes as the budget
+//   node scripts/check-page-weight.mjs --self-test     test the logic on in-memory fixtures
+//
+// Budget: scripts/perf/page-weight-budget.json (raw bytes, uncompressed:
+// what the Worker parses). Raise it only deliberately, in a reviewed PR.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const APP = join(ROOT, ".next", "server", "app");
+const BUDGET_FILE = join(ROOT, "scripts", "perf", "page-weight-budget.json");
+export const TOLERANCE = 0.10;
+
+// route -> prerender file stem under .next/server/app
+export const PAGES = {
+  "/": "index",
+  "/academies": "academies",
+  "/privacy": "privacy",
+  "/academies/devops/linux/fundamentals": "academies/devops/linux/fundamentals",
+  "/roadmaps/cybersecurity-ethical-hacking": "roadmaps/cybersecurity-ethical-hacking",
+};
+
+/** Bytes of the inline RSC payload (self.__next_f.push scripts) in an HTML page. */
+export function inlineRscBytes(html) {
+  let n = 0;
+  for (const m of html.matchAll(/<script>self\.__next_f\.push\([\s\S]*?\)<\/script>/g)) n += Buffer.byteLength(m[0]);
+  return n;
+}
+
+/** Sizes for one page from its HTML text and .rsc text. */
+export function measure(html, rsc) {
+  return {
+    html: Buffer.byteLength(html),
+    inlineRsc: inlineRscBytes(html),
+    rsc: Buffer.byteLength(rsc),
+  };
+}
+
+/** Problems for one page against its budget; [] when within budget + tolerance. */
+export function overBudget(route, sizes, budget, tolerance = TOLERANCE) {
+  const b = budget?.[route];
+  if (!b) return [`${route}: no budget recorded (run --write-budget in a reviewed change)`];
+  const out = [];
+  for (const k of ["html", "inlineRsc", "rsc"]) {
+    const limit = Math.floor(b[k] * (1 + tolerance));
+    if (sizes[k] > limit) out.push(`${route}: ${k} ${sizes[k]} B > budget ${b[k]} B + ${Math.round(tolerance * 100)} % (${limit} B)`);
+  }
+  return out;
+}
+
+function readPages() {
+  const res = {};
+  for (const [route, stem] of Object.entries(PAGES)) {
+    const h = join(APP, `${stem}.html`), r = join(APP, `${stem}.rsc`);
+    if (!existsSync(h) || !existsSync(r)) throw new Error(`missing prerender output for ${route} (${stem}.html/.rsc) — is the page still static?`);
+    res[route] = measure(readFileSync(h, "utf8"), readFileSync(r, "utf8"));
+  }
+  return res;
+}
+
+function table(sizes) {
+  const kb = (n) => (n / 1024).toFixed(1);
+  console.log("| Page | HTML KB | inline RSC KB | .rsc KB |\n|---|---|---|---|");
+  for (const [route, s] of Object.entries(sizes)) console.log(`| ${route} | ${kb(s.html)} | ${kb(s.inlineRsc)} | ${kb(s.rsc)} |`);
+}
+
+function selfTest() {
+  let fail = 0;
+  const ok = (c, m) => { if (!c) { fail++; console.log(`  FAIL: ${m}`); } };
+  const html = `<html><body><p>x</p><script>self.__next_f.push([1,"abc"])</script><script>other()</script></body></html>`;
+  const s = measure(html, "0:abc");
+  ok(s.inlineRsc === Buffer.byteLength(`<script>self.__next_f.push([1,"abc"])</script>`), "inline RSC counted, other scripts not");
+  ok(s.html === Buffer.byteLength(html) && s.rsc === 5, "html and rsc byte counts");
+  const budget = { "/": { html: 1000, inlineRsc: 500, rsc: 400 } };
+  ok(overBudget("/", { html: 1100, inlineRsc: 550, rsc: 440 }, budget).length === 0, "exactly +10 % passes");
+  ok(overBudget("/", { html: 1101, inlineRsc: 10, rsc: 10 }, budget).length === 1, "+10 % and 1 byte fails");
+  ok(overBudget("/", { html: 10, inlineRsc: 10, rsc: 441 }, budget)[0]?.includes("rsc"), ".rsc growth fails");
+  ok(overBudget("/x", { html: 1, inlineRsc: 1, rsc: 1 }, budget)[0]?.includes("no budget"), "unbudgeted page fails");
+  const committed = JSON.parse(readFileSync(BUDGET_FILE, "utf8"));
+  ok(Object.keys(PAGES).every((r) => committed[r] && ["html", "inlineRsc", "rsc"].every((k) => Number.isInteger(committed[r][k]) && committed[r][k] > 0)), "committed budget covers every page");
+  console.log(fail ? `check:page-weight self-test — ${fail} failed` : "check:page-weight self-test — all checks passed.");
+  process.exit(fail ? 1 : 0);
+}
+
+const args = new Set(process.argv.slice(2));
+if (args.has("--self-test")) selfTest();
+if (!existsSync(APP)) {
+  if (args.has("--if-built")) { console.log("check:page-weight: SKIP — no build output (.next/server/app); enforced at the end of pages:build."); process.exit(0); }
+  console.error("check:page-weight: no build output (.next/server/app). Run after a build."); process.exit(2);
+}
+const sizes = readPages();
+if (args.has("--measure")) { table(sizes); process.exit(0); }
+if (args.has("--write-budget")) {
+  writeFileSync(BUDGET_FILE, JSON.stringify(sizes, null, 2) + "\n");
+  table(sizes); console.log(`budget written: ${BUDGET_FILE}`); process.exit(0);
+}
+const budget = JSON.parse(readFileSync(BUDGET_FILE, "utf8"));
+const problems = Object.entries(sizes).flatMap(([r, s]) => overBudget(r, s, budget));
+table(sizes);
+if (problems.length) { console.error("\ncheck:page-weight: FAIL\n  " + problems.join("\n  ")); process.exit(1); }
+console.log(`check:page-weight: PASS — ${Object.keys(sizes).length} pages within budget + ${TOLERANCE * 100} %`);

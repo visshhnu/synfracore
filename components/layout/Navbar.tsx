@@ -267,7 +267,23 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [expandedAcademy, setExpandedAcademy] = useState<string | null>(null);
   const [dropOpen, setDropOpen] = useState(false);
+  // PERF2 (2026-12-16): the Academies mega-menu and the phone drawer render
+  // their contents only from the first time they are opened. Before, both
+  // were in every page's server HTML (~50-60 KB per page, every cache hit
+  // parses it — docs/perf/slow-pages-2026-12.md). Once mounted they stay
+  // mounted, so the open/close transitions still run.
+  const [dropMounted, setDropMounted] = useState(false);
+  const [drawerMounted, setDrawerMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const dropTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const dropWrapRef = useRef<HTMLDivElement>(null);
+  const dropTriggerRef = useRef<HTMLButtonElement>(null);
+  const dropMenuRef = useRef<HTMLDivElement>(null);
+  const focusFirstItem = useRef(false);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement>(null);
+  const openDrop = () => { clearTimeout(dropTimer.current); setDropMounted(true); setDropOpen(true); };
+  const closeDropSoon = () => { dropTimer.current = setTimeout(() => setDropOpen(false), 200); };
   const { isLoaded, isSignedIn } = useAuth();
   const { theme } = useTheme();
   const pathname = usePathname();
@@ -276,8 +292,6 @@ export default function Navbar() {
   // other language (or re-translate them into English) risks mangling
   // intentionally simple, verified wording. It stays on every other page.
   const isHindiPilotRoute = pathname?.startsWith("/hi");
-  let dropTimer: ReturnType<typeof setTimeout>;
-
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 80);
     window.addEventListener("scroll", fn, { passive: true });
@@ -299,14 +313,46 @@ export default function Navbar() {
   // Close drawer on Escape
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setMobileOpen(false); setSearchOpen(false); setExpandedAcademy(null); setDropOpen(false); }
+      if (e.key === "Escape") {
+        // Keyboard users: Escape from inside the open menu returns focus to its trigger.
+        if (dropMenuRef.current?.contains(document.activeElement)) dropTriggerRef.current?.focus();
+        setMobileOpen(false); setSearchOpen(false); setExpandedAcademy(null); setDropOpen(false);
+      }
     };
     document.addEventListener("keydown", fn);
     return () => document.removeEventListener("keydown", fn);
   }, []);
 
+  // A click outside the trigger and the menu closes the menu (it can now be
+  // opened by click/keyboard, not only by hover).
+  useEffect(() => {
+    if (!dropOpen) return;
+    const fn = (e: MouseEvent) => {
+      const t = e.target as Node;
+      if (!dropWrapRef.current?.contains(t) && !dropMenuRef.current?.contains(t)) setDropOpen(false);
+    };
+    document.addEventListener("mousedown", fn);
+    return () => document.removeEventListener("mousedown", fn);
+  }, [dropOpen]);
+
+  // Opened from the keyboard: move focus to the first menu item.
+  useEffect(() => {
+    if (dropOpen && focusFirstItem.current) {
+      focusFirstItem.current = false;
+      dropMenuRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+    }
+  }, [dropOpen, dropMounted]);
+
+  // Drawer: focus its close button when it opens; back to the hamburger when it closes.
+  const drawerWasOpen = useRef(false);
+  useEffect(() => {
+    if (mobileOpen) { drawerWasOpen.current = true; drawerCloseRef.current?.focus(); }
+    else if (drawerWasOpen.current) { drawerWasOpen.current = false; hamburgerRef.current?.focus(); }
+  }, [mobileOpen, drawerMounted]);
+
   const academyMap = useMemo(() => Object.fromEntries(academies.map(a => [a.slug, a])), []);
   const closeDrawer = () => { setMobileOpen(false); setExpandedAcademy(null); };
+  const openDrawer = () => { setDrawerMounted(true); setMobileOpen(true); };
 
   return (
     <>
@@ -340,8 +386,22 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <nav className="desktop-nav" style={{ display: "flex", alignItems: "center", flex: 1, gap: "1px" }}>
-            <div onMouseEnter={() => { clearTimeout(dropTimer); setDropOpen(true); }} onMouseLeave={() => { dropTimer = setTimeout(() => setDropOpen(false), 200); }} style={{ position: "relative" }}>
-              <button style={{ display: "flex", alignItems: "center", gap: "3px", color: dropOpen ? "var(--text-1)" : "var(--text-3)", fontSize: "13px", fontWeight: 500, padding: "5px 9px", borderRadius: "7px", background: dropOpen ? "var(--bg-2)" : "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
+            <div ref={dropWrapRef} onMouseEnter={openDrop} onMouseLeave={closeDropSoon} style={{ position: "relative" }}>
+              <button ref={dropTriggerRef} type="button" aria-haspopup="true" aria-expanded={dropOpen} aria-controls="nav-academies-menu"
+                onClick={(e) => {
+                  // e.detail === 0: activated by keyboard (Enter/Space) — toggles.
+                  // A pointer click only ever opens: hover has already opened the
+                  // menu by the time the click lands (and a tap fires mouseenter
+                  // first), so toggling would close it under the cursor. Pointer
+                  // users close it by leaving, clicking outside, or Escape.
+                  if (e.detail === 0) {
+                    if (dropOpen) { setDropOpen(false); return; }
+                    focusFirstItem.current = true;
+                  }
+                  openDrop();
+                }}
+                onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); focusFirstItem.current = true; openDrop(); } }}
+                style={{ display: "flex", alignItems: "center", gap: "3px", color: dropOpen ? "var(--text-1)" : "var(--text-3)", fontSize: "13px", fontWeight: 500, padding: "5px 9px", borderRadius: "7px", background: dropOpen ? "var(--bg-2)" : "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
                 Academies <ChevronDown size={11} style={{ transform: dropOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
               </button>
             </div>
@@ -411,9 +471,10 @@ export default function Navbar() {
               <Search size={18} />
             </button>
             {/* Mobile: hamburger — toggles on/off */}
-            <button className="mobile-only"
-              onClick={() => { if (mobileOpen) { closeDrawer(); } else { setMobileOpen(true); } }}
+            <button className="mobile-only" ref={hamburgerRef} type="button"
+              onClick={() => { if (mobileOpen) { closeDrawer(); } else { openDrawer(); } }}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen} aria-controls="nav-drawer"
               style={{ background: "none", border: "1px solid var(--border)", cursor: "pointer", color: "var(--text-2)", padding: "6px 8px", borderRadius: "8px" }}>
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -444,7 +505,8 @@ export default function Navbar() {
             the `.mega-dropdown` class below and a real `display:none` media
             rule (matching .desktop-nav's existing, proven pattern) removes
             it from rendering entirely on mobile, not just visually. */}
-        <div className="mega-dropdown" onMouseEnter={() => { clearTimeout(dropTimer); setDropOpen(true); }} onMouseLeave={() => { dropTimer = setTimeout(() => setDropOpen(false), 200); }}
+        <div className="mega-dropdown" id="nav-academies-menu" data-nav-menu="academies" ref={dropMenuRef}
+          onMouseEnter={openDrop} onMouseLeave={closeDropSoon}
           aria-hidden={!dropOpen}
           // T1 Part 4 (a11y): the closed dropdown is only faded out (opacity 0),
           // so its links were still reachable by Tab while invisible and hidden
@@ -460,6 +522,7 @@ export default function Navbar() {
             pointerEvents: dropOpen ? "auto" : "none",
             transition: "opacity 0.18s ease, transform 0.18s ease",
           }}>
+          {dropMounted && (
           <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
             {/* 4 independent columns — each group owns its header + items.
                 gap widened 20->28 and each column gets a persistent tinted
@@ -508,6 +571,7 @@ export default function Navbar() {
               </Link>
             </div>
           </div>
+          )}
         </div>
       </header>
 
@@ -539,12 +603,17 @@ export default function Navbar() {
       )}
 
       {/* Mobile slide-in drawer */}
-      <div style={{ position: "fixed", top: 0, right: 0, bottom: 0, width: "min(300px, 88vw)", background: "var(--bg-1)", zIndex: 10011, transform: mobileOpen ? "translateX(0)" : "translateX(100%)", transition: "transform 0.28s cubic-bezier(0.4,0,0.2,1)", boxShadow: mobileOpen ? "-8px 0 40px rgba(0,0,0,0.2)" : "none", display: "flex", flexDirection: "column", overflowY: "auto", overflowX: "hidden" }}>
+      {/* Closed: off-screen, inert (no Tab stops) and hidden from screen
+          readers; contents mount on first open (PERF2). */}
+      <div id="nav-drawer" data-nav-menu="drawer" role="dialog" aria-modal={mobileOpen ? true : undefined} aria-label="Navigation"
+        aria-hidden={!mobileOpen} inert={!mobileOpen}
+        style={{ position: "fixed", top: 0, right: 0, bottom: 0, width: "min(300px, 88vw)", background: "var(--bg-1)", zIndex: 10011, transform: mobileOpen ? "translateX(0)" : "translateX(100%)", transition: "transform 0.28s cubic-bezier(0.4,0,0.2,1)", boxShadow: mobileOpen ? "-8px 0 40px rgba(0,0,0,0.2)" : "none", display: "flex", flexDirection: "column", overflowY: "auto", overflowX: "hidden" }}>
+        {drawerMounted && (<>
         <div style={{ position: "sticky", top: 0, zIndex: 2, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "13px 14px", borderBottom: "1px solid var(--border)", background: "var(--bg-1)", flexShrink: 0 }}>
           <span style={{ fontSize: "13px", fontWeight: 700, color: "var(--text-1)" }}>Navigation</span>
           <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
             <ThemeToggle />
-            <button onClick={closeDrawer} aria-label="Close menu" style={{ background: "none", border: "1px solid var(--border)", cursor: "pointer", color: "var(--text-2)", padding: "5px", display: "flex", borderRadius: "7px" }}>
+            <button ref={drawerCloseRef} type="button" onClick={closeDrawer} aria-label="Close menu" style={{ background: "none", border: "1px solid var(--border)", cursor: "pointer", color: "var(--text-2)", padding: "5px", display: "flex", borderRadius: "7px" }}>
               <X size={16} />
             </button>
           </div>
@@ -564,7 +633,7 @@ export default function Navbar() {
           const techs = a.domains.flatMap(d => d.technologies || []);
           return (
             <div key={a.slug} style={{ borderBottom: "1px solid var(--border)" }}>
-              <button onClick={() => setExpandedAcademy(isExpanded ? null : a.slug)}
+              <button type="button" aria-expanded={techs.length > 0 ? isExpanded : undefined} onClick={() => setExpandedAcademy(isExpanded ? null : a.slug)}
                 style={{ width: "100%", display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", background: "none", border: "none", cursor: "pointer", textAlign: "left" }}>
                 <span style={{ fontSize: "16px", width: "22px", textAlign: "center", flexShrink: 0 }}>{a.icon}</span>
                 <div style={{ flex: 1, minWidth: 0, textAlign: "left" }}>
@@ -627,6 +696,7 @@ export default function Navbar() {
             <Map size={14} /> Learning Roadmaps
           </Link>
         </div>
+        </>)}
       </div>
 
       <style>{`

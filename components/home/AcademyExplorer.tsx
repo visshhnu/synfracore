@@ -2,9 +2,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Academy } from "@/lib/data/academies";
+import type { AcademyExplorerItem } from "@/lib/home/academyExplorer";
 
-export function AcademyExplorer({ academies }: { academies: Academy[] }) {
+export function AcademyExplorer({ academies }: { academies: AcademyExplorerItem[] }) {
   const [selected, setSelected] = useState(0);
   const active = academies[selected];
 
@@ -40,7 +40,7 @@ export function AcademyExplorer({ academies }: { academies: Academy[] }) {
             </div>
           </div>
           <span style={{ background: active.color + "20", color: active.color, fontSize: "12px", fontWeight: 700, padding: "3px 8px", borderRadius: "6px", whiteSpace: "nowrap" }}>
-            {active.domains.length} Domains
+            {active.domainCount} Domains
           </span>
         </div>
         <p style={{ color: "var(--text-3)", fontSize: "15px", lineHeight: 1.7, marginBottom: "24px" }}>{active.description}</p>

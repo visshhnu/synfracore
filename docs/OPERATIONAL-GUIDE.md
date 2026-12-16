@@ -1432,6 +1432,30 @@ data centre this site is served from, not the Worker.
 - When to run: after any change aimed at speed (before/after, same time of
   day, same connection), and alongside the monthly checks if visitors
   report slowness.
+- **Page-weight budget (PERF2, 2026-12-16):** `npm run check:page-weight`
+  reads `.next/server/app` and fails when `/`, `/academies`, `/privacy`,
+  `/academies/devops/linux/fundamentals` or
+  `/roadmaps/cybersecurity-ethical-hacking` grows past
+  `scripts/perf/page-weight-budget.json` + 10 % (raw HTML, inline RSC, .rsc).
+  Runs at the end of `pages:build` (a heavier page stops the build before
+  upload) and in predeploy when build output exists. To accept a deliberate
+  increase: `node scripts/check-page-weight.mjs --write-budget` after a
+  build, in a reviewed change. `--measure` prints the table.
+- **Navbar menus:** the Academies mega-menu and phone drawer render on first
+  open, not in server HTML; `npm run test:navbar-menus` checks that (in
+  predeploy). With a running build: `BASE_URL=http://localhost:3000 node
+  scripts/test-navbar-menus.mjs --browser` opens them in Chromium (hover,
+  click, keyboard, Escape, phone drawer, hit-test, no hydration errors).
+- **Hydration errors from real visitors (React #418):** logged to
+  `error_logs` since PERF2 (`ErrorLogListener`, layout effect). Read-only
+  owner query (SQL Editor):
+  ```sql
+  select created_at, route, (user_id is not null) as signed_in,
+         left(user_agent, 120) as ua, left(message, 160) as message
+  from error_logs
+  where message ilike '%#418%' or message ilike '%hydrat%'
+  order by created_at desc limit 50;
+  ```
 
 ## 5. Recurring Maintenance Calendar
 

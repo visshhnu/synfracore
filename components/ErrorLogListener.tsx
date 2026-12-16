@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { logClientError } from "@/lib/errorLog";
 
 // Catches truly uncaught exceptions/rejections outside React's render tree
@@ -8,8 +8,15 @@ import { logClientError } from "@/lib/errorLog";
 // .catch) — the 4 error.tsx boundaries + global-error.tsx only ever see
 // exceptions React itself catches while rendering. Mounted once in the
 // root layout, same pattern as AuthStateSync.tsx.
+//
+// useLayoutEffect, not useEffect (PERF2, 2026-12-16): React reports
+// recoverable errors — including hydration mismatches (#418) — through
+// window.reportError at the end of the commit, before passive effects run.
+// A useEffect listener was attached too late to see them; a layout effect
+// is attached within that commit, so they reach error_logs with route,
+// user agent and signed-in state.
 export default function ErrorLogListener() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     function onError(event: ErrorEvent) {
       logClientError({
         message: event.message || "Unhandled error",

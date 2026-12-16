@@ -1,0 +1,27 @@
+{
+  "/": {
+    "html": 280490,
+    "inlineRsc": 143596,
+    "rsc": 123567
+  },
+  "/academies": {
+    "html": 181662,
+    "inlineRsc": 91316,
+    "rsc": 79050
+  },
+  "/privacy": {
+    "html": 116510,
+    "inlineRsc": 52514,
+    "rsc": 47555
+  },
+  "/academies/devops/linux/fundamentals": {
+    "html": 159136,
+    "inlineRsc": 65021,
+    "rsc": 57741
+  },
+  "/roadmaps/cybersecurity-ethical-hacking": {
+    "html": 150645,
+    "inlineRsc": 74989,
+    "rsc": 65297
+  }
+}

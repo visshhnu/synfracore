@@ -219,3 +219,74 @@ custom build step, and the measured Worker share is already small.
 - Whether hits under Workers Cache count toward the Free daily request
   limit, and whether static asset requests would.
 - HTTP/3 and 0-RTT availability/defaults on this zone's plan.
+
+## PERF2 results (2026-12-16, branch perf/lighter-pages) — fixes #3 and #4
+
+Measured from two local `next build` runs (before = main 33ea56f, after =
+this branch), both with `SYNFRA_BUILD_TARGET=node` so no Cloudflare API
+token is needed; the prerendered pages are the same as the Cloudflare
+build's (no page branches on the target). Raw, uncompressed bytes — what
+the Worker parses on every cache hit — read by
+`node scripts/check-page-weight.mjs --measure` from
+`.next/server/app/<page>.html|.rsc`.
+
+| Page | HTML before → after (KB) | Δ | inline RSC before → after (KB) | Δ | .rsc before → after (KB) | Δ |
+|---|---|---|---|---|---|---|
+| / | 351.7 → 273.9 | -22 % | 175.3 → 140.2 | -20 % | 151.7 → 120.7 | -20 % |
+| /academies | 220.1 → 177.4 | -19 % | 89.2 → 89.2 | 0 % | 77.2 → 77.2 | 0 % |
+| /privacy | 156.5 → 113.8 | -27 % | 51.3 → 51.3 | 0 % | 46.4 → 46.4 | 0 % |
+| /academies/devops/linux/fundamentals | 198.1 → 155.4 | -22 % | 63.5 → 63.5 | 0 % | 56.4 → 56.4 | 0 % |
+| /roadmaps/cybersecurity-ethical-hacking | 189.8 → 147.1 | -22 % | 73.2 → 73.2 | 0 % | 63.8 → 63.8 | 0 % |
+
+- **Navbar** (`components/layout/Navbar.tsx`): the Academies mega-menu and
+  the phone drawer mount their contents on first open. −42.7 KB of HTML on
+  every page. Navbar is a client component with no props, so its markup was
+  only in the HTML, not in the RSC payload. Crawlable links stay: the footer
+  links 8 academies + "View all academies", the header's "Start Learning"
+  links /academies, and the sitemap lists every page.
+- **AcademyExplorer** (`app/page.tsx`, `lib/home/academyExplorer.ts`):
+  only the 7 fields it renders. −35 KB of RSC on `/` (inline and .rsc).
+- Accessibility kept and improved: the Academies trigger opens on hover,
+  click, Enter/Space or ArrowDown (keyboard open focuses the first item),
+  Escape closes and returns focus, outside click closes; `aria-haspopup`,
+  `aria-expanded`, `aria-controls`. The closed drawer is `inert` and
+  `aria-hidden` (before, its links were tabbable off-screen); open, it is a
+  labelled dialog with focus on its close button and back to the hamburger.
+- Budget: `scripts/perf/page-weight-budget.json` = the "after" column;
+  `check:page-weight` fails a build whose budgeted page grows past it + 10 %.
+- Build ID: still deterministic (two recomputations equal); its value
+  changes with any code change by design.
+- `check:static-no-auth`: PASS (no auth import reachable from static pages).
+
+### Menu not clickable / React #418
+
+- **Not reproduced.** Headless Chromium, signed out, 1366 px and 390 px, on
+  `/`, `/privacy` and a lesson page: live production, a local production
+  build and a dev build (full React messages) — no hydration error, and every
+  top-menu item is the element hit at its centre. Also no #418 on live with a
+  saved light theme, a chosen Google Translate language (`googtrans`), or
+  both. All 23 open mega-menu links on live are clickable.
+- **Navbar/layout code review:** no `Date`, random, storage, cookie or
+  auth-dependent output in the first render of any root-layout client
+  component (Navbar, Footer, TopUtilityBar, ThemeProvider/ThemeToggle,
+  AuthStateSync, ProgressSync, ErrorLogListener, CopyProtection). Theme starts
+  "dark" on server and client and changes in an effect; Clerk's `isLoaded` is
+  false in both for a static page.
+- **Not tested:** signed in (no credentials, by rule). Other common real-world
+  #418 causes outside our code: browser extensions or Chrome's own page
+  translation changing text before hydration (needs verification).
+- **Why it could not be traced before:** `ErrorLogListener` attached its
+  listener in `useEffect`, after the commit in which React reports
+  recoverable errors. Proof: a mismatch forced in the browser (one navbar
+  word changed in the served HTML; the log request intercepted, nothing
+  written) produced **0** log posts on live and **1** post with "Minified
+  React error #418" on this branch, which uses `useLayoutEffect`. After
+  deploy, real #418s land in `error_logs` with route, user agent and user id
+  — owner query in OPERATIONAL-GUIDE §4 ("Measuring page speed").
+- **Likely "not clickable" for slow visitors (needs verification):** the
+  Academies menu needs JavaScript; PERF1 measured 1–20 s for a 2 KB JS file
+  from India to the European data centre, so the menu does nothing until
+  hydration. Plain links (Roadmaps, Labs, …) work before hydration.
+- **Bug caught by the new test and fixed before commit:** a first version
+  toggled the menu on click, which closed it again after hover opened it.
+  Pointer clicks now only open.

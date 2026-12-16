@@ -1,6 +1,7 @@
 import { TelegramBanner } from "@/components/growth/TelegramBanner";
 import { NewsletterSignup } from "@/components/growth/NewsletterSignup";
 import { AcademyExplorer } from "@/components/home/AcademyExplorer";
+import { toAcademyExplorerItem } from "@/lib/home/academyExplorer";
 import Link from "next/link";
 import Image from "next/image";
 import { academies } from "@/lib/data/academies";
@@ -419,7 +420,7 @@ export default function Home() {
               UX audit), that same slice would have started featuring
               Aerospace/Agriculture/Central-Govt-Exams here instead of the
               intended flagship 6. */}
-          <AcademyExplorer academies={["devops", "cloud", "databases", "ai", "data", "security"].map(slug => academies.find(a => a.slug === slug)!).filter(Boolean)} />
+          <AcademyExplorer academies={["devops", "cloud", "databases", "ai", "data", "security"].map(slug => academies.find(a => a.slug === slug)).filter((a): a is (typeof academies)[number] => Boolean(a)).map(toAcademyExplorerItem)} />
         </div>
       </section>
 
