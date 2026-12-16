@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS Interview Prep</title>
+<meta name="claude:search" content="An interactive interview-preparation workbook for senior MIS roles covering SQL, Power Query, Power BI (DAX) and Python on a practice insurance-claims dataset. Each topic has tested practice tasks with real outputs, hidden-answer interview questions by level, a mock test with scoring and a four-week study plan. It reads like a newspaper study supplement with progress tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+/* VOICE: a serious study supplement — calm, exact, like a newspaper's explainer desk.
+   IDEA: an exam workbook — numbered tasks, answer key folded away, a progress ledger.
+   PICTURE: the progress ledger at the top: five module bars that fill as she ticks items.
+   COLOUR+TYPE: white / ink #121212, red tab #e3120b, slate #2e6f8e, pale panels #e3ecf0; Source Serif 4 + Inter.
+   LAYOUT: red tab, full-width headline, ledger + start panel, then one band per module with rules. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5a6168,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#182730);--rule:light-dark(#d5dde2,#2a3a44);--card:light-dark(#ffffff,#13212a);--code:light-dark(#f6f8fa,#0b141a);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}p,li,td{overflow-wrap:break-word}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px;margin-top:1.4em}h4{font:600 14px/1.3 Inter,sans-serif;margin:1.2em 0 .4em;color:var(--slate)}
+a{color:var(--slate)}code{font:14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--rule)}.wrap{max-width:1180px;margin:0 auto}
+.small{font-size:13.5px;color:var(--mute)}pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px max(5vw,16px) 0}.tab{display:inline-block;background:var(--red);color:#fff;font:700 13px Inter;padding:5px 10px;letter-spacing:.02em}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding-bottom:28px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:14px 0 12px}.lede{font-size:18px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}.facts b{color:var(--ink)}
+.ledger{background:var(--panel);padding:20px 22px}.ledger h3{margin:0 0 12px;font-size:20px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none;font-weight:600}.track{height:14px;background:var(--card);border:1px solid var(--rule)}
+.fill{height:100%;width:0;background:var(--slate);transition:width .4s}.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;font-weight:600}
+.total .big{font:700 34px "Source Serif 4",serif;color:var(--red)}
+.nav{position:static;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto;z-index:5}
+.nav a{flex:none;padding:10px 12px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}.nav a:hover{color:var(--red)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.tools input[type=search]{flex:1 1 260px;font:16px Inter;padding:10px 12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);min-height:44px}
+.btn{font:600 14px Inter;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <span class="tab">Interview workbook · Senior MIS</span>
+    <div class="hero">
+      <div>
+        <h1>SQL, Power Query, Power BI and Python for a senior MIS interview</h1>
+        <p class="lede">Every task runs on one realistic health-insurance claims dataset (TPA work with PSU and private insurers). Every SQL and Python answer below was run before it was written here, and its real output is shown. Try first, then open the answer.</p>
+        <ul class="facts"><li><b>{{N_TOTAL}}</b> tasks &amp; questions</li><li><b>{{N_QUIZ}}</b>-question mock test</li><li>MySQL + SQL Server · DAX · M · pandas 3</li><li>Indian FY (Apr–Mar), PSU reporting</li></ul>
+        <div class="tools">
+          <input type="search" id="q" placeholder="Search all questions and tasks (e.g. fan-out, RLS, folding)" aria-label="Search">
+        </div>
+        <div class="tools" role="group" aria-label="Filter by level">
+          <button class="btn lv" data-l="all" aria-pressed="true">All levels</button>
+          <button class="btn lv" data-l="Basic" aria-pressed="false">Basic</button>
+          <button class="btn lv" data-l="Intermediate" aria-pressed="false">Intermediate</button>
+          <button class="btn lv" data-l="Advanced" aria-pressed="false">Advanced</button>
+          <button class="btn" id="hideDone" aria-pressed="false">Hide done</button>
+        </div>
+      </div>
+      <aside class="ledger" aria-label="Your progress">
+        <h3>Your progress</h3>
+        <div class="bar"><a href="#sql">SQL</a><div class="track"><div class="fill" data-m="sql"></div></div><span class="n" data-n="sql">0/{{N_SQL}}</span></div>
+        <div class="bar"><a href="#power-query">Power Query</a><div class="track"><div class="fill" data-m="pq"></div></div><span class="n" data-n="pq">0/{{N_PQ}}</span></div>
+        <div class="bar"><a href="#power-bi">Power BI</a><div class="track"><div class="fill" data-m="pbi"></div></div><span class="n" data-n="pbi">0/{{N_PBI}}</span></div>
+        <div class="bar"><a href="#python">Python</a><div class="track"><div class="fill" data-m="py"></div></div><span class="n" data-n="py">0/{{N_PY}}</span></div>
+        <div class="bar"><a href="#senior-round">Senior round</a><div class="track"><div class="fill" data-m="sr"></div></div><span class="n" data-n="sr">0/{{N_SR}}</span></div>
+        <div class="total"><span>Overall<br><span class="small">Tick the box on an item when you can answer it without looking.</span></span><span class="big" id="pct">0%</span></div>
+        <p class="small" id="best">Mock test best score: not taken yet.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections">
+  <a href="#start">Start here</a><a href="#dataset">Dataset</a><a href="#sql">SQL</a><a href="#power-query">Power Query</a><a href="#power-bi">Power BI</a><a href="#python">Python</a><a href="#senior-round">Senior round</a><a href="#mock-test">Mock test</a><a href="#plan">4-week plan</a>
+</nav>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.panel{background:var(--panel);padding:18px 20px}.panel h3{margin-top:0;font-size:19px}
+.t{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.t th,.t td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+.t th{font-weight:600;background:var(--panel)}.out td,.out th{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{padding:14px 16px;border-left:4px solid var(--slate);background:var(--panel);margin:12px 0}
+</style>
+<section class="band" id="start"><div class="wrap">
+  <h2>How to use this workbook</h2>
+  <div class="grid2">
+    <div class="panel"><h3>1. Load the data once</h3><p>Use the files that come with this workbook: <code>mis_practice_load.sql</code> builds the database in MySQL 8 or SQL Server, <code>MIS_Practice_Dataset.xlsx</code> feeds Power BI and Excel, the CSVs feed Python, and the <code>PQ_…</code> files are the messy inputs for Power Query.</p></div>
+    <div class="panel"><h3>2. Try before you look</h3><p>Each task states the business question. Write your own query, measure or code first. Then open <i>Show solution</i> and compare with the tested answer and its real output.</p></div>
+    <div class="panel"><h3>3. Say answers aloud</h3><p>Interviews are spoken. For each question, answer aloud in under 90 seconds, then open the answer. Tick the box only when you could say it without looking.</p></div>
+    <div class="panel"><h3>4. Cross-check numbers</h3><p>The same KPI is built in SQL, Python and DAX. For example: SLA 78.4% cashless and 83.3% reimbursement (FY 2025-26), and 92 claims open as on 27-Nov-2026. If your numbers match, your logic is right — exactly what you'd say in a senior interview.</p></div>
+  </div>
+  <p class="small">The dataset is shaped like real TPA operations. All hospitals, companies, names and figures are fictional practice data created by SynfraCore. The internal SLA of 10/21 days is a practice rule.</p>
+</div></section>
+
+<section class="band" id="dataset"><div class="wrap">
+  <h2>The practice dataset</h2>
+  <p>4,799 claims received Apr 2024 – Nov 2026 under 42 policy-years of 6 insurers. Status mix: 4,235 Settled, 476 Rejected, 55 Pending, 33 Query Raised. Open claims and duplicate payments were planted on purpose, for ageing and reconciliation practice.</p>
+  <div class="scroll"><table class="t stack"><thead><tr><th>Table</th><th>Grain</th><th>Columns</th></tr></thead><tbody>{{SCHEMA}}</tbody></table></div>
+  <h3>Messy files for Power Query and Python</h3>
+  <ul>
+    <li><b>PQ_Practice_Daily_Claims_Dump_Oct2026.xlsx</b> — title rows, blank rows, a Grand Total row, 4 date formats, ₹ amounts as text, mixed-case status, 3 duplicate rows.</li>
+    <li><b>PQ_Monthly_Files/</b> — three monthly CSVs, for "combine from folder".</li>
+    <li><b>PQ_Practice_Wide_Monthly_Counts.xlsx</b> — one column per month, for unpivot.</li>
+  </ul>
+  <h3>Loading the SQL file</h3>
+  <p><b>MySQL Workbench:</b> <code>CREATE DATABASE mis_practice; USE mis_practice;</code> → File → Open SQL Script → run. <b>SQL Server (SSMS):</b> <code>CREATE DATABASE mis_practice; GO USE mis_practice; GO</code> → open the file → Execute. The script uses only types and syntax that both accept.</p>
+</div></section>
+
+<style>
+.mod-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.item{border-top:1px solid var(--rule)}.item:last-of-type{border-bottom:1px solid var(--rule)}
+.item>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:14px 4px;min-height:44px}
+.item>summary::-webkit-details-marker{display:none}.item>summary::after{content:"+";margin-left:auto;font:600 20px Inter;color:var(--mute);line-height:1}
+.item[open]>summary::after{content:"–"}.qt{font-weight:600}.kind{font-size:12px;color:var(--mute);white-space:nowrap;padding-top:3px}
+.tick{flex:none;padding-top:2px}.tick input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+.chip{flex:none;font:600 12px Inter;padding:3px 8px;border-radius:99px;white-space:nowrap;margin-top:1px}
+.c-basic{background:light-dark(#e3f1e8,#173326);color:var(--ok)}.c-intermediate{background:light-dark(#e3ecf0,#182730);color:var(--slate)}
+.c-advanced{background:light-dark(#fde7e6,#3a1614);color:light-dark(#b30f09,#ff8a84)}.c-scenario{background:light-dark(#efe9f7,#271d36);color:light-dark(#5b3a8c,#c9b2ef)}
+.item .body{padding:0 4px 18px 34px}.task{font-size:17px;font-weight:500}.ans{max-width:78ch}
+.sol{margin-top:10px;border:1px solid var(--rule);background:var(--card)}.sol>summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--slate);min-height:44px}
+.sol>*:not(summary){margin-left:14px;margin-right:14px}.sol[open]{padding-bottom:12px}
+.code{position:relative;margin:10px 0}.code pre{background:var(--code);border:1px solid var(--rule);padding:14px 16px;margin:0;font-size:13.5px;line-height:1.5}
+.code pre code.hljs{background:transparent;padding:0}.copy{position:absolute;top:6px;right:6px;font:600 12px Inter;padding:6px 10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;min-height:32px}
+.outp{background:var(--code);border:1px solid var(--rule);padding:12px 14px;font:13px/1.45 "JetBrains Mono",monospace;white-space:pre}
+.sub{margin-top:30px}.empty{display:none;padding:14px;color:var(--mute)}
+@media(max-width:600px){.item .body{padding-left:4px}.kind{display:none}}
+</style>
+<section class="band" id="sql"><div class="wrap">
+  <div class="mod-head"><h2>SQL</h2><span class="small">27 tested queries · MySQL 8 / MariaDB, with SQL Server notes</span></div>
+  {{SQL_INTRO}}
+  <h3 class="sub">Practice tasks</h3>
+  <div class="list">{{SQL_TASKS}}</div>
+  <h3 class="sub">Interview questions</h3>
+  <div class="list">{{SQL_QA}}</div>
+</div></section>
+
+<section class="band" id="power-query"><div class="wrap">
+  <div class="mod-head"><h2>Power Query (M)</h2><span class="small">Same engine in Excel and Power BI</span></div>
+  {{PQ_INTRO}}
+  <h3 class="sub">Hands-on labs</h3>
+  <div class="list">{{PQ_LABS}}</div>
+  <h3 class="sub">Interview questions</h3>
+  <div class="list">{{PQ_QA}}</div>
+</div></section>
+
+<section class="band" id="power-bi"><div class="wrap">
+  <div class="mod-head"><h2>Power BI &amp; DAX</h2><span class="small">Modelling · DAX · performance · security · Service</span></div>
+  {{PBI_INTRO}}
+  <h3 class="sub">Interview questions</h3>
+  <div class="list">{{PBI_QA}}</div>
+</div></section>
+
+<section class="band" id="python"><div class="wrap">
+  <div class="mod-head"><h2>Python (pandas)</h2><span class="small">14 tested tasks · pandas 3.0</span></div>
+  {{PY_INTRO}}
+  <h3 class="sub">Practice tasks</h3>
+  <div class="list">{{PY_TASKS}}</div>
+  <h3 class="sub">Interview questions</h3>
+  <div class="list">{{PY_QA}}</div>
+</div></section>
+
+<section class="band" id="senior-round"><div class="wrap">
+  <div class="mod-head"><h2>Senior MIS manager round</h2><span class="small">KPIs · scenarios · governance · people</span></div>
+  {{SENIOR_INTRO}}
+  <h3 class="sub">Scenario questions</h3>
+  <div class="list">{{SENIOR_QA}}</div>
+</div></section>
+
+<style>
+.qz{counter-reset:q}.qq{border-top:1px solid var(--rule);padding:16px 0}.qq h4{color:var(--ink);font:600 16px/1.45 Inter;margin:0 0 8px}
+.qq .tp{font-size:12px;color:var(--slate);font-weight:600}.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--rule);cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none}.opt.right{border-color:var(--ok);background:light-dark(#e3f1e8,#173326)}.opt.wrong{border-color:var(--red);background:light-dark(#fde7e6,#3a1614)}
+.expl{display:none;font-size:14.5px;margin-top:6px}.done .expl{display:block}
+.score{position:static;background:var(--panel);padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0}
+.score .big{font:700 34px "Source Serif 4",serif;color:var(--red)}
+.week{background:var(--panel);padding:16px 20px}.week h4{color:var(--ink);font:600 18px "Source Serif 4",serif;margin:0 0 8px}.week ul{list-style:none;padding:0;margin:0}.week li{padding:6px 0}
+.week label{display:flex;gap:10px;cursor:pointer}.week input{width:18px;height:18px;flex:none;margin-top:4px;accent-color:var(--ok)}
+footer{padding:30px max(5vw,16px);color:var(--mute);font-size:13.5px;border-top:1px solid var(--rule)}
+</style>
+<section class="band" id="mock-test"><div class="wrap">
+  <div class="mod-head"><h2>Mock test</h2><span class="small">{{N_QUIZ}} questions across all four tools · answers explained</span></div>
+  <div class="tools"><button class="btn" id="qzNew">New shuffled test</button><button class="btn" id="qzCheck">Check my answers</button></div>
+  <div class="score" id="qzScore" hidden><span>Your score</span><span class="big" id="qzPts">0</span><span class="small" id="qzMsg"></span></div>
+  <div class="qz" id="qz"></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>Four-week study plan</h2>
+  <p>About 1.5–2 hours a day. Ticks are saved in this browser.</p>
+  <div class="grid2">{{PLAN}}</div>
+</div></section>
+
+<footer><div class="wrap">Tested on MariaDB 10.11 (MySQL-compatible) and pandas 3.0.5 in December 2026. DAX and M were checked against current Microsoft documentation but not run here — build the lab model and compare its numbers with the SQL outputs. Facts on Power BI refresh limits, DAX UDFs, pandas 3.0, IRDAI cashless timelines and the DPDP Rules were checked against current sources.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const QUIZ = {{QUIZ_JSON}};
+const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const items = [...document.querySelectorAll('.item')];
+
+// progress
+function progress(){
+  const mods = {};
+  for (const it of items){ const m = it.dataset.mod; mods[m] ??= [0,0]; mods[m][1]++; if (it.querySelector('.tick input').checked) mods[m][0]++; }
+  let d=0,t=0;
+  for (const [m,[a,b]] of Object.entries(mods)){ d+=a; t+=b;
+    const f=document.querySelector(`.fill[data-m="${m}"]`), n=document.querySelector(`[data-n="${m}"]`);
+    if(f) f.style.width = (b? 100*a/b : 0)+'%'; if(n) n.textContent = a+'/'+b; }
+  document.getElementById('pct').textContent = (t? Math.round(100*d/t):0)+'%';
+}
+for (const it of items){
+  const cb = it.querySelector('.tick input'), id = it.dataset.id;
+  cb.checked = LS.get('misprep:done:'+id) === '1';
+  cb.addEventListener('click', e => e.stopPropagation());
+  cb.addEventListener('change', () => { LS.set('misprep:done:'+id, cb.checked?'1':'0'); progress(); applyFilter(); });
+}
+for (const cb of document.querySelectorAll('.plan')){
+  cb.checked = LS.get('misprep:'+cb.dataset.id) === '1';
+  cb.addEventListener('change', () => LS.set('misprep:'+cb.dataset.id, cb.checked?'1':'0'));
+}
+progress();
+
+// filters
+let level='all', hideDone=false;
+const q = document.getElementById('q');
+function applyFilter(){
+  const term = q.value.trim().toLowerCase();
+  for (const it of items){
+    const okL = level==='all' || it.dataset.level===level || (it.dataset.level==='Scenario' && level==='Advanced');
+    const okT = !term || it.textContent.toLowerCase().includes(term);
+    const okD = !(hideDone && it.querySelector('.tick input').checked);
+    it.hidden = !(okL && okT && okD);
+    if (term && okT && okL && okD) it.open = false;
+  }
+}
+q.addEventListener('input', applyFilter);
+for (const b of document.querySelectorAll('.lv')) b.addEventListener('click', () => {
+  level = b.dataset.l; for (const x of document.querySelectorAll('.lv')) x.setAttribute('aria-pressed', x===b); applyFilter(); });
+document.getElementById('hideDone').addEventListener('click', e => { hideDone=!hideDone; e.currentTarget.setAttribute('aria-pressed', hideDone); applyFilter(); });
+
+// copy buttons
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if(!b) return;
+  const txt = b.parentElement.querySelector('code').innerText;
+  try { await navigator.clipboard.writeText(txt); b.textContent='Copied'; } catch(err){ b.textContent='Select & copy'; }
+  setTimeout(()=>b.textContent='Copy', 1500);
+});
+
+// highlight lazily when a block opens
+function hl(root){ if(!window.hljs) return; for (const c of root.querySelectorAll('code[class*="language-sql"],code[class*="language-python"]')) if(!c.dataset.h){ c.dataset.h=1; try{hljs.highlightElement(c)}catch(e){} } }
+document.addEventListener('toggle', e => { if (e.target.open) hl(e.target); }, true);
+for (const s of document.querySelectorAll('.wrap > div.code')) hl(s);
+
+// quiz
+const qz = document.getElementById('qz'); let order = [];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function build(shuffle){
+  order = QUIZ.map((x,i)=>i); if (shuffle) for (let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  qz.innerHTML = order.map((k,n)=>{ const x=QUIZ[k]; return `<div class="qq" data-k="${k}"><span class="tp">${n+1}. ${esc(x.t)}</span><h4>${x.q}</h4>${
+    x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${k}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<p class="expl"></p></div>`}).join('');
+  document.getElementById('qzScore').hidden = true;
+}
+document.getElementById('qzNew').addEventListener('click', ()=>build(true));
+document.getElementById('qzCheck').addEventListener('click', ()=>{
+  let s=0, answered=0;
+  for (const el of qz.querySelectorAll('.qq')){
+    const x = QUIZ[+el.dataset.k], pick = el.querySelector('input:checked');
+    el.classList.add('done');
+    el.querySelectorAll('.opt').forEach((o,j)=>{ o.classList.toggle('right', j===x.a); o.classList.toggle('wrong', !!pick && +pick.value===j && j!==x.a); });
+    if (pick){ answered++; if (+pick.value===x.a) s++; }
+    el.querySelector('.expl').innerHTML = (pick && +pick.value===x.a ? '<b>Correct.</b> ' : '<b>Answer: '+esc(x.o[x.a])+'.</b> ') + esc(x.e);
+  }
+  const pct = Math.round(100*s/QUIZ.length);
+  document.getElementById('qzPts').textContent = s+' / '+QUIZ.length;
+  document.getElementById('qzMsg').textContent = (answered<QUIZ.length ? `${QUIZ.length-answered} unanswered. ` : '') + (pct>=80?'Interview-ready on these topics.':pct>=60?'Good base — revise the red ones.':'Go back to the modules, then retake.');
+  document.getElementById('qzScore').hidden = false;
+  const best = +(LS.get('misprep:best')||0); if (pct>best) LS.set('misprep:best', pct); showBest();
+  document.getElementById('qzScore').scrollIntoView({block:'nearest'});
+});
+function showBest(){ const b=LS.get('misprep:best'); if(b!==null) document.getElementById('best').textContent='Mock test best score: '+b+'%'; }
+build(false); showBest();
+}
+</script>
+</body>
+</html>

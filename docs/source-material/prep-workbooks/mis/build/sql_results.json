@@ -1,0 +1,1459 @@
+{
+"S01": [
+{
+"cols": [
+"claim_status",
+"claims",
+"pct_share"
+],
+"rows": [
+[
+"Settled",
+"4235",
+"88.25"
+],
+[
+"Rejected",
+"476",
+"9.92"
+],
+[
+"Pending",
+"55",
+"1.15"
+],
+[
+"Query Raised",
+"33",
+"0.69"
+]
+],
+"total": 4
+}
+],
+"S02": [
+{
+"cols": [
+"claim_id",
+"insurer_name",
+"insurer_type",
+"hospital_name",
+"city",
+"claim_status",
+"claimed_amount"
+],
+"rows": [
+[
+"CLM100001",
+"SynfraCore Assurance 04 Ltd",
+"PSU",
+"SynfraCore Multi Speciality Hospital 10",
+"Chennai",
+"Settled",
+"38500.00"
+],
+[
+"CLM100002",
+"SynfraCore Assurance 04 Ltd",
+"PSU",
+"SynfraCore General Hospital 30",
+"Bengaluru",
+"Settled",
+"26200.00"
+],
+[
+"CLM100003",
+"SynfraCore Assurance 04 Ltd",
+"PSU",
+"SynfraCore City Hospital 02",
+"Bengaluru",
+"Settled",
+"38600.00"
+],
+[
+"CLM100004",
+"SynfraCore Assurance 04 Ltd",
+"PSU",
+"SynfraCore General Hospital 30",
+"Bengaluru",
+"Settled",
+"25000.00"
+],
+[
+"CLM100005",
+"SynfraCore Assurance 04 Ltd",
+"PSU",
+"SynfraCore Multi Speciality Hospital 28",
+"Mumbai",
+"Settled",
+"29600.00"
+]
+],
+"total": 5
+}
+],
+"S03": [
+{
+"cols": [
+"amount_band",
+"claims",
+"total_claimed"
+],
+"rows": [
+[
+"1. Up to 50K",
+"1693",
+"58253400.00"
+],
+[
+"2. 50K - 1L",
+"1521",
+"108009700.00"
+],
+[
+"3. 1L - 2L",
+"1051",
+"148009300.00"
+],
+[
+"4. Above 2L",
+"534",
+"163886800.00"
+]
+],
+"total": 4
+}
+],
+"S04": [
+{
+"cols": [
+"emp_name",
+"open_claims"
+],
+"rows": [
+[
+"Suresh N.",
+"14"
+],
+[
+"Anitha S.",
+"12"
+],
+[
+"Rahul C.",
+"11"
+]
+],
+"total": 3
+}
+],
+"S05": [
+{
+"cols": [
+"hospital_id",
+"hospital_name",
+"city"
+],
+"rows": [
+[
+"124",
+"SynfraCore General Hospital 24",
+"Chennai"
+],
+[
+"128",
+"SynfraCore Multi Speciality Hospital 28",
+"Mumbai"
+]
+],
+"total": 2
+}
+],
+"S06": [
+{
+"cols": [
+"fin_year",
+"fy_quarter",
+"fy_half",
+"claims"
+],
+"rows": [
+[
+"FY2025-26",
+"Q1",
+"H1",
+"552"
+],
+[
+"FY2025-26",
+"Q2",
+"H1",
+"493"
+],
+[
+"FY2025-26",
+"Q3",
+"H2",
+"471"
+],
+[
+"FY2025-26",
+"Q4",
+"H2",
+"462"
+]
+],
+"total": 4
+}
+],
+"S07": [
+{
+"cols": [
+"claim_type",
+"closed_claims",
+"avg_tat_days",
+"max_tat_days",
+"sla_pct"
+],
+"rows": [
+[
+"Cashless",
+"1349",
+"7.4",
+"48",
+"78.4"
+],
+[
+"Reimbursement",
+"615",
+"13.4",
+"63",
+"83.3"
+]
+],
+"total": 2
+}
+],
+"S08": [
+{
+"cols": [
+"fin_year",
+"insurer_type",
+"claims",
+"claimed_lakh",
+"settled_lakh",
+"settlement_ratio",
+"rejection_ratio"
+],
+"rows": [
+[
+"FY2024-25",
+"Private",
+"324",
+"310.31",
+"240.94",
+"91.3",
+"8.7"
+],
+[
+"FY2024-25",
+"PSU",
+"1155",
+"1125.23",
+"836.32",
+"88.3",
+"11.7"
+],
+[
+"FY2025-26",
+"Private",
+"393",
+"417.84",
+"340.73",
+"94.6",
+"5.4"
+],
+[
+"FY2025-26",
+"PSU",
+"1585",
+"1624.11",
+"1215.17",
+"89.8",
+"10.2"
+],
+[
+"FY2026-27",
+"Private",
+"119",
+"120.45",
+"91.73",
+"90.4",
+"9.6"
+],
+[
+"FY2026-27",
+"PSU",
+"1223",
+"1183.66",
+"856.76",
+"89.6",
+"10.4"
+]
+],
+"total": 6
+}
+],
+"S09": [
+{
+"cols": [
+"month",
+"received",
+"settled",
+"rejected",
+"pending",
+"query_raised"
+],
+"rows": [
+[
+"2026-04",
+"124",
+"103",
+"19",
+"2",
+"0"
+],
+[
+"2026-05",
+"89",
+"82",
+"7",
+"0",
+"0"
+],
+[
+"2026-06",
+"130",
+"123",
+"7",
+"0",
+"0"
+],
+[
+"2026-07",
+"194",
+"170",
+"23",
+"0",
+"1"
+],
+[
+"2026-08",
+"169",
+"147",
+"22",
+"0",
+"0"
+],
+[
+"2026-09",
+"167",
+"152",
+"15",
+"0",
+"0"
+],
+[
+"2026-10",
+"184",
+"164",
+"17",
+"1",
+"2"
+],
+[
+"2026-11",
+"166",
+"100",
+"11",
+"34",
+"21"
+]
+],
+"total": 8
+}
+],
+"S10": [
+{
+"cols": [
+"insurer_type",
+"insurer_name",
+"settled_lakh"
+],
+"rows": [
+[
+"Private",
+"SynfraCore General Ins 05 Ltd",
+"160.86"
+],
+[
+"Private",
+"SynfraCore Health Ins 06 Ltd",
+"179.87"
+],
+[
+"Private",
+"-- Subtotal --",
+"340.73"
+],
+[
+"PSU",
+"SynfraCore Assurance 01 Ltd",
+"423.60"
+],
+[
+"PSU",
+"SynfraCore Assurance 02 Ltd",
+"380.12"
+],
+[
+"PSU",
+"SynfraCore Assurance 03 Ltd",
+"51.71"
+],
+[
+"PSU",
+"SynfraCore Assurance 04 Ltd",
+"359.73"
+],
+[
+"PSU",
+"-- Subtotal --",
+"1215.17"
+],
+[
+"GRAND TOTAL",
+"-- Subtotal --",
+"1555.89"
+]
+],
+"total": 9
+}
+],
+"S11": [
+{
+"cols": [
+"insurer_name",
+"insurer_type",
+"premium_lakh",
+"incurred_lakh",
+"icr_pct"
+],
+"rows": [
+[
+"SynfraCore Assurance 04 Ltd",
+"PSU",
+"201.07",
+"295.89",
+"147.2"
+],
+[
+"SynfraCore General Ins 05 Ltd",
+"Private",
+"167.32",
+"202.41",
+"121.0"
+],
+[
+"SynfraCore Health Ins 06 Ltd",
+"Private",
+"99.97",
+"93.39",
+"93.4"
+],
+[
+"SynfraCore Assurance 01 Ltd",
+"PSU",
+"565.61",
+"513.18",
+"90.7"
+],
+[
+"SynfraCore Assurance 02 Ltd",
+"PSU",
+"444.41",
+"383.03",
+"86.2"
+]
+],
+"total": 5
+}
+],
+"S11b": [
+{
+"cols": [
+"insurer_name",
+"premium_lakh_WRONG",
+"rows_after_join"
+],
+"rows": [
+[
+"SynfraCore Assurance 01 Ltd",
+"96321.63",
+"686"
+],
+[
+"SynfraCore Assurance 04 Ltd",
+"77613.02",
+"386"
+],
+[
+"SynfraCore Assurance 02 Ltd",
+"59684.43",
+"483"
+],
+[
+"SynfraCore General Ins 05 Ltd",
+"18513.96",
+"218"
+],
+[
+"SynfraCore Health Ins 06 Ltd",
+"6638.89",
+"123"
+]
+],
+"total": 5
+}
+],
+"S12": [
+{
+"cols": [
+"claim_type",
+"0-7 d",
+"8-15 d",
+"16-30 d",
+"31+ d",
+"total_open"
+],
+"rows": [
+[
+"Cashless",
+"26",
+"6",
+"3",
+"16",
+"51"
+],
+[
+"Reimbursement",
+"14",
+"7",
+"3",
+"13",
+"37"
+]
+],
+"total": 2
+}
+],
+"S13": [
+{
+"cols": [
+"processor",
+"team_lead",
+"closed_nov26"
+],
+"rows": [
+[
+"Divya B.",
+"Arjun P.",
+"24"
+],
+[
+"Lakshmi G.",
+"Arjun P.",
+"18"
+],
+[
+"Rahul C.",
+"Arjun P.",
+"15"
+],
+[
+"Mahesh L.",
+"Arjun P.",
+"15"
+],
+[
+"Kiran T.",
+"Sneha M.",
+"25"
+],
+[
+"Suresh N.",
+"Sneha M.",
+"21"
+],
+[
+"Anitha S.",
+"Sneha M.",
+"21"
+],
+[
+"Priya D.",
+"Sneha M.",
+"21"
+],
+[
+"Bhavana J.",
+"Sneha M.",
+"15"
+]
+],
+"total": 9
+}
+],
+"S14": [
+{
+"cols": [
+"month",
+"rnk",
+"emp_name",
+"closed_claims"
+],
+"rows": [
+[
+"2026-09",
+"1",
+"Divya B.",
+"21"
+],
+[
+"2026-09",
+"2",
+"Priya D.",
+"20"
+],
+[
+"2026-09",
+"3",
+"Kiran T.",
+"19"
+],
+[
+"2026-10",
+"1",
+"Anitha S.",
+"29"
+],
+[
+"2026-10",
+"2",
+"Kiran T.",
+"25"
+],
+[
+"2026-10",
+"2",
+"Rahul C.",
+"25"
+],
+[
+"2026-10",
+"3",
+"Suresh N.",
+"23"
+],
+[
+"2026-11",
+"1",
+"Kiran T.",
+"25"
+],
+[
+"2026-11",
+"2",
+"Divya B.",
+"24"
+],
+[
+"2026-11",
+"3",
+"Anitha S.",
+"21"
+],
+[
+"2026-11",
+"3",
+"Suresh N.",
+"21"
+],
+[
+"2026-11",
+"3",
+"Priya D.",
+"21"
+]
+],
+"total": 12
+}
+],
+"S15": [
+{
+"cols": [
+"month",
+"settled_lakh",
+"prev_lakh",
+"mom_pct"
+],
+"rows": [
+[
+"2025-04",
+"129.35",
+"NULL",
+"NULL"
+],
+[
+"2025-05",
+"160.66",
+"129.35",
+"24.2"
+],
+[
+"2025-06",
+"149.77",
+"160.66",
+"-6.8"
+],
+[
+"2025-07",
+"140.33",
+"149.77",
+"-6.3"
+],
+[
+"2025-08",
+"151.36",
+"140.33",
+"7.9"
+],
+[
+"2025-09",
+"117.57",
+"151.36",
+"-22.3"
+],
+[
+"2025-10",
+"112.11",
+"117.57",
+"-4.6"
+],
+[
+"2025-11",
+"134.92",
+"112.11",
+"20.3"
+],
+[
+"2025-12",
+"103.09",
+"134.92",
+"-23.6"
+],
+[
+"2026-01",
+"116.65",
+"103.09",
+"13.2"
+],
+[
+"2026-02",
+"97.34",
+"116.65",
+"-16.6"
+],
+[
+"2026-03",
+"143.03",
+"97.34",
+"46.9"
+]
+],
+"total": 12
+}
+],
+"S16": [
+{
+"cols": [
+"month",
+"settled_lakh",
+"ytd_lakh",
+"mov_avg_3m_lakh"
+],
+"rows": [
+[
+"2025-04",
+"129.35",
+"129.35",
+"129.35"
+],
+[
+"2025-05",
+"160.66",
+"290.01",
+"145.00"
+],
+[
+"2025-06",
+"149.77",
+"439.78",
+"146.59"
+],
+[
+"2025-07",
+"140.33",
+"580.11",
+"150.26"
+],
+[
+"2025-08",
+"151.36",
+"731.47",
+"147.16"
+],
+[
+"2025-09",
+"117.57",
+"849.04",
+"136.42"
+],
+[
+"2025-10",
+"112.11",
+"961.15",
+"127.01"
+],
+[
+"2025-11",
+"134.92",
+"1096.07",
+"121.53"
+],
+[
+"2025-12",
+"103.09",
+"1199.16",
+"116.71"
+],
+[
+"2026-01",
+"116.65",
+"1315.81",
+"118.22"
+],
+[
+"2026-02",
+"97.34",
+"1413.15",
+"105.69"
+],
+[
+"2026-03",
+"143.03",
+"1556.18",
+"119.01"
+]
+],
+"total": 12
+}
+],
+"S17": [
+{
+"cols": [
+"payment_id",
+"claim_id",
+"utr_no",
+"amount",
+"rn"
+],
+"rows": [
+[
+"4872",
+"CLM100076",
+"UTR9850338701",
+"14800.00",
+"2"
+],
+[
+"4883",
+"CLM100141",
+"UTR8881319329",
+"40800.00",
+"2"
+],
+[
+"4866",
+"CLM100219",
+"UTR6737769016",
+"80800.00",
+"2"
+],
+[
+"4867",
+"CLM100299",
+"UTR1925083701",
+"40600.00",
+"2"
+],
+[
+"4869",
+"CLM100416",
+"UTR3160424124",
+"124200.00",
+"2"
+],
+[
+"4874",
+"CLM100638",
+"UTR5135629010",
+"129500.00",
+"2"
+],
+[
+"4884",
+"CLM100745",
+"UTR2404587888",
+"25700.00",
+"2"
+],
+[
+"4863",
+"CLM100840",
+"UTR5114093594",
+"33600.00",
+"2"
+]
+],
+"total": 8
+}
+],
+"S18": [
+{
+"cols": [
+"check_on",
+"matched",
+"mismatched",
+"no_payment"
+],
+"rows": [
+[
+"Raw (with duplicates)",
+"4210",
+"25",
+"0"
+],
+[
+"After de-duplication",
+"4235",
+"0",
+"0"
+]
+],
+"total": 2
+}
+],
+"S19": [
+{
+"cols": [
+"member_id",
+"claim_id",
+"prev_discharge",
+"admission_date",
+"gap_days"
+],
+"rows": [
+[
+"M26316",
+"CLM104620",
+"2026-10-19",
+"2026-10-26",
+"7"
+],
+[
+"M50217",
+"CLM102374",
+"2025-08-18",
+"2025-08-26",
+"8"
+],
+[
+"M42542",
+"CLM100207",
+"2024-07-04",
+"2024-07-12",
+"8"
+],
+[
+"M16069",
+"CLM104595",
+"2026-10-12",
+"2026-10-24",
+"12"
+],
+[
+"M47268",
+"CLM101765",
+"2025-05-03",
+"2025-05-19",
+"16"
+],
+[
+"M70060",
+"CLM102430",
+"2025-08-01",
+"2025-08-25",
+"24"
+],
+[
+"M60890",
+"CLM102918",
+"2025-11-18",
+"2025-12-14",
+"26"
+]
+],
+"total": 7
+}
+],
+"S20": [
+{
+"cols": [
+"diagnosis_group",
+"claim_id",
+"claimed_amount"
+],
+"rows": [
+[
+"Oncology",
+"CLM104538",
+"940700.00"
+],
+[
+"Cardiac",
+"CLM104795",
+"628900.00"
+],
+[
+"Renal",
+"CLM101871",
+"453300.00"
+],
+[
+"Orthopaedic",
+"CLM101563",
+"402300.00"
+],
+[
+"Accident & Trauma",
+"CLM100229",
+"274000.00"
+],
+[
+"Gastro",
+"CLM102147",
+"224500.00"
+],
+[
+"Maternity",
+"CLM102964",
+"215000.00"
+],
+[
+"Respiratory",
+"CLM101963",
+"214500.00"
+],
+[
+"Fever & Infection",
+"CLM104004",
+"127100.00"
+],
+[
+"Ophthalmology",
+"CLM103326",
+"119100.00"
+]
+],
+"total": 10
+}
+],
+"S21": [
+{
+"cols": [
+"lvl",
+"emp_name",
+"path"
+],
+"rows": [
+[
+"1",
+"Ravi K.",
+"Ravi K."
+],
+[
+"2",
+"Arjun P.",
+"Ravi K. > Arjun P."
+],
+[
+"3",
+"Divya B.",
+"Ravi K. > Arjun P. > Divya B."
+],
+[
+"3",
+"Lakshmi G.",
+"Ravi K. > Arjun P. > Lakshmi G."
+],
+[
+"3",
+"Mahesh L.",
+"Ravi K. > Arjun P. > Mahesh L."
+],
+[
+"3",
+"Rahul C.",
+"Ravi K. > Arjun P. > Rahul C."
+],
+[
+"2",
+"Sneha M.",
+"Ravi K. > Sneha M."
+],
+[
+"3",
+"Anitha S.",
+"Ravi K. > Sneha M. > Anitha S."
+],
+[
+"3",
+"Bhavana J.",
+"Ravi K. > Sneha M. > Bhavana J."
+],
+[
+"3",
+"Kiran T.",
+"Ravi K. > Sneha M. > Kiran T."
+],
+[
+"3",
+"Priya D.",
+"Ravi K. > Sneha M. > Priya D."
+],
+[
+"3",
+"Suresh N.",
+"Ravi K. > Sneha M. > Suresh N."
+]
+],
+"total": 12
+}
+],
+"S22": [
+{
+"cols": [
+"policy_id",
+"first_claim",
+"first_date",
+"latest_claim",
+"latest_date"
+],
+"rows": [
+[
+"5029",
+"CLM103804",
+"2026-06-21",
+"CLM104782",
+"2026-11-28"
+],
+[
+"5030",
+"CLM103752",
+"2026-06-11",
+"CLM104777",
+"2026-11-27"
+],
+[
+"5031",
+"CLM103742",
+"2026-06-09",
+"CLM104779",
+"2026-11-27"
+],
+[
+"5032",
+"CLM103507",
+"2026-04-09",
+"CLM104780",
+"2026-11-27"
+],
+[
+"5033",
+"CLM103837",
+"2026-06-26",
+"CLM104790",
+"2026-11-29"
+],
+[
+"5034",
+"CLM103499",
+"2026-04-07",
+"CLM104796",
+"2026-11-30"
+],
+[
+"5035",
+"CLM103528",
+"2026-04-13",
+"CLM104797",
+"2026-11-30"
+],
+[
+"5036",
+"CLM103733",
+"2026-06-06",
+"CLM104798",
+"2026-11-30"
+],
+[
+"5037",
+"CLM104018",
+"2026-07-22",
+"CLM104767",
+"2026-11-25"
+],
+[
+"5038",
+"CLM103539",
+"2026-04-15",
+"CLM104792",
+"2026-11-29"
+],
+[
+"5039",
+"CLM103769",
+"2026-06-14",
+"CLM104794",
+"2026-11-29"
+],
+[
+"5040",
+"CLM103643",
+"2026-05-08",
+"CLM104799",
+"2026-11-30"
+],
+[
+"5041",
+"CLM103747",
+"2026-06-09",
+"CLM104795",
+"2026-11-29"
+],
+[
+"5042",
+"CLM103728",
+"2026-06-04",
+"CLM104776",
+"2026-11-26"
+]
+],
+"total": 14
+}
+],
+"S23": [
+{
+"cols": [
+"diagnosis_group",
+"outlier_claims",
+"avg_outlier_amt"
+],
+"rows": [
+[
+"Fever & Infection",
+"28",
+"98636"
+],
+[
+"Maternity",
+"27",
+"159726"
+],
+[
+"Orthopaedic",
+"26",
+"301400"
+],
+[
+"Cardiac",
+"24",
+"488429"
+],
+[
+"Gastro",
+"22",
+"152914"
+],
+[
+"Ophthalmology",
+"15",
+"103480"
+],
+[
+"Respiratory",
+"14",
+"146314"
+],
+[
+"Oncology",
+"11",
+"758200"
+],
+[
+"Accident & Trauma",
+"10",
+"244880"
+],
+[
+"Renal",
+"8",
+"418113"
+]
+],
+"total": 10
+}
+],
+"S24": [
+{
+"cols": [
+"insurer_name",
+"month",
+"received",
+"settled",
+"settled_amount"
+],
+"rows": [
+[
+"SynfraCore Assurance 01 Ltd",
+"2026-10",
+"72",
+"62",
+"5197300.00"
+],
+[
+"SynfraCore Assurance 02 Ltd",
+"2026-10",
+"52",
+"47",
+"3638300.00"
+],
+[
+"SynfraCore Assurance 03 Ltd",
+"2026-10",
+"49",
+"44",
+"3635600.00"
+],
+[
+"SynfraCore Assurance 04 Ltd",
+"2026-10",
+"11",
+"11",
+"1464300.00"
+]
+],
+"total": 4
+}
+],
+"S25": [
+{
+"cols": [
+"report_date",
+"received_today",
+"closed_today",
+"open_as_on"
+],
+"rows": [
+[
+"2026-11-27",
+"5",
+"4",
+"92"
+]
+],
+"total": 1
+}
+],
+"S26": [
+{
+"cols": [
+"id",
+"select_type",
+"table",
+"type",
+"possible_keys",
+"key",
+"key_len",
+"ref",
+"rows",
+"Extra"
+],
+"rows": [
+[
+"1",
+"SIMPLE",
+"claims",
+"index",
+"NULL",
+"ix_claims_received",
+"4",
+"NULL",
+"4721",
+"Using where; Using index"
+]
+],
+"total": 1
+},
+{
+"cols": [
+"id",
+"select_type",
+"table",
+"type",
+"possible_keys",
+"key",
+"key_len",
+"ref",
+"rows",
+"Extra"
+],
+"rows": [
+[
+"1",
+"SIMPLE",
+"claims",
+"range",
+"ix_claims_received",
+"ix_claims_received",
+"4",
+"NULL",
+"1804",
+"Using where; Using index"
+]
+],
+"total": 1
+}
+]
+}

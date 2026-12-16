@@ -1,0 +1,87 @@
+{
+ "rows": 1342,
+ "E1": 85676200.0,
+ "E2": 65,
+ "E3": 10051700.0,
+ "E4_h": "SynfraCore City Hospital 23",
+ "E4": "Y",
+ "E5": 9.39,
+ "E6": 79.2,
+ "E7": {
+  "Settled": 373,
+  "Rejected": 52,
+  "Pending": 12,
+  "Query Raised": 10
+ },
+ "E8": 30,
+ "E9": [
+  "CLM104538",
+  940700.0
+ ],
+ "E10": 178,
+ "E1_lakh": 856.76,
+ "by_insurer": {
+  "SynfraCore Assurance 01 Ltd": 447,
+  "SynfraCore Assurance 02 Ltd": 384,
+  "SynfraCore Assurance 03 Ltd": 289,
+  "SynfraCore Assurance 04 Ltd": 103,
+  "SynfraCore General Ins 05 Ltd": 99,
+  "SynfraCore Health Ins 06 Ltd": 20
+ },
+ "sla_counts": {
+  "Open": 65,
+  "Within SLA": 1012,
+  "SLA Breach": 265
+ },
+ "proc": [
+  [
+   "Kiran T.",
+   160,
+   11293600.0,
+   31
+  ],
+  [
+   "Lakshmi G.",
+   156,
+   11176000.0,
+   23
+  ],
+  [
+   "Divya B.",
+   156,
+   10756700.0,
+   21
+  ]
+ ],
+ "pivot": {
+  "SynfraCore Assurance 01 Ltd": {
+   "Pending": 12,
+   "Query Raised": 10,
+   "Rejected": 52,
+   "Settled": 373
+  },
+  "SynfraCore Assurance 02 Ltd": {
+   "Pending": 11,
+   "Query Raised": 7,
+   "Rejected": 34,
+   "Settled": 332
+  },
+  "SynfraCore Assurance 03 Ltd": {
+   "Pending": 13,
+   "Query Raised": 6,
+   "Rejected": 23,
+   "Settled": 247
+  },
+  "SynfraCore Assurance 04 Ltd": {
+   "Pending": 1,
+   "Query Raised": 1,
+   "Rejected": 12,
+   "Settled": 89
+  }
+ },
+ "monthly_rows": {
+  "2026-08": 178,
+  "2026-09": 173,
+  "2026-10": 191
+ }
+}

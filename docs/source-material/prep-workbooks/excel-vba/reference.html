@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel VBA Interview Prep</title>
+<meta name="claude:search" content="A step-by-step workbook for learning Excel Macros and VBA for MIS jobs in India, from Excel basics to automation labs on a practice claims workbook. Each lab has the goal, code, expected result and interview angle, followed by interview questions, scenarios, a scored mock test and a three-week plan. It reads like a study supplement with progress tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+/* VOICE: a serious study supplement — calm, exact, like a newspaper's explainer desk.
+   IDEA: an exam workbook — numbered tasks, answer key folded away, a progress ledger.
+   PICTURE: the progress ledger at the top: five module bars that fill as she ticks items.
+   COLOUR+TYPE: white / ink #121212, red tab #e3120b, slate #2e6f8e, pale panels #e3ecf0; Source Serif 4 + Inter.
+   LAYOUT: red tab, full-width headline, ledger + start panel, then one band per module with rules. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5a6168,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#182730);--rule:light-dark(#d5dde2,#2a3a44);--card:light-dark(#ffffff,#13212a);--code:light-dark(#f6f8fa,#0b141a);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}p,li,td{overflow-wrap:break-word}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px;margin-top:1.4em}h4{font:600 14px/1.3 Inter,sans-serif;margin:1.2em 0 .4em;color:var(--slate)}
+a{color:var(--slate)}code{font:14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--rule)}.wrap{max-width:1180px;margin:0 auto}
+.small{font-size:13.5px;color:var(--mute)}pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px max(5vw,16px) 0}.tab{display:inline-block;background:var(--red);color:#fff;font:700 13px Inter;padding:5px 10px;letter-spacing:.02em}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding-bottom:28px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:14px 0 12px}.lede{font-size:18px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}.facts b{color:var(--ink)}
+.ledger{background:var(--panel);padding:20px 22px}.ledger h3{margin:0 0 12px;font-size:20px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none;font-weight:600}.track{height:14px;background:var(--card);border:1px solid var(--rule)}
+.fill{height:100%;width:0;background:var(--slate);transition:width .4s}.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;font-weight:600}
+.total .big{font:700 34px "Source Serif 4",serif;color:var(--red)}
+.nav{position:static;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto;z-index:5}
+.nav a{flex:none;padding:10px 12px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}.nav a:hover{color:var(--red)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.tools input[type=search]{flex:1 1 260px;font:16px Inter;padding:10px 12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);min-height:44px}
+.btn{font:600 14px Inter;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <span class="tab">Interview workbook · Excel Macros &amp; VBA</span>
+    <div class="hero">
+      <div>
+        <h1>Excel Macros and VBA, from zero to interview-ready</h1>
+        <p class="lede">A simple path for MIS work in India. First the Excel skills VBA depends on, then how macros work, then 16 hands-on labs on a practice claims workbook (lakh/crore formats, April–March year, PSU reports, Outlook mails). It ends with the interview: questions, real scenarios and a scored mock test.</p>
+        <ul class="facts"><li><b>78</b> tasks, labs &amp; questions</li><li><b>30</b>-question mock test</li><li>Excel 2016 / 2019 / 2021 / 365 (Windows)</li><li>Every lab shows the expected result</li></ul>
+        <div class="tools">
+          <input type="search" id="q" placeholder="Search (e.g. last row, Dictionary, Outlook, UserForm)" aria-label="Search">
+        </div>
+        <div class="tools" role="group" aria-label="Filter by level">
+          <button class="btn lv" data-l="all" aria-pressed="true">All levels</button>
+          <button class="btn lv" data-l="Basic" aria-pressed="false">Basic</button>
+          <button class="btn lv" data-l="Intermediate" aria-pressed="false">Intermediate</button>
+          <button class="btn lv" data-l="Advanced" aria-pressed="false">Advanced</button>
+          <button class="btn" id="hideDone" aria-pressed="false">Hide done</button>
+        </div>
+      </div>
+      <aside class="ledger" aria-label="Your progress">
+        <h3>Your progress</h3>
+        <div class="bar"><a href="#excel-first">Excel first</a><div class="track"><div class="fill" data-m="xl"></div></div><span class="n" data-n="xl">0/15</span></div>
+        <div class="bar"><a href="#vba-basics">VBA basics</a><div class="track"><div class="fill" data-m="vb"></div></div><span class="n" data-n="vb">0/9</span></div>
+        <div class="bar"><a href="#labs">16 labs</a><div class="track"><div class="fill" data-m="lab"></div></div><span class="n" data-n="lab">0/16</span></div>
+        <div class="bar"><a href="#interview">Interview</a><div class="track"><div class="fill" data-m="iv"></div></div><span class="n" data-n="iv">0/38</span></div>
+        <div class="total"><span>Overall<br><span class="small">Tick an item when you can do it or say it without looking.</span></span><span class="big" id="pct">0%</span></div>
+        <p class="small" id="best">Mock test best score: not taken yet.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections">
+  <a href="#start">Start here</a><a href="#excel-first">Excel first</a><a href="#vba-basics">VBA basics</a><a href="#labs">Labs</a><a href="#interview">Interview</a><a href="#mock-test">Mock test</a><a href="#plan">3-week plan</a>
+</nav>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.panel{background:var(--panel);padding:18px 20px}.panel h3{margin-top:0;font-size:19px}
+.t{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.t th,.t td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+.t th{font-weight:600;background:var(--panel)}
+.note{padding:14px 16px;border-left:4px solid var(--slate);background:var(--panel);margin:12px 0}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin:18px 0;border:1px solid var(--rule)}
+.path div{padding:16px 18px;border-right:1px solid var(--rule)}.path div:last-child{border-right:0}
+.path b{display:block;font:700 26px "Source Serif 4",serif;color:var(--red)}.path span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="start"><div class="wrap">
+  <h2>How this works</h2>
+  <div class="path">
+    <div><b>1</b>Excel first<br><span>15 tasks with answers to check</span></div>
+    <div><b>2</b>VBA basics<br><span>Setup, recorder, 8 short lessons</span></div>
+    <div><b>3</b>16 labs<br><span>Real MIS jobs, one per day</span></div>
+    <div><b>4</b>Interview<br><span>Questions, scenarios, mock test</span></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Files you need</h3><p><code>VBA_Practice_Workbook.xlsx</code> (save it as .xlsm), the <code>Monthly_Files</code> folder (Lab 7) and <code>All_VBA_Macros.bas</code> (every lab's code, ready to import). Keep them together in <code>C:\MIS\VBA\</code>.</p></div>
+    <div class="panel"><h3>What you need installed</h3><p>Desktop Excel on Windows (2016 or newer, or Microsoft 365). Lab 9 also needs the classic Outlook desktop app. VBA does not run in Excel on the web or the phone app.</p></div>
+    <div class="panel"><h3>How to study</h3><p>Read the goal, try it yourself, then open the code. Type the code in the first labs instead of pasting — typing is how it sticks. Check your result against the expected result shown on every task.</p></div>
+  </div>
+  <p class="small">All hospitals, companies, names and figures are fictional practice data created by SynfraCore. The 10/21-day SLA is a practice rule.</p>
+</div></section>
+
+<style>
+.mod-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.item{border-top:1px solid var(--rule)}.item:last-of-type{border-bottom:1px solid var(--rule)}
+.item>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:14px 4px;min-height:44px}
+.item>summary::-webkit-details-marker{display:none}.item>summary::after{content:"+";margin-left:auto;font:600 20px Inter;color:var(--mute);line-height:1}
+.item[open]>summary::after{content:"–"}.qt{font-weight:600}.kind{font-size:12px;color:var(--mute);white-space:nowrap;padding-top:3px}
+.tick{flex:none;padding-top:2px}.tick input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+.chip{flex:none;font:600 12px Inter;padding:3px 8px;border-radius:99px;white-space:nowrap;margin-top:1px}
+.c-basic{background:light-dark(#e3f1e8,#173326);color:var(--ok)}.c-intermediate{background:light-dark(#e3ecf0,#182730);color:var(--slate)}
+.c-advanced{background:light-dark(#fde7e6,#3a1614);color:light-dark(#b30f09,#ff8a84)}.c-scenario{background:light-dark(#efe9f7,#271d36);color:light-dark(#5b3a8c,#c9b2ef)}
+.item .body{padding:0 4px 18px 34px}.task{font-size:17px;font-weight:500}.ans{max-width:78ch}
+.sol{margin-top:10px;border:1px solid var(--rule);background:var(--card)}.sol>summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--slate);min-height:44px}
+.sol>*:not(summary){margin-left:14px;margin-right:14px}.sol[open]{padding-bottom:12px}
+.code{position:relative;margin:10px 0}.code pre{background:var(--code);border:1px solid var(--rule);padding:14px 16px;margin:0;font-size:13.5px;line-height:1.5}
+.code pre code.hljs{background:transparent;padding:0}.copy{position:absolute;top:6px;right:6px;font:600 12px Inter;padding:6px 10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;min-height:32px}
+.exp{background:light-dark(#e3f1e8,#132a1f);border-left:4px solid var(--ok);padding:10px 14px;margin:10px 0}
+.sub{margin-top:30px}
+@media(max-width:600px){.item .body{padding-left:4px}.kind{display:none}}
+</style>
+<section class="band" id="excel-first"><div class="wrap">
+  <div class="mod-head"><h2>Step 1 · Excel first</h2><span class="small">15 tasks · answers checked against the data</span></div>
+  
+<p><b>Yes, Excel is mandatory before VBA.</b> VBA only automates what you already do in Excel. If you can't do a task by hand, you can't automate it. Interviewers also test Excel first: if the Excel round goes badly, the VBA round often doesn't happen. Spend 3–4 days here even if you use Excel daily.</p>
+<p><b>Set up:</b> open <code>VBA_Practice_Workbook.xlsx</code> → right-click the <b>Claims_Data</b> tab → <i>Move or Copy</i> → tick <i>Create a copy</i> → rename the copy <b>Excel_Practice</b>. Do these tasks on the copy, so the VBA labs later get clean data. Data: 1,342 claims received Apr–Nov 2026 (FY 2026-27), columns A–L.</p>
+<h3>Shortcuts every MIS person is expected to know</h3>
+<div class="scroll"><table class="t"><tr><th>Shortcut</th><th>What it does</th><th>Shortcut</th><th>What it does</th></tr>
+<tr><td>Ctrl + T</td><td>Make an Excel Table</td><td>Ctrl + Shift + L</td><td>Filter on/off</td></tr>
+<tr><td>Ctrl + Arrow</td><td>Jump to end of data</td><td>Ctrl + Shift + Arrow</td><td>Select to end of data</td></tr>
+<tr><td>Ctrl + 1</td><td>Format Cells box</td><td>F4</td><td>Fix reference $A$1 (in formula) / repeat last action</td></tr>
+<tr><td>Alt + =</td><td>AutoSum</td><td>Ctrl + ;</td><td>Today's date</td></tr>
+<tr><td>Ctrl + D</td><td>Fill down</td><td>Alt + E, S, V</td><td>Paste Special → Values</td></tr>
+<tr><td>Alt + F8</td><td>Run a macro</td><td>Alt + F11</td><td>Open VBA editor</td></tr>
+<tr><td>Ctrl + Shift + Enter</td><td>Old array formula (not needed in Excel 365)</td><td>F9</td><td>Recalculate / check a part of a formula</td></tr></table></div>
+<div class="note"><b>Which Excel version?</b> XLOOKUP, UNIQUE, FILTER and SORT work in Excel 2021 and Microsoft 365 only. Many Indian companies still use Excel 2016/2019, so for each task learn the older formula too (VLOOKUP / INDEX-MATCH / SUMPRODUCT). Interviewers often ask: "What if XLOOKUP is not available?"</div>
+
+  <div class="list"><details class="item" data-id="E01" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E01 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E01 · SUMIFS – PSU settled amount</span></summary>
+<div class="body"><p class="task">Total settled amount for PSU insurers.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">=SUMIFS(K:K, C:C, &quot;PSU&quot;)</code></pre></div><div class="exp"><b>Expected result:</b> 85676200 → in Indian format <b>8,56,76,200</b> (₹856.76 lakh).</div><h4>Why / interview angle</h4><p>SUMIFS = sum with one or more conditions. Order: what to add first, then pairs of (range, condition). The most used formula in MIS.</p></details></div></details><details class="item" data-id="E02" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E02 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E02 · COUNTIFS – open claims</span></summary>
+<div class="body"><p class="task">How many claims are open (Status = Pending or Query Raised)?</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">=COUNTIFS(I:I, &quot;Pending&quot;) + COUNTIFS(I:I, &quot;Query Raised&quot;)
+
+&#x27; shorter, same answer:
+=SUM(COUNTIFS(I:I, {&quot;Pending&quot;,&quot;Query Raised&quot;}))</code></pre></div><div class="exp"><b>Expected result:</b> <b>65</b></div><h4>Why / interview angle</h4><p>COUNTIFS conditions are AND. For OR (Pending OR Query Raised) add two COUNTIFS, or use an array {…} inside SUM.</p></details></div></details><details class="item" data-id="E03" data-mod="xl" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E03 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Excel</span><span class="qt">E03 · SUMIFS with a date range</span></summary>
+<div class="body"><p class="task">Settled amount of Cashless claims received in October 2026.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">=SUMIFS(K:K, F:F, &quot;Cashless&quot;, G:G, &quot;&gt;=&quot;&amp;DATE(2026,10,1), G:G, &quot;&lt;=&quot;&amp;DATE(2026,10,31))</code></pre></div><div class="exp"><b>Expected result:</b> 10051700 → <b>1,00,51,700</b></div><h4>Why / interview angle</h4><p>Join the operator and the date with &amp;. Use DATE() rather than typing "01-10-2026", because typed dates depend on the PC's date setting (dd-mm vs mm-dd).</p></details></div></details><details class="item" data-id="E04" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E04 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E04 · Lookup – XLOOKUP and VLOOKUP</span></summary>
+<div class="body"><p class="task">In M2 bring the Network flag (Y/N) of the hospital in D2 from the Hospitals sheet. Fill down.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">=XLOOKUP(D2, Hospitals!A:A, Hospitals!D:D, &quot;Not found&quot;)
+
+&#x27; Excel 2016/2019:
+=IFERROR(VLOOKUP(D2, Hospitals!A:E, 4, FALSE), &quot;Not found&quot;)
+&#x27; or
+=INDEX(Hospitals!D:D, MATCH(D2, Hospitals!A:A, 0))</code></pre></div><div class="exp"><b>Expected result:</b> M2 = <b>Y</b> (D2 is "SynfraCore City Hospital 23").</div><h4>Why / interview angle</h4><p>VLOOKUP: the lookup column must be the FIRST column, and FALSE = exact match (forgetting FALSE gives wrong answers silently). INDEX-MATCH and XLOOKUP can look left and don't break when columns are inserted. Interview favourite: "Difference between VLOOKUP and XLOOKUP / INDEX-MATCH?"</p></details></div></details><details class="item" data-id="E05" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E05 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E05 · TAT column and average</span></summary>
+<div class="body"><p class="task">In N2 calculate TAT days (Closed − Received). Leave it blank for open claims. Then find the average TAT.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">N2:  =IF(H2=&quot;&quot;, &quot;&quot;, H2-G2)          (format the column as General / Number)
+Average:  =AVERAGE(N2:N1343)</code></pre></div><div class="exp"><b>Expected result:</b> Average TAT = <b>9.39 days</b></div><h4>Why / interview angle</h4><p>Dates in Excel are numbers (days since 1900), so subtracting gives days. AVERAGE ignores text, so the "" of open claims doesn't spoil the average.</p></details></div></details><details class="item" data-id="E06" data-mod="xl" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E06 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Excel</span><span class="qt">E06 · Nested IF – SLA flag and SLA %</span></summary>
+<div class="body"><p class="task">In O2 show Open / Within SLA / SLA Breach (Cashless limit 10 days, Reimbursement 21). Then calculate SLA %.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">O2:  =IF(H2=&quot;&quot;, &quot;Open&quot;, IF(N2 &lt;= IF(F2=&quot;Cashless&quot;, 10, 21), &quot;Within SLA&quot;, &quot;SLA Breach&quot;))
+
+SLA %:  =COUNTIF(O:O,&quot;Within SLA&quot;) / (COUNTIF(O:O,&quot;Within SLA&quot;) + COUNTIF(O:O,&quot;SLA Breach&quot;))</code></pre></div><div class="exp"><b>Expected result:</b> Within SLA <b>1,012</b> · SLA Breach <b>265</b> · Open <b>65</b> · SLA % = <b>79.2%</b></div><h4>Why / interview angle</h4><p>SLA % is calculated on CLOSED claims only. Open claims are not failures yet — they go to the ageing report. Lab 4 does exactly this with VBA, and the counts must match.</p></details></div></details><details class="item" data-id="E07" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E07 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E07 · Pivot table – insurer × status</span></summary>
+<div class="body"><p class="task">Make a pivot: Rows = Insurer, Columns = Status, Values = Count of Claim No.</p><details class="sol"><summary>Show answer</summary><ol><li>Click any cell in the data → Insert → PivotTable → New Worksheet.</li><li>Drag Insurer to Rows, Status to Columns, Claim No to Values (it shows Count because it is text).</li><li>Design → Report Layout → Show in Tabular Form.</li><li>Add Insurer Type as a Filter and choose PSU — this is the PSU report.</li></ol><div class="exp"><b>Expected result:</b> SynfraCore Assurance 01: Settled <b>373</b>, Rejected <b>52</b>, Pending <b>12</b>, Query Raised <b>10</b> (total 447).</div><h4>Why / interview angle</h4><p>Know: refresh (Alt+F5), change data source, Show Values As → % of Row Total, Group dates by month, Slicers, and "GETPIVOTDATA". Lab 8 builds the same pivot with VBA.</p></details></div></details><details class="item" data-id="E08" data-mod="xl" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E08 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Excel</span><span class="qt">E08 · Count unique values</span></summary>
+<div class="body"><p class="task">How many different hospitals appear in the data?</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">=COUNTA(UNIQUE(D2:D1343))                    &#x27; Excel 365 / 2021
+=SUMPRODUCT(1/COUNTIF(D2:D1343, D2:D1343))   &#x27; any version</code></pre></div><div class="exp"><b>Expected result:</b> <b>30</b></div><h4>Why / interview angle</h4><p>The SUMPRODUCT trick: each hospital appearing n times adds 1/n, n times = 1. Interviewers like it because it works in old versions.</p></details></div></details><details class="item" data-id="E09" data-mod="xl" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E09 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Excel</span><span class="qt">E09 · Highest claim and its claim number</span></summary>
+<div class="body"><p class="task">Find the highest Claimed Amt and the Claim No that has it.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">=MAX(J:J)
+=XLOOKUP(MAX(J:J), J:J, A:A)
+=INDEX(A:A, MATCH(MAX(J:J), J:J, 0))     &#x27; older versions</code></pre></div><div class="exp"><b>Expected result:</b> <b>9,40,700</b> — claim <b>CLM104538</b></div><h4>Why / interview angle</h4><p>MATCH(…, 0) = exact position. INDEX returns the value at that position. Together they replace VLOOKUP when the answer column is to the left.</p></details></div></details><details class="item" data-id="E10" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E10 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E10 · Month text and monthly count</span></summary>
+<div class="body"><p class="task">Count claims received in August 2026 — once with a helper column and once without.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Helper P2:  =TEXT(G2, &quot;mmm-yy&quot;)      then  =COUNTIF(P:P, &quot;Aug-26&quot;)
+No helper:  =COUNTIFS(G:G, &quot;&gt;=&quot;&amp;DATE(2026,8,1), G:G, &quot;&lt;&quot;&amp;DATE(2026,9,1))</code></pre></div><div class="exp"><b>Expected result:</b> <b>178</b></div><h4>Why / interview angle</h4><p>TEXT turns a date into words for display or grouping, but the result is text and can't be used for date maths. The date-range COUNTIFS is the safer method.</p></details></div></details><details class="item" data-id="E11" data-mod="xl" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E11 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Excel</span><span class="qt">E11 · Financial-year formula (Apr–Mar)</span></summary>
+<div class="body"><p class="task">In Q2 show the financial year like FY2026-27.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">=&quot;FY&quot; &amp; IF(MONTH(G2)&gt;=4, YEAR(G2), YEAR(G2)-1) &amp; &quot;-&quot; &amp; RIGHT(IF(MONTH(G2)&gt;=4, YEAR(G2)+1, YEAR(G2)), 2)</code></pre></div><div class="exp"><b>Expected result:</b> <b>FY2026-27</b> on every row (all claims are Apr–Nov 2026). Try changing G2 to 15-02-2027 — it still says FY2026-27.</div><h4>Why / interview angle</h4><p>Indian PSU and government reports run April to March. Lab 16 turns this into a VBA function =FinYear(G2) — shorter and reusable.</p></details></div></details><details class="item" data-id="E12" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E12 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E12 · Conditional formatting</span></summary>
+<div class="body"><p class="task">Make every SLA Breach in column O red.</p><details class="sol"><summary>Show answer</summary>Select O2:O1343 → Home → Conditional Formatting → Highlight Cells Rules → Text that Contains → <i>Breach</i> → Light Red Fill. For whole-row highlight: select A2:O1343 → New Rule → Use a formula → <code>=$O2="SLA Breach"</code>.<div class="exp"><b>Expected result:</b> <b>265</b> cells turn red.</div><h4>Why / interview angle</h4><p>The $ before O locks the column, so every cell in the row checks column O. This $-logic is asked often.</p></details></div></details><details class="item" data-id="E13" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E13 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E13 · Data validation drop-down</span></summary>
+<div class="body"><p class="task">On the Entry_Log sheet make column C accept only Cashless or Reimbursement.</p><details class="sol"><summary>Show answer</summary>Select C2:C500 → Data → Data Validation → Allow: List → Source: <code>Cashless,Reimbursement</code> → Error Alert tab: Stop, message "Choose from the list".<div class="exp"><b>Expected result:</b> Typing anything else is rejected.</div><h4>Why / interview angle</h4><p>Validation stops bad data at entry — cheaper than cleaning later. Lab 12's UserForm does the same check in VBA.</p></details></div></details><details class="item" data-id="E14" data-mod="xl" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E14 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Excel</span><span class="qt">E14 · Indian number format (lakh/crore commas)</span></summary>
+<div class="body"><p class="task">Show 85676200 as 8,56,76,200.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Ctrl+1 → Number → Custom → Type:
+[&gt;=10000000]##\,##\,##\,##0;[&gt;=100000]##\,##\,##0;##,##0</code></pre></div><div class="exp"><b>Expected result:</b> 85676200 → <b>8,56,76,200</b> · 940700 → <b>9,40,700</b></div><h4>Why / interview angle</h4><p>If the Windows region is English (India), the normal #,##0 format already shows Indian commas. The custom format works on any PC, but only for positive numbers. Lab 1 applies it with VBA.</p></details></div></details><details class="item" data-id="E15" data-mod="xl" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark E15 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Excel</span><span class="qt">E15 · Excel Tables and structured references</span></summary>
+<div class="body"><p class="task">Convert the data to a Table (Ctrl+T), name it tblClaims, and redo E01 with structured references.</p><details class="sol"><summary>Show answer</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Table Design → Table Name: tblClaims
+=SUMIFS(tblClaims[Settled Amt], tblClaims[Insurer Type], &quot;PSU&quot;)</code></pre></div><div class="exp"><b>Expected result:</b> Same answer: <b>8,56,76,200</b></div><h4>Why / interview angle</h4><p>Tables grow automatically when new rows are added, so formulas, pivots and charts never miss new data. In VBA: ListObjects("tblClaims").DataBodyRange. Best practice for every MIS template.</p></details></div></details></div>
+</div></section>
+
+<section class="band" id="vba-basics"><div class="wrap">
+  <div class="mod-head"><h2>Step 2 · VBA basics</h2><span class="small">Setup · recorder · 8 lessons</span></div>
+  
+<h3>1. Show the Developer tab (one time)</h3>
+<p>File → Options → Customize Ribbon → tick <b>Developer</b> on the right → OK. You now see Developer → Visual Basic, Macros, Record Macro, Insert (buttons).</p>
+<h3>2. Save as macro-enabled</h3>
+<p>Macros are lost if you save as .xlsx. Use File → Save As → <b>Excel Macro-Enabled Workbook (*.xlsm)</b>. Save <code>VBA_Practice_Workbook</code> as <code>VBA_Practice_Workbook.xlsm</code> in <code>C:\MIS\VBA\</code>, next to the <code>Monthly_Files</code> folder.</p>
+<div class="scroll"><table class="t"><tr><th>Extension</th><th>Meaning</th></tr>
+<tr><td>.xlsx</td><td>Normal workbook — cannot keep macros</td></tr>
+<tr><td>.xlsm</td><td>Macro-enabled workbook</td></tr>
+<tr><td>.xlsb</td><td>Binary workbook — keeps macros, smaller and faster for big files</td></tr>
+<tr><td>.xlam</td><td>Add-in — your macros available in every workbook</td></tr>
+<tr><td>PERSONAL.XLSB</td><td>Personal Macro Workbook — hidden, opens with Excel; store your own utility macros here</td></tr></table></div>
+<h3>3. Macro security (asked in every interview)</h3>
+<ul>
+<li>File → Options → Trust Center → Trust Center Settings → Macro Settings. Keep the default <b>"Disable VBA macros with notification"</b>: Excel shows a yellow bar with <i>Enable Content</i>.</li>
+<li>Better for daily work: <b>Trusted Locations</b> → add <code>C:\MIS\</code>. Files there open with macros enabled, without a prompt.</li>
+<li><b>Files from the internet or email are blocked:</b> since 2022 Office blocks macros in files downloaded from the internet (red "Security risk" bar). To allow a file you trust: right-click it → Properties → tick <b>Unblock</b> → OK, or keep it in a Trusted Location.</li>
+<li>Never enable macros in unknown files — macros can run any code on the PC.</li>
+</ul>
+<h3>4. Tour of the VBA editor (Alt + F11)</h3>
+<ul>
+<li><b>Project Explorer</b> (Ctrl+R): every open workbook, its sheets, ThisWorkbook, Modules, UserForms.</li>
+<li><b>Module</b>: Insert → Module. Normal macros go here. Sheet modules and ThisWorkbook are for <i>event</i> code (Lab 14).</li>
+<li><b>Immediate window</b> (Ctrl+G): type <code>?Range("A2").Value</code> and press Enter to test anything instantly.</li>
+<li><b>Run</b> F5 · <b>step line by line</b> F8 · <b>breakpoint</b> F9 · <b>Locals window</b> to see variable values.</li>
+<li>Tools → Options → tick <b>Require Variable Declaration</b>. This adds <code>Option Explicit</code> to every new module, so typing mistakes in variable names are caught.</li>
+</ul>
+<h3>5. Import all the lab macros at once (optional)</h3>
+<p>Alt+F11 → File → <b>Import File…</b> → choose <code>All_VBA_Macros.bas</code>. A module named <i>modMISMacros</i> appears with every lab. Learning tip: type the first 3–4 labs yourself, then use the imported code to compare.</p>
+
+  <h3 class="sub">Record your first macro, then the 8 basics</h3>
+  <div class="list"><details class="item" data-id="R01" data-mod="vb" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark R01 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lesson</span><span class="qt">R01 · Record your first macro (no coding)</span></summary>
+<div class="body"><p class="task">Record a macro that makes the header row bold with a blue fill, then look at the code Excel wrote.</p><h4>Steps</h4><ol><li>Developer → <b>Record Macro</b> → name <code>MyFirstMacro</code> (no spaces), shortcut Ctrl+Shift+H, store in <i>This Workbook</i> → OK.</li><li>Click A1, select A1:L1, press Ctrl+B, choose a blue fill colour, and select white font.</li><li>Developer → <b>Stop Recording</b>.</li><li>Go to another sheet, select a cell, press Ctrl+Shift+H — the header formatting repeats.</li><li>Alt+F11 → Modules → Module1 to see the code.</li></ol><details class="sol"><summary>What the recorder writes</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub MyFirstMacro()
+&#x27;
+&#x27; MyFirstMacro Macro
+&#x27; Keyboard Shortcut: Ctrl+Shift+H
+&#x27;
+    Range(&quot;A1:L1&quot;).Select
+    Selection.Font.Bold = True
+    With Selection.Interior
+        .Pattern = xlSolid
+        .Color = 12611584
+    End With
+    Selection.Font.ThemeColor = xlThemeColorDark1
+End Sub</code></pre></div></details><h4>Why / interview angle</h4><p>The recorder writes <b>Select</b> and <b>Selection</b> everywhere and fixed addresses (A1:L1). That's fine for learning, but slow and fragile. The professional version works on the range directly: <code>Range("A1:L1").Font.Bold = True</code>. <b>Relative References</b> (button under Record Macro) records moves from the active cell instead of fixed addresses. Interview question: "What are the limitations of the macro recorder?" → it can't do loops, conditions, variables, error handling or user input, and records unnecessary steps.</p></div></details><details class="item" data-id="V01" data-mod="vb" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V01 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lesson</span><span class="qt">V01 · Sub, MsgBox, InputBox</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub Hello()
+    Dim userName As String
+    userName = InputBox(&quot;Enter your name&quot;)
+    MsgBox &quot;Namaste &quot; &amp; userName &amp; &quot;! Today is &quot; &amp; Format(Date, &quot;dd-mm-yyyy&quot;), vbInformation, &quot;MIS&quot;
+End Sub</code></pre></div><h4>Remember</h4><p>Sub … End Sub = a macro. & joins text. Format(Date, "dd-mm-yyyy") gives Indian date style. MsgBox shows a message; MsgBox with vbYesNo returns the user's choice: <code>If MsgBox("Continue?", vbYesNo) = vbNo Then Exit Sub</code>.</p></div></details><details class="item" data-id="V02" data-mod="vb" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V02 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lesson</span><span class="qt">V02 · Variables and data types</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Dim claimNo As String        &#x27; text
+Dim rowNum As Long           &#x27; whole numbers (use Long, not Integer: Integer max is 32,767)
+Dim amount As Double         &#x27; decimals
+Dim amt2 As Currency         &#x27; money, 4 fixed decimals, no rounding surprises
+Dim recdDate As Date         &#x27; dates
+Dim isOpen As Boolean        &#x27; True / False
+Dim anything As Variant      &#x27; any type (slower, used for arrays from ranges)
+Dim ws As Worksheet          &#x27; objects need Set:
+Set ws = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)</code></pre></div><h4>Remember</h4><p>Interview: "Why Long instead of Integer?" → Excel has 10,48,576 rows, and Integer overflows at 32,767. "Why Set?" → objects (Worksheet, Range, Workbook) must be assigned with Set. Variables without Dim become Variant — Option Explicit forces you to declare them.</p></div></details><details class="item" data-id="V03" data-mod="vb" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V03 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lesson</span><span class="qt">V03 · Range, Cells, Value</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Range(&quot;A2&quot;).Value                  &#x27; one cell
+Range(&quot;A2:L2&quot;).Font.Bold = True     &#x27; a block
+Cells(2, 1).Value                   &#x27; row 2, column 1 (= A2) - easy to use in loops
+Cells(2, &quot;J&quot;).Value                 &#x27; column by letter
+Range(&quot;J2:J&quot; &amp; lastRow)             &#x27; dynamic range
+Range(&quot;A1&quot;).CurrentRegion           &#x27; whole connected data block
+Range(&quot;M2&quot;).Resize(10, 2)           &#x27; 10 rows x 2 columns starting at M2
+Range(&quot;A2&quot;).Offset(0, 1)            &#x27; one cell to the right (B2)</code></pre></div><h4>Remember</h4><p>Always say WHICH sheet: <code>ws.Range("A2")</code>. A bare Range() means the ACTIVE sheet — the most common cause of macros changing the wrong sheet.</p></div></details><details class="item" data-id="V04" data-mod="vb" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V04 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lesson</span><span class="qt">V04 · Find the last row (asked in almost every interview)</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">lastRow = ws.Cells(ws.Rows.Count, &quot;A&quot;).End(xlUp).Row          &#x27; best: from bottom up
+lastCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column    &#x27; last column in row 1
+lastRow = ws.UsedRange.Rows.Count                               &#x27; risky: counts formatted empty rows
+lastRow = ws.Range(&quot;A1&quot;).End(xlDown).Row                        &#x27; risky: stops at the first blank cell</code></pre></div><h4>Remember</h4><p>End(xlUp) from the very bottom is like pressing Ctrl+Up from row 10,48,576 — it finds the last filled cell even if there are blank cells in between. Explain why the other two fail.</p></div></details><details class="item" data-id="V05" data-mod="vb" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V05 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lesson</span><span class="qt">V05 · If, ElseIf, Select Case</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">If ws.Cells(r, &quot;I&quot;).Value = &quot;Settled&quot; Then
+    ws.Cells(r, &quot;O&quot;).Value = &quot;Closed&quot;
+ElseIf ws.Cells(r, &quot;I&quot;).Value = &quot;Rejected&quot; Then
+    ws.Cells(r, &quot;O&quot;).Value = &quot;Closed&quot;
+Else
+    ws.Cells(r, &quot;O&quot;).Value = &quot;Open&quot;
+End If
+
+Select Case ws.Cells(r, &quot;J&quot;).Value          &#x27; cleaner for many conditions
+    Case Is &lt;= 50000:  band = &quot;Up to 50K&quot;
+    Case Is &lt;= 100000: band = &quot;50K - 1L&quot;
+    Case Is &lt;= 200000: band = &quot;1L - 2L&quot;
+    Case Else:         band = &quot;Above 2L&quot;
+End Select</code></pre></div><h4>Remember</h4><p>Select Case stops at the first matching Case, so order matters (like the CASE in SQL). Text comparison is case-sensitive by default: "settled" ≠ "Settled". Use UCase() on both sides or Option Compare Text.</p></div></details><details class="item" data-id="V06" data-mod="vb" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V06 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lesson</span><span class="qt">V06 · Loops: For, For Each, Do While</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">For r = 2 To lastRow                    &#x27; row by row
+    ...
+Next r
+
+For r = lastRow To 2 Step -1            &#x27; BACKWARDS when deleting rows
+    If ws.Cells(r, &quot;A&quot;).Value = &quot;&quot; Then ws.Rows(r).Delete
+Next r
+
+For Each ws In ThisWorkbook.Worksheets  &#x27; every sheet
+    Debug.Print ws.Name
+Next ws
+
+f = Dir(&quot;C:\MIS\VBA\Monthly_Files\*.xlsx&quot;)    &#x27; every file in a folder
+Do While f &lt;&gt; &quot;&quot;
+    Debug.Print f
+    f = Dir()
+Loop</code></pre></div><h4>Remember</h4><p>Classic question: "Why loop backwards when deleting rows?" → when you delete row 5, row 6 moves up to 5; a forward loop jumps to 6 and skips it. Exit For / Exit Do leave a loop early.</p></div></details><details class="item" data-id="V07" data-mod="vb" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V07 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lesson</span><span class="qt">V07 · With … End With, ThisWorkbook vs ActiveWorkbook</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">With ws.Range(&quot;A1:L1&quot;)
+    .Font.Bold = True
+    .Interior.Color = RGB(31, 56, 100)
+    .Font.Color = vbWhite
+End With
+
+ThisWorkbook    &#x27; the workbook that CONTAINS this code (safe)
+ActiveWorkbook  &#x27; whichever workbook is in front right now (changes when you open another file)</code></pre></div><h4>Remember</h4><p>With saves typing and is slightly faster. In Labs 6 and 7 other workbooks are opened, so ThisWorkbook is used to stay pointed at the practice file.</p></div></details><details class="item" data-id="V08" data-mod="vb" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark V08 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lesson</span><span class="qt">V08 · Error handling and debugging</span></summary>
+<div class="body"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub SafeMacro()
+    On Error GoTo Failed
+    &#x27; ... work ...
+    Exit Sub                 &#x27; important: don&#x27;t fall into the error section
+Failed:
+    MsgBox &quot;Error &quot; &amp; Err.Number &amp; &quot;: &quot; &amp; Err.Description, vbCritical
+End Sub
+
+On Error Resume Next    &#x27; ignore the next error (use for ONE line only)
+Set ws = Worksheets(&quot;Missing&quot;)
+On Error GoTo 0         &#x27; switch normal error handling back on</code></pre></div><h4>Remember</h4><p>Debug with F8 (step), F9 (breakpoint), Debug.Print + Immediate window, Watch window, and Locals window. Common errors: 9 Subscript out of range (wrong sheet name), 13 Type mismatch, 91 Object variable not set (forgot Set), 1004 Application-defined error (bad range / sheet protected).</p></div></details></div>
+</div></section>
+
+<section class="band" id="labs"><div class="wrap">
+  <div class="mod-head"><h2>Step 3 · 16 hands-on labs</h2><span class="small">Real MIS jobs · code · expected result · interview angle</span></div>
+  <p>Each lab is one real MIS job. Open the workbook (saved as .xlsm), read the goal, try it, then compare with the code. All the code is also in <code>All_VBA_Macros.bas</code>, except the form (Lab 12) and the event code (Lab 14), which go in special places explained in those labs.</p>
+  <div class="list"><details class="item" data-id="L01" data-mod="lab" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L01 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lab</span><span class="qt">Lab 1 · Format the daily report in one click</span></summary>
+<div class="body"><p class="task">Bold blue header, dd-mm-yyyy dates, Indian commas on amounts, auto-fit columns, frozen header row and filter — the formatting you do by hand every morning.</p><h4>How to run</h4><p>Alt+F8 → FormatDailyReport → Run (sheet Claims_Data).</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub FormatDailyReport()
+    Dim ws As Worksheet, lastRow As Long, lastCol As Long
+    Set ws = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    lastRow = LastDataRow(ws)
+    lastCol = LastDataCol(ws)
+
+    With ws.Range(ws.Cells(1, 1), ws.Cells(1, lastCol))
+        .Font.Bold = True
+        .Font.Color = vbWhite
+        .Interior.Color = RGB(31, 56, 100)
+        .HorizontalAlignment = xlCenter
+    End With
+
+    ws.Range(&quot;G2:H&quot; &amp; lastRow).NumberFormat = &quot;dd-mm-yyyy&quot;
+    &#x27; Indian grouping: 1,23,45,678
+    ws.Range(&quot;J2:K&quot; &amp; lastRow).NumberFormat = &quot;[&gt;=10000000]##\,##\,##\,##0;[&gt;=100000]##\,##\,##0;##,##0&quot;
+    ws.Cells.EntireColumn.AutoFit
+
+    ws.Activate
+    With ActiveWindow
+        .FreezePanes = False
+        .SplitColumn = 0
+        .SplitRow = 1
+        .FreezePanes = True
+    End With
+
+    If ws.AutoFilterMode Then ws.AutoFilterMode = False
+    ws.Range(ws.Cells(1, 1), ws.Cells(lastRow, lastCol)).AutoFilter
+
+    If Not gSilent Then MsgBox &quot;Report formatted: &quot; &amp; lastRow - 1 &amp; &quot; claims.&quot;, vbInformation, &quot;Lab 1&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> Message "Report formatted: <b>1342</b> claims"; amounts show like 1,89,200.</div><h4>What to understand / interview angle</h4><p>Key points: no Select, sheet stored in a variable, dynamic last row and column. Freeze panes is a window setting, so the sheet must be activated first.</p></div></details><details class="item" data-id="L02" data-mod="lab" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L02 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Lab</span><span class="qt">Lab 2 · Add a TOTAL row that changes with filters</span></summary>
+<div class="body"><p class="task">Put TOTAL under the data with SUBTOTAL formulas, so filtered totals are correct.</p><h4>How to run</h4><p>Run AddTotalsRow, then filter Insurer = SynfraCore Assurance 03 Ltd and look at the TOTAL.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub AddTotalsRow()
+    Dim ws As Worksheet, lastRow As Long, endRow As Long
+    Set ws = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    endRow = ws.Cells(ws.Rows.Count, &quot;A&quot;).End(xlUp).Row
+    If UCase(ws.Cells(endRow, &quot;A&quot;).Value) = &quot;TOTAL&quot; Then
+        MsgBox &quot;TOTAL row already exists in row &quot; &amp; endRow, vbExclamation, &quot;Lab 2&quot;
+        Exit Sub
+    End If
+    lastRow = endRow
+    ws.Cells(lastRow + 1, &quot;A&quot;).Value = &quot;TOTAL&quot;
+    ws.Cells(lastRow + 1, &quot;J&quot;).Formula = &quot;=SUBTOTAL(9,J2:J&quot; &amp; lastRow &amp; &quot;)&quot;
+    ws.Cells(lastRow + 1, &quot;K&quot;).Formula = &quot;=SUBTOTAL(9,K2:K&quot; &amp; lastRow &amp; &quot;)&quot;
+    ws.Rows(lastRow + 1).Font.Bold = True
+    MsgBox &quot;TOTAL row added in row &quot; &amp; lastRow + 1 &amp; &quot;. Filter any insurer and watch it change.&quot;, vbInformation, &quot;Lab 2&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> TOTAL of Settled Amt = <b>9,48,49,600</b>. Filter Insurer = SynfraCore Assurance 03 Ltd → it changes to <b>2,01,39,000</b>.</div><h4>What to understand / interview angle</h4><p>SUBTOTAL(9, …) sums only VISIBLE rows; SUM adds hidden rows too. SUBTOTAL(109, …) also ignores manually hidden rows. The macro refuses to add a second TOTAL row — always guard against running twice.</p></div></details><details class="item" data-id="L03" data-mod="lab" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L03 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lab</span><span class="qt">Lab 3 · Clean the messy daily dump</span></summary>
+<div class="body"><p class="task">Raw_Dump has 3 title rows, blank rows, a Grand Total row, extra spaces, mixed-case status, ₹ amounts as text, 4 date formats and 3 duplicate rows. Clean it in one click.</p><h4>How to run</h4><p>Run CleanRawDump. To practise again: copy all of Raw_Dump_Original and paste into Raw_Dump.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub CleanRawDump()
+    Dim ws As Worksheet, r As Long, lastRow As Long, before As Long
+    Set ws = ThisWorkbook.Worksheets(&quot;Raw_Dump&quot;)
+    Application.ScreenUpdating = False
+
+    &#x27; 1) Remove the 3 title rows (only if they are still there)
+    If ws.Range(&quot;A1&quot;).Value Like &quot;*Daily Claims Dump*&quot; Then ws.Rows(&quot;1:3&quot;).Delete
+
+    &#x27; 2) Go from bottom to top: delete blank / Grand Total rows, clean the rest
+    lastRow = ws.Cells(ws.Rows.Count, &quot;A&quot;).End(xlUp).Row
+    For r = lastRow To 2 Step -1
+        If Trim(CStr(ws.Cells(r, &quot;A&quot;).Value)) = &quot;&quot; Or ws.Cells(r, &quot;A&quot;).Value = &quot;Grand Total&quot; Then
+            ws.Rows(r).Delete
+        Else
+            ws.Cells(r, &quot;C&quot;).Value = Trim(ws.Cells(r, &quot;C&quot;).Value)                         &#x27; Hospital
+            ws.Cells(r, &quot;D&quot;).Value = StrConv(Trim(ws.Cells(r, &quot;D&quot;).Value), vbProperCase)  &#x27; Claim Type
+            ws.Cells(r, &quot;F&quot;).Value = StrConv(Trim(ws.Cells(r, &quot;F&quot;).Value), vbProperCase)  &#x27; Status
+            ws.Cells(r, &quot;E&quot;).Value = ParseDumpDate(ws.Cells(r, &quot;E&quot;).Value)                &#x27; Recd Date
+            ws.Cells(r, &quot;G&quot;).Value = CleanAmount(ws.Cells(r, &quot;G&quot;).Value)                  &#x27; Claimed Amt
+            ws.Cells(r, &quot;H&quot;).Value = CleanAmount(ws.Cells(r, &quot;H&quot;).Value)                  &#x27; Settled Amt
+        End If
+    Next r
+
+    &#x27; 3) Remove duplicate rows (after cleaning, so SETTLED and Settled match)
+    lastRow = ws.Cells(ws.Rows.Count, &quot;A&quot;).End(xlUp).Row
+    before = lastRow - 1
+    ws.Range(&quot;A1:I&quot; &amp; lastRow).RemoveDuplicates Columns:=Array(1, 2, 3, 4, 5, 6, 7, 8, 9), Header:=xlYes
+    lastRow = ws.Cells(ws.Rows.Count, &quot;A&quot;).End(xlUp).Row
+
+    ws.Range(&quot;E2:E&quot; &amp; lastRow).NumberFormat = &quot;dd-mm-yyyy&quot;
+    ws.Range(&quot;G2:H&quot; &amp; lastRow).NumberFormat = &quot;#,##0&quot;
+    ws.Rows(1).Font.Bold = True
+    ws.Cells.EntireColumn.AutoFit
+    Application.ScreenUpdating = True
+    MsgBox &quot;Clean rows: &quot; &amp; lastRow - 1 &amp; vbCrLf &amp; &quot;Duplicates removed: &quot; &amp; before - (lastRow - 1), vbInformation, &quot;Lab 3&quot;
+End Sub
+
+Public Function CleanAmount(v As Variant) As Double
+    &#x27; &quot;Rs 1,89,200&quot; / &quot;18,300.00&quot; / &quot;-&quot; / blank  -&gt;  number
+    Dim s As String
+    s = Trim(CStr(v))
+    s = Replace(s, ChrW(8377), &quot;&quot;)     &#x27; the Rupee symbol
+    s = Replace(s, &quot;,&quot;, &quot;&quot;)
+    If s = &quot;&quot; Or s = &quot;-&quot; Then
+        CleanAmount = 0
+    Else
+        CleanAmount = Val(s)           &#x27; Val always reads &quot;.&quot; as decimal point
+    End If
+End Function
+
+Public Function ParseDumpDate(v As Variant) As Variant
+    &#x27; Handles: real Excel dates, dd-mm-yyyy, dd/mm/yyyy, dd-Mon-yyyy, yyyy-mm-dd
+    &#x27; Never use CDate on text: it follows the PC&#x27;s regional setting.
+    Dim s As String, p() As String, m As Long
+    If VarType(v) = vbDate Then ParseDumpDate = v: Exit Function
+    s = Replace(Trim(CStr(v)), &quot;/&quot;, &quot;-&quot;)
+    p = Split(s, &quot;-&quot;)
+    If UBound(p) &lt;&gt; 2 Then ParseDumpDate = CVErr(xlErrValue): Exit Function
+    If Len(p(0)) = 4 Then                                   &#x27; yyyy-mm-dd
+        ParseDumpDate = DateSerial(CInt(p(0)), CInt(p(1)), CInt(p(2)))
+    ElseIf IsNumeric(p(1)) Then                             &#x27; dd-mm-yyyy
+        ParseDumpDate = DateSerial(CInt(p(2)), CInt(p(1)), CInt(p(0)))
+    Else                                                    &#x27; dd-Mon-yyyy
+        m = (InStr(1, &quot;JanFebMarAprMayJunJulAugSepOctNovDec&quot;, Left(p(1), 3), vbTextCompare) + 2) / 3
+        ParseDumpDate = DateSerial(CInt(p(2)), m, CInt(p(0)))
+    End If
+End Function</code></pre></div></details><div class="exp"><b>Expected result:</b> "Clean rows: <b>120</b> · Duplicates removed: <b>3</b>". All dates in October 2026; every status is Settled or Rejected.</div><h4>What to understand / interview angle</h4><p>(1) Delete rows bottom-up. (2) Clean text BEFORE removing duplicates. (3) <b>Never use CDate() on text dates</b> — "05-10-2026" becomes 10-May on a PC set to US format. Split the text and use DateSerial(year, month, day). (4) Val() reads numbers the same on every PC. (5) Helper functions (CleanAmount, ParseDumpDate) keep the main macro short and can be reused.</p></div></details><details class="item" data-id="L04" data-mod="lab" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L04 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lab</span><span class="qt">Lab 4 · TAT &amp; SLA flag — slow loop vs fast array</span></summary>
+<div class="body"><p class="task">Add TAT Days (M) and SLA Status (N) for all 1,342 claims. Run both versions and compare the time.</p><h4>How to run</h4><p>Run AddSLAFlag_Loop, note the seconds, then run AddSLAFlag_Array.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub AddSLAFlag_Loop()
+    Dim ws As Worksheet, r As Long, lastRow As Long, tat As Long, limitDays As Long
+    Dim t As Double
+    t = Timer
+    Set ws = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    lastRow = LastDataRow(ws)
+    ws.Range(&quot;M1&quot;).Value = &quot;TAT Days&quot;
+    ws.Range(&quot;N1&quot;).Value = &quot;SLA Status&quot;
+
+    For r = 2 To lastRow
+        If IsEmpty(ws.Cells(r, &quot;H&quot;).Value) Then             &#x27; no Closed Date = open claim
+            ws.Cells(r, &quot;M&quot;).Value = &quot;&quot;
+            ws.Cells(r, &quot;N&quot;).Value = &quot;Open&quot;
+        Else
+            tat = ws.Cells(r, &quot;H&quot;).Value - ws.Cells(r, &quot;G&quot;).Value
+            If ws.Cells(r, &quot;F&quot;).Value = &quot;Cashless&quot; Then limitDays = 10 Else limitDays = 21
+            ws.Cells(r, &quot;M&quot;).Value = tat
+            If tat &lt;= limitDays Then
+                ws.Cells(r, &quot;N&quot;).Value = &quot;Within SLA&quot;
+            Else
+                ws.Cells(r, &quot;N&quot;).Value = &quot;SLA Breach&quot;
+            End If
+        End If
+    Next r
+    MsgBox &quot;Done with a cell-by-cell loop in &quot; &amp; Format(Timer - t, &quot;0.00&quot;) &amp; &quot; seconds.&quot;, vbInformation, &quot;Lab 4a&quot;
+End Sub
+
+Sub AddSLAFlag_Array()
+    Dim ws As Worksheet, lastRow As Long, i As Long, limitDays As Long
+    Dim data As Variant, result() As Variant, t As Double
+    t = Timer
+    Set ws = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    lastRow = LastDataRow(ws)
+
+    data = ws.Range(&quot;A2:L&quot; &amp; lastRow).Value          &#x27; read everything in ONE step
+    ReDim result(1 To UBound(data, 1), 1 To 2)
+
+    For i = 1 To UBound(data, 1)
+        If IsEmpty(data(i, 8)) Then                   &#x27; column 8 = Closed Date
+            result(i, 1) = &quot;&quot;
+            result(i, 2) = &quot;Open&quot;
+        Else
+            result(i, 1) = data(i, 8) - data(i, 7)    &#x27; Closed - Received
+            If data(i, 6) = &quot;Cashless&quot; Then limitDays = 10 Else limitDays = 21
+            If result(i, 1) &lt;= limitDays Then
+                result(i, 2) = &quot;Within SLA&quot;
+            Else
+                result(i, 2) = &quot;SLA Breach&quot;
+            End If
+        End If
+    Next i
+
+    ws.Range(&quot;M1:N1&quot;).Value = Array(&quot;TAT Days&quot;, &quot;SLA Status&quot;)
+    ws.Range(&quot;M2&quot;).Resize(UBound(result, 1), 2).Value = result   &#x27; write in ONE step
+    If Not gSilent Then MsgBox &quot;Done with an array in &quot; &amp; Format(Timer - t, &quot;0.00&quot;) &amp; &quot; seconds.&quot;, vbInformation, &quot;Lab 4b&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> Within SLA <b>1,012</b> · SLA Breach <b>265</b> · Open <b>65</b> (same as Excel task E06). The array version is many times faster.</div><h4>What to understand / interview angle</h4><p>Every read/write to a cell is a slow trip between VBA and Excel. Reading the whole range into an array (one trip), working in memory, and writing back once is the #1 speed technique — say this in the interview. Range.Value into a Variant always gives a 2-D array starting at 1.</p></div></details><details class="item" data-id="L05" data-mod="lab" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L05 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lab</span><span class="qt">Lab 5 · Split data into one sheet per insurer</span></summary>
+<div class="body"><p class="task">Create a separate sheet for each insurer — the most common VBA interview task.</p><h4>How to run</h4><p>Run SplitByInsurer_Sheets.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub SplitByInsurer_Sheets()
+    Dim src As Worksheet, ws As Worksheet, dict As Object, key As Variant
+    Dim r As Long, lastRow As Long, lastCol As Long, rng As Range
+    Set src = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    lastRow = LastDataRow(src)
+    lastCol = LastDataCol(src)
+    Set rng = src.Range(src.Cells(1, 1), src.Cells(lastRow, lastCol))
+
+    Set dict = CreateObject(&quot;Scripting.Dictionary&quot;)          &#x27; list of unique insurers
+    For r = 2 To lastRow
+        If Not dict.Exists(src.Cells(r, &quot;B&quot;).Value) Then dict.Add src.Cells(r, &quot;B&quot;).Value, 1
+    Next r
+
+    Application.ScreenUpdating = False
+    If src.AutoFilterMode Then src.AutoFilterMode = False
+    For Each key In dict.Keys
+        Set ws = FreshSheet(Left(CStr(key), 31))              &#x27; sheet names: max 31 characters
+        rng.AutoFilter Field:=2, Criteria1:=key
+        rng.SpecialCells(xlCellTypeVisible).Copy ws.Range(&quot;A1&quot;)
+        src.AutoFilterMode = False
+        ws.Cells.EntireColumn.AutoFit
+    Next key
+    src.Activate
+    Application.ScreenUpdating = True
+    MsgBox dict.Count &amp; &quot; insurer sheets created.&quot;, vbInformation, &quot;Lab 5&quot;
+End Sub
+
+Public Function FreshSheet(sheetName As String) As Worksheet
+    &#x27; Deletes the sheet if it exists and adds a new empty one at the end
+    Application.DisplayAlerts = False
+    If SheetExists(sheetName) Then ThisWorkbook.Worksheets(sheetName).Delete
+    Application.DisplayAlerts = True
+    Dim ws As Worksheet
+    Set ws = ThisWorkbook.Worksheets.Add(After:=ThisWorkbook.Worksheets(ThisWorkbook.Worksheets.Count))
+    ws.Name = sheetName
+    Set FreshSheet = ws
+End Function
+
+Public Function SheetExists(sheetName As String) As Boolean
+    Dim ws As Worksheet
+    On Error Resume Next
+    Set ws = ThisWorkbook.Worksheets(sheetName)
+    On Error GoTo 0
+    SheetExists = Not ws Is Nothing
+End Function</code></pre></div></details><div class="exp"><b>Expected result:</b> <b>6</b> sheets: SynfraCore Assurance 01 Ltd 447 rows, Assurance 02 384, Assurance 03 289, Assurance 04 103, General Ins 05 99, Health Ins 06 20 (+ header).</div><h4>What to understand / interview angle</h4><p>Steps: get the unique list (Dictionary) → for each: filter → copy visible cells → paste to new sheet. Sheet names max 31 characters and no \ / ? * [ ] :. Deleting an existing sheet needs DisplayAlerts = False, or Excel asks for confirmation.</p></div></details><details class="item" data-id="L06" data-mod="lab" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L06 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lab</span><span class="qt">Lab 6 · Split into separate files in a dated folder</span></summary>
+<div class="body"><p class="task">Save one .xlsx per insurer in a folder named with today's date — ready to email.</p><h4>How to run</h4><p>Save the workbook first, then run SplitByInsurer_Files.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub SplitByInsurer_Files()
+    Dim src As Worksheet, wb As Workbook, dict As Object, key As Variant
+    Dim r As Long, lastRow As Long, lastCol As Long, rng As Range, folder As String
+
+    If ThisWorkbook.Path = &quot;&quot; Then MsgBox &quot;Save this workbook first.&quot;, vbExclamation: Exit Sub
+    folder = ThisWorkbook.Path &amp; &quot;\Insurer_Files_&quot; &amp; Format(Date, &quot;dd-mm-yyyy&quot;) &amp; &quot;\&quot;
+    If Dir(folder, vbDirectory) = &quot;&quot; Then MkDir folder
+
+    Set src = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    lastRow = LastDataRow(src)
+    lastCol = LastDataCol(src)
+    Set rng = src.Range(src.Cells(1, 1), src.Cells(lastRow, lastCol))
+    Set dict = CreateObject(&quot;Scripting.Dictionary&quot;)
+    For r = 2 To lastRow
+        If Not dict.Exists(src.Cells(r, &quot;B&quot;).Value) Then dict.Add src.Cells(r, &quot;B&quot;).Value, 1
+    Next r
+
+    Application.ScreenUpdating = False
+    Application.DisplayAlerts = False                         &#x27; overwrite without asking
+    If src.AutoFilterMode Then src.AutoFilterMode = False
+    For Each key In dict.Keys
+        Set wb = Workbooks.Add(xlWBATWorksheet)               &#x27; new workbook with 1 sheet
+        rng.AutoFilter Field:=2, Criteria1:=key
+        rng.SpecialCells(xlCellTypeVisible).Copy wb.Worksheets(1).Range(&quot;A1&quot;)
+        src.AutoFilterMode = False
+        wb.Worksheets(1).Cells.EntireColumn.AutoFit
+        wb.SaveAs Filename:=folder &amp; key &amp; &quot;.xlsx&quot;, FileFormat:=xlOpenXMLWorkbook
+        wb.Close SaveChanges:=False
+    Next key
+    Application.DisplayAlerts = True
+    Application.ScreenUpdating = True
+    MsgBox dict.Count &amp; &quot; files saved in:&quot; &amp; vbCrLf &amp; folder, vbInformation, &quot;Lab 6&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> Folder <code>Insurer_Files_dd-mm-yyyy</code> with <b>6</b> files.</div><h4>What to understand / interview angle</h4><p>MkDir creates the folder; Dir(folder, vbDirectory) checks whether it exists. SaveAs with FileFormat:=xlOpenXMLWorkbook (51) = .xlsx. Always close files you open (wb.Close) or Excel fills up with windows.</p></div></details><details class="item" data-id="L07" data-mod="lab" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L07 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lab</span><span class="qt">Lab 7 · Combine all monthly files from a folder</span></summary>
+<div class="body"><p class="task">Open every claims_*.xlsx in Monthly_Files, stack the data in one sheet, and note the source file.</p><h4>How to run</h4><p>Keep Monthly_Files next to the workbook, then run CombineMonthlyFiles.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub CombineMonthlyFiles()
+    Dim folder As String, f As String, wb As Workbook, dest As Worksheet
+    Dim lastRow As Long, nextRow As Long, n As Long
+
+    folder = ThisWorkbook.Path &amp; &quot;\Monthly_Files\&quot;
+    If Dir(folder, vbDirectory) = &quot;&quot; Then
+        MsgBox &quot;Folder not found: &quot; &amp; folder, vbExclamation, &quot;Lab 7&quot;
+        Exit Sub
+    End If
+
+    Application.ScreenUpdating = False
+    Set dest = FreshSheet(&quot;Combined&quot;)
+    f = Dir(folder &amp; &quot;claims_*.xlsx&quot;)                         &#x27; first matching file
+    Do While f &lt;&gt; &quot;&quot;
+        Set wb = Workbooks.Open(Filename:=folder &amp; f, ReadOnly:=True)
+        With wb.Worksheets(1)
+            lastRow = .Cells(.Rows.Count, &quot;A&quot;).End(xlUp).Row
+            If n = 0 Then                                     &#x27; header only once
+                .Range(&quot;A1:H1&quot;).Copy dest.Range(&quot;A1&quot;)
+                dest.Range(&quot;I1&quot;).Value = &quot;Source File&quot;
+            End If
+            nextRow = dest.Cells(dest.Rows.Count, &quot;A&quot;).End(xlUp).Row + 1
+            .Range(&quot;A2:H&quot; &amp; lastRow).Copy dest.Range(&quot;A&quot; &amp; nextRow)
+            dest.Range(&quot;I&quot; &amp; nextRow &amp; &quot;:I&quot; &amp; nextRow + lastRow - 2).Value = f
+        End With
+        wb.Close SaveChanges:=False
+        n = n + 1
+        f = Dir()                                             &#x27; next file
+    Loop
+    dest.Cells.EntireColumn.AutoFit
+    Application.ScreenUpdating = True
+    MsgBox n &amp; &quot; files combined, &quot; &amp; dest.Cells(dest.Rows.Count, &quot;A&quot;).End(xlUp).Row - 1 &amp; &quot; rows.&quot;, vbInformation, &quot;Lab 7&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> <b>3</b> files combined, <b>542</b> rows (Aug 178 + Sep 173 + Oct 191).</div><h4>What to understand / interview angle</h4><p>Dir() returns the next file each time it is called with no arguments. Copy the header only once. Open read-only and close without saving. The same job in Power Query is "Get Data → From Folder" — the interviewer may ask which you would choose: Power Query for refreshable reports, VBA when you also need to act on files (rename, move, email).</p></div></details><details class="item" data-id="L08" data-mod="lab" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L08 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Lab</span><span class="qt">Lab 8 · Create the PSU pivot with VBA</span></summary>
+<div class="body"><p class="task">Build the pivot from Excel task E07 automatically, filtered to PSU.</p><h4>How to run</h4><p>Run CreatePSUPivot.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub CreatePSUPivot()
+    Dim src As Worksheet, ws As Worksheet, pc As PivotCache, pt As PivotTable, lastRow As Long
+    Set src = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    lastRow = LastDataRow(src)
+    Set ws = FreshSheet(&quot;PSU_Pivot&quot;)
+
+    Set pc = ThisWorkbook.PivotCaches.Create(SourceType:=xlDatabase, _
+             SourceData:=&quot;&#x27;&quot; &amp; src.Name &amp; &quot;&#x27;!&quot; &amp; src.Range(&quot;A1:L&quot; &amp; lastRow).Address(ReferenceStyle:=xlR1C1))
+    Set pt = pc.CreatePivotTable(TableDestination:=ws.Range(&quot;A3&quot;), TableName:=&quot;ptPSU&quot;)
+
+    With pt
+        .PivotFields(&quot;Insurer Type&quot;).Orientation = xlPageField
+        .PivotFields(&quot;Insurer Type&quot;).CurrentPage = &quot;PSU&quot;
+        .PivotFields(&quot;Insurer&quot;).Orientation = xlRowField
+        .PivotFields(&quot;Status&quot;).Orientation = xlColumnField
+        .AddDataField .PivotFields(&quot;Claim No&quot;), &quot;Claims&quot;, xlCount
+        .RowAxisLayout xlTabularRow
+    End With
+    ws.Range(&quot;A1&quot;).Value = &quot;PSU claims by status - FY 2026-27 (Apr-Nov)&quot;
+    ws.Range(&quot;A1&quot;).Font.Bold = True
+    If Not gSilent Then MsgBox &quot;Pivot created on sheet PSU_Pivot.&quot;, vbInformation, &quot;Lab 8&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> Assurance 01 373/52/12/10, Assurance 02 332/34/11/7, Assurance 03 247/23/13/6, Assurance 04 89/12/1/1 (Settled/Rejected/Pending/Query Raised).</div><h4>What to understand / interview angle</h4><p>PivotCache (the data) → PivotTable (the layout) → PivotFields with Orientation (Row/Column/Page/Data). To refresh an existing pivot: <code>ws.PivotTables("ptPSU").PivotCache.Refresh</code> or ThisWorkbook.RefreshAll.</p></div></details><details class="item" data-id="L09" data-mod="lab" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L09 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Lab</span><span class="qt">Lab 9 · Email each insurer its file via Outlook</span></summary>
+<div class="body"><p class="task">Create one Outlook mail per file from Lab 6, with To/CC from the Email_List sheet, an Indian-style message and the attachment.</p><h4>How to run</h4><p>Needs the Outlook desktop app signed in. Run Lab 6 first, then EmailInsurerFiles. Mails open with .Display — check, then change to .Send.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub EmailInsurerFiles()
+    Dim olApp As Object, olMail As Object, folder As String, f As String
+    Dim insurer As String, toList As Variant, ccList As Variant, n As Long
+    Dim mapWs As Worksheet
+
+    folder = ThisWorkbook.Path &amp; &quot;\Insurer_Files_&quot; &amp; Format(Date, &quot;dd-mm-yyyy&quot;) &amp; &quot;\&quot;
+    If Dir(folder, vbDirectory) = &quot;&quot; Then MsgBox &quot;Run Lab 6 first.&quot;, vbExclamation: Exit Sub
+    Set mapWs = ThisWorkbook.Worksheets(&quot;Email_List&quot;)
+
+    On Error GoTo NoOutlook
+    Set olApp = CreateObject(&quot;Outlook.Application&quot;)
+    On Error GoTo 0
+
+    f = Dir(folder &amp; &quot;*.xlsx&quot;)
+    Do While f &lt;&gt; &quot;&quot;
+        insurer = Left(f, Len(f) - 5)                         &#x27; remove &quot;.xlsx&quot;
+        toList = Application.VLookup(insurer, mapWs.Range(&quot;A:C&quot;), 2, False)
+        ccList = Application.VLookup(insurer, mapWs.Range(&quot;A:C&quot;), 3, False)
+        If Not IsError(toList) Then
+            Set olMail = olApp.CreateItem(0)                  &#x27; 0 = mail item
+            With olMail
+                .To = toList
+                .CC = ccList
+                .Subject = &quot;Claims MIS - &quot; &amp; insurer &amp; &quot; - &quot; &amp; Format(Date, &quot;dd-mmm-yyyy&quot;)
+                .HTMLBody = &quot;Dear Sir/Madam,&lt;br&gt;&lt;br&gt;&quot; &amp; _
+                            &quot;Please find attached the claims MIS for &quot; &amp; insurer &amp; _
+                            &quot; as on &quot; &amp; Format(Date, &quot;dd-mm-yyyy&quot;) &amp; &quot;.&lt;br&gt;&lt;br&gt;&quot; &amp; _
+                            &quot;Thanks &amp;amp; Regards,&lt;br&gt;MIS Team&quot;
+                .Attachments.Add folder &amp; f
+                .Display                                      &#x27; change to .Send after testing
+            End With
+            n = n + 1
+        End If
+        f = Dir()
+    Loop
+    MsgBox n &amp; &quot; emails prepared.&quot;, vbInformation, &quot;Lab 9&quot;
+    Exit Sub
+NoOutlook:
+    MsgBox &quot;Outlook desktop app is not available on this PC.&quot;, vbCritical, &quot;Lab 9&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> <b>6</b> draft emails open. Addresses are dummy (example.com) — put real ones in Email_List only at work.</div><h4>What to understand / interview angle</h4><p>Late binding (CreateObject) needs no reference and works on any Office version. Early binding (Tools → References → Microsoft Outlook Object Library) gives IntelliSense but breaks on a PC with a different version. Always test with .Display before .Send. New Outlook for Windows (the web-based app) does not support VBA automation — it needs classic Outlook.</p></div></details><details class="item" data-id="L10" data-mod="lab" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L10 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lab</span><span class="qt">Lab 10 · Save the PSU summary as a dated PDF</span></summary>
+<div class="body"><p class="task">One page, landscape, footer with print date — ready for the PSU officer.</p><h4>How to run</h4><p>Run Lab 8 first, then ExportPSUtoPDF.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub ExportPSUtoPDF()
+    Dim ws As Worksheet, pdfPath As String
+    If Not SheetExists(&quot;PSU_Pivot&quot;) Then MsgBox &quot;Run Lab 8 first.&quot;, vbExclamation: Exit Sub
+    If ThisWorkbook.Path = &quot;&quot; Then MsgBox &quot;Save this workbook first.&quot;, vbExclamation: Exit Sub
+    Set ws = ThisWorkbook.Worksheets(&quot;PSU_Pivot&quot;)
+    With ws.PageSetup
+        .Orientation = xlLandscape
+        .Zoom = False
+        .FitToPagesWide = 1
+        .FitToPagesTall = False
+        .CenterFooter = &quot;Printed on &amp;D &amp;T&quot;
+    End With
+    pdfPath = ThisWorkbook.Path &amp; &quot;\PSU_Summary_&quot; &amp; Format(Date, &quot;dd-mm-yyyy&quot;) &amp; &quot;.pdf&quot;
+    ws.ExportAsFixedFormat Type:=xlTypePDF, Filename:=pdfPath, Quality:=xlQualityStandard, _
+                           OpenAfterPublish:=Not gSilent
+    If Not gSilent Then MsgBox &quot;PDF saved: &quot; &amp; pdfPath, vbInformation, &quot;Lab 10&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> PSU_Summary_dd-mm-yyyy.pdf saved next to the workbook and opened.</div><h4>What to understand / interview angle</h4><p>ExportAsFixedFormat works for a sheet, a range or the whole workbook. FitToPagesWide = 1 with Zoom = False fits the width on one page.</p></div></details><details class="item" data-id="L11" data-mod="lab" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L11 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Lab</span><span class="qt">Lab 11 · One-click Daily MIS with a button</span></summary>
+<div class="body"><p class="task">One macro that runs Labs 1, 4, 8 and 10 in order, writes the run time and user on the Control sheet, and reports which step failed if something goes wrong.</p><h4>How to run</h4><p>Control sheet → Developer → Insert → Button (Form Control) → draw it → assign RunDailyMIS → rename the button "Run Daily MIS". Click it.</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub RunDailyMIS()
+    Dim t As Double, stepName As String
+    t = Timer
+    On Error GoTo Failed
+    gSilent = True
+    Application.ScreenUpdating = False
+    Application.Calculation = xlCalculationManual
+
+    stepName = &quot;Format report&quot;:   FormatDailyReport
+    stepName = &quot;SLA flags&quot;:       AddSLAFlag_Array
+    stepName = &quot;PSU pivot&quot;:       CreatePSUPivot
+    stepName = &quot;PDF export&quot;:      ExportPSUtoPDF
+
+    With ThisWorkbook.Worksheets(&quot;Control&quot;)
+        .Range(&quot;B3&quot;).Value = Format(Now, &quot;dd-mm-yyyy hh:mm AM/PM&quot;)
+        .Range(&quot;B4&quot;).Value = Environ(&quot;Username&quot;)
+        .Activate
+    End With
+
+CleanUp:
+    gSilent = False
+    Application.Calculation = xlCalculationAutomatic
+    Application.ScreenUpdating = True
+    If stepName &lt;&gt; &quot;&quot; Then MsgBox &quot;Daily MIS completed in &quot; &amp; Format(Timer - t, &quot;0.0&quot;) &amp; &quot; seconds.&quot;, vbInformation, &quot;Lab 11&quot;
+    Exit Sub
+Failed:
+    MsgBox &quot;Daily MIS stopped at step: &quot; &amp; stepName &amp; vbCrLf &amp; _
+           &quot;Error &quot; &amp; Err.Number &amp; &quot;: &quot; &amp; Err.Description, vbCritical, &quot;Lab 11&quot;
+    stepName = &quot;&quot;
+    Resume CleanUp
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> "Daily MIS completed in x seconds"; Control!B3 = date and time, B4 = Windows user name.</div><h4>What to understand / interview angle</h4><p>This is how you describe automation in interviews: "one click replaced 2 hours of daily work". Professional touches: the step name in the error message, speed settings switched off at the start and ALWAYS restored (Resume CleanUp), no pop-ups from inner macros (gSilent), and an audit trail of who ran it and when.</p></div></details><details class="item" data-id="L12" data-mod="lab" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L12 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Lab</span><span class="qt">Lab 12 · Data-entry form (UserForm)</span></summary>
+<div class="body"><p class="task">A small form to add claims into Entry_Log, with drop-downs, checks for blanks, number and duplicate claim no, and the date in dd-mm-yyyy.</p><h4>Steps</h4><ol><li>Import <code>All_VBA_Macros.bas</code> first — the form uses ParseDumpDate from Lab 3.</li><li>Alt+F11 → Insert → <b>UserForm</b>. In Properties (F4) set (Name) = <b>frmClaimEntry</b>, Caption = Claim Entry.</li><li>From the Toolbox add: 5 Labels; TextBox <b>txtClaimNo</b>; ComboBox <b>cboInsurer</b>; ComboBox <b>cboType</b>; TextBox <b>txtDate</b>; TextBox <b>txtAmount</b>; CommandButtons <b>cmdSave</b> (Caption Save) and <b>cmdClose</b> (Caption Close).</li><li>Double-click the form → delete what's there → paste the code below.</li><li>Run the macro ShowEntryForm (already in the module) or add a button for it.</li></ol><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Private Sub UserForm_Initialize()
+    cboInsurer.List = Array(&quot;SynfraCore Assurance 01 Ltd&quot;, &quot;SynfraCore Assurance 02 Ltd&quot;, _
+                            &quot;SynfraCore Assurance 03 Ltd&quot;, &quot;SynfraCore Assurance 04 Ltd&quot;, _
+                            &quot;SynfraCore General Ins 05 Ltd&quot;, &quot;SynfraCore Health Ins 06 Ltd&quot;)
+    cboType.List = Array(&quot;Cashless&quot;, &quot;Reimbursement&quot;)
+    cboInsurer.Style = fmStyleDropDownList      &#x27; user can only pick from the list
+    cboType.Style = fmStyleDropDownList
+    txtDate.Value = Format(Date, &quot;dd-mm-yyyy&quot;)
+End Sub
+
+Private Sub cmdSave_Click()
+    Dim ws As Worksheet, r As Long, d As Variant
+    Set ws = ThisWorkbook.Worksheets(&quot;Entry_Log&quot;)
+
+    If Trim(txtClaimNo.Value) = &quot;&quot; Then MsgBox &quot;Enter Claim No&quot;: txtClaimNo.SetFocus: Exit Sub
+    If cboInsurer.ListIndex = -1 Then MsgBox &quot;Select the insurer&quot;: Exit Sub
+    If cboType.ListIndex = -1 Then MsgBox &quot;Select the claim type&quot;: Exit Sub
+    If Not IsNumeric(txtAmount.Value) Then MsgBox &quot;Amount must be a number&quot;: txtAmount.SetFocus: Exit Sub
+    d = ParseDumpDate(txtDate.Value)                     &#x27; dd-mm-yyyy text -&gt; real date (Lab 3)
+    If IsError(d) Then MsgBox &quot;Date must be dd-mm-yyyy&quot;: txtDate.SetFocus: Exit Sub
+    If Application.WorksheetFunction.CountIf(ws.Range(&quot;A:A&quot;), Trim(txtClaimNo.Value)) &gt; 0 Then
+        MsgBox &quot;Claim &quot; &amp; txtClaimNo.Value &amp; &quot; already exists.&quot;, vbExclamation: Exit Sub
+    End If
+
+    r = ws.Cells(ws.Rows.Count, &quot;A&quot;).End(xlUp).Row + 1
+    ws.Cells(r, &quot;B&quot;).Value = cboInsurer.Value
+    ws.Cells(r, &quot;C&quot;).Value = cboType.Value
+    ws.Cells(r, &quot;D&quot;).Value = d
+    ws.Cells(r, &quot;D&quot;).NumberFormat = &quot;dd-mm-yyyy&quot;
+    ws.Cells(r, &quot;E&quot;).Value = CDbl(txtAmount.Value)
+    ws.Cells(r, &quot;A&quot;).Value = Trim(txtClaimNo.Value)   &#x27; last, so the Lab 14 event stamps the row
+
+    MsgBox &quot;Saved in row &quot; &amp; r, vbInformation
+    txtClaimNo.Value = &quot;&quot;: txtAmount.Value = &quot;&quot;: txtClaimNo.SetFocus
+End Sub
+
+Private Sub cmdClose_Click()
+    Unload Me
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> Each Save adds a row to Entry_Log. A duplicate claim no, an empty field, a wrong date or text in the amount is refused with a message.</div><h4>What to understand / interview angle</h4><p>UserForm questions: Initialize event (fill lists before the form shows), Show vs Show vbModeless, Unload Me vs Hide (Unload clears values, Hide keeps them), validation before writing, ListIndex = -1 means nothing selected. Put shared logic (ParseDumpDate) in a module so the form and other macros reuse it.</p></div></details><details class="item" data-id="L13" data-mod="lab" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L13 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Lab</span><span class="qt">Lab 13 · Processor summary using Dictionary (no formulas)</span></summary>
+<div class="body"><p class="task">Claims, settled amount and SLA breaches per processor in one pass over the data — the VBA version of a pivot / SUMIFS.</p><h4>How to run</h4><p>Run ProcessorSummary (it runs Lab 4b first if needed).</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Sub ProcessorSummary()
+    Dim ws As Worksheet, out As Worksheet, data As Variant, i As Long, k As Variant, r As Long
+    Dim dCount As Object, dAmt As Object, dBreach As Object, lastRow As Long
+    Set ws = ThisWorkbook.Worksheets(&quot;Claims_Data&quot;)
+    If ws.Range(&quot;N1&quot;).Value &lt;&gt; &quot;SLA Status&quot; Then AddSLAFlag_Array_Silent
+    lastRow = LastDataRow(ws)
+    data = ws.Range(&quot;A2:N&quot; &amp; lastRow).Value
+
+    Set dCount = CreateObject(&quot;Scripting.Dictionary&quot;)
+    Set dAmt = CreateObject(&quot;Scripting.Dictionary&quot;)
+    Set dBreach = CreateObject(&quot;Scripting.Dictionary&quot;)
+    For i = 1 To UBound(data, 1)
+        k = data(i, 12)                                       &#x27; Processor
+        dCount(k) = dCount(k) + 1                             &#x27; new key starts as Empty = 0
+        dAmt(k) = dAmt(k) + data(i, 11)                       &#x27; Settled Amt
+        If data(i, 14) = &quot;SLA Breach&quot; Then dBreach(k) = dBreach(k) + 1 Else dBreach(k) = dBreach(k) + 0
+    Next i
+
+    Set out = FreshSheet(&quot;Processor_Summary&quot;)
+    out.Range(&quot;A1:E1&quot;).Value = Array(&quot;Processor&quot;, &quot;Claims&quot;, &quot;Settled Amt&quot;, &quot;SLA Breaches&quot;, &quot;Breach %&quot;)
+    r = 2
+    For Each k In dCount.Keys
+        out.Cells(r, 1).Value = k
+        out.Cells(r, 2).Value = dCount(k)
+        out.Cells(r, 3).Value = dAmt(k)
+        out.Cells(r, 4).Value = dBreach(k)
+        out.Cells(r, 5).Formula = &quot;=IFERROR(D&quot; &amp; r &amp; &quot;/B&quot; &amp; r &amp; &quot;,0)&quot;
+        r = r + 1
+    Next k
+    out.Range(&quot;A1:E&quot; &amp; r - 1).Sort Key1:=out.Range(&quot;B1&quot;), Order1:=xlDescending, Header:=xlYes
+    out.Range(&quot;C2:C&quot; &amp; r - 1).NumberFormat = &quot;[&gt;=10000000]##\,##\,##\,##0;[&gt;=100000]##\,##\,##0;##,##0&quot;
+    out.Range(&quot;E2:E&quot; &amp; r - 1).NumberFormat = &quot;0.0%&quot;
+    out.Rows(1).Font.Bold = True
+    out.Cells.EntireColumn.AutoFit
+    MsgBox dCount.Count &amp; &quot; processors summarised.&quot;, vbInformation, &quot;Lab 13&quot;
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> Top 3 by claims: Kiran T. <b>160</b> (31 breaches), Lakshmi G. <b>156</b> (23), Divya B. <b>156</b> (21).</div><h4>What to understand / interview angle</h4><p>Scripting.Dictionary = key → value store, like a lookup table in memory. dict(key) = dict(key) + 1 counts without checking first (a missing key starts as Empty = 0). For lakhs of rows this is far faster than COUNTIF in a loop.</p></div></details><details class="item" data-id="L14" data-mod="lab" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L14 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Lab</span><span class="qt">Lab 14 · Automatic macros: events (timestamp + workbook open)</span></summary>
+<div class="body"><p class="task">When a Claim No is typed in Entry_Log column A, automatically stamp Entered On (G) and Entered By (H). When the workbook opens, go to the Control sheet.</p><h4>Steps</h4><ol><li>Alt+F11 → in Project Explorer double-click the sheet <b>Entry_Log</b> → paste the first block (this is a SHEET module, not a normal module).</li><li>Double-click <b>ThisWorkbook</b> → paste the second block.</li><li>Type a claim no in Entry_Log A2 → G2 and H2 fill automatically. Save, close and reopen → you land on Control.</li></ol><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">&#x27; ---- In the Entry_Log SHEET module ----
+Private Sub Worksheet_Change(ByVal Target As Range)
+    Dim c As Range
+    If Intersect(Target, Me.Range(&quot;A:A&quot;)) Is Nothing Then Exit Sub   &#x27; only column A matters
+    On Error GoTo Done
+    Application.EnableEvents = False          &#x27; stop our own changes re-triggering this event
+    For Each c In Intersect(Target, Me.Range(&quot;A:A&quot;)).Cells
+        If c.Row &gt; 1 And c.Value &lt;&gt; &quot;&quot; Then
+            Me.Cells(c.Row, &quot;G&quot;).Value = Now
+            Me.Cells(c.Row, &quot;G&quot;).NumberFormat = &quot;dd-mm-yyyy hh:mm&quot;
+            Me.Cells(c.Row, &quot;H&quot;).Value = Environ(&quot;Username&quot;)
+        End If
+    Next c
+Done:
+    Application.EnableEvents = True           &#x27; ALWAYS switch events back on
+End Sub
+
+&#x27; ---- In the ThisWorkbook module ----
+Private Sub Workbook_Open()
+    ThisWorkbook.Worksheets(&quot;Control&quot;).Activate
+    ThisWorkbook.Worksheets(&quot;Control&quot;).Range(&quot;A1&quot;).Select
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> G and H fill by themselves; the workbook always opens on Control.</div><h4>What to understand / interview angle</h4><p>Events run automatically: Worksheet_Change, Worksheet_SelectionChange, Workbook_Open, Workbook_BeforeSave, Workbook_BeforeClose. Without EnableEvents = False, writing to G inside Worksheet_Change triggers the event again (endless loop). If the code stops before EnableEvents = True, ALL events stay off until Excel restarts — that's why the error handler jumps to Done. Me = the sheet that owns the code.</p></div></details><details class="item" data-id="L15" data-mod="lab" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L15 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Lab</span><span class="qt">Lab 15 · Speed settings every long macro should use</span></summary>
+<div class="body"><p class="task">Know the four switches that make macros fast, and why they must be restored.</p><h4>How to run</h4><p>Call SpeedOn at the start and SpeedOff at the end (also in the error handler).</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Public Sub SpeedOn()
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.Calculation = xlCalculationManual
+End Sub
+
+Public Sub SpeedOff()
+    Application.Calculation = xlCalculationAutomatic
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+End Sub</code></pre></div></details><div class="exp"><b>Expected result:</b> —</div><h4>What to understand / interview angle</h4><p>Top speed rules: (1) avoid Select/Activate, (2) read/write arrays instead of cells, (3) ScreenUpdating False, (4) Calculation Manual, (5) EnableEvents False when your code changes cells that have event macros, (6) use Find / AutoFilter / Dictionary instead of looping with COUNTIF/VLOOKUP. If an error stops the macro before SpeedOff, Excel stays in manual calculation — a classic real-life problem.</p></div></details><details class="item" data-id="L16" data-mod="lab" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark L16 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Lab</span><span class="qt">Lab 16 · Your own Excel functions (UDF): FY, quarter, Rupees in words</span></summary>
+<div class="body"><p class="task">Create functions you can type in cells: =FinYear(G2), =FYQuarter(G2), =RupeesInWords(K2).</p><h4>How to run</h4><p>Put the code in a normal Module (not a sheet module). In any cell type =FinYear(G2).</p><details class="sol"><summary>Show the code</summary><div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-vbnet">Public Function FinYear(d As Date) As String
+    Dim y As Integer
+    If Month(d) &gt;= 4 Then y = Year(d) Else y = Year(d) - 1
+    FinYear = &quot;FY&quot; &amp; y &amp; &quot;-&quot; &amp; Right(CStr(y + 1), 2)
+End Function
+
+Public Function FYQuarter(d As Date) As String
+    FYQuarter = &quot;Q&quot; &amp; (((Month(d) + 8) Mod 12) \ 3 + 1)
+End Function
+
+Public Function RupeesInWords(ByVal amount As Double) As String
+    &#x27; 123456.75 -&gt; Rupees One Lakh Twenty Three Thousand Four Hundred Fifty Six and Seventy Five Paise Only
+    Dim rupees As Double, paise As Long, txt As String
+    If amount &lt; 0 Then RupeesInWords = &quot;Minus &quot; &amp; RupeesInWords(-amount): Exit Function
+    rupees = Int(amount)
+    paise = Round((amount - rupees) * 100, 0)
+    If paise = 100 Then rupees = rupees + 1: paise = 0
+    If rupees = 0 Then txt = &quot;Zero&quot; Else txt = IndianWords(rupees)
+    txt = &quot;Rupees &quot; &amp; txt
+    If paise &gt; 0 Then txt = txt &amp; &quot; and &quot; &amp; TwoDigitWords(paise) &amp; &quot; Paise&quot;
+    RupeesInWords = txt &amp; &quot; Only&quot;
+End Function
+
+Private Function IndianWords(ByVal n As Double) As String
+    Dim crore As Double, lakh As Long, thousand As Long, hundred As Long, rest As Long, s As String
+    crore = Int(n / 10000000): n = n - crore * 10000000
+    lakh = Int(n / 100000): n = n - lakh * 100000
+    thousand = Int(n / 1000): n = n - thousand * 1000
+    hundred = Int(n / 100): rest = n - hundred * 100
+    If crore &gt; 0 Then s = s &amp; IndianWords(crore) &amp; &quot; Crore &quot;
+    If lakh &gt; 0 Then s = s &amp; TwoDigitWords(lakh) &amp; &quot; Lakh &quot;
+    If thousand &gt; 0 Then s = s &amp; TwoDigitWords(thousand) &amp; &quot; Thousand &quot;
+    If hundred &gt; 0 Then s = s &amp; TwoDigitWords(hundred) &amp; &quot; Hundred &quot;
+    If rest &gt; 0 Then s = s &amp; TwoDigitWords(rest)
+    IndianWords = Trim(s)
+End Function
+
+Private Function TwoDigitWords(ByVal n As Long) As String
+    Dim ones As Variant, tens As Variant
+    ones = Array(&quot;&quot;, &quot;One&quot;, &quot;Two&quot;, &quot;Three&quot;, &quot;Four&quot;, &quot;Five&quot;, &quot;Six&quot;, &quot;Seven&quot;, &quot;Eight&quot;, &quot;Nine&quot;, &quot;Ten&quot;, _
+                 &quot;Eleven&quot;, &quot;Twelve&quot;, &quot;Thirteen&quot;, &quot;Fourteen&quot;, &quot;Fifteen&quot;, &quot;Sixteen&quot;, &quot;Seventeen&quot;, &quot;Eighteen&quot;, &quot;Nineteen&quot;)
+    tens = Array(&quot;&quot;, &quot;&quot;, &quot;Twenty&quot;, &quot;Thirty&quot;, &quot;Forty&quot;, &quot;Fifty&quot;, &quot;Sixty&quot;, &quot;Seventy&quot;, &quot;Eighty&quot;, &quot;Ninety&quot;)
+    If n &lt; 20 Then
+        TwoDigitWords = ones(n)
+    Else
+        TwoDigitWords = Trim(tens(n \ 10) &amp; &quot; &quot; &amp; ones(n Mod 10))
+    End If
+End Function</code></pre></div></details><div class="exp"><b>Expected result:</b> =FinYear(DATE(2027,2,15)) → FY2026-27 · =FYQuarter(DATE(2026,12,1)) → Q3 · =RupeesInWords(123456.75) → Rupees One Lakh Twenty Three Thousand Four Hundred Fifty Six and Seventy Five Paise Only · =RupeesInWords(10000000) → Rupees One Crore Only</div><h4>What to understand / interview angle</h4><p>A UDF is a Function (returns a value); a Sub can't be used in a cell. A UDF called from a cell can't change other cells or formats. Rupees-in-words is used in Indian invoices, payment vouchers and cheque printing — a very common practical test.</p></div></details></div>
+</div></section>
+
+<section class="band" id="interview"><div class="wrap">
+  <div class="mod-head"><h2>Step 4 · Interview</h2><span class="small">Technical questions · scenarios · HR round</span></div>
+  <div class="note"><b>How Indian MIS/VBA interviews usually run:</b> (1) Excel test on a laptop — SUMIFS, lookups, pivot, sometimes in 20–30 minutes; (2) VBA questions — last row, loops, errors, speed, events; (3) a live task such as "split this data by city" or "combine these files"; (4) "Explain an automation you built" with impact in hours saved; (5) HR — CTC, notice period, why change. Practise Lab 5 and Lab 7 until you can write them without looking.</div>
+  <h3 class="sub">Technical questions</h3>
+  <div class="list"><details class="item" data-id="Q01" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q01 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">What is the difference between a macro and VBA?</span></summary>
+<div class="body"><div class="ans">A macro is a set of recorded or written instructions that automates a task. VBA (Visual Basic for Applications) is the programming language the macro is written in. The recorder writes VBA for you; writing VBA yourself adds loops, conditions, variables, user input and error handling, which the recorder can't do.</div></div></details><details class="item" data-id="Q02" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q02 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">Difference between a Sub and a Function?</span></summary>
+<div class="body"><div class="ans">A Sub performs actions (format, copy, save) and doesn't return a value; you run it with Alt+F8 or a button. A Function returns a value and can be used in a cell like =FinYear(G2) or called from other code. A Function used in a cell cannot change other cells or formatting.</div></div></details><details class="item" data-id="Q03" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q03 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">Where is VBA code stored? Module vs sheet module vs ThisWorkbook?</span></summary>
+<div class="body"><div class="ans">Normal Module: general macros and UDFs. Sheet module: event code for that sheet (Worksheet_Change). ThisWorkbook module: workbook events (Workbook_Open, BeforeSave). UserForm module: form controls' events. Class module: your own objects (advanced).</div></div></details><details class="item" data-id="Q04" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q04 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">Why do we use Option Explicit?</span></summary>
+<div class="body"><div class="ans">It forces every variable to be declared with Dim. A typing mistake like <code>lastRw</code> instead of <code>lastRow</code> becomes a compile error instead of a silent new empty variable that gives wrong results.</div></div></details><details class="item" data-id="Q05" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q05 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">How do you find the last row with data?</span></summary>
+<div class="body"><div class="ans"><code>ws.Cells(ws.Rows.Count, "A").End(xlUp).Row</code> — start from the last row of the sheet and go up to the first filled cell. Better than End(xlDown) (stops at blank cells) and UsedRange (counts formatted but empty rows).</div></div></details><details class="item" data-id="Q06" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q06 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">What is the difference between ThisWorkbook and ActiveWorkbook? ActiveSheet vs a named sheet?</span></summary>
+<div class="body"><div class="ans">ThisWorkbook = the file containing the code. ActiveWorkbook = whatever file is in front now. In macros that open other files, ActiveWorkbook changes. Always refer to sheets by name through a variable (<code>Set ws = ThisWorkbook.Worksheets("Claims_Data")</code>) instead of relying on ActiveSheet.</div></div></details><details class="item" data-id="Q07" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q07 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">Why avoid Select and Activate?</span></summary>
+<div class="body"><div class="ans">They are slow (the screen must move), fragile (if the user clicks somewhere during the run the code acts on the wrong place), and unnecessary — you can act on a range directly: <code>ws.Range("A1").Font.Bold = True</code> instead of Range("A1").Select : Selection.Font.Bold = True.</div></div></details><details class="item" data-id="Q08" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q08 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">What file format keeps macros? What happens if you save as .xlsx?</span></summary>
+<div class="body"><div class="ans">.xlsm (also .xlsb, .xlam). Saving as .xlsx deletes all VBA code — Excel warns you. Asked to check that you know this practical trap.</div></div></details><details class="item" data-id="Q09" data-mod="iv" data-level="Basic">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q09 as done"></span><span class="chip c-basic">Basic</span><span class="kind">Q&amp;A</span><span class="qt">How do you run a macro? Name the ways.</span></summary>
+<div class="body"><div class="ans">Alt+F8 → Run; a keyboard shortcut set in Macro Options; a button or shape (right-click → Assign Macro); Quick Access Toolbar or a custom ribbon button; automatically through events (Workbook_Open, Worksheet_Change); from another macro (Call); and by schedule with Application.OnTime.</div></div></details><details class="item" data-id="Q10" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q10 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">For loop vs For Each vs Do While — when do you use each?</span></summary>
+<div class="body"><div class="ans">For i = 1 To n: when you know the count or need the row number (and Step -1 for deleting). For Each: going through every item of a collection — sheets, cells in a range, files. Do While/Until: when you don't know how many times (reading files with Dir until it returns "").</div></div></details><details class="item" data-id="Q11" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q11 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">Why loop backwards when deleting rows?</span></summary>
+<div class="body"><div class="ans">When row 5 is deleted, row 6 shifts up into row 5. A forward loop moves on to row 6 and skips the row that moved. Looping from the bottom up (Step -1) avoids this. Faster alternative: filter the rows and delete visible cells in one go, or build a Union of rows and delete once.</div></div></details><details class="item" data-id="Q12" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q12 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">How do you make a slow macro faster?</span></summary>
+<div class="body"><div class="ans">Turn off ScreenUpdating, set Calculation to manual, disable events while changing cells; avoid Select; read ranges into arrays and write back once (Lab 4: loop vs array); use AutoFilter, Find, Dictionary or SQL/Power Query instead of cell-by-cell COUNTIF/VLOOKUP loops; don't copy-paste cell by cell (use Range.Value = Range.Value); always restore the settings in an error handler.</div></div></details><details class="item" data-id="Q13" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q13 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">Explain error handling in VBA.</span></summary>
+<div class="body"><div class="ans"><code>On Error GoTo Label</code> jumps to a handler where you show Err.Number / Err.Description, log it and clean up (restore settings, close files); <code>Exit Sub</code> before the label prevents running the handler normally. <code>On Error Resume Next</code> ignores errors — use it only around one line where failure is expected (checking if a sheet exists), then <code>On Error GoTo 0</code>. <code>Resume CleanUp</code> continues at a cleanup label.</div></div></details><details class="item" data-id="Q14" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q14 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">What is the difference between ByVal and ByRef?</span></summary>
+<div class="body"><div class="ans">ByRef (the default) passes the variable itself — if the procedure changes it, the caller's variable changes. ByVal passes a copy — changes stay inside. Use ByVal when the procedure should not change the caller's value.</div></div></details><details class="item" data-id="Q15" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q15 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">What is a Dictionary and why use it?</span></summary>
+<div class="body"><div class="ans">Scripting.Dictionary stores unique keys with values in memory: unique lists (Lab 5), counting and summing by key (Lab 13), fast lookups instead of VLOOKUP in a loop. Methods: Add, Exists, Keys, Items, Count, Remove. Created with CreateObject("Scripting.Dictionary") — no reference needed. (It's a Windows component, so it doesn't work on Mac Excel.)</div></div></details><details class="item" data-id="Q16" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q16 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">What is an array and why is it faster than working with cells?</span></summary>
+<div class="body"><div class="ans">An array is a variable that holds many values. <code>data = ws.Range("A2:L1343").Value</code> loads 16,104 cells in one step; working on the array happens in memory; <code>ws.Range(...).Value = result</code> writes back in one step. Each separate cell read/write is a slow call between VBA and Excel, so arrays can be many times faster (Lab 4 shows the difference). Arrays from ranges are 2-D and start at 1.</div></div></details><details class="item" data-id="Q17" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q17 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">Late binding vs early binding?</span></summary>
+<div class="body"><div class="ans">Early binding: Tools → References → tick the library (e.g. Outlook), then <code>Dim ol As Outlook.Application</code> — IntelliSense and slightly faster, but breaks if another PC has a different Office version. Late binding: <code>Dim ol As Object : Set ol = CreateObject("Outlook.Application")</code> — no reference, works across versions; named constants must be replaced by numbers (olMailItem → 0). For files shared across a team, late binding is safer.</div></div></details><details class="item" data-id="Q18" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q18 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">How do you open, read and close another workbook safely?</span></summary>
+<div class="body"><div class="ans"><code>Set wb = Workbooks.Open(path, ReadOnly:=True)</code>, read with wb.Worksheets(1) (never rely on ActiveSheet), then <code>wb.Close SaveChanges:=False</code>. Check the file exists first with <code>Dir(path) &lt;&gt; ""</code>. Turn off ScreenUpdating and DisplayAlerts while doing it, and turn them back on.</div></div></details><details class="item" data-id="Q19" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q19 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">How do you loop through all files in a folder?</span></summary>
+<div class="body"><div class="ans"><code>f = Dir(folder &amp; "*.xlsx")</code> returns the first matching file; inside the loop call <code>f = Dir()</code> to get the next; stop when it returns "" (Lab 7). For sub-folders use FileSystemObject (Scripting.FileSystemObject) with recursion.</div></div></details><details class="item" data-id="Q20" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q20 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">How do you send emails from Excel?</span></summary>
+<div class="body"><div class="ans">Create Outlook.Application with CreateObject, CreateItem(0), set .To .CC .Subject .HTMLBody, .Attachments.Add, then .Display (test) or .Send (Lab 9). Needs classic Outlook desktop. Mention the risks: test with your own address first, avoid sending health or personal data unprotected, and log what was sent.</div></div></details><details class="item" data-id="Q21" data-mod="iv" data-level="Intermediate">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q21 as done"></span><span class="chip c-intermediate">Intermediate</span><span class="kind">Q&amp;A</span><span class="qt">What is a UDF and what are its limits?</span></summary>
+<div class="body"><div class="ans">A user-defined function written as a Public Function in a normal module and used in cells, like =RupeesInWords(K2). Limits: it can't change other cells, formats or sheets; it recalculates with the sheet (keep it light); the workbook must be .xlsm, or the code in an add-in, for others to use it; Application.Volatile makes it recalculate on every change (use rarely).</div></div></details><details class="item" data-id="Q22" data-mod="iv" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q22 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Q&amp;A</span><span class="qt">What are events? Give MIS examples.</span></summary>
+<div class="body"><div class="ans">Code that runs automatically when something happens. Workbook_Open: refresh data or show the control sheet. Workbook_BeforeSave: check mandatory fields, add a version stamp. Worksheet_Change: timestamp and user name on entry (Lab 14), validation. Worksheet_SelectionChange: highlight the row. Always use Application.EnableEvents = False before changing cells inside an event, and restore it.</div></div></details><details class="item" data-id="Q23" data-mod="iv" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q23 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Q&amp;A</span><span class="qt">How do you protect your VBA code and the workbook?</span></summary>
+<div class="body"><div class="ans">VBA project: Tools → VBAProject Properties → Protection → Lock project for viewing + password (stops casual viewing; not strong security). Sheets: <code>ws.Protect Password:="x", UserInterfaceOnly:=True</code> lets macros change a protected sheet while users can't (must be set again every time the file opens, e.g. in Workbook_Open). Workbook structure: protect so users can't delete or rename sheets. Real security for sensitive data = access control on the file/folder, not VBA passwords.</div></div></details><details class="item" data-id="Q24" data-mod="iv" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q24 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Q&amp;A</span><span class="qt">How do you schedule a macro?</span></summary>
+<div class="body"><div class="ans">Inside Excel: <code>Application.OnTime TimeValue("09:00:00"), "RunDailyMIS"</code> (Excel must be open). Fully automatic: Windows Task Scheduler opens the workbook whose Workbook_Open runs the macro and closes Excel — or a small VBScript/PowerShell that opens Excel, runs the macro and quits. Always write a log and send an alert on failure.</div></div></details><details class="item" data-id="Q25" data-mod="iv" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q25 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Q&amp;A</span><span class="qt">How would you connect Excel VBA to SQL Server?</span></summary>
+<div class="body"><div class="ans">Using ADO: <code>CreateObject("ADODB.Connection")</code> with a connection string such as <code>Provider=MSOLEDBSQL;Data Source=localhost\SQLEXPRESS;Initial Catalog=mis_practice;Integrated Security=SSPI;</code>, open a Recordset with a SQL query, and paste with <code>ws.Range("A2").CopyFromRecordset rs</code>. Close both objects. Use parameters, not string-joined user input. In modern Excel, Power Query is often a simpler way to pull SQL data that refreshes.</div></div></details><details class="item" data-id="Q26" data-mod="iv" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q26 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Q&amp;A</span><span class="qt">VBA vs Power Query vs Python vs Office Scripts — when do you choose VBA?</span></summary>
+<div class="body"><div class="ans">VBA: automating Excel itself — formatting, templates, buttons, forms, splitting/combining/saving files, Outlook emails — when users work in desktop Excel. Power Query: repeatable data cleaning and combining that users can refresh without code. Python: large data, complex analysis, automation outside Excel. Office Scripts (TypeScript) + Power Automate: Excel on the web / cloud flows; VBA does not run in Excel for the web. A good answer: "I use Power Query for data preparation and VBA for the actions around it — formatting, saving, mailing."</div></div></details><details class="item" data-id="Q27" data-mod="iv" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q27 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Q&amp;A</span><span class="qt">Does VBA still have a future? Why learn it in 2026?</span></summary>
+<div class="body"><div class="ans">Yes for Indian MIS and operations roles: most banks, insurers, TPAs and PSUs still run desktop Excel with existing VBA tools that need maintenance, and many job descriptions still list "Advanced Excel + VBA Macros". Microsoft keeps VBA in desktop Excel, while new cloud automation goes to Office Scripts / Power Automate and Python in Excel. So: VBA for today's work, and Power Query / Power BI / Python as the growth path.</div></div></details><details class="item" data-id="Q28" data-mod="iv" data-level="Advanced">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark Q28 as done"></span><span class="chip c-advanced">Advanced</span><span class="kind">Q&amp;A</span><span class="qt">How do you make a macro safe to hand over to the team?</span></summary>
+<div class="body"><div class="ans">Clear names and comments; Option Explicit; no hard-coded paths (use ThisWorkbook.Path or a Settings sheet); checks at the start (file exists, sheet exists, data not empty, columns in the expected order); error handler showing the failed step; settings always restored; a log of run time and user; a guard against running twice; a short user guide; backup before destructive steps; version number and change log; and code tested on a copy of real data.</div></div></details></div>
+  <h3 class="sub">Scenarios and HR round</h3>
+  <div class="list"><details class="item" data-id="SC01" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC01 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">Tell us about a macro you built and its impact.</span></summary>
+<div class="body"><div class="ans">Use STAR. <i>Situation:</i> every morning the daily claims MIS took about 2 hours — downloading the dump, cleaning, formatting, a pivot by insurer, a PDF and emails to each PSU contact. <i>Task:</i> reduce time and errors. <i>Action:</i> a macro that cleans the dump (dates, amounts, duplicates), adds TAT/SLA flags, builds the PSU pivot, saves a dated PDF and prepares Outlook mails — with a Control sheet button, error messages per step and a run log. <i>Result:</i> 2 hours → about 5 minutes, no copy-paste errors, the same format every day, and anyone in the team can run it. (Use your real numbers.)</div></div></details><details class="item" data-id="SC02" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC02 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">Your macro worked yesterday but fails today with 'Subscript out of range'. What do you check?</span></summary>
+<div class="body"><div class="ans">Error 9 = something named doesn't exist: a sheet renamed or deleted, a workbook name changed, a file not open, an array index out of range. Steps: press Debug to see the yellow line, check the name used there, check today's input (a new sheet name in the download, an extra space). Fix: find sheets by checking existence first, use a Settings sheet for names, and add a clear message instead of a crash.</div></div></details><details class="item" data-id="SC03" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC03 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">The daily dump format changed — a new column was inserted in the middle. Your macro now gives wrong numbers. How do you prevent this?</span></summary>
+<div class="body"><div class="ans">Don't depend on fixed column letters. Find columns by header name at the start (Match the header text in row 1 and store the column numbers), and stop with a message if a required header is missing. Also compare the row count and total amount with the source as a control check.</div></div></details><details class="item" data-id="SC04" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC04 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">A user says the macro made Excel 'stuck' — formulas don't calculate any more.</span></summary>
+<div class="body"><div class="ans">The macro probably stopped with an error after setting Calculation to manual (or EnableEvents/ScreenUpdating off) and never restored it. Immediate fix: Formulas → Calculation Options → Automatic. Permanent fix: an error handler that always restores the settings (Resume CleanUp pattern in Lab 11).</div></div></details><details class="item" data-id="SC05" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC05 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">A macro must process 5 lakh rows and takes 20 minutes. How would you improve it?</span></summary>
+<div class="body"><div class="ans">Measure first (Timer per step). Replace cell-by-cell loops with arrays; replace COUNTIF/VLOOKUP inside loops with a Dictionary; use AutoFilter or AdvancedFilter to copy blocks; turn off screen updating/calculation/events; avoid Copy-Paste of formats per cell. If it's still slow, the data is too big for cell-level VBA — move the heavy step to Power Query, SQL or Python and keep VBA for the final formatting and distribution.</div></div></details><details class="item" data-id="SC06" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC06 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">Management wants the same report emailed to 25 branch heads, each seeing only their branch.</span></summary>
+<div class="body"><div class="ans">Split by branch (Lab 6 pattern) into separate files or PDFs, keep the branch → email mapping in a maintained sheet (Email_List), create mails with .Display first for a pilot, then .Send, and log each email (branch, file, time). Password-protect files with sensitive data and share the password separately. Long-term alternative: a Power BI report with row-level security, so nobody receives other branches' data.</div></div></details><details class="item" data-id="SC07" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC07 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">How do you test a macro before giving it to the team?</span></summary>
+<div class="body"><div class="ans">Test on a copy, never on the only original. Test normal data, empty data, one row, duplicates, missing columns, a file already open, a folder missing and a different user's PC. Compare outputs with the manual method for a few days (parallel run). Check speed on full-size data. Write a short SOP and get one team member to run it without help.</div></div></details><details class="item" data-id="SC08" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC08 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">Interviewer gives you a laptop: 'Write a macro to split this data into sheets by city.' How do you approach it live?</span></summary>
+<div class="body"><div class="ans">Think aloud: 1) find last row and the City column, 2) collect unique cities with a Dictionary, 3) for each city: delete the sheet if it exists, add a new sheet, filter, copy visible cells, 4) turn the filter off, 5) speed settings on and off, 6) message with the count. Write it with Option Explicit and proper variable names. Even if you don't finish, a clear structure scores well. (Practise Lab 5 until you can write it in 10 minutes without looking.)</div></div></details><details class="item" data-id="SC09" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC09 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">Which Excel/VBA tasks would you automate first in a new MIS team?</span></summary>
+<div class="body"><div class="ans">List all recurring reports with time spent and frequency; pick high-frequency, rule-based, error-prone tasks (daily dump cleaning, splitting and mailing reports, standard formatting, reconciliation checks); automate in small steps with a run log; and move data preparation to Power Query where possible so it can be refreshed without code.</div></div></details><details class="item" data-id="SC10" data-mod="iv" data-level="Scenario">
+<summary><span class="tick" title="Mark as done"><input type="checkbox" aria-label="Mark SC10 as done"></span><span class="chip c-scenario">Scenario</span><span class="kind">Scenario</span><span class="qt">Common HR-round questions for Indian MIS/VBA roles — be ready</span></summary>
+<div class="body"><div class="ans">Current and expected CTC with reason (research the market range for MIS/VBA roles in your city; justify the hike with the automation you delivered); notice period and whether it's negotiable; why change; strengths (accuracy, automation, meeting deadlines); a mistake you made and what you changed; ability to work under daily deadlines; comfort with confidential data. Keep answers short and honest, and support them with numbers.</div></div></details></div>
+</div></section>
+
+<style>
+.qz{counter-reset:q}.qq{border-top:1px solid var(--rule);padding:16px 0}.qq h4{color:var(--ink);font:600 16px/1.45 Inter;margin:0 0 8px}
+.qq .tp{font-size:12px;color:var(--slate);font-weight:600}.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--rule);cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none}.opt span,.qq h4{overflow-wrap:anywhere}.opt.right{border-color:var(--ok);background:light-dark(#e3f1e8,#173326)}.opt.wrong{border-color:var(--red);background:light-dark(#fde7e6,#3a1614)}
+.expl{display:none;font-size:14.5px;margin-top:6px}.done .expl{display:block}
+.score{position:static;background:var(--panel);padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0}
+.score .big{font:700 34px "Source Serif 4",serif;color:var(--red)}
+.week{background:var(--panel);padding:16px 20px}.week h4{color:var(--ink);font:600 18px "Source Serif 4",serif;margin:0 0 8px}.week ul{list-style:none;padding:0;margin:0}.week li{padding:6px 0}
+.week label{display:flex;gap:10px;cursor:pointer}.week input{width:18px;height:18px;flex:none;margin-top:4px;accent-color:var(--ok)}
+footer{padding:30px max(5vw,16px);color:var(--mute);font-size:13.5px;border-top:1px solid var(--rule)}
+</style>
+<section class="band" id="mock-test"><div class="wrap">
+  <div class="mod-head"><h2>Mock test</h2><span class="small">30 questions · Excel + VBA · answers explained</span></div>
+  <div class="tools"><button class="btn" id="qzNew">New shuffled test</button><button class="btn" id="qzCheck">Check my answers</button></div>
+  <div class="score" id="qzScore" hidden><span>Your score</span><span class="big" id="qzPts">0</span><span class="small" id="qzMsg"></span></div>
+  <div class="qz" id="qz"></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>Three-week study plan</h2>
+  <p>About 1.5–2 hours a day. Ticks are saved in this browser.</p>
+  <div class="grid2"><div class="week"><h4>Week 1 — Excel + first macros</h4><ul><li><label><input type="checkbox" class="plan" data-id="plan-0-0"> Do Excel tasks E01–E15 on Excel_Practice; match every expected answer.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-0-1"> Turn on the Developer tab, save as .xlsm, add C:\MIS\ as a Trusted Location.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-0-2"> Record R01; read the recorded code; rewrite it without Select.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-0-3"> Learn V01–V08: type each example, run with F8 and watch the Locals window.</label></li></ul></div><div class="week"><h4>Week 2 — Labs 1 to 8</h4><ul><li><label><input type="checkbox" class="plan" data-id="plan-1-0"> Type Labs 1–4 yourself (don&#x27;t import); compare with the given code.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-1-1"> Lab 5 (split to sheets) three times until you can write it from memory in 10 minutes.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-1-2"> Labs 6–8: files, folders, pivot.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-1-3"> Revise the Basic and Intermediate interview questions aloud.</label></li></ul></div><div class="week"><h4>Week 3 — Labs 9 to 16 + interview</h4><ul><li><label><input type="checkbox" class="plan" data-id="plan-2-0"> Labs 9–11: email, PDF, one-click Daily MIS with a button.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-2-1"> Labs 12–14: UserForm, Dictionary summary, events.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-2-2"> Lab 16: build =RupeesInWords and test 5 amounts.</label></li><li><label><input type="checkbox" class="plan" data-id="plan-2-3"> Prepare your STAR story from real work; take the mock test twice.</label></li></ul></div></div>
+</div></section>
+
+<footer><div class="wrap">Expected results were calculated from the practice data. The VBA code was written for desktop Excel on Windows and reviewed line by line; it was not run in Excel here, so if a lab gives a different result or an error, note the line and check it with F8. The Rupees-in-words and FY-quarter logic was tested separately.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const QUIZ = [{"t": "Excel", "q": "Which formula sums Settled Amt (K) only for PSU rows (C)?", "o": ["=SUMIF(C:C,K:K,\"PSU\")", "=SUMIFS(K:K,C:C,\"PSU\")", "=SUM(IF(C:C=\"PSU\"))", "=COUNTIFS(K:K,\"PSU\")"], "a": 1, "e": "SUMIFS(sum_range, criteria_range, criteria)."}, {"t": "Excel", "q": "VLOOKUP returns a wrong value instead of #N/A. Most likely cause?", "o": ["Workbook is .xlsm", "Last argument missing/TRUE (approximate match)", "Column too wide", "Data is a Table"], "a": 1, "e": "Always use FALSE (exact match) for codes and names."}, {"t": "Excel", "q": "XLOOKUP is not available on Excel 2016. Best replacement?", "o": ["HLOOKUP", "INDEX + MATCH", "SUMPRODUCT only", "TEXTJOIN"], "a": 1, "e": "INDEX/MATCH works in all versions and can look left."}, {"t": "Excel", "q": "SUBTOTAL(9, J2:J100) differs from SUM because it:", "o": ["Rounds values", "Ignores rows hidden by a filter", "Counts text", "Works only in Tables"], "a": 1, "e": "Lab 2 uses it so totals follow filters."}, {"t": "Excel", "q": "Indian financial year Q3 covers:", "o": ["Jul–Sep", "Oct–Dec", "Jan–Mar", "Apr–Jun"], "a": 1, "e": "Q1 Apr–Jun, Q2 Jul–Sep, Q3 Oct–Dec, Q4 Jan–Mar."}, {"t": "Setup", "q": "You save a workbook with macros as .xlsx. What happens?", "o": ["Macros are kept", "Macros are removed", "File becomes read-only", "Macros move to PERSONAL.XLSB"], "a": 1, "e": "Use .xlsm, .xlsb or .xlam to keep VBA."}, {"t": "Setup", "q": "A macro file downloaded from email shows a red 'Security risk' bar. Safe way to allow a trusted file?", "o": ["Turn off all macro security", "File Properties → Unblock, or keep it in a Trusted Location", "Rename to .xlsx", "Copy the code into Word"], "a": 1, "e": "Office blocks internet-downloaded macros (Mark of the Web)."}, {"t": "Setup", "q": "Shortcut to open the VBA editor:", "o": ["Alt+F8", "Alt+F11", "Ctrl+F11", "F5"], "a": 1, "e": "Alt+F8 lists macros; Alt+F11 opens the editor."}, {"t": "Basics", "q": "Best way to find the last used row in column A:", "o": ["Range(\"A1\").End(xlDown).Row", "ws.UsedRange.Rows.Count", "ws.Cells(ws.Rows.Count,\"A\").End(xlUp).Row", "ws.Rows.Count"], "a": 2, "e": "Bottom-up End(xlUp) skips blank gaps."}, {"t": "Basics", "q": "Why Dim rowNum As Long instead of Integer?", "o": ["Long is text", "Integer overflows above 32,767", "Integer is slower to type", "Long allows decimals"], "a": 1, "e": "Excel has 10,48,576 rows."}, {"t": "Basics", "q": "Object variables are assigned with:", "o": ["Let", "Set", "Dim only", "Call"], "a": 1, "e": "Set ws = Worksheets(\"Claims_Data\")."}, {"t": "Basics", "q": "Deleting rows inside a loop should go:", "o": ["Top to bottom", "Bottom to top (Step -1)", "Random order", "Only with For Each"], "a": 1, "e": "Rows shift up after a delete."}, {"t": "Basics", "q": "What does Option Explicit do?", "o": ["Makes code run faster", "Forces variables to be declared", "Protects the code", "Enables macros"], "a": 1, "e": "Catches typing mistakes in variable names."}, {"t": "Basics", "q": "ThisWorkbook refers to:", "o": ["The workbook in front", "The workbook containing the running code", "PERSONAL.XLSB always", "The last opened file"], "a": 1, "e": "ActiveWorkbook can change; ThisWorkbook does not."}, {"t": "Basics", "q": "\"settled\" = \"Settled\" in VBA (default settings) is:", "o": ["True", "False", "Error", "Empty"], "a": 1, "e": "Binary compare is case-sensitive; use UCase or Option Compare Text."}, {"t": "Basics", "q": "Error 91 'Object variable not set' usually means:", "o": ["Sheet protected", "You forgot Set / object is Nothing", "Division by zero", "File not found"], "a": 1, "e": "e.g. Find returned Nothing and you used it."}, {"t": "Basics", "q": "Error 9 'Subscript out of range' usually means:", "o": ["Wrong sheet or workbook name", "Type mismatch", "Out of memory", "Macro disabled"], "a": 0, "e": "Worksheets(\"Claim_Data\") with a typo."}, {"t": "Labs", "q": "Fastest way to update 1 lakh cells:", "o": ["Loop with Cells(r,c).Value", "Read into array, process, write back once", "Select each cell", "Use Integer variables"], "a": 1, "e": "One read + one write instead of lakhs of calls (Lab 4)."}, {"t": "Labs", "q": "Why never use CDate on the text '05-10-2026'?", "o": ["CDate doesn't exist", "Result depends on the PC's regional date setting", "It's too slow", "It returns text"], "a": 1, "e": "Split the text and use DateSerial (Lab 3)."}, {"t": "Labs", "q": "Inside Worksheet_Change you write to another cell. To avoid an endless loop:", "o": ["Use Select", "Application.EnableEvents = False then True", "ScreenUpdating = False", "Option Explicit"], "a": 1, "e": "And restore it in the error handler."}, {"t": "Labs", "q": "Getting the next file in a Dir() loop:", "o": ["f = Dir(folder)", "f = Dir()", "f = NextFile()", "f = Dir + 1"], "a": 1, "e": "Dir with no arguments continues the previous search."}, {"t": "Labs", "q": "Late binding for Outlook looks like:", "o": ["Dim o As Outlook.Application", "Set o = CreateObject(\"Outlook.Application\")", "Tools → References only", "Workbooks.Open(\"Outlook\")"], "a": 1, "e": "No library reference needed."}, {"t": "Labs", "q": "Before .Send in an email macro you should first use:", "o": [".Close", ".Display", ".Save", ".Print"], "a": 1, "e": "Check the drafts, then switch to .Send."}, {"t": "Labs", "q": "A Function can be used in a cell (UDF) but cannot:", "o": ["Return text", "Change other cells or formats", "Use If", "Take arguments"], "a": 1, "e": "UDFs only return a value."}, {"t": "Labs", "q": "After a macro error, formulas stopped calculating. Why?", "o": ["Excel bug", "Macro set Calculation to Manual and never restored it", "File is .xlsm", "UDF limit"], "a": 1, "e": "Restore settings in a CleanUp section."}, {"t": "Labs", "q": "Count items per key quickly in VBA:", "o": ["COUNTIF inside a loop", "Scripting.Dictionary", "Select Case", "MsgBox"], "a": 1, "e": "dict(key) = dict(key) + 1 (Lab 13)."}, {"t": "Labs", "q": "Sheet names in Excel can have at most:", "o": ["15 characters", "31 characters", "64 characters", "Unlimited"], "a": 1, "e": "Also no \\ / ? * [ ] :."}, {"t": "Advanced", "q": "Run a macro every day at 9 AM while Excel is open:", "o": ["Application.Wait", "Application.OnTime", "Workbook_Open", "DoEvents"], "a": 1, "e": "For fully unattended runs use Task Scheduler."}, {"t": "Advanced", "q": "Pull SQL Server data into Excel with VBA using:", "o": ["Scripting.Dictionary", "ADODB Connection + CopyFromRecordset", "Outlook.Application", "FileSystemObject"], "a": 1, "e": "Power Query is the no-code alternative."}, {"t": "Advanced", "q": "VBA macros run in:", "o": ["Excel for the web", "Desktop Excel (Windows/Mac)", "Google Sheets", "Excel mobile"], "a": 1, "e": "Excel for the web uses Office Scripts instead."}];
+const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const items = [...document.querySelectorAll('.item')];
+
+// progress
+function progress(){
+  const mods = {};
+  for (const it of items){ const m = it.dataset.mod; mods[m] ??= [0,0]; mods[m][1]++; if (it.querySelector('.tick input').checked) mods[m][0]++; }
+  let d=0,t=0;
+  for (const [m,[a,b]] of Object.entries(mods)){ d+=a; t+=b;
+    const f=document.querySelector(`.fill[data-m="${m}"]`), n=document.querySelector(`[data-n="${m}"]`);
+    if(f) f.style.width = (b? 100*a/b : 0)+'%'; if(n) n.textContent = a+'/'+b; }
+  document.getElementById('pct').textContent = (t? Math.round(100*d/t):0)+'%';
+}
+for (const it of items){
+  const cb = it.querySelector('.tick input'), id = it.dataset.id;
+  cb.checked = LS.get('vbaprep:done:'+id) === '1';
+  cb.addEventListener('click', e => e.stopPropagation());
+  cb.addEventListener('change', () => { LS.set('vbaprep:done:'+id, cb.checked?'1':'0'); progress(); applyFilter(); });
+}
+for (const cb of document.querySelectorAll('.plan')){
+  cb.checked = LS.get('vbaprep:'+cb.dataset.id) === '1';
+  cb.addEventListener('change', () => LS.set('vbaprep:'+cb.dataset.id, cb.checked?'1':'0'));
+}
+progress();
+
+// filters
+let level='all', hideDone=false;
+const q = document.getElementById('q');
+function applyFilter(){
+  const term = q.value.trim().toLowerCase();
+  for (const it of items){
+    const okL = level==='all' || it.dataset.level===level || (it.dataset.level==='Scenario' && level==='Advanced');
+    const okT = !term || it.textContent.toLowerCase().includes(term);
+    const okD = !(hideDone && it.querySelector('.tick input').checked);
+    it.hidden = !(okL && okT && okD);
+    if (term && okT && okL && okD) it.open = false;
+  }
+}
+q.addEventListener('input', applyFilter);
+for (const b of document.querySelectorAll('.lv')) b.addEventListener('click', () => {
+  level = b.dataset.l; for (const x of document.querySelectorAll('.lv')) x.setAttribute('aria-pressed', x===b); applyFilter(); });
+document.getElementById('hideDone').addEventListener('click', e => { hideDone=!hideDone; e.currentTarget.setAttribute('aria-pressed', hideDone); applyFilter(); });
+
+// copy buttons
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if(!b) return;
+  const txt = b.parentElement.querySelector('code').innerText;
+  try { await navigator.clipboard.writeText(txt); b.textContent='Copied'; } catch(err){ b.textContent='Select & copy'; }
+  setTimeout(()=>b.textContent='Copy', 1500);
+});
+
+// highlight lazily when a block opens
+function hl(root){ if(!window.hljs) return; for (const c of root.querySelectorAll('code[class*="language-vbnet"]')) if(!c.dataset.h){ c.dataset.h=1; try{hljs.highlightElement(c)}catch(e){} } }
+document.addEventListener('toggle', e => { if (e.target.open) hl(e.target); }, true);
+for (const s of document.querySelectorAll('.wrap > div.code')) hl(s);
+
+// quiz
+const qz = document.getElementById('qz'); let order = [];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function build(shuffle){
+  order = QUIZ.map((x,i)=>i); if (shuffle) for (let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  qz.innerHTML = order.map((k,n)=>{ const x=QUIZ[k]; return `<div class="qq" data-k="${k}"><span class="tp">${n+1}. ${esc(x.t)}</span><h4>${x.q}</h4>${
+    x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${k}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<p class="expl"></p></div>`}).join('');
+  document.getElementById('qzScore').hidden = true;
+}
+document.getElementById('qzNew').addEventListener('click', ()=>build(true));
+document.getElementById('qzCheck').addEventListener('click', ()=>{
+  let s=0, answered=0;
+  for (const el of qz.querySelectorAll('.qq')){
+    const x = QUIZ[+el.dataset.k], pick = el.querySelector('input:checked');
+    el.classList.add('done');
+    el.querySelectorAll('.opt').forEach((o,j)=>{ o.classList.toggle('right', j===x.a); o.classList.toggle('wrong', !!pick && +pick.value===j && j!==x.a); });
+    if (pick){ answered++; if (+pick.value===x.a) s++; }
+    el.querySelector('.expl').innerHTML = (pick && +pick.value===x.a ? '<b>Correct.</b> ' : '<b>Answer: '+esc(x.o[x.a])+'.</b> ') + esc(x.e);
+  }
+  const pct = Math.round(100*s/QUIZ.length);
+  document.getElementById('qzPts').textContent = s+' / '+QUIZ.length;
+  document.getElementById('qzMsg').textContent = (answered<QUIZ.length ? `${QUIZ.length-answered} unanswered. ` : '') + (pct>=80?'Interview-ready on these topics.':pct>=60?'Good base — revise the red ones.':'Go back to the modules, then retake.');
+  document.getElementById('qzScore').hidden = false;
+  const best = +(LS.get('vbaprep:best')||0); if (pct>best) LS.set('vbaprep:best', pct); showBest();
+  document.getElementById('qzScore').scrollIntoView({block:'nearest'});
+});
+function showBest(){ const b=LS.get('vbaprep:best'); if(b!==null) document.getElementById('best').textContent='Mock test best score: '+b+'%'; }
+build(false); showBest();
+}
+</script>
+</body>
+</html>
