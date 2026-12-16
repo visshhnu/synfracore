@@ -12,8 +12,8 @@
 -- key is DEFERRABLE INITIALLY DEFERRED. For a user with rows in
 -- practice_results, progress, certificates or another of the 10 tables
 -- with a NOT DEFERRABLE, NO ACTION foreign key, the users update fails
--- and the whole call rolls back — nothing moves (until migration 0001,
--- supabase/migrations/0001_relink_user_id_cascade.sql, is applied). This script finds the columns itself: every foreign key that
+-- and the whole call rolls back — nothing moves (fixed by migration 0001,
+-- applied 2026-12-16; this script still works and needs no relink). This script finds the columns itself: every foreign key that
 -- points at users(id), plus every TEXT column named user_id in public.
 --
 -- How (docs/DISASTER-RECOVERY.md, "Rebuild online", step "Remap users"):

@@ -1643,7 +1643,12 @@ writeup.
 
 ### Open items
 
-- **`relink_user_id()` fails for any user with progress in a
+- **FIXED 2026-12-16 — migration 0001 applied by the owner** (17 keys
+  `ON UPDATE CASCADE`, 7 still `DEFERRABLE`; record in
+  `docs/relink-user-id-cascade.md`). Remaining: the post-apply schema dump
+  + `check:db-drift` PASS, then watch the Workers logs / next kit (step 3
+  of that runbook). The history below is kept for reference.
+  **`relink_user_id()` failed for any user with progress in a
   not-deferrable table** (found by E1, 2026-12-15; re-checked against
   production's real schema 2026-12-16). Production (baseline) has 7 of the
   17 foreign keys to `users(id)` `DEFERRABLE INITIALLY DEFERRED`
@@ -1665,7 +1670,7 @@ writeup.
   Workers logs for `relink_user_id RPC failed`, and after the first backup
   compare the Clerk CSV ids with `users.id`. The live function is
   unchanged.
-  - **Proposed fix (not run): migration 0001,
+  - **Fix (applied 2026-12-16): migration 0001,
     `supabase/migrations/0001_relink_user_id_cascade.sql`**, runbook
     `docs/relink-user-id-cascade.md`. Every FK to `users(id)` becomes
     `ON UPDATE CASCADE` (deferrable flags kept) and the function becomes

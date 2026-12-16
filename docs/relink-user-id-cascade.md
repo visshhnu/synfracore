@@ -1,9 +1,29 @@
-# relink_user_id() fix: ON UPDATE CASCADE — migration 0001 (proposed, not run)
+# relink_user_id() fix: ON UPDATE CASCADE — migration 0001 (APPLIED 2026-12-16)
 
-Status: **proposed, not applied to production.** Nothing in this document
-has been run against Supabase. Written 2026-12-15 (E1 follow-up); re-based
-on production's real schema 2026-12-16 (`supabase/schema/baseline.sql`,
-from the owner's schema-only dump `supabase/schema/prod-schema-2026-12-16.sql`).
+Status: **applied to production on 2026-12-16 by the owner.** Written
+2026-12-15 (E1 follow-up); re-based on production's real schema 2026-12-16
+(`supabase/schema/baseline.sql`, from the owner's schema-only dump
+`supabase/schema/prod-schema-2026-12-16.sql`).
+
+**Apply record (2026-12-16, owner):**
+- Ran the exact contents of `supabase/migrations/0001_relink_user_id_cascade.sql`
+  in the Supabase SQL Editor. The editor warned that the new
+  `synfra_migrations` backup tables have no RLS; "Run without RLS" was
+  chosen — correct: that schema is private (not exposed by PostgREST,
+  `anon`/`authenticated` revoked) and holds only the saved constraint
+  definitions and function.
+- Verified after: 17 foreign keys to `users(id)`, 17 `ON UPDATE CASCADE`,
+  7 `DEFERRABLE` (step 3 check).
+- 0001 header now reads `status: applied 2026-12-16`.
+- **Still to do (owner):** step 3.1 — a fresh schema-only dump and
+  `npm run check:db-drift -- <dump>` (now without `--with-proposed`) must
+  PASS; commit the dump. Then 3.3 (logs / next kit) and 3.4.
+- The rollback stays available
+  (`supabase/migrations/rollback/0001_relink_user_id_cascade.sql`); it
+  needs the `synfra_migrations` backup tables, so do not drop them.
+
+Sections 1–5 below are the pre-apply analysis and runbook, kept as written
+(the "Expected" values in step 1 describe production BEFORE 0001).
 
 Files:
 - `supabase/migrations/0001_relink_user_id_cascade.sql` — the migration
@@ -299,9 +319,9 @@ What it does:
   is left in it;
 - aborts if anything does not match.
 
-After a rollback, a new dump passes `check:db-drift` (without
-`--with-proposed`) against the baseline again; leave 0001 at
-`status: proposed`. The test proves this byte for byte (step 8).
+After a rollback, set 0001's header back to `status: proposed` (with a
+dated note) in the same PR as the new dump; that dump then passes
+`check:db-drift` against the baseline again. The test proves this byte for byte (step 8).
 
 Data needs no rollback: relinks done under the new function moved every
 child row with the user, so the data is consistent under either version.
@@ -337,6 +357,9 @@ How it runs:
 
 Result on 2026-12-16 (Windows 11 / Git Bash, Docker 29.2.1, PostgreSQL
 17.12): **ALL PASS**, about 28 s including two container databases.
+Since 0001 is applied, the test builds the pre-0001 state explicitly
+(`scratch_expected … before:0001`), so it keeps testing the migration
+against what it was written for.
 
 What the test can't prove:
 - that production still equals the baseline on the day (runbook step 1,

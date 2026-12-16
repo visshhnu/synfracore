@@ -7,13 +7,15 @@
 #   scratch_start <container>              start postgres:17-alpine, wait until ready
 #   scratch_stop  <container>              remove it
 #   scratch_q     <container> <db> [psql args...]   psql inside it (stdin = SQL)
-#   scratch_expected <container> <db> [with-proposed]
+#   scratch_expected <container> <db> [with-proposed | before:NNNN]
 #       compat roles + supabase/schema/baseline.sql + every migration whose
 #       header says "status: applied" (and "proposed" ones too with
-#       with-proposed), in number order
+#       with-proposed), in number order; before:NNNN = baseline + every
+#       migration numbered below NNNN (the state migration NNNN was written
+#       against)
 #   scratch_from_dump <container> <db> <dump-file>
 #       compat roles, then a schema-only pg_dump file loaded as-is
-#   scratch_migrations [with-proposed]     print the migration files that apply
+#   scratch_migrations [with-proposed | before:NNNN]   print the migration files that apply
 
 SCRATCH_REPO="${SCRATCH_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 
@@ -49,9 +51,16 @@ SQL
 }
 
 scratch_migrations() {
-  local with="${1:-}" f status
+  local with="${1:-}" f status num
   for f in "$SCRATCH_REPO"/supabase/migrations/[0-9][0-9][0-9][0-9]_*.sql; do
     [[ -f "$f" ]] || continue
+    # before:NNNN = every migration numbered below NNNN, whatever its status
+    # (to rebuild the state a migration was written against).
+    if [[ "$with" == before:* ]]; then
+      num="$(basename "$f" | cut -c1-4)"
+      if (( 10#$num < 10#${with#before:} )); then echo "$f"; fi
+      continue
+    fi
     status="$(grep -m1 -oE '^-- status: (applied|proposed)' "$f" | awk '{print $3}')"
     case "$status" in
       applied) echo "$f" ;;

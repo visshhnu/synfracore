@@ -395,8 +395,9 @@ Do shared steps 1–5 (code and dependencies) first. Then:
      that foreign key and rolls back completely (tested on a scratch
      database built from the baseline, 2026-12-16): nothing moves, the
      user keeps the old id, and the new sign-in can't save progress.
-     (Migration 0001, `docs/relink-user-id-cascade.md`, fixes this if it
-     has been applied.)
+     (Migration 0001, applied 2026-12-16 — `docs/relink-user-id-cascade.md` —
+     fixes this in production; a database restored from a kit taken
+     before that date still has the old behaviour.)
    - Export the **new** account's users (CSV), then:
      ```bash
      node scripts/backup/build-user-map.mjs new-clerk-users.csv > new-ids.csv

@@ -1,14 +1,14 @@
 -- =====================================================================
 -- Migration 0001 — relink_user_id(): ON UPDATE CASCADE on every key to users(id)
--- status: proposed
+-- status: applied 2026-12-16
 -- =====================================================================
--- (The line above is read by scripts/db/scratch-lib.sh. When the owner has
--- run this on production, change it to "status: applied YYYY-MM-DD" in
--- the same pull request that records the new production dump.)
+-- (The line above is read by scripts/db/scratch-lib.sh.)
 --
--- NOT RUN on production. Runbook: docs/relink-user-id-cascade.md (full
--- backup FIRST, then this file, from the repo, reviewed — never typed
--- into the SQL Editor by hand).
+-- APPLIED on production 2026-12-16 by the owner: this exact file, run in
+-- the Supabase SQL Editor ("Run without RLS" chosen for the private
+-- synfra_migrations backup tables). Verified after: 17 foreign keys to
+-- users(id), 17 ON UPDATE CASCADE, 7 DEFERRABLE. Never edit this file.
+-- Runbook: docs/relink-user-id-cascade.md.
 -- Rollback: supabase/migrations/rollback/0001_relink_user_id_cascade.sql.
 -- Test:     bash scripts/backup/drill/relink-cascade-test.sh (scratch
 --           Postgres 17 only, built from supabase/schema/baseline.sql =

@@ -8,8 +8,9 @@
 # that it creates and deletes itself. It takes no connection string and has
 # no way to reach Supabase. Fake data only (*.relink.test e-mail addresses).
 #
-# The database is PRODUCTION'S REAL SCHEMA: supabase/schema/baseline.sql
-# (+ any migration already marked "status: applied") — the 17 keys to
+# The database is PRODUCTION'S REAL SCHEMA AS IT WAS BEFORE 0001 (applied
+# 2026-12-16): supabase/schema/baseline.sql + every migration numbered
+# below 0001 (scratch_expected ... before:0001) — the 17 keys to
 # users(id) with production's 7 DEFERRABLE INITIALLY DEFERRED ones,
 # production's 7-table relink_user_id() body, and production's exact table
 # and function grants (service_role: EXECUTE on the function; UPDATE on
@@ -51,8 +52,8 @@ T0=$(date +%s%N)
 
 scratch_start "$C"
 docker cp "$REPO/supabase/migrations" "$C:/migrations" >/dev/null
-scratch_expected "$C" relink
-echo "== scratch database = production baseline: $(q relink -At -c "select count(*) || ' FKs to users(id), ' || count(*) filter (where condeferrable) || ' deferrable (' || count(*) filter (where condeferred) || ' initially deferred)' from pg_constraint where contype='f' and confrelid='public.users'::regclass"); function grants: $(q relink -At -c "select coalesce(proacl::text,'default') from pg_proc where oid='public.relink_user_id(text,text)'::regprocedure")"
+scratch_expected "$C" relink before:0001
+echo "== scratch database = production before 0001: $(q relink -At -c "select count(*) || ' FKs to users(id), ' || count(*) filter (where condeferrable) || ' deferrable (' || count(*) filter (where condeferred) || ' initially deferred)' from pg_constraint where contype='f' and confrelid='public.users'::regclass"); function grants: $(q relink -At -c "select coalesce(proacl::text,'default') from pg_proc where oid='public.relink_user_id(text,text)'::regprocedure")"
 
 q relink -v ON_ERROR_STOP=1 <<'SQL'
 \set QUIET on
@@ -353,7 +354,7 @@ END $$;
 SQL
 
 # ---------- 8. schema round trip (empty database, no data) ----------
-scratch_expected "$C" roundtrip
+scratch_expected "$C" roundtrip before:0001
 dump() { docker exec "$C" pg_dump -U postgres --schema-only --schema=public --no-owner roundtrip | grep -vE '^\\(un)?restrict |^-- Dumped (from|by) ' || true; }
 dump > "$WORK/before.sql"
 q roundtrip -v ON_ERROR_STOP=1 < "$REPO/supabase/migrations/0001_relink_user_id_cascade.sql" >/dev/null 2>&1

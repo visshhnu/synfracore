@@ -27,4 +27,13 @@ Conventions:
 
 | # | File | Status |
 |---|---|---|
-| 0001 | `0001_relink_user_id_cascade.sql` — ON UPDATE CASCADE on every key to `users(id)`; one-statement `relink_user_id()` (`docs/relink-user-id-cascade.md`) | proposed |
+| 0001 | `0001_relink_user_id_cascade.sql` — ON UPDATE CASCADE on every key to `users(id)`; one-statement `relink_user_id()` (`docs/relink-user-id-cascade.md`) | **applied 2026-12-16** |
+
+Apply log:
+- **0001, 2026-12-16 (owner):** exact file contents run in the Supabase SQL
+  Editor; "Run without RLS" chosen for the private `synfra_migrations`
+  backup tables. Verified after: 17 foreign keys to `users(id)`, 17
+  `ON UPDATE CASCADE`, 7 `DEFERRABLE`. Pending: a fresh schema-only dump
+  committed and `npm run check:db-drift` PASS against baseline + 0001
+  (until then, the 2026-12-16 pre-0001 dump correctly FAILS with 18
+  differences).

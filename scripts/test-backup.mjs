@@ -188,13 +188,14 @@ try {
   ok(/PG_MAX_MAJOR=17/.test(sh) && /PG_IMAGE="postgres:17-alpine"/.test(sh), "PG_MAX_MAJOR matches the pg_dump image");
 }
 
-// ---------- relink_user_id cascade: migration 0001 stays "proposed" ----------
+// ---------- relink_user_id cascade: migration 0001 (applied 2026-12-16) ----------
 {
   const mig = readFileSync(join(ROOT, "supabase/migrations/0001_relink_user_id_cascade.sql"), "utf8");
   const rb = readFileSync(join(ROOT, "supabase/migrations/rollback/0001_relink_user_id_cascade.sql"), "utf8");
   const t = readFileSync(join(ROOT, "scripts/backup/drill/relink-cascade-test.sh"), "utf8");
   const pkg = readFileSync(join(ROOT, "package.json"), "utf8");
-  ok(/^-- status: proposed$/m.test(mig) && /NOT RUN/.test(mig) && /NOT RUN/.test(rb), "migration 0001 is status: proposed; migration/rollback marked NOT RUN");
+  ok(/^-- status: applied 2026-12-16$/m.test(mig) && /APPLIED on production 2026-12-16/.test(mig), "migration 0001 is recorded as applied 2026-12-16");
+  ok((mig.match(/^-- status:/gm) || []).length === 1, "migration 0001 has exactly one status line");
   ok(!/^-- status:/m.test(rb), "rollback has no status line (check:db-drift never applies it)");
   ok(!/0001_relink|relink-cascade-test/.test(pkg), "nothing in package.json runs migration 0001 or its test");
   ok(/^BEGIN;/m.test(mig) && /^COMMIT;/m.test(mig) && /lock_timeout/.test(mig) && /still not ON UPDATE CASCADE/.test(mig), "migration: one transaction, lock_timeout, final check");
@@ -208,7 +209,7 @@ try {
   // its own "$@" to psql; neither is a script argument.
   const shellPart = t.split("<<'SQL'")[0].replace(/^q\(\) \{.*$/m, "");
   ok(t.includes("<<'SQL'") && !/postgres(ql)?:\/\/|SUPABASE_DB_URL|DB_URL/.test(t) && !/\$\{?[1-9@*]/.test(shellPart), "cascade test takes no connection string or argument");
-  ok(/scratch_start/.test(t) && /trap cleanup EXIT/.test(t) && /scratch_expected "\$C" relink/.test(t), "cascade test uses its own throwaway container built from the baseline");
+  ok(/scratch_start/.test(t) && /trap cleanup EXIT/.test(t) && /scratch_expected "\$C" relink before:0001/.test(t) && /scratch_expected "\$C" roundtrip before:0001/.test(t), "cascade test builds the pre-0001 state from the baseline in its own container");
 }
 
 // ---------- database source of truth: baseline, migrations, drift check ----------
