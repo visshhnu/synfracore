@@ -1272,8 +1272,8 @@ function) and no longer matched the repo's SQL files. Full list:
     `bash scripts/db/test-migrations.sh` (apply twice, checks, byte-exact
     rollback, re-apply). Current list and apply log:
     `supabase/migrations/README.md` (0001 applied 2026-12-16; 0002
-    `slug_aliases` and 0003 anon/authenticated TRUNCATE/TRIGGER/REFERENCES
-    revoke proposed).
+    `slug_aliases` and 0003 anon/authenticated TRUNCATE/TRIGGER/REFERENCES/
+    MAINTAIN revoke: approved 2026-12-16, not yet run).
   - `docs/*-schema.sql`, `docs/add-*.sql`, `docs/extend-*.sql`,
     `docs/rls-policies.sql`, `docs/grants-fix.sql`,
     `docs/relink-user-id-fix.sql` and `supabase/sql/2026-12-g0-progress.sql`

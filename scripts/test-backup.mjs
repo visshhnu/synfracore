@@ -248,7 +248,8 @@ try {
   const m2 = readFileSync(join(ROOT, "supabase/migrations/0002_slug_aliases.sql"), "utf8");
   const m3 = readFileSync(join(ROOT, "supabase/migrations/0003_revoke_anon_authenticated_ddl_privileges.sql"), "utf8");
   ok(/^-- status: proposed$/m.test(m2) && /^-- status: proposed$/m.test(m3) && /NOT RUN on production/.test(m2) && /NOT RUN on production/.test(m3), "0002 and 0003 are proposed / NOT RUN");
-  ok(/REVOKE TRUNCATE, TRIGGER, REFERENCES ON TABLE %s FROM anon, authenticated/.test(m3) && /REVOKE TRUNCATE, TRIGGER, REFERENCES ON TABLES FROM anon, authenticated/.test(m3) && !/service_role/.test(m3.replace(/--[^\n]*/g, "")), "0003 revokes only the three privileges, only from anon/authenticated, tables + defaults");
+  ok(/ARRAY\['TRUNCATE', 'TRIGGER', 'REFERENCES', 'MAINTAIN'\]/.test(m3) && /server_version_num'\)::int >= 170000/.test(m3), "0003 revokes MAINTAIN too, only on PostgreSQL 17+");
+  ok(/REVOKE %s ON TABLE %s FROM anon, authenticated/.test(m3) && /REVOKE %s ON TABLES FROM anon, authenticated/.test(m3) && !/service_role/.test(m3.replace(/--[^\n]*/g, "")), "0003 revokes only from anon/authenticated, tables + default privileges");
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   ok(pkg.scripts["check:migrations"] === "node scripts/db/check-migrations.mjs", "npm run check:migrations is wired");
   ok(!/test-migrations/.test(pkg.scripts.predeploy || ""), "scratch migration test (Docker) is not in predeploy");

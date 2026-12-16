@@ -4,7 +4,8 @@
 -- applies them.)
 -- =====================================================================
 -- Re-grants exactly what 0003 saved before it revoked anything
--- (synfra_migrations.grants_0003_backup): per table, and for the postgres
+-- (synfra_migrations.grants_0003_backup: TRUNCATE, TRIGGER, REFERENCES and,
+-- on PostgreSQL 17+, MAINTAIN): per table, and for the postgres
 -- role's default privileges on new tables. Nothing is hard-coded. A table
 -- saved by 0003 that no longer exists is skipped with a notice. Then drops
 -- the backup table, and synfra_migrations only if nothing else is left in

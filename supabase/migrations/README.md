@@ -38,8 +38,8 @@ Conventions:
 | # | File | Status |
 |---|---|---|
 | 0001 | `0001_relink_user_id_cascade.sql` — ON UPDATE CASCADE on every key to `users(id)`; one-statement `relink_user_id()` (`docs/relink-user-id-cascade.md`) | **applied 2026-12-16** |
-| 0002 | `0002_slug_aliases.sql` — creates `slug_aliases` (drift report F3) so CLAUDE.md's slug-rename step 2 works; SELECT only for anon/authenticated/service_role; seeds infrastructure → devops | proposed |
-| 0003 | `0003_revoke_anon_authenticated_ddl_privileges.sql` — revokes TRUNCATE, TRIGGER, REFERENCES from anon/authenticated on every public table and in the postgres default privileges (drift report F7/F8); everything else unchanged | proposed |
+| 0002 | `0002_slug_aliases.sql` — creates `slug_aliases` (drift report F3) so CLAUDE.md's slug-rename step 2 works; SELECT only for anon/authenticated/service_role; seeds infrastructure → devops | proposed (reviewed + approved 2026-12-16; not run) |
+| 0003 | `0003_revoke_anon_authenticated_ddl_privileges.sql` — revokes TRUNCATE, TRIGGER, REFERENCES and (PostgreSQL 17+) MAINTAIN from anon/authenticated on every public table and in the postgres default privileges (drift report F7/F8); everything else unchanged | proposed (reviewed + approved 2026-12-16; not run) |
 
 How to apply a proposed migration (owner): full backup first
 (`npm run backup:full`), `check:db-drift` PASS on a fresh dump, run the

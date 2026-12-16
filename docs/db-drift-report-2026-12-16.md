@@ -435,9 +435,9 @@ https://developers.cloudflare.com/workers/observability/logs/workers-logs/
 ## 6. Open decisions for the owner
 
 **Follow-up (2026-12-16, after this report):** 0001 applied by the owner.
-Proposed, not run: 0002 (`slug_aliases`, decision 1), 0003 (revoke
-TRUNCATE / TRIGGER / REFERENCES from anon/authenticated, part of decision
-3; MAINTAIN deliberately left for a separate decision). Decision 2:
+Approved on review, not run: 0002 (`slug_aliases`, decision 1), 0003
+(revoke TRUNCATE / TRIGGER / REFERENCES and, on PostgreSQL 17+, MAINTAIN
+from anon/authenticated, decision 3; MAINTAIN added on review). Decision 2:
 Instagram is now "not configured" in code until a migration adding its
 columns is applied (`lib/social/instagram.ts`,
 `INSTAGRAM_DB_COLUMNS_APPLIED`). The service_role GRANT rule (F8) is
