@@ -32,7 +32,12 @@ Conventions:
   below it), applies it twice, runs `scripts/db/migration-checks/NNNN.pre.sql`
   / `.post.sql` if present, rolls back and requires the public schema to be
   byte-identical to before, re-applies, and finally applies everything in
-  order.
+  order. Optional hooks: `NNNN.before-dump` (a repo path to a dump the
+  pre-migration and rolled-back states must equal byte for byte) and
+  `NNNN.after-matches-repo` (after the migration, the schema must equal
+  baseline + the migrations below NNNN). 0004 uses both: its pre hook puts
+  production's CRLF body in place, so the test starts from the
+  2026-12-16b dump exactly.
 - Never edit `../schema/baseline.sql` or a migration already `applied`.
 
 | # | File | Status |
@@ -40,11 +45,13 @@ Conventions:
 | 0001 | `0001_relink_user_id_cascade.sql` — ON UPDATE CASCADE on every key to `users(id)`; one-statement `relink_user_id()` (`docs/relink-user-id-cascade.md`) | **applied 2026-12-16** |
 | 0002 | `0002_slug_aliases.sql` — creates `slug_aliases` (drift report F3) so CLAUDE.md's slug-rename step 2 works; SELECT only for anon/authenticated/service_role; seeds infrastructure → devops | **applied 2026-12-16** |
 | 0003 | `0003_revoke_anon_authenticated_ddl_privileges.sql` — revokes TRUNCATE, TRIGGER, REFERENCES and (PostgreSQL 17+) MAINTAIN from anon/authenticated on every public table and in the postgres default privileges (drift report F7/F8); everything else unchanged | **applied 2026-12-16** |
+| 0004 | `0004_relink_user_id_exact_body.sql` — re-creates `relink_user_id()` with 0001's exact body (production stored it without the comments and with CRLF via the SQL Editor); EXECUTE service_role only, checked. Rollback restores production's CRLF body (stored `-text`) | proposed (owner decision 2026-12-16, option b; not run) |
 
 How to apply a proposed migration (owner): full backup first
 (`npm run backup:full`), `check:db-drift` PASS on a fresh dump, run the
-exact file (`psql -f <file>`; the SQL Editor, pasted whole, only for a
-migration with no function body — see the 0001 note below), take a new dump,
+exact file with `psql -f` (exact command: `docs/OPERATIONAL-GUIDE.md` §4,
+"Running a migration with psql -f"; not the SQL Editor — see the 0001 note
+below), take a new dump,
 `check:db-drift -- <dump> --with-proposed` PASS, then a PR that marks it
 `status: applied YYYY-MM-DD`, commits the dump and adds an apply-log line.
 The SQL Editor's "no RLS" warning for `synfra_migrations.*` backup tables
@@ -63,8 +70,9 @@ Apply log:
   CRLF line endings; 0001's body has two `--` comment lines and LF. The
   statements, `SET search_path` and grants are identical, so
   behaviour is the same. This is the one remaining `check:db-drift`
-  difference; owner decision open (record production's body in a 0004,
-  or re-create 0001's body with `psql -f`). 0001 itself is not edited.
+  difference. Owner decision 2026-12-16: re-create 0001's body (option b)
+  with proposed migration 0004, run via `psql -f`. 0001 itself is not
+  edited.
 - **0002, 2026-12-16 (owner, from main be30455):** verified after:
   `slug_aliases` has 1 row (academy infrastructure → devops).
 - **0003, 2026-12-16 (owner, from main be30455):** verified after: 292

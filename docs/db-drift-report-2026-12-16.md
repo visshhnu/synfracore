@@ -449,7 +449,9 @@ FAILS with one difference — production's `relink_user_id(text,text)` body has 
 CRLF line endings; 0001's body has two `--` comment lines and LF. The
 statements, `SET search_path` and grants are identical, so
 behaviour is the same. All other
-findings this report lists as fixed by 0001-0003 match the repo.
+findings this report lists as fixed by 0001-0003 match the repo. Owner
+decision: proposed migration 0004 re-creates 0001's exact body, run with
+`psql -f`.
 
 
 1. F3 `slug_aliases`: create by migration, or drop CLAUDE.md step 2.

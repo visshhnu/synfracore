@@ -253,6 +253,16 @@ try {
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   ok(pkg.scripts["check:migrations"] === "node scripts/db/check-migrations.mjs", "npm run check:migrations is wired");
   ok(!/test-migrations/.test(pkg.scripts.predeploy || ""), "scratch migration test (Docker) is not in predeploy");
+  // 0004: 0001's exact body; rollback = production's CRLF body, kept by -text.
+  const m4 = readFileSync(join(ROOT, "supabase/migrations/0004_relink_user_id_exact_body.sql"), "latin1");
+  const r4 = readFileSync(join(ROOT, "supabase/migrations/rollback/0004_relink_user_id_exact_body.sql"), "latin1");
+  const m1 = readFileSync(join(ROOT, "supabase/migrations/0001_relink_user_id_cascade.sql"), "latin1");
+  const fn = (t) => { const i = t.indexOf("CREATE OR REPLACE FUNCTION public.relink_user_id"); return i < 0 ? "" : t.slice(i, t.indexOf("$$;", i) + 3); };
+  ok(fn(m4) !== "" && fn(m4) === fn(m1) && !/\r/.test(m4), "0004 carries 0001's function statement exactly (no CR)");
+  ok(/^-- status: proposed$/m.test(m4) && /SET LOCAL lock_timeout = '5s'/.test(m4) && /has_function_privilege\('service_role'/.test(m4) && /IN \('anon', 'authenticated'\)/.test(m4), "0004: proposed, lock_timeout 5s, EXECUTE check");
+  const crlfBody = (t) => { const i = t.indexOf("CREATE OR REPLACE FUNCTION public.relink_user_id"); const a = t.indexOf("AS $$", i) + 5; return t.slice(a, t.indexOf("$$;", a)); };
+  ok(/^\r\nBEGIN\r\n[\s\S]*END;\r\n$/.test(crlfBody(r4)) && !/--/.test(crlfBody(r4)) && (r4.match(/\r/g) || []).length === 7, "rollback 0004 holds production's CRLF body (7 CR, no comments)");
+  ok(/^supabase\/migrations\/rollback\/0004_relink_user_id_exact_body\.sql -text$/m.test(readFileSync(join(ROOT, ".gitattributes"), "utf8")), "rollback 0004 is stored -text");
   // Byte-exact dump comparison: filter inside the container, never with a host
   // grep (a Windows/MSYS grep drops CR bytes, hiding line-ending differences).
   for (const f of ["scripts/db/check-db-drift.sh", "scripts/db/test-migrations.sh", "scripts/backup/drill/relink-cascade-test.sh"]) {

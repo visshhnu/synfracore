@@ -1286,11 +1286,11 @@ function) and no longer matched the repo's SQL files. Full list:
     the SQL Editor for 0001 was not byte-for-byte the file (why the
     comments went missing is (needs verification); the CRLF points to a
     Windows clipboard paste). Everything 0002 and 0003 changed matches the
-    repo. Owner decision open: (a) record production's body as the truth
-    in a migration 0004 (no-op on production), or (b) a proposed 0004
-    that re-creates 0001's exact body, run with `psql -f`. Until then
-    the monthly check is expected to show this one difference and
-    nothing else — any other difference is new drift.
+    repo. Owner decision (2026-12-16): option (b), migration
+    `0004_relink_user_id_exact_body.sql` (proposed) re-creates 0001's
+    exact body; run it with `psql -f` (next point). Until it is applied
+    the drift check is expected to show this one difference and nothing
+    else — any other difference is new drift.
   - **Line endings count.** `check:db-drift` compares bytes, CR
     included. Since 2026-12-16 its dumps are filtered inside the
     container (`scratch_dump` in `scripts/db/scratch-lib.sh`): a
@@ -1313,9 +1313,37 @@ function) and no longer matched the repo's SQL files. Full list:
   `supabase/migrations/NNNN_name.sql` (+ rollback), get it reviewed and
   merged, test it on a scratch database built from the baseline (see
   `scripts/backup/drill/relink-cascade-test.sh` for the pattern), take a
-  full backup, run the file unchanged (pasted whole into the SQL Editor,
-  or `psql -f`), then record it (next point). Read-only queries (the
+  full backup, run the file unchanged with `psql -f` (below; the SQL
+  Editor stored 0001's function body with its comments dropped and CRLF
+  line endings, so it is not byte-exact), then record it (next point). Read-only queries (the
   monthly premium-demand count, the checks in runbooks) are fine.
+- **Running a migration with `psql -f` (owner).** In WSL, in a working
+  copy of the merged `main` (`/mnt/d/synfracore` or the build folder;
+  git checks migrations out with LF line endings, `.gitattributes`
+  `eol=lf`), after a full backup (`npm run backup:full`):
+  ```bash
+  cd /mnt/d/synfracore && git switch main && git pull --ff-only
+  MIG=0004_relink_user_id_exact_body.sql                # the reviewed file, by name
+  read -rs SUPABASE_DB_URL && export SUPABASE_DB_URL     # Session pooler string, from the password manager; not echoed
+  node scripts/backup/pg-env.mjs SUPABASE_DB_URL /tmp/pg.env   # libpq env file, 0600: the URL is never on a command line
+  docker run --rm --env-file /tmp/pg.env \
+    -v "$PWD/supabase/migrations:/migrations:ro" postgres:17-alpine \
+    psql -X -v ON_ERROR_STOP=1 -f "/migrations/$MIG"
+  rm -f /tmp/pg.env; unset SUPABASE_DB_URL
+  ```
+  - `-X` skips any `.psqlrc`; `ON_ERROR_STOP=1` stops at the first
+    error, and each migration is one transaction, so an error changes
+    nothing. Expected output ends with `COMMIT`; `ROLLBACK` or an
+    `ERROR` line means nothing was applied.
+  - The folder is mounted read-only; psql reads the file's exact bytes.
+  - Then take a new schema dump (next point) and run
+    `npm run check:db-drift -- <dump> --with-proposed`; it must PASS.
+    Then a PR marks the migration `status: applied <date>` and commits
+    the dump.
+  - For 0004 specifically: before running it, the drift check on a
+    fresh dump must show only the `relink_user_id` difference above;
+    after it, `check:db-drift --with-proposed` must PASS with nothing
+    different.
 - **Monthly owner step (same day as the backup): dump the schema and run
   the drift check.** In WSL, in your working copy (`/mnt/d/synfracore`)
   or the build folder:

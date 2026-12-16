@@ -1,0 +1,1 @@
+Marker read by scripts/db/test-migrations.sh: after 0004, the public schema must equal baseline + migrations below 0004 (0001's body), byte for byte.

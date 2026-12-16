@@ -22,3 +22,5 @@ supabase/schema/prod-schema-*.sql -text
 # The baseline is production's dump with the same CRLF bytes in two
 # function bodies; check:db-drift compares it byte-for-byte.
 supabase/schema/baseline.sql -text
+# Rollback 0004 restores production's CRLF function body; keep its bytes.
+supabase/migrations/rollback/0004_relink_user_id_exact_body.sql -text
