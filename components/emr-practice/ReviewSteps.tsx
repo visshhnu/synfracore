@@ -140,23 +140,27 @@ export function SdohStep({ review, codes, onChange, targetIndex, onTarget, codeL
   return (
     <div>
       <p style={introStyle}>
-        Add the social determinants of health (SDOH) codes this chart supports. Guideline I.B.14 lets you code SDOH from
-        clinician documentation and from what the patient reports, so use the patient-interview answers on the OASIS
-        excerpt (B1300, D0700, M1100, A1255). An SDOH code is never the primary diagnosis. If nothing supports a code,
-        leave the rows empty. Use Code search (Ctrl+K) or type a code.
+        Add the social determinants of health (SDOH) codes this chart supports. Use the patient-interview answers on the
+        OASIS excerpt (B1300, D0700, M1100, A1255) as a screen, then code what the record documents: guideline I.B.14 lets
+        you code SDOH from clinician documentation and signed-off patient reports, and I.C.21.c.17 says to code SDOH when
+        the problem is documented. An SDOH code is never the primary diagnosis. If nothing supports a code, leave the rows
+        empty. Use Code search (Ctrl+K) or type a code.
       </p>
       <details style={{ fontSize: "12px", color: "var(--text-2)", margin: "0 0 12px" }}>
-        <summary style={{ cursor: "pointer", fontWeight: 600 }}>Hint: common agency mapping (follow your agency&apos;s policy)</summary>
+        <summary style={{ cursor: "pointer", fontWeight: 600 }}>Hint: screen first, then code what is documented (follow your agency&apos;s policy)</summary>
         <ul style={{ margin: "6px 0 0", paddingLeft: "18px", lineHeight: 1.6, listStyle: "disc" }}>
-          <li>B1300 health literacy: answer 2, 3 or 4 → Z55.6</li>
-          <li>D0700 social isolation: answer 2, 3 or 4 → Z60.4</li>
-          <li>M1100 row A, patient lives alone → Z60.2</li>
-          <li>A1255 transportation: answer 0 (Yes) → Z59.82. Careful: in A1255, 0 means Yes and 1 means No.</li>
-          <li>B1300 or D0700 answer 0 or 1, A1255 answer 1 (No), or any 7 (declines) or 8 (unable to respond) → no code</li>
+          <li>Screen positive: B1300 or D0700 answer 2, 3 or 4; M1100 row A (lives alone); A1255 answer 0 (Yes). Careful: in A1255, 0 means Yes and 1 means No.</li>
+          <li>No code: B1300 or D0700 answer 0 or 1, A1255 answer 1 (No), or any 7 (declines) or 8 (unable to respond).</li>
+          <li>A positive screen is not a code. Find the clinician comment or chart line that documents the problem:</li>
+          <li>B1300 + needs help reading or understanding health information → Z55.6 (Index: Problem, health literacy)</li>
+          <li>D0700 + documented social isolation (cut off from people, stopped going out) → Z60.4 (Index: Isolation, social; &apos;Social isolation&apos; is an inclusion term)</li>
+          <li>D0700 + loneliness only → no SDOH code. Loneliness indexes to R45.89, a symptom code that needs the provider&apos;s documentation, so flag it to the clinician.</li>
+          <li>M1100 lives alone + a documented risk or unmet need for help at home → Z60.2. Living alone by itself is not coded (I.C.21.c.17).</li>
+          <li>A1255 + documented transport problem (missed visits, no ride) → Z59.82 (Index: Unreliable transportation)</li>
         </ul>
         <p style={{ margin: "6px 0 0" }}>
-          Z60.4&apos;s official title is &apos;Social exclusion and rejection&apos;. This is a common agency mapping for
-          loneliness/isolation; some agencies don&apos;t code it. Follow your agency&apos;s policy.
+          Index entries are from the FY 2027 ICD-10-CM Index (CDC/NCHS). Z60.4&apos;s title is &apos;Social exclusion and
+          rejection&apos;; don&apos;t pick it for the word &apos;lonely&apos;.
         </p>
       </details>
 
@@ -185,7 +189,7 @@ export function SdohStep({ review, codes, onChange, targetIndex, onTarget, codeL
             return (
               <div key={a.code} style={resultBox(true)}>
                 <strong>✅ {a.code}</strong> — from {a.fromItem} &ldquo;{a.response}&rdquo;. {a.why}{" "}
-                {ev && <ShowMeLinks evidence={[ev]} onShowMe={onShowMe} />}
+                <ShowMeLinks evidence={ev && ev.page !== a.evidence.page ? [a.evidence, ev] : [a.evidence]} onShowMe={onShowMe} />
                 <div style={{ marginTop: "4px" }}><strong>Source:</strong> {a.source}</div>
               </div>
             );
@@ -195,7 +199,7 @@ export function SdohStep({ review, codes, onChange, targetIndex, onTarget, codeL
             return (
               <div key={a.code} style={resultBox(false)}>
                 <strong>❌ Missed {a.code}</strong> — {a.fromItem} is &ldquo;{a.response}&rdquo;. {a.why}{" "}
-                {ev && <ShowMeLinks evidence={[ev]} onShowMe={onShowMe} />}
+                <ShowMeLinks evidence={ev && ev.page !== a.evidence.page ? [a.evidence, ev] : [a.evidence]} onShowMe={onShowMe} />
                 <div style={{ marginTop: "4px" }}><strong>Source:</strong> {a.source}</div>
                 <div style={{ marginTop: "4px" }}><strong>What a senior coder does next:</strong> Add {a.code} as an other diagnosis (M1023 and Locator 13), never as the primary.</div>
               </div>
@@ -210,7 +214,7 @@ export function SdohStep({ review, codes, onChange, targetIndex, onTarget, codeL
                   ? <>{w.explanation.fromItem} is &ldquo;{w.explanation.response}&rdquo;. {w.explanation.reason}</>
                   : <>no OASIS answer or note in this chart supports it. Code SDOH only from what the clinician documented or the patient reported.</>}
                 {" "}{ev && <ShowMeLinks evidence={[ev]} onShowMe={onShowMe} />}
-                <div style={{ marginTop: "4px" }}><strong>Source:</strong> ICD-10-CM Official Guidelines I.B.14{w.explanation ? `; OASIS-E2 Guidance Manual, ${w.explanation.fromItem}` : ""}</div>
+                <div style={{ marginTop: "4px" }}><strong>Source:</strong> ICD-10-CM Official Guidelines I.B.14, I.C.21.c.17{w.explanation ? `; OASIS-E2 Guidance Manual, ${w.explanation.fromItem}` : ""}</div>
                 <div style={{ marginTop: "4px" }}><strong>What a senior coder does next:</strong> Remove {w.code}.</div>
               </div>
             );

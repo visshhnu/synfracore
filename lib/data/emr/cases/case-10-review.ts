@@ -276,16 +276,14 @@ const review: CaseReview = {
     },
   ],
 
-  sdohAnswer: [
+  sdohAnswer: [],
+  sdohNotCoded: [
     {
-      code: "Z60.2",
       fromItem: "M1100",
       response: "A – Patient lives alone",
-      why: "M1100 is row A: he lives alone, and his son visits daily. Common agency mapping: M1100 row A → Z60.2. Follow your agency's policy.",
-      source: "ICD-10-CM Official Guidelines I.B.14; OASIS-E2 Guidance Manual, M1100, pp. 117–118",
+      wouldBeCode: "Z60.2",
+      reason: "M1100 is row A (lives alone), a positive screen, but the record documents no risk or unmet need: he is independent in most ADLs with his cane and his son visits daily. Living alone by itself does not support Z60.2 (guideline I.C.21.c.17), so no code.",
     },
-  ],
-  sdohNotCoded: [
     {
       fromItem: "B1300",
       response: "0 – Never",
@@ -296,7 +294,7 @@ const review: CaseReview = {
       fromItem: "D0700",
       response: "1 – Rarely",
       wouldBeCode: "Z60.4",
-      reason: "D0700 is 1 (Rarely), so no code. Z60.4's official title is 'Social exclusion and rejection'. This is a common agency mapping for loneliness/isolation; some agencies don't code it. Follow your agency's policy.",
+      reason: "D0700 is 1 (Rarely), so no code. If a positive answer is documented as social isolation, the FY 2027 Index (Isolation, social) leads to Z60.4; loneliness alone indexes to R45.89, which needs the provider's documentation.",
     },
     {
       fromItem: "A1255",

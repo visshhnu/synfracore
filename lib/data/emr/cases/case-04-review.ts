@@ -281,8 +281,9 @@ const review: CaseReview = {
       code: "Z60.4",
       fromItem: "D0700",
       response: "3 – Often",
-      why: "D0700 is 3 (Often): he often feels cut off from his friends. Common agency mapping: D0700 answers 2, 3 or 4 → Z60.4. Z60.4's official title is 'Social exclusion and rejection'; some agencies don't code it. Follow your agency's policy.",
-      source: "ICD-10-CM Official Guidelines I.B.14; OASIS-E2 Guidance Manual, D0700, pp. 113–114",
+      why: "D0700 is 3 (Often), a positive screen. The clinician's comment documents social isolation: since the wound opened he has stopped going to his weekly card group and feels cut off from his friends. The FY 2027 Index sends 'Isolation, social' to Z60.4, whose Tabular inclusion terms list 'Social isolation'.",
+      source: "ICD-10-CM Official Guidelines I.B.14, I.C.21.c.17; FY 2027 ICD-10-CM Index: Isolation, social; OASIS-E2 Guidance Manual, D0700, pp. 113–114",
+      evidence: { page: "OASIS-E2 Excerpt (2 of 2)", quote: "stopped going to his weekly card group and often feels cut off from his friends" },
     },
   ],
   sdohNotCoded: [
@@ -309,7 +310,7 @@ const review: CaseReview = {
   learningPoints: [
     "\"All consistent\" is a real answer: every OASIS item here matches the chart, including M1311 = 0, because a venous ulcer is not a pressure ulcer.",
     "Check every dose on Locator 10 against the Medication Profile; one wrong number is a finding.",
-    "A patient can live with a spouse and still report feeling isolated: D0700 = 3 supports Z60.4 under the common mapping, while M1100 row B supports no code.",
+    "A patient can live with a spouse and still be socially isolated: the D0700 comment documents isolation, so Z60.4 (Index: Isolation, social), while M1100 row B supports no code.",
   ],
 
   reviewedBy: "pending",

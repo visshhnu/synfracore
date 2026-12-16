@@ -284,8 +284,9 @@ const review: CaseReview = {
       code: "Z55.6",
       fromItem: "B1300",
       response: "3 – Often",
-      why: "B1300 is 3 (Often): he often needs his son to explain papers from the doctor. Common agency mapping: B1300 answers 2, 3 or 4 → Z55.6. Follow your agency's policy.",
-      source: "ICD-10-CM Official Guidelines I.B.14; OASIS-E2 Guidance Manual, B1300, pp. 70–71",
+      why: "B1300 is 3 (Often), a positive screen. The clinician's comment documents the problem: he often has his son explain the papers he brings home from the doctor.",
+      source: "ICD-10-CM Official Guidelines I.B.14, I.C.21.c.17; FY 2027 ICD-10-CM Index: Problem, health literacy; OASIS-E2 Guidance Manual, B1300, pp. 70–71",
+      evidence: { page: "OASIS-E2 Excerpt (2 of 2)", quote: "often has his son explain the papers" },
     },
   ],
   sdohNotCoded: [
@@ -293,7 +294,7 @@ const review: CaseReview = {
       fromItem: "D0700",
       response: "0 – Never",
       wouldBeCode: "Z60.4",
-      reason: "D0700 is 0 (Never), so no code. Z60.4's official title is 'Social exclusion and rejection'. This is a common agency mapping for loneliness/isolation; some agencies don't code it. Follow your agency's policy.",
+      reason: "D0700 is 0 (Never), so no code. If a positive answer is documented as social isolation, the FY 2027 Index (Isolation, social) leads to Z60.4; loneliness alone indexes to R45.89, which needs the provider's documentation.",
     },
     {
       fromItem: "M1100",

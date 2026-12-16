@@ -1,6 +1,6 @@
 {
   "_note": "Answer keys of the Practice EMR cases, as of main 2911e87 (before EMR v2.1). validate:emr-cases fails if any case's answer key differs from this file. Do not edit by hand: change the case on purpose, then run `node scripts/validate-emr-cases.mjs --update-answer-key-snapshot` and say so in the task report.",
-  "generatedFrom": "main 2911e87 for cases (coding keys unchanged); reviewCases set on purpose by EMR v3 — case-01 fix round (O0110 Z1 row id, Locator 17) and cases 02-10 (feat/emr-v3-oasis-poc)",
+  "generatedFrom": "main 2911e87 for cases (coding keys unchanged); reviewCases set on purpose by EMR v3 — case-01 fix round (O0110 Z1 row id, Locator 17) and cases 02-10 (feat/emr-v3-oasis-poc); SDOH keys of case-02, case-09 and case-10 cleared on purpose by fix/emr-sdoh-rules (2026-12-16: the code follows documentation, I.C.21.c.17)",
   "cases": {
     "case-01": {
       "primary": {
@@ -420,9 +420,7 @@
           "no action"
         ]
       ],
-      "sdoh": [
-        "Z60.2"
-      ]
+      "sdoh": []
     },
     "case-03": {
       "oasis": [
@@ -1079,9 +1077,7 @@
           "no action"
         ]
       ],
-      "sdoh": [
-        "Z60.4"
-      ]
+      "sdoh": []
     },
     "case-10": {
       "oasis": [
@@ -1174,9 +1170,7 @@
           "no action"
         ]
       ],
-      "sdoh": [
-        "Z60.2"
-      ]
+      "sdoh": []
     }
   }
 }

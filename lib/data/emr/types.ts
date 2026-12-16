@@ -148,7 +148,13 @@ export type SdohAnswer = {
   /** Exactly as printed on the OASIS excerpt page. */
   response: string;
   why: string;
+  /** Must cite guideline I.B.14, I.C.21.c.17, the code's FY 2027 ICD-10-CM
+   * Index entry and the OASIS-E2 manual page (lib/emr-practice/sdohRules.ts). */
   source: string;
+  /** The documented problem/risk line that supports the code — a clinician
+   * comment or chart line, never the OASIS answer row itself. The answer is
+   * a screen; the code follows the documentation (I.C.21.c.17). */
+  evidence: ReviewEvidence;
 };
 
 export type SdohNotCoded = {
@@ -156,6 +162,9 @@ export type SdohNotCoded = {
   response: string;
   /** The code a learner might wrongly add from this item. */
   wouldBeCode: string;
+  /** When the answer screens positive but the record does not document the
+   * problem, the reason gives that rule: I.C.21.c.17, or for D0700
+   * loneliness, R45.89 + provider documentation + flag to the clinician. */
   reason: string;
 };
 

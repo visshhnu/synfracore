@@ -269,21 +269,19 @@ const review: CaseReview = {
     },
   ],
 
-  sdohAnswer: [
+  sdohAnswer: [],
+  sdohNotCoded: [
     {
-      code: "Z60.4",
       fromItem: "D0700",
       response: "2 – Sometimes",
-      why: "D0700 is 2 (Sometimes): she sometimes feels lonely during the afternoons. Common agency mapping: D0700 answers 2, 3 or 4 → Z60.4. Z60.4's official title is 'Social exclusion and rejection'; some agencies don't code it. Follow your agency's policy.",
-      source: "ICD-10-CM Official Guidelines I.B.14; OASIS-E2 Guidance Manual, D0700, pp. 113–114",
+      wouldBeCode: "Z60.4",
+      reason: "D0700 is 2 (Sometimes), a positive screen, but the comment documents loneliness only ('sometimes feels lonely during the long afternoons'), not social isolation. The FY 2027 Index sends Loneliness to R45.89, a symptom code that needs the provider's documentation, so don't code it from OASIS: flag it to the clinician. Z60.4 is for documented social isolation.",
     },
-  ],
-  sdohNotCoded: [
     {
       fromItem: "B1300",
       response: "1 – Rarely",
       wouldBeCode: "Z55.6",
-      reason: "B1300 is 1 (Rarely). Only answers 2, 3 or 4 lead to Z55.6, so no code.",
+      reason: "B1300 is 1 (Rarely). Only answers 2, 3 or 4 screen positive, so no code.",
     },
     {
       fromItem: "A1255",

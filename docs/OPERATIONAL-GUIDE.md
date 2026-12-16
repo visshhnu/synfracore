@@ -474,12 +474,23 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     interview answers must be printed as OASIS-E2 responses ("2 –
     Sometimes", "0 – Yes", "A – Patient lives alone"), with the number
     matching the label; codes are billable, follow the mapping, are
-    triggered only by B1300/D0700 2/3/4, M1100 row A or **A1255 = 0 (Yes —
-    0 means Yes in A1255)**, their trigger line is on the excerpt, and are
-    never primary. Once all 10 cases have a review, the set must keep at
+    screened positive only by B1300/D0700 2/3/4, M1100 row A or **A1255 = 0
+    (Yes — 0 means Yes in A1255)**, their screen line is on the excerpt,
+    and are never primary. **Updated 2026-12-16 (fix/emr-sdoh-rules): the
+    answer is a screen; the code follows the documentation.** Every key
+    code cites a documented problem/risk line (`evidence`, never the OASIS
+    answer row) that describes its problem, plus guideline I.C.21.c.17 and
+    its FY 2027 ICD-10-CM Index entry (`lib/emr-practice/sdohRules.ts`,
+    shared with `test:emr-v3`). A screen-positive answer with no documented
+    problem is "not coded" and its reason gives the rule (I.C.21.c.17; for
+    D0700 loneliness, R45.89 + provider documentation + flag to the
+    clinician). Once all 10 cases have a review, the set must keep at
     least one case with zero OASIS findings, one with zero POC findings,
-    and each SDOH pattern (Z60.2, Z59.82 from A1255 = 0, Z60.4 from
-    D0700 = 3, Z55.6 from B1300 = 4, A1255 = 7 declined → no code). The
+    and each SDOH pattern (Z60.2 with a documented need for help, M1100
+    row A with no documented problem → not coded, Z59.82 from A1255 = 0,
+    Z60.4 from D0700 = 3 with documented isolation, D0700 positive for
+    loneliness only → not coded, Z55.6 from B1300 = 4, A1255 = 7 declined
+    → no code). The
     review keys are locked in the snapshot's `reviewCases` (same
     `--update-answer-key-snapshot` procedure). Mutation-tested on
     2026-12-12: 10 planted defects, all caught; the fix round added 14 more
@@ -997,14 +1008,21 @@ covered by the architecture overview above.
       right status and action; consistent items count too.
     - Step 5 SDOH: code rows with the same typed-code lookup and Code search
       (Ctrl+K fills the SDOH row last clicked). +1 per right code, −1 per
-      wrong code, floor 0. Mapping (labelled "common agency mapping —
-      follow your agency's policy", behind a collapsed hint): B1300 2/3/4 →
-      Z55.6, D0700 2/3/4 → Z60.4, M1100 row A (lives alone) → Z60.2,
-      A1255 = 0 (Yes) → Z59.82. A1255 is the reverse of B1300/D0700: 0 =
-      Yes, 1 = No (OASIS-E2 change table p. 1; manual pp. 50–51). Any 7
-      (declines) or 8 (unable) is never coded or filled in from other
-      sources. The hint also says Z60.4's official title is "Social
-      exclusion and rejection" and that some agencies don't code it.
+      wrong code, floor 0. Rule (updated 2026-12-16, fix/emr-sdoh-rules;
+      collapsed hint "screen first, then code what is documented"): B1300/
+      D0700 2/3/4, M1100 row A and A1255 = 0 (Yes) are positive SCREENS;
+      the code follows the documented problem (I.C.21.c.17). B1300 + needs
+      help with health information → Z55.6; D0700 + documented social
+      isolation → Z60.4 (FY 2027 Index: Isolation, social; Tabular
+      inclusion term "Social isolation"); D0700 + loneliness only → no
+      code, flag to the clinician (Index: Loneliness → R45.89, a symptom
+      code that needs provider documentation — the I.B.14 exception covers
+      Chapter 21 only); M1100 lives alone + documented risk or unmet need →
+      Z60.2, living alone by itself → no code; A1255 + documented transport
+      problem → Z59.82. A1255 is the reverse of B1300/D0700: 0 = Yes, 1 =
+      No (OASIS-E2 change table p. 1; manual pp. 50–51). Any 7 (declines)
+      or 8 (unable) is never coded or filled in from other sources.
+      Feedback "Show me" links open the documented problem line first.
     - Feedback per item: ✅/❌, your answer vs the key, Why, "Show me"
       (opens the packet page and highlights the evidence line —
       `PacketViewer.goToQuote`), Source, and what a senior coder does

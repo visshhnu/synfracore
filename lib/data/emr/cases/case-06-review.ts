@@ -296,7 +296,7 @@ const review: CaseReview = {
       fromItem: "D0700",
       response: "1 – Rarely",
       wouldBeCode: "Z60.4",
-      reason: "D0700 is 1 (Rarely), so no code. Z60.4's official title is 'Social exclusion and rejection'. This is a common agency mapping for loneliness/isolation; some agencies don't code it. Follow your agency's policy.",
+      reason: "D0700 is 1 (Rarely), so no code. If a positive answer is documented as social isolation, the FY 2027 Index (Isolation, social) leads to Z60.4; loneliness alone indexes to R45.89, which needs the provider's documentation.",
     },
     {
       fromItem: "M1100",

@@ -300,27 +300,25 @@ const review: CaseReview = {
     },
   ],
 
-  sdohAnswer: [
+  sdohAnswer: [],
+  sdohNotCoded: [
     {
-      code: "Z60.2",
       fromItem: "M1100",
       response: "A – Patient lives alone",
-      why: "M1100 is row A: he lives alone, and his daughter visits twice a week. Common agency mapping: M1100 row A → Z60.2. Follow your agency's policy.",
-      source: "ICD-10-CM Official Guidelines I.B.14; OASIS-E2 Guidance Manual, M1100, pp. 117–118",
+      wouldBeCode: "Z60.2",
+      reason: "M1100 is row A (lives alone), a positive screen, but the record documents no risk or unmet need: he is independent with most ADLs and his daughter visits twice a week. Living alone by itself does not support Z60.2 (guideline I.C.21.c.17), so no code.",
     },
-  ],
-  sdohNotCoded: [
     {
       fromItem: "B1300",
       response: "1 – Rarely",
       wouldBeCode: "Z55.6",
-      reason: "B1300 is 1 (Rarely). His trouble is seeing the syringe lines, which is vision, not health literacy. Only B1300 answers 2, 3 or 4 lead to Z55.6.",
+      reason: "B1300 is 1 (Rarely). His trouble is seeing the syringe lines, which is vision, not health literacy. Only B1300 answers 2, 3 or 4 screen positive.",
     },
     {
       fromItem: "D0700",
       response: "0 – Never",
       wouldBeCode: "Z60.4",
-      reason: "D0700 is 0 (Never). Living alone is coded from M1100, not from D0700. Z60.4's official title is 'Social exclusion and rejection'. This is a common agency mapping for loneliness/isolation; some agencies don't code it. Follow your agency's policy.",
+      reason: "D0700 is 0 (Never), so no code. Living alone is an M1100 answer, not a D0700 one. If a positive answer is documented as social isolation, the FY 2027 Index (Isolation, social) leads to Z60.4; loneliness alone indexes to R45.89, which needs the provider's documentation.",
     },
     {
       fromItem: "A1255",
@@ -333,7 +331,7 @@ const review: CaseReview = {
   learningPoints: [
     "When the record documents diabetes, M1028 must include 2. A diabetes code in the final coding and M1028 = 3 cannot both be right, so send the evidence to the clinician.",
     "Locator 15 must carry every safety measure the physician ordered, not only the standard fall precautions.",
-    "Code SDOH from the item that asks about it: living alone is Z60.2 from M1100, and a vision problem is not a health-literacy answer.",
+    "An OASIS answer is a screen, not a code: living alone supports Z60.2 only when the record documents a risk or unmet need (I.C.21.c.17), and a vision problem is not a health-literacy answer.",
   ],
 
   reviewedBy: "pending",

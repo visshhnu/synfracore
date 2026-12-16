@@ -72,9 +72,15 @@
 //      required secondaries; M1028 agrees with the codes; M1033 10 is
 //      exclusive; M1311 never counts Stage 1; O0110 oxygen/dialysis ⇔
 //      Z99.81/Z99.2. SDOH: billable, mapped B1300→Z55.6, D0700→Z60.4,
-//      M1100→Z60.2, A1255→Z59.82, triggered only by 2/3/4, "alone", "Yes",
-//      and the trigger line is on the excerpt; never primary. Review keys
-//      are locked in the snapshot's "reviewCases".
+//      M1100→Z60.2, A1255→Z59.82; the OASIS answer is a SCREEN (2/3/4,
+//      "alone", "Yes") and the screen line is on the excerpt; never primary.
+//      The CODE follows the documentation (lib/emr-practice/sdohRules.ts):
+//      every key code cites a documented problem/risk line (not the OASIS
+//      answer row) that describes its problem, plus guideline I.C.21.c.17
+//      and its FY 2027 ICD-10-CM Index entry. A screen-positive answer with
+//      no documented problem is "not coded", and its reason gives the rule
+//      (I.C.21.c.17; for D0700 loneliness, R45.89 + provider + flag).
+//      Review keys are locked in the snapshot's "reviewCases".
 //
 // Run with: npm run validate:emr-cases
 
@@ -104,6 +110,7 @@ function loadModule(entryPoint) {
 const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
 const { billableCodes, billableDescriptions, instructionalNotes } = loadIcd10Data(ROOT);
 const { buildPacket } = loadModule(join(ROOT, "lib/emr-practice/packet.ts"));
+const { screenPositive, checkSdohKey, checkSdohNotCodedPositive } = loadModule(join(ROOT, "lib/emr-practice/sdohRules.ts"));
 
 const failures = [];
 
@@ -564,12 +571,8 @@ function checkV3(c) {
   if (SDOH_CATEGORY.test(c.answer.primary.code)) failures.push(`${label}: an SDOH code is never the primary diagnosis`);
   const oasisLines = oasisPages.flatMap((p) => p.lines);
   const lineFor = (fromItem) => oasisLines.find((l) => l.startsWith(fromItem + " "));
-  const triggers = (fromItem, response) => {
-    if (fromItem === "B1300" || fromItem === "D0700") return /^[234] /.test(response);
-    if (fromItem === "M1100") return /^A – Patient lives alone$/.test(response);
-    if (fromItem === "A1255") return response === "0 – Yes"; // 0 = Yes in A1255 (change table p. 1; manual p. 51)
-    return false;
-  };
+  // 0 = Yes in A1255 (change table p. 1; manual p. 51) — see sdohRules.screenPositive.
+  const triggers = screenPositive;
   for (const [id, re] of Object.entries(V3_SDOH_RESPONSE)) {
     const line = lineFor(id);
     if (!line) continue;
@@ -583,8 +586,9 @@ function checkV3(c) {
     const where = `${label} SDOH ${a.code}`;
     accounted.add(a.fromItem);
     if (!billableCodes.has(a.code)) failures.push(`${where}: not a billable FY2027 code`);
-    if (V3_SDOH_MAP[a.fromItem] !== a.code) failures.push(`${where}: ${a.fromItem} maps to ${V3_SDOH_MAP[a.fromItem] ?? "no SDOH code"} in the agency mapping`);
+    if (V3_SDOH_MAP[a.fromItem] !== a.code) failures.push(`${where}: ${a.fromItem} maps to ${V3_SDOH_MAP[a.fromItem] ?? "no SDOH code"} (the only code that item leads to)`);
     if (!triggers(a.fromItem, a.response)) failures.push(`${where}: response "${a.response}" does not trigger a code`);
+    for (const e of checkSdohKey(a, pages)) failures.push(`${label} SDOH ${e}`);
     const line = lineFor(a.fromItem);
     if (!line || !line.includes(a.response)) failures.push(`${where}: the OASIS excerpt has no ${a.fromItem} line with "${a.response}"`);
     if (!a.why?.trim()) failures.push(`${where}: why is required`);
@@ -595,7 +599,9 @@ function checkV3(c) {
     const where = `${label} SDOH not coded ${n.fromItem}`;
     accounted.add(n.fromItem);
     if (V3_SDOH_MAP[n.fromItem] !== n.wouldBeCode) failures.push(`${where}: wouldBeCode must be ${V3_SDOH_MAP[n.fromItem]}`);
-    if (triggers(n.fromItem, n.response)) failures.push(`${where}: response "${n.response}" WOULD trigger ${n.wouldBeCode} — it belongs in sdohAnswer`);
+    // A screen-positive answer may be "not coded" when the record documents no
+    // problem; its reason must then give the documentation rule.
+    for (const e of checkSdohNotCodedPositive(n)) failures.push(`${where}: ${e}`);
     const line = lineFor(n.fromItem);
     if (!line || !line.includes(n.response)) failures.push(`${where}: the OASIS excerpt has no ${n.fromItem} line with "${n.response}"`);
     if (!n.reason?.trim()) failures.push(`${where}: reason is required`);
@@ -838,9 +844,11 @@ if (v3Missing.length === 0) {
   const answers = emrCases.flatMap((c) => c.review?.sdohAnswer ?? []);
   const notCoded = emrCases.flatMap((c) => c.review?.sdohNotCoded ?? []);
   const need = [
-    ["Z60.2 from M1100 row A", answers.some((a) => a.code === "Z60.2")],
+    ["Z60.2 from M1100 row A + a documented need for help", answers.some((a) => a.code === "Z60.2")],
+    ["M1100 row A with no documented problem, not coded (I.C.21.c.17)", notCoded.some((n) => n.fromItem === "M1100" && n.response.startsWith("A "))],
     ["Z59.82 from A1255 = 0 (Yes)", answers.some((a) => a.code === "Z59.82" && a.response === "0 – Yes")],
-    ["Z60.4 from D0700 = 3", answers.some((a) => a.code === "Z60.4" && a.response.startsWith("3 "))],
+    ["Z60.4 from D0700 = 3 + documented social isolation", answers.some((a) => a.code === "Z60.4" && a.response.startsWith("3 "))],
+    ["D0700 positive for loneliness only, not coded (R45.89, flag)", notCoded.some((n) => n.fromItem === "D0700" && /^[234] /.test(n.response))],
     ["Z55.6 from B1300 = 4", answers.some((a) => a.code === "Z55.6" && a.response.startsWith("4 "))],
     ["A1255 = 7 (declined), not coded", notCoded.some((n) => n.fromItem === "A1255" && n.response.startsWith("7 "))],
   ];
