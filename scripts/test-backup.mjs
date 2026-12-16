@@ -24,6 +24,7 @@ import {
 import { kvToSql } from "./backup/kv-to-sql.mjs";
 import { resolveBuildTarget, buildTargetConfig, CLERK_ALIASES, E1_OVERRIDE_VARS, stripJsonc, wranglerVarViolations } from "./lib/build-target.mjs";
 import { parseEnvText } from "./portable/env-file.mjs";
+import { checkMigrationsDir, checkMigrationText, publicTablesCreated } from "./db/check-migrations.mjs";
 import { writeFontMocks } from "./portable/font-mocks.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -229,6 +230,41 @@ try {
   ok(/--network none/.test(lib) && !/postgres(ql)?:\/\/|SUPABASE_DB_URL/.test(lib + chk), "drift check: no network, no connection string");
   ok(/refusing: .* contains data rows/.test(chk) && /refusing: .* contains a connection string/.test(chk), "drift check refuses dumps with data or a connection string");
   ok(/status: \(applied\|proposed\)/.test(lib), "migrations need a status: applied|proposed line");
+}
+
+// ---------- migrations: service_role GRANT rule and folder rules ----------
+{
+  const { files, errors } = checkMigrationsDir();
+  ok(files.length >= 3 && errors.length === 0, `supabase/migrations passes check:migrations (${errors.join("; ") || "ok"})`);
+  const ok1 = "-- status: proposed\nCREATE TABLE IF NOT EXISTS public.t1 (id int);\nALTER TABLE public.t1 ENABLE ROW LEVEL SECURITY;\nGRANT SELECT ON TABLE public.t1 TO anon, service_role;\n";
+  ok(checkMigrationText("x.sql", ok1).length === 0, "rule accepts: new table + RLS + GRANT naming service_role");
+  ok(checkMigrationText("x.sql", ok1.replace("GRANT SELECT ON TABLE public.t1 TO anon, service_role;", "REVOKE ALL ON public.t1 FROM anon, authenticated, service_role;")).length === 0, "rule accepts an explicit REVOKE from service_role");
+  ok(checkMigrationText("x.sql", ok1.replace(", service_role", "")).some((e) => /service_role GRANT rule/.test(e)), "rule rejects a new table with no service_role grant");
+  ok(checkMigrationText("x.sql", ok1.replace("GRANT SELECT", "-- GRANT SELECT")).some((e) => /service_role GRANT rule/.test(e)), "a commented-out GRANT does not count");
+  ok(checkMigrationText("x.sql", ok1.replace("ALTER TABLE public.t1 ENABLE ROW LEVEL SECURITY;\n", "")).some((e) => /ROW LEVEL SECURITY/.test(e)), "rule rejects a new table without RLS");
+  ok(checkMigrationText("x.sql", ok1.replace("-- status: proposed\n", "")).some((e) => /status/.test(e)), "rule rejects a migration without a status line");
+  ok(checkMigrationText("x.sql", "-- status: applied 2026-12-16\n-- status: proposed\n").some((e) => /status/.test(e)), "rule rejects two status lines");
+  ok(publicTablesCreated("CREATE TABLE synfra_migrations.b (x int); CREATE TABLE plain (x int); create table \"public\".\"q\" (x int);").join(",") === "plain,q", "only public/unqualified tables fall under the rule");
+  const m2 = readFileSync(join(ROOT, "supabase/migrations/0002_slug_aliases.sql"), "utf8");
+  const m3 = readFileSync(join(ROOT, "supabase/migrations/0003_revoke_anon_authenticated_ddl_privileges.sql"), "utf8");
+  ok(/^-- status: proposed$/m.test(m2) && /^-- status: proposed$/m.test(m3) && /NOT RUN on production/.test(m2) && /NOT RUN on production/.test(m3), "0002 and 0003 are proposed / NOT RUN");
+  ok(/REVOKE TRUNCATE, TRIGGER, REFERENCES ON TABLE %s FROM anon, authenticated/.test(m3) && /REVOKE TRUNCATE, TRIGGER, REFERENCES ON TABLES FROM anon, authenticated/.test(m3) && !/service_role/.test(m3.replace(/--[^\n]*/g, "")), "0003 revokes only the three privileges, only from anon/authenticated, tables + defaults");
+  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  ok(pkg.scripts["check:migrations"] === "node scripts/db/check-migrations.mjs", "npm run check:migrations is wired");
+  ok(!/test-migrations/.test(pkg.scripts.predeploy || ""), "scratch migration test (Docker) is not in predeploy");
+
+  // Instagram: "not configured" until a migration adding its columns is applied.
+  const ig = readFileSync(join(ROOT, "lib/social/instagram.ts"), "utf8");
+  const route = readFileSync(join(ROOT, "app/settings/social/instagram/callback/route.ts"), "utf8");
+  const flag = /export const INSTAGRAM_DB_COLUMNS_APPLIED = (true|false);/.exec(ig)?.[1];
+  const migDir = join(ROOT, "supabase/migrations");
+  const igApplied = readdirSync(migDir).filter((f) => /^\d{4}_.*\.sql$/.test(f))
+    .map((f) => readFileSync(join(migDir, f), "utf8"))
+    .some((t) => /^-- status: applied /m.test(t) && /\baccess_token\b/.test(t.replace(/--[^\n]*/g, "")));
+  ok(flag !== undefined && (flag === "true") === igApplied, `INSTAGRAM_DB_COLUMNS_APPLIED (${flag}) matches whether an applied migration adds the Instagram columns (${igApplied})`);
+  ok(/if \(!INSTAGRAM_DB_COLUMNS_APPLIED \|\| !appId \|\| !appSecret\) return \{ ok: false, reason: "not_configured" \}/.test(ig), "getInstagramConfig is not_configured without the columns or the credentials");
+  const gi = route.indexOf("getInstagramConfig()"), ex = route.indexOf("exchangeInstagramAuthCode(config.");
+  ok(gi > 0 && ex > gi && !/process\.env\.INSTAGRAM_/.test(route), "callback checks getInstagramConfig() before any token exchange");
 }
 
 // ---------- OFFLINE_MODE build guard ----------

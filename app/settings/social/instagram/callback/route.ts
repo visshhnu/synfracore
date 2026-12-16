@@ -1,6 +1,6 @@
 import { ensureUserRecord } from "@/lib/supabase/ensureUser";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { exchangeInstagramAuthCode } from "@/lib/social/instagram";
+import { exchangeInstagramAuthCode, getInstagramConfig } from "@/lib/social/instagram";
 
 // Must exactly match the redirect_uri registered on the Meta app AND the
 // one sent in the authorize request — Meta rejects on any mismatch,
@@ -35,15 +35,15 @@ export async function GET(request: Request) {
   if (oauthError) return backToSettings("instagram_error", oauthError);
   if (!code) return backToSettings("instagram_error", "missing_code");
 
-  const appId = process.env.INSTAGRAM_APP_ID;
-  const appSecret = process.env.INSTAGRAM_APP_SECRET;
-  if (!appId || !appSecret) {
-    // Same "not configured yet" posture as Telegram's missing bot token —
-    // a real, temporary state before the Meta app is set up, not a bug.
-    return backToSettings("instagram_error", "not_configured");
-  }
+  // "Not configured" until BOTH the Meta app credentials are set AND the
+  // database has the Instagram columns (lib/social/instagram.ts,
+  // INSTAGRAM_DB_COLUMNS_APPLIED) — same posture as Telegram's missing bot
+  // token: a real, temporary state, not a bug. Checked before the token
+  // exchange, so no token is fetched that could not be stored.
+  const config = getInstagramConfig();
+  if (!config.ok) return backToSettings("instagram_error", config.reason);
 
-  const result = await exchangeInstagramAuthCode(appId, appSecret, REDIRECT_URI, code);
+  const result = await exchangeInstagramAuthCode(config.appId, config.appSecret, REDIRECT_URI, code);
   if (!result.ok) {
     console.error("Instagram OAuth callback: token exchange failed:", result.error);
     return backToSettings("instagram_error", result.error);

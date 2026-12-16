@@ -59,6 +59,7 @@
     "check:overclaims": "node scripts/check-overclaims.mjs",
     "check:security-safety": "node scripts/check-security-safety.mjs",
     "check:db-drift": "bash scripts/db/check-db-drift.sh",
+    "check:migrations": "node scripts/db/check-migrations.mjs",
     "test:security-safety": "node scripts/test-security-safety.mjs",
     "test:premium": "node scripts/test-premium-config.mjs",
     "check:page-trust": "node scripts/check-page-trust.mjs",

@@ -17,17 +17,37 @@ Conventions:
   `-- status: applied YYYY-MM-DD` (in the PR that records the next dump).
 - Rollback: `rollback/NNNN_short_name.sql`, no status line (the drift check
   never applies it).
-- A new table needs explicit GRANTs for whatever the server code does with
-  it: production's default privileges give `service_role` only REFERENCES,
-  TRIGGER, TRUNCATE and MAINTAIN on new tables (baseline).
-- Test it on a scratch database built from the baseline before it is
-  reviewed (`scripts/db/scratch-lib.sh`; example:
-  `scripts/backup/drill/relink-cascade-test.sh`).
+- **service_role GRANT rule** (enforced by `npm run check:migrations`, which
+  runs inside `test:backup` in predeploy): every table a migration creates
+  in `public` must, in the same file, `ENABLE ROW LEVEL SECURITY` and name
+  `service_role` in an explicit `GRANT … TO … service_role` (or an explicit
+  `REVOKE … FROM … service_role` if it must have nothing). Production's
+  default privileges give `service_role` only REFERENCES, TRIGGER, TRUNCATE
+  and MAINTAIN on new tables (baseline), so without a grant the server code
+  gets 42501. The same check enforces numbering, one status line, and a
+  rollback per migration.
+- Test it before review: `bash scripts/db/test-migrations.sh [NNNN …]`
+  (Docker, scratch only; default = every `proposed` migration). It builds
+  the state the migration was written against (baseline + migrations
+  below it), applies it twice, runs `scripts/db/migration-checks/NNNN.pre.sql`
+  / `.post.sql` if present, rolls back and requires the public schema to be
+  byte-identical to before, re-applies, and finally applies everything in
+  order.
 - Never edit `../schema/baseline.sql` or a migration already `applied`.
 
 | # | File | Status |
 |---|---|---|
 | 0001 | `0001_relink_user_id_cascade.sql` — ON UPDATE CASCADE on every key to `users(id)`; one-statement `relink_user_id()` (`docs/relink-user-id-cascade.md`) | **applied 2026-12-16** |
+| 0002 | `0002_slug_aliases.sql` — creates `slug_aliases` (drift report F3) so CLAUDE.md's slug-rename step 2 works; SELECT only for anon/authenticated/service_role; seeds infrastructure → devops | proposed |
+| 0003 | `0003_revoke_anon_authenticated_ddl_privileges.sql` — revokes TRUNCATE, TRIGGER, REFERENCES from anon/authenticated on every public table and in the postgres default privileges (drift report F7/F8); everything else unchanged | proposed |
+
+How to apply a proposed migration (owner): full backup first
+(`npm run backup:full`), `check:db-drift` PASS on a fresh dump, run the
+exact file (SQL Editor, pasted whole, or `psql -f`), take a new dump,
+`check:db-drift -- <dump> --with-proposed` PASS, then a PR that marks it
+`status: applied YYYY-MM-DD`, commits the dump and adds an apply-log line.
+The SQL Editor's "no RLS" warning for `synfra_migrations.*` backup tables
+is expected: that schema is private; choose "Run without RLS".
 
 Apply log:
 - **0001, 2026-12-16 (owner):** exact file contents run in the Supabase SQL

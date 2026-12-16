@@ -1266,7 +1266,14 @@ function) and no longer matched the repo's SQL files. Full list:
     `supabase/migrations/rollback/NNNN_name.sql` (no status line).
     Production's default privileges give `service_role` only REFERENCES,
     TRIGGER, TRUNCATE, MAINTAIN on new tables, so **a migration that adds
-    a table must GRANT what the server code needs explicitly**.
+    a table must GRANT what the server code needs explicitly** — enforced
+    by `npm run check:migrations` (in predeploy via `test:backup`), with
+    RLS required too. Scratch test before review:
+    `bash scripts/db/test-migrations.sh` (apply twice, checks, byte-exact
+    rollback, re-apply). Current list and apply log:
+    `supabase/migrations/README.md` (0001 applied 2026-12-16; 0002
+    `slug_aliases` and 0003 anon/authenticated TRUNCATE/TRIGGER/REFERENCES
+    revoke proposed).
   - `docs/*-schema.sql`, `docs/add-*.sql`, `docs/extend-*.sql`,
     `docs/rls-policies.sql`, `docs/grants-fix.sql`,
     `docs/relink-user-id-fix.sql` and `supabase/sql/2026-12-g0-progress.sql`

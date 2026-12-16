@@ -14,6 +14,28 @@ const IG_OAUTH_AUTHORIZE_URL = "https://www.instagram.com/oauth/authorize";
 const IG_TOKEN_EXCHANGE_URL = "https://api.instagram.com/oauth/access_token";
 const IG_GRAPH_BASE = "https://graph.instagram.com";
 
+// Production's social_connections has no access_token / token_expires_at
+// columns, and its CHECK allows only platform = 'telegram'
+// (docs/db-drift-report-2026-12-16.md, F4). The callback below writes all
+// three, so until a reviewed migration adding them is APPLIED, Instagram is
+// "not configured" even when the Meta app credentials are set — the route
+// stops before any token exchange instead of failing at the insert.
+// Flip this to true only in the PR that marks that migration
+// "status: applied" (test:backup checks the two stay in step).
+export const INSTAGRAM_DB_COLUMNS_APPLIED = false;
+
+export type InstagramConfig =
+  | { ok: true; appId: string; appSecret: string }
+  | { ok: false; reason: "not_configured" };
+
+/** Credentials if Instagram can be connected end to end, else "not_configured". */
+export function getInstagramConfig(env: Record<string, string | undefined> = process.env): InstagramConfig {
+  const appId = env.INSTAGRAM_APP_ID;
+  const appSecret = env.INSTAGRAM_APP_SECRET;
+  if (!INSTAGRAM_DB_COLUMNS_APPLIED || !appId || !appSecret) return { ok: false, reason: "not_configured" };
+  return { ok: true, appId, appSecret };
+}
+
 export type InstagramTokenResult =
   | { ok: true; accessToken: string; expiresAt: Date; igUserId: string; username: string }
   | { ok: false; error: string };

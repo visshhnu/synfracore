@@ -301,8 +301,11 @@ Whenever a slug is renamed, do **all** of these, not just the code change:
 1. Update the slug in code (`academies.ts`/`navigation.ts`/wherever it's defined).
 2. Insert a row into `slug_aliases` recording the rename (see
    `docs/slug-aliases-schema.sql`). **As of 2026-12-16 production has no
-   `slug_aliases` table** (drift report): create it first, as a reviewed
-   migration in `supabase/migrations/`, or this INSERT fails:
+   `slug_aliases` table** (drift report): it is created by migration
+   `supabase/migrations/0002_slug_aliases.sql` (proposed — check its
+   status line); until that is applied, this INSERT fails. Once it is,
+   record the rename as a reviewed migration (only the table owner may
+   write to it):
    ```sql
    INSERT INTO slug_aliases (slug_type, old_slug, new_slug)
    VALUES ('academy', 'old-slug-here', 'new-slug-here');
