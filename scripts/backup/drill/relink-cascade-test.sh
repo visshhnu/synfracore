@@ -355,7 +355,7 @@ SQL
 
 # ---------- 8. schema round trip (empty database, no data) ----------
 scratch_expected "$C" roundtrip before:0001
-dump() { docker exec "$C" pg_dump -U postgres --schema-only --schema=public --no-owner roundtrip | grep -vE '^\\(un)?restrict |^-- Dumped (from|by) ' || true; }
+dump() { scratch_dump "$C" roundtrip; }
 dump > "$WORK/before.sql"
 q roundtrip -v ON_ERROR_STOP=1 < "$REPO/supabase/migrations/0001_relink_user_id_cascade.sql" >/dev/null 2>&1
 dump > "$WORK/migrated.sql"

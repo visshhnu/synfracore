@@ -15,9 +15,16 @@ Status: **applied to production on 2026-12-16 by the owner.** Written
 - Verified after: 17 foreign keys to `users(id)`, 17 `ON UPDATE CASCADE`,
   7 `DEFERRABLE` (step 3 check).
 - 0001 header now reads `status: applied 2026-12-16`.
-- **Still to do (owner):** step 3.1 — a fresh schema-only dump and
-  `npm run check:db-drift -- <dump>` (now without `--with-proposed`) must
-  PASS; commit the dump. Then 3.3 (logs / next kit) and 3.4.
+- Step 3.1 done 2026-12-16: dump `supabase/schema/prod-schema-2026-12-16b.sql`
+  committed. `check:db-drift` against it does **not** pass: production's `relink_user_id(text,text)` body has no comment lines and
+  CRLF line endings; 0001's body has two `--` comment lines and LF. The
+  statements, `SET search_path` and grants are identical, so
+  behaviour is the same (keys:
+  17 cascading, 7 deferrable — match). So the step-3 "exact contents"
+  above is not quite right: the editor run dropped the comments and
+  added CR (needs verification of why). Owner decision open: record
+  production's body in a 0004, or re-create 0001's body via `psql -f`.
+- **Still to do (owner):** that decision; then 3.3 (logs / next kit) and 3.4.
 - The rollback stays available
   (`supabase/migrations/rollback/0001_relink_user_id_cascade.sql`); it
   needs the `synfra_migrations` backup tables, so do not drop them.

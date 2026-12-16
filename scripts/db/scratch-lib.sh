@@ -16,6 +16,9 @@
 #   scratch_from_dump <container> <db> <dump-file>
 #       compat roles, then a schema-only pg_dump file loaded as-is
 #   scratch_migrations [with-proposed | before:NNNN]   print the migration files that apply
+#   scratch_dump  <container> <db>         schema-only pg_dump of public, minus the
+#       per-run lines (\restrict key, "Dumped from/by"); filtered inside the
+#       container so CR bytes survive (a Windows/MSYS grep drops them)
 
 SCRATCH_REPO="${SCRATCH_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 
@@ -79,6 +82,11 @@ scratch_expected() {
     scratch_q "$c" "$db" -v ON_ERROR_STOP=1 < "$f" >/dev/null 2>&1 \
       || { echo "migration failed on the scratch database: ${f#$SCRATCH_REPO/}" >&2; return 1; }
   done
+}
+
+scratch_dump() {
+  docker exec "$1" sh -c "pg_dump -U postgres --schema-only --schema=public --no-owner '$2' \
+    | grep -vE '^\\\\(un)?restrict |^-- Dumped (from|by) '; true"
 }
 
 scratch_from_dump() {

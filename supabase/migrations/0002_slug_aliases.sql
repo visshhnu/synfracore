@@ -1,12 +1,14 @@
 -- =====================================================================
 -- Migration 0002 — slug_aliases: the slug-rename record table
--- status: proposed
+-- status: applied 2026-12-16
 -- =====================================================================
--- (The line above is read by scripts/db/scratch-lib.sh. Change it to
--- "status: applied YYYY-MM-DD" only after the owner has run this exact
--- file on production, in the PR that records the next schema dump.)
+-- (The line above is read by scripts/db/scratch-lib.sh.)
 --
--- NOT RUN on production. Proposed 2026-12-16.
+-- APPLIED on production 2026-12-16 by the owner (from main be30455).
+-- Verified after: slug_aliases has 1 row (academy infrastructure -> devops).
+-- Schema dump after: supabase/schema/prod-schema-2026-12-16b.sql; its
+-- slug_aliases table, policy and grants match this file (check:db-drift).
+-- Never edit this file.
 -- Rollback: supabase/migrations/rollback/0002_slug_aliases.sql.
 -- Test:     bash scripts/db/test-migrations.sh (scratch Postgres 17 only).
 --

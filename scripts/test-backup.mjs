@@ -247,12 +247,19 @@ try {
   ok(publicTablesCreated("CREATE TABLE synfra_migrations.b (x int); CREATE TABLE plain (x int); create table \"public\".\"q\" (x int);").join(",") === "plain,q", "only public/unqualified tables fall under the rule");
   const m2 = readFileSync(join(ROOT, "supabase/migrations/0002_slug_aliases.sql"), "utf8");
   const m3 = readFileSync(join(ROOT, "supabase/migrations/0003_revoke_anon_authenticated_ddl_privileges.sql"), "utf8");
-  ok(/^-- status: proposed$/m.test(m2) && /^-- status: proposed$/m.test(m3) && /NOT RUN on production/.test(m2) && /NOT RUN on production/.test(m3), "0002 and 0003 are proposed / NOT RUN");
+  ok(/^-- status: applied 2026-12-16$/m.test(m2) && /^-- status: applied 2026-12-16$/m.test(m3) && !/NOT RUN on production/.test(m2 + m3), "0002 and 0003 are recorded as applied 2026-12-16");
   ok(/ARRAY\['TRUNCATE', 'TRIGGER', 'REFERENCES', 'MAINTAIN'\]/.test(m3) && /server_version_num'\)::int >= 170000/.test(m3), "0003 revokes MAINTAIN too, only on PostgreSQL 17+");
   ok(/REVOKE %s ON TABLE %s FROM anon, authenticated/.test(m3) && /REVOKE %s ON TABLES FROM anon, authenticated/.test(m3) && !/service_role/.test(m3.replace(/--[^\n]*/g, "")), "0003 revokes only from anon/authenticated, tables + default privileges");
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
   ok(pkg.scripts["check:migrations"] === "node scripts/db/check-migrations.mjs", "npm run check:migrations is wired");
   ok(!/test-migrations/.test(pkg.scripts.predeploy || ""), "scratch migration test (Docker) is not in predeploy");
+  // Byte-exact dump comparison: filter inside the container, never with a host
+  // grep (a Windows/MSYS grep drops CR bytes, hiding line-ending differences).
+  for (const f of ["scripts/db/check-db-drift.sh", "scripts/db/test-migrations.sh", "scripts/backup/drill/relink-cascade-test.sh"]) {
+    const t = readFileSync(join(ROOT, f), "utf8");
+    ok(/scratch_dump "\$C"/.test(t) && !/pg_dump[^\n]*\|\s*(grep|sed)/.test(t.replace(/^\s*#.*$/gm, "")), `${f} compares dumps via scratch_dump (CR-preserving)`);
+  }
+  ok(/docker exec "\$1" sh -c "pg_dump [^"]*\\\n\s*\| grep -vE/.test(readFileSync(join(ROOT, "scripts/db/scratch-lib.sh"), "utf8")), "scratch_dump filters inside the container");
 
   // Instagram: "not configured" until a migration adding its columns is applied.
   const ig = readFileSync(join(ROOT, "lib/social/instagram.ts"), "utf8");

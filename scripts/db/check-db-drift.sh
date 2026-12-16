@@ -59,9 +59,8 @@ scratch_start "$C"
 scratch_expected "$C" repo "$WITH"
 scratch_from_dump "$C" prod "$DUMP"
 
-normalise() { grep -vE '^\\(un)?restrict |^-- Dumped (from|by) ' || true; }
 for db in prod repo; do
-  docker exec "$C" pg_dump -U postgres --schema-only --schema=public --no-owner "$db" | normalise > "$WORK/$db.sql"
+  scratch_dump "$C" "$db" > "$WORK/$db.sql"
   scratch_q "$C" "$db" < "$REPO/scripts/db/schema-catalog.sql" > "$WORK/$db.tsv"
 done
 
@@ -71,7 +70,12 @@ if ! cmp -s "$WORK/prod.sql" "$WORK/repo.sql"; then
   status=1
   echo
   echo "pg_dump text differs (--- production dump, +++ baseline + migrations):"
-  diff -u --label production --label repo "$WORK/prod.sql" "$WORK/repo.sql" | head -400 || true
+  # CR bytes made visible as "<CR>": some diff builds (Windows/MSYS) ignore
+  # them, which would hide a line-ending-only difference in the display.
+  for x in prod repo; do
+    node -e 'const f=require("fs");f.writeFileSync(process.argv[2],f.readFileSync(process.argv[1],"utf8").replace(/\r/g,"<CR>"))' "$WORK/$x.sql" "$WORK/$x.vis"
+  done
+  diff -u --label production --label repo "$WORK/prod.vis" "$WORK/repo.vis" | head -400 || true
 fi
 if [[ $status -eq 0 ]]; then
   echo "check:db-drift: PASS - production matches baseline + applied migrations ($(wc -l < "$WORK/repo.sql") lines of schema, byte-identical)"

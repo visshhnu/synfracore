@@ -1271,9 +1271,33 @@ function) and no longer matched the repo's SQL files. Full list:
     RLS required too. Scratch test before review:
     `bash scripts/db/test-migrations.sh` (apply twice, checks, byte-exact
     rollback, re-apply). Current list and apply log:
-    `supabase/migrations/README.md` (0001 applied 2026-12-16; 0002
-    `slug_aliases` and 0003 anon/authenticated TRUNCATE/TRIGGER/REFERENCES/
-    MAINTAIN revoke: approved 2026-12-16, not yet run).
+    `supabase/migrations/README.md` (0001, 0002 `slug_aliases` and 0003
+    anon/authenticated TRUNCATE/TRIGGER/REFERENCES/MAINTAIN revoke: all
+    applied 2026-12-16).
+  - **State on 2026-12-16 (after 0001-0003):** schema-only dump
+    `supabase/schema/prod-schema-2026-12-16b.sql` (pg_dump 17.12 of
+    17.6; no data rows, no secrets). `npm run check:db-drift --
+    supabase/schema/prod-schema-2026-12-16b.sql` **FAILS with exactly one
+    difference** (catalog: 719 objects both sides, 1 different):
+    production's `relink_user_id(text,text)` body has no comment lines and
+    CRLF line endings; 0001's body has two `--` comment lines and LF. The
+    statements, `SET search_path` and grants are identical, so
+    behaviour is the same. Cause: the text run in
+    the SQL Editor for 0001 was not byte-for-byte the file (why the
+    comments went missing is (needs verification); the CRLF points to a
+    Windows clipboard paste). Everything 0002 and 0003 changed matches the
+    repo. Owner decision open: (a) record production's body as the truth
+    in a migration 0004 (no-op on production), or (b) a proposed 0004
+    that re-creates 0001's exact body, run with `psql -f`. Until then
+    the monthly check is expected to show this one difference and
+    nothing else — any other difference is new drift.
+  - **Line endings count.** `check:db-drift` compares bytes, CR
+    included. Since 2026-12-16 its dumps are filtered inside the
+    container (`scratch_dump` in `scripts/db/scratch-lib.sh`): a
+    Windows/MSYS `grep` silently drops CR bytes, which hid line-ending
+    differences before; the diff display shows CR as `<CR>`. To keep a
+    function body byte-exact, run migrations that contain one with
+    `psql -f <file>` rather than pasting into the SQL Editor.
   - `docs/*-schema.sql`, `docs/add-*.sql`, `docs/extend-*.sql`,
     `docs/rls-policies.sql`, `docs/grants-fix.sql`,
     `docs/relink-user-id-fix.sql` and `supabase/sql/2026-12-g0-progress.sql`

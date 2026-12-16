@@ -443,6 +443,14 @@ columns is applied (`lib/social/instagram.ts`,
 `INSTAGRAM_DB_COLUMNS_APPLIED`). The service_role GRANT rule (F8) is
 enforced by `npm run check:migrations`.
 
+**Follow-up 2 (2026-12-16):** 0002 and 0003 applied by the owner. New
+dump `supabase/schema/prod-schema-2026-12-16b.sql`: `check:db-drift`
+FAILS with one difference — production's `relink_user_id(text,text)` body has no comment lines and
+CRLF line endings; 0001's body has two `--` comment lines and LF. The
+statements, `SET search_path` and grants are identical, so
+behaviour is the same. All other
+findings this report lists as fixed by 0001-0003 match the repo.
+
 
 1. F3 `slug_aliases`: create by migration, or drop CLAUDE.md step 2.
 2. F4 Instagram columns: apply by migration, or record Instagram as not

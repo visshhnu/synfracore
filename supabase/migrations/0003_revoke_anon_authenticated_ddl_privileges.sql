@@ -2,14 +2,17 @@
 -- Migration 0003 — revoke TRUNCATE, TRIGGER, REFERENCES and (PostgreSQL
 -- 17+) MAINTAIN from anon and authenticated on every public table, and on
 -- future ones
--- status: proposed
+-- status: applied 2026-12-16
 -- =====================================================================
--- (The line above is read by scripts/db/scratch-lib.sh. Change it to
--- "status: applied YYYY-MM-DD" only after the owner has run this exact
--- file on production, in the PR that records the next schema dump.)
+-- (The line above is read by scripts/db/scratch-lib.sh.)
 --
--- NOT RUN on production. Proposed 2026-12-16; MAINTAIN added on review
--- (owner, 2026-12-16).
+-- APPLIED on production 2026-12-16 by the owner (from main be30455;
+-- MAINTAIN added on review the same day). Verified after: 292 grants saved
+-- in synfra_migrations.grants_0003_backup (284 table grants + 8
+-- default-privilege rows), anon TRUNCATE false, anon SELECT true,
+-- authenticated UPDATE true. Schema dump after:
+-- supabase/schema/prod-schema-2026-12-16b.sql; its grants and default
+-- privileges match this file (check:db-drift). Never edit this file.
 -- Rollback: supabase/migrations/rollback/0003_revoke_anon_authenticated_ddl_privileges.sql.
 -- Test:     bash scripts/db/test-migrations.sh (scratch Postgres 17 only).
 --

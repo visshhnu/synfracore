@@ -34,7 +34,7 @@ fi
 [[ ${#nums[@]} -gt 0 ]] || { echo "test-migrations: no proposed migrations"; exit 0; }
 
 scratch_start "$C"
-dump() { docker exec "$C" pg_dump -U postgres --schema-only --schema=public --no-owner "$1" | grep -vE '^\\(un)?restrict |^-- Dumped (from|by) ' || true; }
+dump() { scratch_dump "$C" "$1"; }
 fail() { echo "TEST FAIL [$1]: $2"; exit 1; }
 
 for n in "${nums[@]}"; do
