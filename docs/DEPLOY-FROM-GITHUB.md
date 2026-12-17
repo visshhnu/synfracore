@@ -22,19 +22,29 @@ run on a push or a pull request.
 
 ### 1. Create the Cloudflare API token
 
-1. In the Cloudflare dashboard, open **My Profile → API Tokens → Create Token**.
-2. Next to **Create Custom Token**, click **Get started**.
+These steps match the Cloudflare dashboard as it looked when the owner set
+this up on 2026-12-17.
+
+1. Open **My Profile → API tokens → Create token**.
+2. Choose **Start from scratch** (a custom token).
 3. **Token name:** `synfracore-github-deploy`.
-4. **Permissions:** add exactly one row:
-   **Account** · **Workers Scripts** · **Edit**.
-5. **Account Resources:** **Include** · *your account* (the one that owns the
-   `synfracore` Worker). Do not choose "All accounts".
-6. **Zone Resources:** none. The workflows don't change routes or domains.
-7. **Client IP filtering:** leave it empty (GitHub's runner IPs change on every run).
-8. **TTL:** set an end date about 12 months out, and put a reminder in your
-   calendar to rotate the token before then.
-9. Click **Continue to summary**, then **Create Token**. Copy the token. It is
-   shown only once. Never paste it into a chat, a file or the repo.
+4. **Policy type:** **Account policy**.
+5. **Account:** your account (the one that owns the `synfracore` Worker).
+6. **Permission:** **Workers Scripts** = **Edit**.
+7. Add **nothing else**:
+   - no zone policies and no user policies;
+   - no client IP filter (GitHub's runner IPs change on every run);
+   - no expiry.
+8. Open the summary. It must show exactly this, and nothing more:
+   **Entire `<account>` account / Workers Scripts: Edit**.
+   If it shows anything else, go back and remove the extra rows.
+9. Click **Create token**. Copy the token into your **password manager
+   only**. It is shown once. Never paste it into a chat, a file or the
+   repo.
+
+**Do NOT pick the "Edit Cloudflare Workers" template.** It grants 13
+permissions; this workflow needs one. Use that template only as a fallback,
+if the first upload run fails with a permission error (see below).
 
 Do not use the Global API Key.
 
@@ -55,9 +65,10 @@ Do not use the Global API Key.
 Workers AI. Cloudflare's docs don't say whether a version upload with those
 bindings needs more than Workers Scripts Edit. The first upload run will
 show it. If that run fails with an authentication or permission error
-(code `10000`), edit the token and add **Account · Workers KV Storage ·
-Read**, then run it again. If it still fails, add the rows the error names,
-one at a time. Don't switch to the full template.
+(code `10000`), first edit the token and add only the permission the
+error names (for KV, likely **Account · Workers KV Storage · Read**), then
+run it again. Fall back to the "Edit Cloudflare Workers" template only if
+that doesn't fix it.
 
 ### 2. Add three repository secrets on GitHub
 
@@ -68,7 +79,23 @@ secrets → New repository secret**. Add these three:
 |---|---|
 | `CLOUDFLARE_API_TOKEN` | The token from step 1. |
 | `CLOUDFLARE_ACCOUNT_ID` | Your account ID. In the Cloudflare dashboard, open **Workers & Pages**: the **Account ID** is in the right-hand panel. |
-| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | The **same** value as in `~/synfracore-ip7-g/.env.local`. Copy it from the terminal straight into GitHub. |
+| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | The **same** value as in `~/synfracore-ip7-g/.env.local`. Get it as shown below. |
+
+**Getting `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` without exposing it.** In
+WSL, run:
+
+```bash
+grep '^NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=' ~/synfracore-ip7-g/.env.local | cut -d= -f2-
+```
+
+1. Copy the printed value **exactly**: no quotes, no leading or trailing
+   spaces.
+2. Paste it as the GitHub secret's value and save.
+3. Run `clear` so the value doesn't stay on screen.
+
+If nothing prints, the key is not in that file. Stop and find out why
+before adding the secret: a new value would not match the laptop builds.
+Never paste the value into a chat, a file or the repo.
 
 `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` must match the laptop's value, so that
 laptop and GitHub builds encrypt server actions the same way. If the values
@@ -102,13 +129,32 @@ This prints secret **names** only. You need these two:
 The upload workflow checks for both names. If either is missing, it stops
 before building.
 
-**Why this matters now:** today's laptop build also copies the values in
+**Checked by the owner on 2026-12-17:** `wrangler secret list` showed these
+six names (names only, no values):
+- `CERT_ID_SECRET`
+- `CLERK_SECRET_KEY`
+- `CLERK_WEBHOOK_SIGNING_SECRET`
+- `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `TELEGRAM_BOT_TOKEN`
+
+Both required names are present.
+
+`RESEND_API_KEY` and `DIGEST_SECRET` are not in that list. The upload run
+will show a warning for each and continue. `/api/subscribe` and
+`/api/digest` already handle a missing key without failing.
+
+On the same day, the owner removed the Telegram cron with
+`npx wrangler triggers deploy` (`"crons": []`, see OPERATIONAL-GUIDE §4,
+"Cron Triggers").
+
+**Why this matters:** a laptop build also copies the values in
 `.env.local` into the Worker bundle. The Worker uses those copies as a
 fallback when a key isn't set as a Worker secret. A GitHub build has no
 `.env.local`, so that fallback is gone.
 
-If either name is missing, add it from the WSL folder, **right after a
-promote** (not between an upload and its promote):
+If a required name is ever missing, add it from the WSL folder, **right
+after a promote** (not between an upload and its promote):
 
 ```bash
 npx wrangler secret put CLERK_SECRET_KEY
@@ -122,10 +168,10 @@ command line. Adding a secret this way makes a new live version of the
 uploaded version isn't the live one. That is why it goes right after a
 promote.
 
-These secrets stay in Cloudflare too, and CI never touches them:
-`CERT_ID_SECRET`, `RESEND_API_KEY`, `DIGEST_SECRET`,
-`CLERK_WEBHOOK_SIGNING_SECRET` and `TELEGRAM_BOT_TOKEN`. If one is missing,
-the upload run shows a warning but continues.
+CI never touches any Worker secret. If an optional one
+(`CERT_ID_SECRET`, `RESEND_API_KEY`, `DIGEST_SECRET`,
+`CLERK_WEBHOOK_SIGNING_SECRET`, `TELEGRAM_BOT_TOKEN`) is missing, the
+upload run shows a warning but continues.
 
 ### 4. Make the repo private (when you're ready)
 
@@ -289,3 +335,15 @@ So switching from the laptop to GitHub doesn't, by itself, force a full
 re-upload. The GHA1 change itself does change the ID once, because it adds
 `.nvmrc` and changes `package.json`. **(needs verification)** on the first
 two CI runs: a content-only change should show about `Uploaded 33 of …`.
+
+---
+
+## Setup log
+
+| Date | Step | Done by | Result |
+|---|---|---|---|
+| 2026-12-17 | Cloudflare API token created (custom, Account policy, Workers Scripts: Edit only) | Owner | Done; stored in the password manager |
+| 2026-12-17 | GitHub repository secrets added (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) | Owner | Done; `gh secret list` shows all 3 names, set 06:08–06:11 UTC (names only) |
+| 2026-12-17 | `wrangler secret list` checked (names only) | Owner | 6 names present, both required ones included |
+| 2026-12-17 | Telegram cron removed with `npx wrangler triggers deploy` | Owner | Done |
+| — | First GitHub upload and promote | Owner | Pending |

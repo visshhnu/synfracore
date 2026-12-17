@@ -128,6 +128,7 @@ promote) run as two manual GitHub Actions workflows,
 `workflow_dispatch`, build only commits that are on `main`, and never
 route traffic until promote is run. Owner setup, the run steps, rollback
 and the "failed halfway" table: `docs/DEPLOY-FROM-GITHUB.md`.
+One-time setup as actually done on 2026-12-17 (token screens, secrets, setup log): `docs/DEPLOY-FROM-GITHUB.md`, "One-time setup" and "Setup log".
 `check:workflows` (Section 3) keeps them dispatch-only, read-only and
 SHA-pinned. The steps below are the **laptop fallback**. Use them when
 GitHub Actions is down or out of minutes. They stay valid.
