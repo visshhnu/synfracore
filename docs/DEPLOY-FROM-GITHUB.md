@@ -206,6 +206,10 @@ npm ci → npm run predeploy → npm run pages:build → populateCache local →
 
 Before building, it also checks the Worker secret names.
 
+`populateCache local` runs through `scripts/ci/populate-cache-local.mjs`, with
+no Cloudflare token (see "Why populateCache runs without a Cloudflare
+session" below).
+
 When it finishes, the run's **Summary** shows:
 - the commit SHA;
 - the **Version ID** (full UUID);
@@ -248,6 +252,7 @@ the promote summary. It takes about 2 minutes and nothing is rebuilt.
 | Worker secrets check | Nothing | Add the missing secret (setup step 3), then run again. |
 | `predeploy` or `pages:build` | Nothing | Same as on the laptop: read the failing check, fix it on a branch, merge, and run again. |
 | `check-build-id` "same ID, different client chunks" | Nothing | An input is missing from the build-ID hash. Run upload again with **build_id_salt** set to any new word (e.g. `r2`), and log a fix for `scripts/lib/build-id.mjs`. |
+| `populateCache local (no Cloudflare session)` | Nothing | If the error says `open-next.config.ts` no longer uses the static-assets cache, the no-session path no longer applies: the config changed, so review the step before going on. If it says "copy incomplete", run upload again. |
 | `wrangler versions upload` | Assets may be partly uploaded. Cloudflare stores them by content hash, so the next run only sends what's missing. **No traffic changes.** | Run upload again. |
 | Summary step, after a successful upload | A version exists; it isn't live | Get the version ID from the upload step's log, or run `npx wrangler versions list` on the laptop. |
 | Promote: before `versions deploy` | Nothing | Fix the input and run again. |
@@ -260,6 +265,74 @@ keeps only **one** waiting run per group: if you start a third run while
 one runs and one waits, the older waiting run is cancelled.
 
 ---
+
+### Why populateCache runs without a Cloudflare session (2026-12-17)
+
+**What failed.** The first GitHub upload run (50002672402, commit
+`c7070ab`) passed `predeploy` and `pages:build`. It then failed at
+`npx opennextjs-cloudflare populateCache local` with "Failed to start the
+remote proxy session … In a non-interactive environment, it's necessary to
+set a CLOUDFLARE_API_TOKEN".
+
+**Why it needed Cloudflare at all.**
+- **OpenNext asks wrangler for the env first.** `populateCache` calls
+  OpenNext's `getEnvFromPlatformProxy()`, which calls wrangler's
+  `getPlatformProxy()` (`@opennextjs/cloudflare` 1.20.19,
+  `dist/cli/commands/populate-cache.js` line 39, and
+  `dist/cli/commands/utils/helpers.js`). It passes no
+  `remoteBindings: false`.
+- **The AI binding is always remote.** wrangler 4.169 lists `ai` as "will
+  never have a local simulator", so it is always remote. Its
+  `getPlatformProxy()` starts a remote proxy session whenever the config
+  has a remote binding (`wrangler-dist/cli.js`, `resolveBindingRemote` and
+  `getPlatformProxy`). Cloudflare's docs say the same: "Workers AI has no
+  local simulation"
+  ([Workers AI bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/)).
+- **No supported setting turns it off.** OpenNext 1.20.19 has no flag to
+  skip the session, and `remote: false` can't apply to `ai`.
+- **The command doesn't need that env.** With this repo's
+  `staticAssetsIncrementalCache`, `populateCache local` only copies
+  `.open-next/cache` into `.open-next/assets/cdn-cgi/_next_cache` (one
+  `fs.cpSync`, `populateStaticAssetsIncrementalCache`). The env it gathers
+  is used only by the R2/KV/D1 cache paths.
+
+**The fix.**
+- **What the wrapper runs.** `scripts/ci/populate-cache-local.mjs` runs
+  the **same** OpenNext command, with its own documented `--config` flag
+  ("Path to Wrangler configuration file"). That flag points at a temporary
+  copy of `wrangler.jsonc` that keeps only `name`, `main`, the
+  compatibility settings and `assets.directory`, with no bindings, so no
+  remote session starts.
+- **Its checks.** The wrapper:
+  - refuses to run if `open-next.config.ts` stops using the
+    static-assets cache, or adds a tag cache or queue;
+  - fails if a remote session starts anyway;
+  - checks that every cache file was copied.
+- **Tested on 2026-12-17,** with no Cloudflare credentials available:
+  - the plain command reproduced the CI error word for word;
+  - the wrapper copied the cache with no session.
+- **`check:workflows` pins this step.** It must be exactly
+  `run: node scripts/ci/populate-cache-local.mjs`, with no env. It is the
+  only entry with an empty list in an explicit per-step allowlist of
+  secrets.
+
+**Why the laptop never hit this.** `wrangler login` stores an OAuth
+session on the laptop. Its scopes include `workers_scripts:write`,
+`ai:write`, `account:read` and `user:read` (wrangler's `DefaultScopes`).
+The laptop's `populateCache local` silently started the same remote proxy
+session with those credentials. CI has no OAuth session and, by design, no
+token in that step.
+
+**The build step still opens the session.** `next.config.ts` calls
+`initOpenNextCloudflareForDev()`, which also calls `getPlatformProxy()`.
+The `pages:build` log of run 50002672402 shows "Establishing remote
+connection..." with no error, using the token's Workers Scripts: Edit
+alone. That is observed behaviour, not a documented guarantee: Cloudflare's
+docs don't state the permission a remote proxy session needs **(needs
+verification)**. So `pages:build` keeps the token in its env. Removing
+the session from the build too (run `initOpenNextCloudflareForDev()` only
+under `next dev`) would change `next.config.ts` and the build ID, so it
+is left as a separate change.
 
 ## Minutes
 
@@ -346,4 +419,5 @@ two CI runs: a content-only change should show about `Uploaded 33 of …`.
 | 2026-12-17 | GitHub repository secrets added (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`) | Owner | Done; `gh secret list` shows all 3 names, set 06:08–06:11 UTC (names only) |
 | 2026-12-17 | `wrangler secret list` checked (names only) | Owner | 6 names present, both required ones included |
 | 2026-12-17 | Telegram cron removed with `npx wrangler triggers deploy` | Owner | Done |
+| 2026-12-17 | First GitHub upload (run 50002672402, commit `c7070ab`) | Owner | Failed at `populateCache local` (remote proxy session needs auth); fixed on branch `fix/gha1-populate-cache`, no token change needed |
 | — | First GitHub upload and promote | Owner | Pending |

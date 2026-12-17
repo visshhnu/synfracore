@@ -763,6 +763,10 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - a `run:` interpolates `${{ secrets.* }}` or `${{ inputs.* }}`
       directly, or turns on `set -x`;
     - either deploy workflow is missing.
+    - a step gets a secret that `STEP_SECRET_ALLOWLIST` doesn't list for it
+      (a per-step list of allowed secret names). The `populateCache` step is
+      pinned as secret-free: it must run
+      `node scripts/ci/populate-cache-local.mjs` with no env (2026-12-17 fix).
 
     Its `--self-test` plants each violation in memory (never on disk) and
     must see it caught.

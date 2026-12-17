@@ -9,6 +9,7 @@ import {
   statusVersions,
   REQUIRED_WORKER_SECRETS,
 } from "./ci/deploy-helpers.mjs";
+import { assertStaticAssetsOnly, strippedWranglerConfig, KEEP_KEYS } from "./ci/populate-cache-local.mjs";
 
 let failed = 0;
 const ok = (cond, label) => {
@@ -63,6 +64,18 @@ throws(() => uploadSummary([], "", "a"), "upload-summary: no record rejected");
 // status-versions
 ok(statusVersions({ versions: [{ version_id: vid, percentage: 100 }] })[0] === `${vid}@100%`, "status-versions: id@pct");
 throws(() => statusVersions({}), "status-versions: missing versions rejected");
+
+// populate-cache-local (GHA1 fix): no-session populateCache wrapper.
+const realOpenNext = readFileSync("open-next.config.ts", "utf8");
+ok((() => { assertStaticAssetsOnly(realOpenNext); return true; })(), "populate: repo open-next.config.ts is static-assets only");
+throws(() => assertStaticAssetsOnly(realOpenNext.replace("incrementalCache: staticAssetsIncrementalCache", "incrementalCache: r2IncrementalCache")), "populate: R2 incremental cache refused");
+throws(() => assertStaticAssetsOnly(realOpenNext.replace("enableCacheInterception: true,", "enableCacheInterception: true,\n  tagCache: d1NextTagCache,")), "populate: tag cache refused");
+throws(() => assertStaticAssetsOnly(realOpenNext.replace("enableCacheInterception: true,", "enableCacheInterception: true,\n  queue: doQueue,")), "populate: queue refused");
+const stripped = JSON.parse(strippedWranglerConfig(readFileSync("wrangler.jsonc", "utf8")));
+ok(Object.keys(stripped).every((k) => KEEP_KEYS.includes(k)), "populate: stripped config keeps only name/main/compat/assets");
+ok(!("ai" in stripped) && !("kv_namespaces" in stripped) && !("vars" in stripped) && !("triggers" in stripped), "populate: no ai / kv / vars / triggers in stripped config");
+ok(stripped.name && stripped.main && stripped.assets?.directory && !("binding" in stripped.assets), "populate: name, main, assets.directory kept; ASSETS binding dropped");
+throws(() => strippedWranglerConfig('{ "ai": { "binding": "AI" } }'), "populate: config without name/main refused");
 
 if (failed) {
   console.error(`test-deploy-helpers: ${failed} failed`);

@@ -17,7 +17,8 @@
 //   node scripts/check-workflows.mjs --self-test  mutation tests, in memory only
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 const DIR = ".github/workflows";
@@ -26,6 +27,27 @@ const SHA_PIN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(\/[^@\s]+)?@[0-9a-f]{40}$/;
 const MAIN_GUARD = /github\.ref\s*==\s*'refs\/heads\/main'/;
 const SET_X = /(^|[\s;&|])set\s+-[a-wyz]*x|set\s+-o\s+xtrace/m;
 const DIRECT_EXPR = /\$\{\{\s*(secrets|inputs|github\.event\.inputs)\./;
+const SECRET_REF = /\$\{\{\s*secrets\.([A-Za-z0-9_]+)\s*\}\}/g;
+
+// GHA1 fix: the ONLY steps that may receive secrets, and which ones, by
+// "<workflow file>::<step name>". A step not listed here gets no secret at
+// all. An empty list means the step is pinned as secret-free, and it must exist.
+const CF = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"];
+export const STEP_SECRET_ALLOWLIST = {
+  "deploy-upload.yml::Required Worker secrets exist in Cloudflare (names only)": CF,
+  // next.config.ts's initOpenNextCloudflareForDev() starts the same remote
+  // proxy session during next build (log of run 50002672402), so the build
+  // keeps the token.
+  "deploy-upload.yml::pages:build": ["NEXT_SERVER_ACTIONS_ENCRYPTION_KEY", ...CF],
+  "deploy-upload.yml::populateCache local (no Cloudflare session)": [],
+  "deploy-upload.yml::wrangler versions upload": CF,
+  "deploy-promote.yml::Record the live version before promoting (rollback value)": CF,
+  "deploy-promote.yml::wrangler versions deploy (100%)": CF,
+  "deploy-promote.yml::Status after promote": CF,
+};
+// populateCache must go through the no-session wrapper.
+const POPULATE_DIRECT = /opennextjs-cloudflare\s+populateCache/;
+const POPULATE_WRAPPER = "node scripts/ci/populate-cache-local.mjs";
 
 function triggers(on) {
   if (typeof on === "string") return [on];
@@ -67,7 +89,9 @@ export function checkWorkflow(name, text) {
     if (job?.permissions !== undefined) problems.push(`${name}: job ${jobName} overrides permissions (not allowed)`);
     if (isDeploy && !MAIN_GUARD.test(String(job?.if ?? ""))) problems.push(`${name}: job ${jobName} lacks the main-only guard (if: github.ref == 'refs/heads/main')`);
     if (job?.uses) problems.push(`${name}: job ${jobName} calls a reusable workflow (not allowed)`);
+    if (job?.env && JSON.stringify(job.env).match(SECRET_REF)) problems.push(`${name}: job ${jobName} puts a secret in job-level env (use step env)`);
   }
+  if (wf.env && JSON.stringify(wf.env).match(SECRET_REF)) problems.push(`${name}: secret in workflow-level env (use step env)`);
 
   if (isDeploy) {
     const c = wf.concurrency;
@@ -81,6 +105,15 @@ export function checkWorkflow(name, text) {
       const u = String(step.uses);
       if (!u.startsWith("./") && !SHA_PIN.test(u)) problems.push(`${label}: action not pinned to a full commit SHA: ${u}`);
     }
+    const key = `${name}::${step.name ?? ""}`;
+    const allowed = STEP_SECRET_ALLOWLIST[key];
+    const used = [...JSON.stringify(step).matchAll(SECRET_REF)].map((m) => m[1]);
+    for (const sec of used) {
+      if (!allowed) problems.push(`${label}: uses secret ${sec} but the step is not in STEP_SECRET_ALLOWLIST`);
+      else if (!allowed.includes(sec)) problems.push(`${label}: secret ${sec} is not allowed for this step (allowed: ${allowed.join(", ") || "none"})`);
+    }
+    if (typeof step.run === "string" && POPULATE_DIRECT.test(step.run))
+      problems.push(`${label}: runs populateCache directly — use \`${POPULATE_WRAPPER}\` (no Cloudflare session)`);
     if (typeof step.run === "string") {
       if (DIRECT_EXPR.test(step.run)) problems.push(`${label}: run: interpolates secrets/inputs directly — pass them via env:`);
       if (SET_X.test(step.run)) problems.push(`${label}: run: enables set -x (could print secrets)`);
@@ -92,6 +125,24 @@ export function checkWorkflow(name, text) {
 export function checkAll(files) {
   const problems = [];
   for (const req of REQUIRED_DEPLOY) if (!(req in files)) problems.push(`${DIR}/${req} is missing`);
+  // Every pinned secret-free step must exist, so it can't be renamed out
+  // of the allowlist unnoticed.
+  for (const [key, list] of Object.entries(STEP_SECRET_ALLOWLIST)) {
+    if (list.length) continue;
+    const [file, stepName] = key.split("::");
+    if (!(file in files)) continue;
+    let wf;
+    try {
+      wf = parse(files[file]);
+    } catch {
+      continue;
+    }
+    const steps = Object.values(wf?.jobs ?? {}).flatMap((j) => j?.steps ?? []);
+    const step = steps.find((st) => st?.name === stepName);
+    if (!step) problems.push(`${file}: pinned secret-free step "${stepName}" is missing`);
+    else if (String(step.run ?? "").trim() !== POPULATE_WRAPPER || step.env !== undefined)
+      problems.push(`${file}: step "${stepName}" must be exactly \`run: ${POPULATE_WRAPPER}\` with no env`);
+  }
   for (const [name, text] of Object.entries(files)) problems.push(...checkWorkflow(name, text));
   return problems;
 }
@@ -134,6 +185,14 @@ function selfTest() {
   expect("set -x added", mut("deploy-upload.yml", "set -o pipefail", "set -xo pipefail"), true);
   expect("concurrency cancels", mut("deploy-upload.yml", "cancel-in-progress: false", "cancel-in-progress: true"), true);
   expect("main-only guard removed", mut("deploy-promote.yml", "    if: github.ref == 'refs/heads/main'\n", ""), true);
+  // GHA1 fix: per-step secret allowlist.
+  expect("populate step gains CLOUDFLARE_API_TOKEN", mut("deploy-upload.yml", "        run: node scripts/ci/populate-cache-local.mjs", "        env:\n          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n        run: node scripts/ci/populate-cache-local.mjs"), true);
+  expect("populate step gains a plain env", mut("deploy-upload.yml", "        run: node scripts/ci/populate-cache-local.mjs", "        env:\n          FOO: bar\n        run: node scripts/ci/populate-cache-local.mjs"), true);
+  expect("populate step back to the direct command", mut("deploy-upload.yml", "run: node scripts/ci/populate-cache-local.mjs", "run: npx opennextjs-cloudflare populateCache local"), true);
+  expect("populate step renamed", mut("deploy-upload.yml", "name: populateCache local (no Cloudflare session)", "name: populate"), true);
+  expect("unlisted step gets a secret", mut("deploy-upload.yml", "      - name: Install dependencies\n        run: npm ci", "      - name: Install dependencies\n        env:\n          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n        run: npm ci"), true);
+  expect("listed step gets an extra secret", mut("deploy-upload.yml", "          SHORT_SHA:", "          NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: ${{ secrets.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY }}\n          SHORT_SHA:"), true);
+  expect("secret moved to job-level env", mut("deploy-upload.yml", '      WRANGLER_SEND_METRICS: "false"', '      WRANGLER_SEND_METRICS: "false"\n      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}'), true);
   const { ["deploy-promote.yml"]: _drop, ...noPromote } = real;
   expect("promote workflow missing", noPromote, true);
   if (failed) {
@@ -143,7 +202,10 @@ function selfTest() {
   console.log("check-workflows self-test: all passed");
 }
 
-if (process.argv.includes("--self-test")) {
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
+if (!isMain) {
+  // imported (tests): run nothing
+} else if (process.argv.includes("--self-test")) {
   selfTest();
 } else {
   const files = loadRepo();

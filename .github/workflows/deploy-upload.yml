@@ -127,8 +127,14 @@ jobs:
           path: ~/.synfracore-build-ids.json
           key: build-id-ledger-${{ github.run_id }}
 
-      - name: populateCache local
-        run: npx opennextjs-cloudflare populateCache local
+      # Same OpenNext command, run with --config pointing at a copy of
+      # wrangler.jsonc with no bindings. The plain command starts a remote
+      # proxy session for the always-remote AI binding, which needs Cloudflare
+      # auth (run 50002672402). With the static-assets cache it only copies
+      # .open-next/cache into the assets. No secrets here, by design:
+      # check:workflows enforces it. See scripts/ci/populate-cache-local.mjs.
+      - name: populateCache local (no Cloudflare session)
+        run: node scripts/ci/populate-cache-local.mjs
 
       - name: wrangler versions upload
         env:
