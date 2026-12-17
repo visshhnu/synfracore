@@ -20,7 +20,10 @@ type ClerkUser = Awaited<ReturnType<typeof currentUser>>;
 // Clerk's backend API — Clerk's dev/test keys have strict rate limits, and
 // two currentUser() calls per page load makes hitting that limit twice as
 // likely. Falls back to fetching it itself if not passed.
-export type EnsureUserResult = { profile: Profile | null; errorMessage: string | null };
+// relinked: true only when tryRelinkByEmail re-pointed an old id's rows to
+// this one: the dashboard (which reads in parallel with this upsert since
+// PERF4) then re-reads, so it still shows the re-pointed rows.
+export type EnsureUserResult = { profile: Profile | null; errorMessage: string | null; relinked?: boolean };
 
 // Returns the raw error message alongside the profile — NOT just logged
 // server-side — specifically so it can be surfaced directly on the
@@ -107,7 +110,7 @@ async function tryRelinkByEmail(email: string, newId: string): Promise<EnsureUse
       .eq("id", newId)
       .single();
     if (refetchError || !profile) return null;
-    return { profile: profile as Profile, errorMessage: null };
+    return { profile: profile as Profile, errorMessage: null, relinked: true };
   } catch (err) {
     console.error("tryRelinkByEmail threw:", err);
     return null;

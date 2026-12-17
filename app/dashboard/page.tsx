@@ -1,17 +1,11 @@
 import Link from "next/link";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { ensureUserRecord } from "@/lib/supabase/ensureUser";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import {
-  getDomainPreferences,
-  getProgressSummary,
-  getRecentActivity,
-  getBookmarks,
-  getQuizSummary,
-} from "@/lib/supabase/queries";
 import { academies } from "@/lib/data/academies";
 import { getSectionTotalsByAcademy } from "@/lib/content";
-import { getActivityTimes, getPracticeResults, getTrackModuleRows } from "@/lib/progress/dashboard";
+import { EMPTY_DASHBOARD_DATA, getDashboardData, loadDashboard } from "@/lib/progress/dashboard";
+import { timed } from "@/lib/perf/serverTiming";
 import { trackProgressFromRows, trackProgressLabel } from "@/lib/progress/trackProgress";
 import { continueItems, resultHref, resultScoreText, resultTitle } from "@/lib/progress/present";
 import { percentComplete, STREAK_RULE, streakDays } from "@/lib/progress/stats";
@@ -39,57 +33,34 @@ function timeAgo(iso: string): string {
   return `${days}d ago`;
 }
 
-const EMPTY_QUIZ_SUMMARY = { totalAttempts: 0, averageScorePct: 0, weakTopics: [] };
-
 export default async function DashboardPage() {
-  // currentUser() is a real network call to Clerk's backend API (heavier
-  // than the session check middleware already did) and was previously
-  // called twice per page load — once here, once again inside
-  // ensureUserRecord() — with neither call guarded. Clerk's dev/test keys
-  // (the console warning you're seeing) have strict rate limits, so two
-  // unguarded calls per load made an intermittent throw here twice as
-  // likely. Fetch it once, safely, and hand it to ensureUserRecord().
-  let clerkUser: Awaited<ReturnType<typeof currentUser>> = null;
-  try {
-    clerkUser = await currentUser();
-  } catch (err) {
-    console.error("currentUser() failed — rendering dashboard in a degraded, signed-out-looking state instead of crashing:", err);
-  }
-  const { profile, errorMessage: syncError } = await ensureUserRecord(clerkUser);
-  const userId = clerkUser?.id ?? "";
-
-  // Page-level safety net: even with every individual query function already
-  // catching its own errors (queries.ts) and createSupabaseServerClient()
-  // now guarding its accessToken callback, a client-construction failure
-  // here (bad env var, unexpected throw) must not crash the whole page —
-  // fall back to empty state exactly like "no data yet" would look.
-  let domainPrefs: Awaited<ReturnType<typeof getDomainPreferences>> = [];
-  let progressSummary: Awaited<ReturnType<typeof getProgressSummary>> = [];
-  let recentActivity: Awaited<ReturnType<typeof getRecentActivity>> = [];
-  let bookmarks: Awaited<ReturnType<typeof getBookmarks>> = [];
-  let quizSummary: Awaited<ReturnType<typeof getQuizSummary>> = EMPTY_QUIZ_SUMMARY;
-  let practiceResults: Awaited<ReturnType<typeof getPracticeResults>> = [];
-  let activityTimes: string[] = [];
-  let trackRows: Awaited<ReturnType<typeof getTrackModuleRows>> = [];
-
-  if (userId) {
-    try {
-      const supabase = createSupabaseServerClient();
-      [domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows] = await Promise.all([
-        getDomainPreferences(supabase, userId),
-        getProgressSummary(supabase, userId),
-        // 20, not 6: "Continue" needs 3 DISTINCT places; the feed shows 6.
-        getRecentActivity(supabase, userId, 20),
-        getBookmarks(supabase, userId, 5),
-        getQuizSummary(supabase, userId),
-        getPracticeResults(supabase, userId, 5),
-        getActivityTimes(supabase, userId),
-        getTrackModuleRows(supabase, userId),
-      ]);
-    } catch (err) {
-      console.error("Dashboard data fetch failed — rendering empty state instead of crashing:", err);
-    }
-  }
+  // PERF4: one Clerk call, one upsert, 7 reads; the reads no longer wait
+  // for Clerk or the upsert (lib/progress/dashboard.ts loadDashboard()).
+  // currentUser() is a real network call to Clerk's backend API — called
+  // once, guarded, and handed to ensureUserRecord() (Clerk's dev/test keys
+  // rate-limit hard; two unguarded calls per load used to throw here).
+  const { clerkUser, profile, syncError, data } = await loadDashboard({
+    getClerkUser: () =>
+      timed("clerk", currentUser()).catch((err) => {
+        console.error("currentUser() failed — rendering dashboard in a degraded, signed-out-looking state instead of crashing:", err);
+        return null;
+      }),
+    // Already verified by clerkMiddleware for this request: no network call.
+    getSessionUserId: async () => (await auth()).userId,
+    ensureUser: (user) => timed("upsert", ensureUserRecord(user)),
+    // Page-level safety net: a client-construction failure (bad env var,
+    // unexpected throw) must not crash the page — fall back to the empty
+    // state exactly like "no data yet" would look.
+    fetchData: async (uid) => {
+      try {
+        return await getDashboardData(createSupabaseServerClient(), uid, timed);
+      } catch (err) {
+        console.error("Dashboard data fetch failed — rendering empty state instead of crashing:", err);
+        return EMPTY_DASHBOARD_DATA;
+      }
+    },
+  });
+  const { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows } = data;
 
   const displayName = profile?.full_name || clerkUser?.fullName || clerkUser?.firstName || "there";
   const avatarUrl = profile?.avatar_url || clerkUser?.imageUrl;

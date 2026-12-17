@@ -90,19 +90,25 @@ export async function getProgressSummary(supabase: SupabaseClient, userId: strin
   try {
     const { data, error } = await supabase.from("lesson_progress").select("academy_slug, status").eq("user_id", userId);
     if (error) throw error;
-    const byAcademy = new Map<string, AcademyProgressSummary>();
-    for (const row of data ?? []) {
-      const slug = row.academy_slug as string;
-      const entry = byAcademy.get(slug) ?? { academySlug: slug, touched: 0, completed: 0 };
-      entry.touched += 1;
-      if (row.status === "completed") entry.completed += 1;
-      byAcademy.set(slug, entry);
-    }
-    return Array.from(byAcademy.values());
+    return summarizeProgressRows(data ?? []);
   } catch (err) {
     console.error("getProgressSummary failed:", err);
     return [];
   }
+}
+
+/** Pure grouping step of getProgressSummary — also used by the dashboard's
+ * single merged lesson_progress read (lib/progress/dashboard.ts). */
+export function summarizeProgressRows(rows: { academy_slug: unknown; status: unknown }[]): AcademyProgressSummary[] {
+  const byAcademy = new Map<string, AcademyProgressSummary>();
+  for (const row of rows) {
+    const slug = row.academy_slug as string;
+    const entry = byAcademy.get(slug) ?? { academySlug: slug, touched: 0, completed: 0 };
+    entry.touched += 1;
+    if (row.status === "completed") entry.completed += 1;
+    byAcademy.set(slug, entry);
+  }
+  return Array.from(byAcademy.values());
 }
 
 export type ActivityRow = {

@@ -4,6 +4,8 @@
 // returns an empty value, never throws.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ResultLike } from "./present";
+import { summarizeProgressRows, getDomainPreferences, getRecentActivity, getBookmarks, getQuizSummary } from "@/lib/supabase/queries";
+import type { AcademyProgressSummary, ActivityRow, BookmarkRow, QuizSummary, Profile } from "@/lib/supabase/queries";
 
 export type PracticeResultRow = ResultLike & { id: string; created_at: string };
 
@@ -57,4 +59,107 @@ export async function getActivityTimes(supabase: SupabaseClient, userId: string,
     console.error("getActivityTimes failed:", err);
     return [];
   }
+}
+
+// ---------------------------------------------------------------------------
+// PERF4 (2026-12-17): the dashboard's whole server-side read path, in one
+// place so its ordering can be tested (scripts/test-dashboard-speed.mjs).
+//
+// Before: Clerk currentUser() -> users upsert -> 8 queries, strictly one
+// after another, and 8 parallel fetches exceed a Worker's 6 connections
+// waiting for headers (https://developers.cloudflare.com/workers/platform/limits/#simultaneous-open-connections),
+// so the 8 ran as two waves: Clerk + 3 Supabase round trips in a row.
+// Now: the reads start at once, keyed by the session's user id (local JWT
+// check, no network); Clerk -> upsert runs beside them; the two
+// lesson_progress reads are one. Same rows, same screen.
+
+export type TrackModuleRow = { academy_slug: string; technology_slug: string; section_slug: string };
+
+export type DashboardData = {
+  domainPrefs: string[];
+  progressSummary: AcademyProgressSummary[];
+  recentActivity: ActivityRow[];
+  bookmarks: BookmarkRow[];
+  quizSummary: QuizSummary;
+  practiceResults: PracticeResultRow[];
+  activityTimes: string[];
+  trackRows: TrackModuleRow[];
+};
+
+export const EMPTY_DASHBOARD_DATA: DashboardData = {
+  domainPrefs: [], progressSummary: [], recentActivity: [], bookmarks: [],
+  quizSummary: { totalAttempts: 0, averageScorePct: 0, weakTopics: [] },
+  practiceResults: [], activityTimes: [], trackRows: [],
+};
+
+type Timer = <T>(name: string, p: Promise<T>) => Promise<T>;
+const untimed: Timer = (_name, p) => p;
+
+/** One lesson_progress read feeding both getProgressSummary's grouping and
+ * getTrackModuleRows' filter (roadmaps + completed), with the same output. */
+export async function getLessonProgressParts(supabase: SupabaseClient, userId: string): Promise<{ progressSummary: AcademyProgressSummary[]; trackRows: TrackModuleRow[] }> {
+  try {
+    const { data, error } = await supabase
+      .from("lesson_progress")
+      .select("academy_slug, technology_slug, section_slug, status")
+      .eq("user_id", userId);
+    if (error) throw error;
+    const rows = (data ?? []) as (TrackModuleRow & { status: string })[];
+    return {
+      progressSummary: summarizeProgressRows(rows),
+      trackRows: rows
+        .filter((r) => r.academy_slug === "roadmaps" && r.status === "completed")
+        .map((r) => ({ academy_slug: r.academy_slug, technology_slug: r.technology_slug, section_slug: r.section_slug })),
+    };
+  } catch (err) {
+    console.error("getLessonProgressParts failed:", err);
+    return { progressSummary: [], trackRows: [] };
+  }
+}
+
+/** The dashboard's 7 reads, all in parallel (was 8). */
+export async function getDashboardData(supabase: SupabaseClient, userId: string, time: Timer = untimed): Promise<DashboardData> {
+  const [domainPrefs, lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes] = await Promise.all([
+    time("db-prefs", getDomainPreferences(supabase, userId)),
+    time("db-progress", getLessonProgressParts(supabase, userId)),
+    // 20, not 6: "Continue" needs 3 DISTINCT places; the feed shows 6.
+    time("db-activity", getRecentActivity(supabase, userId, 20)),
+    time("db-bookmarks", getBookmarks(supabase, userId, 5)),
+    time("db-quiz", getQuizSummary(supabase, userId)),
+    time("db-practice", getPracticeResults(supabase, userId, 5)),
+    time("db-streak", getActivityTimes(supabase, userId)),
+  ]);
+  return { domainPrefs, ...lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes };
+}
+
+export type DashboardDeps<U extends { id: string }> = {
+  /** Clerk currentUser(); must resolve null on failure, never reject. */
+  getClerkUser: () => Promise<U | null>;
+  /** Session user id from the already-verified JWT (no network); null if unknown. */
+  getSessionUserId: () => Promise<string | null>;
+  /** ensureUserRecord(); never rejects. relinked = rows were re-pointed to this id. */
+  ensureUser: (user: U | null) => Promise<{ profile: Profile | null; errorMessage: string | null; relinked?: boolean }>;
+  /** getDashboardData() for this id; must resolve EMPTY_DASHBOARD_DATA on failure. */
+  fetchData: (userId: string) => Promise<DashboardData>;
+};
+
+export async function loadDashboard<U extends { id: string }>(deps: DashboardDeps<U>) {
+  const clerkP = deps.getClerkUser();
+  let sessionUserId: string | null = null;
+  try {
+    sessionUserId = await deps.getSessionUserId();
+  } catch {
+    sessionUserId = null;
+  }
+  const earlyP = sessionUserId ? deps.fetchData(sessionUserId) : Promise.resolve(EMPTY_DASHBOARD_DATA);
+  const ensuredP = clerkP.then((u) => deps.ensureUser(u));
+  const [clerkUser, ensured, early] = await Promise.all([clerkP, ensuredP, earlyP]);
+
+  // Same rule as before: no Clerk user -> empty state. Re-read (the old,
+  // sequential order) only if the early read can't be trusted: a different
+  // id, or a relink that re-pointed rows to this id after it started.
+  const userId = clerkUser?.id ?? "";
+  let data = EMPTY_DASHBOARD_DATA;
+  if (userId) data = userId === sessionUserId && !ensured.relinked ? early : await deps.fetchData(userId);
+  return { clerkUser, profile: ensured.profile, syncError: ensured.errorMessage, data };
 }
