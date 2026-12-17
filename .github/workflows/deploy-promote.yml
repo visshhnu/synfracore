@@ -1,0 +1,95 @@
+# GHA1 (2026-12-17): make one already-uploaded Worker version live at 100%.
+# Also the rollback: run it with the previous version ID (shown in this
+# run's summary, and in every earlier promote summary). Owner guide:
+# docs/DEPLOY-FROM-GITHUB.md. Security rules: see deploy-upload.yml.
+name: Deploy — promote version (goes live)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_id:
+        description: "Full Version ID (UUID) from the upload run's summary."
+        required: true
+        type: string
+      confirm:
+        description: "Type PROMOTE to make this version live on synfracore.com."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Validate inputs
+        env:
+          VERSION_ID: ${{ inputs.version_id }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if ! printf '%s' "$VERSION_ID" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
+            echo "::error::version_id must be a full lowercase UUID (from the upload run's summary)."; exit 1
+          fi
+          if [ "$CONFIRM" != "PROMOTE" ]; then
+            echo "::error::confirm must be exactly PROMOTE."; exit 1
+          fi
+
+      - name: Checkout main (wrangler.jsonc gives the Worker name)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Node (version from .nvmrc, npm cache)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies (pinned wrangler)
+        run: npm ci
+
+      - name: Record the live version before promoting (rollback value)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler deployments status --json > "$RUNNER_TEMP/before.json"
+          {
+            echo "## Before promote"
+            echo
+            echo "Live version(s) before this run — **rollback = run this workflow again with the version_id below**:"
+            echo
+            node scripts/ci/deploy-helpers.mjs status-versions "$RUNNER_TEMP/before.json" | sed 's/^/- `/; s/$/`/'
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: wrangler versions deploy (100%)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION_ID: ${{ inputs.version_id }}
+        run: npx wrangler versions deploy "${VERSION_ID}@100%" -y --message "gha promote run ${GITHUB_RUN_ID}"
+
+      - name: Status after promote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler deployments status --json > "$RUNNER_TEMP/after.json"
+          {
+            echo "## After promote"
+            echo
+            node scripts/ci/deploy-helpers.mjs status-versions "$RUNNER_TEMP/after.json" | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "Now run the post-deploy checks (CLAUDE.md \"Deploying to production\" step 3)."
+          } >> "$GITHUB_STEP_SUMMARY"

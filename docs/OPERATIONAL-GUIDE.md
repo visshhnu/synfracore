@@ -121,6 +121,24 @@ signals are intentionally orthogonal, not duplicates of each other.
 
 ## 2. Deploy Process
 
+**From GitHub (GHA1, 2026-12-17) — the primary path once the owner has done
+its one-time setup:** the same three steps (upload → preview check →
+promote) run as two manual GitHub Actions workflows,
+`deploy-upload.yml` and `deploy-promote.yml`. They start only on
+`workflow_dispatch`, build only commits that are on `main`, and never
+route traffic until promote is run. Owner setup, the run steps, rollback
+and the "failed halfway" table: `docs/DEPLOY-FROM-GITHUB.md`.
+`check:workflows` (Section 3) keeps them dispatch-only, read-only and
+SHA-pinned. The steps below are the **laptop fallback**. Use them when
+GitHub Actions is down or out of minutes. They stay valid.
+
+One difference matters. A laptop build copies `.env.local` into the Worker
+bundle, and OpenNext's `next-env.mjs` uses those values for any key the
+Worker env lacks. A GitHub build has no `.env.local`. So
+`CLERK_SECRET_KEY` and `SUPABASE_SERVICE_ROLE_KEY` must exist as Worker
+secrets (`npx wrangler secret list`), and the upload workflow refuses to
+build without them. Keep them set there for laptop builds too.
+
 This is the real process currently in use, not the rsync-from-`/mnt/d` +
 plain `wrangler deploy` flow described in older docs/CLAUDE.md — that flow
 is superseded by the version-based staged rollout below. The underlying
@@ -733,6 +751,24 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     `BUILD_ID_SALT`, gives a new ID. Its sibling `check:build-id` runs at
     the end of `pages:build`, not in `predeploy` (see "Build ID" in
     Section 2).
+46. **`check:workflows`** (GHA1, 2026-12-17) — `scripts/check-workflows.mjs`
+    checks every `.github/workflows/*.yml`. It fails if:
+    - a deploy workflow (`deploy-*.yml`), or any workflow that reads a
+      secret, gains a trigger other than `workflow_dispatch`;
+    - top-level permissions are not exactly `contents: read`;
+    - a `uses:` is not pinned to a full commit SHA;
+    - a deploy workflow loses its `deploy-production` concurrency group or
+      its main-only guard;
+    - a `run:` interpolates `${{ secrets.* }}` or `${{ inputs.* }}`
+      directly, or turns on `set -x`;
+    - either deploy workflow is missing.
+
+    Its `--self-test` plants each violation in memory (never on disk) and
+    must see it caught.
+47. **`test:deploy-helpers`** (GHA1, 2026-12-17) — unit tests for
+    `scripts/ci/deploy-helpers.mjs`. That script derives the public build
+    values from `wrangler.jsonc`, checks Worker secret names, and writes
+    the upload and promote summaries.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns

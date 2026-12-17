@@ -6,18 +6,28 @@ on:
   pull_request:
     branches: [main]
 
+# GHA1 (2026-12-17): read-only token; no secrets are used here.
+permissions:
+  contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+
+      # GHA1: was Node 20 + `npm install`. wrangler 4.169 requires Node
+      # >=22.12, and `npm install` may rewrite the lockfile instead of
+      # installing exactly what it pins. Same Node major as the deploy build.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Roadmap routing validator
         run: npm run validate:roadmaps
