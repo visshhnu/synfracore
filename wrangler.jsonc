@@ -50,13 +50,21 @@
   "ai": { "binding": "AI" },
 
   // Cron Trigger for custom-worker.ts's scheduled() handler — the Telegram
-  // scheduled-post dispatch job (Phase 2). Genuinely new infrastructure
-  // (this account had zero Cron Triggers before this), not a config no-op
-  // like the AI binding above — approved 2026-09-12. Free plan allows 5 Cron
-  // Triggers per account (confirmed live); this uses 1. Every 2 minutes is
-  // the approved cadence — worst case a scheduled post goes out up to 2
-  // minutes late.
+  // scheduled-post dispatch job (Phase 2, approved 2026-09-12; Free plan
+  // allows 5 Cron Triggers per account).
+  //
+  // PAUSED 2026-12-17, not deleted: Telegram/Instagram posting is not in use
+  // yet, and every-2-minutes ran the Worker ~720 times a day for nothing.
+  // The scheduled() handler and /api/cron/telegram-dispatch are unchanged.
+  // "crons": [] — an EMPTY ARRAY, not a deleted block — is what removes the
+  // deployed cron: Cloudflare keeps the current crons when "triggers"/"crons"
+  // is undefined, and removes them all when "crons" is empty
+  // (developers.cloudflare.com/workers/configuration/cron-triggers/).
+  // Applied by the owner with `npx wrangler triggers deploy`
+  // (docs/OPERATIONAL-GUIDE.md, "Cron Triggers").
+  // To turn it back on: set "crons": ["*/2 * * * *"], review the diff, and
+  // run `npx wrangler triggers deploy`.
   "triggers": {
-    "crons": ["*/2 * * * *"]
+    "crons": []
   }
 }

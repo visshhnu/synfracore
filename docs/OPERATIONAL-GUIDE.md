@@ -28,7 +28,7 @@ describe a stack that hasn't been true since mid-2026:
 |---|---|---|
 | Frontend | Next.js (App Router) | TypeScript throughout |
 | Hosting/Deploy | **Cloudflare Workers**, via `@opennextjs/cloudflare` | **Not** `@cloudflare/next-on-pages`, **not** a Cloudflare Pages project. Migrated 2026-07-19 — see `docs/audit/07-roadmap-final.md` Part 4l for the full cutover record. |
-| Edge bindings (`wrangler.jsonc`) | `BLOG_KV` (KV), `AI` (Workers AI), `ASSETS`, a Cron Trigger | **No D1 binding exists.** Several older docs say the OpenNext adapter uses D1 — verified against `wrangler.jsonc` directly, 2026-12-07: it doesn't. There is also **no OpenNext incremental cache configured at all** (no R2/KV/D1 override) — Next's `fetch`-cache/ISR `revalidate` has no persistent backing store in production today. See `reports/question-bank-static-plan.md` §3b for the finding and what it would take to add one. |
+| Edge bindings (`wrangler.jsonc`) | `BLOG_KV` (KV), `AI` (Workers AI), `ASSETS`; Cron Trigger **paused** 2026-12-17 (`"crons": []`, see "Cron Triggers" in §4) | **No D1 binding exists.** Several older docs say the OpenNext adapter uses D1 — verified against `wrangler.jsonc` directly, 2026-12-07: it doesn't. The incremental cache is OpenNext's **read-only static-assets cache** (`open-next.config.ts`, since 2026-11-25): prerendered pages are served from `ASSETS` (live `x-opennext-cache: HIT`, PERF1 `docs/perf/slow-pages-2026-12.md`). There is no R2/KV/D1 cache, so ISR `revalidate` has no writable store — pages change only on deploy. (Corrected 2026-12-17: this row used to say no incremental cache was configured.) |
 | Primary database | **Supabase (Postgres only)** | Supabase's own Auth is **not** used — see below |
 | Auth | **Clerk** | Issues the session JWT; Supabase trusts it via native Third-Party Auth (not the deprecated JWT-template method) |
 | Payments | Razorpay (India) + Stripe (global) | Not yet integrated |
@@ -1414,6 +1414,42 @@ function) and no longer matched the repo's SQL files. Full list:
   roles, Supabase dashboard settings (Third-Party Auth for Clerk, Data
   API exposed schemas, network restrictions, backups/PITR).
 
+### Cron Triggers (Telegram dispatch paused 2026-12-17)
+
+- **State:** `wrangler.jsonc` has `"triggers": { "crons": [] }`. The
+  Telegram/Instagram posting features are not in use, and the
+  every-2-minutes cron ran the Worker ~720 times a day for nothing. Paused,
+  not deleted: `custom-worker.ts`'s `scheduled()` handler and
+  `/api/cron/telegram-dispatch` are unchanged.
+- **Why an empty array and not a deleted block:** Cloudflare: "If the
+  `crons` property is an empty array then all the Cron Triggers are
+  removed. If the `triggers` or `crons` property are `undefined` then the
+  currently deploy[ed] Cron Triggers are left in-place"
+  ([Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/));
+  "To disable a Cron Trigger, set `crons = []`. Commenting out the `crons`
+  key will not disable a Cron Trigger"
+  ([Wrangler configuration, Triggers](https://developers.cloudflare.com/workers/wrangler/configuration/)).
+- **Applying a trigger change (owner):** `wrangler triggers deploy` is the
+  command that "Appl[ies] changes to triggers (Routes or domains and Cron
+  Triggers) when using `wrangler versions upload`"
+  ([Wrangler commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/)).
+  Cloudflare's pages for `versions upload` / `versions deploy` (§2) do not
+  mention cron triggers, so do not rely on the normal deploy to apply them.
+  From the build folder, after the merge:
+  ```bash
+  git diff HEAD~1 -- wrangler.jsonc        # read it (CLAUDE.md checklist step 2)
+  npx wrangler triggers deploy --dry-run --show-diff
+  npx wrangler triggers deploy
+  ```
+  Then check: Cloudflare dashboard → Workers & Pages → synfracore → the
+  Triggers settings list no Cron Trigger. Dashboard fallback: Triggers →
+  ⋯ next to the cron → Delete (Cloudflare: a Worker managed with Wrangler
+  should manage its crons in the config file, so prefer the command).
+- **Turn it back on:** set `"crons": ["*/2 * * * *"]`, review the diff, run
+  `npx wrangler triggers deploy`. The handler also needs
+  `TELEGRAM_BOT_TOKEN` and `SUPABASE_SERVICE_ROLE_KEY` (it skips without
+  them).
+
 ### Measuring page speed (PERF1, 2026-12-16)
 
 Full findings: `docs/perf/slow-pages-2026-12.md`. Short version: pages
@@ -1777,7 +1813,9 @@ writeup.
   replacement, live in production.
 - AI backend swap, Anthropic → Cloudflare Workers AI — live, see
   Section 1's stack table.
-- Phase 2 social integrations: **Telegram** fully built, tested, live.
+- Phase 2 social integrations: **Telegram** fully built and tested; its
+  every-2-minutes cron is **paused since 2026-12-17** (not in use yet — see
+  "Cron Triggers" in §4).
   **Instagram** deliberately paused mid-build (not abandoned) — OAuth
   helper and callback route are committed but inert (missing secrets, no
   R2 bucket, migration SQL never applied); resume steps are in
