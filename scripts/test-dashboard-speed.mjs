@@ -37,7 +37,6 @@ function loadModule(entryPoint) {
 
 const dash = loadModule(join(ROOT, "lib/progress/dashboard.ts"));
 const q = loadModule(join(ROOT, "lib/supabase/queries.ts"));
-const st = loadModule(join(ROOT, "lib/perf/serverTiming.ts"));
 
 let failures = 0;
 function check(name, condition, detail) {
@@ -218,24 +217,7 @@ console.log("\n== edge cases keep the old result");
   check("normal load: 1 upsert + 7 reads (was 1 + 8), 1 Clerk call", net4.counts.db === 8 && net4.counts.clerk === 1);
 }
 
-// ---- 2. Server-Timing -------------------------------------------------------
-console.log("\n== Server-Timing (names + ms only)");
-{
-  const { result, marks } = await st.runWithServerTiming(async () => {
-    const x = await st.timed("db-quiz", sleep(20).then(() => 42));
-    await st.timed("clerk", Promise.reject(new Error("x"))).catch(() => {});
-    return x;
-  });
-  check("timed() passes the value through", result === 42);
-  check("marks recorded, rejected step included", eq(marks.map((m) => m.name), ["db-quiz", "clerk"]) && marks[0].dur >= 15);
-  const h = st.serverTimingHeader([{ name: "db quiz;desc=\"secret\"", dur: 12.6 }, { name: "upsert", dur: -1 }], 300.4);
-  check("header is name;dur=N, unsafe characters dropped", h === "dbquizdescsecret;dur=13, upsert;dur=0, total;dur=300", h);
-  let outside = null;
-  await st.timed("x", Promise.resolve(1)).then((v) => { outside = v; });
-  check("timed() outside a request is a no-op", outside === 1);
-}
-
-// ---- 3. before / after at 250 ms per DB round trip --------------------------
+// ---- 2. before / after at 250 ms per DB round trip --------------------------
 console.log("\n== timing: 250 ms per DB round trip, 6-connection limit");
 const results = [];
 for (const clerkMs of [100, 250]) {

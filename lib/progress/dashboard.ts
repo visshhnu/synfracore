@@ -92,9 +92,6 @@ export const EMPTY_DASHBOARD_DATA: DashboardData = {
   practiceResults: [], activityTimes: [], trackRows: [],
 };
 
-type Timer = <T>(name: string, p: Promise<T>) => Promise<T>;
-const untimed: Timer = (_name, p) => p;
-
 /** One lesson_progress read feeding both getProgressSummary's grouping and
  * getTrackModuleRows' filter (roadmaps + completed), with the same output. */
 export async function getLessonProgressParts(supabase: SupabaseClient, userId: string): Promise<{ progressSummary: AcademyProgressSummary[]; trackRows: TrackModuleRow[] }> {
@@ -118,16 +115,16 @@ export async function getLessonProgressParts(supabase: SupabaseClient, userId: s
 }
 
 /** The dashboard's 7 reads, all in parallel (was 8). */
-export async function getDashboardData(supabase: SupabaseClient, userId: string, time: Timer = untimed): Promise<DashboardData> {
+export async function getDashboardData(supabase: SupabaseClient, userId: string): Promise<DashboardData> {
   const [domainPrefs, lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes] = await Promise.all([
-    time("db-prefs", getDomainPreferences(supabase, userId)),
-    time("db-progress", getLessonProgressParts(supabase, userId)),
+    getDomainPreferences(supabase, userId),
+    getLessonProgressParts(supabase, userId),
     // 20, not 6: "Continue" needs 3 DISTINCT places; the feed shows 6.
-    time("db-activity", getRecentActivity(supabase, userId, 20)),
-    time("db-bookmarks", getBookmarks(supabase, userId, 5)),
-    time("db-quiz", getQuizSummary(supabase, userId)),
-    time("db-practice", getPracticeResults(supabase, userId, 5)),
-    time("db-streak", getActivityTimes(supabase, userId)),
+    getRecentActivity(supabase, userId, 20),
+    getBookmarks(supabase, userId, 5),
+    getQuizSummary(supabase, userId),
+    getPracticeResults(supabase, userId, 5),
+    getActivityTimes(supabase, userId),
   ]);
   return { domainPrefs, ...lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes };
 }

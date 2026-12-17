@@ -40,7 +40,6 @@ export { BucketCachePurge } from "./.open-next/worker.js";
 
 import { createClient } from "@supabase/supabase-js";
 import { dispatchDueTelegramPosts } from "./lib/social/telegramDispatch";
-import { runWithServerTiming, serverTimingHeader } from "./lib/perf/serverTiming";
 
 type WorkerEnv = {
   NEXT_PUBLIC_SUPABASE_URL?: string;
@@ -55,31 +54,8 @@ type WorkerEnv = {
 type ScheduledController = { cron: string; scheduledTime: number };
 type WaitUntilCtx = { waitUntil(promise: Promise<unknown>): void };
 
-// PERF4: Server-Timing on GET /dashboard (page and ?_rsc), names + ms only
-// (lib/perf/serverTiming.ts). Next has no API for a page to set response
-// headers, so the header is added here. The body is read in full first so
-// that every step the page timed is in the header even when the response
-// streams; /dashboard has no Suspense boundary, so its HTML arrives in one
-// piece anyway. Every other path is passed straight through, untouched.
-type FetchHandler = (request: Request, env: unknown, ctx: unknown) => Promise<Response>;
-
-async function fetchWithServerTiming(request: Request, env: unknown, ctx: unknown): Promise<Response> {
-  const fetchNext = handler.fetch as FetchHandler;
-  if (request.method !== "GET" || new URL(request.url).pathname !== "/dashboard") {
-    return fetchNext(request, env, ctx);
-  }
-  const start = Date.now();
-  const { result, marks } = await runWithServerTiming(async () => {
-    const res = await fetchNext(request, env, ctx);
-    return { res, body: res.body === null ? null : await res.arrayBuffer() };
-  });
-  const out = new Response(result.body, result.res);
-  out.headers.append("Server-Timing", serverTimingHeader(marks, Date.now() - start));
-  return out;
-}
-
 export default {
-  fetch: fetchWithServerTiming,
+  fetch: handler.fetch,
 
   async scheduled(_controller: ScheduledController, env: WorkerEnv, ctx: WaitUntilCtx) {
     // SUPABASE_SERVICE_ROLE_KEY/NEXT_PUBLIC_SUPABASE_URL are always-set

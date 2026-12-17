@@ -781,9 +781,7 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     connections waiting for headers. It proves the screen data is identical
     to the old order, including the no-Clerk-user, no-session-id and relink
     cases. It also proves the reads no longer wait behind Clerk and the
-    upsert (2 round trips in a row instead of Clerk + 3). It also tests the
-    `Server-Timing` helpers (`lib/perf/serverTiming.ts`, written by
-    `custom-worker.ts` for GET `/dashboard`, names + ms only).
+    upsert (2 round trips in a row instead of Clerk + 3).
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns

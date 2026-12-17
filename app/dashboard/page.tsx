@@ -5,7 +5,6 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { academies } from "@/lib/data/academies";
 import { getSectionTotalsByAcademy } from "@/lib/content";
 import { EMPTY_DASHBOARD_DATA, getDashboardData, loadDashboard } from "@/lib/progress/dashboard";
-import { timed } from "@/lib/perf/serverTiming";
 import { trackProgressFromRows, trackProgressLabel } from "@/lib/progress/trackProgress";
 import { continueItems, resultHref, resultScoreText, resultTitle } from "@/lib/progress/present";
 import { percentComplete, STREAK_RULE, streakDays } from "@/lib/progress/stats";
@@ -41,19 +40,19 @@ export default async function DashboardPage() {
   // rate-limit hard; two unguarded calls per load used to throw here).
   const { clerkUser, profile, syncError, data } = await loadDashboard({
     getClerkUser: () =>
-      timed("clerk", currentUser()).catch((err) => {
+      currentUser().catch((err) => {
         console.error("currentUser() failed — rendering dashboard in a degraded, signed-out-looking state instead of crashing:", err);
         return null;
       }),
     // Already verified by clerkMiddleware for this request: no network call.
     getSessionUserId: async () => (await auth()).userId,
-    ensureUser: (user) => timed("upsert", ensureUserRecord(user)),
+    ensureUser: (user) => ensureUserRecord(user),
     // Page-level safety net: a client-construction failure (bad env var,
     // unexpected throw) must not crash the page — fall back to the empty
     // state exactly like "no data yet" would look.
     fetchData: async (uid) => {
       try {
-        return await getDashboardData(createSupabaseServerClient(), uid, timed);
+        return await getDashboardData(createSupabaseServerClient(), uid);
       } catch (err) {
         console.error("Dashboard data fetch failed — rendering empty state instead of crashing:", err);
         return EMPTY_DASHBOARD_DATA;
