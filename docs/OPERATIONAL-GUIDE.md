@@ -1456,6 +1456,16 @@ data centre this site is served from, not the Worker.
   where message ilike '%#418%' or message ilike '%hydrat%'
   order by created_at desc limit 50;
   ```
+  **Send limits — the KV budget:** each `/api/log-error` POST costs one
+  Cloudflare KV write (the per-IP rate-limit counter, `lib/rateLimit.ts`),
+  and Workers Free allows 1,000 KV writes per day for the account. A
+  hydration error on every page view could use up the day's writes and break
+  the other KV features (rate limits, blog). So `lib/errorLog.ts` sends the
+  same message + route at most once per browser session (sessionStorage key,
+  short hash; in-memory fallback when storage is blocked) and at most 3 logs
+  per page load. `npm run test:error-log-limits` (in predeploy) checks both.
+  Consequence when reading `error_logs`: one row = one browser session that
+  saw that error on that page, not one page view.
 
 ## 5. Recurring Maintenance Calendar
 
