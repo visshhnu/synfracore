@@ -4,6 +4,8 @@
 // source, 2026-12-18:
 // - db03: resumption of care tightened to what 42 CFR 484.55(d)(2) says (a
 //   hospital stay of 24 hours or more, or the ordered resumption date).
+// - db05/db06 (healthcare review, 2026-12-18): "signed by the doctor or
+//   allowed practitioner", not "doctor-signed".
 // - db04: the OASIS item list is checked against SDOH_ITEM_CODE in
 //   lib/emr-practice/sdohRules.ts by check:prep, so it can't drift from EMR v3.
 import type { PrepSection } from "../types";
@@ -56,7 +58,7 @@ export const doubts: PrepSection = {
     {
       id: "db05", type: "qa", level: "Basic", tags: ["documents", "poc"],
       title: "What is CMS-485?",
-      answer: "The **Home Health Certification and Plan of Care** form from CMS (the US government's Medicare agency). Simple version: the doctor-signed plan that says **what is wrong** (diagnoses), **what we will do** (nurse/therapy visits, how often, how long), **what the patient takes and uses** (medicines, equipment), **how to keep them safe**, and **the goals**. The doctor signs it to certify the patient needs home health. Reviewers check that it matches the OASIS and the referral.",
+      answer: "The **Home Health Certification and Plan of Care** form from CMS (the US government's Medicare agency). Simple version: the plan, signed by the doctor or allowed practitioner, that says **what is wrong** (diagnoses), **what we will do** (nurse/therapy visits, how often, how long), **what the patient takes and uses** (medicines, equipment), **how to keep them safe**, and **the goals**. The doctor or allowed practitioner signs it to certify the patient needs home health. Reviewers check that it matches the OASIS and the referral.",
       sources: [CMS_HH],
       volatile: { lastChecked: "2026-12-18" },
       verification: NOT_REACHED("Whether agencies must still use the CMS-485 form itself, or only a plan of care with the same contents, is not confirmed."),
@@ -64,7 +66,7 @@ export const doubts: PrepSection = {
     {
       id: "db06", type: "qa", level: "Basic", tags: ["oasis", "poc"],
       title: "What is the difference between OASIS and the POC (485)?",
-      answer: "**OASIS** = the nurse's or therapist's **assessment** (what the patient is like today). **POC / 485** = the doctor-signed **plan** (what we will do about it). Diagnoses, medicines, equipment and diet must agree between the two.",
+      answer: "**OASIS** = the nurse's or therapist's **assessment** (what the patient is like today). **POC / 485** = the **plan** signed by the doctor or allowed practitioner (what we will do about it). Diagnoses, medicines, equipment and diet must agree between the two.",
       sources: [], verification: REVIEWED,
     },
     {

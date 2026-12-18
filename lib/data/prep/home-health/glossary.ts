@@ -5,11 +5,16 @@
 // - "MD / DO / NP / PA": who may certify, per 42 CFR 424.22(a)(1) (adds the
 //   clinical nurse specialist and certified nurse-midwife the rule lists).
 // - "F2F": "within 30 days after" wording kept; matches 424.22(a)(1)(v).
+// Healthcare review edits, 2026-12-18: "signed by the doctor or allowed
+// practitioner" (POC), RN "usually" (therapy-only cases), QD and HS marked
+// error-prone abbreviations (never write them).
 import type { PrepSection } from "../types";
 
 const GOVINFO_424_22 = { label: "42 CFR 424.22 (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol3/xhtml/CFR-2024-title42-vol3-sec424-22.html" };
 const CMS_HH = { label: "CMS Home Health PPS", url: "https://www.cms.gov/medicare/payment/prospective-payment-systems/home-health" };
 const CMS_OASIS = { label: "CMS OASIS data sets", url: "https://www.cms.gov/medicare/quality/home-health/oasis-data-sets" };
+
+const JC_DO_NOT_USE = { label: "The Joint Commission \"Do Not Use\" list", url: "https://www.jointcommission.org/resources/news-and-multimedia/fact-sheets/facts-about-do-not-use-list/" };
 
 const REVIEWED = { status: "author-reviewed", method: "Plain abbreviations, reviewed by the author; no changing facts.", checkedOn: "2026-12-18" } as const;
 
@@ -22,7 +27,7 @@ export const glossary: PrepSection = {
       id: "gl-people", type: "glossary", level: "Basic", tags: ["people"],
       title: "People",
       terms: [
-        { term: "RN", meaning: "Registered Nurse – does the OASIS at start of care" },
+        { term: "RN", meaning: "Registered Nurse – usually does the OASIS at start of care (a therapist may do it in therapy-only cases)" },
         { term: "LPN / LVN", meaning: "Licensed practical / vocational nurse" },
         { term: "PT / OT / SLP", meaning: "Physical / occupational / speech therapist" },
         { term: "MSW", meaning: "Medical social worker" },
@@ -41,7 +46,7 @@ export const glossary: PrepSection = {
         { term: "DC summary", meaning: "Discharge summary – what happened in hospital and the plan after" },
         { term: "Referral packet", meaning: "All papers sent to the agency to start care" },
         { term: "F2F", meaning: "Face-to-face encounter note – the doctor or allowed practitioner saw the patient for the reason for home health (no more than 90 days before or within 30 days after the start of care)" },
-        { term: "POC / CMS-485", meaning: "Plan of Care – doctor-signed plan" },
+        { term: "POC / CMS-485", meaning: "Plan of Care – plan signed by the doctor or allowed practitioner" },
         { term: "OASIS", meaning: "Standard assessment form, now OASIS-E2" },
         { term: "MRN", meaning: "Medical record number" },
       ],
@@ -75,14 +80,15 @@ export const glossary: PrepSection = {
       title: "Medicine abbreviations",
       terms: [
         { term: "BID / TID / QID", meaning: "Twice / three times / four times a day" },
-        { term: "Daily / QD", meaning: "Once a day" },
-        { term: "HS", meaning: "At bedtime" },
+        { term: "Daily / QD", meaning: "Once a day. QD is an error-prone abbreviation – seen in older records, never write it (write \"daily\")" },
+        { term: "HS", meaning: "At bedtime. Error-prone abbreviation – seen in older records, never write it (write \"at bedtime\")" },
         { term: "PRN", meaning: "As needed" },
         { term: "PO", meaning: "By mouth" },
         { term: "SQ / SC, IM, IV", meaning: "Under the skin, into muscle, into vein" },
         { term: "NKDA", meaning: "No known drug allergies" },
       ],
-      sources: [], verification: REVIEWED,
+      sources: [JC_DO_NOT_USE],
+      verification: { status: "needs-verification", method: "QD: on The Joint Commission \"Do Not Use\" list per the healthcare review (2026-12-18); the Joint Commission page could not be read by automated fetch (403), so not re-read here. HS: no official source found yet (ISMP's error-prone abbreviations list, now hosted by ECRI, could not be read).", checkedOn: "2026-12-18" },
     },
     {
       id: "gl-conditions", type: "glossary", level: "Basic", tags: ["conditions"],

@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
 import PrepItemBody from "@/components/prep/PrepItemBody";
 import PrintButton from "@/components/prep/PrintButton";
+import PremiumBadge from "@/components/question-bank/PremiumBadge";
 
 type Props = { params: Promise<{ workbook: string }> };
 
@@ -42,6 +43,8 @@ export default async function PrintPage({ params }: Props) {
       <style>{PRINT_CSS}</style>
       <Crumbs trail={[{ label: "Prep workbooks", href: "/prep" }, { label: w.title, href: `/prep/${w.slug}` }, { label: "Printable" }]} />
       <PrepHeading>{w.title}</PrepHeading>
+      {/* Premium option B (owner, 2026-12-18): label only, no gating. */}
+      <div style={{ marginBottom: "14px" }}><PremiumBadge size="md" /></div>
       <Banner text={w.banner} color={w.color} />
       <PrintButton color={w.color} />
       {w.sections.map((s) => (
