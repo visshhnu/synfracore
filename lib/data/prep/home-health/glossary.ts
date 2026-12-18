@@ -8,13 +8,16 @@
 // Healthcare review edits, 2026-12-18: "signed by the doctor or allowed
 // practitioner" (POC), RN "usually" (therapy-only cases), QD and HS marked
 // error-prone abbreviations (never write them).
+// Owner review, 2026-12-18: HS now follows ISMP 2024 (write "at bedtime" or
+// QHS/qhs); medicines group source-checked against the ISMP 2024 list.
 import type { PrepSection } from "../types";
 
 const GOVINFO_424_22 = { label: "42 CFR 424.22 (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol3/xhtml/CFR-2024-title42-vol3-sec424-22.html" };
 const CMS_HH = { label: "CMS Home Health PPS", url: "https://www.cms.gov/medicare/payment/prospective-payment-systems/home-health" };
 const CMS_OASIS = { label: "CMS OASIS data sets", url: "https://www.cms.gov/medicare/quality/home-health/oasis-data-sets" };
 
-const JC_DO_NOT_USE = { label: "The Joint Commission \"Do Not Use\" list", url: "https://www.jointcommission.org/resources/news-and-multimedia/fact-sheets/facts-about-do-not-use-list/" };
+const ISMP_2024_LIST = { label: "ISMP List of Error-Prone Abbreviations, Symbols, and Dose Designations (2024)", url: "https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ErrorProneAbbreviation_List.pdf" };
+const ISMP_2024_UPDATE = { label: "ISMP updates its List of Error-Prone Abbreviations (2024 update note)", url: "https://home.ecri.org/blogs/ismp-news/ismp-updates-list-of-error-prone-abbreviations-symbols-and-dose-designations" };
 
 const REVIEWED = { status: "author-reviewed", method: "Plain abbreviations, reviewed by the author; no changing facts.", checkedOn: "2026-12-18" } as const;
 
@@ -81,14 +84,14 @@ export const glossary: PrepSection = {
       terms: [
         { term: "BID / TID / QID", meaning: "Twice / three times / four times a day" },
         { term: "Daily / QD", meaning: "Once a day. QD is an error-prone abbreviation – seen in older records, never write it (write \"daily\")" },
-        { term: "HS", meaning: "At bedtime. Error-prone abbreviation – seen in older records, never write it (write \"at bedtime\")" },
+        { term: "HS", meaning: "At bedtime. Error-prone: HS can be read as half-strength. Write 'at bedtime' or QHS/qhs (ISMP 2024)." },
         { term: "PRN", meaning: "As needed" },
         { term: "PO", meaning: "By mouth" },
         { term: "SQ / SC, IM, IV", meaning: "Under the skin, into muscle, into vein" },
         { term: "NKDA", meaning: "No known drug allergies" },
       ],
-      sources: [JC_DO_NOT_USE],
-      verification: { status: "needs-verification", method: "QD: on The Joint Commission \"Do Not Use\" list per the healthcare review (2026-12-18); the Joint Commission page could not be read by automated fetch (403), so not re-read here. HS: no official source found yet (ISMP's error-prone abbreviations list, now hosted by ECRI, could not be read).", checkedOn: "2026-12-18" },
+      sources: [ISMP_2024_LIST, ISMP_2024_UPDATE],
+      verification: { status: "source-checked", method: "ISMP 2024 list (text read 2026-12-18): Q.D./QD/q.d./qd row says \"Use daily\" and marks it as on The Joint Commission's \"Do Not Use\" list; the Qhs and Qn rows say \"Use QHS or qhs for bedtime\". ISMP 2024 update note (2024-04-18): do not use HS to mean at bedtime, use QHS or qhs. The half-strength misreading comes from the 2003 ISMP edition; neither 2024 source states it. The Joint Commission PDF itself returned 403 and was not read.", checkedOn: "2026-12-18" },
     },
     {
       id: "gl-conditions", type: "glossary", level: "Basic", tags: ["conditions"],
