@@ -1,6 +1,7 @@
 // G0 dashboard wording and links. Pure (no DB), fixture-tested.
 import type { ResultKind } from "./types";
 import { getTrackByMockSet } from "@/lib/data/tracks/cybersecurity";
+import { PREP_ACADEMY, prepItemHref, prepItemLabel } from "./prepProgress";
 
 export type ActivityLike = {
   activity_type: string;
@@ -35,6 +36,8 @@ export function sectionHref(academy: string, technology: string, section: string
   // Career-track module ticks are stored under the pseudo-academy "roadmaps"
   // (lib/progress/trackProgress.ts): /roadmaps/<track>/<module>.
   if (academy === "roadmaps") return `/roadmaps/${technology}/${section}`;
+  // Prep workbook item ticks: pseudo-academy "prep" (lib/progress/prepProgress.ts).
+  if (academy === PREP_ACADEMY) return prepItemHref(technology, section);
   return `/academies/${academy}/${technology}/${section}`;
 }
 
@@ -107,6 +110,8 @@ export function resultScoreText(r: ResultLike): string {
 export function activityTarget(a: ActivityLike): { href: string; label: string } | null {
   if (a.academy_slug && a.technology_slug) {
     const section = a.section_slug || "overview";
+    const prepLabel = a.academy_slug === PREP_ACADEMY ? prepItemLabel(a.technology_slug, section) : null;
+    if (prepLabel) return { href: sectionHref(a.academy_slug, a.technology_slug, section), label: prepLabel };
     return { href: sectionHref(a.academy_slug, a.technology_slug, section), label: sentence(`${words(a.technology_slug)} — ${words(section)}`) };
   }
   const m = a.metadata ?? {};

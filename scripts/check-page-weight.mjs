@@ -30,6 +30,13 @@ export const PAGES = {
   "/privacy": "privacy",
   "/academies/devops/linux/fundamentals": "academies/devops/linux/fundamentals",
   "/roadmaps/cybersecurity-ethical-hacking": "roadmaps/cybersecurity-ethical-hacking",
+  // Prep workbooks (Phase 1, 2026-12-18): hub, workbook home, both pilot
+  // sections and the print view (every answer inline: the heaviest page).
+  "/prep": "prep",
+  "/prep/home-health": "prep/home-health",
+  "/prep/home-health/doubts": "prep/home-health/doubts",
+  "/prep/home-health/glossary": "prep/home-health/glossary",
+  "/prep/home-health/print": "prep/home-health/print",
 };
 
 /** Bytes of the inline RSC payload (self.__next_f.push scripts) in an HTML page. */

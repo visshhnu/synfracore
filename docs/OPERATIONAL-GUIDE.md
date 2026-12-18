@@ -782,6 +782,20 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     to the old order, including the no-Clerk-user, no-session-id and relink
     cases. It also proves the reads no longer wait behind Clerk and the
     upsert (2 round trips in a row instead of Clerk + 3).
+49. **`check:prep`** (Prep workbooks Phase 1, 2026-12-18) —
+    `scripts/check-prep.mjs` gates `lib/data/prep/**`: schema (ids,
+    types with a renderer, levels, https sources, verification status and
+    date; a `volatile` item can't be only "author-reviewed"), item/term
+    counts against the source README's "Item counts" (`EXPECTED` in the
+    script), workbook links (route resolver), every ICD-10-CM token against
+    FY 2027 (a code family needs a trailing dash, e.g. `Z59.1-`), SDOH item
+    → code pairs against `SDOH_ITEM_CODE` in `lib/emr-practice/sdohRules.ts`
+    (one rule with EMR v3), a personal-data denylist of SHA-256 hashes
+    (`scripts/prep/pii-denylist.json`; reports item + field, never the
+    value), and no 10-word run copied from `public/content` or the
+    interview banks. `--self-test` plants each violation in memory only.
+    Owner helper: `node scripts/check-prep.mjs --hash-file <path outside
+    the repo>` prints hashes for names listed in that file.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -794,6 +808,43 @@ not build-failing gates.
 
 Quick pointers into the codebase for product-level features that aren't
 covered by the architecture overview above.
+
+- **Prep workbooks** (`/prep`, Phase 1 2026-12-18) — interview prep
+  workbooks: Workbook → Sections → Items, typed data in
+  `lib/data/prep/<workbook>/<section>.ts` (model: `lib/data/prep/types.ts`;
+  registry: `lib/data/prep/index.ts`). Live: Home Health pilot —
+  `/prep/home-health/doubts` (9 Q&A) and `/prep/home-health/glossary`
+  (6 groups, 55 terms), plus `/prep`, `/prep/home-health` and the
+  noindex `/prep/home-health/print`. All static (`/prep` is in
+  `PUBLIC_STATIC_PREFIXES`; `check:static-no-auth` covers it).
+  - **Ticks** use G0 unchanged, under the pseudo-academy `prep`:
+    localStorage `synfra_progress_prep_<workbook>_<itemId>`, and
+    `lesson_progress` (`prep`, `<workbook>`, `<itemId>`) when signed in
+    (`components/prep/usePrepTicks.ts` → `useSaveProgress`; signed-out
+    ticks sync on sign-in through `ProgressSync`). `/api/progress` and
+    `/api/progress/sync` accept them through `withPrepItems`
+    (`lib/progress/prepProgress.ts`) — only ids that exist in the data.
+    No new table, column or result kind. Item ids are stored in the DB:
+    **never rename one once live** (same rule as slugs, see CLAUDE.md).
+  - **Try-first**: each item is a closed `<details>` (works without JS);
+    search, level filter and hide-done run in the browser
+    (`components/prep/PrepSectionList.tsx`). Item bodies are rendered on
+    the server (`PrepItemBody.tsx`, react-markdown, raw HTML off).
+  - **Verification** is per item: `source-checked` / `code-list-checked`
+    / `run-verified` show "Checked <date>"; `needs-verification` shows
+    "Needs verification — recheck against current source"; `volatile`
+    items show "Last checked". Gate: `check:prep` (guard 49).
+  - **Print**: `/prep/<workbook>/print` lifts the site-wide print block
+    (`app/globals.css` "PRINT PROTECTION") for that page only, with a
+    scoped `<style>`.
+  - **Source material** (converted once, never shipped):
+    `docs/source-material/prep-workbooks/`. Never serve its
+    `reference.html` files (outdated SDOH text). Healthcare SDOH content
+    must follow `lib/emr-practice/sdohRules.ts`.
+  - Decisions (owner, 2026-12-18): HR = 9 items; SQL/Python show verified
+    stored output (CI re-runs the SQLite versions with `node:sqlite`; no
+    sql.js, no MariaDB job, no Python job); mock tests + downloads carry the
+    label "Premium · Free during launch" (label only, no gating).
 
 - **Cybersecurity & Ethical Hacking track** (SEC1 Stage 2, 2026-12-13) —
   a career track, not a topic list, at `/roadmaps/cybersecurity-ethical-hacking`
@@ -1538,7 +1589,10 @@ data centre this site is served from, not the Worker.
 - **Page-weight budget (PERF2, 2026-12-16):** `npm run check:page-weight`
   reads `.next/server/app` and fails when `/`, `/academies`, `/privacy`,
   `/academies/devops/linux/fundamentals` or
-  `/roadmaps/cybersecurity-ethical-hacking` grows past
+  `/roadmaps/cybersecurity-ethical-hacking` (plus, since 2026-12-18, `/prep`,
+  `/prep/home-health`, its `doubts`, `glossary` and `print` pages — the
+  print page grows with every new section, so raise its budget in the same
+  reviewed change) grows past
   `scripts/perf/page-weight-budget.json` + 10 % (raw HTML, inline RSC, .rsc).
   Runs at the end of `pages:build` (a heavier page stops the build before
   upload) and in predeploy when build output exists. To accept a deliberate

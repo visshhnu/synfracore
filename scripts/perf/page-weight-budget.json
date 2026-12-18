@@ -23,5 +23,30 @@
     "html": 150645,
     "inlineRsc": 74989,
     "rsc": 65297
+  },
+  "/prep": {
+    "html": 78131,
+    "inlineRsc": 31060,
+    "rsc": 27642
+  },
+  "/prep/home-health": {
+    "html": 82278,
+    "inlineRsc": 33364,
+    "rsc": 29620
+  },
+  "/prep/home-health/doubts": {
+    "html": 114274,
+    "inlineRsc": 50019,
+    "rsc": 44577
+  },
+  "/prep/home-health/glossary": {
+    "html": 127413,
+    "inlineRsc": 60258,
+    "rsc": 53165
+  },
+  "/prep/home-health/print": {
+    "html": 151742,
+    "inlineRsc": 77462,
+    "rsc": 67746
   }
 }

@@ -8,6 +8,7 @@ import { articles as blogArticles } from "@/lib/data/blogPosts";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import { practiceSets } from "@/lib/data/practice";
 import { emrCases } from "@/lib/data/emr";
+import { prepWorkbooks } from "@/lib/data/prep";
 import { educationBoards } from "@/lib/data/education";
 import { hindiPilotPages } from "@/lib/data/hindiPilot";
 import { tracks } from "@/lib/data/tracks/cybersecurity";
@@ -162,6 +163,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // under /emr-practice, separate from both /practice and /question-bank.
   emrCases.forEach((c) => {
     entries.push({ url: `${BASE}/emr-practice/${c.id}`, lastModified: src(`lib/data/emr/cases/${c.id}.ts`, `lib/data/emr/cases/${c.id}-review.ts`), changeFrequency: "monthly", priority: 0.6 });
+  });
+
+  // 9c. Prep workbooks (Phase 1, 2026-12-18): the hub, each workbook and
+  // each section. The /print view is noindex and not listed.
+  entries.push({ url: `${BASE}/prep`, lastModified: src("app/prep/page.tsx"), changeFrequency: "weekly", priority: 0.7 });
+  prepWorkbooks.forEach((w) => {
+    entries.push({ url: `${BASE}/prep/${w.slug}`, lastModified: src(`lib/data/prep/${w.slug}/index.ts`), changeFrequency: "monthly", priority: 0.7 });
+    w.sections.forEach((s) => {
+      entries.push({ url: `${BASE}/prep/${w.slug}/${s.slug}`, lastModified: src(`lib/data/prep/${w.slug}/${s.slug}.ts`), changeFrequency: "monthly", priority: 0.6 });
+    });
   });
 
   // 10. /learn (lib/data/education.ts) — a board page, every subject page,

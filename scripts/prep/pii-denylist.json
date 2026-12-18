@@ -1,0 +1,4 @@
+{
+  "_note": "SHA-256 hashes of lowercase words and word pairs that must never appear in prep workbook content (check:prep). Hashes only: the readable list stays outside the repo. Generate with: node scripts/check-prep.mjs --hash-file <path outside the repo>.",
+  "sha256": []
+}

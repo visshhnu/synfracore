@@ -40,6 +40,9 @@ const { SYNC_ROW_CAP, MAX_BODY_BYTES } = loadModule(join(ROOT, "lib/progress/typ
 const { hasContent, getSectionTotalsByAcademy, getRegisteredContentCount } = loadModule(join(ROOT, "lib/content/index.ts"));
 const { isTrackModuleSection, withTrackModules, trackProgress, trackProgressFromRows, trackProgressLabel, TRACK_ACADEMY } = loadModule(join(ROOT, "lib/progress/trackProgress.ts"));
 const { tracks } = loadModule(join(ROOT, "lib/data/tracks/cybersecurity.ts"));
+const { isPrepItemSection, withPrepItems, prepProgress, prepItemHref, PREP_ACADEMY } = loadModule(join(ROOT, "lib/progress/prepProgress.ts"));
+const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
+const { activityTarget } = loadModule(join(ROOT, "lib/progress/present.ts"));
 const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
 const { getAllPracticeSlugs } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
 const { interviewRoles } = loadModule(join(ROOT, "lib/data/interview-bank/index.ts"));
@@ -253,6 +256,34 @@ check("academy content links to /academies", sectionHref("devops", "docker", "ov
   check("module practice result title names the module", resultTitle("practice-set", "cybersecurity-level-2", { module: 10 }) === "Practice set: cybersecurity level 2 — module 10");
   check("practice result title without a module is unchanged", resultTitle("practice-set", "cybersecurity-level-2") === "Practice set: cybersecurity level 2");
   check("every track practice set id passes the practice-set id rule", Object.values(track.practiceSetByLevel).every((id) => isValidItemId("practice-set", id)));
+}
+
+// ── Prep workbook item ticks (Phase 1, 2026-12-18) ───────────────────
+{
+  const wb = prepWorkbooks[0];
+  const sec = wb.sections[0], item = sec.items[0].id;
+  const glossaryItem = wb.sections.find((x) => x.slug === "glossary").items[0].id;
+  check("prep items are stored under the pseudo-academy \"prep\"", PREP_ACADEMY === "prep");
+  check("a real prep item is a valid section", isPrepItemSection("prep", wb.slug, item) && isPrepItemSection("prep", wb.slug, glossaryItem));
+  check("an unknown prep item / workbook is not", !isPrepItemSection("prep", wb.slug, "zz99") && !isPrepItemSection("prep", "no-such-workbook", item));
+  check("a prep item id under a real academy is not a prep item", !isPrepItemSection("healthcare", wb.slug, item));
+  const gate = withPrepItems(withTrackModules(() => false));
+  const tick = (section, academy = "prep") => validateProgressBody(JSON.stringify({ type: "section", academy, technology: wb.slug, section, completed: true }), gate);
+  check("POST body: a prep item tick passes validation", tick(item).ok === true);
+  check("POST body: an unknown prep item tick is rejected (400)", tick("zz99").ok === false && tick("zz99").status === 400);
+  check("withPrepItems keeps track modules and content sections", gate("roadmaps", tracks[0].slug, tracks[0].modules[0].slug) && withPrepItems((a) => a === "devops")("devops", "docker", "overview"));
+  const sync = validateSyncBody(JSON.stringify({ sections: [S("prep", wb.slug, item), S("prep", wb.slug, "gone")], results: [] }), gate);
+  check("sync: prep ticks are kept, a stale item is skipped", sync.ok && sync.value.sections.length === 1 && sync.value.skipped === 1, JSON.stringify(sync));
+  check("prep tick key round-trips through the G0 sync parser (ids have no \"_\")", prepWorkbooks.every((w) => w.sections.every((x) => x.items.every((i) => eq(parseSectionKey(sectionStorageKey(S("prep", w.slug, i.id))), S("prep", w.slug, i.id))))));
+  check("prep link goes to the section page, opened at the item", sectionHref("prep", wb.slug, item) === `/prep/${wb.slug}/${sec.slug}#${item}`);
+  check("an unknown prep item links to the workbook, unknown workbook to /prep", prepItemHref(wb.slug, "zz99") === `/prep/${wb.slug}` && prepItemHref("nope", "x") === "/prep");
+  const t = activityTarget({ activity_type: "lesson_completed", academy_slug: "prep", technology_slug: wb.slug, section_slug: item });
+  check("Continue list names the prep item", t && t.label === `${sec.title}: ${sec.items[0].title}` && t.href.endsWith(`#${item}`), JSON.stringify(t));
+  const ids = sec.items.map((i) => i.id);
+  check("prep maths: duplicates and unknown ids ignored, floor %", eq(prepProgress(ids.slice(0, 3), [ids[0], ids[0], "zz99"]), { done: 1, total: 3, pct: 33 }));
+  check("prep maths: empty = 0%, not NaN", prepProgress([], ["x"]).pct === 0);
+  const totalItems = prepWorkbooks.reduce((n, w) => n + w.sections.reduce((m, x) => m + x.items.length, 0), 0);
+  check("every prep item fits one sync call (SYNC_ROW_CAP)", totalItems <= SYNC_ROW_CAP);
 }
 
 if (failures > 0) {
