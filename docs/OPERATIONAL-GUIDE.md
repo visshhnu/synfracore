@@ -835,8 +835,21 @@ covered by the architecture overview above.
     "Needs verification — recheck against current source"; `volatile`
     items show "Last checked". Gate: `check:prep` (guard 49).
   - **Print**: `/prep/<workbook>/print` lifts the site-wide print block
-    (`app/globals.css` "PRINT PROTECTION") for that page only, with a
-    scoped `<style>`.
+    (`app/globals.css` "PRINT PROTECTION") for that page only, through
+    the shared `components/print/PrintException.tsx`. It shows the
+    "Premium · Free during launch" label (`PremiumBadge`, label only).
+- **Printable pages vs copy protection** (2026-12-18): `app/globals.css`
+  hides everything in print (`body * { display: none !important }` + a
+  "protected" notice). A page whose printing is a feature renders
+  `<PrintException scope=".class" />` (`components/print/PrintException.tsx`):
+  only that area and its ancestors print. In use on `/prep/<wb>/print`
+  (`.prep-print`), `/resume-builder` (`.resume-print-area`, "PDF (print)")
+  and `/roadmaps/<slug>/certificate` (`.sc-certificate`). The override
+  resets `display` to the browser default inside the area, so flex rows
+  there need `className="print-flex"`; `.no-print` hides an element.
+  Before 2026-12-18 the resume and certificate printed only the notice
+  (their own print CSS only reset `visibility`). Every other page keeps
+  the copy protection.
   - **Source material** (converted once, never shipped):
     `docs/source-material/prep-workbooks/`. Never serve its
     `reference.html` files (outdated SDOH text). Healthcare SDOH content

@@ -10,6 +10,7 @@ import { TEMPLATE_LABELS } from "@/lib/resume-builder/templateConfig";
 import type { ParseResult } from "@/lib/resume-builder/parsePaste";
 import type { JdMatchReport } from "@/lib/resume-builder/jdMatch";
 import ResumeTemplate from "./ResumeTemplate";
+import PrintException from "@/components/print/PrintException";
 
 type MoveTarget = "header-title" | "header-location" | "summary" | "skills" | "experience" | "education" | "certifications" | "languages" | "discard";
 
@@ -300,6 +301,8 @@ export default function ResumeBuilderClient() {
           .resume-builder-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
+      {/* Lifts the site-wide print block for the resume only ("PDF (print)"). */}
+      <PrintException scope=".resume-print-area" />
 
       <div className="resume-builder-grid" style={{ display: "contents" }}>
         <div>

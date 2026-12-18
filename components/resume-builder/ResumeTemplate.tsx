@@ -54,7 +54,7 @@ function BulletList({ items }: { items: string[] }) {
 function JobEntryHeader({ title, dates, subline }: { title: string; dates: string; subline: string }) {
   return (
     <div style={{ marginTop: "6pt" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}>
+      <div className="print-flex" style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}>
         <span>{title}</span>
         <span>{dates}</span>
       </div>
@@ -91,7 +91,7 @@ function ProjectEntry({ p }: { p: ResumeProject }) {
 function EducationEntry({ e }: { e: ResumeEducation }) {
   const left = [e.degree, e.institution].filter(Boolean).join(", ") + (e.details ? ` | ${e.details}` : "");
   return (
-    <div key={e.id} style={{ marginTop: "4pt", display: "flex", justifyContent: "space-between" }}>
+    <div key={e.id} className="print-flex" style={{ marginTop: "4pt", display: "flex", justifyContent: "space-between" }}>
       <span>{left}</span>
       <span>{e.year}</span>
     </div>

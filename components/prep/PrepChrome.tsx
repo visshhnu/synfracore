@@ -5,7 +5,7 @@ const H1 = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(24p
 
 export function Crumbs({ trail }: { trail: { label: string; href?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="prep-no-print" style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "16px", display: "flex", flexWrap: "wrap", gap: "4px", alignItems: "center" }}>
+    <nav aria-label="Breadcrumb" className="no-print" style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "16px", display: "flex", flexWrap: "wrap", gap: "4px", alignItems: "center" }}>
       <Link href="/" style={{ color: "var(--text-4)", textDecoration: "none" }}>Home</Link>
       {trail.map((t) => (
         <span key={t.label} style={{ display: "contents" }}>

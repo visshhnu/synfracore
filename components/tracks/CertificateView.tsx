@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { SignInButton, useAuth, useClerk, useUser } from "@clerk/nextjs";
 import { CERTIFICATE_DISCLAIMER } from "@/lib/tracks/mockExam";
+import PrintException from "@/components/print/PrintException";
 
 type Props = { trackSlug: string; trackTitle: string; modulesTotal: number; passPct: number; color: string };
 
@@ -129,6 +130,8 @@ export default function CertificateView({ trackSlug, trackTitle, modulesTotal, p
         .sc-certificate * { color: #111 !important; }
         @page { size: A4 landscape; margin: 14mm; }
       }`}</style>
+      {/* Lifts the site-wide print block for the certificate only. */}
+      <PrintException scope=".sc-certificate" />
 
       {!name && (
         <div style={{ ...card, marginBottom: "16px", fontSize: "14px", color: "var(--text-2)" }}>
@@ -156,7 +159,7 @@ export default function CertificateView({ trackSlug, trackTitle, modulesTotal, p
         <div style={{ fontSize: "14px", color: "var(--text-3)", margin: "10px 0 0" }}>
           and scored {cert.mockPct}% on the track&apos;s mock exam (pass mark {passPct}%).
         </div>
-        <div style={{ display: "flex", justifyContent: "center", gap: "40px", flexWrap: "wrap", marginTop: "34px", fontSize: "13px", color: "var(--text-2)" }}>
+        <div className="print-flex" style={{ display: "flex", justifyContent: "center", gap: "40px", flexWrap: "wrap", marginTop: "34px", fontSize: "13px", color: "var(--text-2)" }}>
           <div><div style={{ color: "var(--text-4)", fontSize: "11px", textTransform: "uppercase" }}>Issued</div>{longDate(cert.issuedOn)}</div>
           <div><div style={{ color: "var(--text-4)", fontSize: "11px", textTransform: "uppercase" }}>Certificate ID</div><span style={{ fontFamily: "monospace" }}>{cert.id}</span></div>
         </div>

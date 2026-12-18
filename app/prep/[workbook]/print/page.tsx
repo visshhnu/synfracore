@@ -6,15 +6,16 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
 import PrepItemBody from "@/components/prep/PrepItemBody";
 import PrintButton from "@/components/prep/PrintButton";
+import PrintException from "@/components/print/PrintException";
 import PremiumBadge from "@/components/question-bank/PremiumBadge";
 
 type Props = { params: Promise<{ workbook: string }> };
 
 // Static, prerendered. Every item open, for printing or saving as PDF.
 // The site-wide print block in app/globals.css (`body * { display: none }`)
-// is lifted on THIS page only, by the scoped <style> below: printing the
+// is lifted on THIS page only, by <PrintException> below: printing the
 // workbook is part of the approved design (Phase 0 c). Navbar/footer and
-// anything marked .prep-no-print stay hidden in print.
+// anything marked .no-print stay hidden in print.
 export const dynamicParams = false;
 export function generateStaticParams() {
   return prepWorkbooks.map((w) => ({ workbook: w.slug }));
@@ -25,12 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...pageMetadata({ title: `${w?.title ?? "Prep workbook"} — printable`, description: w?.summary ?? "", path: `/prep/${w?.slug ?? ""}/print` }), robots: { index: false, follow: true } };
 }
 
-// Only the workbook (and the elements that contain it) come back; the
-// navbar, footer and everything else stay hidden by the site-wide rule.
-const PRINT_CSS = `@media print {
-  html body *:has(.prep-print), html body .prep-print, html body .prep-print * { display: revert !important; }
-  html body .prep-print .prep-no-print { display: none !important; }
-  html body::after { content: none !important; display: none !important; }
+// The print exception itself is shared (components/print/PrintException);
+// these rules only set the printed colours and keep items whole.
+const PRINT_EXTRA_CSS = `@media print {
   html body .prep-print, html body .prep-print * { color: #111 !important; background: #fff !important; }
   html body .prep-print .prep-item { break-inside: avoid; }
 }`;
@@ -40,7 +38,8 @@ export default async function PrintPage({ params }: Props) {
   if (!w) notFound();
   return (
     <div className="prep-print" style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 20px 80px" }}>
-      <style>{PRINT_CSS}</style>
+      <PrintException scope=".prep-print" />
+      <style>{PRINT_EXTRA_CSS}</style>
       <Crumbs trail={[{ label: "Prep workbooks", href: "/prep" }, { label: w.title, href: `/prep/${w.slug}` }, { label: "Printable" }]} />
       <PrepHeading>{w.title}</PrepHeading>
       {/* Premium option B (owner, 2026-12-18): label only, no gating. */}
