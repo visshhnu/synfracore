@@ -40,6 +40,9 @@ export function createResolver(root) {
   const { roadmaps } = loadModule(root, join(root, "lib/data/navigation.ts"));
   const { emrCases } = loadModule(root, join(root, "lib/data/emr/index.ts"));
   const { tracks } = loadModule(root, join(root, "lib/data/tracks/cybersecurity.ts"));
+  // Prep workbooks (/prep, /prep/<wb>, /prep/<wb>/<section>, /prep/<wb>/print).
+  const { prepWorkbooks } = loadModule(root, join(root, "lib/data/prep/index.ts"));
+  const prepPaths = new Set(["/prep", ...prepWorkbooks.flatMap((w) => [`/prep/${w.slug}`, `/prep/${w.slug}/print`, ...w.sections.map((s) => `/prep/${w.slug}/${s.slug}`)])]);
 
   const registrySrc = readFileSync(join(root, "lib/content/index.ts"), "utf8");
   const registryKeys = new Set([...registrySrc.matchAll(/\["([^"]+)","([^"]+)"\]/g)].map((m) => m[1]));
@@ -74,6 +77,7 @@ export function createResolver(root) {
     if (STATIC_PAGES.has(href)) return true;
 
     if (trackModulePaths.has(href)) return true;
+    if (prepPaths.has(href)) return true;
 
     let m = href.match(/^\/roadmaps\/([a-z0-9-]+)$/);
     if (m) return roadmapSlugs.has(m[1]);

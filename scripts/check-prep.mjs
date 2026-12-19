@@ -22,6 +22,20 @@
 //      stays outside the repo). Reports item + field, never the value.
 //   7. Copying: no 10-word run shared with public/content/**/*.md or the
 //      interview banks (same rule as validate:practice).
+//   8. Notes and charts (Phase 2): a note has blocks, every table row has as
+//      many cells as columns; a chart has an excerpt, task, findings,
+//      scoring and a Practice EMR case that exists. Internal markdown links
+//      ("](/…)") resolve.
+//   9. Chart codes: every answer-key code is a FY 2027 BILLABLE code, and
+//      lib/data/prep/codeDescriptions.ts holds exactly the chart + SDOH-table
+//      codes with their FY 2027 descriptions, word for word (regenerate with
+//      --write-code-descriptions; never type a description by hand).
+//  10. Trap test (Phase 2 spec): I69.352 is LEFT dominant, I69.353 RIGHT
+//      non-dominant, and chart c06 (left-handed patient) keys I69.353.
+//  11. Mock test: the workbook's mockTest set exists in practiceSets, has
+//      the README count (EXPECTED_MOCK), carries the premium label, no answer
+//      position over 40%, and its question/answer/explanation text passes
+//      the SDOH and personal-data checks.
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -46,14 +60,35 @@ function loadModule(entryPoint) {
   }
 }
 
-// Source README "Item counts" (docs/source-material/prep-workbooks/README.md),
-// for the sections built so far. A later phase adds its sections here.
+// Source README "Item counts" (docs/source-material/prep-workbooks/README.md).
+// Every section in EXPECTED must exist, and every section must be in it.
+// README "pages" (1-hour plan, workflow, OASIS page, POC page, SDOH section,
+// company-round table, 2-week plan) are split into reading notes; their
+// counts pin that split so a conversion can't silently drop a part.
+// `prefixed`: how many item ids are that prefix + 2 digits (the 15 rules
+// sit beside the query-format note).
 export const EXPECTED = {
   "home-health": {
+    "one-hour-plan": { items: 1 },
     doubts: { items: 9 },
     glossary: { items: 6, terms: 55 },
+    workflow: { items: 2 }, // 8-step table + metrics
+    oasis: { items: 6 }, // what/version, time points, sections, E2 changes, PDGM, golden rules
+    "plan-of-care": { items: 4 }, // 484.60 contents, locators 10–22, dates, finding format
+    "coding-rules": { items: 16, prefixed: { prefix: "r", count: 15 } }, // 15 rules + query format
+    sdoh: { items: 4 }, // ladder + memory line, 4 steps, item → code table, mistakes
+    "oasis-items": { items: 10 },
+    "practice-charts": { items: 10 },
+    "oasis-pdgm-questions": { items: 22 },
+    "hr-round": { items: 9 }, // owner decision 2026-12-18 (README says 8; the source has 9)
+    "interview-questions": { items: 22 },
+    "company-round": { items: 2 }, // company table + short-forms table (Phase 2 spec)
+    "study-plan": { items: 2 },
   },
 };
+/** Mock-test question counts (README: 40 MCQ). */
+export const EXPECTED_MOCK = { "home-health": 40 };
+const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -66,6 +101,22 @@ export function itemTexts(item) {
   const out = [["title", item.title]];
   if (item.type === "qa") out.push(["answer", item.answer]);
   if (item.type === "glossary") item.terms.forEach((t, i) => out.push([`terms[${i}]`, `${t.term} ${t.meaning}`]));
+  if (item.type === "note") {
+    (item.body ?? []).forEach((b, i) => {
+      if (b && "md" in b) out.push([`body[${i}]`, b.md]);
+      else if (b && "table" in b) {
+        out.push([`body[${i}].columns`, b.table.columns.join(" | ")]);
+        b.table.rows.forEach((r, j) => out.push([`body[${i}].rows[${j}]`, r.join(" | ")]));
+      }
+    });
+  }
+  if (item.type === "chart") {
+    (item.chart ?? []).forEach((l, i) => out.push([`chart[${i}]`, l]));
+    out.push(["task", item.task ?? ""]);
+    (item.codes ?? []).forEach((c, i) => out.push([`codes[${i}]`, `${c.position} ${c.code ?? ""} ${c.why}`]));
+    (item.findings ?? []).forEach((x, i) => out.push([`findings[${i}]`, x]));
+    out.push(["scoring", item.scoring ?? ""]);
+  }
   if (item.whyItMatters) out.push(["whyItMatters", item.whyItMatters]);
   if (item.mistake) out.push(["mistake", `${item.mistake.mistake} ${item.mistake.fix}`]);
   return out;
@@ -79,7 +130,7 @@ function words(text) {
 
 /** Pure: problems for these workbooks. `ctx` carries the reference data. */
 export function checkWorkbooks(workbooks, ctx) {
-  const { types, levels, statuses, icd, sdohItemCode, denyHashes, resolves, fileExists, ngramToFile, expected } = ctx;
+  const { types, levels, statuses, icd, sdohItemCode, denyHashes, resolves, fileExists, ngramToFile, expected, expectedMock, codeDescriptions, emrCaseIds, practiceSets } = ctx;
   const problems = [];
   const p = (where, msg) => problems.push(`${where}: ${msg}`);
   const wbSlugs = new Set();
@@ -106,6 +157,11 @@ export function checkWorkbooks(workbooks, ctx) {
       if (!exp) p(S, "no expected count in check-prep EXPECTED (add it from the source README)");
       else {
         if (s.items.length !== exp.items) p(S, `${s.items.length} items, README says ${exp.items}`);
+        if (exp.prefixed) {
+          const re = new RegExp("^" + exp.prefixed.prefix + "\\d{2}$");
+          const n = s.items.filter((i) => re.test(i.id)).length;
+          if (n !== exp.prefixed.count) p(S, `${n} "${exp.prefixed.prefix}NN" items, README says ${exp.prefixed.count}`);
+        }
         if (exp.terms !== undefined) {
           const terms = s.items.reduce((n, i) => n + (i.type === "glossary" ? i.terms.length : 0), 0);
           if (terms !== exp.terms) p(S, `${terms} terms, README says ${exp.terms}`);
@@ -125,6 +181,28 @@ export function checkWorkbooks(workbooks, ctx) {
         if (item.type === "glossary") {
           if (!item.terms?.length) p(I, "glossary has no terms");
           for (const t of item.terms ?? []) if (!t.term?.trim() || !t.meaning?.trim()) p(I, "a term or meaning is empty");
+        }
+        // 8. Notes and charts.
+        if (item.type === "note") {
+          if (!item.body?.length) p(I, "note has no blocks");
+          for (const b of item.body ?? []) {
+            if (b && "md" in b) { if (!b.md?.trim()) p(I, "an empty markdown block"); }
+            else if (b && "table" in b) {
+              if (!b.table.columns?.length || !b.table.rows?.length) p(I, "a table needs columns and rows");
+              for (const r of b.table.rows ?? []) if (r.length !== b.table.columns.length) p(I, `a table row has ${r.length} cells for ${b.table.columns.length} columns`);
+            } else p(I, "a block is neither { md } nor { table }");
+          }
+        }
+        if (item.type === "chart") {
+          if (!item.chart?.length || !item.task?.trim() || !item.findings?.length || !item.scoring?.trim()) p(I, "chart needs an excerpt, task, findings and scoring");
+          if (!item.emrCase?.id || !emrCaseIds.has(item.emrCase.id)) p(I, `Practice EMR case "${item.emrCase?.id}" does not exist`);
+          // 9. Answer-key codes: billable, with a description from the code list.
+          for (const c of item.codes ?? []) {
+            if (!c.position?.trim() || !c.why?.trim()) p(I, "a code row needs a position and a reason");
+            if (c.code === null) continue;
+            if (!icd.billableCodes.has(c.code)) p(I, `answer-key code "${c.code}" is not a FY 2027 billable code`);
+            else if (codeDescriptions[c.code] !== icd.billableDescriptions.get(c.code)) p(I, `codeDescriptions.ts has no FY 2027 description for ${c.code} (run check:prep -- --write-code-descriptions)`);
+          }
         }
         for (const src of item.sources ?? []) if (!src.label?.trim() || !/^https:\/\//.test(src.url)) p(I, "a source needs a label and an https url");
         const v = item.verification;
@@ -164,6 +242,10 @@ export function checkWorkbooks(workbooks, ctx) {
               break;
             }
           }
+          // 8b. Internal links resolve.
+          for (const m of text.matchAll(INTERNAL_LINK_RE)) {
+            if (!resolves(m[1].split("#")[0])) p(F, `link "${m[1]}" does not resolve to a real page`);
+          }
           // 7. Copying.
           for (let i = 0; i + 10 <= ws.length; i++) {
             const gram = ws.slice(i, i + 10).join(" ");
@@ -175,7 +257,7 @@ export function checkWorkbooks(workbooks, ctx) {
 
     // 5b. The home-health SDOH doubt names exactly the SDOH items of EMR v3.
     if (w.slug === "home-health") {
-      const db = w.sections.flatMap((s) => s.items).find((i) => i.tags.includes("sdoh") && i.type === "qa");
+      const db = w.sections.find((s) => s.slug === "doubts")?.items.find((i) => i.tags.includes("sdoh") && i.type === "qa");
       if (!db) p(W, "no SDOH doubt found");
       else {
         const named = new Set([...db.answer.matchAll(SDOH_ITEM_RE)].map((m) => m[0]));
@@ -185,7 +267,56 @@ export function checkWorkbooks(workbooks, ctx) {
     }
   }
   for (const slug of Object.keys(expected)) if (!wbSlugs.has(slug)) p(`workbook ${slug}`, "in EXPECTED but not registered");
+  for (const w of workbooks) {
+    for (const sec of Object.keys(expected[w.slug] ?? {})) if (!w.sections.some((s) => s.slug === sec)) p(`${w.slug}/${sec}`, "in EXPECTED but the section is missing");
+  }
+
+  // 9b. codeDescriptions.ts = exactly the codes used, with FY 2027 descriptions.
+  const used = codesNeedingDescriptions(workbooks, sdohItemCode);
+  for (const code of used) if (codeDescriptions[code] !== icd.billableDescriptions.get(code)) p("codeDescriptions.ts", `${code}: description missing or not the FY 2027 text (run check:prep -- --write-code-descriptions)`);
+  for (const code of Object.keys(codeDescriptions)) if (!used.has(code)) p("codeDescriptions.ts", `${code} is not used by any chart or the SDOH table (regenerate)`);
+
+  // 10. Trap test: I69.352 left dominant, I69.353 right non-dominant; c06 keys I69.353.
+  const d352 = icd.billableDescriptions.get("I69.352") ?? "", d353 = icd.billableDescriptions.get("I69.353") ?? "";
+  if (!/left dominant/i.test(d352) || !/right non-dominant/i.test(d353)) p("trap test", "I69.352 must be LEFT dominant and I69.353 RIGHT non-dominant in the FY 2027 list");
+  const c06 = workbooks.find((w) => w.slug === "home-health")?.sections.flatMap((s) => s.items).find((i) => i.id === "c06");
+  if (c06 && c06.codes?.[0]?.code !== "I69.353") p("trap test", `c06 (left-handed patient, right hemiparesis) must key I69.353 first, not ${c06.codes?.[0]?.code}`);
+
+  // 11. Mock tests.
+  for (const w of workbooks) {
+    const want = expectedMock[w.slug];
+    if (!w.mockTest) { if (want) p(`workbook ${w.slug}`, "README has a mock test but mockTest is not set"); continue; }
+    const set = practiceSets.get(w.mockTest.setSlug);
+    const M = `mock ${w.mockTest.setSlug}`;
+    if (!set) { p(M, "is not in practiceSets (lib/data/practice/index.ts)"); continue; }
+    if (want !== undefined && set.questions.length !== want) p(M, `${set.questions.length} questions, README says ${want}`);
+    if (!set.premiumLabel) p(M, "must carry the premium label (premium option B)");
+    const pos = [0, 0, 0, 0];
+    for (const q of set.questions) pos[q.correct]++;
+    pos.forEach((n, i) => { if (n / set.questions.length > 0.4) p(M, `option ${i} is correct for ${n}/${set.questions.length} questions (over 40%)`); });
+    for (const q of set.questions) {
+      const text = `${q.question} ${q.options[q.correct]}. ${q.explanation}`;
+      for (const sentence of text.split(/(?<=[.;!?])\s+|\n+/)) {
+        const items = [...new Set([...sentence.matchAll(SDOH_ITEM_RE)].map((m) => m[0]).filter((x) => x in sdohItemCode))];
+        const codes = [...new Set([...sentence.matchAll(SDOH_CODE_RE)].map((m) => m[0]))];
+        if (items.length === 1 && codes.length > 0 && !codes.includes(sdohItemCode[items[0]])) p(`${M} ${q.id}`, `${items[0]} is paired with ${codes.join(", ")}; sdohRules.ts says ${sdohItemCode[items[0]]}`);
+      }
+      const ws = words(`${q.question} ${q.options.join(" ")} ${q.explanation}`);
+      for (let i = 0; i < ws.length; i++) {
+        if (denyHashes.has(sha256(ws[i])) || (i + 1 < ws.length && denyHashes.has(sha256(`${ws[i]} ${ws[i + 1]}`)))) { p(`${M} ${q.id}`, "contains a denylisted personal-data token (value not printed)"); break; }
+      }
+    }
+  }
   return problems;
+}
+
+/** Every code that needs a description: chart answer keys + the SDOH table. */
+export function codesNeedingDescriptions(workbooks, sdohItemCode) {
+  const out = new Set(Object.values(sdohItemCode));
+  for (const w of workbooks) for (const s of w.sections) for (const i of s.items) {
+    if (i.type === "chart") for (const c of i.codes ?? []) if (c.code) out.add(c.code);
+  }
+  return out;
 }
 
 function walkMd(dir, out = []) {
@@ -200,6 +331,9 @@ function walkMd(dir, out = []) {
 function buildContext() {
   const types = loadModule(join(ROOT, "lib/data/prep/types.ts"));
   const { SDOH_ITEM_CODE } = loadModule(join(ROOT, "lib/emr-practice/sdohRules.ts"));
+  const { CODE_DESCRIPTIONS } = loadModule(join(ROOT, "lib/data/prep/codeDescriptions.ts"));
+  const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
+  const { practiceSets } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
   const deny = JSON.parse(readFileSync(join(ROOT, "scripts/prep/pii-denylist.json"), "utf8"));
   if (!Array.isArray(deny.sha256) || deny.sha256.some((h) => !/^[0-9a-f]{64}$/.test(h))) throw new Error("pii-denylist.json: sha256 must be an array of 64-char hex hashes");
 
@@ -219,6 +353,8 @@ function buildContext() {
     types: [...types.ITEM_TYPES], levels: [...types.LEVELS], statuses: [...types.VERIFICATION_STATUSES],
     icd: loadIcd10Data(ROOT), sdohItemCode: SDOH_ITEM_CODE, denyHashes: new Set(deny.sha256),
     resolves: createResolver(ROOT), fileExists: (rel) => existsSync(join(ROOT, rel)), ngramToFile, expected: EXPECTED,
+    expectedMock: EXPECTED_MOCK, codeDescriptions: CODE_DESCRIPTIONS, emrCaseIds: new Set(emrCases.map((c) => c.id)),
+    practiceSets: new Map(practiceSets.map((x) => [x.slug, x])),
   };
 }
 
@@ -242,14 +378,36 @@ function selfTest(workbooks, ctx) {
     const db = hh(wb).sections.flatMap((s) => s.items).find((i) => i.tags.includes("sdoh"));
     db.answer = db.answer.replace(/A1255/g, "the transport item");
   }, "sdohRules.ts has");
-  expectHit("count drift vs README", (wb) => { hh(wb).sections[0].items.pop(); }, "README says 9");
+  const sec = (wb, slug) => hh(wb).sections.find((s) => s.slug === slug);
+  expectHit("count drift vs README", (wb) => { sec(wb, "doubts").items.pop(); }, "README says 9");
   expectHit("term drift vs README", (wb) => { first(wb, "glossary").terms.pop(); }, "README says 55");
-  expectHit("duplicate id", (wb) => { const s = hh(wb).sections[0]; s.items[1].id = s.items[0].id; }, "duplicate item id");
+  expectHit("duplicate id", (wb) => { const s = sec(wb, "doubts"); s.items[1].id = s.items[0].id; }, "duplicate item id");
   expectHit("reserved section slug", (wb) => { hh(wb).sections[0].slug = "print"; }, "section slug is not allowed");
   expectHit("type without renderer", (wb) => { first(wb, "doubts").type = "practice-chart"; }, "has no renderer");
   expectHit("volatile but only author-reviewed", (wb) => { const i = first(wb, "doubts"); i.volatile = { lastChecked: "2026-12-18" }; i.verification.status = "author-reviewed"; }, "volatile item");
   expectHit("source-checked without a source", (wb) => { const i = first(wb, "doubts"); i.sources = []; i.verification.status = "source-checked"; }, "no source cited");
   expectHit("broken link", (wb) => { hh(wb).links.push({ label: "x", href: "/academies/healthcare/no-such-tech" }); }, "does not resolve");
+  // Phase 2: notes, charts, codes, mock test.
+  const item = (wb, id) => hh(wb).sections.flatMap((s) => s.items).find((i) => i.id === id);
+  expectHit("broken markdown link", (wb) => { item(wb, "plan-1h").body.push({ md: "See [x](/prep/home-health/no-such-section)." }); }, "/prep/home-health/no-such-section");
+  expectHit("table row with a missing cell", (wb) => { item(wb, "wf-chart-flow").body[0].table.rows[0].pop(); }, "cells for 3 columns");
+  expectHit("SDOH table row with the wrong code", (wb) => { item(wb, "sdoh-item-table").body[1].table.rows.push(["M1100 Living situation", "Row A", "Z60.4", "x", "y"]); }, "sdohRules.ts says Z60.2");
+  expectHit("chart code not billable", (wb) => { item(wb, "c01").codes[0].code = "I13"; }, "not a FY 2027 billable code");
+  expectHit("chart code without a description", (wb) => { item(wb, "c01").codes.push({ position: "Other", code: "Z99.2", why: "x" }); }, "Z99.2");
+  expectHit("EMR case that doesn't exist", (wb) => { item(wb, "c02").emrCase.id = "case-99"; }, "case-99");
+  expectHit("dominance trap: c06 keyed I69.352", (wb) => { item(wb, "c06").codes[0].code = "I69.352"; }, "must key I69.353");
+  expectHit("section missing vs EXPECTED", (wb) => { const w = hh(wb); w.sections = w.sections.filter((s) => s.slug !== "study-plan"); }, "the section is missing");
+  expectHit("rule count drift", (wb) => { item(wb, "r15").id = "rule-15"; }, "README says 15");
+  {
+    const sets = new Map(ctx.practiceSets);
+    const mock = JSON.parse(JSON.stringify(sets.get("prep-home-health-mock")));
+    mock.questions.forEach((q) => { const a = q.options[q.correct]; q.options = [a, ...q.options.filter((_, k) => k !== q.correct)]; q.correct = 0; });
+    mock.questions.pop(); delete mock.premiumLabel;
+    mock.questions[0].explanation += " D0700 leads to Z60.2.";
+    sets.set(mock.slug, mock);
+    const probs = checkWorkbooks(clone(), { ...ctx, practiceSets: sets });
+    for (const needle of ["over 40%", "README says 40", "premium label", "sdohRules.ts says Z60.4"]) if (!probs.some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: mock-test check "${needle}" — not caught`); }
+  }
   // A planted fake token, hashed in memory only — never written to disk.
   const planted = "zqxplantedtoken";
   const ctxDeny = { ...ctx, denyHashes: new Set([sha256(planted)]) };
@@ -275,9 +433,30 @@ function hashFile(path) {
   console.log(JSON.stringify([...out], null, 2));
 }
 
+// Writes lib/data/prep/codeDescriptions.ts from the FY 2027 code list: the
+// chart answer-key codes + the SDOH-table codes, descriptions word for word.
+function writeCodeDescriptions(workbooks) {
+  const icd = loadIcd10Data(ROOT);
+  const { SDOH_ITEM_CODE } = loadModule(join(ROOT, "lib/emr-practice/sdohRules.ts"));
+  const codes = [...codesNeedingDescriptions(workbooks, SDOH_ITEM_CODE)].sort();
+  const missing = codes.filter((c) => !icd.billableDescriptions.has(c));
+  if (missing.length) { console.error(`not FY 2027 billable codes: ${missing.join(", ")}`); process.exit(1); }
+  const body = codes.map((c) => `  ${JSON.stringify(c)}: ${JSON.stringify(icd.billableDescriptions.get(c))},`).join("\n");
+  writeFileSync(join(ROOT, "lib/data/prep/codeDescriptions.ts"), `// GENERATED by \`node scripts/check-prep.mjs --write-code-descriptions\` from
+// data/icd10cm/fy2027-billable-codes.tsv (CMS FY 2027 order file). Do not edit
+// by hand: check:prep fails if any description differs from the code list.
+// Holds exactly the practice-chart answer-key codes and the SDOH-table codes.
+export const CODE_DESCRIPTIONS: Record<string, string> = {
+${body}
+};
+`);
+  console.log(`codeDescriptions.ts — ${codes.length} code(s) written.`);
+}
+
 const args = process.argv.slice(2);
 if (args[0] === "--hash-file") { hashFile(args[1]); process.exit(0); }
 const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
+if (args.includes("--write-code-descriptions")) { writeCodeDescriptions(prepWorkbooks); process.exit(0); }
 const ctx = buildContext();
 if (args.includes("--self-test")) selfTest(prepWorkbooks, ctx);
 
@@ -289,4 +468,4 @@ if (problems.length) {
   for (const x of problems) console.error(`  - ${x}`);
   process.exit(1);
 }
-console.log("check:prep — schema, README parity, links, ICD-10-CM, SDOH, personal data and copying: Pass.");
+console.log("check:prep — schema, README parity, links, ICD-10-CM, chart codes + descriptions, I69 trap, SDOH, mock test, personal data and copying: Pass.");

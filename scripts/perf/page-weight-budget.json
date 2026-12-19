@@ -25,28 +25,53 @@
     "rsc": 65297
   },
   "/prep": {
-    "html": 78131,
-    "inlineRsc": 31060,
-    "rsc": 27642
+    "html": 78359,
+    "inlineRsc": 31174,
+    "rsc": 27756
   },
   "/prep/home-health": {
-    "html": 82278,
-    "inlineRsc": 33364,
-    "rsc": 29620
+    "html": 94426,
+    "inlineRsc": 37688,
+    "rsc": 33333
   },
   "/prep/home-health/doubts": {
-    "html": 114274,
-    "inlineRsc": 50019,
-    "rsc": 44577
+    "html": 112136,
+    "inlineRsc": 48893,
+    "rsc": 43683
   },
   "/prep/home-health/glossary": {
-    "html": 127413,
-    "inlineRsc": 60258,
-    "rsc": 53165
+    "html": 130150,
+    "inlineRsc": 61989,
+    "rsc": 54854
   },
   "/prep/home-health/print": {
-    "html": 151742,
-    "inlineRsc": 77462,
-    "rsc": 67746
+    "html": 591940,
+    "inlineRsc": 354816,
+    "rsc": 313024
+  },
+  "/prep/home-health/practice-charts": {
+    "html": 213527,
+    "inlineRsc": 115470,
+    "rsc": 102986
+  },
+  "/prep/home-health/coding-rules": {
+    "html": 152031,
+    "inlineRsc": 71241,
+    "rsc": 63958
+  },
+  "/prep/home-health/interview-questions": {
+    "html": 157725,
+    "inlineRsc": 70647,
+    "rsc": 64247
+  },
+  "/prep/home-health/sdoh": {
+    "html": 120059,
+    "inlineRsc": 57517,
+    "rsc": 51347
+  },
+  "/practice/prep-home-health-mock": {
+    "html": 169850,
+    "inlineRsc": 47099,
+    "rsc": 42169
   }
 }

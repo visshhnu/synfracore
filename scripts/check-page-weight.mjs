@@ -37,6 +37,12 @@ export const PAGES = {
   "/prep/home-health/doubts": "prep/home-health/doubts",
   "/prep/home-health/glossary": "prep/home-health/glossary",
   "/prep/home-health/print": "prep/home-health/print",
+  // Phase 2 (2026-12-19): the heaviest new sections, plus the mock test.
+  "/prep/home-health/practice-charts": "prep/home-health/practice-charts",
+  "/prep/home-health/coding-rules": "prep/home-health/coding-rules",
+  "/prep/home-health/interview-questions": "prep/home-health/interview-questions",
+  "/prep/home-health/sdoh": "prep/home-health/sdoh",
+  "/practice/prep-home-health-mock": "practice/prep-home-health-mock",
 };
 
 /** Bytes of the inline RSC payload (self.__next_f.push scripts) in an HTML page. */

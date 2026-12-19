@@ -34,7 +34,7 @@ export default async function SectionPage({ params }: Props) {
   const idx = w.sections.indexOf(s);
   const prev = w.sections[idx - 1], next = w.sections[idx + 1];
 
-  const items = s.items.map((i) => ({ id: i.id, level: i.level, title: i.title, label: itemLabel(i), searchText: itemSearchText(i) }));
+  const items = s.items.map((i) => ({ id: i.id, level: i.level, title: i.title, label: itemLabel(i), searchText: itemSearchText(i), read: i.type === "note" }));
   const bodies = Object.fromEntries(s.items.map((i) => [i.id, <PrepItemBody key={i.id} item={i} />]));
 
   return (

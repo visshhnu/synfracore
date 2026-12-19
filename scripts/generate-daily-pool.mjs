@@ -35,7 +35,7 @@ function loadModule(entryPoint) {
 export const TRACK_SET_NAMES = {
   "tech-ai": ["ai-at-work", "ai-evals-llmops", "ai-rag-agents", "ml-fundamentals", "docker-dca", "prometheus-pca", "argo-capa", "rhcsa-ex200", "nodejs", "typescript", "cybersecurity-level-1", "cybersecurity-level-2", "cybersecurity-level-3"],
   data: ["statistics"],
-  healthcare: ["home-health-icd10", "oasis-poc"],
+  healthcare: ["home-health-icd10", "oasis-poc", "prep-home-health-mock"],
   "govt-exams": ["rrb-general-science", "ctet-cdp", "exam-strategy"],
   marketing: ["seo", "paid-ads-analytics", "content-email"],
 };

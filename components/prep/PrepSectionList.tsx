@@ -1,12 +1,13 @@
 "use client";
 // One prep section's items: search, level filter, hide-done, try-first
 // (each answer is inside a closed <details>, so it also works without JS)
-// and an "I can do this" tick per item. Item bodies are rendered on the
+// and an "I can do this" tick per item. Reading notes (`read: true`) start
+// open — there is nothing to try first — and their tick reads "Read". Item bodies are rendered on the
 // server (PrepItemBody) and passed in, so this file ships no content logic.
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePrepTicks } from "./usePrepTicks";
 
-export type PrepListItem = { id: string; level: string; title: string; searchText: string; label: string };
+export type PrepListItem = { id: string; level: string; title: string; searchText: string; label: string; read?: boolean };
 
 type Props = { workbook: string; color: string; items: PrepListItem[]; bodies: Record<string, ReactNode> };
 
@@ -57,11 +58,11 @@ export default function PrepSectionList({ workbook, color, items, bodies }: Prop
       {shown.map((item) => {
         const isDone = done.has(item.id);
         return (
-          <details key={item.id} id={item.id} style={{ border: `1px solid ${isDone ? color + "55" : "var(--border)"}`, borderRadius: "12px", background: "var(--bg-2)", marginBottom: "10px", padding: "0 16px" }}>
+          <details key={item.id} id={item.id} open={item.read || undefined} style={{ border: `1px solid ${isDone ? color + "55" : "var(--border)"}`, borderRadius: "12px", background: "var(--bg-2)", marginBottom: "10px", padding: "0 16px" }}>
             <summary style={{ cursor: "pointer", padding: "14px 0" }}>
               {/* summary keeps display: list-item so the open/close marker shows */}
               <span style={{ display: "inline-flex", gap: "10px", alignItems: "baseline", width: "calc(100% - 24px)", verticalAlign: "top" }}>
-              <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-4)", flexShrink: 0 }}>{item.label}</span>
+              {item.label && <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-4)", flexShrink: 0 }}>{item.label}</span>}
               <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--text-1)", flex: 1 }}>{item.title}</span>
               <span style={{ fontSize: "11px", padding: "2px 8px", borderRadius: "20px", background: `${color}14`, color, fontWeight: 600, flexShrink: 0 }}>{item.level}</span>
               {isDone && <span aria-label="done" style={{ color, fontWeight: 700, flexShrink: 0 }}>✓</span>}
@@ -75,7 +76,7 @@ export default function PrepSectionList({ workbook, color, items, bodies }: Prop
                 aria-pressed={isDone}
                 style={{ marginTop: "12px", padding: "6px 14px", borderRadius: "8px", fontSize: "12px", fontWeight: 600, border: `1px solid ${color}`, background: isDone ? color : "transparent", color: isDone ? "#fff" : color, cursor: "pointer", fontFamily: "inherit" }}
               >
-                {isDone ? "✓ I can do this" : "I can do this"}
+                {item.read ? (isDone ? "✓ Read" : "Mark as read") : (isDone ? "✓ I can do this" : "I can do this")}
               </button>
             </div>
           </details>

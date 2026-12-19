@@ -796,6 +796,15 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     interview banks. `--self-test` plants each violation in memory only.
     Owner helper: `node scripts/check-prep.mjs --hash-file <path outside
     the repo>` prints hashes for names listed in that file.
+    Phase 2 (2026-12-19) adds: note and chart schema; every section in
+    `EXPECTED` must exist; chart codes billable and their descriptions
+    equal to the FY 2027 list (`lib/data/prep/codeDescriptions.ts`, kept
+    in sync: `node scripts/check-prep.mjs --write-code-descriptions`);
+    the I69.352 / I69.353 trap (both valid; chart c06 must use I69.353);
+    every internal link resolves; each workbook's mock test
+    (`EXPECTED_MOCK`) exists, has its count and premium label, keeps every
+    answer position at or under 40 %, and passes the SDOH and denylist
+    checks.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -812,9 +821,11 @@ covered by the architecture overview above.
 - **Prep workbooks** (`/prep`, Phase 1 2026-12-18) — interview prep
   workbooks: Workbook → Sections → Items, typed data in
   `lib/data/prep/<workbook>/<section>.ts` (model: `lib/data/prep/types.ts`;
-  registry: `lib/data/prep/index.ts`). Live: Home Health pilot —
-  `/prep/home-health/doubts` (9 Q&A) and `/prep/home-health/glossary`
-  (6 groups, 55 terms), plus `/prep`, `/prep/home-health` and the
+  registry: `lib/data/prep/index.ts`). Home Health: 15 sections, 125
+  items (Phase 1 `doubts` + `glossary`; Phase 2, 2026-12-19, the rest
+  to README parity — plan, workflow, OASIS, POC, 15 coding rules, SDOH,
+  10 OASIS items, 10 practice charts, 22 + 22 Q&A, 9 HR, company round,
+  2-week plan), plus `/prep`, `/prep/home-health` and the
   noindex `/prep/home-health/print`. All static (`/prep` is in
   `PUBLIC_STATIC_PREFIXES`; `check:static-no-auth` covers it).
   - **Ticks** use G0 unchanged, under the pseudo-academy `prep`:
@@ -838,6 +849,21 @@ covered by the architecture overview above.
     (`app/globals.css` "PRINT PROTECTION") for that page only, through
     the shared `components/print/PrintException.tsx`. It shows the
     "Premium · Free during launch" label (`PremiumBadge`, label only).
+  - **Phase 2 item types**: `note` (blocks of markdown or `{table}` data;
+    no remark-gfm, so tables are data, rendered by `PrepItemBody`; notes
+    open by default) and `chart` (excerpt, task, closed "Show answer key"
+    with codes, findings and scoring; open on the print view). A chart
+    links to its `/emr-practice/<case>` (`emrCase`), never duplicates
+    it. Shared item styles are CSS classes (`.prep-*` in
+    `app/globals.css`), not inline styles, to keep page weight down.
+    Sources and the last-checked date: `lib/data/prep/home-health/sources.ts`.
+  - **Mock test**: a normal practice set
+    (`lib/data/practice/sets/prep-home-health-mock.ts`, 40 questions,
+    `/practice/prep-home-health-mock`) linked from the workbook home
+    (`PrepWorkbook.mockTest`). Answer positions are balanced at load by
+    `lib/data/practice/balanceAnswerPositions.ts` (seeded by the set slug,
+    deterministic). `premiumLabel: true` shows the badge. It is in the
+    daily-pool healthcare track (`scripts/generate-daily-pool.mjs`).
 - **Printable pages vs copy protection** (2026-12-18): `app/globals.css`
   hides everything in print (`body * { display: none !important }` + a
   "protected" notice). A page whose printing is a feature renders
@@ -1603,7 +1629,9 @@ data centre this site is served from, not the Worker.
   reads `.next/server/app` and fails when `/`, `/academies`, `/privacy`,
   `/academies/devops/linux/fundamentals` or
   `/roadmaps/cybersecurity-ethical-hacking` (plus, since 2026-12-18, `/prep`,
-  `/prep/home-health`, its `doubts`, `glossary` and `print` pages — the
+  `/prep/home-health`, its `doubts`, `glossary` and `print` pages, and
+  since 2026-12-19 `practice-charts`, `coding-rules`,
+  `interview-questions`, `sdoh` and `/practice/prep-home-health-mock` — the
   print page grows with every new section, so raise its budget in the same
   reviewed change) grows past
   `scripts/perf/page-weight-budget.json` + 10 % (raw HTML, inline RSC, .rsc).

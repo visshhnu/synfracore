@@ -6,6 +6,8 @@ import { sectionCountLabel } from "@/lib/data/prep/present";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
 import PrepWorkbookProgress from "@/components/prep/PrepWorkbookProgress";
+import PremiumBadge from "@/components/question-bank/PremiumBadge";
+import { getPracticeSet } from "@/lib/data/practice";
 
 type Props = { params: Promise<{ workbook: string }> };
 
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function WorkbookPage({ params }: Props) {
   const w = getWorkbook((await params).workbook);
   if (!w) notFound();
+  const mock = w.mockTest ? getPracticeSet(w.mockTest.setSlug) : undefined;
   const sections = w.sections.map((s) => ({ slug: s.slug, title: s.title, itemIds: s.items.map((i) => i.id), countLabel: sectionCountLabel(s) }));
 
   return (
@@ -32,6 +35,15 @@ export default async function WorkbookPage({ params }: Props) {
       <p style={{ color: "var(--text-3)", fontSize: "15px", lineHeight: 1.7, marginBottom: "14px" }}>{w.summary}</p>
       <Banner text={w.banner} color={w.color} />
       <PrepWorkbookProgress workbook={w.slug} color={w.color} sections={sections} />
+      {w.mockTest && mock && (
+        <div style={{ marginTop: "16px", border: "1px solid var(--border)", borderRadius: "12px", background: "var(--bg-2)", padding: "14px 16px", display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center", justifyContent: "space-between" }}>
+          <div>
+            <Link href={`/practice/${mock.slug}`} style={{ fontSize: "15px", fontWeight: 700, color: w.color }}>{w.mockTest.title} →</Link>
+            <div style={{ fontSize: "12px", color: "var(--text-4)", marginTop: "4px" }}>{mock.questions.length} questions with explanations. Free, no login.</div>
+          </div>
+          {mock.premiumLabel && <PremiumBadge size="md" />}
+        </div>
+      )}
       <div style={{ marginTop: "26px", fontSize: "13px", color: "var(--text-3)", lineHeight: 1.9 }}>
         <Link href={`/prep/${w.slug}/print`} style={{ color: w.color, fontWeight: 600 }}>Printable version (all answers open)</Link>
         <div style={{ marginTop: "8px" }}>

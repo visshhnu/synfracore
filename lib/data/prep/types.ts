@@ -5,12 +5,13 @@
 // Item types arrive phase by phase. Only the types listed in ITEM_TYPES
 // have a renderer (components/prep/PrepItemBody.tsx); check:prep fails on
 // any other type, so a later phase adds the type, its renderer and its
-// check together.
+// check together. Phase 1: qa, glossary. Phase 2 (2026-12-19): note (text
+// and table blocks) and chart (a practice chart with its answer key).
 
 export const LEVELS = ["Basic", "Intermediate", "Advanced", "Scenario"] as const;
 export type Level = (typeof LEVELS)[number];
 
-export const ITEM_TYPES = ["qa", "glossary"] as const;
+export const ITEM_TYPES = ["qa", "glossary", "note", "chart"] as const;
 export type ItemType = (typeof ITEM_TYPES)[number];
 
 /** How an item's facts were checked. Only the first three show a
@@ -58,7 +59,40 @@ export type QaItem = ItemBase & { type: "qa"; answer: string };
 /** A group of short terms. */
 export type GlossaryItem = ItemBase & { type: "glossary"; terms: { term: string; meaning: string }[] };
 
-export type PrepItem = QaItem | GlossaryItem;
+/** A table. Cells are inline markdown (bold, italics, links). */
+export type Table = { columns: string[]; rows: string[][] };
+
+/** One block of a note: a markdown paragraph/list, or a table. (The site's
+ * markdown renderer has no table plugin, so tables are data, not markdown.) */
+export type Block = { md: string } | { table: Table };
+
+/** Reading content (a workflow step table, a rule, an OASIS item card).
+ * Shown open; the tick means "read and understood". */
+export type NoteItem = ItemBase & { type: "note"; body: Block[] };
+
+/** One row of a practice chart's answer key. `code` is null when the
+ * answer is an action (e.g. "query first"). Its description is not typed
+ * here: it comes from lib/data/prep/codeDescriptions.ts, which check:prep
+ * keeps equal to the FY 2027 code list. */
+export type ChartCode = { position: string; code: string | null; why: string };
+
+/** A fictional practice chart: excerpt → task → answer key (codes in
+ * order, OASIS/POC findings, scoring) and a link to the matching
+ * Practice EMR case. */
+export type ChartItem = ItemBase & {
+  type: "chart";
+  /** The chart excerpt, one markdown line per document. */
+  chart: string[];
+  task: string;
+  codes: ChartCode[];
+  findings: string[];
+  scoring: string;
+  /** The Practice EMR case for the same skill (/emr-practice/<id>). Linked,
+   * never copied. `related` when the topic matches but the case differs. */
+  emrCase: { id: string; title: string; related?: boolean };
+};
+
+export type PrepItem = QaItem | GlossaryItem | NoteItem | ChartItem;
 
 export type PrepSection = {
   /** Lowercase kebab, unique within the workbook (URL segment). */
@@ -66,6 +100,8 @@ export type PrepSection = {
   title: string;
   /** One or two sentences, markdown. */
   intro: string;
+  /** Replaces the automatic count ("16 topics") on the workbook home. */
+  countLabel?: string;
   items: PrepItem[];
 };
 
@@ -81,5 +117,7 @@ export type PrepWorkbook = {
   color: string;
   /** Related pages elsewhere on the site. */
   links: { label: string; href: string }[];
+  /** The workbook's mock test: a /practice set (shuffled MCQs). */
+  mockTest?: { setSlug: string; title: string };
   sections: PrepSection[];
 };

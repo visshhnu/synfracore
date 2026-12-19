@@ -1,16 +1,87 @@
-// Server component: the body of one prep item (answer or terms, teaching
-// extras, sources, verification). Rendered on the server at build time,
-// so react-markdown never ships to the browser. Raw HTML in markdown is
-// not rendered (react-markdown's default), so content can't inject markup.
+// Server component: the body of one prep item (answer, terms, note, chart;
+// teaching extras, sources, verification). Rendered on the server at build
+// time, so react-markdown never ships to the browser. Raw HTML in markdown
+// is not rendered (react-markdown's default), so content can't inject markup.
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
-import type { PrepItem } from "@/lib/data/prep/types";
+import type { Block, ChartItem, PrepItem, Table } from "@/lib/data/prep/types";
 import { VERIFIED_STATUSES } from "@/lib/data/prep/types";
+import { CODE_DESCRIPTIONS } from "@/lib/data/prep/codeDescriptions";
 
 const md = (text: string) => (
-  <div className="prep-md" style={{ fontSize: "14px", lineHeight: 1.7, color: "var(--text-2)" }}>
+  <div className="prep-md">
     <ReactMarkdown>{text}</ReactMarkdown>
   </div>
 );
+
+/** Inline markdown (a table cell): no wrapping <p>. */
+const inline = (text: string) => <ReactMarkdown components={{ p: ({ children }) => <>{children}</> }}>{text}</ReactMarkdown>;
+
+function TableBlock({ table }: { table: Table }) {
+  return (
+    <div className="prep-tw">
+      <table className="prep-table">
+        <thead>
+          <tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{inline(c)}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Blocks({ blocks }: { blocks: Block[] }) {
+  return <>{blocks.map((b, i) => ("md" in b ? <div key={i}>{md(b.md)}</div> : <TableBlock key={i} table={b.table} />))}</>;
+}
+
+function ChartKey({ item }: { item: ChartItem }) {
+  return (
+    <>
+      {item.codes.length > 0 && (
+        <>
+          <div className="prep-label">Codes and sequence</div>
+          <TableBlock table={{
+            columns: ["Position", "Code", "Description (FY 2027 code list)", "Why"],
+            rows: item.codes.map((c) => [c.position, c.code ? `**${c.code}**` : "—", c.code ? CODE_DESCRIPTIONS[c.code] ?? "" : "", c.why]),
+          }} />
+        </>
+      )}
+      <div className="prep-label">OASIS / POC findings</div>
+      <ul style={{ margin: "4px 0", paddingLeft: "20px", fontSize: "14px", lineHeight: 1.7, color: "var(--text-2)" }}>
+        {item.findings.map((f, i) => <li key={i}>{inline(f)}</li>)}
+      </ul>
+      <div style={{ marginTop: "8px", fontSize: "13px", lineHeight: 1.6, color: "var(--text-2)" }}><strong>Scoring:</strong> {inline(item.scoring)}</div>
+    </>
+  );
+}
+
+function ChartBody({ item, expanded }: { item: ChartItem; expanded: boolean }) {
+  return (
+    <div>
+      <div style={{ borderLeft: "4px solid var(--text-4)", background: "var(--bg-1, transparent)", padding: "10px 14px", margin: "4px 0 10px" }}>
+        {item.chart.map((line, i) => <div key={i}>{md(line)}</div>)}
+      </div>
+      <p style={{ fontSize: "15px", fontWeight: 600, color: "var(--text-1)", margin: "0 0 4px" }}>{item.task}</p>
+      {expanded ? (
+        <ChartKey item={item} />
+      ) : (
+        <>
+          <p style={{ fontSize: "12px", color: "var(--text-4)", margin: "0 0 8px" }}>Write your answer first (codes in order + findings), then open the key.</p>
+          <details style={{ border: "1px solid var(--border)", borderRadius: "10px", padding: "0 12px" }}>
+            <summary style={{ cursor: "pointer", padding: "10px 0", fontWeight: 600, fontSize: "14px", color: "var(--text-1)" }}>Show answer key</summary>
+            <div style={{ paddingBottom: "12px" }}><ChartKey item={item} /></div>
+          </details>
+        </>
+      )}
+      <div className="no-print" style={{ fontSize: "13px", marginTop: "10px" }}>
+        {item.emrCase.related ? "Related Practice EMR case: " : "Practise the same skill in the Practice EMR: "}
+        <Link href={`/emr-practice/${item.emrCase.id}`} prefetch={false}>{item.emrCase.title} →</Link>
+      </div>
+    </div>
+  );
+}
 
 export function VerificationNote({ item }: { item: PrepItem }) {
   const v = item.verification;
@@ -18,7 +89,7 @@ export function VerificationNote({ item }: { item: PrepItem }) {
   const needs = v.status === "needs-verification";
   if (!checked && !needs && !item.volatile) return null;
   return (
-    <div style={{ fontSize: "11px", lineHeight: 1.6, marginTop: "10px", color: needs ? "#B45309" : "var(--text-4)" }}>
+    <div className={needs ? "prep-meta prep-needs" : "prep-meta"}>
       {needs && <strong>Needs verification — recheck against current source. </strong>}
       {checked && <strong>Checked {v.checkedOn}. </strong>}
       {v.method}
@@ -27,10 +98,13 @@ export function VerificationNote({ item }: { item: PrepItem }) {
   );
 }
 
-export default function PrepItemBody({ item }: { item: PrepItem }) {
+/** `expanded`: the print view, where a chart's answer key is shown open. */
+export default function PrepItemBody({ item, expanded = false }: { item: PrepItem; expanded?: boolean }) {
   return (
     <div>
       {item.type === "qa" && md(item.answer)}
+      {item.type === "note" && <Blocks blocks={item.body} />}
+      {item.type === "chart" && <ChartBody item={item} expanded={expanded} />}
       {item.type === "glossary" && (
         <dl style={{ display: "grid", gridTemplateColumns: "minmax(90px, max-content) 1fr", gap: "6px 14px", margin: 0, fontSize: "14px", lineHeight: 1.6 }}>
           {item.terms.map((t) => (
@@ -43,22 +117,22 @@ export default function PrepItemBody({ item }: { item: PrepItem }) {
       )}
       {item.whyItMatters && (
         <div style={{ marginTop: "10px" }}>
-          <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-4)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Why it matters</div>
+          <div className="prep-label" style={{ marginTop: 0 }}>Why it matters</div>
           {md(item.whyItMatters)}
         </div>
       )}
       {item.mistake && (
-        <div style={{ marginTop: "10px", fontSize: "13px", lineHeight: 1.6, color: "var(--text-2)" }}>
-          <strong>Common mistake:</strong> {item.mistake.mistake} <strong>Fix:</strong> {item.mistake.fix}
+        <div style={{ marginTop: "10px", fontSize: "13px", lineHeight: 1.6, color: "var(--text-2)", borderLeft: "3px solid var(--text-4)", paddingLeft: "10px" }}>
+          <strong>Common mistake:</strong> {inline(item.mistake.mistake)} <strong>Fix:</strong> {inline(item.mistake.fix)}
         </div>
       )}
       {item.sources.length > 0 && (
-        <div style={{ fontSize: "11px", color: "var(--text-4)", marginTop: "10px" }}>
+        <div className="prep-meta">
           Sources:{" "}
           {item.sources.map((s, i) => (
             <span key={s.url}>
               {i > 0 && " · "}
-              <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-4)" }}>{s.label}</a>
+              <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
             </span>
           ))}
         </div>

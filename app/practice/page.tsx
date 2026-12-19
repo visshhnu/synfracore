@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { premiumLabel } from "@/lib/billing/config";
 import { practiceSets } from "@/lib/data/practice";
 import { getAcademy } from "@/lib/data/academies";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -52,6 +53,8 @@ export default function PracticeHubPage() {
                   }}
                 >
                   <div style={{ fontWeight: 700, fontSize: "14px", marginBottom: "6px" }}>{set.title}</div>
+                  {/* A label, not a link: the whole card is already a link. */}
+                  {set.premiumLabel && <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--amber-text)", marginBottom: "6px" }}>{premiumLabel().badge}</div>}
                   <div style={{ fontSize: "12px", color: "var(--text-4)" }}>{set.questions.length} free questions · {set.level}</div>
                 </Link>
               ))}

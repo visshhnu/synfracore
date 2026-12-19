@@ -50,11 +50,11 @@ export default async function PrintPage({ params }: Props) {
         <section key={s.slug} style={{ marginBottom: "28px" }}>
           <h2 style={{ fontSize: "20px", fontWeight: 800, color: "var(--text-1)", margin: "0 0 12px" }}>{s.title}</h2>
           {s.items.map((i) => (
-            <div key={i.id} className="prep-item" style={{ borderTop: "1px solid var(--border)", padding: "12px 0" }}>
-              <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-1)", marginBottom: "6px" }}>
-                <span style={{ fontSize: "11px", color: "var(--text-4)", marginRight: "8px" }}>{itemLabel(i)}</span>{i.title} <span style={{ fontSize: "11px", color: "var(--text-4)" }}>({i.level})</span>
+            <div key={i.id} className="prep-item">
+              <div className="prep-item-title">
+                {itemLabel(i) && <span className="prep-dim" style={{ marginRight: "8px" }}>{itemLabel(i)}</span>}{i.title} <span className="prep-dim">({i.level})</span>
               </div>
-              <PrepItemBody item={i} />
+              <PrepItemBody item={i} expanded />
             </div>
           ))}
         </section>

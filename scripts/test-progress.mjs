@@ -261,7 +261,8 @@ check("academy content links to /academies", sectionHref("devops", "docker", "ov
 // ── Prep workbook item ticks (Phase 1, 2026-12-18) ───────────────────
 {
   const wb = prepWorkbooks[0];
-  const sec = wb.sections[0], item = sec.items[0].id;
+  // A section with several items, by slug (Phase 2 put a 1-item section first).
+  const sec = wb.sections.find((x) => x.slug === "doubts"), item = sec.items[0].id;
   const glossaryItem = wb.sections.find((x) => x.slug === "glossary").items[0].id;
   check("prep items are stored under the pseudo-academy \"prep\"", PREP_ACADEMY === "prep");
   check("a real prep item is a valid section", isPrepItemSection("prep", wb.slug, item) && isPrepItemSection("prep", wb.slug, glossaryItem));

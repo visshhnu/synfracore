@@ -6,6 +6,7 @@ import { getAcademy } from "@/lib/data/academies";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
 import PracticeRunner from "@/components/practice/PracticeRunner";
+import PremiumBadge from "@/components/question-bank/PremiumBadge";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -56,6 +57,8 @@ export default async function PracticeSetPage({ params }: Props) {
       <p style={{ color: "var(--text-4)", fontSize: "14px", lineHeight: 1.7, marginBottom: "14px" }}>
         Original practice questions written by SynfraCore, not real exam questions. {set.questions.length} questions, free, no login required — your score is kept in this browser tab only and resets if you reload.
       </p>
+
+      {set.premiumLabel && <div style={{ marginBottom: "12px" }}><PremiumBadge size="md" /></div>}
 
       {set.examName && (
         <div style={{ fontSize: "12px", color: "var(--text-3)", marginBottom: "10px" }}>

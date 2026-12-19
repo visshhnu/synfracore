@@ -41,4 +41,7 @@ export type PracticeSet = {
   sources: PracticeSource[];
   /** ISO date (YYYY-MM-DD) this set's facts/domains were last checked against the sources above. */
   lastVerified: string;
+  /** Show the "Premium · Free during launch" label (premium option B, owner
+   * 2026-12-18): a label only — no gating, the set stays free and public. */
+  premiumLabel?: boolean;
 };
