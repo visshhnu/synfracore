@@ -6,19 +6,23 @@
 // server (PrepItemBody) and passed in, so this file ships no content logic.
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePrepTicks } from "./usePrepTicks";
+import { writeLastVisit } from "./prepLocal";
 
 export type PrepListItem = { id: string; level: string; title: string; searchText: string; label: string; read?: boolean };
 
-type Props = { workbook: string; color: string; items: PrepListItem[]; bodies: Record<string, ReactNode> };
+type Props = { workbook: string; section: string; sectionTitle: string; color: string; items: PrepListItem[]; bodies: Record<string, ReactNode> };
 
 const LEVEL_ORDER = ["Basic", "Intermediate", "Advanced", "Scenario"];
 
-export default function PrepSectionList({ workbook, color, items, bodies }: Props) {
+export default function PrepSectionList({ workbook, section, sectionTitle, color, items, bodies }: Props) {
   const ids = useMemo(() => items.map((i) => i.id), [items]);
   const { done, ready, toggle } = usePrepTicks(workbook, ids);
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState("all");
   const [hideDone, setHideDone] = useState(false);
+
+  // Phase 7: "Continue where you left off" on /prep (this browser only).
+  useEffect(() => { writeLastVisit({ workbook, section, sectionTitle }); }, [workbook, section, sectionTitle]);
 
   // A link to /prep/<wb>/<section>#<item> (e.g. from the dashboard) opens that item.
   useEffect(() => {

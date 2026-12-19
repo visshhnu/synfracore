@@ -146,6 +146,32 @@ export type PrepSection = {
   items: PrepItem[];
 };
 
+/** Phase 7 (2026-12-19): /prep hub filters. */
+export const PREP_DOMAINS = ["Tech", "Data", "Healthcare", "Business"] as const;
+export type PrepDomain = (typeof PREP_DOMAINS)[number];
+/** The level a learner should be at to START the workbook. */
+export const PREP_LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
+export type PrepLevel = (typeof PREP_LEVELS)[number];
+
+/** Phase 7: an expert review, recorded WITHOUT the reviewer's name. The
+ * owner keeps the name and the reviewer's consent privately, outside the
+ * repo. check:prep fails on any other field (name-like or not), a missing
+ * or future date, a capitalised role (a name), or a scope that doesn't
+ * exist. Example: { role: "home health coder", credential: "BCHH-C",
+ * date: "2027-01-15", sections: ["coding-rules"] }. */
+export type ExpertReview = {
+  /** The reviewer's job role, lower case ("home health coder"). */
+  role: string;
+  /** The credential, as its acronym ("BCHH-C"). */
+  credential: string;
+  /** ISO date of the review (YYYY-MM-DD). */
+  date: string;
+  /** Whole sections reviewed (every item in them). */
+  sections?: string[];
+  /** Single items reviewed. */
+  items?: string[];
+};
+
 export type PrepWorkbook = {
   /** Lowercase kebab (URL segment, lesson_progress.technology_slug). */
   slug: string;
@@ -155,8 +181,21 @@ export type PrepWorkbook = {
   /** One short sentence for entry-point cards (/interview, academy and
    * roadmap pages): plain text, under 100 characters (check:prep). */
   tagline: string;
-  /** Short safety note shown on every page of the workbook. */
+  /** Short safety note shown on every page of the workbook. A
+   * "{review}" placeholder is replaced by `reviewPending`, or — on a page
+   * whose items are all covered by `reviews` — by "Reviewed by a
+   * <credential> certified <role> on <date>." (Phase 7). */
   banner: string;
+  /** The sentence shown in place of {review} until an expert review covers
+   * the page. Required on healthcare workbooks (check:prep). */
+  reviewPending?: string;
+  /** Expert reviews (no names). None recorded yet. */
+  reviews?: ExpertReview[];
+  /** Hub filters (Phase 7). */
+  domains: PrepDomain[];
+  /** Job roles the workbook prepares for ("MIS Executive"). */
+  roles: string[];
+  level: PrepLevel;
   /** Accent colour (the matching academy's colour). */
   color: string;
   /** Related pages elsewhere on the site. */

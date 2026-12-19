@@ -10,6 +10,7 @@ import type { PrepSection, PrepWorkbook } from "@/lib/data/prep/types";
 import { itemLabel } from "@/lib/data/prep/present";
 import { Banner, Crumbs, PrepHeading } from "./PrepChrome";
 import PrepItemBody from "./PrepItemBody";
+import { bannerText, itemReview } from "@/lib/data/prep/review";
 import PrintButton from "./PrintButton";
 import PrintException from "@/components/print/PrintException";
 import PremiumBadge from "@/components/question-bank/PremiumBadge";
@@ -44,7 +45,7 @@ export default function PrepPrintView({ w, sections, part }: Props) {
       <PrepHeading>{part ? `${w.title}: ${part.title}` : w.title}</PrepHeading>
       {/* Premium option B (owner, 2026-12-18): label only, no gating. */}
       <div style={{ marginBottom: "14px" }}><PremiumBadge size="md" /></div>
-      <Banner text={w.banner} color={w.color} />
+      <Banner text={bannerText(w, sections.flatMap((s) => s.items.map((i) => i.id)))} color={w.color} />
       <PrintButton color={w.color} />
       {part && w.printParts && (
         <p className="no-print" style={{ fontSize: "13px", color: "var(--text-3)", margin: "0 0 18px" }}>
@@ -62,7 +63,7 @@ export default function PrepPrintView({ w, sections, part }: Props) {
               <div className="prep-item-title">
                 {itemLabel(i) && <span className="prep-dim" style={{ marginRight: "8px" }}>{itemLabel(i)}</span>}{i.title} <span className="prep-dim">({i.level})</span>
               </div>
-              <PrepItemBody item={i} expanded />
+              <PrepItemBody item={i} expanded review={itemReview(w, i.id)} />
             </div>
           ))}
         </section>

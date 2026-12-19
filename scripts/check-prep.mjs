@@ -62,6 +62,14 @@
 //      - Print parts: every section is in exactly one part.
 //      Copying (7) skips code and stored output: SQL/M/DAX/pandas idioms are
 //      shared by design; prose is still checked.
+//  13. Hub + expert review (Phase 7): every workbook has domains (from
+//      PREP_DOMAINS), at least one role and a PREP_LEVELS level. A review
+//      record holds ONLY role, credential, date, sections, items — any other
+//      field fails (a name-like one is called out), as does a missing,
+//      malformed or future date, a role that isn't lower case (a name), a
+//      credential that isn't an acronym, an empty or unknown scope, or a
+//      denylisted token. Healthcare workbooks need the {review} banner
+//      placeholder + reviewPending. PREP_INTERVIEW_FEATURED slugs exist.
 //  10. Entry points (Phase 5): every workbook has a plain one-line tagline
 //      (< 100 chars); every page in lib/data/prep/entryPoints.ts resolves and
 //      names a real workbook; every workbook has at least one entry point;
@@ -260,6 +268,12 @@ export function checkWorkbooks(workbooks, ctx) {
     for (const k of ["title", "summary", "tagline", "banner", "color"]) if (!w[k]?.trim()) p(W, `${k} is empty`);
     // Phase 5: the entry-point card line is one short plain sentence.
     if (w.tagline && (w.tagline.length > 100 || /[*_`[\]#\n]/.test(w.tagline))) p(W, "tagline must be plain text under 100 characters");
+    // Phase 7: hub filter fields and expert review records.
+    if (!Array.isArray(w.domains) || w.domains.length === 0 || w.domains.some((d) => !ctx.prepDomains.includes(d))) p(W, `domains must be a non-empty list from ${ctx.prepDomains.join(", ")}`);
+    if (!Array.isArray(w.roles) || w.roles.length === 0 || w.roles.some((r) => typeof r !== "string" || !r.trim())) p(W, "roles must be a non-empty list of job roles");
+    if (!ctx.prepLevels.includes(w.level)) p(W, `level must be one of ${ctx.prepLevels.join(", ")}`);
+    for (const x of ctx.reviewProblems(w, ctx.today)) p(W, x.replace(`${w.slug}: `, ""));
+    (w.reviews ?? []).forEach((r, n) => { if (hasDenied(`${r.role ?? ""} ${r.credential ?? ""}`, denyHashes, memo)) p(W, `review #${n + 1}: contains a denylisted personal-data token (value not printed)`); });
     for (const l of w.links) if (!resolves(l.href)) p(W, `link "${l.href}" does not resolve to a real page`);
 
     const ids = new Set(), secSlugs = new Set();
@@ -566,9 +580,12 @@ function buildContext() {
 
 /** Pure (Phase 5): the links into the workbooks from outside /prep
  * (lib/data/prep/entryPoints.ts) and the Practice EMR ↔ chart pairing. */
-export function checkEntryPoints(entryLinks, workbooks, { resolves, emrCaseIds }) {
+export function checkEntryPoints(entryLinks, workbooks, { resolves, emrCaseIds }, featured = []) {
   const problems = [];
   const slugs = new Set(workbooks.map((w) => w.slug));
+  // Phase 7: the /interview strip's curated order.
+  for (const slug of featured) if (!slugs.has(slug)) problems.push(`featured: PREP_INTERVIEW_FEATURED names unknown workbook "${slug}"`);
+  if (new Set(featured).size !== featured.length) problems.push("featured: PREP_INTERVIEW_FEATURED has a duplicate slug");
   for (const [path, slug] of Object.entries(entryLinks)) {
     if (!resolves(path)) problems.push(`entry link: page "${path}" does not resolve to a real page`);
     if (!slugs.has(slug)) problems.push(`entry link: "${path}" points at unknown workbook "${slug}"`);
@@ -698,12 +715,47 @@ function selfTest(workbooks, ctx, entryLinks) {
   // Phase 5: taglines and entry points.
   expectHit("tagline with markdown", (wb) => { hh(wb).tagline = "**OASIS** and coding"; }, "tagline must be plain text");
   expectHit("tagline too long", (wb) => { hh(wb).tagline = "x".repeat(101); }, "tagline must be plain text");
-  const entryHit = (name, links, wb, needle) => { if (!checkEntryPoints(links, wb, ctx).some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: ${name} — not caught`); } };
+  const entryHit = (name, links, wb, needle, featured = []) => { if (!checkEntryPoints(links, wb, ctx, featured).some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: ${name} — not caught`); } };
   if (checkEntryPoints(entryLinks, clone(), ctx).length) { fail++; console.log("  FAIL: real entry points are not clean"); }
   entryHit("entry link to a missing page", { ...entryLinks, "/academies/data/no-such-tech": "mis" }, clone(), "does not resolve");
   entryHit("entry link to an unknown workbook", { ...entryLinks, "/roadmaps/data-analyst": "nope" }, clone(), "unknown workbook");
   entryHit("workbook with no entry point", Object.fromEntries(Object.entries(entryLinks).filter(([, v]) => v !== "excel-vba")), clone(), "has no entry point");
   { const wb = clone(); const c = item(wb, "c01"); c.emrCase = { ...c.emrCase, id: "case-02" }; entryHit("two charts on one EMR case", entryLinks, wb, "matches 2 practice charts"); }
+
+  // Phase 7: hub fields, expert review records (in memory only).
+  const rec = (extra = {}) => ({ role: "home health coder", credential: "BCHH-C", date: "2026-12-01", sections: ["coding-rules"], ...extra });
+  expectHit("domain not in PREP_DOMAINS", (wb) => { hh(wb).domains = ["Healthcare", "Nope"]; }, "domains must be");
+  { const wb = clone(); hh(wb).reviews = [rec(), rec({ items: ["db01"], sections: undefined })]; const pr = checkWorkbooks(wb, ctx); if (pr.length) { fail++; console.log(`  FAIL: valid review records flagged: ${pr[0]}`); } }
+  expectHit("review with a name field", (wb) => { hh(wb).reviews = [rec({ reviewerName: "x" })]; }, "name-like");
+  expectHit("review with any extra field", (wb) => { hh(wb).reviews = [rec({ notes: "x" })]; }, "field \"notes\" is not allowed");
+  expectHit("review without a date", (wb) => { const r = rec(); delete r.date; hh(wb).reviews = [r]; }, "no date");
+  expectHit("review with a bad date", (wb) => { hh(wb).reviews = [rec({ date: "15/01/2027" })]; }, "is not YYYY-MM-DD");
+  expectHit("review dated in the future", (wb) => { hh(wb).reviews = [rec({ date: "2999-01-01" })]; }, "in the future");
+  expectHit("review role that looks like a name", (wb) => { hh(wb).reviews = [rec({ role: "Asha K." })]; }, "not a name");
+  expectHit("review credential not an acronym", (wb) => { hh(wb).reviews = [rec({ credential: "certified coder" })]; }, "acronym");
+  expectHit("review with no scope", (wb) => { hh(wb).reviews = [rec({ sections: [] })]; }, "no sections or items");
+  expectHit("review of an unknown section", (wb) => { hh(wb).reviews = [rec({ sections: ["nope"] })]; }, "unknown section");
+  expectHit("review of an unknown item", (wb) => { hh(wb).reviews = [rec({ sections: undefined, items: ["zz99"] })]; }, "unknown item");
+  expectHit("healthcare banner without the review placeholder", (wb) => { hh(wb).banner = "Fictional patients."; }, "placeholder");
+  expectHit("placeholder without reviewPending", (wb) => { delete hh(wb).reviewPending; }, "no reviewPending");
+  expectHit("missing roles", (wb) => { hh(wb).roles = []; }, "roles must be");
+  expectHit("bad level", (wb) => { hh(wb).level = "Expert"; }, "level must be");
+  entryHit("featured unknown workbook", entryLinks, clone(), "featured", ["nope"]);
+  // Banner wording (lib/data/prep/review.ts).
+  {
+    const wb = clone(); const w = hh(wb);
+    const secIds = w.sections.find((s) => s.slug === "coding-rules").items.map((i) => i.id);
+    const pending = ctx.bannerText(w, secIds);
+    w.reviews = [rec()];
+    const reviewed = ctx.bannerText(w, secIds);
+    const otherIds = w.sections.find((s) => s.slug === "doubts").items.map((i) => i.id);
+    const partial = ctx.bannerText(w, [...secIds, ...otherIds]);
+    const okWording = pending.includes("Not yet reviewed by a certified coder.") && !pending.includes("{review}")
+      && reviewed.includes("Reviewed by a BCHH-C certified home health coder on 2026-12-01.") && !reviewed.includes("Not yet reviewed")
+      && partial.includes("Not yet reviewed") && ctx.itemReview(w, secIds[0])?.date === "2026-12-01" && !ctx.itemReview(w, otherIds[0]);
+    if (!okWording) { fail++; console.log(`  FAIL: review banner wording — pending="${pending}" reviewed="${reviewed}"`); }
+    if (ctx.reviewSentence({ role: "medical coder", credential: "MRA", date: "2027-01-01" }) !== "Reviewed by an MRA certified medical coder on 2027-01-01.") { fail++; console.log("  FAIL: an/a article"); }
+  }
 
   console.log(fail ? `check:prep self-test — ${fail} failed` : "check:prep self-test — all checks passed.");
   process.exit(fail ? 1 : 0);
@@ -746,10 +798,19 @@ if (args[0] === "--hash-file") { hashFile(args[1]); process.exit(0); }
 const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
 if (args.includes("--write-code-descriptions")) { writeCodeDescriptions(prepWorkbooks); process.exit(0); }
 const ctx = buildContext();
-const { PREP_ENTRY_LINKS } = loadModule(join(ROOT, "lib/data/prep/entryPoints.ts"));
+// Phase 7: hub fields + review records (same module the pages use).
+{
+  const R = loadModule(join(ROOT, "lib/data/prep/review.ts"));
+  const T = loadModule(join(ROOT, "lib/data/prep/types.ts"));
+  Object.assign(ctx, {
+    reviewProblems: R.reviewProblems, bannerText: R.bannerText, itemReview: R.itemReview, reviewSentence: R.reviewSentence,
+    prepDomains: [...T.PREP_DOMAINS], prepLevels: [...T.PREP_LEVELS], today: new Date().toISOString().slice(0, 10),
+  });
+}
+const { PREP_ENTRY_LINKS, PREP_INTERVIEW_FEATURED } = loadModule(join(ROOT, "lib/data/prep/entryPoints.ts"));
 if (args.includes("--self-test")) selfTest(prepWorkbooks, ctx, PREP_ENTRY_LINKS);
 
-const problems = [...checkWorkbooks(prepWorkbooks, ctx), ...checkEntryPoints(PREP_ENTRY_LINKS, prepWorkbooks, ctx)];
+const problems = [...checkWorkbooks(prepWorkbooks, ctx), ...checkEntryPoints(PREP_ENTRY_LINKS, prepWorkbooks, ctx, PREP_INTERVIEW_FEATURED)];
 const items = prepWorkbooks.reduce((n, w) => n + w.sections.reduce((m, s) => m + s.items.length, 0), 0);
 console.log(`check:prep — ${prepWorkbooks.length} workbook(s), ${items} items, ${ctx.denyHashes.size} denylist hash(es).`);
 if (problems.length) {
@@ -757,4 +818,4 @@ if (problems.length) {
   for (const x of problems) console.error(`  - ${x}`);
   process.exit(1);
 }
-console.log("check:prep — schema, README parity, links, ICD-10-CM, chart codes + descriptions, I69 trap, SDOH, mock test, personal data, copying and entry points: Pass.");
+console.log("check:prep — schema, README parity, links, ICD-10-CM, chart codes + descriptions, I69 trap, SDOH, mock test, personal data, copying, entry points, hub fields and review records: Pass.");

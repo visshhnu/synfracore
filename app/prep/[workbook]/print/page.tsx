@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getWorkbook, prepWorkbooks } from "@/lib/data/prep";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
+import { bannerText } from "@/lib/data/prep/review";
 import PrepPrintView from "@/components/prep/PrepPrintView";
 
 type Props = { params: Promise<{ workbook: string }> };
@@ -30,7 +31,7 @@ export default async function PrintPage({ params }: Props) {
     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 20px 80px" }}>
       <Crumbs trail={[{ label: "Prep workbooks", href: "/prep" }, { label: w.title, href: `/prep/${w.slug}` }, { label: "Printable" }]} />
       <PrepHeading>{w.title}: printable</PrepHeading>
-      <Banner text={w.banner} color={w.color} />
+      <Banner text={bannerText(w, w.sections.flatMap((s) => s.items.map((i) => i.id)))} color={w.color} />
       <p style={{ fontSize: "14px", color: "var(--text-3)", lineHeight: 1.7 }}>This workbook prints in {w.printParts.length} parts, every answer open. Open a part, then print it or save it as PDF.</p>
       <ul style={{ paddingLeft: "20px", lineHeight: 1.9 }}>
         {w.printParts.map((p) => (

@@ -21,6 +21,9 @@ export const excelVba: PrepWorkbook = {
   summary: "Excel first, then VBA, on one practice claims workbook: 15 Excel tasks with expected results, macro setup and security, the macro recorder and 8 VBA basics, 16 labs (including a UserForm and events), 28 interview questions, 10 scenarios, a 3-week plan and a 30-question mock test.",
   banner: "Fictional practice data. VBA runs only in desktop Excel on Windows or Mac: the code was reviewed line by line but not executed — if a lab gives a different result, report it. Excel expected results are re-checked against the practice data on every build.",
   color: "#10B981",
+  domains: ["Data", "Business"],
+  roles: ["MIS Executive", "Data Analyst"],
+  level: "Beginner", // the level to START at (hub filter)
   links: [
     { label: "Excel lessons", href: "/academies/data/excel" },
     { label: "MIS Executive lessons", href: "/academies/data/mis-executive" },

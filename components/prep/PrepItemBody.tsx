@@ -4,7 +4,8 @@
 // is not rendered (react-markdown's default), so content can't inject markup.
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
-import type { Block, ChartItem, CodeBlock, PrepItem, ResultSet, Table, TaskItem } from "@/lib/data/prep/types";
+import type { Block, ChartItem, CodeBlock, ExpertReview, PrepItem, ResultSet, Table, TaskItem } from "@/lib/data/prep/types";
+import { reviewSentence } from "@/lib/data/prep/review";
 import { VERIFIED_STATUSES } from "@/lib/data/prep/types";
 import { CODE_DESCRIPTIONS } from "@/lib/data/prep/codeDescriptions";
 import CopyCodeButton from "./CopyCodeButton";
@@ -190,14 +191,14 @@ function ChartBody({ item, expanded }: { item: ChartItem; expanded: boolean }) {
   );
 }
 
-export function VerificationNote({ item }: { item: PrepItem }) {
+export function VerificationNote({ item, review }: { item: PrepItem; review?: ExpertReview }) {
   const v = item.verification;
   const checked = VERIFIED_STATUSES.includes(v.status);
   const needs = v.status === "needs-verification";
   const notRun = v.status === "not-executed";
   const dataChecked = v.status === "data-checked";
   const vba = v.status === "code-reviewed";
-  if (!checked && !needs && !notRun && !dataChecked && !vba && !item.volatile) return null;
+  if (!checked && !needs && !notRun && !dataChecked && !vba && !item.volatile && !review) return null;
   return (
     <div className={needs ? "prep-meta prep-needs" : "prep-meta"}>
       {needs && <strong>Needs verification — recheck against current source. </strong>}
@@ -207,12 +208,14 @@ export function VerificationNote({ item }: { item: PrepItem }) {
       {vba && <strong>Reviewed line by line, not executed in Excel. </strong>}
       {v.method}
       {item.volatile && <> Last checked: {item.volatile.lastChecked}.</>}
+      {/* Phase 7: an expert review record covering this item (no names). */}
+      {review && <> <strong>{reviewSentence(review)}</strong></>}
     </div>
   );
 }
 
 /** `expanded`: the print view, where a chart's answer key and a task's solution are shown open. */
-export default function PrepItemBody({ item, expanded = false }: { item: PrepItem; expanded?: boolean }) {
+export default function PrepItemBody({ item, expanded = false, review }: { item: PrepItem; expanded?: boolean; review?: ExpertReview }) {
   return (
     <div>
       {item.type === "qa" && md(item.answer)}
@@ -251,7 +254,7 @@ export default function PrepItemBody({ item, expanded = false }: { item: PrepIte
           ))}
         </div>
       )}
-      <VerificationNote item={item} />
+      <VerificationNote item={item} review={review} />
     </div>
   );
 }

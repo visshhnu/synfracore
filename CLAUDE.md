@@ -218,9 +218,10 @@ see the Challenges system section). Add a new set by creating
 never copied from an exam dump, leaked exam, or vendor/course material —
 and run through `npm run validate:practice` (schema, answer-position
 balance, domain-weight coverage when `officialDomains` is set, ICD-10-CM
-validity for healthcare sets) and the overlap guard
-(`scripts/check-practice-overlap.mjs`, wired into predeploy) before
-shipping.
+validity for healthcare sets, and the overlap check — no 10-word run
+shared with `public/content/**/*.md` or the interview banks; it is part
+of `validate:practice`, which is in predeploy) before shipping.
+(Corrected 2026-12-19: there is no separate `check-practice-overlap.mjs`.)
 
 ## Standard Resume Builder (`/resume-builder`)
 A free, rule-based resume builder — no AI, no network call, nothing

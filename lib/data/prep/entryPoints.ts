@@ -26,8 +26,15 @@ export function prepCardForPath(path: string): PrepCard | undefined {
   return slug ? prepCard(slug) : undefined;
 }
 
-export function allPrepCards(): PrepCard[] {
-  return prepWorkbooks.map((w) => prepCard(w.slug)!);
+
+/** Phase 7: the workbooks /interview shows first, most relevant first
+ * (owner-curated). check:prep fails on an unknown slug. The strip is
+ * topped up from the registry order when this lists fewer than asked. */
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "home-health", "excel-vba"];
+
+export function featuredPrepCards(n = 3): PrepCard[] {
+  const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];
+  return order.map((slug) => prepCard(slug)).filter((c): c is PrepCard => Boolean(c)).slice(0, n);
 }
 
 /** The Home Health practice chart whose emrCase is this Practice EMR case

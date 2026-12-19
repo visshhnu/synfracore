@@ -8,6 +8,7 @@ import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
 import PrepWorkbookProgress from "@/components/prep/PrepWorkbookProgress";
 import PremiumBadge from "@/components/question-bank/PremiumBadge";
 import { getPracticeSet } from "@/lib/data/practice";
+import { bannerText } from "@/lib/data/prep/review";
 
 type Props = { params: Promise<{ workbook: string }> };
 
@@ -35,7 +36,7 @@ export default async function WorkbookPage({ params }: Props) {
       <Crumbs trail={[{ label: "Prep workbooks", href: "/prep" }, { label: w.title }]} />
       <PrepHeading>{w.title}</PrepHeading>
       <p style={{ color: "var(--text-3)", fontSize: "15px", lineHeight: 1.7, marginBottom: "14px" }}>{w.summary}</p>
-      <Banner text={w.banner} color={w.color} />
+      <Banner text={bannerText(w, w.sections.flatMap((s) => s.items.map((i) => i.id)))} color={w.color} />
       <PrepWorkbookProgress workbook={w.slug} color={w.color} sections={sections} />
       {w.mockTest && mock && (
         <div style={{ marginTop: "16px", border: "1px solid var(--border)", borderRadius: "12px", background: "var(--bg-2)", padding: "14px 16px", display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center", justifyContent: "space-between" }}>

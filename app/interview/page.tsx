@@ -4,7 +4,8 @@ import { academies } from "@/lib/data/academies";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import type { InterviewRoleCategory } from "@/lib/data/interview-bank";
-import { allPrepCards } from "@/lib/data/prep/entryPoints";
+import { featuredPrepCards } from "@/lib/data/prep/entryPoints";
+import { prepWorkbooks } from "@/lib/data/prep";
 import { PrepWorkbookCard } from "@/components/prep/PrepCallout";
 
 // Order is deliberate (tech first, since it's the largest and most-linked
@@ -98,10 +99,11 @@ export default function InterviewPage() {
       <section aria-labelledby="prep-workbooks" style={{ marginBottom: "40px" }}>
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "14px" }}>
           <h2 id="prep-workbooks" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "20px", fontWeight: 800, margin: 0 }}>Prep workbooks</h2>
-          <Link href="/prep" prefetch={false} style={{ fontSize: "13px", fontWeight: 600, color: "#3B82F6", textDecoration: "none" }}>All workbooks →</Link>
+          <Link href="/prep" prefetch={false} style={{ fontSize: "13px", fontWeight: 600, color: "#3B82F6", textDecoration: "none" }}>See all {prepWorkbooks.length} workbooks →</Link>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
-          {allPrepCards().map((card) => <PrepWorkbookCard key={card.slug} card={card} label="Workbook" />)}
+          {/* Phase 7: a short strip, most relevant first; the full list with filters is /prep. */}
+          {featuredPrepCards(3).map((card) => <PrepWorkbookCard key={card.slug} card={card} label="Workbook" />)}
         </div>
       </section>
 

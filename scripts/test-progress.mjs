@@ -295,6 +295,45 @@ check("academy content links to /academies", sectionHref("devops", "docker", "ov
   check("dashboard card: untouched workbooks show 0 of their total", cards.filter((c) => c.slug !== wb.slug).every((c) => c.done === 0 && c.total > 0));
 }
 
+// ---- Phase 7: /prep hub (estimates, buckets, this browser's ticks + last visit)
+console.log("\n== /prep hub");
+{
+  const C = loadModule(join(ROOT, "lib/data/prep/catalog.ts"));
+  const L = loadModule(join(ROOT, "components/prep/prepLocal.ts"));
+  const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
+  const hh = prepWorkbooks.find((w) => w.slug === "home-health");
+  // 47 notes × 6 + 62 Q&A × 4 + 6 glossary × 6 + 10 charts × 20 = 766 min, + 40 × 1.5 = 826 min → 13.8 h → 14
+  check("hub: estimate = item minutes by type + mock questions, nearest half hour", C.estimateHours(hh, 40) === 14 && C.estimateHours(hh, 0) === 13);
+  check("hub: time buckets (under 10 / 10–20 / over 20 hours)", C.timeBucket(9.5) === "under-10" && C.timeBucket(10) === "10-20" && C.timeBucket(19.5) === "10-20" && C.timeBucket(20) === "over-20");
+  check("hub: every item type has a minutes estimate", ["qa", "glossary", "note", "chart", "task"].every((t) => C.MINUTES_PER_ITEM[t] > 0));
+  check("hub: last updated falls back to the newest checked date", /^\d{4}-\d{2}-\d{2}$/.test(C.lastUpdated(hh) ?? ""));
+
+  const store = new Map();
+  const ls = { get length() { return store.size; }, key: (i) => [...store.keys()][i] ?? null, getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  globalThis.window = { localStorage: ls };
+  ls.setItem("synfra_progress_prep_mis_s01", "1");
+  ls.setItem("synfra_progress_prep_mis_s02", "1");
+  ls.setItem("synfra_progress_prep_mis_s03", "0");
+  ls.setItem("synfra_progress_prep_mis-advanced_x1", "1"); // a different slug, not "mis"
+  ls.setItem("synfra_progress_prep_home-health_db01", "1");
+  ls.setItem("synfra_progress_devops_docker_overview", "1"); // not prep
+  ls.setItem("synfra_progress_pending", "[]");
+  check("hub: tick counts per workbook from the G0 keys (only '1', exact slug)", eq(L.tickCounts(), { mis: 2, "mis-advanced": 1, "home-health": 1 }));
+  check("hub: % capped at 100 and 0 for no items", L.pctOf(3, 4) === 75 && L.pctOf(9, 4) === 100 && L.pctOf(1, 0) === 0);
+  check("hub: no last visit yet", L.readLastVisit() === null);
+  L.writeLastVisit({ workbook: "mis", section: "sql-tasks", sectionTitle: "SQL tasks S01–S13" });
+  const lv = L.readLastVisit();
+  check("hub: last visit round-trips (workbook, section, title, time)", lv?.workbook === "mis" && lv.section === "sql-tasks" && lv.sectionTitle === "SQL tasks S01–S13" && !Number.isNaN(Date.parse(lv.at)));
+  check("hub: last-visit key is outside the sync prefix (never uploaded)", !L.PREP_LAST_KEY.startsWith("synfra_progress_"));
+  ls.setItem(L.PREP_LAST_KEY, JSON.stringify({ workbook: "../evil", section: "x" }));
+  check("hub: a tampered last visit is ignored", L.readLastVisit() === null);
+  ls.setItem(L.PREP_LAST_KEY, "{not json");
+  check("hub: a corrupt last visit is ignored", L.readLastVisit() === null);
+  globalThis.window = { get localStorage() { throw new Error("blocked"); } };
+  check("hub: blocked storage → no ticks, no visit, no throw", eq(L.tickCounts(), {}) && L.readLastVisit() === null);
+  delete globalThis.window;
+}
+
 if (failures > 0) {
   console.error(`\ntest:progress — ${failures} check(s) failed.`);
   process.exit(1);

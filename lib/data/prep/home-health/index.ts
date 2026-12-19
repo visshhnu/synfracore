@@ -24,8 +24,14 @@ export const homeHealth: PrepWorkbook = {
   title: "Home Health Coding Interview Prep",
   tagline: "OASIS, plan of care and ICD-10-CM coding for US home health coder interviews.",
   summary: "OASIS, plan of care (CMS-485) and ICD-10-CM coding for US home health coder interviews: 15 coding rules, SDOH, 10 OASIS item cards, 10 practice charts with answer keys, 44 interview questions, the HR round and a 40-question mock test.",
-  banner: "Fictional patients. Not yet reviewed by a certified coder. Rules, forms and codes change: check the current CMS and ICD-10-CM sources before you rely on a fact.",
+  banner: "Fictional patients. {review} Rules, forms and codes change: check the current CMS and ICD-10-CM sources before you rely on a fact.",
+  // Shown in place of {review} until an expert review covers the page (Phase 7).
+  reviewPending: "Not yet reviewed by a certified coder.",
+  reviews: [], // none yet: the owner keeps reviewer names and consent outside the repo
   color: "#F43F5E",
+  domains: ["Healthcare"],
+  roles: ["Home Health Coder", "Medical Coder"],
+  level: "Beginner", // the level to START at (hub filter)
   healthcare: true, // ICD-10-CM + SDOH checks (check:prep)
   links: [
     { label: "Home Health Coding lessons", href: "/academies/healthcare/home-health-coding" },

@@ -196,10 +196,36 @@ Rules:
 Applies to a workbook with `healthcare: true` (today: `home-health`).
 
 1. **Banner until an expert review is recorded:** "Fictional patients. Not
-   yet reviewed by a certified coder." (owner spec, Phase 2). Recording a
-   review is not built yet. A record of who reviewed, on what date and
-   which items is the open decision (§11), and it is the only thing that
-   may remove this banner.
+   yet reviewed by a certified coder." (owner spec, Phase 2).
+   - The banner holds a `{review}` placeholder; `reviewPending` is the
+     sentence shown there until a review covers the page.
+   - **The review record (Phase 7)** is `PrepWorkbook.reviews`:
+     `{ role, credential, date, sections?, items? }`, e.g.
+     `{ role: "home health coder", credential: "BCHH-C",
+     date: "2027-01-15", sections: ["coding-rules"] }`.
+     **No names.** The owner keeps the reviewer's name and consent
+     privately, outside the repo.
+   - **What changes:**
+     - A page whose items are **all** covered by records shows "Reviewed
+       by a BCHH-C certified home health coder on <date>." in place of
+       `{review}`.
+     - A page with only some items covered keeps the pending sentence.
+       Each covered item shows its own "Reviewed by …" line next to its
+       verification note.
+     - The workbook home and print index cover every item, so they change
+       only when the whole workbook is reviewed.
+   - **`check:prep` fails on:**
+     - any field other than those five, with a name-like field called out;
+     - a missing, malformed or future date;
+     - a role that isn't lower case (a name);
+     - a credential that isn't an acronym;
+     - an empty or unknown scope;
+     - a denylisted token;
+     - a healthcare banner without `{review}`, or `{review}` without
+       `reviewPending`.
+   - The logic is in `lib/data/prep/review.ts`; check:prep's self-test
+     covers each rule and the wording.
+   - No record has been added yet.
 2. **Codes are machine-checked, never typed:**
    - Every code-shaped token in the text must be a FY 2027 billable code, a
      real category, or a family with a trailing dash ("Z59.1-").
@@ -304,14 +330,48 @@ its budget + 10%.
 ## 10. Entry points and progress
 
 - **Routes:**
-  - `/prep` (index), `/prep/<wb>` (home), `/prep/<wb>/<section>`.
+  - `/prep` (the hub), `/prep/<wb>` (home), `/prep/<wb>/<section>`.
   - `/prep/<wb>/print` and `/prep/<wb>/print/<part>`.
   - All static. `/prep` is in `PUBLIC_STATIC_PREFIXES` (`proxy.ts`), so no
     route under it may call `auth()`, `headers()` or `cookies()`
     (`check:static-no-auth`).
+- **The `/prep` hub (Phase 7).** It stays static; the cards render at
+  build time. In the browser it adds three things:
+  - **Continue where you left off:** the last section opened in this
+    browser (`synfra_prep_last`, written by each section page; kept
+    outside the `synfra_progress_` prefix so it is never synced), or else
+    the workbook with the most ticks.
+  - **Filters**, kept in the URL query: domain, role, level and time to
+    finish.
+  - **% ticked** per card, counted from the existing tick keys. A
+    signed-in learner's account ticks are already in localStorage via
+    ProgressSync.
+
+  No fetch, no new query, no new table.
+- **Hub fields on every workbook:**
+  - `domains` (from `PREP_DOMAINS`: Tech, Data, Healthcare, Business),
+  - `roles` (job titles),
+  - `level` (the level to start at, from `PREP_LEVELS`).
+
+  `check:prep` fails without them.
+- **Estimated hours** (`lib/data/prep/catalog.ts`):
+  - Minutes per item by type: Q&A 4, glossary group 6, note 6, practice
+    chart 20, practice task 15.
+  - Plus 1.5 minutes per mock-test question.
+  - Rounded to the nearest half hour.
+  - Buckets: under 10, 10–20 and over 20 hours.
+  - Today: Home Health about 14 h, MIS about 21 h, Excel & VBA about
+    13 h.
+  - This is a first estimate. Change it only in `catalog.ts`, with a
+    reason; `test:progress` pins it.
+- **Last updated:** the newest git date of the workbook's data files
+  (`lib/content/source-dates.ts`, regenerated on every production build).
+  Local builds fall back to the newest checked date.
 - **Automatic once the workbook is registered in `lib/data/prep/index.ts`:**
-  - the `/prep` index,
-  - the `/interview` "Prep workbooks" cards (title, tagline, item count),
+  - the `/prep` hub card and filter options,
+  - the `/interview` strip: 3 workbooks in `PREP_INTERVIEW_FEATURED`
+    order (owner-curated, `lib/data/prep/entryPoints.ts`, topped up from
+    registry order) plus "See all N workbooks →",
   - the Navbar Interview menu,
   - the sitemap,
   - the dashboard "Prep workbooks" card and next-step rules (mock test
@@ -356,6 +416,9 @@ deploy to the owner.
    - Add it to `prepWorkbooks`.
    - Fill the slug, title, summary, tagline (under 100 characters),
      banner, color, links, and `healthcare` if it applies.
+   - Fill the hub fields: `domains`, `roles`, `level`.
+   - Healthcare: put `{review}` in the banner and set `reviewPending`.
+   - Decide whether the workbook belongs in `PREP_INTERVIEW_FEATURED`.
    - Add `EXPECTED` / `EXPECTED_MOCK` from the README in `check-prep.mjs`.
 5. **Convert the content** item by item, in the §2 order. Give each item a
    permanent id and an honest status. Mark changing facts `volatile` with
@@ -415,9 +478,9 @@ deploy to the owner.
 
 ## 12. Open items
 
-- **Recording an expert review** (healthcare gate, §5.1): who records it,
-  where, and how the banner and statuses change. Needs an owner decision
-  before any banner is removed.
+- **Expert review record:** built in Phase 7 (§5.1). No record has been
+  added yet. The owner adds one when a reviewer has agreed, keeping the
+  name and consent outside the repo.
 - **Not built yet:** the template folder (`docs/prep-workbook-template/`)
   and the candidate-domains list (both in the original Phase 6 spec).
 - **No CI re-run of the MIS Python tasks** (Phase 0 decision): pandas
