@@ -59,16 +59,16 @@ const TABLES = {
     { user_id: OTHER, academy_slug: "ai", created_at: iso(3) },
   ],
   lesson_progress: [
-    { user_id: U, academy_slug: "devops", technology_slug: "docker", section_slug: "overview", status: "completed", created_at: iso(1) },
-    { user_id: U, academy_slug: "devops", technology_slug: "docker", section_slug: "fundamentals", status: "in_progress", created_at: iso(2) },
-    { user_id: U, academy_slug: "cloud", technology_slug: "aws", section_slug: "overview", status: "completed", created_at: iso(3) },
-    { user_id: U, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m1", status: "completed", created_at: iso(4) },
-    { user_id: U, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m2", status: "in_progress", created_at: iso(5) },
-    { user_id: OTHER, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m3", status: "completed", created_at: iso(6) },
+    { user_id: U, academy_slug: "devops", technology_slug: "docker", section_slug: "overview", status: "completed", completed_at: iso(1), created_at: iso(1) },
+    { user_id: U, academy_slug: "devops", technology_slug: "docker", section_slug: "fundamentals", status: "in_progress", completed_at: null, created_at: iso(2) },
+    { user_id: U, academy_slug: "cloud", technology_slug: "aws", section_slug: "overview", status: "completed", completed_at: iso(3), created_at: iso(3) },
+    { user_id: U, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m1", status: "completed", completed_at: iso(4), created_at: iso(4) },
+    { user_id: U, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m2", status: "in_progress", completed_at: null, created_at: iso(5) },
+    { user_id: OTHER, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m3", status: "completed", completed_at: iso(6), created_at: iso(6) },
     // Phase 5: prep-workbook ticks ride on the same read (prepRows).
-    { user_id: U, academy_slug: "prep", technology_slug: "mis", section_slug: "s01", status: "completed", created_at: iso(7) },
-    { user_id: U, academy_slug: "prep", technology_slug: "mis", section_slug: "s02", status: "in_progress", created_at: iso(8) },
-    { user_id: OTHER, academy_slug: "prep", technology_slug: "mis", section_slug: "s03", status: "completed", created_at: iso(9) },
+    { user_id: U, academy_slug: "prep", technology_slug: "mis", section_slug: "s01", status: "completed", completed_at: iso(7), created_at: iso(7) },
+    { user_id: U, academy_slug: "prep", technology_slug: "mis", section_slug: "s02", status: "in_progress", completed_at: null, created_at: iso(8) },
+    { user_id: OTHER, academy_slug: "prep", technology_slug: "mis", section_slug: "s03", status: "completed", completed_at: iso(9), created_at: iso(9) },
   ],
   recent_activity: Array.from({ length: 30 }, (_, i) => ({
     id: `act-${i}`, user_id: i % 7 === 6 ? OTHER : U, activity_type: i % 2 ? "lesson_viewed" : "lesson_completed",
@@ -179,8 +179,10 @@ async function before(net) {
   const prepRows = [{ academy_slug: "prep", technology_slug: "mis", section_slug: "s01" }];
   // DASH2: derived from the same two reads (expected values of the fixture).
   const completedKeys = TABLES.lesson_progress.filter((r) => r.user_id === U && r.status === "completed").map((r) => `${r.academy_slug}|${r.technology_slug}|${r.section_slug}`);
+  // DASH2 fix 3: completed_at rides on the same lesson_progress read.
+  const completionTimes = TABLES.lesson_progress.filter((r) => r.user_id === U && r.status === "completed").map((r) => ({ academy_slug: r.academy_slug, completed_at: r.completed_at }));
   const activityTimes = activityLog.map((r) => r.created_at);
-  return { profile, data: { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows, prepRows, completedKeys, activityLog } };
+  return { profile, data: { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows, prepRows, completedKeys, completionTimes, activityLog } };
 }
 
 function after(net, { sessionUserId = U, relinked = false, clerkNull = false } = {}) {
@@ -209,6 +211,7 @@ console.log("\n== same data on screen");
   check("profile identical", eq(b.profile, a.profile));
   check("merged lesson_progress == getProgressSummary + getTrackModuleRows", eq(b.data.trackRows, [{ academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m1" }]));
   check("prepRows: this user's completed prep ticks only, from the same read", eq(a.data.prepRows, [{ academy_slug: "prep", technology_slug: "mis", section_slug: "s01" }]));
+  check("completionTimes (DASH2 fix 3): this user's completed rows only, with completed_at, from the same read", a.data.completionTimes.length === 4 && a.data.completionTimes.every((r) => typeof r.completed_at === "string"), JSON.stringify(a.data.completionTimes));
 }
 
 console.log("\n== edge cases keep the old result");

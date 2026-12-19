@@ -69,6 +69,13 @@ export const fixtureActive: DashboardData = {
     "data|excel|fundamentals", "databases|sql|overview",
     ...prepIds.map((id) => `prep|mis|${id}`),
   ],
+  // DASH2 fix 3: lessons 4 this week vs 2 last (roadmaps excluded);
+  // prep 5 vs 2. Some have no lesson_completed activity row (synced ticks).
+  completionTimes: [
+    ...[0, 1, 1, 3, 8, 10, 20, 40].map((d) => ({ academy_slug: d < 5 ? "data" : "databases", completed_at: at(d) })),
+    { academy_slug: "roadmaps", completed_at: at(2) },
+    ...[0, 0, 2, 2, 5, 8, 9, 30].map((d) => ({ academy_slug: "prep", completed_at: at(d) })),
+  ],
 };
 
 /** A brand-new learner: nothing read yet. */

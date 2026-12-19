@@ -141,18 +141,37 @@ console.log("\n== capped reads are labelled (DASH2 review)");
   // older rows are missing, so the 30-day chart and the 7-vs-7 trends are capped.
   const dense = Array.from({ length: 1000 }, (_, i) => day(i % 10));
   const capped = buildDashboardView({ ...base, activityTimes: dense, activityLog: dense.map((t) => ({ created_at: t, activity_type: "lesson_completed", academy_slug: "data" })) });
-  check("1,000 activity rows within 10 days → chart and trends capped, (last 1,000 activities)", capped.caps.chart && capped.caps.trends && capped.capText.activity === "(last 1,000 activities)", JSON.stringify(capped.caps));
+  check("1,000 activity rows within 10 days → chart and active-days trend capped, (last 1,000 activities)", capped.caps.chart && capped.caps.activeDays && capped.capText.activity === "(last 1,000 activities)", JSON.stringify(capped.caps));
   check("…and a 10-day streak that reaches the oldest row read is capped", capped.streak === 10 && capped.caps.streak, `${capped.streak} ${JSON.stringify(capped.caps)}`);
   // 1,000 rows reaching back 40 days: every window the dashboard shows is complete.
   const spread = Array.from({ length: 1000 }, (_, i) => day(i % 41));
   const full = buildDashboardView({ ...base, activityTimes: spread, activityLog: spread.map((t) => ({ created_at: t, activity_type: "lesson_completed", academy_slug: "data" })) });
-  check("1,000 rows with the oldest 40 days ago → chart and trends not capped", !full.caps.chart && !full.caps.trends, JSON.stringify(full.caps));
+  check("1,000 rows with the oldest 40 days ago → chart and active-days trend not capped", !full.caps.chart && !full.caps.activeDays, JSON.stringify(full.caps));
   check("…but a 41-day streak back to the oldest row is still capped", full.streak === 41 && full.caps.streak, `${full.streak} ${JSON.stringify(full.caps)}`);
   const f = buildDashboardView(base);
-  check("the fixture (under 1,000 rows) is not capped anywhere", !f.caps.chart && !f.caps.trends && !f.caps.streak && !f.caps.practice, JSON.stringify(f.caps));
+  check("the fixture (under 1,000 rows) is not capped anywhere", !f.caps.chart && !f.caps.activeDays && !f.caps.streak && !f.caps.practice, JSON.stringify(f.caps));
   // 999 rows: under the limit, so nothing is missing however dense.
   const d999 = dense.slice(0, 999);
   check("999 rows within 10 days → not capped", !buildDashboardView({ ...base, activityTimes: d999, activityLog: [] }).caps.chart);
+}
+
+console.log("\n== lessons and prep 7-day trends come from lesson_progress.completed_at (DASH2 fix 3)");
+{
+  const base = { ...F.fixtureActive, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } };
+  const v = buildDashboardView(base);
+  check("fixture: lessons 4 this week vs 2 last (roadmaps and prep excluded)", eq(v.trends.lessons, { last7: 4, prev7: 2, delta: 2 }), JSON.stringify(v.trends.lessons));
+  check("fixture: prep 5 this week vs 2 last", eq(v.trends.prep, { last7: 5, prev7: 2, delta: 3 }), JSON.stringify(v.trends.prep));
+  // Synced ticks: completions with no lesson_completed activity row at all.
+  const synced = buildDashboardView({ ...base, activityLog: [], activityTimes: [] });
+  check("synced ticks count: same lessons/prep trends with an empty activity log", eq(synced.trends.lessons, v.trends.lessons) && eq(synced.trends.prep, v.trends.prep));
+  // Activity rows with no matching completion (e.g. a re-tick) no longer move the trend.
+  const extra = Array.from({ length: 6 }, (_, i) => ({ created_at: day(i), activity_type: "lesson_completed", academy_slug: i % 2 ? "data" : "prep" }));
+  const noisy = buildDashboardView({ ...base, activityLog: [...F.fixtureActive.activityLog, ...extra], activityTimes: [...F.fixtureActive.activityTimes, ...extra.map((r) => r.created_at)] });
+  check("lesson_completed activity rows do not change the lessons/prep trends", eq(noisy.trends.lessons, v.trends.lessons) && eq(noisy.trends.prep, v.trends.prep));
+  check("…while the 30-day activity chart still counts them", noisy.activity.reduce((n, x) => n + x.count, 0) === v.activity.reduce((n, x) => n + x.count, 0) + 6);
+  const none = buildDashboardView({ ...base, completionTimes: [] });
+  check("no completions → 'none this week' for lessons and prep", none.trends.lessons.last7 === 0 && none.trends.prep.last7 === 0 && I.trendText(none.trends.lessons) === "none this week");
+  check("a capped activity log does not touch lessons/prep trends", eq(buildDashboardView({ ...base, activityTimes: Array.from({ length: 1000 }, (_, i) => day(i % 10)), activityLog: [] }).trends.lessons, v.trends.lessons));
 }
 
 console.log("\n== the tiles show the cap label (rendered HTML)");
@@ -182,7 +201,8 @@ console.log("\n== the tiles show the cap label (rendered HTML)");
   check("…and plain 'Practice questions' at 99", /Practice questions/.test(tile(h99, "stat-practice")) && !/last 100/.test(h99));
   const dense = Array.from({ length: 1000 }, (_, i) => day(i % 10));
   const hAct = html({ ...F.fixtureActive, activityTimes: dense, activityLog: dense.map((t) => ({ created_at: t, activity_type: "lesson_completed", academy_slug: "data" })) });
-  check("capped activity: streak tile, trend notes and chart caption say (last 1,000 activities)", (hAct.match(/\(last 1,000 activities\)/g) ?? []).length >= 5 && /Current streak \(last 1,000 activities\)/.test(hAct) && /last 30 days, UTC \(last 1,000 activities\)/.test(hAct));
+  check("capped activity: streak label, active-days note and chart caption say (last 1,000 activities) — 3 places", (hAct.match(/\(last 1,000 activities\)/g) ?? []).length === 3 && /Current streak \(last 1,000 activities\)/.test(hAct) && /last 30 days, UTC \(last 1,000 activities\)/.test(hAct), String((hAct.match(/\(last 1,000 activities\)/g) ?? []).length));
+  check("…but not the lessons or prep tiles (their trends come from lesson_progress)", !/last 1,000/.test(tile(hAct, "stat-lessons")) && !/last 1,000/.test(tile(hAct, "stat-prep")));
   const hFix = html(F.fixtureActive);
   check("the uncapped fixture shows no cap label anywhere", !/\(last 1,000|\(last 100/.test(hFix));
 }

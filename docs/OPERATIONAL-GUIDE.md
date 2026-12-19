@@ -879,8 +879,12 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     the practice tile, the weakest-area reason and the AI prompt say
     "(last 100)"; when the 1,000-row activity read hits its limit and
     its oldest row falls inside a window, that window's figures (30-day
-    chart, 7-day trends, streak) say "(last 1,000 activities)". Checked
-    on the view and on the rendered DashboardScreen HTML.
+    chart, active-days trend, streak) say "(last 1,000 activities)".
+    Checked on the view and on the rendered DashboardScreen HTML. The
+    lessons and prep 7-day trends (DASH2 fix 3) count
+    `lesson_progress.completed_at` from the same uncapped read, so synced
+    ticks count and they are never capped; the 30-day chart stays on
+    `recent_activity`.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
