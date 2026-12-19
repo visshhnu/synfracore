@@ -142,7 +142,7 @@ export default function PrepHub({ meta, domainOptions, levelOptions, timeOptions
               <Link href={`/prep/${m.slug}`} className="ph-name">{m.title}</Link>
               <p className="ph-line">{m.tagline}</p>
               <div className="ph-meta">
-                {m.items} items · about {m.hours} hours{m.updated && <> · updated {m.updated}</>}
+                {m.items} items · about {m.hours} h{m.updated && <> · updated {m.updated}</>}
                 <br />For: {m.roles.join(", ")}
               </div>
               <div className="ph-links">

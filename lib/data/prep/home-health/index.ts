@@ -31,7 +31,7 @@ export const homeHealth: PrepWorkbook = {
   color: "#F43F5E",
   domains: ["Healthcare"],
   roles: ["Home Health Coder", "Medical Coder"],
-  level: "Beginner", // the level to START at (hub filter)
+  level: "Intermediate", // the level to START at (hub filter)
   healthcare: true, // ICD-10-CM + SDOH checks (check:prep)
   links: [
     { label: "Home Health Coding lessons", href: "/academies/healthcare/home-health-coding" },
