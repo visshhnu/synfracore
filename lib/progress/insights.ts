@@ -49,6 +49,33 @@ export function trendText(t: Trend, unit = ""): string {
   return `${t.delta > 0 ? "+" : "−"}${Math.abs(t.delta)}${unit} vs last week`;
 }
 
+// ── Capped reads (DASH2 review) ─────────────────────────────────────────
+
+/** "(last 100)", "(last 1,000 activities)": the label a figure gets when it
+ * comes from a read that hit its row limit. */
+export function capLabel(limit: number, noun = ""): string {
+  return `(last ${limit.toLocaleString("en-US")}${noun ? ` ${noun}` : ""})`;
+}
+
+/** The oldest timestamp a read returned, or null when the read did not hit
+ * its limit (then every row is there and nothing is capped). */
+export function capOldest(times: string[], limit: number): string | null {
+  if (times.length < limit) return null;
+  return times.reduce((min, t) => (t < min ? t : min), times[0]);
+}
+
+/** True when a window starting at `windowStartIso` reaches back past the
+ * oldest row of a capped read: rows inside it may be missing. */
+export function windowCapped(oldestIso: string | null, windowStartIso: string): boolean {
+  return oldestIso !== null && Date.parse(oldestIso) > Date.parse(windowStartIso);
+}
+
+/** Start (00:00 UTC) of the day `days - 1` days before today: the first day
+ * of a `days`-day window ending today. */
+export function windowStart(nowIso: string, days: number): string {
+  return new Date(Date.parse(`${utcDay(nowIso)}T00:00:00Z`) - (days - 1) * DAY_MS).toISOString();
+}
+
 // ── Activity chart ──────────────────────────────────────────────────────
 
 export type ActivityDay = { date: string; count: number; streak: boolean };
@@ -140,6 +167,8 @@ export type NextStepInput = {
   trackSlugs: string[];
   /** Per workbook: done/total, and done per section. */
   prep: { slug: string; done: number; sections: { slug: string; title: string; done: number; total: number }[] }[];
+  /** The results read hit its limit: say the averages are over the last N. */
+  resultsCap?: number | null;
 };
 
 /**
@@ -161,7 +190,8 @@ export function nextBestStep(input: NextStepInput): NextStep {
   }
   const weakest = practiceAreas(input.results)[0];
   if (weakest?.href) {
-    return { rule: "weakest", title: `Practise again: ${weakest.title}`, href: weakest.href, reason: `Your lowest score is ${weakest.title}, ${weakest.avgPct}% over ${weakest.answered} answers.` };
+    const cap = input.resultsCap ? ` ${capLabel(input.resultsCap, "results")}` : "";
+    return { rule: "weakest", title: `Practise again: ${weakest.title}`, href: weakest.href, reason: `Your lowest score is ${weakest.title}, ${weakest.avgPct}% over ${weakest.answered} answers${cap}.` };
   }
   const taken = new Set(input.results.filter((r) => r.kind === "practice-set").map((r) => r.item_id));
   for (const slug of input.trackSlugs) {
@@ -222,6 +252,8 @@ export type ProgressSummaryInput = {
   academies: string[];
   streak: number;
   practice: { answered: number; avgPct: number };
+  /** Set when the practice figures come from a capped read. */
+  resultsCap?: number | null;
   weakest: PracticeArea | undefined;
   prep: { title: string; done: number; total: number }[];
   tracks: { title: string; pct: number }[];
@@ -231,7 +263,7 @@ export type ProgressSummaryInput = {
  * name, email, id or date. Built only when the learner clicks the button. */
 export function aiProgressPrompt(s: ProgressSummaryInput): string {
   const parts = [`I've completed ${s.lessonsCompleted} lesson${s.lessonsCompleted === 1 ? "" : "s"}${s.academies.length ? ` (${s.academies.slice(0, 5).join(", ")})` : ""}`, `my streak is ${s.streak} day${s.streak === 1 ? "" : "s"}`];
-  if (s.practice.answered > 0) parts.push(`I've answered ${s.practice.answered} practice questions with a ${s.practice.avgPct}% average`);
+  if (s.practice.answered > 0) parts.push(`I've answered ${s.practice.answered} practice questions${s.resultsCap ? ` in my last ${s.resultsCap} results` : ""} with a ${s.practice.avgPct}% average`);
   if (s.weakest) parts.push(`my weakest practice area is ${s.weakest.title} (${s.weakest.avgPct}%)`);
   const prep = s.prep.filter((p) => p.done > 0).map((p) => `${p.title}: ${p.done}/${p.total} items`);
   if (prep.length) parts.push(`prep workbooks: ${prep.join("; ")}`);

@@ -2,7 +2,7 @@
 // test:dashboard-insights (DASH2, 2026-12-19): the dashboard v2 maths in
 // lib/progress/insights.ts and lib/progress/dashboardView.ts, against
 // fixtures. Pure: no network, no database, no build.
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { buildSync } from "esbuild";
@@ -115,6 +115,76 @@ console.log("\n== dashboard view on fixtures");
   check("every card's data is present (domains, prep, tracks, continue)", v.domains.length === 3 && v.prepList.length === 3 && v.tracks.length === 1 && v.continueList.length === 3);
   const n = buildDashboardView({ ...F.fixtureNew, nowIso: F.FIXTURE_NOW, sectionTotals: {} });
   check("new learner: friendly empty state, start step, zero stats", n.isNew && n.nextStep.rule === "start" && n.lessonsCompleted === 0 && n.streak === 0 && n.scores.length === 0 && n.prepList.every((w) => w.done === 0));
+}
+
+console.log("\n== capped reads are labelled (DASH2 review)");
+{
+  const L = loadModule(join(ROOT, "lib/progress/readLimits.ts"));
+  const base = { ...F.fixtureActive, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } };
+  const results = (n) => Array.from({ length: n }, (_, i) => ({ ...F.fixtureActive.practiceResults[i % F.fixtureActive.practiceResults.length], id: `r${i}`, created_at: day(i % 60) }));
+  check("limits are 100 practice results and 1,000 activity rows", L.PRACTICE_RESULTS_LIMIT === 100 && L.ACTIVITY_LOG_LIMIT === 1000);
+  check("capLabel wording", I.capLabel(100) === "(last 100)" && I.capLabel(1000, "activities") === "(last 1,000 activities)" && I.capLabel(100, "results") === "(last 100 results)");
+
+  const at100 = buildDashboardView({ ...base, practiceResults: results(100) });
+  const at99 = buildDashboardView({ ...base, practiceResults: results(99) });
+  check("100 practice results (= the read limit) → practice capped, labelled (last 100)", at100.caps.practice && at100.capText.practice === "(last 100)");
+  check("99 practice results → not capped", !at99.caps.practice);
+  check("the fixture (10 results) is not capped", !buildDashboardView(base).caps.practice);
+  check("AI prompt says the practice figure covers the last 100 results", /in my last 100 results/.test(at100.aiPrompt) && !/in my last/.test(at99.aiPrompt), at100.aiPrompt);
+  const nsBase = { recent: [], completedKeys: new Set(), trackSlugs: [], prep: [], results: [{ kind: "practice-set", item_id: "docker-dca-practice", score: 6, total: 12 }] };
+  const weak = I.nextBestStep({ ...nsBase, resultsCap: 100 });
+  check("weakest-area reason says (last 100 results) when capped", weak.rule === "weakest" && /\(last 100 results\)\.$/.test(weak.reason), JSON.stringify(weak));
+  const weakUncapped = I.nextBestStep(nsBase);
+  check("…and not when uncapped", !/last 100/.test(weakUncapped.reason), weakUncapped.reason);
+
+  // 1,000 activity rows all inside the last 10 days: the read hit its limit and
+  // older rows are missing, so the 30-day chart and the 7-vs-7 trends are capped.
+  const dense = Array.from({ length: 1000 }, (_, i) => day(i % 10));
+  const capped = buildDashboardView({ ...base, activityTimes: dense, activityLog: dense.map((t) => ({ created_at: t, activity_type: "lesson_completed", academy_slug: "data" })) });
+  check("1,000 activity rows within 10 days → chart and trends capped, (last 1,000 activities)", capped.caps.chart && capped.caps.trends && capped.capText.activity === "(last 1,000 activities)", JSON.stringify(capped.caps));
+  check("…and a 10-day streak that reaches the oldest row read is capped", capped.streak === 10 && capped.caps.streak, `${capped.streak} ${JSON.stringify(capped.caps)}`);
+  // 1,000 rows reaching back 40 days: every window the dashboard shows is complete.
+  const spread = Array.from({ length: 1000 }, (_, i) => day(i % 41));
+  const full = buildDashboardView({ ...base, activityTimes: spread, activityLog: spread.map((t) => ({ created_at: t, activity_type: "lesson_completed", academy_slug: "data" })) });
+  check("1,000 rows with the oldest 40 days ago → chart and trends not capped", !full.caps.chart && !full.caps.trends, JSON.stringify(full.caps));
+  check("…but a 41-day streak back to the oldest row is still capped", full.streak === 41 && full.caps.streak, `${full.streak} ${JSON.stringify(full.caps)}`);
+  const f = buildDashboardView(base);
+  check("the fixture (under 1,000 rows) is not capped anywhere", !f.caps.chart && !f.caps.trends && !f.caps.streak && !f.caps.practice, JSON.stringify(f.caps));
+  // 999 rows: under the limit, so nothing is missing however dense.
+  const d999 = dense.slice(0, 999);
+  check("999 rows within 10 days → not capped", !buildDashboardView({ ...base, activityTimes: d999, activityLog: [] }).caps.chart);
+}
+
+console.log("\n== the tiles show the cap label (rendered HTML)");
+{
+  // Render the real DashboardScreen to HTML: react, react-dom and next stay
+  // external (loaded from node_modules), everything else is bundled.
+  // Written inside node_modules/.cache so the externals resolve from the repo.
+  mkdirSync(join(ROOT, "node_modules/.cache"), { recursive: true });
+  const dir = mkdtempSync(join(ROOT, "node_modules/.cache/synfracore-test-insights-"));
+  const out = join(dir, "render.cjs");
+  let render;
+  try {
+    const r = buildSync({
+      stdin: { contents: 'export { renderToStaticMarkup } from "react-dom/server"; export { createElement } from "react"; export { default as DashboardScreen } from "@/components/dashboard/DashboardScreen";', resolveDir: ROOT, loader: "ts" },
+      bundle: true, platform: "node", format: "cjs", write: false, jsx: "automatic", alias: { "@": ROOT },
+      external: ["react", "react-dom", "react/*", "react-dom/*", "next", "next/*"], logLevel: "silent",
+    });
+    writeFileSync(out, r.outputFiles[0].contents);
+    render = require(out);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+  const html = (data) => render.renderToStaticMarkup(render.createElement(render.DashboardScreen, { clerkUser: F.fixtureClerkUser, profile: F.fixtureProfile, syncError: false, data, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } }));
+  const results = (n) => Array.from({ length: n }, (_, i) => ({ ...F.fixtureActive.practiceResults[i % F.fixtureActive.practiceResults.length], id: `r${i}`, created_at: day(i % 60) }));
+  const tile = (h, id) => (h.match(new RegExp(`data-testid="${id}"[\\s\\S]*?</div></div>`)) ?? [""])[0];
+  const h100 = html({ ...F.fixtureActive, practiceResults: results(100) });
+  const h99 = html({ ...F.fixtureActive, practiceResults: results(99) });
+  check("practice tile reads 'Practice questions (last 100)' at 100 results", /Practice questions \(last 100\)/.test(tile(h100, "stat-practice")), tile(h100, "stat-practice").slice(0, 300));
+  check("…and plain 'Practice questions' at 99", /Practice questions/.test(tile(h99, "stat-practice")) && !/last 100/.test(h99));
+  const dense = Array.from({ length: 1000 }, (_, i) => day(i % 10));
+  const hAct = html({ ...F.fixtureActive, activityTimes: dense, activityLog: dense.map((t) => ({ created_at: t, activity_type: "lesson_completed", academy_slug: "data" })) });
+  check("capped activity: streak tile, trend notes and chart caption say (last 1,000 activities)", (hAct.match(/\(last 1,000 activities\)/g) ?? []).length >= 5 && /Current streak \(last 1,000 activities\)/.test(hAct) && /last 30 days, UTC \(last 1,000 activities\)/.test(hAct));
+  const hFix = html(F.fixtureActive);
+  check("the uncapped fixture shows no cap label anywhere", !/\(last 1,000|\(last 100/.test(hFix));
 }
 
 if (failures) { console.error(`\ntest:dashboard-insights — ${failures} check(s) failed.`); process.exit(1); }

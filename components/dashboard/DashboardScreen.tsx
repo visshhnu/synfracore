@@ -138,10 +138,10 @@ export default function DashboardScreen({ clerkUser, profile, syncError, data, n
 
       {/* DASH2 Part B1: top stats, each with its 7-day trend. */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: "12px", marginBottom: "16px" }}>
-        <StatTile testId="stat-lessons" label="Lessons completed" value={view.lessonsCompleted} note={trendText(view.trends.lessons)} color="var(--accent)" />
-        <StatTile testId="streak" label="Current streak" value={<span title={STREAK_RULE}>🔥 {view.streak} day{view.streak === 1 ? "" : "s"}</span>} note={`${view.trends.activeDays.last7} of 7 days active · ${trendText(view.trends.activeDays, " days")}`} color="var(--amber-text)" />
-        <StatTile testId="stat-practice" label="Practice questions" value={view.practice.answered} note={view.practice.answered > 0 ? `avg ${view.practice.avgPct}% · ${trendText(view.trends.practice)}` : "none answered yet"} color="#8B5CF6" />
-        <StatTile testId="stat-prep" label="Prep items ticked" value={view.prepTicked} note={trendText(view.trends.prep)} color="#10B981" />
+        <StatTile testId="stat-lessons" label="Lessons completed" value={view.lessonsCompleted} note={`${trendText(view.trends.lessons)}${view.caps.trends ? ` ${view.capText.activity}` : ""}`} color="var(--accent)" />
+        <StatTile testId="streak" label={view.caps.streak ? `Current streak ${view.capText.activity}` : "Current streak"} value={<span title={STREAK_RULE}>🔥 {view.streak} day{view.streak === 1 ? "" : "s"}</span>} note={`${view.trends.activeDays.last7} of 7 days active · ${trendText(view.trends.activeDays, " days")}${view.caps.trends ? ` ${view.capText.activity}` : ""}`} color="var(--amber-text)" />
+        <StatTile testId="stat-practice" label={view.caps.practice ? `Practice questions ${view.capText.practice}` : "Practice questions"} value={view.practice.answered} note={view.practice.answered > 0 ? `avg ${view.practice.avgPct}% · ${trendText(view.trends.practice)}` : "none answered yet"} color="#8B5CF6" />
+        <StatTile testId="stat-prep" label="Prep items ticked" value={view.prepTicked} note={`${trendText(view.trends.prep)}${view.caps.trends ? ` ${view.capText.activity}` : ""}`} color="#10B981" />
       </div>
 
       {/* DASH2 Part B7: a friendly start for a learner with no data yet. */}
@@ -165,7 +165,7 @@ export default function DashboardScreen({ clerkUser, profile, syncError, data, n
         </Card>
 
         {/* DASH2 Part B2: last 30 days, streak days highlighted. */}
-        <Card title="Study activity" action={<span style={{ fontSize: "11px", color: "var(--text-4)" }}>last 30 days, UTC</span>}>
+        <Card title="Study activity" action={<span style={{ fontSize: "11px", color: "var(--text-4)" }}>last 30 days, UTC{view.caps.chart ? ` ${view.capText.activity}` : ""}</span>}>
           <ActivityBars days={view.activity} />
         </Card>
       </div>

@@ -7,6 +7,7 @@ import type { ResultLike } from "./present";
 import { summarizeProgressRows, getDomainPreferences, getRecentActivity, getBookmarks, getQuizSummary } from "@/lib/supabase/queries";
 import type { AcademyProgressSummary, ActivityRow, BookmarkRow, QuizSummary, Profile } from "@/lib/supabase/queries";
 import { PREP_ACADEMY } from "./prepAcademy";
+import { ACTIVITY_LOG_LIMIT, PRACTICE_RESULTS_LIMIT } from "./readLimits";
 import type { ActivityLogRow } from "./insights";
 
 export type PracticeResultRow = ResultLike & { id: string; created_at: string };
@@ -47,7 +48,7 @@ export async function getTrackModuleRows(supabase: SupabaseClient, userId: strin
 
 /** DASH2: the activity log the dashboard reads (the same one query as
  * getActivityTimes, plus two columns): streak, 30-day chart, 7-day trends. */
-export async function getActivityLog(supabase: SupabaseClient, userId: string, limit = 1000): Promise<ActivityLogRow[]> {
+export async function getActivityLog(supabase: SupabaseClient, userId: string, limit = ACTIVITY_LOG_LIMIT): Promise<ActivityLogRow[]> {
   try {
     const { data, error } = await supabase
       .from("recent_activity")
@@ -64,8 +65,9 @@ export async function getActivityLog(supabase: SupabaseClient, userId: string, l
 }
 
 /** DASH2: practice_results rows read for the stats, score chart and next
- * step (the list still shows the newest 5). Same query, larger limit. */
-export const PRACTICE_RESULTS_LIMIT = 100;
+ * step (the list still shows the newest 5). Same query, larger limit.
+ * The limits live in ./readLimits so the view can label capped figures. */
+export { PRACTICE_RESULTS_LIMIT, ACTIVITY_LOG_LIMIT };
 
 /** created_at of the newest activity rows — enough to count any streak
  * the dashboard can show (one row per day minimum). */

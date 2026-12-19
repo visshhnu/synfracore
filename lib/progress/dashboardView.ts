@@ -8,8 +8,9 @@ import { continueItems } from "./present";
 import { percentComplete, streakDays } from "./stats";
 import { trackProgressFromRows } from "./trackProgress";
 import { prepProgressFromRows } from "./prepProgress";
+import { ACTIVITY_LOG_LIMIT, PRACTICE_RESULTS_LIMIT } from "./readLimits";
 import {
-  activityDays, activeDaysTrend, aiProgressPrompt, nextBestStep, NON_LESSON_ACADEMIES, practiceAreas,
+  activityDays, activeDaysTrend, aiProgressPrompt, capLabel, capOldest, windowCapped, windowStart, nextBestStep, NON_LESSON_ACADEMIES, practiceAreas,
   practiceStats, prepSections, QUESTION_KINDS, recentTargets, scoreSeries, trend7,
 } from "./insights";
 
@@ -32,6 +33,21 @@ export function buildDashboardView(d: DashboardViewInput) {
   const lessonsCompleted = domains.reduce((n, x) => n + x.completed, 0);
 
   const streak = streakDays(d.activityTimes, d.nowIso);
+  // Capped reads (DASH2 review): a figure is labelled only when its window
+  // reaches back past the oldest row a capped read returned.
+  const resultsCap = d.practiceResults.length >= PRACTICE_RESULTS_LIMIT ? PRACTICE_RESULTS_LIMIT : null;
+  const activityOldest = capOldest(d.activityTimes, ACTIVITY_LOG_LIMIT);
+  const caps = {
+    /** Practice tile, practice trend, weakest-area reason, AI prompt. */
+    practice: resultsCap !== null,
+    /** The 30-day chart. */
+    chart: windowCapped(activityOldest, windowStart(d.nowIso, 30)),
+    /** 7-day trends from the activity log (lessons, active days, prep). */
+    trends: windowCapped(activityOldest, windowStart(d.nowIso, 14)),
+    /** The streak, if it runs back to the oldest row read. */
+    streak: activityOldest !== null && streak > 0 && Date.parse(windowStart(d.nowIso, streak + 1)) <= Date.parse(activityOldest),
+  };
+  const capText = { practice: capLabel(PRACTICE_RESULTS_LIMIT), activity: capLabel(ACTIVITY_LOG_LIMIT, "activities") };
   const practice = practiceStats(d.practiceResults);
   const prepList = prepProgressFromRows(d.prepRows);
   const tracks = trackProgressFromRows(d.trackRows);
@@ -48,12 +64,14 @@ export function buildDashboardView(d: DashboardViewInput) {
     results: d.practiceResults,
     trackSlugs: tracks.map((t) => t.slug),
     prep: prepSections(d.prepRows, prepWorkbooks.map((w) => w.slug)),
+    resultsCap,
   });
   const aiPrompt = aiProgressPrompt({
     lessonsCompleted,
     academies: domains.map((x) => x.title),
     streak,
     practice,
+    resultsCap,
     weakest: practiceAreas(d.practiceResults)[0],
     prep: prepList,
     tracks,
@@ -61,6 +79,7 @@ export function buildDashboardView(d: DashboardViewInput) {
   const isNew = d.activityTimes.length === 0 && d.practiceResults.length === 0 && d.progressSummary.length === 0;
 
   return {
+    caps, capText,
     lessonsCompleted, streak, practice, prepTicked: prepList.reduce((n, w) => n + w.done, 0), trends,
     activity: activityDays(d.activityTimes, d.nowIso, 30),
     scores: scoreSeries(d.practiceResults),

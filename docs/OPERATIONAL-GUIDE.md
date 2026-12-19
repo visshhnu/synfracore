@@ -874,7 +874,13 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (UTC days), the 30-day chart and its streak days, practice stats and
     areas (≥ 5 answers), the score series and pass marks, every
     next-best-step rule in order, and that the Ask-AI prompt carries no
-    name, email, id or date.
+    name, email, id or date. Capped reads (DASH2 review): when the
+    practice read hits its 100-row limit (`lib/progress/readLimits.ts`)
+    the practice tile, the weakest-area reason and the AI prompt say
+    "(last 100)"; when the 1,000-row activity read hits its limit and
+    its oldest row falls inside a window, that window's figures (30-day
+    chart, 7-day trends, streak) say "(last 1,000 activities)". Checked
+    on the view and on the rendered DashboardScreen HTML.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
