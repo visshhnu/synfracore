@@ -985,8 +985,8 @@ covered by the architecture overview above.
     desktop hover/focus and an indented "Prep workbooks" link in the phone
     drawer; both render only once opened (PERF2 pattern), so no page's
     server HTML carries them. Callout cards on the pages listed in
-    `lib/data/prep/entryPoints.ts` (`PREP_ENTRY_LINKS`: the healthcare-coder
-    and data-analyst roadmaps, the home-health-coding, mis-overview,
+    `lib/data/prep/entryPoints.ts` (`PREP_ENTRY_LINKS`: the healthcare-coder,
+    data-analyst and mis-executive roadmaps, the home-health-coding, mis-overview,
     mis-executive and excel technology pages), and a line on every
     `/emr-practice/<case>` page to its practice chart (read from the
     charts' `emrCase`, c01–c10). check:prep (check 10) fails if an entry

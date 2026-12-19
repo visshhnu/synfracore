@@ -8,6 +8,7 @@ export const PREP_ENTRY_LINKS: Record<string, string> = {
   "/roadmaps/healthcare-coder": "home-health",
   "/academies/healthcare/home-health-coding": "home-health",
   "/roadmaps/data-analyst": "mis",
+  "/roadmaps/mis-executive": "mis",
   "/academies/data/mis-overview": "mis",
   "/academies/data/mis-executive": "mis",
   "/academies/data/excel": "excel-vba",

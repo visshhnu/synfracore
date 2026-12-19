@@ -75,6 +75,7 @@ export const PAGES = {
   "/interview": "interview",
   "/roadmaps/healthcare-coder": "roadmaps/healthcare-coder",
   "/roadmaps/data-analyst": "roadmaps/data-analyst",
+  "/roadmaps/mis-executive": "roadmaps/mis-executive",
   "/academies/healthcare/home-health-coding": "academies/healthcare/home-health-coding",
   "/academies/data/mis-executive": "academies/data/mis-executive",
   "/academies/data/excel": "academies/data/excel",
