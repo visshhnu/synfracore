@@ -14,7 +14,8 @@
 //      drift apart. Lab 2's totals are not in answers.json: they are
 //      recomputed here directly. Lab 16's UDF outputs come from a line-by-
 //      line JS transcription of the lab's VBA (FinYear, FYQuarter,
-//      RupeesInWords).
+//      RupeesInWords). Lab 3's 120 clean rows / 3 duplicates come from a JS
+//      transcription of CleanRawDump on the Raw_Dump sheet.
 //   3. every procedure in a lab's VBA (except the UserForm Lab 12 and the event Lab 14,
 //      which go in a form/sheet module) appears verbatim in the downloadable
 //      All_VBA_Macros.bas, so the page and the import file are the same code.
@@ -101,6 +102,7 @@ export function computeAnswers(wb, monthly) {
     totalSettled: sum(rows, C.settled),
     settledA03: sum(rows.filter((r) => r[C.insurer] === "SynfraCore Assurance 03 Ltd"), C.settled),
     fyAll: [...new Set(isos.map(fy))],
+    dump: cleanRawDump(wb.Raw_Dump),
   };
 }
 
@@ -121,6 +123,11 @@ export function compareAnswers(got, ans) {
     else if (claims !== sorted[i]) p.push(`answers.json proc #${i + 1} ${name} (${claims}) is not the #${i + 1} processor by claims (${sorted[i]}; max ${maxClaims})`);
   });
   if (got.fyAll.length !== 1 || got.fyAll[0] !== "FY2026-27") p.push(`claims are not all FY2026-27: ${got.fyAll.join(", ")}`);
+  // Lab 3 says: 120 clean rows, 3 duplicates, all dates in October 2026, only Settled/Rejected.
+  const d = got.dump;
+  if (d.clean !== 120 || d.removed !== 3) p.push(`Lab 3 recount: ${d.clean} clean rows / ${d.removed} duplicates, the lab says 120 / 3`);
+  if (d.unparsed || d.months.join() !== "2026-10") p.push(`Lab 3 recount: dates ${d.months.join(", ")} (${d.unparsed} unparsed), the lab says all in October 2026`);
+  if (d.statuses.join() !== "Rejected,Settled") p.push(`Lab 3 recount: statuses ${d.statuses.join(", ")}, the lab says Settled or Rejected only`);
   return p;
 }
 function sortKeys(o, depth = 1) {
@@ -157,6 +164,53 @@ export function rupeesInWords(amount) {
 export const finYear = (y, m) => { const s = m >= 4 ? y : y - 1; return `FY${s}-${String(s + 1).slice(-2)}`; };
 export const fyQuarter = (m) => `Q${Math.floor(((m + 8) % 12) / 3) + 1}`;
 
+// ---- Lab 3: JS transcription of CleanRawDump / CleanAmount / ParseDumpDate
+// on the downloadable workbook's Raw_Dump sheet (not in answers.json; the
+// same cleaning in pandas gives 120 / 3 in the MIS workbook's P02 run).
+const vbTrim = (s) => s.replace(/^ +| +$/g, ""); // VBA Trim: spaces only
+const cstr = (v) => (v === null || v === undefined ? "" : String(v));
+const properCase = (s) => s.toLowerCase().replace(/(^|[^\p{L}\p{N}'])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec";
+const isoOf = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+/** A real Excel date (a number here) or text → "YYYY-MM-DD", or null (#VALUE!). */
+export function parseDumpDate(v) {
+  if (typeof v === "number") return serialToIso(v);
+  const p = vbTrim(cstr(v)).replace(/\//g, "-").split("-");
+  if (p.length !== 3) return null;
+  if (p[0].length === 4) return isoOf(+p[0], +p[1], +p[2]); // yyyy-mm-dd
+  if (/^\d+$/.test(p[1])) return isoOf(+p[2], +p[1], +p[0]); // dd-mm-yyyy
+  const m = (MONTHS.toLowerCase().indexOf(p[1].slice(0, 3).toLowerCase()) + 3) / 3; // dd-Mon-yyyy
+  return Number.isInteger(m) && m >= 1 ? isoOf(+p[2], m, +p[0]) : null;
+}
+/** VBA Val: the leading number, "." as the decimal point; 0 when none. */
+const val = (s) => { const m = /^[+-]?(\d+\.?\d*|\.\d+)/.exec(s.replace(/\s+/g, "")); return m ? Number(m[0]) : 0; };
+export function cleanAmount(v) {
+  const s = vbTrim(cstr(v)).replaceAll("\u20b9", "").replaceAll(",", "");
+  return s === "" || s === "-" ? 0 : val(s);
+}
+/** { clean, removed, statuses, months } as CleanRawDump would leave Raw_Dump. */
+export function cleanRawDump(sheet) {
+  let rows = sheet.map((r) => [...r]);
+  if (/Daily Claims Dump/.test(cstr(rows[0]?.[0]))) rows = rows.slice(3); // 1) title rows
+  const body = rows.slice(1) // 2) blank / Grand Total rows out, the rest cleaned
+    .filter((r) => !(vbTrim(cstr(r[0])) === "" || r[0] === "Grand Total"))
+    .map((r) => {
+      const c = Array.from({ length: 9 }, (_, j) => r[j] ?? null);
+      c[2] = vbTrim(cstr(c[2]));
+      c[3] = properCase(vbTrim(cstr(c[3])));
+      c[5] = properCase(vbTrim(cstr(c[5])));
+      c[4] = parseDumpDate(c[4]);
+      c[6] = cleanAmount(c[6]);
+      c[7] = cleanAmount(c[7]);
+      return c;
+    });
+  // 3) RemoveDuplicates on all 9 columns (Excel compares text case-insensitively).
+  const seen = new Set(), clean = [];
+  for (const c of body) { const k = JSON.stringify(c.map((x) => (typeof x === "string" ? x.toLowerCase() : x))); if (!seen.has(k)) { seen.add(k); clean.push(c); } }
+  return { clean: clean.length, removed: body.length - clean.length, unparsed: clean.filter((c) => c[4] === null).length,
+    statuses: [...new Set(clean.map((c) => c[5]))].sort(), months: [...new Set(clean.map((c) => (c[4] ?? "?").slice(0, 7)))].sort() };
+}
+
 /** item id → strings its expected text must contain, from the answers. */
 export function expectations(a, got) {
   const p = a.pivot, s = a.sla_counts, b = a.by_insurer, A01 = a.E7;
@@ -178,6 +232,7 @@ export function expectations(a, got) {
     e15: [fmtIN(a.E1)],
     l01: [`**${a.rows}**`],
     l02: [fmtIN(got.totalSettled), fmtIN(got.settledA03)],
+    l03: [`Clean rows: **${got.dump.clean}**`, `Duplicates removed: **${got.dump.removed}**`],
     l04: [fmtIN(s["Within SLA"]), `**${s["SLA Breach"]}**`, `**${s.Open}**`],
     l05: [`**${Object.keys(b).length}**`, ...Object.values(b).map(String)],
     l07: [`**${Object.keys(a.monthly_rows).length}**`, `**${Object.values(a.monthly_rows).reduce((x, y) => x + y, 0)}**`, ...Object.values(a.monthly_rows).map(String)],
@@ -234,6 +289,8 @@ if (process.argv.includes("--self-test")) {
   expect("answers.json drift", (c) => { c.answers.E1 += 100; }, "answers.json E1");
   expect("a deleted data row", (c) => { c.wb.Claims_Data.splice(5, 1); }, "answers.json rows");
   expect("a changed settled amount", (c) => { c.wb.Claims_Data[9][10] += 1000; }, "answers.json");
+  expect("Lab 3: an extra duplicate in Raw_Dump", (c) => { c.wb.Raw_Dump.splice(6, 0, [...c.wb.Raw_Dump[5]]); }, "Lab 3 recount");
+  expect("Lab 3: a bad text date", (c) => { c.wb.Raw_Dump[5][4] = "01-Okt-2026"; }, "Lab 3 recount");
   expect("monthly file row lost", (c) => { c.monthly["2026-09"].Data.pop(); }, "monthly_rows");
   expect("page number drift", (c) => { const e = c.items.find((i) => i.id === "e05"); e.expected = e.expected.replace("9.39", "9.4"); }, "e05: expected result does not say");
   expect("Lab 2 total drift", (c) => { const e = c.items.find((i) => i.id === "l02"); e.expected = e.expected.replace("9,48,49,600", "9,48,49,000"); }, "l02:");

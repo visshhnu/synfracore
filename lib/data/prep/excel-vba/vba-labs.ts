@@ -161,7 +161,7 @@ End Function` }],
       expected: "\"Clean rows: **120** · Duplicates removed: **3**\". All dates in October 2026; every status is Settled or Rejected.",
       whyItMatters: "(1) Delete rows bottom-up. (2) Clean text BEFORE removing duplicates. (3) **Never use CDate() on text dates** — \"05-10-2026\" becomes 10-May on a PC set to US format. Split the text and use DateSerial(year, month, day). (4) Val() reads numbers the same on every PC. (5) Helper functions (CleanAmount, ParseDumpDate) keep the main macro short and can be reused.",
       sources: [],
-      verification: vbaReviewed(),
+      verification: vbaReviewed(VBA_DATA),
     },
     {
       id: "l04",

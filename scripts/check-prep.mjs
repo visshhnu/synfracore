@@ -52,6 +52,8 @@
 //      - Phase 4: "data-checked" only on a task with an expected result
 //        (test:prep-excel recomputes the value); any item showing VBA code
 //        is "code-reviewed" (or needs-verification) and vice versa.
+//      - Downloads: .bas files ship CRLF-only; text downloads equal the source
+//        after normalising line endings, binary ones byte for byte.
 //      - Downloads: every listed file exists under public/downloads/prep/<wb>/,
 //        its size matches `bytes`, it is under 25 MiB (Cloudflare's per-asset
 //        limit), it equals the source practice file where one exists, no
@@ -400,6 +402,7 @@ export function checkWorkbooks(workbooks, ctx) {
       if (info.bytes !== d.bytes) p(D, `is ${info.bytes} bytes, downloads says ${d.bytes}`);
       if (info.bytes > MAX_ASSET_BYTES) p(D, `is over the 25 MiB per-asset limit (${info.bytes} bytes)`);
       if (info.sourceSame === false) p(D, "differs from the source practice file (docs/source-material/prep-workbooks/<wb>/practice-files/)");
+      if (CRLF_DOWNLOAD_RE.test(d.file) && !isCrlfOnly(info.text())) p(D, "must have CRLF line endings only (the VBA editor's Import File expects them; see .gitattributes)");
       if (TEXT_DOWNLOAD_RE.test(d.file) && hasDenied(info.text(), denyHashes, memo)) p(D, "contains a denylisted personal-data token (value not printed)");
     }
     if (w.downloads) for (const f of readDownload(w.slug, null) ?? []) if (!listed.has(f)) p(`${W} download ${f}`, "is in the folder but not listed in downloads");
@@ -504,6 +507,11 @@ function walkFiles(dir, base = dir, out = []) {
 }
 
 /** A practice file's facts, or (file null) every file in the folder. */
+const eolLf = (buf) => buf.toString("utf8").replace(/\r\n/g, "\n");
+/** VBA modules must ship CRLF-only (the VBA editor's Import File expects it). */
+export const CRLF_DOWNLOAD_RE = /\.bas$/i;
+export const isCrlfOnly = (text) => !/(^|[^\r])\n/.test(text) && !/\r(?!\n)/.test(text);
+
 function readDownload(wb, file) {
   const dir = join(ROOT, "public/downloads/prep", wb);
   if (file === null) return existsSync(dir) ? walkFiles(dir) : [];
@@ -511,7 +519,11 @@ function readDownload(wb, file) {
   if (!existsSync(abs)) return null;
   const buf = readFileSync(abs);
   const src = join(ROOT, "docs/source-material/prep-workbooks", wb, "practice-files", ...file.split("/"));
-  return { bytes: buf.length, sourceSame: existsSync(src) ? readFileSync(src).equals(buf) : undefined, text: () => buf.toString("utf8") };
+  // Text files compare after normalising line endings: a download may ship
+  // with different endings than the source (All_VBA_Macros.bas ships CRLF,
+  // which the VBA editor's Import File expects; the source is LF).
+  const same = (a, b) => (TEXT_DOWNLOAD_RE.test(file) ? eolLf(a) === eolLf(b) : a.equals(b));
+  return { bytes: buf.length, sourceSame: existsSync(src) ? same(readFileSync(src), buf) : undefined, text: () => buf.toString("utf8") };
 }
 
 function buildContext() {
@@ -644,6 +656,13 @@ function selfTest(workbooks, ctx) {
   }
   // A planted fake token, hashed in memory only — never written to disk.
   const planted = "zqxplantedtoken";
+  {
+    // A .bas shipped with LF endings must fail; the same text with CRLF must not count as "differs from source".
+    const read = (w, f) => { const r = ctx.readDownload(w, f); return f === "All_VBA_Macros.bas" ? { ...r, text: () => r.text().replace(/\r\n/g, "\n") } : r; };
+    const probs = checkWorkbooks(clone(), { ...ctx, readDownload: read });
+    if (!probs.some((x) => x.includes("All_VBA_Macros.bas") && x.includes("CRLF"))) { fail++; console.log("  FAIL: LF-only .bas not caught"); }
+    if (!isCrlfOnly("a\r\nb\r\n") || isCrlfOnly("a\r\nb\n") || isCrlfOnly("a\rb\r\n")) { fail++; console.log("  FAIL: isCrlfOnly"); }
+  }
   const ctxDeny = { ...ctx, denyHashes: new Set([sha256(planted)]) };
   { const wb = clone(); first(wb, "doubts").answer += ` ${planted}`; if (!checkWorkbooks(wb, ctxDeny).some((x) => x.includes("denylisted") && !x.includes(planted))) { fail++; console.log("  FAIL: denylist hit not caught, or value printed"); } }
   // Copying: plant a 10-word run in memory.

@@ -845,7 +845,9 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     that each "data-checked" Excel task and each lab that says its
     numbers are recomputed states exactly those numbers (`expectations`;
     Lab 2's totals and E11's FY are recomputed directly; Lab 16's UDF
-    outputs come from a line-by-line JS transcription of the lab's VBA),
+    outputs come from a line-by-line JS transcription of the lab's VBA;
+    Lab 3's 120 clean rows / 3 duplicates from a JS transcription of
+    CleanRawDump on the Raw_Dump sheet),
     and that every procedure in a lab's VBA (except the UserForm Lab 12
     and event Lab 14) is verbatim in `All_VBA_Macros.bas`. Excel and VBA
     are never executed: the page says so. `--self-test` mutates the data,
@@ -971,7 +973,10 @@ covered by the architecture overview above.
     practice data; formula not run in Excel", via `test:prep-excel`);
     VBA `code-reviewed` ("Reviewed line by line, not executed in Excel").
     Downloads: `public/downloads/prep/excel-vba/` (workbook, 3 monthly
-    files, `All_VBA_Macros.bas`, README; 165,425 bytes in all). Print in 4
+    files, `All_VBA_Macros.bas` shipped with CRLF endings for the VBA editor's
+    Import File (`.gitattributes` `-text`; check:prep fails if it is not
+    CRLF-only and compares text downloads with the source after
+    normalising line endings), README; 166,012 bytes in all). Print in 4
     parts (Excel; basics + labs 1–8; labs 9–16; interview + plan).
   - Decisions (owner, 2026-12-18): HR = 9 items; SQL/Python show verified
     stored output (CI re-runs the SQLite versions with `node:sqlite`; no

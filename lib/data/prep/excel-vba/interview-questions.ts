@@ -279,10 +279,10 @@ export const interviewQuestions: PrepSection = {
       level: "Advanced",
       tags: ["vba","interview"],
       title: "Does VBA still have a future? Why learn it in 2026?",
-      answer: "Yes for Indian MIS and operations roles: most banks, insurers, TPAs and PSUs still run desktop Excel with existing VBA tools that need maintenance, and many job descriptions still list \"Advanced Excel + VBA Macros\". Microsoft keeps VBA in desktop Excel, while new cloud automation goes to Office Scripts / Power Automate and Python in Excel. So: VBA for today's work, and Power Query / Power BI / Python as the growth path.",
+      answer: "Many Indian MIS and operations job descriptions still ask for Excel + VBA (often written \"Advanced Excel + VBA Macros\"), but it differs by employer and city: check current listings for the roles you are applying to before you decide how much time to give it. Know where VBA runs: desktop Excel on Windows and Mac, not Excel on the web, where the automation language is Office Scripts (with Power Automate for cloud flows). So: VBA for desktop Excel work, and Power Query / Power BI / Python as the growth path.",
       sources: [msOfficeScriptsVba],
       volatile: V,
-      verification: needsCheck("The author's view of the 2026 Indian hiring market (VBA still listed in MIS job descriptions, banks/insurers/TPAs/PSUs on desktop Excel) has no source; that VBA does not run in Excel on the web was read on Microsoft Learn."),
+      verification: sourceChecked("Read on Microsoft Learn: VBA macros run in Excel for Windows and Mac, not Excel on the web; Office Scripts run on the web. The job-listing point is advice to check current listings yourself, not a stated market fact (owner review, 2026-12-19)."),
     },
     {
       id: "q28",
