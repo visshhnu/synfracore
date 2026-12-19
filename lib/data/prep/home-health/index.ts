@@ -25,6 +25,7 @@ export const homeHealth: PrepWorkbook = {
   summary: "OASIS, plan of care (CMS-485) and ICD-10-CM coding for US home health coder interviews: 15 coding rules, SDOH, 10 OASIS item cards, 10 practice charts with answer keys, 44 interview questions, the HR round and a 40-question mock test.",
   banner: "Fictional patients. Not yet reviewed by a certified coder. Rules, forms and codes change: check the current CMS and ICD-10-CM sources before you rely on a fact.",
   color: "#F43F5E",
+  healthcare: true, // ICD-10-CM + SDOH checks (check:prep)
   links: [
     { label: "Home Health Coding lessons", href: "/academies/healthcare/home-health-coding" },
     { label: "Healthcare coder roadmap", href: "/roadmaps/healthcare-coder" },

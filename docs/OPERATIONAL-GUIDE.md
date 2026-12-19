@@ -805,6 +805,31 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (`EXPECTED_MOCK`) exists, has its count and premium label, keeps every
     answer position at or under 40 %, and passes the SDOH and denylist
     checks.
+    Phase 3 (MIS, 2026-12-19) adds: the ICD-10-CM, SDOH and I69 checks
+    run only on workbooks marked `healthcare: true` (MIS ids such as S01
+    or P14 look like ICD categories); `task` schema (question, solution
+    code, a well-formed stored output or an expected result) and `{code}`
+    blocks; exact SQL task ids S01–S26 + S11b, each with a SQLite version
+    (code, `same`, or why none); "run-verified" only on a task with a
+    stored output, "not-executed" only with a cited source; the stored run
+    outputs (`lib/data/prep/mis/sql-results.json`, `py-results.json`) equal
+    the source workbook's `build/*_results.json` byte for byte; every
+    download exists, matches its listed size, is under 25 MiB, equals the
+    source practice file, is listed (no stray file in the folder) and its
+    text passes the denylist; every section is in exactly one print part.
+    The copying check skips code and stored output (shared idioms), not prose.
+50. **`test:prep-sql`** (Prep workbooks Phase 3, 2026-12-19) —
+    `scripts/test-prep-sql.mjs` loads the downloadable MIS CSVs
+    (`public/downloads/prep/mis/*.csv`) into an in-memory `node:sqlite`
+    database (`scripts/lib/load-prep-mis-db.mjs`), runs each SQL task's
+    SQLite version (`TaskItem.sqlite`: own code, or the MySQL query itself
+    when `same`) and compares it with the stored MariaDB output
+    (`scripts/lib/compare-results.mjs`: numbers within half a unit of the
+    stored value's last decimal; rows that tie on the ORDER BY keys in
+    `ORDER_KEYS` may come in any order; LIMIT queries run without their
+    LIMIT). 26 of 27 run (S26 is EXPLAIN: engine-specific, listed, not
+    run). Also re-counts `MIS_DATASET_FACTS` (the numbers "Start here"
+    states) from the CSVs. `--self-test` mutates stored outputs in memory.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -880,6 +905,34 @@ covered by the architecture overview above.
     `docs/source-material/prep-workbooks/`. Never serve its
     `reference.html` files (outdated SDOH text). Healthcare SDOH content
     must follow `lib/emr-practice/sdohRules.ts`.
+  - **MIS workbook** (Phase 3, 2026-12-19, `/prep/mis`, data in
+    `lib/data/prep/mis/`): 16 sections, 159 items — start here, SQL
+    basics, 27 SQL tasks (two sections, S01–S13 + S11b and S14–S26), 24 SQL Q&A, Power Query notes, 5 PQ labs, 13 PQ
+    Q&A, Power BI notes (model, date table, measure sets), 22 PBI Q&A,
+    Python basics (incl. SQL → pandas table), 14 Python tasks, 15 Python
+    Q&A, senior round (incl. KPI table), 12 scenarios, 4-week plan — and
+    the 40-question `/practice/prep-mis-mock` (daily-pool data track).
+    - **`task` item type**: question → (click path) → closed "Show
+      solution" with code blocks (prop-less `CopyCodeButton` copies the
+      sibling `<pre>`, so code is not sent twice), the stored output of a
+      real run (result tables or text) or the expected result, then notes
+      and the SQLite version. Open on the print view. Search covers the
+      question only, not code. SQL and Python outputs come only from
+      `sql-results.json` / `py-results.json` (MariaDB 10.11 / pandas 3.0.5
+      runs, never typed by hand: `sqlOutput()` / `pyOutput()` in
+      `lib/data/prep/mis/sources.ts`). Power Query M and DAX are
+      `not-executed` ("Written from Microsoft docs, not executed").
+    - **Downloads**: `public/downloads/prep/mis/` (14 files, 2,664,516 bytes in all;
+      copied unchanged from the source practice files; `README.md` in the
+      folder), listed in `lib/data/prep/mis/downloads.ts` with sizes and
+      shown on the workbook home with the premium label. Static assets,
+      served before the Worker runs; `proxy.ts`'s matcher also skips
+      `.sql`/`.bas` (as it already did `.csv`/`.xlsx`/`.md`).
+    - **Print parts**: a workbook with `printParts` prints as
+      `/prep/<wb>/print/<part>` (noindex); `/prep/<wb>/print` then lists
+      the parts. MIS has 4 (SQL S01–S13; SQL S14–S26 + Q&A; Power Query +
+      Power BI; Python + senior + plan), each lighter than the homepage,
+      because one page would be too heavy (page weight = Worker CPU).
   - Decisions (owner, 2026-12-18): HR = 9 items; SQL/Python show verified
     stored output (CI re-runs the SQLite versions with `node:sqlite`; no
     sql.js, no MariaDB job, no Python job); mock tests + downloads carry the
@@ -1631,9 +1684,11 @@ data centre this site is served from, not the Worker.
   `/roadmaps/cybersecurity-ethical-hacking` (plus, since 2026-12-18, `/prep`,
   `/prep/home-health`, its `doubts`, `glossary` and `print` pages, and
   since 2026-12-19 `practice-charts`, `coding-rules`,
-  `interview-questions`, `sdoh` and `/practice/prep-home-health-mock` — the
+  `interview-questions`, `sdoh` and `/practice/prep-home-health-mock`, and
+  for MIS `/prep/mis`, `sql-tasks`, `sql-tasks-advanced`, `python-tasks`, its
+  four `print/<part>` pages and `/practice/prep-mis-mock` — the
   print page grows with every new section, so raise its budget in the same
-  reviewed change) grows past
+  reviewed change; MIS keeps every print part lighter than `/`) grows past
   `scripts/perf/page-weight-budget.json` + 10 % (raw HTML, inline RSC, .rsc).
   Runs at the end of `pages:build` (a heavier page stops the build before
   upload) and in predeploy when build output exists. To accept a deliberate

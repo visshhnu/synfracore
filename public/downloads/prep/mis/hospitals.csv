@@ -1,0 +1,31 @@
+hospital_id,hospital_name,city,state,network_flag,hospital_tier
+101,SynfraCore Multi Speciality Hospital 01,Hyderabad,Telangana,Y,Tier 2
+102,SynfraCore City Hospital 02,Bengaluru,Karnataka,Y,Tier 1
+103,SynfraCore General Hospital 03,Chennai,Tamil Nadu,Y,Tier 2
+104,SynfraCore Multi Speciality Hospital 04,Vijayawada,Andhra Pradesh,N,Tier 1
+105,SynfraCore City Hospital 05,Visakhapatnam,Andhra Pradesh,Y,Tier 1
+106,SynfraCore General Hospital 06,Pune,Maharashtra,N,Tier 2
+107,SynfraCore Multi Speciality Hospital 07,Mumbai,Maharashtra,Y,Tier 2
+108,SynfraCore City Hospital 08,Hyderabad,Telangana,Y,Tier 2
+109,SynfraCore General Hospital 09,Bengaluru,Karnataka,Y,Tier 1
+110,SynfraCore Multi Speciality Hospital 10,Chennai,Tamil Nadu,Y,Tier 1
+111,SynfraCore City Hospital 11,Vijayawada,Andhra Pradesh,Y,Tier 1
+112,SynfraCore General Hospital 12,Visakhapatnam,Andhra Pradesh,Y,Tier 1
+113,SynfraCore Multi Speciality Hospital 13,Pune,Maharashtra,Y,Tier 1
+114,SynfraCore City Hospital 14,Mumbai,Maharashtra,Y,Tier 1
+115,SynfraCore General Hospital 15,Hyderabad,Telangana,Y,Tier 1
+116,SynfraCore Multi Speciality Hospital 16,Bengaluru,Karnataka,Y,Tier 2
+117,SynfraCore City Hospital 17,Chennai,Tamil Nadu,Y,Tier 2
+118,SynfraCore General Hospital 18,Vijayawada,Andhra Pradesh,Y,Tier 2
+119,SynfraCore Multi Speciality Hospital 19,Visakhapatnam,Andhra Pradesh,Y,Tier 1
+120,SynfraCore City Hospital 20,Pune,Maharashtra,N,Tier 1
+121,SynfraCore General Hospital 21,Mumbai,Maharashtra,Y,Tier 1
+122,SynfraCore Multi Speciality Hospital 22,Hyderabad,Telangana,Y,Tier 2
+123,SynfraCore City Hospital 23,Bengaluru,Karnataka,Y,Tier 1
+124,SynfraCore General Hospital 24,Chennai,Tamil Nadu,Y,Tier 1
+125,SynfraCore Multi Speciality Hospital 25,Vijayawada,Andhra Pradesh,Y,Tier 1
+126,SynfraCore City Hospital 26,Visakhapatnam,Andhra Pradesh,Y,Tier 1
+127,SynfraCore General Hospital 27,Pune,Maharashtra,Y,Tier 1
+128,SynfraCore Multi Speciality Hospital 28,Mumbai,Maharashtra,Y,Tier 2
+129,SynfraCore City Hospital 29,Hyderabad,Telangana,Y,Tier 1
+130,SynfraCore General Hospital 30,Bengaluru,Karnataka,Y,Tier 2

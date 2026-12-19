@@ -36,6 +36,25 @@
 //      the README count (EXPECTED_MOCK), carries the premium label, no answer
 //      position over 40%, and its question/answer/explanation text passes
 //      the SDOH and personal-data checks.
+//  12. Phase 3 (MIS, 2026-12-19):
+//      - Checks 4, 5 and 10 (ICD-10-CM, SDOH, I69 trap) run only on workbooks
+//        marked `healthcare` (MIS ids like S01/P14 look like ICD categories).
+//      - Tasks: a question, solution code, and a stored output (well-formed
+//        result sets or text) or an expected result; code blocks need a label
+//        and code. A section with `sqlite` in EXPECTED needs every task's
+//        SQLite version (code, same, or why none); `ids` pins its exact ids.
+//      - "run-verified" only on a task with a stored output; "not-executed"
+//        needs a cited source (the Microsoft docs it was written from).
+//      - Stored run outputs (lib/data/prep/<wb>/*-results.json) are byte for
+//        byte the source workbook's build/*_results.json (RESULT_COPIES).
+//      - Downloads: every listed file exists under public/downloads/prep/<wb>/,
+//        its size matches `bytes`, it is under 25 MiB (Cloudflare's per-asset
+//        limit), it equals the source practice file where one exists, no
+//        unlisted file sits in the folder, and every text file passes the
+//        personal-data denylist.
+//      - Print parts: every section is in exactly one part.
+//      Copying (7) skips code and stored output: SQL/M/DAX/pandas idioms are
+//      shared by design; prose is still checked.
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -85,9 +104,38 @@ export const EXPECTED = {
     "company-round": { items: 2 }, // company table + short-forms table (Phase 2 spec)
     "study-plan": { items: 2 },
   },
+  // Phase 3, from the MIS source README: 27 SQL tasks (S01–S26 + S11b, in two sections),
+  // 24 SQL Q&A, 5 PQ labs, 13 PQ Q&A, 22 PBI Q&A, 14 Python tasks, 15 Python
+  // Q&A, 12 senior scenarios, 4-week plan. Reading-note splits pinned as above.
+  mis: {
+    "start-here": { items: 3 }, // how to use, dataset, practice files
+    "sql-basics": { items: 3 }, // what is tested, execution order, MySQL vs SQL Server
+    // 27 SQL tasks, split S01–S13 (+ S11b) / S14–S26 as the source's study plan does.
+    "sql-tasks": { items: 14, sqlite: true, ids: ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s11b", "s12", "s13"] },
+    "sql-tasks-advanced": { items: 13, sqlite: true, ids: Array.from({ length: 13 }, (_, i) => `s${i + 14}`) },
+    "sql-questions": { items: 24 },
+    "power-query": { items: 4 }, // what, M code, folding, merge kinds
+    "power-query-labs": { items: 5 },
+    "power-query-questions": { items: 13 },
+    "power-bi": { items: 8 }, // what, lab model, date table, 4 measure sets, 2026 features
+    "power-bi-questions": { items: 22 },
+    "python-basics": { items: 2 }, // what (pandas 3), SQL → pandas table
+    "python-tasks": { items: 14 },
+    "python-questions": { items: 15 },
+    "senior-round": { items: 3 }, // how, KPI table, tell me about yourself
+    "senior-scenarios": { items: 12 },
+    "study-plan": { items: 4 },
+  },
 };
+/** Stored run outputs, copied byte for byte from the source workbook. */
+export const RESULT_COPIES = [
+  ["lib/data/prep/mis/sql-results.json", "docs/source-material/prep-workbooks/mis/build/sql_results.json"],
+  ["lib/data/prep/mis/py-results.json", "docs/source-material/prep-workbooks/mis/build/py_results.json"],
+];
+const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
+const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -103,12 +151,20 @@ export function itemTexts(item) {
   if (item.type === "glossary") item.terms.forEach((t, i) => out.push([`terms[${i}]`, `${t.term} ${t.meaning}`]));
   if (item.type === "note") {
     (item.body ?? []).forEach((b, i) => {
-      if (b && "md" in b) out.push([`body[${i}]`, b.md]);
-      else if (b && "table" in b) {
-        out.push([`body[${i}].columns`, b.table.columns.join(" | ")]);
-        b.table.rows.forEach((r, j) => out.push([`body[${i}].rows[${j}]`, r.join(" | ")]));
-      }
+      blockTexts(b, `body[${i}]`, out);
     });
+  }
+  if (item.type === "task") {
+    out.push(["task", item.task ?? ""]);
+    if (item.tryIn) out.push(["tryIn", item.tryIn]);
+    (item.steps ?? []).forEach((x, i) => out.push([`steps[${i}]`, x]));
+    (item.solution ?? []).forEach((c, i) => out.push([`solution[${i}].code`, `${c.label}\n${c.code}`]));
+    (item.output?.sets ?? []).forEach((st, i) => out.push([`output.sets[${i}].code`, [st.cols.join(" | "), ...st.rows.map((r) => r.join(" | "))].join("\n")]));
+    if (item.output?.text) out.push(["output.text.code", item.output.text]);
+    if (item.expected) out.push(["expected", item.expected]);
+    (item.after ?? []).forEach((b, i) => blockTexts(b, `after[${i}]`, out));
+    if (item.sqlite && "code" in item.sqlite) out.push(["sqlite.code", item.sqlite.code]);
+    if (item.sqlite && "none" in item.sqlite) out.push(["sqlite.none", item.sqlite.none]);
   }
   if (item.type === "chart") {
     (item.chart ?? []).forEach((l, i) => out.push([`chart[${i}]`, l]));
@@ -122,17 +178,50 @@ export function itemTexts(item) {
   return out;
 }
 
+/** Text of one block. Code fields end in ".code" (copying check skips them). */
+function blockTexts(b, at, out) {
+  if (b && "md" in b) out.push([at, b.md]);
+  else if (b && "table" in b) {
+    out.push([`${at}.columns`, b.table.columns.join(" | ")]);
+    b.table.rows.forEach((r, j) => out.push([`${at}.rows[${j}]`, r.join(" | ")]));
+  } else if (b && "code" in b) out.push([`${at}.code`, `${b.code.label}\n${b.code.code}`]);
+}
+
+const isCodeField = (field) => field.endsWith(".code");
+
 export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
+
+/** Any word or word pair of `text` in the denylist? `memo` caches hashes. */
+function hasDenied(text, denyHashes, memo = new Map()) {
+  const h = (x) => { let v = memo.get(x); if (v === undefined) { v = denyHashes.has(sha256(x)); memo.set(x, v); } return v; };
+  const ws = words(text);
+  for (let i = 0; i < ws.length; i++) if (h(ws[i]) || (i + 1 < ws.length && h(`${ws[i]} ${ws[i + 1]}`))) return true;
+  return false;
+}
 
 function words(text) {
   return text.toLowerCase().replace(/[^a-z0-9\s']/g, " ").split(/\s+/).filter(Boolean);
 }
 
+function checkCode(c, I, p) {
+  if (!c?.label?.trim() || !c?.lang?.trim() || !c?.code?.trim()) p(I, "a code block needs a label, lang and code");
+}
+
+function checkBlock(b, I, p) {
+  if (b && "md" in b) { if (!b.md?.trim()) p(I, "an empty markdown block"); }
+  else if (b && "table" in b) {
+    if (!b.table.columns?.length || !b.table.rows?.length) p(I, "a table needs columns and rows");
+    for (const r of b.table.rows ?? []) if (r.length !== b.table.columns.length) p(I, `a table row has ${r.length} cells for ${b.table.columns.length} columns`);
+  } else if (b && "code" in b) checkCode(b.code, I, p);
+  else p(I, "a block is not { md }, { table } or { code }");
+}
+
 /** Pure: problems for these workbooks. `ctx` carries the reference data. */
 export function checkWorkbooks(workbooks, ctx) {
-  const { types, levels, statuses, icd, sdohItemCode, denyHashes, resolves, fileExists, ngramToFile, expected, expectedMock, codeDescriptions, emrCaseIds, practiceSets } = ctx;
+  const { types, levels, statuses, icd, sdohItemCode, denyHashes, resolves, fileExists, ngramToFile, expected, expectedMock, codeDescriptions, emrCaseIds, practiceSets, resultCopies, readDownload } = ctx;
   const problems = [];
   const p = (where, msg) => problems.push(`${where}: ${msg}`);
+  const memo = new Map(); // denylist hash cache for this run
   const wbSlugs = new Set();
 
   for (const w of workbooks) {
@@ -162,6 +251,11 @@ export function checkWorkbooks(workbooks, ctx) {
           const n = s.items.filter((i) => re.test(i.id)).length;
           if (n !== exp.prefixed.count) p(S, `${n} "${exp.prefixed.prefix}NN" items, README says ${exp.prefixed.count}`);
         }
+        if (exp.ids) {
+          const got = s.items.map((i) => i.id).join(",");
+          if (got !== exp.ids.join(",")) p(S, `item ids are [${got}], README order is [${exp.ids.join(",")}]`);
+        }
+        if (exp.sqlite) for (const i of s.items) if (i.type === "task" && !i.sqlite) p(`${S}#${i.id}`, "SQL task has no SQLite version (give code, { same: true } or { none: why })");
         if (exp.terms !== undefined) {
           const terms = s.items.reduce((n, i) => n + (i.type === "glossary" ? i.terms.length : 0), 0);
           if (terms !== exp.terms) p(S, `${terms} terms, README says ${exp.terms}`);
@@ -186,12 +280,27 @@ export function checkWorkbooks(workbooks, ctx) {
         if (item.type === "note") {
           if (!item.body?.length) p(I, "note has no blocks");
           for (const b of item.body ?? []) {
-            if (b && "md" in b) { if (!b.md?.trim()) p(I, "an empty markdown block"); }
-            else if (b && "table" in b) {
-              if (!b.table.columns?.length || !b.table.rows?.length) p(I, "a table needs columns and rows");
-              for (const r of b.table.rows ?? []) if (r.length !== b.table.columns.length) p(I, `a table row has ${r.length} cells for ${b.table.columns.length} columns`);
-            } else p(I, "a block is neither { md } nor { table }");
+            checkBlock(b, I, p);
           }
+        }
+        // 12. Tasks.
+        if (item.type === "task") {
+          if (!item.task?.trim()) p(I, "task has no question");
+          if (!item.solution?.length) p(I, "task has no solution code");
+          for (const c of item.solution ?? []) checkCode(c, I, p);
+          if (!item.output && !item.expected?.trim()) p(I, "task needs a stored output or an expected result");
+          if (item.output) {
+            if (!item.output.label?.trim()) p(I, "output needs a label");
+            if (!item.output.sets?.length && !item.output.text?.trim()) p(I, "output needs result sets or text");
+            for (const st of item.output.sets ?? []) {
+              if (!st.cols?.length) p(I, "a result set has no columns");
+              for (const r of st.rows ?? []) if (r.length !== st.cols.length) p(I, `a result row has ${r.length} cells for ${st.cols.length} columns`);
+              if (!(st.total >= (st.rows ?? []).length)) p(I, "a result set's total is less than its rows");
+            }
+          }
+          for (const b of item.after ?? []) checkBlock(b, I, p);
+          if (item.steps && item.steps.some((x) => !x?.trim())) p(I, "an empty step");
+          if (item.sqlite && !("same" in item.sqlite ? item.sqlite.same === true : "code" in item.sqlite ? item.sqlite.code?.trim() : item.sqlite.none?.trim())) p(I, "sqlite must be { code }, { same: true } or { none: why }");
         }
         if (item.type === "chart") {
           if (!item.chart?.length || !item.task?.trim() || !item.findings?.length || !item.scoring?.trim()) p(I, "chart needs an excerpt, task, findings and scoring");
@@ -212,22 +321,24 @@ export function checkWorkbooks(workbooks, ctx) {
           if (!v.method?.trim()) p(I, "verification.method is empty");
           if (item.volatile && v.status === "author-reviewed") p(I, "a volatile item must be source-checked or marked needs-verification");
           if (v.status === "source-checked" && (item.sources ?? []).length === 0) p(I, "source-checked but no source cited");
+          if (v.status === "not-executed" && (item.sources ?? []).length === 0) p(I, "not-executed but no source cited (the docs it was written from)");
+          if (v.status === "run-verified" && !(item.type === "task" && item.output)) p(I, "run-verified but there is no stored output");
         }
         if (item.volatile && !DATE_RE.test(item.volatile.lastChecked ?? "")) p(I, "volatile.lastChecked must be YYYY-MM-DD");
 
         for (const [field, text] of itemTexts(item)) {
           const F = `${I} ${field}`;
-          // 4. ICD-10-CM
-          for (const m of text.matchAll(DOTTED_CODE_RE)) {
+          // 4. ICD-10-CM (healthcare workbooks only)
+          if (w.healthcare) for (const m of text.matchAll(DOTTED_CODE_RE)) {
             const dashed = text[m.index + m[0].length] === "-";
             const ok = icd.billableCodes.has(m[0]) || (dashed && (icd.billablePrefixes.has(m[0]) || icd.icd10Categories.has(m[0])));
             if (!ok) p(F, `"${m[0]}" is not a FY 2027 billable code${dashed ? " or code family" : " (write a family with a trailing dash)"}`);
           }
-          for (const m of text.matchAll(BARE_CATEGORY_RE)) {
+          if (w.healthcare) for (const m of text.matchAll(BARE_CATEGORY_RE)) {
             if (!icd.icd10Categories.has(m[0])) p(F, `"${m[0]}" is not a FY 2027 ICD-10-CM category`);
           }
           // 5. SDOH: an item next to a Z55–Z65 code, in one sentence.
-          for (const sentence of text.split(/(?<=[.;!?])\s+|\n+/)) {
+          if (w.healthcare) for (const sentence of text.split(/(?<=[.;!?])\s+|\n+/)) {
             const items = [...new Set([...sentence.matchAll(SDOH_ITEM_RE)].map((m) => m[0]).filter((x) => x in sdohItemCode))];
             const codes = [...new Set([...sentence.matchAll(SDOH_CODE_RE)].map((m) => m[0]))];
             if (items.length === 1 && codes.length > 0 && !codes.includes(sdohItemCode[items[0]])) {
@@ -236,23 +347,46 @@ export function checkWorkbooks(workbooks, ctx) {
           }
           // 6. Personal data (hashes only; never print the value).
           const ws = words(text);
-          for (let i = 0; i < ws.length; i++) {
-            if (denyHashes.has(sha256(ws[i])) || (i + 1 < ws.length && denyHashes.has(sha256(`${ws[i]} ${ws[i + 1]}`)))) {
-              p(F, "contains a denylisted personal-data token (see scripts/prep/pii-denylist.json; value not printed)");
-              break;
-            }
-          }
+          if (hasDenied(text, denyHashes, memo)) p(F, "contains a denylisted personal-data token (see scripts/prep/pii-denylist.json; value not printed)");
           // 8b. Internal links resolve.
           for (const m of text.matchAll(INTERNAL_LINK_RE)) {
             if (!resolves(m[1].split("#")[0])) p(F, `link "${m[1]}" does not resolve to a real page`);
           }
-          // 7. Copying.
-          for (let i = 0; i + 10 <= ws.length; i++) {
+          // 7. Copying (prose only: code and stored output are skipped).
+          if (!isCodeField(field)) for (let i = 0; i + 10 <= ws.length; i++) {
             const gram = ws.slice(i, i + 10).join(" ");
             if (ngramToFile.has(gram)) { p(F, `shares a 10-word run with ${ngramToFile.get(gram)}`); break; }
           }
         }
       }
+    }
+
+    // 12. Downloads (public/downloads/prep/<wb>/).
+    const listed = new Set();
+    for (const d of w.downloads ?? []) {
+      const D = `${W} download ${d.file}`;
+      listed.add(d.file);
+      if (!d.file || d.file.includes("..") || d.file.startsWith("/")) { p(D, "file must be a relative path inside the folder"); continue; }
+      if (!d.use?.trim()) p(D, "use is empty");
+      const info = readDownload(w.slug, d.file);
+      if (!info) { p(D, `not found under public/downloads/prep/${w.slug}/`); continue; }
+      if (info.bytes !== d.bytes) p(D, `is ${info.bytes} bytes, downloads says ${d.bytes}`);
+      if (info.bytes > MAX_ASSET_BYTES) p(D, `is over the 25 MiB per-asset limit (${info.bytes} bytes)`);
+      if (info.sourceSame === false) p(D, "differs from the source practice file (docs/source-material/prep-workbooks/<wb>/practice-files/)");
+      if (TEXT_DOWNLOAD_RE.test(d.file) && hasDenied(info.text(), denyHashes, memo)) p(D, "contains a denylisted personal-data token (value not printed)");
+    }
+    if (w.downloads) for (const f of readDownload(w.slug, null) ?? []) if (!listed.has(f)) p(`${W} download ${f}`, "is in the folder but not listed in downloads");
+    // 12. Print parts: every section in exactly one part.
+    if (w.printParts) {
+      const seen = new Map();
+      for (const part of w.printParts) {
+        if (!SLUG_RE.test(part.slug) || !part.title?.trim()) p(`${W} print part ${part.slug}`, "needs a kebab slug and a title");
+        for (const sec of part.sections) {
+          if (!w.sections.some((x) => x.slug === sec)) p(`${W} print part ${part.slug}`, `section "${sec}" does not exist`);
+          seen.set(sec, (seen.get(sec) ?? 0) + 1);
+        }
+      }
+      for (const sec of w.sections) if (seen.get(sec.slug) !== 1) p(`${W} print parts`, `section "${sec.slug}" is in ${seen.get(sec.slug) ?? 0} parts (must be exactly 1)`);
     }
 
     // 5b. The home-health SDOH doubt names exactly the SDOH items of EMR v3.
@@ -266,6 +400,8 @@ export function checkWorkbooks(workbooks, ctx) {
       }
     }
   }
+  // 12. Stored run outputs = the source workbook's files, byte for byte.
+  for (const r of resultCopies) if (!r.same) p(r.file, `differs from ${r.source} (stored outputs are never edited by hand)`);
   for (const slug of Object.keys(expected)) if (!wbSlugs.has(slug)) p(`workbook ${slug}`, "in EXPECTED but not registered");
   for (const w of workbooks) {
     for (const sec of Object.keys(expected[w.slug] ?? {})) if (!w.sections.some((s) => s.slug === sec)) p(`${w.slug}/${sec}`, "in EXPECTED but the section is missing");
@@ -296,15 +432,12 @@ export function checkWorkbooks(workbooks, ctx) {
     pos.forEach((n, i) => { if (n / set.questions.length > 0.4) p(M, `option ${i} is correct for ${n}/${set.questions.length} questions (over 40%)`); });
     for (const q of set.questions) {
       const text = `${q.question} ${q.options[q.correct]}. ${q.explanation}`;
-      for (const sentence of text.split(/(?<=[.;!?])\s+|\n+/)) {
+      if (w.healthcare) for (const sentence of text.split(/(?<=[.;!?])\s+|\n+/)) {
         const items = [...new Set([...sentence.matchAll(SDOH_ITEM_RE)].map((m) => m[0]).filter((x) => x in sdohItemCode))];
         const codes = [...new Set([...sentence.matchAll(SDOH_CODE_RE)].map((m) => m[0]))];
         if (items.length === 1 && codes.length > 0 && !codes.includes(sdohItemCode[items[0]])) p(`${M} ${q.id}`, `${items[0]} is paired with ${codes.join(", ")}; sdohRules.ts says ${sdohItemCode[items[0]]}`);
       }
-      const ws = words(`${q.question} ${q.options.join(" ")} ${q.explanation}`);
-      for (let i = 0; i < ws.length; i++) {
-        if (denyHashes.has(sha256(ws[i])) || (i + 1 < ws.length && denyHashes.has(sha256(`${ws[i]} ${ws[i + 1]}`)))) { p(`${M} ${q.id}`, "contains a denylisted personal-data token (value not printed)"); break; }
-      }
+      if (hasDenied(`${q.question} ${q.options.join(" ")} ${q.explanation}`, denyHashes, memo)) p(`${M} ${q.id}`, "contains a denylisted personal-data token (value not printed)");
     }
   }
   return problems;
@@ -326,6 +459,26 @@ function walkMd(dir, out = []) {
     else if (e.name.endsWith(".md")) out.push(p);
   }
   return out;
+}
+
+function walkFiles(dir, base = dir, out = []) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) walkFiles(p, base, out);
+    else out.push(p.slice(base.length + 1).replace(/\\/g, "/"));
+  }
+  return out;
+}
+
+/** A practice file's facts, or (file null) every file in the folder. */
+function readDownload(wb, file) {
+  const dir = join(ROOT, "public/downloads/prep", wb);
+  if (file === null) return existsSync(dir) ? walkFiles(dir) : [];
+  const abs = join(dir, ...file.split("/"));
+  if (!existsSync(abs)) return null;
+  const buf = readFileSync(abs);
+  const src = join(ROOT, "docs/source-material/prep-workbooks", wb, "practice-files", ...file.split("/"));
+  return { bytes: buf.length, sourceSame: existsSync(src) ? readFileSync(src).equals(buf) : undefined, text: () => buf.toString("utf8") };
 }
 
 function buildContext() {
@@ -355,6 +508,8 @@ function buildContext() {
     resolves: createResolver(ROOT), fileExists: (rel) => existsSync(join(ROOT, rel)), ngramToFile, expected: EXPECTED,
     expectedMock: EXPECTED_MOCK, codeDescriptions: CODE_DESCRIPTIONS, emrCaseIds: new Set(emrCases.map((c) => c.id)),
     practiceSets: new Map(practiceSets.map((x) => [x.slug, x])),
+    resultCopies: RESULT_COPIES.map(([file, source]) => ({ file, source, same: existsSync(join(ROOT, file)) && existsSync(join(ROOT, source)) && readFileSync(join(ROOT, file)).equals(readFileSync(join(ROOT, source))) })),
+    readDownload,
   };
 }
 
@@ -407,6 +562,43 @@ function selfTest(workbooks, ctx) {
     sets.set(mock.slug, mock);
     const probs = checkWorkbooks(clone(), { ...ctx, practiceSets: sets });
     for (const needle of ["over 40%", "README says 40", "premium label", "sdohRules.ts says Z60.4"]) if (!probs.some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: mock-test check "${needle}" — not caught`); }
+  }
+  // Phase 3: MIS tasks, downloads, print parts, healthcare-only checks.
+  const mis = (wb) => wb.find((w) => w.slug === "mis");
+  const misItem = (wb, id) => mis(wb).sections.flatMap((s) => s.items).find((i) => i.id === id);
+  expectHit("SQL task without a SQLite version", (wb) => { delete misItem(wb, "s05").sqlite; }, "has no SQLite version");
+  expectHit("SQL task id drift", (wb) => { misItem(wb, "s11b").id = "s27"; }, "README order");
+  expectHit("task without solution code", (wb) => { misItem(wb, "p01").solution = []; }, "no solution code");
+  expectHit("task without output or expected", (wb) => { const t = misItem(wb, "pq1"); delete t.expected; delete t.output; }, "stored output or an expected result");
+  expectHit("result row with a missing cell", (wb) => { misItem(wb, "s01").output.sets[0].rows[0].pop(); }, "a result row has");
+  expectHit("run-verified without output", (wb) => { const t = misItem(wb, "pq2"); t.verification.status = "run-verified"; }, "no stored output");
+  expectHit("not-executed without a source", (wb) => { const t = misItem(wb, "pq3"); t.sources = []; }, "not-executed but no source");
+  expectHit("code block without code", (wb) => { misItem(wb, "sql-execution-order").body[0].code.code = ""; }, "needs a label, lang and code");
+  expectHit("download size drift", (wb) => { mis(wb).downloads[0].bytes += 1; }, "downloads says");
+  expectHit("download missing", (wb) => { mis(wb).downloads.push({ file: "no-such-file.csv", bytes: 1, use: "x" }); }, "not found under public/downloads");
+  expectHit("unlisted download", (wb) => { mis(wb).downloads.pop(); }, "not listed in downloads");
+  expectHit("section in no print part", (wb) => { mis(wb).printParts[0].sections.pop(); }, "is in 0 parts");
+  expectHit("ICD check still on for healthcare", (wb) => { first(wb, "doubts").answer += " Code S26.99 here."; }, "S26.99");
+  {
+    const wb = clone(); misItem(wb, "sq01").answer += " Compare S26 with P14 and Z59.86.";
+    if (checkWorkbooks(wb, ctx).length) { fail++; console.log("  FAIL: ICD-10-CM check ran on a non-healthcare workbook"); }
+  }
+  {
+    const probs = checkWorkbooks(clone(), { ...ctx, resultCopies: [{ file: "x-results.json", source: "y_results.json", same: false }] });
+    if (!probs.some((x) => x.includes("never edited by hand"))) { fail++; console.log("  FAIL: edited stored output not caught"); }
+  }
+  {
+    const read = (w, f) => { const r = ctx.readDownload(w, f); return f === null || !r ? r : { ...r, bytes: f === "claims.csv" ? 26 * 1024 * 1024 : r.bytes, sourceSame: f === "insurers.csv" ? false : r.sourceSame }; };
+    const wb = clone(); mis(wb).downloads.find((d) => d.file === "claims.csv").bytes = 26 * 1024 * 1024;
+    const probs = checkWorkbooks(wb, { ...ctx, readDownload: read });
+    for (const needle of ["25 MiB", "differs from the source practice file"]) if (!probs.some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: download check "${needle}" — not caught`); }
+  }
+  {
+    // A planted token inside a downloaded text file, in memory only.
+    const tok = "zqxplanteddownload";
+    const read = (w, f) => { const r = ctx.readDownload(w, f); return f === "employees.csv" ? { ...r, text: () => r.text() + tok } : r; };
+    const probs = checkWorkbooks(clone(), { ...ctx, readDownload: read, denyHashes: new Set([sha256(tok)]) });
+    if (!probs.some((x) => x.includes("employees.csv") && x.includes("denylisted") && !x.includes(tok))) { fail++; console.log("  FAIL: denylisted token in a download not caught, or value printed"); }
   }
   // A planted fake token, hashed in memory only — never written to disk.
   const planted = "zqxplantedtoken";

@@ -3,8 +3,9 @@
 // scripts/check-prep.mjs all read the same data.
 import type { PrepItem, PrepSection, PrepWorkbook } from "./types";
 import { homeHealth } from "./home-health";
+import { mis } from "./mis";
 
-export const prepWorkbooks: PrepWorkbook[] = [homeHealth];
+export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis];
 
 export function getWorkbook(slug: string): PrepWorkbook | undefined {
   return prepWorkbooks.find((w) => w.slug === slug);

@@ -73,5 +73,50 @@
     "html": 169850,
     "inlineRsc": 47099,
     "rsc": 42169
+  },
+  "/prep/mis": {
+    "html": 105505,
+    "inlineRsc": 44278,
+    "rsc": 39097
+  },
+  "/prep/mis/sql-tasks": {
+    "html": 217454,
+    "inlineRsc": 107977,
+    "rsc": 97799
+  },
+  "/prep/mis/sql-tasks-advanced": {
+    "html": 212575,
+    "inlineRsc": 105471,
+    "rsc": 95440
+  },
+  "/prep/mis/python-tasks": {
+    "html": 199658,
+    "inlineRsc": 96103,
+    "rsc": 86530
+  },
+  "/prep/mis/print/sql": {
+    "html": 233053,
+    "inlineRsc": 124819,
+    "rsc": 111501
+  },
+  "/prep/mis/print/sql-advanced": {
+    "html": 244314,
+    "inlineRsc": 129940,
+    "rsc": 116877
+  },
+  "/prep/mis/print/power-query-power-bi": {
+    "html": 250758,
+    "inlineRsc": 134992,
+    "rsc": 120717
+  },
+  "/prep/mis/print/python-senior": {
+    "html": 265864,
+    "inlineRsc": 142625,
+    "rsc": 127217
+  },
+  "/practice/prep-mis-mock": {
+    "html": 171741,
+    "inlineRsc": 47810,
+    "rsc": 42714
   }
 }

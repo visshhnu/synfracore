@@ -42,7 +42,12 @@ export function createResolver(root) {
   const { tracks } = loadModule(root, join(root, "lib/data/tracks/cybersecurity.ts"));
   // Prep workbooks (/prep, /prep/<wb>, /prep/<wb>/<section>, /prep/<wb>/print).
   const { prepWorkbooks } = loadModule(root, join(root, "lib/data/prep/index.ts"));
-  const prepPaths = new Set(["/prep", ...prepWorkbooks.flatMap((w) => [`/prep/${w.slug}`, `/prep/${w.slug}/print`, ...w.sections.map((s) => `/prep/${w.slug}/${s.slug}`)])]);
+  // Phase 3: print parts (/prep/<wb>/print/<part>) too.
+  const prepPaths = new Set(["/prep", ...prepWorkbooks.flatMap((w) => [
+    `/prep/${w.slug}`, `/prep/${w.slug}/print`,
+    ...(w.printParts ?? []).map((p) => `/prep/${w.slug}/print/${p.slug}`),
+    ...w.sections.map((s) => `/prep/${w.slug}/${s.slug}`),
+  ])]);
 
   const registrySrc = readFileSync(join(root, "lib/content/index.ts"), "utf8");
   const registryKeys = new Set([...registrySrc.matchAll(/\["([^"]+)","([^"]+)"\]/g)].map((m) => m[1]));
@@ -78,6 +83,8 @@ export function createResolver(root) {
 
     if (trackModulePaths.has(href)) return true;
     if (prepPaths.has(href)) return true;
+    // Prep practice files: static files under public/downloads/ (Phase 3).
+    if (href.startsWith("/downloads/") && !href.includes("..")) return existsSync(join(root, "public", ...decodeURIComponent(href).split("/")));
 
     let m = href.match(/^\/roadmaps\/([a-z0-9-]+)$/);
     if (m) return roadmapSlugs.has(m[1]);

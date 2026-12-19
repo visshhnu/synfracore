@@ -7,11 +7,13 @@
 // any other type, so a later phase adds the type, its renderer and its
 // check together. Phase 1: qa, glossary. Phase 2 (2026-12-19): note (text
 // and table blocks) and chart (a practice chart with its answer key).
+// Phase 3 (2026-12-19): task (SQL / Python / Power Query practice with code,
+// a stored output from a real run, or the result to check) and code blocks.
 
 export const LEVELS = ["Basic", "Intermediate", "Advanced", "Scenario"] as const;
 export type Level = (typeof LEVELS)[number];
 
-export const ITEM_TYPES = ["qa", "glossary", "note", "chart"] as const;
+export const ITEM_TYPES = ["qa", "glossary", "note", "chart", "task"] as const;
 export type ItemType = (typeof ITEM_TYPES)[number];
 
 /** How an item's facts were checked. Only the first three show a
@@ -22,6 +24,7 @@ export const VERIFICATION_STATUSES = [
   "code-list-checked", // every ICD-10-CM code checked against the FY code files
   "run-verified", // output produced by really running the code (SQL/Python)
   "author-reviewed", // a plain definition with no changing facts; no badge either way
+  "not-executed", // code written from vendor docs (Power Query M, DAX) that cannot run here
   "needs-verification", // not yet checked against a current source
 ] as const;
 export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
@@ -62,9 +65,16 @@ export type GlossaryItem = ItemBase & { type: "glossary"; terms: { term: string;
 /** A table. Cells are inline markdown (bold, italics, links). */
 export type Table = { columns: string[]; rows: string[][] };
 
-/** One block of a note: a markdown paragraph/list, or a table. (The site's
- * markdown renderer has no table plugin, so tables are data, not markdown.) */
-export type Block = { md: string } | { table: Table };
+/** Code shown with a Copy button. `lang` is a label only (no highlighting). */
+export type CodeBlock = { label: string; lang: string; code: string };
+
+/** One block of a note: a markdown paragraph/list, a table or code. (The
+ * site's markdown renderer has no table plugin, so tables are data.) */
+export type Block = { md: string } | { table: Table } | { code: CodeBlock };
+
+/** A result set from a REAL run, stored as produced (cells as text, "NULL"
+ * for null). `rows` may be the first rows only; `total` is the full count. */
+export type ResultSet = { cols: string[]; rows: string[][]; total: number };
 
 /** Reading content (a workflow step table, a rule, an OASIS item card).
  * Shown open; the tick means "read and understood". */
@@ -92,7 +102,31 @@ export type ChartItem = ItemBase & {
   emrCase: { id: string; title: string; related?: boolean };
 };
 
-export type PrepItem = QaItem | GlossaryItem | NoteItem | ChartItem;
+/** A practice task: question → (click path) → solution code → the verified
+ * output of a real run, or the result to check when the code can't run here
+ * (Power Query). Shown try-first: everything after the task is hidden until
+ * "Show solution". */
+export type TaskItem = ItemBase & {
+  type: "task";
+  /** The business question, markdown. */
+  task: string;
+  /** Where to try it first (one line, markdown). */
+  tryIn?: string;
+  /** Click path, one markdown line per step (Power Query labs). */
+  steps?: string[];
+  solution: CodeBlock[];
+  /** Stored output of a real run: result tables (SQL) or printed text (Python). */
+  output?: { label: string; sets?: ResultSet[]; text?: string };
+  /** The result to check, when there is no stored run. Markdown. */
+  expected?: string;
+  /** Shown after the output (e.g. the SQL Server version). */
+  after?: Block[];
+  /** SQL tasks: the SQLite version that CI re-runs (scripts/test-prep-sql.mjs):
+   * its own code, `same` when the MySQL query runs unchanged, or why there is none. */
+  sqlite?: { code: string } | { same: true } | { none: string };
+};
+
+export type PrepItem = QaItem | GlossaryItem | NoteItem | ChartItem | TaskItem;
 
 export type PrepSection = {
   /** Lowercase kebab, unique within the workbook (URL segment). */
@@ -119,5 +153,13 @@ export type PrepWorkbook = {
   links: { label: string; href: string }[];
   /** The workbook's mock test: a /practice set (shuffled MCQs). */
   mockTest?: { setSlug: string; title: string };
+  /** ICD-10-CM and SDOH checks apply (healthcare workbooks). */
+  healthcare?: boolean;
+  /** Practice files under public/downloads/prep/<workbook>/ (premium label).
+   * `bytes` is checked against the file by check:prep. */
+  downloads?: { file: string; bytes: number; use: string }[];
+  /** Print the workbook in parts (/prep/<wb>/print/<part>) when one page
+   * would be too heavy for the Worker (page weight = CPU). */
+  printParts?: { slug: string; title: string; sections: string[] }[];
   sections: PrepSection[];
 };

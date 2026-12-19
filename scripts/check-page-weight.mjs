@@ -43,6 +43,18 @@ export const PAGES = {
   "/prep/home-health/interview-questions": "prep/home-health/interview-questions",
   "/prep/home-health/sdoh": "prep/home-health/sdoh",
   "/practice/prep-home-health-mock": "practice/prep-home-health-mock",
+  // Phase 3 (2026-12-19), MIS: the workbook home, the heaviest sections
+  // (stored SQL/pandas outputs), every print part (each kept lighter than
+  // the homepage) and the mock test.
+  "/prep/mis": "prep/mis",
+  "/prep/mis/sql-tasks": "prep/mis/sql-tasks",
+  "/prep/mis/sql-tasks-advanced": "prep/mis/sql-tasks-advanced",
+  "/prep/mis/python-tasks": "prep/mis/python-tasks",
+  "/prep/mis/print/sql": "prep/mis/print/sql",
+  "/prep/mis/print/sql-advanced": "prep/mis/print/sql-advanced",
+  "/prep/mis/print/power-query-power-bi": "prep/mis/print/power-query-power-bi",
+  "/prep/mis/print/python-senior": "prep/mis/print/python-senior",
+  "/practice/prep-mis-mock": "practice/prep-mis-mock",
 };
 
 /** Bytes of the inline RSC payload (self.__next_f.push scripts) in an HTML page. */

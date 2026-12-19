@@ -1,12 +1,13 @@
-// Server component: the body of one prep item (answer, terms, note, chart;
+// Server component: the body of one prep item (answer, terms, note, chart, task;
 // teaching extras, sources, verification). Rendered on the server at build
 // time, so react-markdown never ships to the browser. Raw HTML in markdown
 // is not rendered (react-markdown's default), so content can't inject markup.
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
-import type { Block, ChartItem, PrepItem, Table } from "@/lib/data/prep/types";
+import type { Block, ChartItem, CodeBlock, PrepItem, ResultSet, Table, TaskItem } from "@/lib/data/prep/types";
 import { VERIFIED_STATUSES } from "@/lib/data/prep/types";
 import { CODE_DESCRIPTIONS } from "@/lib/data/prep/codeDescriptions";
+import CopyCodeButton from "./CopyCodeButton";
 
 const md = (text: string) => (
   <div className="prep-md">
@@ -32,8 +33,114 @@ function TableBlock({ table }: { table: Table }) {
   );
 }
 
+function CodeBlockView({ code }: { code: CodeBlock }) {
+  return (
+    <div className="prep-code">
+      <div className="prep-code-head">
+        <span>{code.label}</span>
+        <CopyCodeButton />
+      </div>
+      <pre>{code.code}</pre>
+    </div>
+  );
+}
+
 function Blocks({ blocks }: { blocks: Block[] }) {
-  return <>{blocks.map((b, i) => ("md" in b ? <div key={i}>{md(b.md)}</div> : <TableBlock key={i} table={b.table} />))}</>;
+  return (
+    <>
+      {blocks.map((b, i) =>
+        "md" in b ? <div key={i}>{md(b.md)}</div> : "table" in b ? <TableBlock key={i} table={b.table} /> : <CodeBlockView key={i} code={b.code} />
+      )}
+    </>
+  );
+}
+
+const NUM_CELL = /^-?\d+(?:\.\d+)?$/;
+
+/** A stored result set as a text grid, the way the MySQL client prints it.
+ * One string instead of one element per cell: the result tables were most
+ * of the SQL tasks page's weight (page weight = Worker CPU). */
+function resultGrid(set: ResultSet): string {
+  const w = set.cols.map((c, j) => Math.max(c.length, ...set.rows.map((r) => (r[j] ?? "").length)));
+  const line = "+" + w.map((n) => "-".repeat(n + 2)).join("+") + "+";
+  const row = (cells: string[], header: boolean) =>
+    "| " + cells.map((c, j) => (!header && NUM_CELL.test(c) ? c.padStart(w[j]) : c.padEnd(w[j]))).join(" | ") + " |";
+  return [line, row(set.cols, true), line, ...set.rows.map((r) => row(r, false)), line].join("\n");
+}
+
+function ResultTable({ set }: { set: ResultSet }) {
+  const shown = set.rows.length;
+  return (
+    <>
+      <div className="prep-code"><pre className="prep-grid" aria-label="Result table">{resultGrid(set)}</pre></div>
+      <div className="prep-dim">{shown < set.total ? `Showing ${shown} of ${set.total} rows` : `${set.total} row${set.total === 1 ? "" : "s"}`}</div>
+    </>
+  );
+}
+
+function TaskSolution({ item }: { item: TaskItem }) {
+  const sets = item.output?.sets ?? [];
+  return (
+    <>
+      {item.steps && item.steps.length > 0 && (
+        <>
+          <div className="prep-label">Click path</div>
+          <ol className="prep-steps">{item.steps.map((s, i) => <li key={i}>{inline(s)}</li>)}</ol>
+        </>
+      )}
+      <div className="prep-label">Solution</div>
+      {item.solution.map((c, i) => <CodeBlockView key={i} code={c} />)}
+      {item.output && (
+        <>
+          <div className="prep-label">{item.output.label}</div>
+          {sets.map((s, i) => (
+            <div key={i}>
+              {sets.length > 1 && <div className="prep-dim" style={{ marginTop: "6px" }}>Result set {i + 1}</div>}
+              <ResultTable set={s} />
+            </div>
+          ))}
+          {item.output.text !== undefined && <div className="prep-code"><pre>{item.output.text}</pre></div>}
+        </>
+      )}
+      {item.expected && (
+        <>
+          <div className="prep-label">Expected result</div>
+          {md(item.expected)}
+        </>
+      )}
+      {item.after && <Blocks blocks={item.after} />}
+      {/* The SQLite code itself stays in the data (re-run by test:prep-sql),
+          not on the page: showing it doubled the heaviest page's weight. */}
+      {item.sqlite && (
+        <div className="prep-meta">
+          {"none" in item.sqlite
+            ? `No SQLite version: ${item.sqlite.none}`
+            : "same" in item.sqlite
+              ? "Re-checked on every build: this query runs unchanged in SQLite on the downloadable CSVs and gives the output above."
+              : "Re-checked on every build: a SQLite version of this query (SQLite's own date functions) runs on the downloadable CSVs and gives the output above."}
+        </div>
+      )}
+    </>
+  );
+}
+
+function TaskBody({ item, expanded }: { item: TaskItem; expanded: boolean }) {
+  return (
+    <div>
+      {md(item.task)}
+      {expanded ? (
+        <TaskSolution item={item} />
+      ) : (
+        <>
+          {item.tryIn && <p className="prep-hint">{inline(item.tryIn)}</p>}
+          <details className="prep-reveal">
+            <summary>Show solution</summary>
+            <div><TaskSolution item={item} /></div>
+          </details>
+        </>
+      )}
+    </div>
+  );
 }
 
 function ChartKey({ item }: { item: ChartItem }) {
@@ -87,24 +194,27 @@ export function VerificationNote({ item }: { item: PrepItem }) {
   const v = item.verification;
   const checked = VERIFIED_STATUSES.includes(v.status);
   const needs = v.status === "needs-verification";
-  if (!checked && !needs && !item.volatile) return null;
+  const notRun = v.status === "not-executed";
+  if (!checked && !needs && !notRun && !item.volatile) return null;
   return (
     <div className={needs ? "prep-meta prep-needs" : "prep-meta"}>
       {needs && <strong>Needs verification — recheck against current source. </strong>}
       {checked && <strong>Checked {v.checkedOn}. </strong>}
+      {notRun && <strong>Written from Microsoft docs, not executed. </strong>}
       {v.method}
       {item.volatile && <> Last checked: {item.volatile.lastChecked}.</>}
     </div>
   );
 }
 
-/** `expanded`: the print view, where a chart's answer key is shown open. */
+/** `expanded`: the print view, where a chart's answer key and a task's solution are shown open. */
 export default function PrepItemBody({ item, expanded = false }: { item: PrepItem; expanded?: boolean }) {
   return (
     <div>
       {item.type === "qa" && md(item.answer)}
       {item.type === "note" && <Blocks blocks={item.body} />}
       {item.type === "chart" && <ChartBody item={item} expanded={expanded} />}
+      {item.type === "task" && <TaskBody item={item} expanded={expanded} />}
       {item.type === "glossary" && (
         <dl style={{ display: "grid", gridTemplateColumns: "minmax(90px, max-content) 1fr", gap: "6px 14px", margin: 0, fontSize: "14px", lineHeight: 1.6 }}>
           {item.terms.map((t) => (

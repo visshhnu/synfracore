@@ -1,21 +1,16 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getWorkbook, prepWorkbooks } from "@/lib/data/prep";
-import { itemLabel } from "@/lib/data/prep/present";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
-import PrepItemBody from "@/components/prep/PrepItemBody";
-import PrintButton from "@/components/prep/PrintButton";
-import PrintException from "@/components/print/PrintException";
-import PremiumBadge from "@/components/question-bank/PremiumBadge";
+import PrepPrintView from "@/components/prep/PrepPrintView";
 
 type Props = { params: Promise<{ workbook: string }> };
 
-// Static, prerendered. Every item open, for printing or saving as PDF.
-// The site-wide print block in app/globals.css (`body * { display: none }`)
-// is lifted on THIS page only, by <PrintException> below: printing the
-// workbook is part of the approved design (Phase 0 c). Navbar/footer and
-// anything marked .no-print stay hidden in print.
+// Static, prerendered. A workbook with `printParts` (MIS, Phase 3) is too
+// heavy to print as one page (page weight = Worker CPU), so this page lists
+// its parts (/prep/<wb>/print/<part>); any other workbook prints whole here.
 export const dynamicParams = false;
 export function generateStaticParams() {
   return prepWorkbooks.map((w) => ({ workbook: w.slug }));
@@ -26,39 +21,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...pageMetadata({ title: `${w?.title ?? "Prep workbook"} — printable`, description: w?.summary ?? "", path: `/prep/${w?.slug ?? ""}/print` }), robots: { index: false, follow: true } };
 }
 
-// The print exception itself is shared (components/print/PrintException);
-// these rules only set the printed colours and keep items whole.
-const PRINT_EXTRA_CSS = `@media print {
-  html body .prep-print, html body .prep-print * { color: #111 !important; background: #fff !important; }
-  html body .prep-print .prep-item { break-inside: avoid; }
-}`;
-
 export default async function PrintPage({ params }: Props) {
   const w = getWorkbook((await params).workbook);
   if (!w) notFound();
+  if (!w.printParts) return <PrepPrintView w={w} sections={w.sections} />;
+  const titles = new Map(w.sections.map((s) => [s.slug, s.title]));
   return (
-    <div className="prep-print" style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 20px 80px" }}>
-      <PrintException scope=".prep-print" />
-      <style>{PRINT_EXTRA_CSS}</style>
+    <div style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 20px 80px" }}>
       <Crumbs trail={[{ label: "Prep workbooks", href: "/prep" }, { label: w.title, href: `/prep/${w.slug}` }, { label: "Printable" }]} />
-      <PrepHeading>{w.title}</PrepHeading>
-      {/* Premium option B (owner, 2026-12-18): label only, no gating. */}
-      <div style={{ marginBottom: "14px" }}><PremiumBadge size="md" /></div>
+      <PrepHeading>{w.title}: printable</PrepHeading>
       <Banner text={w.banner} color={w.color} />
-      <PrintButton color={w.color} />
-      {w.sections.map((s) => (
-        <section key={s.slug} style={{ marginBottom: "28px" }}>
-          <h2 style={{ fontSize: "20px", fontWeight: 800, color: "var(--text-1)", margin: "0 0 12px" }}>{s.title}</h2>
-          {s.items.map((i) => (
-            <div key={i.id} className="prep-item">
-              <div className="prep-item-title">
-                {itemLabel(i) && <span className="prep-dim" style={{ marginRight: "8px" }}>{itemLabel(i)}</span>}{i.title} <span className="prep-dim">({i.level})</span>
-              </div>
-              <PrepItemBody item={i} expanded />
-            </div>
-          ))}
-        </section>
-      ))}
+      <p style={{ fontSize: "14px", color: "var(--text-3)", lineHeight: 1.7 }}>This workbook prints in {w.printParts.length} parts, every answer open. Open a part, then print it or save it as PDF.</p>
+      <ul style={{ paddingLeft: "20px", lineHeight: 1.9 }}>
+        {w.printParts.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/prep/${w.slug}/print/${p.slug}`} prefetch={false} style={{ color: w.color, fontWeight: 600 }}>{p.title}</Link>
+            <span style={{ fontSize: "12px", color: "var(--text-4)" }}> — {p.sections.map((s) => titles.get(s) ?? s).join(", ")}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

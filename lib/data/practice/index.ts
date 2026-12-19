@@ -27,6 +27,7 @@ import { cybersecurityLevel2Practice } from "./sets/cybersecurity-level-2";
 import { cybersecurityLevel3Practice } from "./sets/cybersecurity-level-3";
 import { cybersecurityMockExam } from "./sets/cybersecurity-mock-exam";
 import { prepHomeHealthMock } from "./sets/prep-home-health-mock";
+import { prepMisMock } from "./sets/prep-mis-mock";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -51,8 +52,9 @@ export const practiceSets: PracticeSet[] = [
   cybersecurityLevel1Practice,
   cybersecurityLevel2Practice,
   cybersecurityLevel3Practice,
-  // Prep workbook mock test (/prep/home-health links here).
+  // Prep workbook mock tests (/prep/home-health and /prep/mis link here).
   prepHomeHealthMock,
+  prepMisMock,
 ];
 
 // SEC1 Stage 3: timed mock exams. Validated like every set (the sets folder

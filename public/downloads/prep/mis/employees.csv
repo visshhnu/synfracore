@@ -1,0 +1,13 @@
+emp_id,emp_name,designation,manager_id,join_date
+1,Ravi K.,MIS & Ops Head,,2018-06-01
+2,Sneha M.,Team Lead,1,2019-03-15
+3,Arjun P.,Team Lead,1,2020-01-10
+4,Priya D.,Claims Processor,2,2021-07-01
+5,Kiran T.,Claims Processor,2,2022-02-14
+6,Anitha S.,Claims Processor,2,2021-11-20
+7,Suresh N.,Claims Processor,2,2023-04-03
+8,Divya B.,Claims Processor,3,2022-08-08
+9,Mahesh L.,Claims Processor,3,2020-09-21
+10,Lakshmi G.,Claims Processor,3,2024-01-08
+11,Rahul C.,Claims Processor,3,2023-10-16
+12,Bhavana J.,Claims Processor,2,2025-05-05
