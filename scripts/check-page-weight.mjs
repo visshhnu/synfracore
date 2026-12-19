@@ -43,6 +43,11 @@ export const PAGES = {
   "/prep/home-health/interview-questions": "prep/home-health/interview-questions",
   "/prep/home-health/sdoh": "prep/home-health/sdoh",
   "/practice/prep-home-health-mock": "practice/prep-home-health-mock",
+  // Home Health print split into 4 parts (2026-12-19; was one 599 KB page).
+  "/prep/home-health/print/basics": "prep/home-health/print/basics",
+  "/prep/home-health/print/coding": "prep/home-health/print/coding",
+  "/prep/home-health/print/practice-charts": "prep/home-health/print/practice-charts",
+  "/prep/home-health/print/interview": "prep/home-health/print/interview",
   // Phase 3 (2026-12-19), MIS: the workbook home, the heaviest sections
   // (stored SQL/pandas outputs), every print part (each kept lighter than
   // the homepage) and the mock test.

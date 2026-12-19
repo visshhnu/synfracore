@@ -43,7 +43,9 @@
 //        result sets or text) or an expected result; code blocks need a label
 //        and code. A section with `sqlite` in EXPECTED needs every task's
 //        SQLite version (code, same, or why none); `ids` pins its exact ids.
-//      - "run-verified" only on a task with a stored output; "not-executed"
+//      - "run-verified" only on a task with a stored output, or on a non-task
+//        item whose method names an outside run ("Run by … on … (date): …",
+//        e.g. the tech lead's pandas 3.0.5 checks); "not-executed"
 //        needs a cited source (the Microsoft docs it was written from).
 //      - Stored run outputs (lib/data/prep/<wb>/*-results.json) are byte for
 //        byte the source workbook's build/*_results.json (RESULT_COPIES).
@@ -322,7 +324,7 @@ export function checkWorkbooks(workbooks, ctx) {
           if (item.volatile && v.status === "author-reviewed") p(I, "a volatile item must be source-checked or marked needs-verification");
           if (v.status === "source-checked" && (item.sources ?? []).length === 0) p(I, "source-checked but no source cited");
           if (v.status === "not-executed" && (item.sources ?? []).length === 0) p(I, "not-executed but no source cited (the docs it was written from)");
-          if (v.status === "run-verified" && !(item.type === "task" && item.output)) p(I, "run-verified but there is no stored output");
+          if (v.status === "run-verified" && !(item.type === "task" && item.output) && !(item.type !== "task" && /^Run by .+ on .+\(\d{4}-\d\d-\d\d\): \S/.test(v.method ?? ""))) p(I, "run-verified but there is no stored output (or, for a non-task item, a method that names the run: \"Run by … on … (YYYY-MM-DD): …\")");
         }
         if (item.volatile && !DATE_RE.test(item.volatile.lastChecked ?? "")) p(I, "volatile.lastChecked must be YYYY-MM-DD");
 
@@ -572,6 +574,7 @@ function selfTest(workbooks, ctx) {
   expectHit("task without output or expected", (wb) => { const t = misItem(wb, "pq1"); delete t.expected; delete t.output; }, "stored output or an expected result");
   expectHit("result row with a missing cell", (wb) => { misItem(wb, "s01").output.sets[0].rows[0].pop(); }, "a result row has");
   expectHit("run-verified without output", (wb) => { const t = misItem(wb, "pq2"); t.verification.status = "run-verified"; }, "no stored output");
+  expectHit("Q&A run-verified without a named run", (wb) => { misItem(wb, "pyq11").verification = { status: "run-verified", method: "Ran it.", checkedOn: "2026-12-19" }; }, "no stored output");
   expectHit("not-executed without a source", (wb) => { const t = misItem(wb, "pq3"); t.sources = []; }, "not-executed but no source");
   expectHit("code block without code", (wb) => { misItem(wb, "sql-execution-order").body[0].code.code = ""; }, "needs a label, lang and code");
   expectHit("download size drift", (wb) => { mis(wb).downloads[0].bytes += 1; }, "downloads says");

@@ -45,9 +45,9 @@
     "rsc": 54854
   },
   "/prep/home-health/print": {
-    "html": 591940,
-    "inlineRsc": 354816,
-    "rsc": 313024
+    "html": 83237,
+    "inlineRsc": 34555,
+    "rsc": 30747
   },
   "/prep/home-health/practice-charts": {
     "html": 213527,
@@ -73,6 +73,26 @@
     "html": 169850,
     "inlineRsc": 47099,
     "rsc": 42169
+  },
+  "/prep/home-health/print/basics": {
+    "html": 218676,
+    "inlineRsc": 120850,
+    "rsc": 106142
+  },
+  "/prep/home-health/print/coding": {
+    "html": 222418,
+    "inlineRsc": 121783,
+    "rsc": 108052
+  },
+  "/prep/home-health/print/practice-charts": {
+    "html": 186836,
+    "inlineRsc": 100441,
+    "rsc": 88391
+  },
+  "/prep/home-health/print/interview": {
+    "html": 229504,
+    "inlineRsc": 125826,
+    "rsc": 112134
   },
   "/prep/mis": {
     "html": 105505,

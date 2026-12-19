@@ -57,7 +57,7 @@ const RAW: PracticeQuestion[] = [
   { "id":"prep-mis-mock-37","domain":"Python","question":"Fastest way to build a column with 3 conditions:","options":["for loop","apply with lambda","np.select","iterrows"],"correct":2,"explanation":"Vectorised; loops/apply are much slower." },
   { "id":"prep-mis-mock-38","domain":"Python","question":"Combine 12 monthly CSVs correctly:","options":["Append inside a loop with DataFrame.append","Build a list and pd.concat once","Merge each file","Read only the first file"],"correct":1,"explanation":"DataFrame.append was removed in pandas 2.0; concat once." },
   { "id":"prep-mis-mock-39","domain":"Python","question":"Writing values into an EXISTING formatted Excel template:","options":["xlsxwriter","openpyxl","csv module","to_html"],"correct":1,"explanation":"xlsxwriter cannot edit existing files." },
-  { "id":"prep-mis-mock-40","domain":"Python","question":"pd.to_datetime(..., format='mixed', dayfirst=True) on '2026-10-01' gave:","options":["1-Oct-2026","10-Jan-2026 (silently wrong)","Error","NaT"],"correct":1,"explanation":"Found while testing this guide (P02). Parse each known format explicitly." },
+  { "id":"prep-mis-mock-40","domain":"Python","question":"pd.to_datetime(..., format='mixed', dayfirst=True) on '2026-10-01' gave:","options":["1-Oct-2026","10-Jan-2026 (silently wrong)","Error","NaT"],"correct":1,"explanation":"Run by the tech lead on pandas 3.0.5 (2026-12-19): the ISO date is silently read day-first. See P02: parse each known format explicitly." },
 ];
 
 export const prepMisMock: PracticeSet = {

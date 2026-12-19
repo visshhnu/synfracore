@@ -2,7 +2,7 @@
 // Converted 2026-12-19 from docs/source-material/prep-workbooks/mis/build/content_rest.py (PY_QA);
 // this file is now the source (the build/*.py files are history).
 import type { PrepSection } from "../types";
-import { authorReviewed, needsCheck, pandas3, pythonInExcel, V } from "./sources";
+import { authorReviewed, externalRun, needsCheck, pandas3, pythonInExcel, V } from "./sources";
 
 export const pythonQuestions: PrepSection = {
   slug: "python-questions",
@@ -128,7 +128,7 @@ export const pythonQuestions: PrepSection = {
       answer: "Copy-on-Write is the only mode: any subset behaves as a copy, so chained assignment like `df[df.a > 0]['b'] = 1` never changes df (use .loc in one step); SettingWithCopyWarning is gone. Strings are inferred as the new `str` dtype instead of object, so code checking `dtype == object` must change. Many long-deprecated functions were removed. Recommended upgrade path: move to pandas 2.3 first, fix all warnings, then upgrade.",
       sources: [pandas3],
       volatile: V,
-      verification: needsCheck("Copy-on-Write as the only mode, chained assignment never working, the new str dtype and the 'upgrade to 2.3 first' path were read in the pandas 3.0.0 release notes; the SettingWithCopyWarning line is not yet checked."),
+      verification: externalRun("pandas.errors has no SettingWithCopyWarning. Copy-on-Write as the only mode, chained assignment never working, the new str dtype and the 'upgrade to 2.3 first' path were read in the pandas 3.0.0 release notes."),
     },
     {
       id: "pyq13",

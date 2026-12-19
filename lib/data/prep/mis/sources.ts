@@ -49,9 +49,17 @@ export const sqlRunVerified = (hasSqlite: boolean): Verification => ({
     : "Output stored from a real run on MariaDB 10.11 (MySQL-compatible) against mis_practice_load.sql. No SQLite version, so the build does not re-run it.",
   checkedOn: CHECKED,
 });
-export const pyRunVerified = (): Verification => ({
+export const pyRunVerified = (extra = ""): Verification => ({
   status: "run-verified",
-  method: "Output stored from a real run on pandas 3.0.5 against the practice CSVs. Not re-run by this site's build (no pandas job).",
+  method: `Output stored from a real run on pandas 3.0.5 against the practice CSVs. Not re-run by this site's build (no pandas job).${extra ? " " + extra : ""}`,
+  checkedOn: CHECKED,
+});
+/** A claim with no stored output, confirmed by a named run outside this
+ * site's build. check:prep accepts run-verified without an output only on a
+ * non-task item whose method starts "Run by … on …". */
+export const externalRun = (what: string): Verification => ({
+  status: "run-verified",
+  method: `Run by the tech lead on pandas 3.0.5 (${CHECKED}): ${what}`,
   checkedOn: CHECKED,
 });
 

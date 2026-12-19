@@ -33,6 +33,15 @@ export const homeHealth: PrepWorkbook = {
     { label: "Interview questions", href: "/interview/home-health-coder" },
   ],
   mockTest: { setSlug: "prep-home-health-mock", title: "Mock test: 40 questions on OASIS, POC, SDOH, coding and PDGM" },
+  // Print view split by part (2026-12-19): the one-page print was 599 KB,
+  // the heaviest page on the site. Parts follow the section order; item ids
+  // and ticks are unchanged (check:prep: each section in exactly one part).
+  printParts: [
+    { slug: "basics", title: "Part 1: Plan, doubts, glossary, workflow, OASIS and plan of care", sections: ["one-hour-plan", "doubts", "glossary", "workflow", "oasis", "plan-of-care"] },
+    { slug: "coding", title: "Part 2: Coding rules, SDOH and OASIS item cards", sections: ["coding-rules", "sdoh", "oasis-items"] },
+    { slug: "practice-charts", title: "Part 3: Practice charts with answer keys", sections: ["practice-charts"] },
+    { slug: "interview", title: "Part 4: Interview questions, HR and company rounds, study plan", sections: ["oasis-pdgm-questions", "hr-round", "interview-questions", "company-round", "study-plan"] },
+  ],
   sections: [
     oneHourPlan, doubts, glossary, workflow, oasis, planOfCare, codingRules, sdoh,
     oasisItems, practiceCharts, oasisPdgmQuestions, hrRound, interviewQuestions, companyRound, studyPlan,

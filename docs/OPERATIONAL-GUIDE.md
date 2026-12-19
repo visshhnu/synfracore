@@ -933,6 +933,10 @@ covered by the architecture overview above.
       the parts. MIS has 4 (SQL S01–S13; SQL S14–S26 + Q&A; Power Query +
       Power BI; Python + senior + plan), each lighter than the homepage,
       because one page would be too heavy (page weight = Worker CPU).
+      Home Health got the same split on 2026-12-19 (its one print page was
+      599 KB, the heaviest on the site): 4 parts (plan to plan of care;
+      coding rules + SDOH + OASIS items; practice charts; interview, HR,
+      company round + study plan), 187–230 KB each. Item ids unchanged.
   - Decisions (owner, 2026-12-18): HR = 9 items; SQL/Python show verified
     stored output (CI re-runs the SQLite versions with `node:sqlite`; no
     sql.js, no MariaDB job, no Python job); mock tests + downloads carry the
@@ -1686,9 +1690,10 @@ data centre this site is served from, not the Worker.
   since 2026-12-19 `practice-charts`, `coding-rules`,
   `interview-questions`, `sdoh` and `/practice/prep-home-health-mock`, and
   for MIS `/prep/mis`, `sql-tasks`, `sql-tasks-advanced`, `python-tasks`, its
-  four `print/<part>` pages and `/practice/prep-mis-mock` — the
-  print page grows with every new section, so raise its budget in the same
-  reviewed change; MIS keeps every print part lighter than `/`) grows past
+  four `print/<part>` pages and `/practice/prep-mis-mock`, and Home
+  Health's four `print/<part>` pages — a print part grows with every new
+  section in it, so raise its budget in the same reviewed change; every
+  print part is kept lighter than `/`) grows past
   `scripts/perf/page-weight-budget.json` + 10 % (raw HTML, inline RSC, .rsc).
   Runs at the end of `pages:build` (a heavier page stops the build before
   upload) and in predeploy when build output exists. To accept a deliberate
