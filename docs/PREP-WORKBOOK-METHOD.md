@@ -1,0 +1,425 @@
+# Prep Workbook Method
+
+How the three prep workbooks (Home Health Coding, MIS, Excel & VBA) were
+built, and how to build the next one the same way. Written 2026-12-19,
+after Phases 0–5 (commits `0dc4d31` → `6110fe5`) and Dashboard v2.
+
+Who this is for: anyone adding or changing a workbook under `/prep`,
+whether the owner, Claude Code or a contributor. Every rule below is either
+enforced by a named check or marked **(practice, not enforced)**.
+
+Live today:
+
+| Workbook | Slug | Sections | Items | Mock test | Healthcare checks | Downloads | Print parts |
+|---|---|---|---|---|---|---|---|
+| Home Health Coding | `home-health` | 15 | 125 | 40 MCQ | yes | none | 4 |
+| MIS | `mis` | 16 | 159 | 40 MCQ | no | 14 files | 4 |
+| Excel & VBA | `excel-vba` | 9 | 89 | 30 MCQ | no | 6 files | 4 |
+
+---
+
+## 1. Source material rules
+
+1. **Original material only.** Each workbook starts from the founder's own
+   finished guide, kept in `docs/source-material/prep-workbooks/<wb>/`:
+   - `build/*.py` (content source of truth),
+   - `reference.html` (how it looks and behaves),
+   - `practice-files/` (the data).
+
+   Never use exam dumps, leaked papers, or vendor or course material.
+   The copy checks (§7) catch overlap with site content, but they cannot
+   detect a real exam dump. That part is the author's responsibility.
+2. **Fictional data only, SynfraCore-branded.** Hospitals, insurers,
+   corporates and TPAs carry the SynfraCore brand plus a number, for
+   example "SynfraCore City Hospital 23" or "SynfraCore Assurance 01 Ltd".
+   People are a first name plus a one-letter initial ("Kiran T."). HR-round
+   answers use a fictional sample candidate and `<your …>` placeholders.
+   Every page carries a banner saying the data is fictional
+   (`PrepWorkbook.banner`).
+3. **No personal data.** This means no real names, employers, salaries or
+   contact details, in content or in downloads. It is enforced by the
+   denylist, which holds hashes only:
+   - `scripts/prep/pii-denylist.json` holds **SHA-256 hashes** of lowercase
+     words and word pairs. The readable list stays outside the repo, which
+     is public.
+   - The owner supplies new entries. To hash them, run
+     `node scripts/check-prep.mjs --hash-file <path outside the repo>` and
+     paste only the hashes into the JSON.
+   - `check:prep` scans every item's text, every mock-test question, option
+     and explanation, and every text download (`.csv .sql .md .txt .bas`).
+     It reports the item and field, never the matched value.
+   - Never commit a real name in plain text anywhere: not in content, a
+     test, a commit message or a doc.
+4. **Item counts are a parity contract.** The source README's "Item counts"
+   become `EXPECTED` in `scripts/check-prep.mjs` (and `EXPECTED_MOCK` for
+   the mock test). If a conversion drops or adds an item, the check fails.
+5. **Reproducible generators.** The generators under `build/` regenerate the
+   data and the stored outputs. A rebuild must be reproducible, so record
+   the tool versions in the source README. For example, the 2026-12-16
+   rebrand re-ran everything on pandas 3.0.5 and MariaDB 10.11.20 and got
+   byte-identical files.
+
+## 2. Content model
+
+Typed data in `lib/data/prep/`, not JSX. Types are in `lib/data/prep/types.ts`.
+
+```
+Workbook  (lib/data/prep/<wb>/index.ts, registered in lib/data/prep/index.ts)
+└─ Section  (lib/data/prep/<wb>/<section>.ts — one file per section; the
+   │         sitemap reads the "last updated" date from this exact path)
+   └─ Item  (type: qa | glossary | note | chart | task)
+```
+
+- **Workbook fields:**
+  - `slug`, `title`, `summary`.
+  - `tagline`: plain text, under 100 characters.
+  - `banner`, `color`, `links`.
+  - `mockTest?` (a `/practice` set slug).
+  - `healthcare?`: turns on the ICD-10-CM, SDOH and I69 checks.
+  - `downloads?` and `printParts?`.
+- **Section fields:**
+  - `slug`: lowercase kebab, unique, and never `print`.
+  - `title`, `intro`.
+  - `countLabel?`: replaces the automatic count on the workbook home.
+- **Item fields (all types):**
+  - `id`: lowercase kebab, unique within the workbook.
+  - `level`: Basic, Intermediate, Advanced or Scenario.
+  - `title`, `tags`, `sources` (https only).
+  - `verification`: `{ status, method, checkedOn }`.
+  - Optional: `whyItMatters`, `mistake { mistake, fix }`, and
+    `volatile { lastChecked }` for facts that change.
+- **Item types:**
+
+  | Type | Use | Rendered as |
+  |---|---|---|
+  | `qa` | question → answer | try-first: answer hidden until opened |
+  | `glossary` | a group of terms | definition list |
+  | `note` | reading content: markdown, `table` and `code` blocks | open |
+  | `chart` | fictional practice chart: excerpt, task, answer-key codes, findings, scoring, linked Practice EMR case | try-first |
+  | `task` | practice: question, `tryIn`, `steps`, solution code, stored `output` **or** `expected`, `after`, `sqlite` | try-first |
+
+- **Ids are permanent.** `PrepItem.id` is stored as
+  `lesson_progress.section_slug` and the workbook slug as `technology_slug`.
+  Renaming either orphans learners' ticks: see the slug-rename procedure in
+  `CLAUDE.md`.
+- **Adding a new item type** means adding three things together: the type
+  in `ITEM_TYPES`, its renderer in `components/prep/PrepItemBody.tsx`, and
+  its check in `check:prep`. `check:prep` fails on any type without a
+  renderer.
+- **Structure order (practice, not enforced).** This is the order the
+  owner's spec set, and the three workbooks follow it:
+  1. 1-hour plan
+  2. Doubts answered simply
+  3. Plain-English glossary (every short form expanded)
+  4. How the work flows
+  5. Core concepts
+  6. Rules that cause most errors
+  7. Practice with answer keys and expected results
+  8. Item cards with "common mistake and fix"
+  9. Interview Q&A, Basic → Scenario
+  10. Generic HR round
+  11. Company / adjacent basics
+  12. Mock test
+  13. Study plan
+- **Writing rules (practice, not enforced):**
+  - Simple English, short sentences, one idea per sentence.
+  - Expand every abbreviation the first time.
+  - An example for every rule.
+  - Indian context where it helps (lakh/crore, April–March FY, IRDAI).
+  - "Why it matters in the interview" on practice items.
+  - No unsourced superlatives. The Phase 5 quality pass softened five, such
+    as "the most asked".
+
+## 3. Verification statuses
+
+Every item has exactly one status. The UI shows it in `VerificationNote`
+(`components/prep/PrepItemBody.tsx`).
+
+| Status | What it requires | Who / how | What the page shows | Enforced by |
+|---|---|---|---|---|
+| `source-checked` | Facts read against the cited official source on `checkedOn`; source in `sources` | Author reads the source | "Checked <date>." + method | `check:prep`: https source, ISO date |
+| `code-list-checked` | Every ICD-10-CM code checked against the FY 2027 code files | Script (`scripts/lib/icd10-check.mjs`) | "Checked <date>." | `check:prep` checks 4 and 9 (healthcare workbooks) |
+| `run-verified` | Output produced by really running the code (§4) | Real run, stored | "Checked <date>." + output | `check:prep` + `test:prep-sql` |
+| `author-reviewed` | A plain definition with no facts that change | Author | No badge | `check:prep`: never on a `volatile` item |
+| `not-executed` | Code written from vendor docs that cannot run here (Power Query M, DAX) | Author, citing the docs | "Written from Microsoft docs, not executed." | `check:prep`: needs a cited source |
+| `data-checked` | Excel: the expected value is recomputed from the practice data on every build; the formula is not run in Excel | `test:prep-excel` | "Expected result re-checked against the practice data (<date>); formula not run in Excel." | `check:prep` (task with `expected`) + `test:prep-excel` |
+| `code-reviewed` | VBA: reviewed line by line, not executed in Excel | Author | "Reviewed line by line, not executed in Excel." | `check:prep`: any item showing VBA code must be `code-reviewed` (or needs-verification), and vice versa |
+| `needs-verification` | Not yet checked against a current source | n/a | "Needs verification — recheck against current source." | n/a: this is the honest default |
+
+Rules:
+
+- Only `source-checked`, `code-list-checked` and `run-verified`
+  (`VERIFIED_STATUSES`) show a "Checked" badge. Never upgrade a status
+  without doing the check it names.
+- `volatile { lastChecked }` is required on any fact that changes: rules,
+  versions, payment thresholds, product limits, regulator timelines. The
+  page prints "Last checked: <date>".
+- The `not-executed` label is worded for Microsoft docs. A new domain whose
+  unrunnable code comes from another vendor must generalise that label
+  first.
+- Current counts:
+
+  | Workbook | Needs verification | Not executed | Data-checked | Code-reviewed | Run-verified |
+  |---|---|---|---|---|---|
+  | `home-health` | 40 of 125 | – | – | – | – |
+  | `mis` | 4 of 159 | 11 | – | – | 42 |
+  | `excel-vba` | 3 of 89 | – | 14 | 24 | – |
+
+## 4. Run-verified: who, what, when
+
+A page never shows an output that was not produced by a real run.
+
+| What | Who ran it | Where / engine | When | Stored in | Re-checked in CI |
+|---|---|---|---|---|---|
+| 27 MIS SQL tasks | Source-workbook author | MariaDB 10.11 (10.11.20 on the 2026-12-16 rebuild) against `practice-files/mis_practice_load.sql` | at source build; re-run 2026-12-16 | `mis/build/sql_results.json` → copied **byte for byte** to `lib/data/prep/mis/sql-results.json` | `test:prep-sql` re-runs each task's SQLite version on the downloadable CSVs |
+| 14 MIS Python tasks | Source-workbook author | pandas 3.0.5 on the CSVs | same | `mis/build/py_results.json` → `lib/data/prep/mis/py-results.json` (byte for byte) | No pandas job (Phase 0 decision); the byte-copy check only |
+| Non-task facts (e.g. MIS mock Q40, the P02 note, pyq12) | The tech lead | pandas 3.0.5 | 2026-12-19 | The item's `verification.method` | `check:prep` requires the method to read `Run by <who> on <what> (<YYYY-MM-DD>): <what was checked>` |
+| Excel expected answers | Source-workbook author | pandas on the practice workbook | at source build | `excel-vba/build/answers.json` → `lib/data/prep/excel-vba/answers.json` (byte for byte) | `test:prep-excel` recomputes each number in JS (status `data-checked`, not run-verified) |
+
+Rules:
+
+1. A `task` may be `run-verified` only with a stored `output`. A non-task
+   item may be `run-verified` only with a "Run by … on … (date): …" method.
+2. Stored outputs are copies of the source files, never edited by hand.
+   `RESULT_COPIES` in `check-prep.mjs` lists each pair.
+3. For SQL, `sqlite` is required on every task. It holds the SQLite code,
+   or `same` when the MySQL query runs unchanged, or `none: "<why>"`.
+   - `none` tasks are listed, not run.
+   - `test:prep-sql` compares the last result set. Rows that tie on the
+     `ORDER BY` columns (`ORDER_KEYS`) may come in any order.
+   - It also re-counts the dataset facts the "Start here" page states.
+4. If a new engine can't run something, don't fake it. Use `not-executed`,
+   `data-checked` or `code-reviewed`, with the label the page shows.
+
+## 5. Healthcare review gate
+
+Applies to a workbook with `healthcare: true` (today: `home-health`).
+
+1. **Banner until an expert review is recorded:** "Fictional patients. Not
+   yet reviewed by a certified coder." (owner spec, Phase 2). Recording a
+   review is not built yet. A record of who reviewed, on what date and
+   which items is the open decision (§11), and it is the only thing that
+   may remove this banner.
+2. **Codes are machine-checked, never typed:**
+   - Every code-shaped token in the text must be a FY 2027 billable code, a
+     real category, or a family with a trailing dash ("Z59.1-").
+   - Every chart answer-key code must be **billable**.
+   - Code descriptions live only in `lib/data/prep/codeDescriptions.ts`,
+     generated with `node scripts/check-prep.mjs --write-code-descriptions`.
+     Never type a description by hand.
+3. **One SDOH rule with the Practice EMR.** An OASIS SDOH item named next
+   to a Z code must lead to `SDOH_ITEM_CODE`'s code in
+   `lib/emr-practice/sdohRules.ts`.
+4. **Known-trap test.** I69.352 is left dominant; I69.353 is right
+   non-dominant. Chart c06 must key I69.353.
+5. **Owner/clinical review edits come back as their own commit.** Examples:
+   `27de20e` and `4e37078` (Phase 2 review).
+   - Anything the reviewer could not confirm becomes `needs-verification`,
+     not a softer wording.
+   - PDGM points/thresholds and OASIS-version facts are `volatile`.
+6. **Practice charts link to Practice EMR cases** (`emrCase`); they never
+   copy them. Every EMR case must match exactly one chart (`check:prep`
+   check 10).
+7. **BCHHC exam-bank tables and the 10 BCHHC mock papers are permanently
+   off-limits.** Never read, reuse or write them from a workbook.
+
+## 6. The checks (all in `npm run predeploy`)
+
+| Command | What it fails on |
+|---|---|
+| `npm run check:prep` (+ `--self-test`) | Schema and ids; README count parity (`EXPECTED`, `EXPECTED_MOCK`); every link resolves; healthcare-only ICD-10-CM / SDOH / I69 checks; personal-data hashes; 10-word copying (prose only, not code or outputs); notes, charts and tasks well-formed; status rules (§3–4); stored outputs byte-equal to source; downloads (§8); print parts (§7); entry points (§10); mock test: count, premium label, no answer position over 40%, text passes the SDOH and denylist checks. The self-test plants each violation **in memory** and expects it caught. |
+| `npm run test:prep-sql` (+ self-test) | A SQL task's SQLite version (in `node:sqlite`, on the downloadable CSVs) doesn't reproduce the stored MariaDB output; a dataset fact on the page doesn't match the data |
+| `npm run test:prep-excel` (+ self-test) | `answers.json` ≠ what the downloadable `.xlsx` files give; a data-checked task or lab states a different number; a lab's VBA procedure is not verbatim in `All_VBA_Macros.bas` (UserForm Lab 12 and events Lab 14 excepted) |
+| `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
+| `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
+| `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |
+
+## 7. Page weight and print parts
+
+Page weight is Worker CPU: every cache hit parses the page's whole HTML and
+RSC. `scripts/check-page-weight.mjs` fails when a budgeted page grows past
+its budget + 10%.
+
+1. **Budget every new prep page.**
+   - Add the route → prerender-stem entry to the page list in
+     `check-page-weight.mjs` and its sizes to
+     `scripts/perf/page-weight-budget.json`.
+   - **Merge by hand: additions only.** Never overwrite or raise an
+     existing budget, and never run `--write-budget` on the whole file.
+   - Measure with `node scripts/check-page-weight.mjs --measure` after a
+     build.
+2. **Split heavy sections (practice, not enforced).**
+   - Today's largest section page is 212.5 KB HTML (`/prep/mis/sql-tasks`).
+     When a section grows past that range, split it by level, as with
+     `sql-tasks` / `sql-tasks-advanced` and `vba-labs` /
+     `vba-labs-advanced`.
+   - Item ids stay unchanged when you split: only the section moves.
+   - Every prep page stays lighter than the homepage (274 KB HTML today).
+3. **Print in parts.**
+   - The single Home Health print page was 599 KB. It is now 4 parts of
+     183–225 KB.
+   - `printParts` lists the parts, and `check:prep` fails unless every
+     section is in exactly one part.
+   - `/prep/<wb>/print` becomes a light index of the parts (about 81 KB).
+   - Print views are `noindex` and show answers and solutions open.
+4. **Large data is a download, not page content.** Don't inline a dataset
+   or a long log into an item.
+
+## 8. Downloads
+
+- Practice files live in `public/downloads/prep/<wb>/`, with a `README.md`
+  in each workbook folder. Each is listed in `PrepWorkbook.downloads` as
+  `{ file, bytes, use }`.
+- `check:prep` fails if:
+  - a listed file is missing,
+  - its size ≠ `bytes`,
+  - it is over 25 MiB (Cloudflare's per-asset limit),
+  - an unlisted file sits in the folder,
+  - it differs from the source practice file (text files compared after
+    normalising line endings, binary files byte for byte),
+  - a text file fails the denylist.
+- `.bas` files ship **CRLF only**, because the VBA editor imports them
+  that way.
+- **New file extensions:** static files skip the proxy only for listed
+  extensions (`proxy.ts`; `sql|bas` were added in Phase 3). Add any new
+  practice-file extension there, or the file is routed through Clerk.
+- **Downloads are the test data.** `test:prep-sql` and `test:prep-excel`
+  read the downloadable copies, so the files, the stored outputs and the
+  page can't drift apart.
+
+## 9. Premium label (option B)
+
+- Owner decision 2026-12-18: **label only, no gating.** Everything stays
+  free and public.
+- The label is `PremiumBadge` (`components/question-bank/PremiumBadge.tsx`). It
+  shows on:
+  - the workbook home's mock-test card and downloads block
+    (`app/prep/[workbook]/page.tsx`),
+  - the print view (`components/prep/PrepPrintView.tsx`),
+  - the mock-test set itself (`premiumLabel: true`; `check:prep` fails
+    without it).
+- Never add a sign-in wall, paywall or `hasActivePremiumAccess` check to a
+  workbook without a new owner decision.
+
+## 10. Entry points and progress
+
+- **Routes:**
+  - `/prep` (index), `/prep/<wb>` (home), `/prep/<wb>/<section>`.
+  - `/prep/<wb>/print` and `/prep/<wb>/print/<part>`.
+  - All static. `/prep` is in `PUBLIC_STATIC_PREFIXES` (`proxy.ts`), so no
+    route under it may call `auth()`, `headers()` or `cookies()`
+    (`check:static-no-auth`).
+- **Automatic once the workbook is registered in `lib/data/prep/index.ts`:**
+  - the `/prep` index,
+  - the `/interview` "Prep workbooks" cards (title, tagline, item count),
+  - the Navbar Interview menu,
+  - the sitemap,
+  - the dashboard "Prep workbooks" card and next-step rules (mock test
+    after ticks, weakest section),
+  - the progress API's accepted ids (`withPrepItems`).
+- **By hand: `PREP_ENTRY_LINKS` in `lib/data/prep/entryPoints.ts`.** It
+  maps site pages (roadmaps, academy technology pages) to the workbook
+  their `PrepCallout` card links to.
+  - `check:prep` fails if a page doesn't resolve, a slug isn't a
+    workbook, or a workbook has no entry point.
+  - Healthcare: each `/emr-practice/<case>` page links to its practice
+    chart, from the chart's `emrCase`.
+- **Progress:** ticks reuse the existing system unchanged.
+  - Pseudo-academy `prep`: `lesson_progress` and `recent_activity`, plus
+    localStorage when signed out, synced at sign-in.
+  - No table, migration or new kind.
+  - Mock-test results are ordinary `practice_results` rows.
+
+## 11. Adding workbook #4: step by step
+
+Each phase follows the same loop: build, report, the owner reviews, then
+the next phase. Work on a feature branch, run `npm run predeploy` before
+every push, merge `--ff-only` only when the owner says so, and leave the
+deploy to the owner.
+
+1. **Source.** Put the finished guide in
+   `docs/source-material/prep-workbooks/<wb>/` (`build/`, `reference.html`,
+   `practice-files/`). Its README states:
+   - item counts,
+   - how each part was verified, with tool versions and dates,
+   - that the data is fictional.
+2. **Personal data.** Ask the owner for any new denylist words. Hash them
+   outside the repo (`--hash-file`) and add only the hashes.
+3. **Discovery report (no code).**
+   - Inventory every section and item against the README counts.
+   - List what already exists to reuse: labs, practice sets, EMR,
+     roadmaps, academy pages.
+   - State what can run in CI and what can't.
+   - Note any decision the owner must make. Stop for approval.
+4. **Register the skeleton.**
+   - `lib/data/prep/<wb>/index.ts`, plus one file per section.
+   - Add it to `prepWorkbooks`.
+   - Fill the slug, title, summary, tagline (under 100 characters),
+     banner, color, links, and `healthcare` if it applies.
+   - Add `EXPECTED` / `EXPECTED_MOCK` from the README in `check-prep.mjs`.
+5. **Convert the content** item by item, in the §2 order. Give each item a
+   permanent id and an honest status. Mark changing facts `volatile` with
+   a date. Cite sources.
+6. **Runnable content.**
+   - Copy real-run outputs byte for byte and add them to `RESULT_COPIES`.
+   - Add an SQLite version (or `same` / `none`) to each SQL task.
+   - Add the new numbers to a `test:prep-*` gate that recomputes them
+     from the downloads.
+   - If the code can't run here, use `not-executed`, `data-checked` or
+     `code-reviewed`, and generalise the UI label if the vendor isn't
+     Microsoft.
+7. **Downloads.**
+   - Put the files in `public/downloads/prep/<wb>/` with a README, and
+     list them in `downloads` with exact `bytes`.
+   - `.bas` files must be CRLF.
+   - Add any new extension to `proxy.ts`.
+8. **Mock test.**
+   - Create `lib/data/practice/sets/prep-<wb>-mock.ts` with original
+     questions and `premiumLabel: true`, and list it in
+     `lib/data/practice/index.ts`.
+   - Set `mockTest`.
+   - Regenerate the dashboard titles: `npm run generate:dashboard-titles`.
+     `test:dashboard-insights` fails until you do.
+9. **Healthcare only:**
+   - Generate code descriptions (`--write-code-descriptions`).
+   - Check SDOH against `sdohRules.ts`.
+   - Link charts to EMR cases.
+   - Keep the "not yet reviewed by a certified coder" banner.
+   - Add any new known-trap test.
+10. **Print parts.** Group the sections into parts so that every section is
+    in exactly one part.
+11. **Page weight.**
+    - Build, then `--measure`.
+    - Split any section or part that is too heavy.
+    - Add budgets for the new pages only (§7).
+12. **Entry points.** Add `PREP_ENTRY_LINKS` entries for the matching
+    roadmaps and academy technology pages. The `/interview` cards, navbar,
+    sitemap and dashboard update by themselves.
+13. **Checks.**
+    - `check:prep`, `test:prep-sql`, `test:prep-excel`,
+      `validate:practice`, and the full `npm run predeploy`.
+    - Add a `--self-test` mutation for every new rule you add to a gate.
+14. **UX check.**
+    - Every page at 390 px and 1280 px, dark and light.
+    - No horizontal scroll, no console errors.
+    - Specific titles and meta descriptions per page.
+15. **Report and stop.** The report includes:
+    - a count table vs the README,
+    - needs-verification counts,
+    - screenshots,
+    - what was flagged, fixed and deferred.
+
+    The owner reviews, merges and deploys. After the deploy, run the
+    post-deploy checklist in `CLAUDE.md`, plus `/prep/<wb>` and one
+    section page.
+
+## 12. Open items
+
+- **Recording an expert review** (healthcare gate, §5.1): who records it,
+  where, and how the banner and statuses change. Needs an owner decision
+  before any banner is removed.
+- **Not built yet:** the template folder (`docs/prep-workbook-template/`)
+  and the candidate-domains list (both in the original Phase 6 spec).
+- **No CI re-run of the MIS Python tasks** (Phase 0 decision): pandas
+  output is trusted from the source run and checked only by the
+  byte-for-byte copy check.
