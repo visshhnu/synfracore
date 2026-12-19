@@ -71,6 +71,14 @@ export const PAGES = {
   "/prep/excel-vba/print/vba-labs-advanced": "prep/excel-vba/print/vba-labs-advanced",
   "/prep/excel-vba/print/interview": "prep/excel-vba/print/interview",
   "/practice/prep-excel-vba-mock": "practice/prep-excel-vba-mock",
+  // Phase 5 (2026-12-19): pages that gained a prep-workbook entry point.
+  "/interview": "interview",
+  "/roadmaps/healthcare-coder": "roadmaps/healthcare-coder",
+  "/roadmaps/data-analyst": "roadmaps/data-analyst",
+  "/academies/healthcare/home-health-coding": "academies/healthcare/home-health-coding",
+  "/academies/data/mis-executive": "academies/data/mis-executive",
+  "/academies/data/excel": "academies/data/excel",
+  "/emr-practice/case-01": "emr-practice/case-01",
 };
 
 /** Bytes of the inline RSC payload (self.__next_f.push scripts) in an HTML page. */

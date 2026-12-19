@@ -90,7 +90,7 @@ Range("J2:J" & lastRow)             ' dynamic range
 Range("A1").CurrentRegion           ' whole connected data block
 Range("M2").Resize(10, 2)           ' 10 rows x 2 columns starting at M2
 Range("A2").Offset(0, 1)            ' one cell to the right (B2)` } },
-        { md: "**Remember:** Always say WHICH sheet: `ws.Range(\"A2\")`. A bare Range() means the ACTIVE sheet — the most common cause of macros changing the wrong sheet." },
+        { md: "**Remember:** Always say WHICH sheet: `ws.Range(\"A2\")`. A bare Range() means the ACTIVE sheet — a common cause of macros changing the wrong sheet." },
       ],
       sources: [],
       verification: vbaReviewed(),

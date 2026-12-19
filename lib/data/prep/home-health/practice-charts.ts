@@ -139,7 +139,7 @@ const charts: ChartItem[] = [
       "POC locator 14: the oxygen concentrator / tubing is missing while O0110 shows continuous oxygen.",
       "Check that locator 21 has an oxygen order with the flow rate (2 L) and route.",
     ],
-    scoring: "Z99.81 is the most-missed code on respiratory charts.",
+    scoring: "Z99.81 (dependence on supplemental oxygen) is easy to miss on respiratory charts.",
     emrCase: { id: "case-05", title: "COPD with Acute Exacerbation, Respiratory Teaching Focus" },
     sources: SRC, verification: CODES,
   },

@@ -6,6 +6,7 @@ import { academies } from "@/lib/data/academies";
 import { getSectionTotalsByAcademy } from "@/lib/content";
 import { EMPTY_DASHBOARD_DATA, getDashboardData, loadDashboard } from "@/lib/progress/dashboard";
 import { trackProgressFromRows, trackProgressLabel } from "@/lib/progress/trackProgress";
+import { prepProgressFromRows } from "@/lib/progress/prepProgress";
 import { continueItems, resultHref, resultScoreText, resultTitle } from "@/lib/progress/present";
 import { percentComplete, STREAK_RULE, streakDays } from "@/lib/progress/stats";
 
@@ -59,7 +60,7 @@ export default async function DashboardPage() {
       }
     },
   });
-  const { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows } = data;
+  const { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows, prepRows } = data;
 
   const displayName = profile?.full_name || clerkUser?.fullName || clerkUser?.firstName || "there";
   const avatarUrl = profile?.avatar_url || clerkUser?.imageUrl;
@@ -86,6 +87,7 @@ export default async function DashboardPage() {
   const streak = streakDays(activityTimes, new Date().toISOString());
   const feed = recentActivity.slice(0, 6);
   const trackProgressList = trackProgressFromRows(trackRows);
+  const prepProgressList = prepProgressFromRows(prepRows);
 
   return (
     <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "40px 24px 64px" }}>
@@ -256,6 +258,24 @@ export default async function DashboardPage() {
           ))}
         </div>
       )}
+
+      {/* Phase 5: prep workbooks, ticked / total items (from the same
+          lesson_progress read as the cards above; no extra query). */}
+      <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px", marginBottom: "20px" }}>
+        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "8px", marginBottom: "14px" }}>
+          <div style={{ fontWeight: 700, fontSize: "15px" }}>Prep workbooks</div>
+          <Link href="/prep" style={{ fontSize: "12px", fontWeight: 600, color: "#3B82F6", textDecoration: "none" }}>All workbooks →</Link>
+        </div>
+        {prepProgressList.map(w => (
+          <Link key={w.slug} href={`/prep/${w.slug}`} style={{ textDecoration: "none", display: "block", padding: "12px 14px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--bg-1)", marginBottom: "8px" }}>
+            <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-1)", marginBottom: "8px" }}>{w.title}</div>
+            <div style={{ height: "6px", borderRadius: "3px", background: "var(--bg-2)", overflow: "hidden", marginBottom: "6px" }}>
+              <div style={{ height: "100%", width: `${w.pct}%`, background: "#10B981", borderRadius: "3px" }} />
+            </div>
+            <div style={{ fontSize: "11px", color: "var(--text-4)" }}>{w.done} of {w.total} items ticked</div>
+          </Link>
+        ))}
+      </div>
 
       {/* Practice results (G0) */}
       <div style={{ background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "16px", padding: "24px", marginBottom: "20px" }}>

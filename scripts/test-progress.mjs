@@ -40,7 +40,7 @@ const { SYNC_ROW_CAP, MAX_BODY_BYTES } = loadModule(join(ROOT, "lib/progress/typ
 const { hasContent, getSectionTotalsByAcademy, getRegisteredContentCount } = loadModule(join(ROOT, "lib/content/index.ts"));
 const { isTrackModuleSection, withTrackModules, trackProgress, trackProgressFromRows, trackProgressLabel, TRACK_ACADEMY } = loadModule(join(ROOT, "lib/progress/trackProgress.ts"));
 const { tracks } = loadModule(join(ROOT, "lib/data/tracks/cybersecurity.ts"));
-const { isPrepItemSection, withPrepItems, prepProgress, prepItemHref, PREP_ACADEMY } = loadModule(join(ROOT, "lib/progress/prepProgress.ts"));
+const { isPrepItemSection, withPrepItems, prepProgress, prepItemHref, PREP_ACADEMY, prepProgressFromRows } = loadModule(join(ROOT, "lib/progress/prepProgress.ts"));
 const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
 const { activityTarget } = loadModule(join(ROOT, "lib/progress/present.ts"));
 const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
@@ -285,6 +285,14 @@ check("academy content links to /academies", sectionHref("devops", "docker", "ov
   check("prep maths: empty = 0%, not NaN", prepProgress([], ["x"]).pct === 0);
   const totalItems = prepWorkbooks.reduce((n, w) => n + w.sections.reduce((m, x) => m + x.items.length, 0), 0);
   check("every prep item fits one sync call (SYNC_ROW_CAP)", totalItems <= SYNC_ROW_CAP);
+  // Phase 5 dashboard card: ticked/total for every workbook.
+  const row = (academy, technology, section) => ({ academy_slug: academy, technology_slug: technology, section_slug: section });
+  const cards = prepProgressFromRows([row("prep", wb.slug, ids[0]), row("prep", wb.slug, ids[0]), row("prep", wb.slug, "zz99"), row("healthcare", wb.slug, ids[1]), row("prep", "no-such-workbook", ids[1])]);
+  check("dashboard card: one row per workbook, in registry order", eq(cards.map((c) => c.slug), prepWorkbooks.map((w) => w.slug)));
+  const mine = cards.find((c) => c.slug === wb.slug);
+  const wbTotal = wb.sections.reduce((n, x) => n + x.items.length, 0);
+  check("dashboard card: duplicate, unknown-id and other-academy rows ignored", mine.done === 1 && mine.total === wbTotal, JSON.stringify(mine));
+  check("dashboard card: untouched workbooks show 0 of their total", cards.filter((c) => c.slug !== wb.slug).every((c) => c.done === 0 && c.total > 0));
 }
 
 if (failures > 0) {

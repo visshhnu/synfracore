@@ -6,6 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ResultLike } from "./present";
 import { summarizeProgressRows, getDomainPreferences, getRecentActivity, getBookmarks, getQuizSummary } from "@/lib/supabase/queries";
 import type { AcademyProgressSummary, ActivityRow, BookmarkRow, QuizSummary, Profile } from "@/lib/supabase/queries";
+import { PREP_ACADEMY } from "./prepAcademy";
 
 export type PracticeResultRow = ResultLike & { id: string; created_at: string };
 
@@ -84,17 +85,19 @@ export type DashboardData = {
   practiceResults: PracticeResultRow[];
   activityTimes: string[];
   trackRows: TrackModuleRow[];
+  /** Phase 5: completed prep-workbook ticks, from the same read. */
+  prepRows: TrackModuleRow[];
 };
 
 export const EMPTY_DASHBOARD_DATA: DashboardData = {
   domainPrefs: [], progressSummary: [], recentActivity: [], bookmarks: [],
   quizSummary: { totalAttempts: 0, averageScorePct: 0, weakTopics: [] },
-  practiceResults: [], activityTimes: [], trackRows: [],
+  practiceResults: [], activityTimes: [], trackRows: [], prepRows: [],
 };
 
 /** One lesson_progress read feeding both getProgressSummary's grouping and
  * getTrackModuleRows' filter (roadmaps + completed), with the same output. */
-export async function getLessonProgressParts(supabase: SupabaseClient, userId: string): Promise<{ progressSummary: AcademyProgressSummary[]; trackRows: TrackModuleRow[] }> {
+export async function getLessonProgressParts(supabase: SupabaseClient, userId: string): Promise<{ progressSummary: AcademyProgressSummary[]; trackRows: TrackModuleRow[]; prepRows: TrackModuleRow[] }> {
   try {
     const { data, error } = await supabase
       .from("lesson_progress")
@@ -102,15 +105,18 @@ export async function getLessonProgressParts(supabase: SupabaseClient, userId: s
       .eq("user_id", userId);
     if (error) throw error;
     const rows = (data ?? []) as (TrackModuleRow & { status: string })[];
+    const completed = (academy: string) => rows
+      .filter((r) => r.academy_slug === academy && r.status === "completed")
+      .map((r) => ({ academy_slug: r.academy_slug, technology_slug: r.technology_slug, section_slug: r.section_slug }));
     return {
       progressSummary: summarizeProgressRows(rows),
-      trackRows: rows
-        .filter((r) => r.academy_slug === "roadmaps" && r.status === "completed")
-        .map((r) => ({ academy_slug: r.academy_slug, technology_slug: r.technology_slug, section_slug: r.section_slug })),
+      trackRows: completed("roadmaps"),
+      // Phase 5: the dashboard's "Prep workbooks" card. No new query.
+      prepRows: completed(PREP_ACADEMY),
     };
   } catch (err) {
     console.error("getLessonProgressParts failed:", err);
-    return { progressSummary: [], trackRows: [] };
+    return { progressSummary: [], trackRows: [], prepRows: [] };
   }
 }
 

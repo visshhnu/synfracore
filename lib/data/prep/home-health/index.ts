@@ -22,6 +22,7 @@ import { studyPlan } from "./study-plan";
 export const homeHealth: PrepWorkbook = {
   slug: "home-health",
   title: "Home Health Coding Interview Prep",
+  tagline: "OASIS, plan of care and ICD-10-CM coding for US home health coder interviews.",
   summary: "OASIS, plan of care (CMS-485) and ICD-10-CM coding for US home health coder interviews: 15 coding rules, SDOH, 10 OASIS item cards, 10 practice charts with answer keys, 44 interview questions, the HR round and a 40-question mock test.",
   banner: "Fictional patients. Not yet reviewed by a certified coder. Rules, forms and codes change: check the current CMS and ICD-10-CM sources before you rely on a fact.",
   color: "#F43F5E",

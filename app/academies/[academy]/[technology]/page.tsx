@@ -8,6 +8,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { getFirstPublicPaperByExamType } from "@/lib/supabase/public";
 import { RelatedTechnologies } from "@/components/tech/RelatedTechnologies";
 import TechIcon from "@/components/icons/TechIcon";
+import { prepCardForPath } from "@/lib/data/prep/entryPoints";
+import { PrepCallout } from "@/components/prep/PrepCallout";
 
 type Props = { params: Promise<{ academy: string; technology: string }> };
 
@@ -152,6 +154,9 @@ export default async function TechnologyPage({ params }: Props) {
           ))}
         </div>
       </div>
+
+      {/* Phase 5: the matching interview prep workbook (lib/data/prep/entryPoints.ts). */}
+      <PrepCallout card={prepCardForPath(`/academies/${aSlug}/${tSlug}`)} />
 
       {/* Learning module grid — THE KEY STRUCTURE */}
       <div style={{ marginBottom: "40px" }}>

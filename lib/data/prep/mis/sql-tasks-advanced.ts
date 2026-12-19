@@ -231,7 +231,7 @@ DELETE p FROM claim_payments p JOIN (SELECT payment_id FROM (SELECT payment_id, 
       sqlite: {
         same: true,
       },
-      whyItMatters: "The most asked SQL interview question. Simple check first: SELECT utr_no, COUNT(\\*) FROM claim_payments GROUP BY utr_no HAVING COUNT(\\*) > 1. ROW_NUMBER lets you choose WHICH copy to keep. Always run the SELECT and back up the table before the DELETE, and do it inside a transaction.",
+      whyItMatters: "A very common SQL interview question. Simple check first: SELECT utr_no, COUNT(\\*) FROM claim_payments GROUP BY utr_no HAVING COUNT(\\*) > 1. ROW_NUMBER lets you choose WHICH copy to keep. Always run the SELECT and back up the table before the DELETE, and do it inside a transaction.",
       sources: [mysqlDocs, sqlServerDocs],
       verification: sqlRunVerified(true),
     },

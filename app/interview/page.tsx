@@ -4,6 +4,8 @@ import { academies } from "@/lib/data/academies";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { interviewRoles } from "@/lib/data/interview-bank";
 import type { InterviewRoleCategory } from "@/lib/data/interview-bank";
+import { allPrepCards } from "@/lib/data/prep/entryPoints";
+import { PrepWorkbookCard } from "@/components/prep/PrepCallout";
 
 // Order is deliberate (tech first, since it's the largest and most-linked
 // group), not alphabetical. A heading only renders once at least one role
@@ -92,6 +94,17 @@ const tips = [
 export default function InterviewPage() {
   return (
     <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "56px 24px" }}>
+      {/* Phase 5 (owner decision): the prep workbooks' home is under Interview. */}
+      <section aria-labelledby="prep-workbooks" style={{ marginBottom: "40px" }}>
+        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "14px" }}>
+          <h2 id="prep-workbooks" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "20px", fontWeight: 800, margin: 0 }}>Prep workbooks</h2>
+          <Link href="/prep" prefetch={false} style={{ fontSize: "13px", fontWeight: 600, color: "#3B82F6", textDecoration: "none" }}>All workbooks →</Link>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
+          {allPrepCards().map((card) => <PrepWorkbookCard key={card.slug} card={card} label="Workbook" />)}
+        </div>
+      </section>
+
       {/* JD Match banner */}
       <Link
         href="/interview/jd-match"

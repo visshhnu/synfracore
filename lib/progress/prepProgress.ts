@@ -8,7 +8,7 @@
 // work unchanged. No new table, column or result kind. "prep" is not an
 // academy in lib/data/academies.ts, so these rows never count towards an
 // academy's % complete. Pure; tested in scripts/test-progress.mjs.
-import { getWorkbook, findItem } from "@/lib/data/prep";
+import { getWorkbook, findItem, prepWorkbooks, workbookItemIds } from "@/lib/data/prep";
 import { percentComplete } from "./stats";
 
 import { PREP_ACADEMY } from "./prepAcademy";
@@ -44,4 +44,15 @@ export function prepItemHref(workbook: string, itemId: string): string {
 export function prepItemLabel(workbook: string, itemId: string): string | null {
   const found = findItem(workbook, itemId);
   return found ? `${found.section.title}: ${found.item.title}` : null;
+}
+
+/** Phase 5 dashboard card: ticked/total for every workbook, from the
+ * completed "prep" rows the dashboard's one lesson_progress read already
+ * returns (lib/progress/dashboard.ts). Unknown ids are ignored. */
+export function prepProgressFromRows(rows: { academy_slug: string; technology_slug: string; section_slug: string }[]): { slug: string; title: string; done: number; total: number; pct: number }[] {
+  return prepWorkbooks.map((w) => ({
+    slug: w.slug,
+    title: w.title,
+    ...prepProgress(workbookItemIds(w), rows.filter((r) => r.academy_slug === PREP_ACADEMY && r.technology_slug === w.slug).map((r) => r.section_slug)),
+  }));
 }

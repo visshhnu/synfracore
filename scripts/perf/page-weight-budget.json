@@ -183,5 +183,40 @@
     "html": 148119,
     "inlineRsc": 43467,
     "rsc": 38769
+  },
+  "/interview": {
+    "html": 231848,
+    "inlineRsc": 114111,
+    "rsc": 99842
+  },
+  "/roadmaps/healthcare-coder": {
+    "html": 122931,
+    "inlineRsc": 58451,
+    "rsc": 51007
+  },
+  "/roadmaps/data-analyst": {
+    "html": 114207,
+    "inlineRsc": 53297,
+    "rsc": 46504
+  },
+  "/academies/healthcare/home-health-coding": {
+    "html": 136993,
+    "inlineRsc": 66278,
+    "rsc": 57499
+  },
+  "/academies/data/mis-executive": {
+    "html": 147145,
+    "inlineRsc": 73020,
+    "rsc": 63201
+  },
+  "/academies/data/excel": {
+    "html": 147137,
+    "inlineRsc": 72470,
+    "rsc": 62635
+  },
+  "/emr-practice/case-01": {
+    "html": 117794,
+    "inlineRsc": 70179,
+    "rsc": 64735
   }
 }

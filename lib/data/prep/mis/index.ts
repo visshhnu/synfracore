@@ -24,6 +24,7 @@ import { studyPlan } from "./study-plan";
 export const mis: PrepWorkbook = {
   slug: "mis",
   title: "MIS Interview Prep: SQL, Power Query, Power BI and Python",
+  tagline: "SQL, Power Query, Power BI and pandas on one practice claims database, for MIS interviews.",
   summary: "A senior MIS interview workbook on one practice claims database: 27 SQL tasks with real outputs, 5 Power Query labs, the Power BI model and DAX measures, 14 pandas tasks, 74 interview questions, 12 manager-round scenarios, a 4-week plan and a 40-question mock test.",
   banner: "Fictional practice data. SQL and Python outputs come from real runs; Power Query M and DAX are written from Microsoft docs and not executed here. Tool limits and rules change: check the linked source before you rely on one.",
   color: "#10B981",

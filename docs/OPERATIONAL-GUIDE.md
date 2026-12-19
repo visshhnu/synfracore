@@ -978,6 +978,23 @@ covered by the architecture overview above.
     CRLF-only and compares text downloads with the source after
     normalising line endings), README; 166,012 bytes in all). Print in 4
     parts (Excel; basics + labs 1–8; labs 9–16; interview + plan).
+  - **Entry points** (Phase 5, 2026-12-19; owner decision: the home is
+    under Interview). `/interview` opens with a "Prep workbooks" section
+    (one card per workbook: title, `tagline`, item count). The navbar's
+    Interview link has a small menu (Interview Hub, Prep workbooks) on
+    desktop hover/focus and an indented "Prep workbooks" link in the phone
+    drawer; both render only once opened (PERF2 pattern), so no page's
+    server HTML carries them. Callout cards on the pages listed in
+    `lib/data/prep/entryPoints.ts` (`PREP_ENTRY_LINKS`: the healthcare-coder
+    and data-analyst roadmaps, the home-health-coding, mis-overview,
+    mis-executive and excel technology pages), and a line on every
+    `/emr-practice/<case>` page to its practice chart (read from the
+    charts' `emrCase`, c01–c10). check:prep (check 10) fails if an entry
+    page does not resolve, a workbook has no entry point, or an EMR case
+    matches other than exactly one chart. Dashboard: a "Prep workbooks"
+    card (ticked / total per workbook) from the same `lesson_progress`
+    read (`prepRows` in `lib/progress/dashboard.ts`; no new query —
+    `test:dashboard-speed` still counts 1 upsert + 7 reads).
   - Decisions (owner, 2026-12-18): HR = 9 items; SQL/Python show verified
     stored output (CI re-runs the SQLite versions with `node:sqlite`; no
     sql.js, no MariaDB job, no Python job); mock tests + downloads carry the

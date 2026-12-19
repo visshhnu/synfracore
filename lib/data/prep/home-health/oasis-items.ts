@@ -29,7 +29,7 @@ export const oasisItems: PrepSection = {
           "- **Time point**: each item is collected only at certain time points (SOC, ROC, follow-up, transfer, discharge). The item set marks which.",
           "- **Look-back period**: e.g. ADL items describe ability on the day of assessment; M1033 looks at history; N0415 is current medications.",
           "- **Who answers**: the assessing clinician (RN/PT/OT/SLP). The coder reads, compares and reports, and never changes clinician answers.",
-          "- **Two directions to remember:** in **M1800–M1860, a lower number = more independent** (0 = independent). In **GG, a higher number = more independent** (06 = independent). Mixing these up is the most common review mistake.",
+          "- **Two directions to remember:** in **M1800–M1860, a lower number = more independent** (0 = independent). In **GG, a higher number = more independent** (06 = independent). Mixing these up is a common review mistake.",
         ].join("\n"),
       }],
       mistake: { mistake: "Reading GG 01 as \"good\".", fix: "In GG, 01 means dependent (the helper does all of the activity)." },

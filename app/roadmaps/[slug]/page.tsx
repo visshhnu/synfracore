@@ -10,6 +10,8 @@ import RoadmapTree from "@/components/roadmap/RoadmapTree";
 import ExamCountdownCard from "@/components/daily/ExamCountdownCard";
 import TrackProgressBar from "@/components/tracks/TrackProgressBar";
 import { getTrack } from "@/lib/data/tracks/cybersecurity";
+import { prepCardForPath } from "@/lib/data/prep/entryPoints";
+import { PrepCallout } from "@/components/prep/PrepCallout";
 
 // Phase-D3 Part 4: only these 2 roadmaps have a matching exam-dates.json
 // entry (or get the generic page — every other roadmap gets no card).
@@ -83,6 +85,9 @@ export default async function RoadmapDetailPage({ params }: Props) {
       </div>
 
       {COUNTDOWN_ROADMAPS.has(slug) && <ExamCountdownCard path={`/roadmaps/${slug}`} />}
+
+      {/* Phase 5: the matching interview prep workbook (lib/data/prep/entryPoints.ts). */}
+      <PrepCallout card={prepCardForPath(`/roadmaps/${slug}`)} />
 
       {/* Career tracks only: module ticks from this browser (client-side). */}
       {getTrack(slug) && <TrackProgressBar trackSlug={slug} moduleSlugs={getTrack(slug)!.modules.map((m) => m.slug)} color={color} />}

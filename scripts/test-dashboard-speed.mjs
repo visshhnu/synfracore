@@ -65,6 +65,10 @@ const TABLES = {
     { user_id: U, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m1", status: "completed", created_at: iso(4) },
     { user_id: U, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m2", status: "in_progress", created_at: iso(5) },
     { user_id: OTHER, academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m3", status: "completed", created_at: iso(6) },
+    // Phase 5: prep-workbook ticks ride on the same read (prepRows).
+    { user_id: U, academy_slug: "prep", technology_slug: "mis", section_slug: "s01", status: "completed", created_at: iso(7) },
+    { user_id: U, academy_slug: "prep", technology_slug: "mis", section_slug: "s02", status: "in_progress", created_at: iso(8) },
+    { user_id: OTHER, academy_slug: "prep", technology_slug: "mis", section_slug: "s03", status: "completed", created_at: iso(9) },
   ],
   recent_activity: Array.from({ length: 30 }, (_, i) => ({
     id: `act-${i}`, user_id: i % 7 === 6 ? OTHER : U, activity_type: i % 2 ? "lesson_viewed" : "lesson_completed",
@@ -167,7 +171,10 @@ async function before(net) {
     dash.getActivityTimes(s, userId),
     dash.getTrackModuleRows(s, userId),
   ]);
-  return { profile, data: { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows } };
+  // prepRows (Phase 5) did not exist before PERF4; it is the expected
+  // filter of the fixture, so "same data" still compares every field.
+  const prepRows = [{ academy_slug: "prep", technology_slug: "mis", section_slug: "s01" }];
+  return { profile, data: { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows, prepRows } };
 }
 
 function after(net, { sessionUserId = U, relinked = false, clerkNull = false } = {}) {
@@ -195,6 +202,7 @@ console.log("\n== same data on screen");
   for (const key of Object.keys(b.data)) check(`${key} identical`, eq(b.data[key], a.data[key]), `before=${JSON.stringify(b.data[key])}\n         after =${JSON.stringify(a.data[key])}`);
   check("profile identical", eq(b.profile, a.profile));
   check("merged lesson_progress == getProgressSummary + getTrackModuleRows", eq(b.data.trackRows, [{ academy_slug: "roadmaps", technology_slug: "cybersecurity", section_slug: "m1" }]));
+  check("prepRows: this user's completed prep ticks only, from the same read", eq(a.data.prepRows, [{ academy_slug: "prep", technology_slug: "mis", section_slug: "s01" }]));
 }
 
 console.log("\n== edge cases keep the old result");

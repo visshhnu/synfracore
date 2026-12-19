@@ -62,6 +62,10 @@
 //      - Print parts: every section is in exactly one part.
 //      Copying (7) skips code and stored output: SQL/M/DAX/pandas idioms are
 //      shared by design; prose is still checked.
+//  10. Entry points (Phase 5): every workbook has a plain one-line tagline
+//      (< 100 chars); every page in lib/data/prep/entryPoints.ts resolves and
+//      names a real workbook; every workbook has at least one entry point;
+//      every Practice EMR case matches exactly one practice chart.
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -253,7 +257,9 @@ export function checkWorkbooks(workbooks, ctx) {
     if (!SLUG_RE.test(w.slug)) p(W, "slug is not lowercase kebab");
     if (wbSlugs.has(w.slug)) p(W, "duplicate workbook slug");
     wbSlugs.add(w.slug);
-    for (const k of ["title", "summary", "banner", "color"]) if (!w[k]?.trim()) p(W, `${k} is empty`);
+    for (const k of ["title", "summary", "tagline", "banner", "color"]) if (!w[k]?.trim()) p(W, `${k} is empty`);
+    // Phase 5: the entry-point card line is one short plain sentence.
+    if (w.tagline && (w.tagline.length > 100 || /[*_`[\]#\n]/.test(w.tagline))) p(W, "tagline must be plain text under 100 characters");
     for (const l of w.links) if (!resolves(l.href)) p(W, `link "${l.href}" does not resolve to a real page`);
 
     const ids = new Set(), secSlugs = new Set();
@@ -558,7 +564,26 @@ function buildContext() {
   };
 }
 
-function selfTest(workbooks, ctx) {
+/** Pure (Phase 5): the links into the workbooks from outside /prep
+ * (lib/data/prep/entryPoints.ts) and the Practice EMR ↔ chart pairing. */
+export function checkEntryPoints(entryLinks, workbooks, { resolves, emrCaseIds }) {
+  const problems = [];
+  const slugs = new Set(workbooks.map((w) => w.slug));
+  for (const [path, slug] of Object.entries(entryLinks)) {
+    if (!resolves(path)) problems.push(`entry link: page "${path}" does not resolve to a real page`);
+    if (!slugs.has(slug)) problems.push(`entry link: "${path}" points at unknown workbook "${slug}"`);
+  }
+  for (const slug of slugs) if (!Object.values(entryLinks).includes(slug)) problems.push(`entry link: workbook "${slug}" has no entry point outside /prep`);
+  // Every Practice EMR case page links to exactly one practice chart.
+  const charts = workbooks.flatMap((w) => w.sections.flatMap((s) => s.items)).filter((i) => i.type === "chart" && i.emrCase);
+  for (const id of emrCaseIds) {
+    const n = charts.filter((c) => c.emrCase.id === id).length;
+    if (n !== 1) problems.push(`entry link: Practice EMR ${id} matches ${n} practice charts (needs exactly 1)`);
+  }
+  return problems;
+}
+
+function selfTest(workbooks, ctx, entryLinks) {
   let fail = 0;
   const clone = () => JSON.parse(JSON.stringify(workbooks));
   const expectHit = (name, mutate, needle) => {
@@ -670,6 +695,16 @@ function selfTest(workbooks, ctx) {
   const ctxCopy = { ...ctx, ngramToFile: new Map([[gram, "fixture.md"]]) };
   { const wb = clone(); first(wb, "doubts").answer += ` ${gram}`; if (!checkWorkbooks(wb, ctxCopy).some((x) => x.includes("fixture.md"))) { fail++; console.log("  FAIL: copied run not caught"); } }
 
+  // Phase 5: taglines and entry points.
+  expectHit("tagline with markdown", (wb) => { hh(wb).tagline = "**OASIS** and coding"; }, "tagline must be plain text");
+  expectHit("tagline too long", (wb) => { hh(wb).tagline = "x".repeat(101); }, "tagline must be plain text");
+  const entryHit = (name, links, wb, needle) => { if (!checkEntryPoints(links, wb, ctx).some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: ${name} — not caught`); } };
+  if (checkEntryPoints(entryLinks, clone(), ctx).length) { fail++; console.log("  FAIL: real entry points are not clean"); }
+  entryHit("entry link to a missing page", { ...entryLinks, "/academies/data/no-such-tech": "mis" }, clone(), "does not resolve");
+  entryHit("entry link to an unknown workbook", { ...entryLinks, "/roadmaps/data-analyst": "nope" }, clone(), "unknown workbook");
+  entryHit("workbook with no entry point", Object.fromEntries(Object.entries(entryLinks).filter(([, v]) => v !== "excel-vba")), clone(), "has no entry point");
+  { const wb = clone(); const c = item(wb, "c01"); c.emrCase = { ...c.emrCase, id: "case-02" }; entryHit("two charts on one EMR case", entryLinks, wb, "matches 2 practice charts"); }
+
   console.log(fail ? `check:prep self-test — ${fail} failed` : "check:prep self-test — all checks passed.");
   process.exit(fail ? 1 : 0);
 }
@@ -711,9 +746,10 @@ if (args[0] === "--hash-file") { hashFile(args[1]); process.exit(0); }
 const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
 if (args.includes("--write-code-descriptions")) { writeCodeDescriptions(prepWorkbooks); process.exit(0); }
 const ctx = buildContext();
-if (args.includes("--self-test")) selfTest(prepWorkbooks, ctx);
+const { PREP_ENTRY_LINKS } = loadModule(join(ROOT, "lib/data/prep/entryPoints.ts"));
+if (args.includes("--self-test")) selfTest(prepWorkbooks, ctx, PREP_ENTRY_LINKS);
 
-const problems = checkWorkbooks(prepWorkbooks, ctx);
+const problems = [...checkWorkbooks(prepWorkbooks, ctx), ...checkEntryPoints(PREP_ENTRY_LINKS, prepWorkbooks, ctx)];
 const items = prepWorkbooks.reduce((n, w) => n + w.sections.reduce((m, s) => m + s.items.length, 0), 0);
 console.log(`check:prep — ${prepWorkbooks.length} workbook(s), ${items} items, ${ctx.denyHashes.size} denylist hash(es).`);
 if (problems.length) {
@@ -721,4 +757,4 @@ if (problems.length) {
   for (const x of problems) console.error(`  - ${x}`);
   process.exit(1);
 }
-console.log("check:prep — schema, README parity, links, ICD-10-CM, chart codes + descriptions, I69 trap, SDOH, mock test, personal data and copying: Pass.");
+console.log("check:prep — schema, README parity, links, ICD-10-CM, chart codes + descriptions, I69 trap, SDOH, mock test, personal data, copying and entry points: Pass.");

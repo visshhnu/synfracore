@@ -152,6 +152,9 @@ export type PrepWorkbook = {
   title: string;
   /** One-line description for the index card and metadata. */
   summary: string;
+  /** One short sentence for entry-point cards (/interview, academy and
+   * roadmap pages): plain text, under 100 characters (check:prep). */
+  tagline: string;
   /** Short safety note shown on every page of the workbook. */
   banner: string;
   /** Accent colour (the matching academy's colour). */

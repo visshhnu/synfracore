@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, Fragment } from "react";
 import { Menu, X, ChevronDown, ChevronRight, Search, Globe, LayoutDashboard, LogIn, Wrench, GraduationCap, Leaf, Landmark, Map } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useTheme } from "@/components/ThemeProvider";
@@ -214,9 +214,15 @@ function MobileSearchOverlay({ onClose }: { onClose: () => void }) {
 }
 
 // ── Constants ─────────────────────────────────────────────
-const NAV_LINKS = [
+// `sub`: a small menu under the link (desktop: on hover/focus; phone
+// drawer: indented links). Rendered only once opened, like the Academies
+// menu (PERF2), so it adds nothing to every page's server HTML.
+type NavLink = { n: string; h: string; sub?: { n: string; h: string }[] };
+const NAV_LINKS: NavLink[] = [
   { n: "Roadmaps", h: "/roadmaps" }, { n: "Daily 5", h: "/daily" }, { n: "Labs", h: "/labs" },
-  { n: "Certifications", h: "/certifications" }, { n: "Interview", h: "/interview" }, { n: "PYQs", h: "/pyqs" },
+  { n: "Certifications", h: "/certifications" },
+  { n: "Interview", h: "/interview", sub: [{ n: "Interview Hub", h: "/interview" }, { n: "Prep workbooks", h: "/prep" }] },
+  { n: "PYQs", h: "/pyqs" },
   { n: "AI Assistant", h: "/ai-assistant" }, { n: "Career", h: "/career" },
 ];
 
@@ -282,6 +288,23 @@ export default function Navbar() {
   const focusFirstItem = useRef(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const drawerCloseRef = useRef<HTMLButtonElement>(null);
+  // Phase 5: the Interview link's small menu (desktop). Null = closed.
+  // No wrapper element around the link (that would add bytes to every
+  // page): the menu is placed under the link, against the header (the
+  // nearest positioned ancestor), from the link's position when it opens.
+  const [subOpen, setSubOpen] = useState<{ n: string; left: number } | null>(null);
+  const subTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const headerRef = useRef<HTMLElement>(null);
+  const subMenuRef = useRef<HTMLDivElement>(null);
+  const openSub = (n: string, el: HTMLElement) => {
+    clearTimeout(subTimer.current);
+    const left = el.getBoundingClientRect().left - (headerRef.current?.getBoundingClientRect().left ?? 0);
+    setSubOpen({ n, left });
+  };
+  const closeSubSoon = () => { subTimer.current = setTimeout(() => setSubOpen(null), 200); };
+  // Focus moving into the menu keeps it open; anywhere else closes it (the
+  // link's own onFocus reopens it on Shift+Tab back).
+  const closeSubOnBlur = (e: React.FocusEvent) => { if (!subMenuRef.current?.contains(e.relatedTarget as Node | null)) setSubOpen(null); };
   const openDrop = () => { clearTimeout(dropTimer.current); setDropMounted(true); setDropOpen(true); };
   const closeDropSoon = () => { dropTimer.current = setTimeout(() => setDropOpen(false), 200); };
   const { isLoaded, isSignedIn } = useAuth();
@@ -356,7 +379,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header style={{ position: "fixed", top: `${TOP_UTILITY_BAR_HEIGHT}px`, left: 0, right: 0, zIndex: 9999, background: "var(--bg-1)", backdropFilter: "blur(16px)", borderBottom: "1px solid var(--border)", boxShadow: scrolled ? "0 2px 20px rgba(0,0,0,0.12)" : "none", transition: "box-shadow 0.2s" }}>
+      <header ref={headerRef} style={{ position: "fixed", top: `${TOP_UTILITY_BAR_HEIGHT}px`, left: 0, right: 0, zIndex: 9999, background: "var(--bg-1)", backdropFilter: "blur(16px)", borderBottom: "1px solid var(--border)", boxShadow: scrolled ? "0 2px 20px rgba(0,0,0,0.12)" : "none", transition: "box-shadow 0.2s" }}>
         <div style={{ maxWidth: "1300px", margin: "0 auto", padding: "0 16px", height: scrolled ? "48px" : "60px", transition: "height 0.2s ease", display: "flex", alignItems: "center", gap: "6px" }}>
           <Link href="/" prefetch={false} style={{ textDecoration: "none", flexShrink: 0, lineHeight: 0, marginRight: "4px" }}>
             <div className="logo-wrapper">
@@ -406,10 +429,32 @@ export default function Navbar() {
               </button>
             </div>
             {NAV_LINKS.map(item => (
-              <Link key={item.n} href={item.h} prefetch={false} style={{ color: "var(--text-3)", fontSize: "13px", fontWeight: 500, padding: "5px 9px", borderRadius: "7px", textDecoration: "none", whiteSpace: "nowrap" }}
-                onMouseEnter={e => { (e.target as HTMLElement).style.color = "var(--text-1)"; (e.target as HTMLElement).style.background = "var(--bg-2)"; }}
-                onMouseLeave={e => { (e.target as HTMLElement).style.color = "var(--text-3)"; (e.target as HTMLElement).style.background = "transparent"; }}
-              >{item.n}</Link>
+              <Fragment key={item.n}>
+                <Link href={item.h} prefetch={false} style={{ color: "var(--text-3)", fontSize: "13px", fontWeight: 500, padding: "5px 9px", borderRadius: "7px", textDecoration: "none", whiteSpace: "nowrap" }}
+                  onMouseEnter={e => { (e.target as HTMLElement).style.color = "var(--text-1)"; (e.target as HTMLElement).style.background = "var(--bg-2)"; if (item.sub) openSub(item.n, e.currentTarget); }}
+                  onMouseLeave={e => { (e.target as HTMLElement).style.color = "var(--text-3)"; (e.target as HTMLElement).style.background = "transparent"; if (item.sub) closeSubSoon(); }}
+                  onFocus={item.sub ? (e => openSub(item.n, e.currentTarget)) : undefined}
+                  onBlur={item.sub ? closeSubOnBlur : undefined}
+                  onKeyDown={item.sub ? (e => { if (e.key === "Escape") setSubOpen(null); }) : undefined}
+                >{item.n}</Link>
+                {/* The menu exists only while open: no server HTML on any page.
+                    Tab from the link moves into it; Escape or leaving closes it. */}
+                {item.sub && subOpen?.n === item.n && (
+                  <div ref={subMenuRef} data-nav-menu="interview"
+                    onMouseEnter={() => clearTimeout(subTimer.current)} onMouseLeave={closeSubSoon}
+                    onBlur={closeSubOnBlur} onKeyDown={e => { if (e.key === "Escape") setSubOpen(null); }}
+                    style={{ position: "absolute", top: "100%", left: `${subOpen.left}px`, minWidth: "180px", background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px", boxShadow: "0 12px 30px rgba(0,0,0,0.16)", padding: "6px", zIndex: 300 }}>
+                    {item.sub.map(s => (
+                      <Link key={s.h} href={s.h} prefetch={false} onClick={() => setSubOpen(null)}
+                        style={{ display: "block", padding: "7px 10px", borderRadius: "7px", fontSize: "13px", fontWeight: 500, color: "var(--text-2)", textDecoration: "none", whiteSpace: "nowrap" }}
+                        onMouseEnter={e => { e.currentTarget.style.background = "var(--bg-1)"; }}
+                        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
+                        {s.n}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </Fragment>
             ))}
           </nav>
 
@@ -673,9 +718,16 @@ export default function Navbar() {
           <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-4)", margin: 0 }}>Platform</p>
         </div>
         {NAV_LINKS.map(item => (
-          <Link key={item.n} href={item.h} prefetch={false} onClick={closeDrawer} style={{ display: "block", color: "var(--text-2)", fontSize: "13px", fontWeight: 500, padding: "10px 12px", borderBottom: "1px solid var(--border)", textDecoration: "none" }}>
-            {item.n}
-          </Link>
+          <div key={item.n}>
+            <Link href={item.h} prefetch={false} onClick={closeDrawer} style={{ display: "block", color: "var(--text-2)", fontSize: "13px", fontWeight: 500, padding: "10px 12px", borderBottom: "1px solid var(--border)", textDecoration: "none" }}>
+              {item.n}
+            </Link>
+            {item.sub?.filter(s => s.h !== item.h).map(s => (
+              <Link key={s.h} href={s.h} prefetch={false} onClick={closeDrawer} style={{ display: "block", color: "var(--text-2)", fontSize: "13px", fontWeight: 500, padding: "10px 12px 10px 28px", borderBottom: "1px solid var(--border)", textDecoration: "none" }}>
+                {s.n}
+              </Link>
+            ))}
+          </div>
         ))}
         <div style={{ padding: "14px 12px 8px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
           {isLoaded && (isSignedIn ? (
