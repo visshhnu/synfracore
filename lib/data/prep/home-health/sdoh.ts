@@ -96,7 +96,7 @@ export const sdoh: PrepSection = {
             "1. **Find it**: OASIS answers and clinician notes. SDOH codes may be based on documentation by clinicians other than the provider (RN, therapist, social worker), and on the patient's own report when a clinician or provider signs it off (I.B.14, I.C.21.c.17).",
             "2. **Check it is a documented problem**: \"lives alone, daughter visits daily\" is not a problem; \"lives alone, no one to help with transfers\" is. An OASIS answer alone is a screen, not a code.",
             "3. **Pick the most specific code** from the Index (search \"Problem, related to…\", \"Insecurity\", \"Isolation, social\", \"Living alone\").",
-            "4. **Sequence them last**: SDOH codes are additional codes; they are never the primary diagnosis.",
+            "4. **Sequence them as additional codes**: in home health they are not an acceptable PDGM primary diagnosis (rule r14; needs verification against the current CMS PDGM diagnosis list).",
           ].join("\n"),
         },
       ],

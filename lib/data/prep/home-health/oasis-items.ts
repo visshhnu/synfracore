@@ -76,7 +76,7 @@ export const oasisItems: PrepSection = {
       body: [
         { md: "Mark all that apply: 1 history of falls, 2 unintentional weight loss, 3 multiple hospitalizations, 4 multiple emergency visits, 5 decline in mental, emotional or behavioral status, 6 difficulty following medical instructions, 7 taking five or more medications, 8 currently reports exhaustion, 9 other risk, 10 none of the above." },
         { md: "In PDGM, M1033 adds points when **four or more** of the counted responses are marked (responses 8, 9 and 10 are not counted). The exact points change every year in the CMS rule." },
-        { md: "**Link to coding:** box 1 checked → Z91.81 history of falling, if documented; box 7 should match the medication list." },
+        { md: "**Link to coding:** box 1 checked → look for the falls in the record: Z91.81 history of falling only when the record documents them, never from the OASIS box alone (r15); box 7 should match the medication list." },
       ],
       mistake: { mistake: "Box 7 (five or more medications) not marked while the medication list has 9 drugs.", fix: "Report it to the clinician." },
       sources: [CMS_OASIS, CMS_HH_PPS], volatile: V,
@@ -151,7 +151,7 @@ export const oasisItems: PrepSection = {
           "- **B**: hearing, vision, and B1300 health literacy (a screen; Z55.6 when the record documents the problem).",
           "- **C**: BIMS (C0200–C0500) and C1310 delirium. Cognition must agree with dementia/cognitive diagnoses, but **never code dementia from a BIMS score**: it needs a provider diagnosis.",
           "- **D**: PHQ (D0150/D0160) and D0700 social isolation. A high PHQ score is not a depression diagnosis; query, or leave it to the provider.",
-          "- **J**: pain (J0510–J0530), falls (J1800/J1900). History of falling → Z91.81 when documented.",
+          "- **J**: pain (J0510–J0530), falls (J1800/J1900; J1800 is collected at transfer and discharge, not at SOC (needs verification — recheck against the OASIS-E2 Guidance Manual)). History of falling → Z91.81 only when the record documents the falls, never from an OASIS answer alone.",
         ].join("\n"),
       }],
       mistake: { mistake: "Coding F32.A depression because the PHQ-9 is high.", fix: "Only code depression documented by a doctor or allowed practitioner." },

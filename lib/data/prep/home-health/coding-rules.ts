@@ -17,7 +17,7 @@
 //   FY 2027 tabular (data/icd10cm/fy2027-instructional-notes.json).
 // - An example added where a rule had none (Phase 6 writing rule).
 import type { PrepSection } from "../types";
-import { authorReviewed, CMS_OASIS, GUIDELINES_FY27, ICD_FILES_FY27, needsCms, sourceChecked } from "./sources";
+import { authorReviewed, CMS_HH_PPS, CMS_OASIS, GUIDELINES_FY27, ICD_FILES_FY27, needsCms, sourceChecked } from "./sources";
 
 const G = (refs: string) => sourceChecked(`Read against the FY 2027 ICD-10-CM Official Guidelines, ${refs}; codes checked against the FY 2027 code files by check:prep.`);
 
@@ -42,7 +42,7 @@ export const codingRules: PrepSection = {
       title: "Acute vs aftercare: injuries keep their injury code with 7th character D",
       body: [
         { md: "Aftercare of an injury uses the **injury code with 7th character D** (subsequent encounter), not an aftercare Z code (I.C.19.a, I.C.21.c.7)." },
-        { md: "**Example:** healing right femoral neck fracture after surgery → S72.031D, not Z47.89." },
+        { md: "**Example:** healing displaced midcervical fracture of the right femoral neck after surgery → S72.031D, not Z47.89." },
       ],
       sources: [GUIDELINES_FY27],
       verification: G("I.C.19.a and I.C.21.c.7"),
@@ -162,11 +162,11 @@ export const codingRules: PrepSection = {
       id: "r14", type: "note", level: "Intermediate", tags: ["rules", "sdoh"],
       title: "SDOH Z codes: who may document them",
       body: [
-        { md: "SDOH codes (Z55–Z65) may be based on documentation by clinicians other than the provider (nurses, therapists, social workers), and on the patient's self-report **when a clinician or provider signs it off** into the record (I.B.14, I.C.21.c.17). An OASIS answer is a **screen**: the code follows what the record documents. SDOH codes are never primary." },
+        { md: "SDOH codes (Z55–Z65) may be based on documentation by clinicians other than the provider (nurses, therapists, social workers), and on the patient's self-report **when a clinician or provider signs it off** into the record (I.B.14, I.C.21.c.17). An OASIS answer is a **screen**: the code follows what the record documents. In home health, use them as additional codes; they are not an acceptable PDGM primary diagnosis (needs verification — recheck against the current CMS PDGM diagnosis list)." },
         { md: "**Example:** B1300 = 3 (often needs help) and the RN notes \"daughter reads all his discharge papers to him\" → Z55.6." },
       ],
-      sources: [GUIDELINES_FY27],
-      verification: G("I.B.14 and I.C.21.c.17"),
+      sources: [GUIDELINES_FY27, CMS_HH_PPS],
+      verification: needsCms("Who may document SDOH was read against I.B.14 and I.C.21.c.17 (FY 2027). That SDOH codes are not an acceptable PDGM primary diagnosis rests on the CMS PDGM diagnosis grouping."),
     },
     {
       id: "r15", type: "note", level: "Advanced", tags: ["rules", "documentation"],

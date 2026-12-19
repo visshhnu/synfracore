@@ -10,7 +10,7 @@
 // - PDGM: the 30-day unit and the LUPA rule now cite 42 CFR 484.205 and
 //   484.230; the case-mix factors stay needs-verification (CMS).
 import type { PrepSection } from "../types";
-import { authorReviewed, CFR_484_205, CFR_484_230, CFR_484_55, CHECKED, CMS_HH_PPS, CMS_OASIS, needsCms, sourceChecked } from "./sources";
+import { authorReviewed, CFR_484_205, CFR_484_230, CFR_484_55, CHECKED, CMS_HAVEN, CMS_HH_PPS, CMS_OASIS, CMS_OASIS_E2_CHANGES, E2_CHECKED, needsCms, sourceChecked } from "./sources";
 
 export const oasis: PrepSection = {
   slug: "oasis",
@@ -21,11 +21,11 @@ export const oasis: PrepSection = {
       id: "oasis-what", type: "note", level: "Basic", tags: ["oasis"],
       title: "What OASIS is, and which version",
       body: [
-        { md: "**OASIS** (Outcome and Assessment Information Set) is the standard assessment that Medicare-certified home health agencies collect on adult skilled patients. The current version is **OASIS-E2, effective 1 April 2026**. Which version applies depends on **M0090**, the date the assessment was completed." },
+        { md: "**OASIS** (Outcome and Assessment Information Set) is the standard assessment that Medicare-certified home health agencies collect on adult skilled patients. The current version is **OASIS-E2, effective 1 April 2026**. Which version applies depends on **M0090**, the date the assessment was completed (needs verification)." },
       ],
-      sources: [CMS_OASIS],
+      sources: [CMS_OASIS_E2_CHANGES, CMS_HAVEN, CMS_OASIS],
       volatile: { lastChecked: CHECKED },
-      verification: needsCms("OASIS-E2 and its 1 April 2026 effective date are from the source workbook."),
+      verification: sourceChecked(`${E2_CHECKED} The M0090 sentence is from the source workbook and not yet checked.`),
     },
     {
       id: "oasis-time-points", type: "note", level: "Basic", tags: ["oasis", "time-points"],
@@ -61,7 +61,7 @@ export const oasis: PrepSection = {
               ["C – Cognitive patterns", "C0100–C0500 BIMS, C1310 delirium", "Must agree with dementia / cognitive diagnoses"],
               ["D – Mood", "D0150 PHQ, D0700 social isolation", "Depression codes need a provider diagnosis, not just a PHQ score"],
               ["GG – Functional abilities", "GG0130 self-care, GG0170 mobility", "Quality measures; must be consistent with M1800–M1860"],
-              ["J – Health conditions", "J0510–J0530 pain, J1800/J1900 falls, M1400 dyspnea", "Falls → Z91.81 history of falling when documented"],
+              ["J – Health conditions", "J0510–J0530 pain, J1800/J1900 falls (J1800 is collected at transfer and discharge, not at SOC (needs verification — recheck against the OASIS-E2 Guidance Manual)), M1400 dyspnea", "Z91.81 history of falling only when the record documents the falls, never from an OASIS answer alone (r15)"],
               ["K – Swallowing / nutrition", "K0520 nutritional approaches (tube feeding, therapeutic diet)", "Must match dysphagia codes and the POC diet orders"],
               ["M – Diagnoses, skin, ADLs", "M1021 primary, M1023 other diagnoses, M1028 active diagnoses (PVD/PAD, diabetes), M1033 risk of hospitalization, M1311 pressure ulcers, M1800–M1860 ADLs", "The coder's main section; the PDGM functional score uses M1800–M1860 + M1033"],
               ["N – Medications", "N0415 high-risk drug classes", "Anticoagulant / insulin / hypoglycemic → the Z79.- codes must match"],
@@ -80,7 +80,7 @@ export const oasis: PrepSection = {
       body: [
         {
           md: [
-            "- A1250 Transportation removed; **A1255 Transportation** added (SOC/ROC).",
+            "- A1250 Transportation removed; **A1255 Transportation** added (SOC/ROC). (Source-checked 2026-12-19.)",
             "- B0200 Hearing, B1000 Vision and A1110 Language added at ROC.",
             "- M0069 Gender replaced by **A0810 Sex** at SOC.",
             "- O0350 COVID-19 vaccination removed.",
@@ -88,9 +88,9 @@ export const oasis: PrepSection = {
           ].join("\n"),
         },
       ],
-      sources: [CMS_OASIS],
+      sources: [CMS_OASIS_E2_CHANGES, CMS_OASIS],
       volatile: { lastChecked: CHECKED },
-      verification: needsCms("The change list is from the source workbook."),
+      verification: needsCms(`${E2_CHECKED} The other changes in this list are from the source workbook.`),
     },
     {
       id: "pdgm-one-page", type: "note", level: "Intermediate", tags: ["pdgm", "payment"],

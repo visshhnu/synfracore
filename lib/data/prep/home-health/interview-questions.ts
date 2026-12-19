@@ -3,7 +3,7 @@
 // content_hh.py (QA), 2026-12-19; this file is now the source. Generic only:
 // the sample answers use fictional companies and [your …] placeholders.
 import type { PrepSection } from "../types";
-import { authorReviewed, CFR_424_22, CFR_484_205, CFR_484_230, CFR_484_55, CHECKED, CMS_HH_PPS, CMS_OASIS, GUIDELINES_FY27, needsCms, sourceChecked } from "./sources";
+import { authorReviewed, CFR_424_22, CFR_484_205, CFR_484_230, CFR_484_55, CHECKED, CMS_HH_PPS, CMS_OASIS, CMS_OASIS_E2_CHANGES, E2_CHECKED, GUIDELINES_FY27, needsCms, sourceChecked } from "./sources";
 
 const REVIEWED = authorReviewed("Interview practice; no facts that change.");
 const V = { lastChecked: CHECKED };
@@ -95,7 +95,7 @@ export const interviewQuestions: PrepSection = {
       id: "iv14", type: "qa", level: "Intermediate", tags: ["oasis","oasis-e2"],
       title: "What changed in OASIS-E2?",
       answer: "A1255 Transportation replaced A1250; hearing, vision and language items added at ROC; A0810 Sex replaced M0069 Gender at SOC; O0350 COVID-19 vaccination removed; J1900 falls responses updated.",
-      sources: [CMS_OASIS], volatile: V, verification: needsCms("The change list is from the source workbook."),
+      sources: [CMS_OASIS_E2_CHANGES, CMS_OASIS], volatile: V, verification: needsCms(`${E2_CHECKED} The other changes are from the source workbook.`),
     },
     {
       id: "iv15", type: "qa", level: "Advanced", tags: ["pdgm","primary-diagnosis"],

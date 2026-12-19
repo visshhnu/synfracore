@@ -3,7 +3,7 @@
 // (OPQA), 2026-12-19; this file is now the source. See the change notes on
 // each edited item (verification.method).
 import type { PrepSection } from "../types";
-import { authorReviewed, CFR_484_205, CFR_484_230, CFR_484_55, CHECKED, CMS_HH_PPS, CMS_OASIS, GUIDELINES_FY27, needsCms, sourceChecked } from "./sources";
+import { authorReviewed, CFR_484_205, CFR_484_230, CFR_484_55, CHECKED, CMS_HAVEN, CMS_HH_PPS, CMS_OASIS, CMS_OASIS_E2_CHANGES, E2_CHECKED, GUIDELINES_FY27, needsCms, sourceChecked } from "./sources";
 
 const REVIEWED = authorReviewed("Review practice; no facts that change.");
 const V = { lastChecked: CHECKED };
@@ -29,7 +29,7 @@ export const oasisPdgmQuestions: PrepSection = {
       id: "op03", type: "qa", level: "Basic", tags: ["oasis","oasis-e2"],
       title: "What is the current OASIS version?",
       answer: "OASIS-E2, effective 1 April 2026.",
-      sources: [CMS_OASIS], volatile: V, verification: needsCms("OASIS-E2 and its effective date are from the source workbook."),
+      sources: [CMS_OASIS_E2_CHANGES, CMS_HAVEN], volatile: V, verification: sourceChecked(E2_CHECKED),
     },
     {
       id: "op04", type: "qa", level: "Basic", tags: ["oasis","gg","adl"],
@@ -131,7 +131,7 @@ export const oasisPdgmQuestions: PrepSection = {
       id: "op20", type: "qa", level: "Advanced", tags: ["oasis","oasis-e2"],
       title: "What changed in OASIS-E2?",
       answer: "A1255 Transportation replaced A1250; hearing, vision and language added at ROC; A0810 Sex replaced M0069 Gender at SOC; O0350 COVID-19 vaccination removed; J1900 falls responses updated.",
-      sources: [CMS_OASIS], volatile: V, verification: needsCms("The change list is from the source workbook."),
+      sources: [CMS_OASIS_E2_CHANGES, CMS_OASIS], volatile: V, verification: needsCms(`${E2_CHECKED} The other changes are from the source workbook.`),
     },
     {
       id: "op21", type: "qa", level: "Scenario", tags: ["oasis","review","scenario"],

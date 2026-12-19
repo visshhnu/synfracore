@@ -17,17 +17,20 @@
 // - Explanations cite the guideline or CFR section where one was re-read.
 // Premium option B (owner, 2026-12-18): labelled "Premium · Free during
 // launch" on its page; label only, no gating.
+// Phase 2 owner review, 2026-12-19: Q15 names the fracture as S72.031D does
+// (displaced midcervical, right femoral neck); Q01/Q07 cite the CMS OASIS-E2
+// change table (source-checked).
 import type { PracticeQuestion, PracticeSet } from "../types";
 import { balanceAnswerPositions } from "../balanceAnswerPositions";
 
 const RAW: PracticeQuestion[] = [
-  { "id":"prep-hh-mock-01","domain":"OASIS","question":"Current OASIS version (from 1 April 2026):","options":["OASIS-E","OASIS-E1","OASIS-E2","OASIS-D1"],"correct":2,"explanation":"OASIS-E2 is effective 1 April 2026." },
+  { "id":"prep-hh-mock-01","domain":"OASIS","question":"Current OASIS version (from 1 April 2026):","options":["OASIS-E","OASIS-E1","OASIS-E2","OASIS-D1"],"correct":2,"explanation":"OASIS-E2 is effective 1 April 2026 (CMS OASIS-E2 change table)." },
   { "id":"prep-hh-mock-02","domain":"OASIS","question":"Recertification assessment window:","options":["Days 1–5","Days 30–35","Days 56–60","Day 60 only"],"correct":2,"explanation":"Last 5 days of every 60-day period." },
   { "id":"prep-hh-mock-03","domain":"OASIS","question":"ROC assessment must be done within:","options":["24 hours","48 hours of return home","5 days","7 days"],"correct":1,"explanation":"Within 48 hours of return home after a hospital admission of 24 hours or more. Or on the ordered resumption date (42 CFR 484.55(d)(2))." },
   { "id":"prep-hh-mock-04","domain":"OASIS","question":"SOC comprehensive assessment must be completed no later than:","options":["2 days after SOC","5 calendar days after SOC","14 days","30 days"],"correct":1,"explanation":"42 CFR 484.55(b)(1)." },
   { "id":"prep-hh-mock-05","domain":"OASIS","question":"Which items set the PDGM functional level?","options":["GG0130 and GG0170","M1800–M1860 and M1033","C0500 BIMS","J1800 and J1900"],"correct":1,"explanation":"GG items are not in the PDGM functional score." },
   { "id":"prep-hh-mock-06","domain":"OASIS","question":"A coder finds M1860 conflicts with the PT note. Correct action:","options":["Change M1860","Send a finding to the assessing clinician","Ignore it","Change the PT note"],"correct":1,"explanation":"Only the clinician changes assessment answers." },
-  { "id":"prep-hh-mock-07","domain":"OASIS","question":"Which item replaced A1250 in OASIS-E2?","options":["A1110","A1255","A0810","B1300"],"correct":1,"explanation":"A1255 Transportation." },
+  { "id":"prep-hh-mock-07","domain":"OASIS","question":"Which item replaced A1250 in OASIS-E2?","options":["A1110","A1255","A0810","B1300"],"correct":1,"explanation":"A1255 Transportation replaced A1250 in OASIS-E2 (CMS OASIS-E2 change table)." },
   { "id":"prep-hh-mock-08","domain":"OASIS","question":"A B1300 answer of 3 (often) is backed by a nurse's note that the patient needs help reading health material. Which code?","options":["Z55.6","Z60.2","Z91.81","Z99.81"],"correct":0,"explanation":"Z55.6, problems related to health literacy. The OASIS answer is a screen; the documented problem supports the code." },
   { "id":"prep-hh-mock-09","domain":"POC","question":"Certification period for SOC 10 Jan 2027 ends:","options":["9 Mar 2027","10 Mar 2027","15 Mar 2027","10 Feb 2027"],"correct":1,"explanation":"60 days counting the SOC date as day 1." },
   { "id":"prep-hh-mock-10","domain":"POC","question":"Valid F2F timing:","options":["Within 30 days before SOC","Within 90 days before or 30 days after SOC","Any time in the last year","Only after SOC"],"correct":1,"explanation":"No more than 90 days before or within 30 days after the SOC (42 CFR 424.22(a)(1)(v))." },
@@ -35,7 +38,7 @@ const RAW: PracticeQuestion[] = [
   { "id":"prep-hh-mock-12","domain":"POC","question":"'SN 2x/week' alone in Locator 21 is incomplete because:","options":["No discipline","No duration","No diagnosis","No signature"],"correct":1,"explanation":"Orders need frequency AND duration." },
   { "id":"prep-hh-mock-13","domain":"POC","question":"Which must the plan of care include (484.60)?","options":["Patient's income","All pertinent diagnoses","Hospital room number","Insurance balance"],"correct":1,"explanation":"42 CFR 484.60(a)(2) lists all pertinent diagnoses first, then mental status, services, visit frequency, prognosis, goals and more." },
   { "id":"prep-hh-mock-14","domain":"Coding","question":"Primary diagnosis in home health is:","options":["Always the hospital principal diagnosis","The focus of care for home health services","The most expensive code","The first code on the referral"],"correct":1,"explanation":"Focus of care." },
-  { "id":"prep-hh-mock-15","domain":"Coding","question":"Aftercare for right femoral neck fracture after hemiarthroplasty:","options":["Z47.1 + Z96.641","S72.031D + Z96.641","Z47.89","S72.031A"],"correct":1,"explanation":"Injury code with D; Z47.1 is for elective replacement." },
+  { "id":"prep-hh-mock-15","domain":"Coding","question":"Aftercare for a displaced midcervical fracture of the right femoral neck after hemiarthroplasty:","options":["Z47.1 + Z96.641","S72.031D + Z96.641","Z47.89","S72.031A"],"correct":1,"explanation":"Injury code with D; Z47.1 is for elective replacement." },
   { "id":"prep-hh-mock-16","domain":"Coding","question":"HTN + chronic diastolic HF + CKD 3a:","options":["I10, I50.32, N18.31","I11.0, I50.32, N18.31","I13.0, I50.32, N18.31","I50.32, I12.9"],"correct":2,"explanation":"Combination code I13.0 + type + stage." },
   { "id":"prep-hh-mock-17","domain":"Coding","question":"Type 2 DM on insulin and metformin:","options":["Z79.4 only","Z79.84 only","Z79.4 and Z79.84","No Z code"],"correct":2,"explanation":"Assign both (guideline I.C.4.a.3). No Z79.4 if insulin is given only temporarily to control blood sugar during an encounter." },
   { "id":"prep-hh-mock-18","domain":"Coding","question":"Stage 3 sacral pressure ulcer in a diabetic patient:","options":["E11.622 + L89.153","L89.153 (+ E11.9)","E11.621","L97.- only"],"correct":1,"explanation":"Pressure ulcers are not diabetic ulcers. E11.622 points to L97/L98 ulcer codes, not L89." },
@@ -76,7 +79,8 @@ export const prepHomeHealthMock: PracticeSet = {
     { label: "42 CFR 484.55 (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol5/xhtml/CFR-2024-title42-vol5-sec484-55.html" },
     { label: "42 CFR 484.60 (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol5/xhtml/CFR-2024-title42-vol5-sec484-60.html" },
     { label: "42 CFR 424.22 (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol3/xhtml/CFR-2024-title42-vol3-sec424-22.html" },
-    { label: "CMS OASIS data sets (OASIS-E2) — needs verification", url: "https://www.cms.gov/medicare/quality/home-health/oasis-data-sets" },
+    { label: "CMS OASIS-E2 change table (OASIS-E2 date, A1255; checked 2026-12-19)", url: "https://www.cms.gov/files/document/final-oasis-e2-change-table.pdf" },
+    { label: "CMS OASIS data sets (OASIS-E2) — other items need verification", url: "https://www.cms.gov/medicare/quality/home-health/oasis-data-sets" },
     { label: "CMS Home Health PPS (PDGM) — needs verification", url: "https://www.cms.gov/medicare/payment/prospective-payment-systems/home-health" },
   ],
   questions: balanceAnswerPositions(RAW, "prep-home-health-mock"),

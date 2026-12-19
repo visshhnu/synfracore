@@ -16,6 +16,12 @@ export const CFR_484_205: Source = { label: "42 CFR 484.205 Basis of payment (go
 export const CFR_484_230: Source = { label: "42 CFR 484.230 Low-utilization payment adjustments (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol5/xhtml/CFR-2024-title42-vol5-sec484-230.html" };
 export const CFR_424_22: Source = { label: "42 CFR 424.22 Home health certification (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol3/xhtml/CFR-2024-title42-vol3-sec424-22.html" };
 export const CMS_OASIS: Source = { label: "CMS OASIS data sets (OASIS-E2)", url: "https://www.cms.gov/medicare/quality/home-health/oasis-data-sets" };
+// Owner-checked 2026-12-19 (Phase 2 review): OASIS-E2 effective 1 April 2026,
+// and A1255 replacing A1250, against these two CMS documents.
+export const CMS_OASIS_E2_CHANGES: Source = { label: "CMS OASIS-E2 change table", url: "https://www.cms.gov/files/document/final-oasis-e2-change-table.pdf" };
+export const CMS_HAVEN: Source = { label: "CMS jHAVEN / OASIS submission specifications page", url: "https://www.cms.gov/oasis/havensof.asp" };
+/** The two OASIS-E2 facts checked against the CMS change table on CHECKED. */
+export const E2_CHECKED = "OASIS-E2 effective 1 April 2026 and A1255 replacing A1250: checked against the CMS OASIS-E2 change table and the CMS OASIS submission page on 2026-12-19 (owner review).";
 export const CMS_HH_PPS: Source = { label: "CMS Home Health PPS (PDGM)", url: "https://www.cms.gov/medicare/payment/prospective-payment-systems/home-health" };
 export const CMS_485: Source = { label: "CMS-485 Home Health Certification and Plan of Care (CMS forms list)", url: "https://www.cms.gov/medicare/regulations-guidance/cms-forms/cms-forms" };
 

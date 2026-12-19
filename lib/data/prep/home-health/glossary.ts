@@ -10,11 +10,13 @@
 // error-prone abbreviations (never write them).
 // Owner review, 2026-12-18: HS now follows ISMP 2024 (write "at bedtime" or
 // QHS/qhs); medicines group source-checked against the ISMP 2024 list.
+// Phase 2 owner review, 2026-12-19: the OASIS-E2 term is source-checked against the
+// CMS OASIS-E2 change table, so the Documents group is now source-checked.
 import type { PrepSection } from "../types";
+import { CMS_OASIS_E2_CHANGES } from "./sources";
 
 const GOVINFO_424_22 = { label: "42 CFR 424.22 (govinfo, 2024 CFR edition)", url: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol3/xhtml/CFR-2024-title42-vol3-sec424-22.html" };
 const CMS_HH = { label: "CMS Home Health PPS", url: "https://www.cms.gov/medicare/payment/prospective-payment-systems/home-health" };
-const CMS_OASIS = { label: "CMS OASIS data sets", url: "https://www.cms.gov/medicare/quality/home-health/oasis-data-sets" };
 
 const ISMP_2024_LIST = { label: "ISMP List of Error-Prone Abbreviations, Symbols, and Dose Designations (2024)", url: "https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ErrorProneAbbreviation_List.pdf" };
 const ISMP_2024_UPDATE = { label: "ISMP updates its List of Error-Prone Abbreviations (2024 update note)", url: "https://home.ecri.org/blogs/ismp-news/ismp-updates-list-of-error-prone-abbreviations-symbols-and-dose-designations" };
@@ -53,9 +55,9 @@ export const glossary: PrepSection = {
         { term: "OASIS", meaning: "Standard assessment form, now OASIS-E2" },
         { term: "MRN", meaning: "Medical record number" },
       ],
-      sources: [GOVINFO_424_22, CMS_OASIS],
-      volatile: { lastChecked: "2026-12-18" },
-      verification: { status: "needs-verification", method: "F2F timing read against 42 CFR 424.22(a)(1)(v) (2024 CFR edition). The current OASIS version (E2) is not confirmed: the CMS page could not be read on 2026-12-18.", checkedOn: "2026-12-18" },
+      sources: [GOVINFO_424_22, CMS_OASIS_E2_CHANGES],
+      volatile: { lastChecked: "2026-12-19" },
+      verification: { status: "source-checked", method: "F2F timing read against 42 CFR 424.22(a)(1)(v) (2024 CFR edition) on 2026-12-18. OASIS-E2 (effective 1 April 2026) checked against the CMS OASIS-E2 change table on 2026-12-19 (owner review).", checkedOn: "2026-12-19" },
     },
     {
       id: "gl-process", type: "glossary", level: "Basic", tags: ["process", "pdgm"],

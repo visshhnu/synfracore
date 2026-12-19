@@ -13,6 +13,10 @@
 // - c10: title said "find 8 errors" but the key lists 10 → "find the 10
 //   errors" (pass mark 8 kept).
 // - c07: notes that the stage may come from the nurse's wound note (I.B.14).
+// Phase 2 owner review, 2026-12-19: J1800 is a transfer/discharge item, not SOC:
+// C03 drops "J1800: yes" (Z91.81 rests on the referral's two documented falls);
+// C08 drops "J1800 falls: yes" and Z91.81 (never code from OASIS alone, r15);
+// C04 reads "M1330 stasis ulcer: yes; M1332: 1 observable".
 import type { ChartItem, PrepSection } from "../types";
 import { CFR_424_22, CFR_484_55, codeListChecked, GUIDELINES_FY27, ICD_FILES_FY27, sourceChecked } from "./sources";
 
@@ -76,14 +80,14 @@ const charts: ChartItem[] = [
     chart: [
       "**Discharge summary:** 82-year-old woman fell at home. \"Displaced fracture of right femoral neck, midcervical; right hip hemiarthroplasty 04 Feb.\"",
       "**Referral:** PT/OT and SN for aftercare of the right hip fracture, gait training, fall prevention. History of two falls in 6 months.",
-      "**OASIS:** M1021: Z47.1. M1023: Z96.641. J1800: yes (falls). M1860: 2 (walker).",
+      "**OASIS:** M1021: Z47.1. M1023: Z96.641. M1860: 2 (walker).",
       "**POC:** Locator 12: blank. Locator 14: walker. Locator 15: \"fall precautions\".",
     ],
     task: "Code and sequence; list the findings.",
     codes: [
       { position: "Primary", code: "S72.031D", why: "Aftercare of an injury uses the injury code with 7th character D (I.C.19.a, I.C.21.c.7). Z47.1 is for elective joint replacement, not a fracture." },
       { position: "Other", code: "Z96.641", why: "Presence of the right artificial hip joint." },
-      { position: "Other", code: "Z91.81", why: "History of falling: documented and relevant to fall prevention (I.C.18.d)." },
+      { position: "Other", code: "Z91.81", why: "History of falling: the referral documents two falls in 6 months, and fall prevention is ordered (I.C.18.d)." },
       { position: "Optional external cause", code: "W19.XXXD", why: "External cause codes are optional in home health unless the agency requires them; if used, 7th character D." },
     ],
     findings: [
@@ -100,7 +104,7 @@ const charts: ChartItem[] = [
     title: "C04 · Venous stasis ulcer of the right calf",
     chart: [
       "**Physician note:** \"Chronic venous hypertension, right leg, with venous stasis ulcer of right posterior calf; fat layer exposed. Compression wraps 2x/week.\"",
-      "**OASIS:** M1021: L97.212. M1023: I87.311. M1330 stasis ulcer: yes, 1 observable.",
+      "**OASIS:** M1021: L97.212. M1023: I87.311. M1330 stasis ulcer: yes; M1332: 1 observable.",
       "**POC:** Locator 21: \"SN 2x/wk for wound care\" (no duration, no product).",
     ],
     task: "Code and sequence; list the findings.",
@@ -189,7 +193,7 @@ const charts: ChartItem[] = [
     id: "c08", type: "chart", level: "Advanced", tags: ["chart", "oasis-review", "joint-replacement", "anticoagulant"],
     title: "C08 · OASIS consistency review – diagnosis vs meds vs ADLs",
     chart: [
-      "**OASIS (RN):** M1021: M17.11. M1023: I10. M1028: diabetes checked. N0415: anticoagulant – taking. M1860: 0 (walks independently, no device). J1800 falls: yes.",
+      "**OASIS (RN):** M1021: M17.11. M1023: I10. M1028: diabetes checked. N0415: anticoagulant – taking. M1860: 0 (walks independently, no device).",
       "**Referral:** Aftercare of a right total knee replacement (elective, osteoarthritis) 10 days ago. Meds: apixaban 2.5 mg BID (DVT prevention for 30 days), metformin 500 mg daily, lisinopril.",
       "**PT evaluation, same day:** \"Ambulates 50 ft with front-wheeled walker, contact guard assist.\"",
       "**Physician history:** Type 2 diabetes, hypertension.",
@@ -202,7 +206,6 @@ const charts: ChartItem[] = [
       { position: "Other", code: "Z79.84", why: "Long-term oral hypoglycemic." },
       { position: "Other", code: "I10", why: "Hypertension." },
       { position: "Other", code: "Z79.01", why: "Apixaban for 30 days to prevent DVT. Z79 includes a drug taken for an extended period as prevention, such as DVT prevention (I.C.21.c.3)." },
-      { position: "Other", code: "Z91.81", why: "History of falling: J1800 yes, and documented." },
     ],
     findings: [
       "M1021 M17.11 (osteoarthritis of the knee) is wrong after a total knee replacement: the knee has been replaced → aftercare Z47.1 + Z96.651.",
