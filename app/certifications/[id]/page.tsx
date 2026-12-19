@@ -361,7 +361,7 @@ export default async function CertificationDetailPage({ params }: Props) {
           <h2 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: "18px", fontWeight: 800, marginBottom: "16px", display: "flex", alignItems: "center", gap: "8px" }}>
             🎯 Practice Exams
           </h2>
-          <Link href={practiceExamsHref} style={{ textDecoration: "none" }}>
+          <Link prefetch={false} href={practiceExamsHref} style={{ textDecoration: "none" }}>
             <div style={{ background: `${color}08`, border: `1px solid ${color}25`, borderRadius: "14px", padding: "18px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
               <div>
                 <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-1)", marginBottom: "4px" }}>Real practice questions for this exam topic</div>

@@ -21,7 +21,7 @@ type Props = {
 export default function PaperCard({ paper, status }: Props) {
   return (
     <div className="card-hover" style={{ position: "relative", padding: "20px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--bg-1)", height: "100%" }}>
-      <Link
+      <Link prefetch={false}
         href={`/question-bank/${paper.slug}`}
         aria-label={paper.title}
         style={{ position: "absolute", inset: 0, zIndex: 1, borderRadius: "12px" }}

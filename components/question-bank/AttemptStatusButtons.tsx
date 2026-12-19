@@ -50,14 +50,14 @@ export default function AttemptStatusButtons({ paperSlug, initial }: Props) {
   return (
     <>
       {status.inProgress ? (
-        <Link href={`/question-bank/${paperSlug}/attempt/${status.inProgress.id}`} className="btn-primary">
+        <Link prefetch={false} href={`/question-bank/${paperSlug}/attempt/${status.inProgress.id}`} className="btn-primary">
           Continue attempt <ArrowRight size={15} />
         </Link>
       ) : (
         <StartButton paperSlug={paperSlug} />
       )}
       {status.lastSubmitted && (
-        <Link href={`/question-bank/${paperSlug}/attempt/${status.lastSubmitted.id}/results`} className="btn-secondary">
+        <Link prefetch={false} href={`/question-bank/${paperSlug}/attempt/${status.lastSubmitted.id}/results`} className="btn-secondary">
           View last results ({status.lastSubmitted.score}/{status.lastSubmitted.total})
         </Link>
       )}

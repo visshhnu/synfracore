@@ -90,7 +90,7 @@ export default async function QuestionBankPage({ searchParams }: Props) {
         <Link href="/" style={{ color: "var(--text-3)", textDecoration: "none" }}>Home</Link>›
         {isFiltered ? (
           <>
-            <Link href="/question-bank" style={{ color: "var(--text-3)", textDecoration: "none" }}>Question Bank</Link>›
+            <Link prefetch={false} href="/question-bank" style={{ color: "var(--text-3)", textDecoration: "none" }}>Question Bank</Link>›
             <span style={{ color: "var(--text-2)" }}>{filterMeta!.label}</span>
           </>
         ) : (

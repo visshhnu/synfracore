@@ -49,7 +49,7 @@ export default async function PyqBankPage({ searchParams }: Props) {
             // inside another link, so the collection link is a transparent
             // layer over the card and the badge sits above it.
             <div key={c.id} className="card-hover" style={{ position: "relative", padding: "20px", borderRadius: "12px", border: "1px solid var(--border)", background: "var(--bg-1)", height: "100%" }}>
-              <Link href={`/pyq-bank/${c.slug}`} aria-label={c.title} style={{ position: "absolute", inset: 0, zIndex: 1, borderRadius: "12px" }} />
+              <Link prefetch={false} href={`/pyq-bank/${c.slug}`} aria-label={c.title} style={{ position: "absolute", inset: 0, zIndex: 1, borderRadius: "12px" }} />
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
                   <FileText size={18} color="var(--text-2)" style={{ flexShrink: 0 }} />
                   <span style={{ fontWeight: 700, fontSize: "15px", color: "var(--text-1)" }}>{c.title}</span>

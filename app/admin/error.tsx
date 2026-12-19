@@ -27,7 +27,7 @@ export default function AdminError({ error, reset }: { error: Error & { digest?:
         <button onClick={() => reset()} className="btn-primary" style={{ padding: "10px 24px", borderRadius: "8px", fontSize: "14px", fontWeight: 700, border: "none", cursor: "pointer" }}>
           Try again
         </button>
-        <Link href="/dashboard" style={{ padding: "10px 24px", borderRadius: "8px", fontSize: "14px", fontWeight: 600, background: "var(--bg-2)", border: "1px solid var(--border)", color: "var(--text-2)", textDecoration: "none" }}>
+        <Link prefetch={false} href="/dashboard" style={{ padding: "10px 24px", borderRadius: "8px", fontSize: "14px", fontWeight: 600, background: "var(--bg-2)", border: "1px solid var(--border)", color: "var(--text-2)", textDecoration: "none" }}>
           Back to dashboard
         </Link>
       </div>

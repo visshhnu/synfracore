@@ -48,8 +48,8 @@ export default async function AttemptResultsPage({ params }: Props) {
     <div style={{ maxWidth: "800px", margin: "0 auto", padding: "32px 24px" }}>
       <nav style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "24px", display: "flex", gap: "6px" }}>
         <Link href="/" style={{ color: "var(--text-4)", textDecoration: "none" }}>Home</Link>›
-        <Link href={questionBankHref} style={{ color: "var(--text-4)", textDecoration: "none" }}>Question Bank</Link>›
-        <Link href={`/question-bank/${paperSlug}`} style={{ color: "var(--text-4)", textDecoration: "none" }}>Paper</Link>›
+        <Link prefetch={false} href={questionBankHref} style={{ color: "var(--text-4)", textDecoration: "none" }}>Question Bank</Link>›
+        <Link prefetch={false} href={`/question-bank/${paperSlug}`} style={{ color: "var(--text-4)", textDecoration: "none" }}>Paper</Link>›
         <span style={{ color: "var(--text-2)" }}>Results</span>
       </nav>
 
@@ -58,7 +58,7 @@ export default async function AttemptResultsPage({ params }: Props) {
       <ResultsSummary results={results} />
 
       <div style={{ textAlign: "center", marginTop: "32px", paddingTop: "24px", borderTop: "1px solid var(--border)" }}>
-        <Link href={questionBankHref} className="btn-secondary">Back to Question Bank</Link>
+        <Link prefetch={false} href={questionBankHref} className="btn-secondary">Back to Question Bank</Link>
       </div>
     </div>
   );

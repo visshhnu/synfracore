@@ -50,7 +50,7 @@ export default async function PyqCollectionPage({ params }: Props) {
     <div style={{ maxWidth: "760px", margin: "0 auto", padding: "40px 24px" }}>
       <nav style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "24px", display: "flex", gap: "6px" }}>
         <Link href="/" style={{ color: "var(--text-4)", textDecoration: "none" }}>Home</Link>›
-        <Link href={`/pyq-bank?subject=${collection.subject}`} style={{ color: "var(--text-4)", textDecoration: "none" }}>PYQ Bank</Link>›
+        <Link prefetch={false} href={`/pyq-bank?subject=${collection.subject}`} style={{ color: "var(--text-4)", textDecoration: "none" }}>PYQ Bank</Link>›
         <span style={{ color: "var(--text-2)" }}>{collection.title}</span>
       </nav>
 

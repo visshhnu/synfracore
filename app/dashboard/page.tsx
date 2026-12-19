@@ -110,7 +110,7 @@ export default async function DashboardPage() {
             <div style={{ fontWeight: 700, fontSize: "14px", color: "var(--text-1)", marginBottom: "2px" }}>Personalize your dashboard</div>
             <div style={{ fontSize: "13px", color: "var(--text-3)" }}>Tell us what you&apos;re learning for — takes under a minute, and never restricts what you can access.</div>
           </div>
-          <Link href="/onboarding" className="btn-primary" style={{ padding: "9px 20px", borderRadius: "8px", fontSize: "13px", fontWeight: 700, whiteSpace: "nowrap" }}>
+          <Link prefetch={false} href="/onboarding" className="btn-primary" style={{ padding: "9px 20px", borderRadius: "8px", fontSize: "13px", fontWeight: 700, whiteSpace: "nowrap" }}>
             Get started →
           </Link>
         </div>
@@ -138,7 +138,7 @@ export default async function DashboardPage() {
           <p style={{ color: "var(--text-4)", fontSize: "13px" }}>{profile?.email || clerkUser?.primaryEmailAddress?.emailAddress}</p>
         </div>
         {isAdmin && (
-          <Link href="/admin" style={{ marginLeft: "auto", padding: "8px 16px", borderRadius: "8px", fontSize: "12px", fontWeight: 700, background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)", color: "#F87171", textDecoration: "none" }}>
+          <Link prefetch={false} href="/admin" style={{ marginLeft: "auto", padding: "8px 16px", borderRadius: "8px", fontSize: "12px", fontWeight: 700, background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)", color: "#F87171", textDecoration: "none" }}>
             🛡️ Admin panel
           </Link>
         )}
@@ -157,7 +157,7 @@ export default async function DashboardPage() {
             <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-1)", textTransform: "capitalize" }}>{item.value}</div>
           </div>
         ))}
-        <Link href="/onboarding" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg-2)", border: "1px dashed var(--border)", borderRadius: "12px", padding: "14px 16px", fontSize: "13px", fontWeight: 600, color: "var(--text-3)", textDecoration: "none" }}>
+        <Link prefetch={false} href="/onboarding" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg-2)", border: "1px dashed var(--border)", borderRadius: "12px", padding: "14px 16px", fontSize: "13px", fontWeight: 600, color: "var(--text-3)", textDecoration: "none" }}>
           ✏️ Edit preferences
         </Link>
       </div>
@@ -174,7 +174,7 @@ export default async function DashboardPage() {
           {continueList.length > 0 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               {continueList.map(item => (
-                <Link key={item.href} href={item.href} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "12px 16px", borderRadius: "10px", background: "var(--bg-1)", border: "1px solid var(--border)", textDecoration: "none" }}>
+                <Link prefetch={false} key={item.href} href={item.href} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "12px 16px", borderRadius: "10px", background: "var(--bg-1)", border: "1px solid var(--border)", textDecoration: "none" }}>
                   <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-1)" }}>{item.label}</span>
                   <span style={{ color: "var(--accent)", fontSize: "13px", fontWeight: 700, whiteSpace: "nowrap" }}>Resume →</span>
                 </Link>
@@ -287,7 +287,7 @@ export default async function DashboardPage() {
               const title = resultTitle(r.kind, r.item_id, r.detail);
               return (
                 <div key={r.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid var(--border)", fontSize: "13px", flexWrap: "wrap" }}>
-                  {href ? <Link href={href} style={{ fontWeight: 600, color: "var(--text-1)", textDecoration: "none" }}>{title}</Link> : <span style={{ fontWeight: 600, color: "var(--text-1)" }}>{title}</span>}
+                  {href ? <Link prefetch={false} href={href} style={{ fontWeight: 600, color: "var(--text-1)", textDecoration: "none" }}>{title}</Link> : <span style={{ fontWeight: 600, color: "var(--text-1)" }}>{title}</span>}
                   <span style={{ color: "var(--text-3)" }}>— {resultScoreText(r)}</span>
                   <span style={{ marginLeft: "auto", color: "var(--text-4)", fontSize: "11px" }}>{timeAgo(r.created_at)}</span>
                 </div>

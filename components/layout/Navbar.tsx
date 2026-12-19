@@ -486,11 +486,11 @@ export default function Navbar() {
               </>
             ) : (isSignedIn ? (
               <>
-                <Link href="/dashboard" className="desktop-nav" style={{ display: "flex", alignItems: "center", gap: "5px", color: "var(--text-2)", fontSize: "13px", fontWeight: 600, padding: "5px 10px", borderRadius: "7px", textDecoration: "none", whiteSpace: "nowrap" }}>
+                <Link prefetch={false} href="/dashboard" className="desktop-nav" style={{ display: "flex", alignItems: "center", gap: "5px", color: "var(--text-2)", fontSize: "13px", fontWeight: 600, padding: "5px 10px", borderRadius: "7px", textDecoration: "none", whiteSpace: "nowrap" }}>
                   <LayoutDashboard size={14} /> Dashboard
                 </Link>
                 {/* Mobile: dashboard icon — same auth-state visibility as the desktop link, not buried in the drawer */}
-                <Link href="/dashboard" className="mobile-only" aria-label="Dashboard" style={{ background: "none", border: "1px solid var(--border)", color: "var(--text-2)", padding: "6px 8px", borderRadius: "8px" }}>
+                <Link prefetch={false} href="/dashboard" className="mobile-only" aria-label="Dashboard" style={{ background: "none", border: "1px solid var(--border)", color: "var(--text-2)", padding: "6px 8px", borderRadius: "8px" }}>
                   <LayoutDashboard size={18} />
                 </Link>
                 <UserButton />
@@ -731,7 +731,7 @@ export default function Navbar() {
         ))}
         <div style={{ padding: "14px 12px 8px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
           {isLoaded && (isSignedIn ? (
-            <Link href="/dashboard" onClick={closeDrawer} style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "6px", padding: "10px", fontSize: "13px", borderRadius: "8px", background: "var(--bg-2)", color: "var(--text-2)", border: "1px solid var(--border)", fontWeight: 600, textDecoration: "none" }}>
+            <Link prefetch={false} href="/dashboard" onClick={closeDrawer} style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "6px", padding: "10px", fontSize: "13px", borderRadius: "8px", background: "var(--bg-2)", color: "var(--text-2)", border: "1px solid var(--border)", fontWeight: 600, textDecoration: "none" }}>
               <LayoutDashboard size={14} /> Dashboard
             </Link>
           ) : (

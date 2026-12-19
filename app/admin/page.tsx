@@ -100,13 +100,13 @@ export default async function AdminPage({ searchParams }: Props) {
       {totalPages > 1 && (
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "12px", marginTop: "20px", fontSize: "13px", color: "var(--text-3)" }}>
           {page > 1 ? (
-            <Link href={`/admin?page=${page - 1}`} style={{ padding: "6px 14px", borderRadius: "7px", border: "1px solid var(--border)", color: "var(--text-2)", textDecoration: "none" }}>← Prev</Link>
+            <Link prefetch={false} href={`/admin?page=${page - 1}`} style={{ padding: "6px 14px", borderRadius: "7px", border: "1px solid var(--border)", color: "var(--text-2)", textDecoration: "none" }}>← Prev</Link>
           ) : (
             <span style={{ padding: "6px 14px", borderRadius: "7px", border: "1px solid var(--border)", color: "var(--text-4)" }}>← Prev</span>
           )}
           <span>Page {page} of {totalPages}</span>
           {page < totalPages ? (
-            <Link href={`/admin?page=${page + 1}`} style={{ padding: "6px 14px", borderRadius: "7px", border: "1px solid var(--border)", color: "var(--text-2)", textDecoration: "none" }}>Next →</Link>
+            <Link prefetch={false} href={`/admin?page=${page + 1}`} style={{ padding: "6px 14px", borderRadius: "7px", border: "1px solid var(--border)", color: "var(--text-2)", textDecoration: "none" }}>Next →</Link>
           ) : (
             <span style={{ padding: "6px 14px", borderRadius: "7px", border: "1px solid var(--border)", color: "var(--text-4)" }}>Next →</span>
           )}
