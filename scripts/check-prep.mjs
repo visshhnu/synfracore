@@ -49,6 +49,9 @@
 //        needs a cited source (the Microsoft docs it was written from).
 //      - Stored run outputs (lib/data/prep/<wb>/*-results.json) are byte for
 //        byte the source workbook's build/*_results.json (RESULT_COPIES).
+//      - Phase 4: "data-checked" only on a task with an expected result
+//        (test:prep-excel recomputes the value); any item showing VBA code
+//        is "code-reviewed" (or needs-verification) and vice versa.
 //      - Downloads: every listed file exists under public/downloads/prep/<wb>/,
 //        its size matches `bytes`, it is under 25 MiB (Cloudflare's per-asset
 //        limit), it equals the source practice file where one exists, no
@@ -128,16 +131,33 @@ export const EXPECTED = {
     "senior-scenarios": { items: 12 },
     "study-plan": { items: 4 },
   },
+  // Phase 4, from the Excel & VBA source README: 15 Excel tasks, macro-recorder
+  // lesson + 8 basics, 16 labs (incl. UserForm L12 and events L14, split
+  // Labs 1–8 / 9–16 as the source's study plan does), 28 Q&A, 10 scenarios,
+  // 3-week plan. Spec extras pinned: Excel-first intro + shortcuts + version
+  // note; setup page (Developer tab, file types, macro security, editor, import).
+  "excel-vba": {
+    "excel-first": { items: 3 },
+    "excel-tasks": { items: 15, ids: Array.from({ length: 15 }, (_, i) => `e${String(i + 1).padStart(2, "0")}`) },
+    setup: { items: 5 },
+    "vba-basics": { items: 9, ids: ["r01", "v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08"] },
+    "vba-labs": { items: 8, ids: Array.from({ length: 8 }, (_, i) => `l0${i + 1}`) },
+    "vba-labs-advanced": { items: 8, ids: ["l09", "l10", "l11", "l12", "l13", "l14", "l15", "l16"] },
+    "interview-questions": { items: 28 },
+    scenarios: { items: 10 },
+    "study-plan": { items: 3 },
+  },
 };
 /** Stored run outputs, copied byte for byte from the source workbook. */
 export const RESULT_COPIES = [
   ["lib/data/prep/mis/sql-results.json", "docs/source-material/prep-workbooks/mis/build/sql_results.json"],
   ["lib/data/prep/mis/py-results.json", "docs/source-material/prep-workbooks/mis/build/py_results.json"],
+  ["lib/data/prep/excel-vba/answers.json", "docs/source-material/prep-workbooks/excel-vba/build/answers.json"],
 ];
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
 const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -288,7 +308,7 @@ export function checkWorkbooks(workbooks, ctx) {
         // 12. Tasks.
         if (item.type === "task") {
           if (!item.task?.trim()) p(I, "task has no question");
-          if (!item.solution?.length) p(I, "task has no solution code");
+          if (!item.solution?.length && !item.steps?.length) p(I, "task has no solution code or click path");
           for (const c of item.solution ?? []) checkCode(c, I, p);
           if (!item.output && !item.expected?.trim()) p(I, "task needs a stored output or an expected result");
           if (item.output) {
@@ -324,6 +344,11 @@ export function checkWorkbooks(workbooks, ctx) {
           if (item.volatile && v.status === "author-reviewed") p(I, "a volatile item must be source-checked or marked needs-verification");
           if (v.status === "source-checked" && (item.sources ?? []).length === 0) p(I, "source-checked but no source cited");
           if (v.status === "not-executed" && (item.sources ?? []).length === 0) p(I, "not-executed but no source cited (the docs it was written from)");
+          // Phase 4: data-checked = an Excel task's expected value recomputed by
+          // test:prep-excel; code-reviewed = VBA shown as code, not executed.
+          if (v.status === "data-checked" && !(item.type === "task" && item.expected?.trim())) p(I, "data-checked but there is no expected result to check");
+          if (v.status === "code-reviewed" && !hasVbaCode(item)) p(I, "code-reviewed but the item shows no VBA code");
+          if (hasVbaCode(item) && !["code-reviewed", "needs-verification"].includes(v.status)) p(I, `shows VBA code but is "${v.status}" (VBA is never executed here: use code-reviewed)`);
           if (v.status === "run-verified" && !(item.type === "task" && item.output) && !(item.type !== "task" && /^Run by .+ on .+\(\d{4}-\d\d-\d\d\): \S/.test(v.method ?? ""))) p(I, "run-verified but there is no stored output (or, for a non-task item, a method that names the run: \"Run by … on … (YYYY-MM-DD): …\")");
         }
         if (item.volatile && !DATE_RE.test(item.volatile.lastChecked ?? "")) p(I, "volatile.lastChecked must be YYYY-MM-DD");
@@ -443,6 +468,12 @@ export function checkWorkbooks(workbooks, ctx) {
     }
   }
   return problems;
+}
+
+/** True when an item shows VBA code (a task's solution or a note's code block). */
+export function hasVbaCode(item) {
+  const blocks = item.type === "task" ? item.solution ?? [] : item.type === "note" ? (item.body ?? []).filter((b) => "code" in b).map((b) => b.code) : [];
+  return blocks.some((c) => c?.lang === "vba");
 }
 
 /** Every code that needs a description: chart answer keys + the SDOH table. */
@@ -575,6 +606,14 @@ function selfTest(workbooks, ctx) {
   expectHit("result row with a missing cell", (wb) => { misItem(wb, "s01").output.sets[0].rows[0].pop(); }, "a result row has");
   expectHit("run-verified without output", (wb) => { const t = misItem(wb, "pq2"); t.verification.status = "run-verified"; }, "no stored output");
   expectHit("Q&A run-verified without a named run", (wb) => { misItem(wb, "pyq11").verification = { status: "run-verified", method: "Ran it.", checkedOn: "2026-12-19" }; }, "no stored output");
+  const xv = (wb) => wb.find((w) => w.slug === "excel-vba");
+  const xvItem = (wb, id) => xv(wb).sections.flatMap((s) => s.items).find((i) => i.id === id);
+  expectHit("VBA lab marked author-reviewed", (wb) => { xvItem(wb, "l01").verification.status = "author-reviewed"; }, "VBA is never executed here");
+  expectHit("code-reviewed without VBA code", (wb) => { xvItem(wb, "q01").verification.status = "code-reviewed"; }, "shows no VBA code");
+  expectHit("data-checked without expected", (wb) => { delete xvItem(wb, "e01").expected; }, "no expected result to check");
+  expectHit("task with neither code nor steps", (wb) => { delete xvItem(wb, "e07").steps; }, "no solution code or click path");
+  expectHit("Excel lab id drift", (wb) => { xvItem(wb, "l12").id = "l17"; }, "README order");
+  expectHit("excel-vba download drift", (wb) => { xv(wb).downloads[4].bytes += 1; }, "downloads says");
   expectHit("not-executed without a source", (wb) => { const t = misItem(wb, "pq3"); t.sources = []; }, "not-executed but no source");
   expectHit("code block without code", (wb) => { misItem(wb, "sql-execution-order").body[0].code.code = ""; }, "needs a label, lang and code");
   expectHit("download size drift", (wb) => { mis(wb).downloads[0].bytes += 1; }, "downloads says");

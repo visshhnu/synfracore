@@ -818,6 +818,13 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     source practice file, is listed (no stray file in the folder) and its
     text passes the denylist; every section is in exactly one print part.
     The copying check skips code and stored output (shared idioms), not prose.
+    Phase 4 (Excel & VBA, 2026-12-19) adds: exact ids for the Excel tasks
+    (E01–E15), basics (R01, V01–V08) and both lab sections (L01–L16);
+    a task needs solution code OR a click path (an Excel pivot is all
+    clicks); "data-checked" only on a task with an expected result;
+    every item that shows VBA code is "code-reviewed" (or
+    needs-verification) and vice versa; `excel-vba/answers.json` equals
+    the source's `build/answers.json` byte for byte.
 50. **`test:prep-sql`** (Prep workbooks Phase 3, 2026-12-19) —
     `scripts/test-prep-sql.mjs` loads the downloadable MIS CSVs
     (`public/downloads/prep/mis/*.csv`) into an in-memory `node:sqlite`
@@ -830,6 +837,19 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     LIMIT). 26 of 27 run (S26 is EXPLAIN: engine-specific, listed, not
     run). Also re-counts `MIS_DATASET_FACTS` (the numbers "Start here"
     states) from the CSVs. `--self-test` mutates stored outputs in memory.
+51. **`test:prep-excel`** (Prep workbooks Phase 4, 2026-12-19) —
+    `scripts/test-prep-excel.mjs` reads the downloadable practice files
+    (`public/downloads/prep/excel-vba/`, with the dependency-free
+    `scripts/lib/read-xlsx.mjs`) and recomputes in JS every value in
+    `answers.json` (fails if the data gives anything else), then checks
+    that each "data-checked" Excel task and each lab that says its
+    numbers are recomputed states exactly those numbers (`expectations`;
+    Lab 2's totals and E11's FY are recomputed directly; Lab 16's UDF
+    outputs come from a line-by-line JS transcription of the lab's VBA),
+    and that every procedure in a lab's VBA (except the UserForm Lab 12
+    and event Lab 14) is verbatim in `All_VBA_Macros.bas`. Excel and VBA
+    are never executed: the page says so. `--self-test` mutates the data,
+    answers and page text in memory.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -937,6 +957,22 @@ covered by the architecture overview above.
       599 KB, the heaviest on the site): 4 parts (plan to plan of care;
       coding rules + SDOH + OASIS items; practice charts; interview, HR,
       company round + study plan), 187–230 KB each. Item ids unchanged.
+  - **Excel & VBA workbook** (Phase 4, 2026-12-19, `/prep/excel-vba`, data
+    in `lib/data/prep/excel-vba/`): 9 sections, 89 items — Excel first
+    (intro, shortcuts, version note), 15 Excel tasks, setup (Developer
+    tab, file types, macro security incl. Mark of the Web / Unblock,
+    editor tour, import .bas), macro recorder lesson + 8 VBA basics, 16
+    labs in two sections (1–8, 9–16 incl. UserForm L12 and events L14),
+    28 Q&A, 10 scenarios incl. HR, 3-week plan — and the 30-question
+    `/practice/prep-excel-vba-mock` (daily-pool data track). Converted
+    once from `build/content_vba.py` (which reads hard-coded
+    `/home/claude/vba` paths; never run by this site). Statuses:
+    Excel tasks `data-checked` ("Expected result re-checked against the
+    practice data; formula not run in Excel", via `test:prep-excel`);
+    VBA `code-reviewed` ("Reviewed line by line, not executed in Excel").
+    Downloads: `public/downloads/prep/excel-vba/` (workbook, 3 monthly
+    files, `All_VBA_Macros.bas`, README; 165,425 bytes in all). Print in 4
+    parts (Excel; basics + labs 1–8; labs 9–16; interview + plan).
   - Decisions (owner, 2026-12-18): HR = 9 items; SQL/Python show verified
     stored output (CI re-runs the SQLite versions with `node:sqlite`; no
     sql.js, no MariaDB job, no Python job); mock tests + downloads carry the
@@ -1690,8 +1726,10 @@ data centre this site is served from, not the Worker.
   since 2026-12-19 `practice-charts`, `coding-rules`,
   `interview-questions`, `sdoh` and `/practice/prep-home-health-mock`, and
   for MIS `/prep/mis`, `sql-tasks`, `sql-tasks-advanced`, `python-tasks`, its
-  four `print/<part>` pages and `/practice/prep-mis-mock`, and Home
-  Health's four `print/<part>` pages — a print part grows with every new
+  four `print/<part>` pages and `/practice/prep-mis-mock`, Home
+  Health's four `print/<part>` pages, and for Excel & VBA
+  `/prep/excel-vba`, `excel-tasks`, both lab sections, its four
+  `print/<part>` pages and `/practice/prep-excel-vba-mock` — a print part grows with every new
   section in it, so raise its budget in the same reviewed change; every
   print part is kept lighter than `/`) grows past
   `scripts/perf/page-weight-budget.json` + 10 % (raw HTML, inline RSC, .rsc).

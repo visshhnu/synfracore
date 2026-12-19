@@ -9,6 +9,7 @@
 // and table blocks) and chart (a practice chart with its answer key).
 // Phase 3 (2026-12-19): task (SQL / Python / Power Query practice with code,
 // a stored output from a real run, or the result to check) and code blocks.
+// Phase 4 (2026-12-19): statuses data-checked (Excel) and code-reviewed (VBA).
 
 export const LEVELS = ["Basic", "Intermediate", "Advanced", "Scenario"] as const;
 export type Level = (typeof LEVELS)[number];
@@ -25,6 +26,8 @@ export const VERIFICATION_STATUSES = [
   "run-verified", // output produced by really running the code (SQL/Python)
   "author-reviewed", // a plain definition with no changing facts; no badge either way
   "not-executed", // code written from vendor docs (Power Query M, DAX) that cannot run here
+  "data-checked", // Excel: expected value recomputed from the practice data on every build; formula not run in Excel
+  "code-reviewed", // VBA: reviewed line by line, not executed in Excel
   "needs-verification", // not yet checked against a current source
 ] as const;
 export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
@@ -112,8 +115,12 @@ export type TaskItem = ItemBase & {
   task: string;
   /** Where to try it first (one line, markdown). */
   tryIn?: string;
-  /** Click path, one markdown line per step (Power Query labs). */
+  /** Click path, one markdown line per step (Power Query labs, Excel). */
   steps?: string[];
+  /** Heading for `steps` (default "Click path"; "Steps" for VBA build steps). */
+  stepsLabel?: string;
+  /** Code shown under "Solution". May be empty when `steps` is the whole
+   * answer (an Excel pivot built by clicking). */
   solution: CodeBlock[];
   /** Stored output of a real run: result tables (SQL) or printed text (Python). */
   output?: { label: string; sets?: ResultSet[]; text?: string };

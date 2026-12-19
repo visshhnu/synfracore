@@ -60,6 +60,17 @@ export const PAGES = {
   "/prep/mis/print/power-query-power-bi": "prep/mis/print/power-query-power-bi",
   "/prep/mis/print/python-senior": "prep/mis/print/python-senior",
   "/practice/prep-mis-mock": "practice/prep-mis-mock",
+  // Phase 4 (2026-12-19), Excel & VBA: the workbook home, the heaviest
+  // sections (code-heavy labs, Excel tasks), every print part and the mock.
+  "/prep/excel-vba": "prep/excel-vba",
+  "/prep/excel-vba/excel-tasks": "prep/excel-vba/excel-tasks",
+  "/prep/excel-vba/vba-labs": "prep/excel-vba/vba-labs",
+  "/prep/excel-vba/vba-labs-advanced": "prep/excel-vba/vba-labs-advanced",
+  "/prep/excel-vba/print/excel": "prep/excel-vba/print/excel",
+  "/prep/excel-vba/print/vba-labs": "prep/excel-vba/print/vba-labs",
+  "/prep/excel-vba/print/vba-labs-advanced": "prep/excel-vba/print/vba-labs-advanced",
+  "/prep/excel-vba/print/interview": "prep/excel-vba/print/interview",
+  "/practice/prep-excel-vba-mock": "practice/prep-excel-vba-mock",
 };
 
 /** Bytes of the inline RSC payload (self.__next_f.push scripts) in an HTML page. */

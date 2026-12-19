@@ -4,8 +4,9 @@
 import type { PrepItem, PrepSection, PrepWorkbook } from "./types";
 import { homeHealth } from "./home-health";
 import { mis } from "./mis";
+import { excelVba } from "./excel-vba";
 
-export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis];
+export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba];
 
 export function getWorkbook(slug: string): PrepWorkbook | undefined {
   return prepWorkbooks.find((w) => w.slug === slug);

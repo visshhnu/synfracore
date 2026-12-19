@@ -84,11 +84,11 @@ function TaskSolution({ item }: { item: TaskItem }) {
     <>
       {item.steps && item.steps.length > 0 && (
         <>
-          <div className="prep-label">Click path</div>
+          <div className="prep-label">{item.stepsLabel ?? "Click path"}</div>
           <ol className="prep-steps">{item.steps.map((s, i) => <li key={i}>{inline(s)}</li>)}</ol>
         </>
       )}
-      <div className="prep-label">Solution</div>
+      {item.solution.length > 0 && <div className="prep-label">Solution</div>}
       {item.solution.map((c, i) => <CodeBlockView key={i} code={c} />)}
       {item.output && (
         <>
@@ -195,12 +195,16 @@ export function VerificationNote({ item }: { item: PrepItem }) {
   const checked = VERIFIED_STATUSES.includes(v.status);
   const needs = v.status === "needs-verification";
   const notRun = v.status === "not-executed";
-  if (!checked && !needs && !notRun && !item.volatile) return null;
+  const dataChecked = v.status === "data-checked";
+  const vba = v.status === "code-reviewed";
+  if (!checked && !needs && !notRun && !dataChecked && !vba && !item.volatile) return null;
   return (
     <div className={needs ? "prep-meta prep-needs" : "prep-meta"}>
       {needs && <strong>Needs verification — recheck against current source. </strong>}
       {checked && <strong>Checked {v.checkedOn}. </strong>}
       {notRun && <strong>Written from Microsoft docs, not executed. </strong>}
+      {dataChecked && <strong>Expected result re-checked against the practice data ({v.checkedOn}); formula not run in Excel. </strong>}
+      {vba && <strong>Reviewed line by line, not executed in Excel. </strong>}
       {v.method}
       {item.volatile && <> Last checked: {item.volatile.lastChecked}.</>}
     </div>

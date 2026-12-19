@@ -138,5 +138,50 @@
     "html": 171741,
     "inlineRsc": 47810,
     "rsc": 42714
+  },
+  "/prep/excel-vba": {
+    "html": 97191,
+    "inlineRsc": 40656,
+    "rsc": 35951
+  },
+  "/prep/excel-vba/excel-tasks": {
+    "html": 167595,
+    "inlineRsc": 80215,
+    "rsc": 71163
+  },
+  "/prep/excel-vba/vba-labs": {
+    "html": 158193,
+    "inlineRsc": 73549,
+    "rsc": 66190
+  },
+  "/prep/excel-vba/vba-labs-advanced": {
+    "html": 156355,
+    "inlineRsc": 73193,
+    "rsc": 65594
+  },
+  "/prep/excel-vba/print/excel": {
+    "html": 171671,
+    "inlineRsc": 90214,
+    "rsc": 79343
+  },
+  "/prep/excel-vba/print/vba-labs": {
+    "html": 183988,
+    "inlineRsc": 92084,
+    "rsc": 82299
+  },
+  "/prep/excel-vba/print/vba-labs-advanced": {
+    "html": 147409,
+    "inlineRsc": 70930,
+    "rsc": 63186
+  },
+  "/prep/excel-vba/print/interview": {
+    "html": 160047,
+    "inlineRsc": 81622,
+    "rsc": 72807
+  },
+  "/practice/prep-excel-vba-mock": {
+    "html": 148119,
+    "inlineRsc": 43467,
+    "rsc": 38769
   }
 }
