@@ -7,6 +7,7 @@ import type { ResultLike } from "./present";
 import { summarizeProgressRows, getDomainPreferences, getRecentActivity, getBookmarks, getQuizSummary } from "@/lib/supabase/queries";
 import type { AcademyProgressSummary, ActivityRow, BookmarkRow, QuizSummary, Profile } from "@/lib/supabase/queries";
 import { PREP_ACADEMY } from "./prepAcademy";
+import type { ActivityLogRow } from "./insights";
 
 export type PracticeResultRow = ResultLike & { id: string; created_at: string };
 
@@ -43,6 +44,28 @@ export async function getTrackModuleRows(supabase: SupabaseClient, userId: strin
     return [];
   }
 }
+
+/** DASH2: the activity log the dashboard reads (the same one query as
+ * getActivityTimes, plus two columns): streak, 30-day chart, 7-day trends. */
+export async function getActivityLog(supabase: SupabaseClient, userId: string, limit = 1000): Promise<ActivityLogRow[]> {
+  try {
+    const { data, error } = await supabase
+      .from("recent_activity")
+      .select("created_at, activity_type, academy_slug")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(limit);
+    if (error) throw error;
+    return (data ?? []) as ActivityLogRow[];
+  } catch (err) {
+    console.error("getActivityLog failed:", err);
+    return [];
+  }
+}
+
+/** DASH2: practice_results rows read for the stats, score chart and next
+ * step (the list still shows the newest 5). Same query, larger limit. */
+export const PRACTICE_RESULTS_LIMIT = 100;
 
 /** created_at of the newest activity rows — enough to count any streak
  * the dashboard can show (one row per day minimum). */
@@ -87,17 +110,21 @@ export type DashboardData = {
   trackRows: TrackModuleRow[];
   /** Phase 5: completed prep-workbook ticks, from the same read. */
   prepRows: TrackModuleRow[];
+  /** DASH2: "academy|technology|section" of every completed row, same read. */
+  completedKeys: string[];
+  /** DASH2: the activity rows activityTimes comes from (type + academy). */
+  activityLog: ActivityLogRow[];
 };
 
 export const EMPTY_DASHBOARD_DATA: DashboardData = {
   domainPrefs: [], progressSummary: [], recentActivity: [], bookmarks: [],
   quizSummary: { totalAttempts: 0, averageScorePct: 0, weakTopics: [] },
-  practiceResults: [], activityTimes: [], trackRows: [], prepRows: [],
+  practiceResults: [], activityTimes: [], trackRows: [], prepRows: [], completedKeys: [], activityLog: [],
 };
 
 /** One lesson_progress read feeding both getProgressSummary's grouping and
  * getTrackModuleRows' filter (roadmaps + completed), with the same output. */
-export async function getLessonProgressParts(supabase: SupabaseClient, userId: string): Promise<{ progressSummary: AcademyProgressSummary[]; trackRows: TrackModuleRow[]; prepRows: TrackModuleRow[] }> {
+export async function getLessonProgressParts(supabase: SupabaseClient, userId: string): Promise<{ progressSummary: AcademyProgressSummary[]; trackRows: TrackModuleRow[]; prepRows: TrackModuleRow[]; completedKeys: string[] }> {
   try {
     const { data, error } = await supabase
       .from("lesson_progress")
@@ -113,26 +140,27 @@ export async function getLessonProgressParts(supabase: SupabaseClient, userId: s
       trackRows: completed("roadmaps"),
       // Phase 5: the dashboard's "Prep workbooks" card. No new query.
       prepRows: completed(PREP_ACADEMY),
+      completedKeys: rows.filter((r) => r.status === "completed").map((r) => `${r.academy_slug}|${r.technology_slug}|${r.section_slug}`),
     };
   } catch (err) {
     console.error("getLessonProgressParts failed:", err);
-    return { progressSummary: [], trackRows: [], prepRows: [] };
+    return { progressSummary: [], trackRows: [], prepRows: [], completedKeys: [] };
   }
 }
 
 /** The dashboard's 7 reads, all in parallel (was 8). */
 export async function getDashboardData(supabase: SupabaseClient, userId: string): Promise<DashboardData> {
-  const [domainPrefs, lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes] = await Promise.all([
+  const [domainPrefs, lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityLog] = await Promise.all([
     getDomainPreferences(supabase, userId),
     getLessonProgressParts(supabase, userId),
     // 20, not 6: "Continue" needs 3 DISTINCT places; the feed shows 6.
     getRecentActivity(supabase, userId, 20),
     getBookmarks(supabase, userId, 5),
     getQuizSummary(supabase, userId),
-    getPracticeResults(supabase, userId, 5),
-    getActivityTimes(supabase, userId),
+    getPracticeResults(supabase, userId, PRACTICE_RESULTS_LIMIT),
+    getActivityLog(supabase, userId),
   ]);
-  return { domainPrefs, ...lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes };
+  return { domainPrefs, ...lessonParts, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes: activityLog.map((r) => r.created_at), activityLog };
 }
 
 export type DashboardDeps<U extends { id: string }> = {

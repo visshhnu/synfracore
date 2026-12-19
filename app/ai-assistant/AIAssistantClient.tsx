@@ -101,6 +101,24 @@ export default function AIAssistantClient() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, loading]);
 
+  // DASH2: the dashboard's "Ask AI about my progress" button links here
+  // with #ask=<prompt> (counts and topic names only; a URL hash is never
+  // sent to a server). Prefill the box once and clear the hash: nothing is
+  // sent until the learner presses Send.
+  useEffect(() => {
+    const m = window.location.hash.match(/^#ask=(.+)$/);
+    if (!m) return;
+    let text = "";
+    try { text = decodeURIComponent(m[1]).slice(0, 1500); } catch { return; }
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    const t = setTimeout(() => {
+      setInput(text);
+      const el = textareaRef.current;
+      if (el) { el.focus(); el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, 160) + "px"; }
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
   const sendMessage = async (text?: string) => {
     const content = text || input.trim();
     if (!content || loading) return;

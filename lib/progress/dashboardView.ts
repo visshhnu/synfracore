@@ -1,0 +1,71 @@
+// DASH2 (2026-12-19): everything /dashboard shows, computed from the data
+// loadDashboard() already returns. Pure (no I/O), so the page, the fixture
+// render (app/fixture/dashboard, local builds only) and the tests share one function.
+import { academies } from "@/lib/data/academies";
+import { prepWorkbooks } from "@/lib/data/prep";
+import type { DashboardData } from "./dashboard";
+import { continueItems } from "./present";
+import { percentComplete, streakDays } from "./stats";
+import { trackProgressFromRows } from "./trackProgress";
+import { prepProgressFromRows } from "./prepProgress";
+import {
+  activityDays, activeDaysTrend, aiProgressPrompt, nextBestStep, NON_LESSON_ACADEMIES, practiceAreas,
+  practiceStats, prepSections, QUESTION_KINDS, recentTargets, scoreSeries, trend7,
+} from "./insights";
+
+export type DashboardViewInput = Pick<DashboardData, "progressSummary" | "recentActivity" | "practiceResults" | "activityTimes" | "activityLog" | "trackRows" | "prepRows" | "completedKeys"> & {
+  nowIso: string;
+  /** Registered sections per academy (lib/content getSectionTotalsByAcademy). */
+  sectionTotals: Record<string, number>;
+};
+
+export function buildDashboardView(d: DashboardViewInput) {
+  const lessonRows = d.progressSummary.filter((p) => !NON_LESSON_ACADEMIES.has(p.academySlug));
+  const domains = academies
+    .map((a) => {
+      const s = lessonRows.find((p) => p.academySlug === a.slug);
+      if (!s) return null;
+      const total = d.sectionTotals[a.slug] ?? 0;
+      return { slug: a.slug, title: a.title, icon: a.icon, color: a.color, completed: s.completed, total, pct: percentComplete(s.completed, total) };
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+  const lessonsCompleted = domains.reduce((n, x) => n + x.completed, 0);
+
+  const streak = streakDays(d.activityTimes, d.nowIso);
+  const practice = practiceStats(d.practiceResults);
+  const prepList = prepProgressFromRows(d.prepRows);
+  const tracks = trackProgressFromRows(d.trackRows);
+  const completedLesson = (r: { activity_type: string; academy_slug: string | null }) => r.activity_type === "lesson_completed" && !NON_LESSON_ACADEMIES.has(r.academy_slug ?? "");
+  const trends = {
+    lessons: trend7(d.activityLog.filter(completedLesson), (r) => r.created_at, d.nowIso),
+    activeDays: activeDaysTrend(d.activityTimes, d.nowIso),
+    practice: trend7(d.practiceResults.filter((r) => QUESTION_KINDS.has(r.kind)), (r) => r.created_at, d.nowIso, (r) => r.total),
+    prep: trend7(d.activityLog.filter((r) => r.activity_type === "lesson_completed" && r.academy_slug === "prep"), (r) => r.created_at, d.nowIso),
+  };
+  const nextStep = nextBestStep({
+    recent: recentTargets(d.recentActivity, 10),
+    completedKeys: new Set(d.completedKeys),
+    results: d.practiceResults,
+    trackSlugs: tracks.map((t) => t.slug),
+    prep: prepSections(d.prepRows, prepWorkbooks.map((w) => w.slug)),
+  });
+  const aiPrompt = aiProgressPrompt({
+    lessonsCompleted,
+    academies: domains.map((x) => x.title),
+    streak,
+    practice,
+    weakest: practiceAreas(d.practiceResults)[0],
+    prep: prepList,
+    tracks,
+  });
+  const isNew = d.activityTimes.length === 0 && d.practiceResults.length === 0 && d.progressSummary.length === 0;
+
+  return {
+    lessonsCompleted, streak, practice, prepTicked: prepList.reduce((n, w) => n + w.done, 0), trends,
+    activity: activityDays(d.activityTimes, d.nowIso, 30),
+    scores: scoreSeries(d.practiceResults),
+    domains, prepList, tracks, nextStep, aiPrompt, isNew,
+    continueList: continueItems(d.recentActivity, 3),
+    latestResults: d.practiceResults.slice(0, 5),
+  };
+}

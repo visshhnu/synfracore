@@ -80,7 +80,15 @@ export const PAGES = {
   "/academies/data/mis-executive": "academies/data/mis-executive",
   "/academies/data/excel": "academies/data/excel",
   "/emr-practice/case-01": "emr-practice/case-01",
+  // DASH2 (2026-12-19): /dashboard is dynamic (signed in), so it is measured
+  // from the fixture render of the same component (DashboardScreen) with
+  // fictional data — present only after `npm run build:dashboard-fixture`.
+  "/dashboard": "fixture/dashboard",
 };
+
+/** Pages measured only from a fixture build; skipped (not failed) when the
+ * last build was a normal one. */
+export const FIXTURE_PAGES = new Set(["/dashboard"]);
 
 /** Bytes of the inline RSC payload (self.__next_f.push scripts) in an HTML page. */
 export function inlineRscBytes(html) {
@@ -114,7 +122,10 @@ function readPages() {
   const res = {};
   for (const [route, stem] of Object.entries(PAGES)) {
     const h = join(APP, `${stem}.html`), r = join(APP, `${stem}.rsc`);
-    if (!existsSync(h) || !existsSync(r)) throw new Error(`missing prerender output for ${route} (${stem}.html/.rsc) — is the page still static?`);
+    if (!existsSync(h) || !existsSync(r)) {
+      if (FIXTURE_PAGES.has(route)) { console.log(`check:page-weight: ${route} not measured — needs a fixture build (npm run build:dashboard-fixture).`); continue; }
+      throw new Error(`missing prerender output for ${route} (${stem}.html/.rsc) — is the page still static?`);
+    }
     res[route] = measure(readFileSync(h, "utf8"), readFileSync(r, "utf8"));
   }
   return res;
@@ -158,6 +169,8 @@ if (args.has("--write-budget")) {
 }
 const budget = JSON.parse(readFileSync(BUDGET_FILE, "utf8"));
 const problems = Object.entries(sizes).flatMap(([r, s]) => overBudget(r, s, budget));
+// DASH2: the signed-in dashboard must also stay lighter than the homepage.
+for (const r of FIXTURE_PAGES) if (sizes[r] && sizes["/"] && sizes[r].html >= sizes["/"].html) problems.push(`${r}: html ${sizes[r].html} B is not lighter than the homepage (${sizes["/"].html} B)`);
 table(sizes);
 if (problems.length) { console.error("\ncheck:page-weight: FAIL\n  " + problems.join("\n  ")); process.exit(1); }
 console.log(`check:page-weight: PASS — ${Object.keys(sizes).length} pages within budget + ${TOLERANCE * 100} %`);

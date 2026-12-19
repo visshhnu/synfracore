@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+// test:dashboard-insights (DASH2, 2026-12-19): the dashboard v2 maths in
+// lib/progress/insights.ts and lib/progress/dashboardView.ts, against
+// fixtures. Pure: no network, no database, no build.
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { buildSync } from "esbuild";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const ROOT = process.cwd();
+function loadModule(entryPoint) {
+  const dir = mkdtempSync(join(tmpdir(), "synfracore-test-insights-"));
+  const out = join(dir, "mod.cjs");
+  try {
+    const r = buildSync({ entryPoints: [entryPoint], bundle: true, platform: "node", format: "cjs", write: false, alias: { "@": ROOT }, logLevel: "silent" });
+    writeFileSync(out, r.outputFiles[0].contents);
+    return require(out);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+const I = loadModule(join(ROOT, "lib/progress/insights.ts"));
+const { buildDashboardView } = loadModule(join(ROOT, "lib/progress/dashboardView.ts"));
+const F = loadModule(join(ROOT, "lib/progress/dashboardFixture.ts"));
+
+let failures = 0;
+const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function check(name, ok, detail = "") { console.log(`  ${ok ? "ok  " : "FAIL"} - ${name}`); if (!ok) { failures++; if (detail) console.log(`         ${detail}`); } }
+
+const NOW = "2026-12-19T10:00:00.000Z";
+const day = (n, h = 9) => new Date(Date.parse(NOW) - n * 86_400_000 - (10 - h) * 3_600_000).toISOString();
+
+console.log("\n== 7-day trends");
+{
+  const times = [day(0), day(0), day(3), day(6, 1), day(7), day(13, 23), day(14)];
+  const t = I.trend7(times, (x) => x, NOW);
+  check("last 7 UTC days (today..6 days ago) vs 7..13 days ago; day 14 excluded", eq(t, { last7: 4, prev7: 2, delta: 2 }), JSON.stringify(t));
+  check("weights (questions answered) are summed", I.trend7([{ at: day(1), n: 12 }, { at: day(8), n: 5 }], (x) => x.at, NOW, (x) => x.n).delta === 7);
+  check("a future timestamp is ignored", I.trend7([new Date(Date.parse(NOW) + 2 * 86_400_000).toISOString()], (x) => x, NOW).last7 === 0);
+  check("UTC day boundary: 00:30 today counts as today", I.trend7(["2026-12-19T00:30:00Z", "2026-12-12T23:59:00Z"], (x) => x, NOW).last7 === 1);
+  const a = I.activeDaysTrend([day(0), day(0, 1), day(1), day(8), day(9), day(10)], NOW);
+  check("active days count distinct days, not events", eq(a, { last7: 2, prev7: 3, delta: -1 }), JSON.stringify(a));
+  check("trend text", I.trendText({ last7: 3, prev7: 1, delta: 2 }) === "+2 vs last week" && I.trendText({ last7: 0, prev7: 2, delta: -2 }, " days") === "−2 days vs last week" && I.trendText({ last7: 0, prev7: 0, delta: 0 }) === "none this week" && I.trendText({ last7: 2, prev7: 2, delta: 0 }) === "same as last week");
+}
+
+console.log("\n== activity chart");
+{
+  const days = I.activityDays([day(0), day(1), day(1), day(2), day(4)], NOW, 30);
+  check("30 days, oldest first, ending today", days.length === 30 && days[29].date === "2026-12-19" && days[0].date === "2026-11-20");
+  check("counts per day", days[28].count === 2 && days[26].count === 0);
+  check("streak days highlighted: today back to the first gap", eq(days.slice(-5).map((d) => d.streak), [false, false, true, true, true]));
+  const y = I.activityDays([day(1), day(2)], NOW, 30);
+  check("nothing today yet: streak still counts from yesterday", y[29].streak === false && y[28].streak && y[27].streak && !y[26].streak);
+  check("no activity: no streak days", I.activityDays([], NOW, 30).every((d) => !d.streak && d.count === 0));
+}
+
+console.log("\n== practice stats, areas and score series");
+{
+  const R = (kind, item_id, score, total, n = 0) => ({ kind, item_id, score, total, created_at: day(n) });
+  const results = [R("practice-set", "docker-dca-practice", 3, 10, 1), R("practice-set", "docker-dca-practice", 3, 4, 2), R("practice-set", "typescript-practice", 9, 10, 3), R("daily", "data:2026-12-10", 4, 5, 4), R("emr", "case-01", 90, 100, 5), R("practice-set", "seo-practice", 0, 4, 6)];
+  const s = I.practiceStats(results);
+  check("answered = questions in question-count results only (EMR 0–100 scores excluded)", s.answered === 33 && s.correct === 19 && s.avgPct === 58, JSON.stringify(s));
+  const areas = I.practiceAreas(results);
+  check("areas need at least 5 answers (seo-practice with 4 is left out)", !areas.some((a) => a.key.includes("seo")));
+  check("weakest first: docker 6/14 = 43%", areas[0].key === "practice-set:docker-dca-practice" && areas[0].avgPct === 43 && areas[0].answered === 14, JSON.stringify(areas[0]));
+  check("Daily 5 grouped by track, linked to /daily", areas.some((a) => a.key === "daily:data" && a.href === "/daily" && a.title === "Daily 5 (Data)"), JSON.stringify(areas));
+  const series = I.scoreSeries([R("practice-set", "cybersecurity-mock-exam", 45, 60, 1), R("practice-set", "typescript-practice", 9, 10, 3), R("daily", "data:x", 5, 5, 2), R("question-bank", "bchhc-paper-1", 30, 50, 9)]);
+  check("score series: practice sets + question bank, oldest first, daily excluded", eq(series.map((p) => p.pct), [60, 90, 75]), JSON.stringify(series));
+  check("pass mark only where one exists (career-track mock 70%)", eq(series.map((p) => p.passPct), [null, null, 70]));
+  check("score series keeps the newest `max`", I.scoreSeries(Array.from({ length: 30 }, (_, i) => R("practice-set", "typescript-practice", i % 10, 10, 30 - i)), 20).length === 20);
+}
+
+console.log("\n== next best step (rule order)");
+{
+  const base = { recent: [], completedKeys: new Set(), results: [], trackSlugs: [], prep: [] };
+  const lesson = (key, href = `/academies/${key.split("|").join("/")}`) => ({ href, label: key, activityType: "lesson_viewed", key });
+  const weakResults = [{ kind: "practice-set", item_id: "docker-dca-practice", score: 6, total: 12 }, { kind: "practice-set", item_id: "typescript-practice", score: 18, total: 20 }];
+  const prep = [{ slug: "mis", done: 3, sections: [{ slug: "sql-tasks", title: "SQL tasks", done: 3, total: 14 }, { slug: "power-query", title: "Power Query", done: 0, total: 5 }, { slug: "start", title: "Start", done: 2, total: 2 }] }];
+
+  const r1 = I.nextBestStep({ ...base, recent: [lesson("data|excel|fundamentals"), lesson("data|power-bi|intermediate")], completedKeys: new Set(["data|excel|fundamentals"]), results: weakResults });
+  check("1. resume: newest NOT completed lesson, before the weakest area", r1.rule === "resume" && r1.href === "/academies/data/power-bi/intermediate", JSON.stringify(r1));
+  const r1b = I.nextBestStep({ ...base, recent: [{ href: "/prep/mis/sql-tasks#s01", label: "x", activityType: "lesson_viewed", key: "prep|mis|s01" }, { href: "/practice/x", label: "y", activityType: "practice_completed", key: null }], results: weakResults });
+  check("1. prep items and practice results are not 'lessons' to resume", r1b.rule === "weakest", JSON.stringify(r1b));
+  check("2. weakest area with its reason line", r1b.title === "Practise again: Practice set: docker dca practice" && r1b.href === "/practice/docker-dca-practice" && r1b.reason === "Your lowest score is Practice set: docker dca practice, 50% over 12 answers.", JSON.stringify(r1b));
+  const r2 = I.nextBestStep({ ...base, results: [{ kind: "practice-set", item_id: "docker-dca-practice", score: 2, total: 4 }], trackSlugs: ["cybersecurity-ethical-hacking"] });
+  check("2. fewer than 5 answers is not 'weakest' → 3. track mock not yet taken", r2.rule === "mock" && r2.href === "/roadmaps/cybersecurity-ethical-hacking/mock-exam", JSON.stringify(r2));
+  const r3 = I.nextBestStep({ ...base, trackSlugs: ["cybersecurity-ethical-hacking"], results: [{ kind: "practice-set", item_id: "cybersecurity-mock-exam", score: 1, total: 2 }], prep });
+  check("3. track mock already taken → the started prep workbook's mock", r3.rule === "mock" && r3.href === "/practice/prep-mis-mock", JSON.stringify(r3));
+  const r4 = I.nextBestStep({ ...base, prep, results: [{ kind: "practice-set", item_id: "prep-mis-mock", score: 3, total: 4 }] });
+  check("4. mock taken → the section with the fewest ticks (by share, unfinished only)", r4.rule === "prep" && r4.href === "/prep/mis/power-query" && r4.reason.includes("0 of 5"), JSON.stringify(r4));
+  const r5 = I.nextBestStep({ ...base, prep: [{ slug: "mis", done: 0, sections: prep[0].sections.map((s) => ({ ...s, done: 0 })) }] });
+  check("5. nothing started → a first step, not a prep section", r5.rule === "start" && r5.href === "/academies", JSON.stringify(r5));
+}
+
+console.log("\n== Ask AI prompt is privacy-safe");
+{
+  const v = buildDashboardView({ ...F.fixtureActive, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } });
+  const p = v.aiPrompt;
+  check("prompt has counts and topic names", /completed 17 lessons/.test(p) && /Data Analytics|Data/.test(p) && /practice questions/.test(p), p);
+  check("no name, email, user id or date in the prompt", !/Test|Learner|example\.com|user_fixture|@|2026-/.test(p), p);
+  check("prompt fits the AI Assistant prefill (≤ 1500 chars)", p.length <= 1500);
+}
+
+console.log("\n== dashboard view on fixtures");
+{
+  const v = buildDashboardView({ ...F.fixtureActive, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } });
+  check("lessons completed = real academies only (prep/roadmaps excluded)", v.lessonsCompleted === 17, String(v.lessonsCompleted));
+  check("streak = 5 (today back to 4 days ago)", v.streak === 5, String(v.streak));
+  check("practice: 234 answered, 163 correct (70%), EMR excluded", v.practice.answered === 234 && v.practice.avgPct === 70, JSON.stringify(v.practice));
+  check("prep items ticked = 8", v.prepTicked === 8);
+  check("next step = resume the open Power BI lesson", v.nextStep.rule === "resume" && v.nextStep.href === "/academies/data/power-bi/intermediate", JSON.stringify(v.nextStep));
+  check("score chart has the 70% pass mark for the track mock", v.scores.some((s) => s.passPct === 70));
+  check("practice list still shows the newest 5", v.latestResults.length === 5 && v.latestResults[0].id === "p1");
+  check("every card's data is present (domains, prep, tracks, continue)", v.domains.length === 3 && v.prepList.length === 3 && v.tracks.length === 1 && v.continueList.length === 3);
+  const n = buildDashboardView({ ...F.fixtureNew, nowIso: F.FIXTURE_NOW, sectionTotals: {} });
+  check("new learner: friendly empty state, start step, zero stats", n.isNew && n.nextStep.rule === "start" && n.lessonsCompleted === 0 && n.streak === 0 && n.scores.length === 0 && n.prepList.every((w) => w.done === 0));
+}
+
+if (failures) { console.error(`\ntest:dashboard-insights — ${failures} check(s) failed.`); process.exit(1); }
+console.log("\ntest:dashboard-insights — all checks passed.");

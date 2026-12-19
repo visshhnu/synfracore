@@ -161,20 +161,26 @@ async function before(net) {
   const { profile } = await simEnsureUser(net.supabase, clerkUser);
   const userId = clerkUser?.id ?? "";
   const s = net.supabase;
-  const [domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows] = await Promise.all([
+  const [domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityLog, trackRows] = await Promise.all([
     q.getDomainPreferences(s, userId),
     q.getProgressSummary(s, userId),
     q.getRecentActivity(s, userId, 20),
     q.getBookmarks(s, userId, 5),
     q.getQuizSummary(s, userId),
-    dash.getPracticeResults(s, userId, 5),
-    dash.getActivityTimes(s, userId),
+    // DASH2 widened two of the same reads (practice_results limit 5 -> 100,
+    // recent_activity + activity_type, academy_slug); the request count and
+    // shape are unchanged, so "before" reads them the same way.
+    dash.getPracticeResults(s, userId, dash.PRACTICE_RESULTS_LIMIT),
+    dash.getActivityLog(s, userId),
     dash.getTrackModuleRows(s, userId),
   ]);
   // prepRows (Phase 5) did not exist before PERF4; it is the expected
   // filter of the fixture, so "same data" still compares every field.
   const prepRows = [{ academy_slug: "prep", technology_slug: "mis", section_slug: "s01" }];
-  return { profile, data: { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows, prepRows } };
+  // DASH2: derived from the same two reads (expected values of the fixture).
+  const completedKeys = TABLES.lesson_progress.filter((r) => r.user_id === U && r.status === "completed").map((r) => `${r.academy_slug}|${r.technology_slug}|${r.section_slug}`);
+  const activityTimes = activityLog.map((r) => r.created_at);
+  return { profile, data: { domainPrefs, progressSummary, recentActivity, bookmarks, quizSummary, practiceResults, activityTimes, trackRows, prepRows, completedKeys, activityLog } };
 }
 
 function after(net, { sessionUserId = U, relinked = false, clerkNull = false } = {}) {

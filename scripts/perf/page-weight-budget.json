@@ -223,5 +223,10 @@
     "html": 117588,
     "inlineRsc": 55160,
     "rsc": 48192
+  },
+  "/dashboard": {
+    "html": 152851,
+    "inlineRsc": 78556,
+    "rsc": 67833
   }
 }

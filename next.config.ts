@@ -12,7 +12,18 @@ const buildTarget = resolveBuildTarget(process.env, {
   wranglerText: readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"),
 });
 
+// DASH2 (2026-12-19): SYNFRA_DASHBOARD_FIXTURE=1 adds the fictional
+// /fixture/dashboard page (app/fixture/dashboard/page.fixture.tsx) to a
+// LOCAL build, for the /dashboard page-weight budget and screenshots. Only
+// a "node" build may set it: never in the Cloudflare build, which stays
+// unchanged (no pageExtensions key at all).
+const dashboardFixture = process.env.SYNFRA_DASHBOARD_FIXTURE === "1";
+if (dashboardFixture && process.env.SYNFRA_BUILD_TARGET !== "node") {
+  throw new Error("SYNFRA_DASHBOARD_FIXTURE=1 is only for a local SYNFRA_BUILD_TARGET=node build (npm run build:dashboard-fixture), never the Cloudflare build.");
+}
+
 const nextConfig: NextConfig = {
+  ...(dashboardFixture ? { pageExtensions: ["tsx", "ts", "jsx", "js", "fixture.tsx"] } : {}),
   // Deterministic build ID (upload-size fix, 2026-12-13): a hash of the code
   // inputs, excluding markdown content, so a content-only deploy keeps the
   // same ID and wrangler uploads only the pages that really changed. See

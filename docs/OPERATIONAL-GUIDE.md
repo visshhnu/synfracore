@@ -852,6 +852,29 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     and event Lab 14) is verbatim in `All_VBA_Macros.bas`. Excel and VBA
     are never executed: the page says so. `--self-test` mutates the data,
     answers and page text in memory.
+52. **`check:dynamic-prefetch`** (PERF5, 2026-12-19) —
+    `scripts/check-dynamic-prefetch.mjs`: every `<Link>` in `app/` and
+    `components/` whose href can reach a page rendered on demand
+    (`DYNAMIC_ROUTES`: /admin, /dashboard, /onboarding, /pyq-bank,
+    /question-bank (+ papers, attempts, results), /schemes,
+    /settings/social, /sign-in, /sign-up) must have `prefetch={false}`.
+    Next.js prefetches a visible link; for a dynamic page that is a real
+    Worker request the user may never click (measured 19 Dec: the
+    dashboard load ran beside `admin?_rsc` 2.04 s and `onboarding?_rsc`
+    2.24 s). Literal and template hrefs are matched against the list; an
+    expression href (`href={item.href}`) needs `prefetch={false}` or an
+    `EXPRESSION_ALLOW` entry saying why it only reaches static pages
+    (stale entries fail). With a build present, `DYNAMIC_ROUTES` must
+    equal the on-demand pages in `.next` (prerender + app-paths
+    manifests), so a page that turns dynamic later cannot be missed.
+    `--self-test` plants violations in memory.
+53. **`test:dashboard-insights`** (DASH2, 2026-12-19) — the dashboard v2
+    maths (`lib/progress/insights.ts`, `lib/progress/dashboardView.ts`)
+    against fixtures (`lib/progress/dashboardFixture.ts`): 7-day trends
+    (UTC days), the 30-day chart and its streak days, practice stats and
+    areas (≥ 5 answers), the score series and pass marks, every
+    next-best-step rule in order, and that the Ask-AI prompt carries no
+    name, email, id or date.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -1442,6 +1465,54 @@ covered by the architecture overview above.
     "<1%" when something is done but under 1%; "Practice results" = the
     last 5 (e.g. "EMR case 3 — coding 80%, medications 100%"). The two
     card rows now wrap on phones. No XP, levels or badges (that's G1).
+  - **Dashboard v2** (DASH2, 2026-12-19): the markup is
+    `components/dashboard/DashboardScreen.tsx` (props only); the page only
+    loads data. Everything shown is computed by `buildDashboardView()`
+    (`lib/progress/dashboardView.ts`, maths in `lib/progress/insights.ts`)
+    from the same 7 reads — two of them read more of the same rows:
+    `practice_results` limit 5 → 100 (`PRACTICE_RESULTS_LIMIT`; the list
+    still shows 5) and `recent_activity` also selects `activity_type,
+    academy_slug` (`getActivityLog`). `lesson_progress` also yields
+    `completedKeys`. No new table, query or migration;
+    `test:dashboard-speed` still counts 1 upsert + 7 reads.
+    - **Stats row**: lessons completed (real academies only), streak
+      (+ active days this week), practice questions answered + average
+      (question-count results: practice sets, Daily 5, question bank —
+      not EMR/interview 0–100 scores), prep items ticked. Each shows
+      "±n vs last week" (last 7 UTC days vs the 7 before) from the
+      activity log / result dates; numbers come from the newest 1,000
+      activity rows and 100 results.
+    - **Charts** (`components/dashboard/Charts.tsx`): hand-made inline SVG,
+      server-rendered, no library. 30-day activity bars (streak days in
+      amber), progress rings (domains, prep workbooks, career tracks), a
+      score trend (practice sets + question bank, newest 20) with the pass
+      mark where one exists (career-track mock exams, 70%). Each has an
+      aria-label and a visually hidden table. Colours are theme variables;
+      repeated styles are classes in one `DASH_CSS` stylesheet (keeps HTML
+      and its RSC copy small).
+    - **Your next best step** (rule-based, `nextBestStep`): 1. resume the
+      newest Continue lesson not completed; 2. the weakest practice area
+      (lowest average, ≥ 5 answers) → its set; 3. a mock not yet taken in
+      a started career track or prep workbook; 4. the prep section with the
+      fewest ticks (by share) in a started workbook; 5. a first step. One
+      reason line ("Your lowest score is …, 52% over 25 answers.").
+    - **Ask AI about my progress**: a link to `/ai-assistant#ask=<prompt>`
+      (counts and topic names only: no name, email, id or date; a URL hash
+      never reaches a server). The assistant pre-fills the box and clears
+      the hash; nothing is sent until the learner presses Send. No AI call
+      on page load.
+    - **Empty state**: a "Start here" card (academy, practice set or Daily
+      5, prep workbook) when there is no activity, result or progress.
+    - **Loading**: `app/dashboard/loading.tsx` shows a skeleton of this
+      layout the moment the link is clicked.
+    - **Page weight**: `/dashboard` is dynamic, so `check:page-weight`
+      measures it from a fixture render of the same component —
+      `npm run build:dashboard-fixture` (a local node build with
+      `SYNFRA_DASHBOARD_FIXTURE=1`, which adds the `fixture.tsx` page
+      extension so `app/fixture/dashboard/page.fixture.tsx` and `/new`
+      become routes; `next.config.ts` refuses the flag for the Cloudflare
+      build, which never contains them). After a normal build the check
+      says "/dashboard not measured" instead of failing.
   - **Privacy page** says it in one line: "When you are signed in, your
     learning progress and practice scores are saved to your account so
     they follow you across devices." The browser-storage section was
