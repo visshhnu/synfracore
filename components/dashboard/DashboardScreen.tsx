@@ -10,6 +10,7 @@ import { trackProgressLabel } from "@/lib/progress/trackProgress";
 import { resultHref, resultScoreText, resultTitle } from "@/lib/progress/present";
 import { STREAK_RULE } from "@/lib/progress/stats";
 import { trendText } from "@/lib/progress/insights";
+import { bookmarkTitle, technologyTitle } from "@/lib/progress/titles";
 import { buildDashboardView } from "@/lib/progress/dashboardView";
 import { ActivityBars, Card, DASH_CSS, Ring, ScoreTrend, StatTile } from "@/components/dashboard/Charts";
 
@@ -238,8 +239,8 @@ export default function DashboardScreen({ clerkUser, profile, syncError, data, n
                 <div>
                   <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-4)", marginBottom: "6px" }}>NEEDS REVIEW</div>
                   {quizSummary.weakTopics.map(t => (
-                    <div key={`${t.academySlug}-${t.technologySlug}`} style={{ fontSize: "12px", color: "var(--text-3)", padding: "4px 0", textTransform: "capitalize" }}>
-                      {t.technologySlug.replace(/-/g, " ")} — <span style={{ color: "var(--amber-text)", fontWeight: 700 }}>{t.scorePct}%</span>
+                    <div key={`${t.academySlug}-${t.technologySlug}`} style={{ fontSize: "12px", color: "var(--text-3)", padding: "4px 0" }}>
+                      {technologyTitle(t.academySlug, t.technologySlug)} — <span style={{ color: "var(--amber-text)", fontWeight: 700 }}>{t.scorePct}%</span>
                     </div>
                   ))}
                 </div>
@@ -308,7 +309,7 @@ export default function DashboardScreen({ clerkUser, profile, syncError, data, n
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               {bookmarks.map(b => (
                 <Link prefetch={false} key={b.id} href={`/academies/${b.academy_slug}/${b.technology_slug}/${b.section_slug}`} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 10px", borderRadius: "8px", textDecoration: "none", fontSize: "13px", color: "var(--text-2)" }}>
-                  🔖 {b.title}
+                  🔖 {bookmarkTitle(b)}
                 </Link>
               ))}
             </div>
@@ -325,7 +326,7 @@ export default function DashboardScreen({ clerkUser, profile, syncError, data, n
             {feed.map(item => (
               <div key={item.id} className="db-row">
                 <span className="db-muted">{ACTIVITY_LABELS[item.activity_type] || item.activity_type}</span>
-                {item.technology_slug && <span className="db-strong" style={{ textTransform: "capitalize" }}>{item.technology_slug.replace(/[-/]/g, " ")}</span>}
+                {item.technology_slug && <span className="db-strong">{technologyTitle(item.academy_slug, item.technology_slug)}</span>}
                 {!item.technology_slug && typeof item.metadata?.kind === "string" && typeof item.metadata?.itemId === "string" && (
                   <span className="db-strong">{resultTitle(item.metadata.kind, item.metadata.itemId)}</span>
                 )}

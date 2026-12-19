@@ -884,7 +884,11 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     lessons and prep 7-day trends (DASH2 fix 3) count
     `lesson_progress.completed_at` from the same uncapped read, so synced
     ticks count and they are never capped; the 30-day chart stays on
-    `recent_activity`.
+    `recent_activity`. Titles (DASH2 fix 4): every dashboard card shows
+    real titles from the content registry (`lib/progress/titles.ts`) and
+    the generated practice-set / interview-role map
+    (`lib/data/titles.generated.ts`, `npm run generate:dashboard-titles`;
+    this test fails if it is stale); the acronym map is the fallback only.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2177,6 +2181,19 @@ writeup.
   needed again.
 
 ### Open items
+
+- **Backlog (noted 2026-12-19, DASH2 review; not fixed) — Supabase's
+  default 1,000-row API cap.** PostgREST returns at most `max_rows` rows
+  per request (Supabase default 1,000, needs verification against this
+  project's API settings) even when the query has no `.limit()`. The
+  dashboard's `lesson_progress` read (`getLessonProgressParts`) has no
+  limit and feeds lesson counts, career tracks, prep rows and the lessons /
+  prep 7-day trends: a learner with more than 1,000 rows there would be
+  silently undercounted, with no "(last N)" label. Not reachable today
+  (owner's SQL check, 2026-12-19: single-digit completions in 30 days).
+  Options when it matters: page the read, or count in SQL. The capped
+  reads with explicit limits (practice 100, activity 1,000) are already
+  labelled on the dashboard.
 
 - **FIXED 2026-12-16 — migration 0001 applied by the owner** (17 keys
   `ON UPDATE CASCADE`, 7 still `DEFERRABLE`; record in

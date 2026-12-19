@@ -1,7 +1,8 @@
 // G0 dashboard wording and links. Pure (no DB), fixture-tested.
 import type { ResultKind } from "./types";
 import { getTrackByMockSet } from "@/lib/data/tracks/cybersecurity";
-import { PREP_ACADEMY, prepItemHref, prepItemLabel } from "./prepProgress";
+import { PREP_ACADEMY, prepItemHref } from "./prepProgress";
+import { interviewRoleTitle, practiceSetTitle, slugTitle, topicTitle } from "./titles";
 
 export type ActivityLike = {
   activity_type: string;
@@ -19,9 +20,6 @@ export type ResultLike = {
   detail?: Record<string, unknown> | null;
 };
 
-const words = (slug: string) => slug.replace(/[-/]/g, " ");
-/** Sentence case for a slug label: "icd-10-cm" -> "Icd 10 cm". */
-const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const pct = (score: number, total: number) => (total > 0 ? Math.round((score / total) * 100) : 0);
 
 const TRACK_LABELS: Record<string, string> = {
@@ -70,16 +68,20 @@ export function resultTitle(kind: string, itemId: string, detail?: Record<string
     }
     case "interview": {
       const [role, level] = itemId.split(":");
-      return `Interview practice: ${words(role)} (${level})`;
+      return `Interview practice: ${interviewRoleTitle(role)} (${level})`;
     }
     case "practice-set": {
       const track = getTrackByMockSet(itemId);
       if (track) return `Mock exam: ${track.title}`;
+      // DASH2 fix 4: the set's own title; "Practice set: <fallback>" only
+      // for a slug with no title in lib/data/practice.
+      const title = practiceSetTitle(itemId) ?? `Practice set: ${slugTitle(itemId)}`;
       const mod = detail?.module;
-      return typeof mod === "number" && Number.isInteger(mod) ? `Practice set: ${words(itemId)} — module ${mod}` : `Practice set: ${words(itemId)}`;
+      return typeof mod === "number" && Number.isInteger(mod) ? `${title} — module ${mod}` : title;
     }
-    case "question-bank": return `Question bank: ${words(itemId)}`;
-    default: return words(itemId);
+    // Paper titles live only in the database: the acronym-aware fallback.
+    case "question-bank": return `Question bank: ${slugTitle(itemId)}`;
+    default: return slugTitle(itemId);
   }
 }
 
@@ -110,9 +112,8 @@ export function resultScoreText(r: ResultLike): string {
 export function activityTarget(a: ActivityLike): { href: string; label: string } | null {
   if (a.academy_slug && a.technology_slug) {
     const section = a.section_slug || "overview";
-    const prepLabel = a.academy_slug === PREP_ACADEMY ? prepItemLabel(a.technology_slug, section) : null;
-    if (prepLabel) return { href: sectionHref(a.academy_slug, a.technology_slug, section), label: prepLabel };
-    return { href: sectionHref(a.academy_slug, a.technology_slug, section), label: sentence(`${words(a.technology_slug)} — ${words(section)}`) };
+    // DASH2 fix 4: real titles ("Power BI — Intermediate"), prep items as "Section: Item".
+    return { href: sectionHref(a.academy_slug, a.technology_slug, section), label: topicTitle(a.academy_slug, a.technology_slug, section) };
   }
   const m = a.metadata ?? {};
   if (a.activity_type === "practice_completed" && typeof m.kind === "string" && typeof m.itemId === "string") {

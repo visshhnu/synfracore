@@ -253,8 +253,8 @@ check("academy content links to /academies", sectionHref("devops", "docker", "ov
   check("dashboard: no rows = no track card", trackProgressFromRows([]).length === 0);
   check("module tick key round-trips through the G0 sync parser", eq(parseSectionKey(sectionStorageKey(S("roadmaps", track.slug, first))), S("roadmaps", track.slug, first)));
   check("module link goes to the module page", sectionHref("roadmaps", track.slug, first) === `/roadmaps/${track.slug}/${first}`);
-  check("module practice result title names the module", resultTitle("practice-set", "cybersecurity-level-2", { module: 10 }) === "Practice set: cybersecurity level 2 — module 10");
-  check("practice result title without a module is unchanged", resultTitle("practice-set", "cybersecurity-level-2") === "Practice set: cybersecurity level 2");
+  check("module practice result title names the module", resultTitle("practice-set", "cybersecurity-level-2", { module: 10 }) === "Cybersecurity Level 2 Practice Questions — module 10");
+  check("practice result title without a module is the set's own title", resultTitle("practice-set", "cybersecurity-level-2") === "Cybersecurity Level 2 Practice Questions");
   check("every track practice set id passes the practice-set id rule", Object.values(track.practiceSetByLevel).every((id) => isValidItemId("practice-set", id)));
 }
 

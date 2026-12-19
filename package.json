@@ -88,6 +88,7 @@
     "start:offline": "node scripts/portable/start.mjs offline",
     "test:backup": "node scripts/test-backup.mjs",
     "check:dynamic-prefetch": "node scripts/check-dynamic-prefetch.mjs && node scripts/check-dynamic-prefetch.mjs --self-test",
+    "generate:dashboard-titles": "node scripts/generate-dashboard-titles.mjs",
     "test:dashboard-insights": "node scripts/test-dashboard-insights.mjs",
     "build:dashboard-fixture": "node scripts/build-dashboard-fixture.mjs"
   },

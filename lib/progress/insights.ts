@@ -12,7 +12,6 @@ export type TimedResult = ResultLike & { created_at: string };
 
 const DAY_MS = 86_400_000;
 const pct = (score: number, total: number) => (total > 0 ? Math.round((score / total) * 100) : 0);
-const words = (slug: string) => slug.replace(/[-/]/g, " ");
 
 /** Pseudo-academies whose ticks are not lessons (career tracks, prep). */
 export const NON_LESSON_ACADEMIES = new Set(["roadmaps", PREP_ACADEMY]);
@@ -272,4 +271,3 @@ export function aiProgressPrompt(s: ProgressSummaryInput): string {
   return `Here is my SynfraCore progress: ${parts.join("; ")}. What should I focus on next, and how should I plan this week?`;
 }
 
-export { words as slugWords };

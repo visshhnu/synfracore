@@ -82,7 +82,7 @@ console.log("\n== next best step (rule order)");
   check("1. resume: newest NOT completed lesson, before the weakest area", r1.rule === "resume" && r1.href === "/academies/data/power-bi/intermediate", JSON.stringify(r1));
   const r1b = I.nextBestStep({ ...base, recent: [{ href: "/prep/mis/sql-tasks#s01", label: "x", activityType: "lesson_viewed", key: "prep|mis|s01" }, { href: "/practice/x", label: "y", activityType: "practice_completed", key: null }], results: weakResults });
   check("1. prep items and practice results are not 'lessons' to resume", r1b.rule === "weakest", JSON.stringify(r1b));
-  check("2. weakest area with its reason line", r1b.title === "Practise again: Practice set: docker dca practice" && r1b.href === "/practice/docker-dca-practice" && r1b.reason === "Your lowest score is Practice set: docker dca practice, 50% over 12 answers.", JSON.stringify(r1b));
+  check("2. weakest area with its reason line", r1b.title === "Practise again: Docker DCA Practice Questions" && r1b.href === "/practice/docker-dca-practice" && r1b.reason === "Your lowest score is Docker DCA Practice Questions, 50% over 12 answers.", JSON.stringify(r1b));
   const r2 = I.nextBestStep({ ...base, results: [{ kind: "practice-set", item_id: "docker-dca-practice", score: 2, total: 4 }], trackSlugs: ["cybersecurity-ethical-hacking"] });
   check("2. fewer than 5 answers is not 'weakest' → 3. track mock not yet taken", r2.rule === "mock" && r2.href === "/roadmaps/cybersecurity-ethical-hacking/mock-exam", JSON.stringify(r2));
   const r3 = I.nextBestStep({ ...base, trackSlugs: ["cybersecurity-ethical-hacking"], results: [{ kind: "practice-set", item_id: "cybersecurity-mock-exam", score: 1, total: 2 }], prep });
@@ -192,6 +192,7 @@ console.log("\n== the tiles show the cap label (rendered HTML)");
     writeFileSync(out, r.outputFiles[0].contents);
     render = require(out);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+  global.__renderDashboard = (data) => render.renderToStaticMarkup(render.createElement(render.DashboardScreen, { clerkUser: F.fixtureClerkUser, profile: F.fixtureProfile, syncError: false, data, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } }));
   const html = (data) => render.renderToStaticMarkup(render.createElement(render.DashboardScreen, { clerkUser: F.fixtureClerkUser, profile: F.fixtureProfile, syncError: false, data, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } }));
   const results = (n) => Array.from({ length: n }, (_, i) => ({ ...F.fixtureActive.practiceResults[i % F.fixtureActive.practiceResults.length], id: `r${i}`, created_at: day(i % 60) }));
   const tile = (h, id) => (h.match(new RegExp(`data-testid="${id}"[\\s\\S]*?</div></div>`)) ?? [""])[0];
@@ -205,6 +206,66 @@ console.log("\n== the tiles show the cap label (rendered HTML)");
   check("…but not the lessons or prep tiles (their trends come from lesson_progress)", !/last 1,000/.test(tile(hAct, "stat-lessons")) && !/last 1,000/.test(tile(hAct, "stat-prep")));
   const hFix = html(F.fixtureActive);
   check("the uncapped fixture shows no cap label anywhere", !/\(last 1,000|\(last 100/.test(hFix));
+}
+
+console.log("\n== real titles, not slug-cased text (DASH2 fix 4)");
+{
+  const T = loadModule(join(ROOT, "lib/progress/titles.ts"));
+  const P = loadModule(join(ROOT, "lib/progress/present.ts"));
+  const { pathToFileURL } = await import("node:url");
+  const G = await import(pathToFileURL(join(ROOT, "scripts/generate-dashboard-titles.mjs")).href);
+  const { readFileSync } = await import("node:fs");
+  check("lib/data/titles.generated.ts is up to date (else: npm run generate:dashboard-titles)", readFileSync(join(ROOT, "lib/data/titles.generated.ts"), "utf8").replace(/\r\n/g, "\n") === G.render(G.loadTitles()));
+
+  // Registry titles.
+  check("technology titles from the registry", T.technologyTitle("data", "power-bi") === "Power BI" && T.technologyTitle("databases", "postgresql") === "PostgreSQL" && T.technologyTitle("databases", "sql") === "SQL Mastery");
+  check("prep workbook, career track and module titles", T.technologyTitle("prep", "mis") === "MIS Interview Prep: SQL, Power Query, Power BI and Python" && T.technologyTitle("roadmaps", "cybersecurity-ethical-hacking") === "Cybersecurity & Ethical Hacking" && T.sectionTitle("roadmaps", "cybersecurity-ethical-hacking", "networks-for-security") === "How Computers and Networks Work, for Security", T.technologyTitle("prep", "mis"));
+  check("a known slug under the wrong academy still gets its title", T.technologyTitle("old-academy", "power-bi") === "Power BI");
+  check("section labels from navigation", T.sectionTitle("data", "power-bi", "interview") === "Interview Q&A" && T.sectionTitle("data", "power-bi", "intermediate") === "Intermediate");
+  check("Continue / resume label: 'Power BI — Intermediate'", P.activityTarget({ activity_type: "lesson_viewed", academy_slug: "data", technology_slug: "power-bi", section_slug: "intermediate" }).label === "Power BI — Intermediate");
+  check("…'PostgreSQL — Advanced', 'SQL Mastery — Overview'", P.activityTarget({ activity_type: "lesson_viewed", academy_slug: "databases", technology_slug: "postgresql", section_slug: "advanced" }).label === "PostgreSQL — Advanced" && P.activityTarget({ activity_type: "lesson_viewed", academy_slug: "databases", technology_slug: "sql", section_slug: null }).label === "SQL Mastery — Overview");
+
+  // Practice sets and interview roles: their own titles.
+  check("practice set: its own title", P.resultTitle("practice-set", "docker-dca-practice") === "Docker DCA Practice Questions" && P.resultTitle("practice-set", "prep-mis-mock") === "MIS Interview Mock Test (Prep Workbook)");
+  check("interview role: its own title", P.resultTitle("interview", "data-analyst:beginner") === "Interview practice: Data Analyst (beginner)");
+
+  // Fallback only when no title exists.
+  check("fallback: acronym map", T.slugTitle("power-bi") === "Power BI" && T.slugTitle("mis") === "MIS" && T.slugTitle("sql") === "SQL" && T.slugTitle("postgresql") === "PostgreSQL" && T.slugTitle("aws-ai-vba-oasis-dca") === "AWS AI VBA OASIS DCA");
+  check("fallback: unknown practice set and question-bank paper", P.resultTitle("practice-set", "new-sql-drill") === "Practice set: New SQL Drill" && P.resultTitle("question-bank", "jee-main-2024-paper-1") === "Question bank: JEE Main 2024 Paper 1");
+  check("fallback: unknown technology", T.technologyTitle("data", "looker-bi") === "Looker BI");
+  check("saved topic: registry title over a slug-cased stored title", T.bookmarkTitle({ academy_slug: "data", technology_slug: "power-bi", section_slug: "intermediate", title: "Power bi — intermediate" }) === "Power BI — Intermediate");
+  check("saved topic: stored title kept when the registry has none", T.bookmarkTitle({ academy_slug: "x", technology_slug: "unknown-thing", section_slug: "overview", title: "My Saved Note" }) === "My Saved Note");
+
+  // The whole rendered dashboard, fed slug-only data in every card.
+  const base = { ...F.fixtureActive };
+  const data = {
+    ...base,
+    recentActivity: [
+      { id: "s1", activity_type: "lesson_viewed", academy_slug: "data", technology_slug: "power-bi", section_slug: "intermediate", metadata: null, created_at: day(0) },
+      { id: "s2", activity_type: "lesson_completed", academy_slug: "databases", technology_slug: "postgresql", section_slug: "advanced", metadata: null, created_at: day(0, 8) },
+      { id: "s3", activity_type: "lesson_viewed", academy_slug: "databases", technology_slug: "sql", section_slug: "overview", metadata: null, created_at: day(0, 7) },
+      { id: "s4", activity_type: "practice_completed", academy_slug: null, technology_slug: null, section_slug: null, metadata: { kind: "practice-set", itemId: "prep-mis-mock" }, created_at: day(1) },
+      { id: "s5", activity_type: "lesson_completed", academy_slug: "prep", technology_slug: "mis", section_slug: "s01", metadata: null, created_at: day(1, 8) },
+      ...base.recentActivity,
+    ],
+    practiceResults: [
+      { id: "x1", kind: "practice-set", item_id: "prep-mis-mock", score: 3, total: 10, detail: null, created_at: day(0) },
+      { id: "x2", kind: "practice-set", item_id: "docker-dca-practice", score: 2, total: 10, detail: null, created_at: day(1) },
+      ...base.practiceResults,
+    ],
+    quizSummary: { totalAttempts: 3, averageScorePct: 40, weakTopics: [{ academySlug: "data", technologySlug: "power-bi", scorePct: 30 }, { academySlug: "databases", technologySlug: "postgresql", scorePct: 45 }] },
+    bookmarks: [{ id: "b9", academy_slug: "databases", technology_slug: "sql", section_slug: "fundamentals", title: "Sql — fundamentals", created_at: day(2) }],
+  };
+  const view = buildDashboardView({ ...data, nowIso: F.FIXTURE_NOW, sectionTotals: { data: 120, databases: 80, devops: 200 } });
+  check("Ask-AI prompt uses the weakest set's real title", /Docker DCA Practice Questions/.test(view.aiPrompt) && !/docker dca practice/.test(view.aiPrompt), view.aiPrompt);
+  check("Continue list uses real titles", view.continueList.some((c) => c.label === "Power BI — Intermediate"), JSON.stringify(view.continueList.map((c) => c.label)));
+
+  const html = global.__renderDashboard(data);
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
+  const BAD = ["Power bi", "Power Bi", "Mis ", " Mis", "Sql", "Postgresql", "prep mis mock", "docker dca practice", "power bi", "postgresql"];
+  const found = BAD.filter((b) => text.includes(b));
+  check("rendered dashboard: none of the slug-cased strings anywhere", found.length === 0, `found: ${found.join(" | ")}`);
+  check("rendered dashboard: real titles in recent activity, quiz, saved topics and results", ["Power BI", "PostgreSQL", "SQL Mastery — Fundamentals", "MIS Interview Mock Test (Prep Workbook)", "Docker DCA Practice Questions"].every((t) => text.includes(t)), ["Power BI", "PostgreSQL", "SQL Mastery — Fundamentals", "MIS Interview Mock Test (Prep Workbook)", "Docker DCA Practice Questions"].filter((t) => !text.includes(t)).join(" | "));
 }
 
 if (failures) { console.error(`\ntest:dashboard-insights — ${failures} check(s) failed.`); process.exit(1); }
