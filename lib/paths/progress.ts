@@ -26,7 +26,9 @@ export type StepProgress = { done: number; total: number; complete: boolean; nex
 export type PathProgress = {
   steps: StepProgress[];
   stepsDone: number;
-  /** Mean of the step fractions, floored: every step weighs the same. */
+  /** Mean of the step fractions, floored: every step weighs the same and a
+   * part-done step counts for its share (owner decision, Phase 8 review).
+   * `stepsDone` counts only steps at 100%. */
   pct: number;
   /** Index of the first unfinished step, or null when the path is done. */
   current: number | null;

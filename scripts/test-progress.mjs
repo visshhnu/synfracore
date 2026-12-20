@@ -357,6 +357,9 @@ console.log("\n== learning paths");
   // step fractions 1, 1/3, 0, 0 → 1.333/4 = 33%
   check("paths: % = mean of step fractions (every step weighs the same)", p1.pct === 33 && p1.stepsDone === 1, JSON.stringify(p1));
   check("paths: resume = first unfinished unit of the first unfinished step, with its #item", p1.current === 1 && p1.resumeHref === "/prep/mis/a#a2", JSON.stringify(p1));
+  const part = P.pathProgress(steps, (k) => k === "prep|mis|a1" || k === "prep|mis|b1");
+  // step fractions 0, 2/3, 0, 0 → 0.667/4 = 16%: partial credit, no step fully done
+  check("paths: partial credit — part-done steps move the bar, 'steps done' counts only 100% steps", part.pct === 16 && part.stepsDone === 0 && part.steps[1].done === 2 && !part.steps[1].complete, JSON.stringify(part));
   check("paths: kinds started", [...P.kindsStarted(steps, p1)].sort().join() === "lessons,prep");
   const all = P.pathProgress(steps, () => true);
   check("paths: everything done → 100%, no resume", all.pct === 100 && all.current === null && all.resumeHref === null && all.stepsDone === 4);
@@ -364,6 +367,8 @@ console.log("\n== learning paths");
   check("paths: server done-check reads lesson keys, EMR and practice-set results only", isDone("data|excel|fundamentals") && isDone("prep|mis|b1") && isDone("emr:case-01") && isDone("set:prep-mis-mock") && !isDone("emr:case-02") && !isDone("data|excel|intermediate"));
   const real = learningPaths.map((p) => resolvePath(p));
   check("paths: real paths resolve, every step has units", real.every((ss) => ss.length > 0 && ss.every((s) => P.unitKeys(s).length > 0)));
+  const misOrder = learningPaths.find((p) => p.slug === "mis-executive").steps.filter((s) => s.kind !== "lessons").map((s) => s.workbook ?? s.set);
+  check("paths: MIS path runs Excel & VBA (Beginner) before MIS, workbooks then mocks (owner order)", eq(misOrder, ["excel-vba", "excel-vba", "excel-vba", "excel-vba", "mis", "mis", "mis", "mis", "prep-excel-vba-mock", "prep-mis-mock"]), JSON.stringify(misOrder));
   check("paths: prep units are real item keys (prep|<wb>|<item>)", real[0].filter((s) => s.kind === "prep").every((s) => P.unitKeys(s).every((k) => /^prep\|(mis|excel-vba)\|[a-z0-9-]+$/.test(k))));
 
   const store = new Map();

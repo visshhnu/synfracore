@@ -219,7 +219,7 @@ export function nextBestStep(input: NextStepInput): NextStep {
     const kinds = kindsStarted(steps, p);
     if (p.current === null || !p.resumeHref || !kinds.has("lessons") || kinds.size < 2) continue;
     const cap = input.resultsCap ? ` Mock tests are checked in your last ${input.resultsCap} results.` : "";
-    return { rule: "path", title: `Next on your ${path.role} path: ${steps[p.current].title}`, href: p.resumeHref, reason: `You are ${p.pct}% through the ${path.role} learning path (${p.stepsDone} of ${steps.length} steps done).${cap}` };
+    return { rule: "path", title: `Next on your ${path.role} path: ${steps[p.current].title}`, href: p.resumeHref, reason: `You are ${p.pct}% through the ${path.role} learning path (${p.stepsDone} of ${steps.length} steps fully done).${cap}` };
   }
   let best: { wb: string; s: NextStepInput["prep"][number]["sections"][number] } | null = null;
   for (const w of started) for (const s of w.sections) {

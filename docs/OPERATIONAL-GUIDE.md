@@ -1053,13 +1053,16 @@ covered by the architecture overview above.
     label "Premium · Free during launch" (label only, no gating).
 
 - **Learning paths** (`/paths`, Phase 8 2026-12-20) — one page per job role
-  (`/paths/mis-executive`, `/paths/home-health-coder`) that orders content
+  (`/paths/mis-executive`, `/paths/home-health-coder`; MIS runs the
+  Beginner Excel & VBA workbook and mock before the MIS ones) that orders content
   that already exists: academy lessons → prep workbook parts → Practice
   EMR cases → mock tests (→ a career-track certificate, only where one
   exists; none yet). Data: `lib/data/paths/index.ts`; resolved at build
   time by `lib/paths/resolve.ts` into compact steps; progress maths in
-  `lib/paths/progress.ts` (every step weighs the same; Resume = the first
-  unfinished unit of the first unfinished step).
+  `lib/paths/progress.ts` (the bar = the average of each step's fraction
+  done, so part-done steps count; a step's done mark and "N of M steps
+  fully done" need 100%; Resume = the first unfinished unit of the first
+  unfinished step).
   - Static pages (`/paths` is in `PUBLIC_STATIC_PREFIXES`). Progress comes
     from this browser only (`components/paths/pathLocal.ts`): lesson and
     prep ticks (G0 keys; ProgressSync writes a signed-in learner's account
@@ -1067,7 +1070,7 @@ covered by the architecture overview above.
     `synfra_practice_best_<set>`, which PracticeRunner now writes when a
     whole set is finished (outside the sync prefix: never uploaded). A
     mock finished signed-in on another device does not show on the path
-    page (needs a sync change; deferred).
+    page (needs a sync change; in the §9 backlog).
   - Links: `/prep` and `/interview` (a "Learning paths by job role"
     strip), and the matching roadmap (`pathForRoadmap`). Dashboard: the
     next-best-step "path" rule, from the existing `lesson_progress` and
@@ -2230,6 +2233,17 @@ writeup.
   Options when it matters: page the read, or count in SQL. The capped
   reads with explicit limits (practice 100, activity 1,000) are already
   labelled on the dashboard.
+
+- **Backlog (noted 2026-12-20, Phase 8 review; not fixed) — sync mock
+  results back to the browser.** The learning-path pages
+  (`/paths/<role>`) read progress from this browser only. Lesson and
+  workbook ticks come back from the account (ProgressSync), but a mock
+  test finished signed in on another device does not: its result is in
+  `practice_results`, while the path page reads the local
+  `synfra_practice_best_<set>` key. The dashboard's "path" rule already
+  counts it. Fix when it matters: have `/api/progress/sync` return the
+  account's finished practice sets and write them into that key (adds
+  keys only, like `applyCompletedSections`).
 
 - **FIXED 2026-12-16 — migration 0001 applied by the owner** (17 keys
   `ON UPDATE CASCADE`, 7 still `DEFERRABLE`; record in

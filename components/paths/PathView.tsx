@@ -46,7 +46,7 @@ export default function PathView({ steps }: { steps: PathStep[] }) {
             <span data-testid="path-pct">{p.pct}%</span>
           </div>
           <p className="ph-sub" data-testid="path-steps-done">
-            {p.stepsDone} of {steps.length} steps done
+            {p.stepsDone} of {steps.length} steps fully done
             {p.current !== null && p.started ? ` · next: ${steps[p.current].title}` : ""}
           </p>
         </div>
