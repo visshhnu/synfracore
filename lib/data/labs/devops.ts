@@ -19,6 +19,12 @@ export type Lab = {
   objective: string;
   steps: LabStep[];
   interface?: "terminal" | "code-editor" | "sql-console" | "none";
+  /** Who ran which steps, where and when. test:labs pins it to the lab's code. */
+  run?: string;
+  /** Official pages the changing facts were checked against. */
+  sources?: { label: string; url: string }[];
+  /** Date the sources were checked (YYYY-MM-DD). */
+  checkedOn?: string;
 };
 
 export type TechLabs = {
@@ -29,6 +35,11 @@ export const labs_devops: TechLabs = {
 "docker": [
   {
     id: "docker-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1 (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Docker: Engine release notes", url: "https://docs.docker.com/engine/release-notes/29/" },
+    ],
     title: "Run Your First Container",
     difficulty: "Beginner",
     duration: "15 min",
@@ -40,15 +51,15 @@ export const labs_devops: TechLabs = {
         id: "d1-1", title: "Verify Docker is installed", type: "command",
         description: "Check Docker version to confirm it's ready to use.",
         code: "docker --version\ndocker info",
-        expectedOutput: "Docker version 24.x.x\nServer: Docker Engine",
-        explanation: "Docker info shows server stats — running containers, images stored, storage driver.",
+        expectedOutput: "Docker version 29.2.1, build ...\nServer:\n Server Version: 29.2.1",
+        explanation: "Docker info shows server stats — running containers, images stored, storage driver. Your version may be newer.",
       },
       {
         id: "d1-2", title: "Pull the nginx image", type: "command",
         description: "Download the official nginx web server image from Docker Hub.",
         code: "docker pull nginx:alpine\ndocker images",
         expectedOutput: "alpine: Pulling from library/nginx\nStatus: Downloaded newer image for nginx:alpine",
-        explanation: "alpine variant is a minimal Linux image (~5MB vs ~140MB for full nginx). Always prefer slim images in production.",
+        explanation: "The alpine variant is built on Alpine Linux, so it is smaller. On 2026-12-20, docker images showed 99 MB on disk for nginx:alpine and 244 MB for nginx:latest. Alpine Linux alone is only about 4 MB to download. Smaller images download faster and contain fewer packages to patch.",
       },
       {
         id: "d1-3", title: "Run nginx container", type: "command",
@@ -81,6 +92,12 @@ export const labs_devops: TechLabs = {
   },
   {
     id: "docker-lab-2",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1 (2026-12-20): all steps except the challenge.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Node.js: release schedule", url: "https://github.com/nodejs/Release" },
+      { label: "npm: npm install", url: "https://docs.npmjs.com/cli/v11/commands/npm-install" },
+    ],
     title: "Build a Custom Docker Image",
     difficulty: "Beginner",
     duration: "20 min",
@@ -108,10 +125,11 @@ cat > package.json << 'EOF'
 EOF`,
       },
       {
-        id: "d2-2", title: "Write the Dockerfile", type: "code",
-        description: "Create a Dockerfile that packages the app. Every instruction creates a new layer.",
-        language: "dockerfile",
-        code: `FROM node:20-alpine
+        id: "d2-2", title: "Write the Dockerfile", type: "command",
+        description: "Create a Dockerfile that packages the app. Docker builds the image in layers, one instruction at a time.",
+        language: "bash",
+        code: `cat > Dockerfile << 'EOF'
+FROM node:24-alpine
 
 # Set working directory inside container
 WORKDIR /app
@@ -120,7 +138,7 @@ WORKDIR /app
 COPY package.json .
 
 # Install dependencies (cached if package.json unchanged)
-RUN npm install --production
+RUN npm install --omit=dev
 
 # Copy app source
 COPY . .
@@ -129,45 +147,62 @@ COPY . .
 EXPOSE 3000
 
 # Default command to run when container starts
-CMD ["node", "app.js"]`,
-        explanation: "Order matters in Dockerfiles. Put things that change rarely (package.json, npm install) before things that change often (source code). This maximizes Docker's layer cache.",
+CMD ["node", "app.js"]
+EOF`,
+        explanation: "Order matters in Dockerfiles. Put things that change rarely (package.json, npm install) before things that change often (source code). This maximizes Docker's layer cache. Pick a Node version that is still supported: Node 20 ended on 2026-04-30, Node 24 is supported until 2028-04-30.",
       },
       {
         id: "d2-3", title: "Build the image", type: "command",
-        description: "Build the image. Docker executes each Dockerfile instruction and creates a layer.",
-        code: "docker build -t myapp:1.0 .\ndocker images | grep myapp",
-        expectedOutput: "REPOSITORY   TAG   IMAGE ID       SIZE\nmyapp        1.0   abc123def456   125MB",
+        description: "Build the image. Docker executes each Dockerfile instruction in order.",
+        code: "docker build -t myapp:1.0 .\ndocker images myapp",
+        expectedOutput: "IMAGE       ID             DISK USAGE   CONTENT SIZE\nmyapp:1.0   5788e469f59f        247MB         63.3MB",
         hint: "The -t flag tags the image as name:version. The . means use current directory as build context.",
       },
       {
         id: "d2-4", title: "Run and test", type: "verify",
         description: "Start a container from your custom image and test it.",
-        code: "docker run -d -p 3000:3000 --name myapp-container myapp:1.0\ncurl http://localhost:3000",
-        expectedOutput: "Hello from Docker! Hostname: abc123def456",
+        code: "docker run -d -p 3000:3000 --name myapp-container myapp:1.0\nsleep 1\ncurl http://localhost:3000\n\n# Clean up the container (keep the files for the next lab)\ndocker rm -f myapp-container",
+        expectedOutput: "Hello from Docker! Hostname: 7991f8d496c4",
       },
       {
         id: "d2-5", title: "Challenge: Multi-stage build", type: "challenge",
-        description: "Rewrite the Dockerfile using multi-stage builds to reduce the final image size by 60%.",
-        hint: "Use FROM node:20-alpine AS builder to compile/install, then FROM node:20-alpine and COPY --from=builder to only copy what's needed.",
-        explanation: "Multi-stage builds keep build tools out of production images. A Go binary might be 800MB with compiler, 10MB without.",
+        description: "Rewrite the Dockerfile as a multi-stage build, so build tools and dev dependencies stay out of the final image. Then compare the sizes with docker images.",
+        hint: "Use FROM node:24-alpine AS builder to compile/install, then a second FROM node:24-alpine and COPY --from=builder to copy only what's needed.",
+        explanation: "This small app has nothing to leave behind, so its size stays about the same. The gain is large for apps with many dev dependencies and for compiled languages: a Go program can ship as one small binary without the compiler.",
       },
     ],
   },
   {
     id: "docker-lab-3",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Compose v5.1.0 (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Docker: Compose file version and name", url: "https://docs.docker.com/reference/compose-file/version-and-name/" },
+    ],
     title: "Docker Compose: Multi-Container App",
     difficulty: "Intermediate",
     duration: "30 min",
-    tools: ["docker", "docker-compose"],
+    tools: ["docker", "docker compose"],
     objective: "Deploy a 3-tier web app (nginx + app + postgres) with Docker Compose",
     interface: "terminal",
     steps: [
       {
-        id: "d3-1", title: "Write docker-compose.yml", type: "code",
-        description: "Define all services, networks, and volumes in a single file.",
-        language: "yaml",
-        code: `version: '3.8'
+        id: "d3-1", title: "Write docker-compose.yml", type: "command",
+        description: "Define all services, networks, and volumes in a single file. Work in the myapp folder from the lab \"Build a Custom Docker Image\": the app service builds the Dockerfile there.",
+        language: "bash",
+        code: `# Nginx config: send every request to the app service
+cat > nginx.conf << 'EOF'
+server {
+  listen 80;
+  resolver 127.0.0.11 valid=5s;   # Docker's DNS: look the app up again every 5s
+  set $app http://app:3000;
+  location / {
+    proxy_pass $app;
+  }
+}
+EOF
 
+cat > docker-compose.yml << 'EOF'
 services:
   # PostgreSQL database
   db:
@@ -204,7 +239,7 @@ services:
   nginx:
     image: nginx:alpine
     ports:
-      - "80:80"
+      - "8080:80"
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
@@ -217,26 +252,29 @@ volumes:
 
 networks:
   frontend: {}   # nginx <-> app
-  backend:  {}   # app <-> db (isolated from nginx)`,
-        explanation: "Services in the same network can reach each other by service name (app connects to db:5432). Network segmentation means nginx can't directly access the database.",
+  backend:  {}   # app <-> db (isolated from nginx)
+EOF`,
+        explanation: "Services in the same network can reach each other by service name (app connects to db:5432). Network segmentation means nginx can't directly access the database. Old files start with a version: line. Compose ignores it now and prints a warning, so leave it out.",
       },
       {
         id: "d3-2", title: "Start all services", type: "command",
-        description: "Launch the entire stack with one command.",
-        code: "docker compose up -d\ndocker compose ps\ndocker compose logs -f",
-        expectedOutput: "✔ Container db-1     Started\n✔ Container app-1    Started\n✔ Container nginx-1  Started",
+        description: "Launch the entire stack with one command, then send a request through nginx.",
+        code: "docker compose up -d --build\ndocker compose ps\ncurl http://localhost:8080\ndocker compose logs -f   # Ctrl+C to stop",
+        expectedOutput: "✔ Container myapp-db-1     Healthy\n✔ Container myapp-app-1    Started\n✔ Container myapp-nginx-1  Started\n\nHello from Docker! Hostname: 3f0c9a1b2d4e",
       },
       {
         id: "d3-3", title: "Scale the app tier", type: "command",
         description: "Run 3 app instances behind nginx for load balancing.",
-        code: "docker compose up -d --scale app=3\ndocker compose ps",
-        explanation: "Compose handles container naming automatically. Nginx round-robins requests across all 3 app containers.",
+        code: "docker compose up -d --scale app=3\ndocker compose ps\n\n# Wait for nginx to look up the new containers, then send 9 requests\nsleep 6\nfor i in 1 2 3 4 5 6 7 8 9; do curl -s http://localhost:8080; echo; done | sort | uniq -c",
+        expectedOutput: "2 Hello from Docker! Hostname: 1324d4e88bda\n3 Hello from Docker! Hostname: a5c2d8cfe860\n4 Hello from Docker! Hostname: f13d0f90f090",
+        explanation: "Docker's DNS returns all 3 app addresses for the name app, and nginx shares the requests between them. Without the resolver line, nginx would look the name up once at start and never see the new containers.",
       },
       {
-        id: "d3-4", title: "Zero-downtime update", type: "command",
-        description: "Update the app image without any downtime.",
-        code: "docker compose pull app\ndocker compose up -d --no-deps --build app",
-        explanation: "Compose recreates only the app service. --no-deps skips stopping dependent services (nginx stays up).",
+        id: "d3-4", title: "Update the app", type: "command",
+        description: "Change the app, rebuild its image and recreate only the app containers.",
+        code: "sed -i 's/Hello from Docker!/Hello from version 2!/' app.js\ndocker compose up -d --no-deps --build --scale app=3 app\nsleep 6\ncurl http://localhost:8080\n\n# Clean up (-v also deletes the database volume)\ndocker compose down -v",
+        expectedOutput: "Hello from version 2! Hostname: 8d21e4c07b5a",
+        explanation: "--no-deps leaves the database and nginx alone. Compose stops each old container before its replacement is up, so a few requests can fail. It has no rolling update with readiness checks. Use Kubernetes when you need zero downtime.",
       },
     ],
   },
@@ -249,10 +287,15 @@ networks:
 "kubernetes": [
   {
     id: "k8s-lab-1",
+    run: "Run by Claude Code on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Kubernetes: releases", url: "https://kubernetes.io/releases/" },
+    ],
     title: "Deploy Your First App to Kubernetes",
     difficulty: "Beginner",
     duration: "25 min",
-    tools: ["kubectl", "minikube"],
+    tools: ["kubectl", "minikube or kind"],
     objective: "Create a Deployment, expose it with a Service, and scale it",
     interface: "terminal",
     steps: [
@@ -260,7 +303,7 @@ networks:
         id: "k1-1", title: "Verify cluster is running", type: "command",
         description: "Check that your cluster is accessible and nodes are ready.",
         code: "kubectl cluster-info\nkubectl get nodes\nkubectl get pods -A",
-        expectedOutput: "NAME        STATUS   ROLES           AGE   VERSION\nnode-1      Ready    control-plane   10d   v1.28.0",
+        expectedOutput: "NAME                 STATUS   ROLES           AGE   VERSION\nkind-control-plane   Ready    control-plane   5m    v1.37.0",
       },
       {
         id: "k1-2", title: "Create a Deployment", type: "command",
@@ -329,6 +372,7 @@ kubectl describe service web-app`,
   },
   {
     id: "k8s-lab-2",
+    run: "Run by Claude Code on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
     title: "ConfigMaps, Secrets, and Environment Variables",
     difficulty: "Intermediate",
     duration: "25 min",
@@ -400,6 +444,11 @@ EOF`,
   },
   {
     id: "k8s-lab-3",
+    run: "Run by Claude Code on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Kubernetes: Deployments", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" },
+    ],
     title: "Rolling Updates and Rollbacks",
     difficulty: "Intermediate",
     duration: "20 min",
@@ -415,14 +464,17 @@ kubectl rollout status deployment/webapp`,
       },
       {
         id: "k3-2", title: "Update to v2 (rolling)", type: "command",
-        description: "Update the image. Kubernetes updates pods in batches (maxUnavailable=1, maxSurge=1 by default).",
+        description: "Update the image. Kubernetes replaces the pods in small batches. The defaults are maxUnavailable 25% and maxSurge 25%. With 4 replicas, that is 1 pod down and 1 extra pod at most.",
         code: `kubectl set image deployment/webapp nginx=nginx:1.25-alpine
 kubectl rollout status deployment/webapp --timeout=2m
 
-# Watch the rolling update in real time
+# See the limits this Deployment uses
+kubectl describe deployment webapp | grep RollingUpdateStrategy
+
+# Watch the pods (Ctrl+C to stop)
 kubectl get pods -l app=webapp -w`,
-        expectedOutput: "Waiting for deployment \"webapp\" rollout to finish: 1 out of 4 new replicas have been updated...\ndeployment \"webapp\" successfully rolled out",
-        explanation: "Rolling update maintains availability. At no point is the service down. Old pods are terminated only after new ones pass readiness checks.",
+        expectedOutput: "Waiting for deployment \"webapp\" rollout to finish: 2 out of 4 new replicas have been updated...\ndeployment \"webapp\" successfully rolled out\nRollingUpdateStrategy:  25% max unavailable, 25% max surge",
+        explanation: "maxUnavailable rounds down and maxSurge rounds up. With 10 replicas the same 25% means 2 pods down and 3 extra. Old pods stop only as new ones become ready, so add a readinessProbe: without one, a pod counts as ready as soon as its container starts.",
       },
       {
         id: "k3-3", title: "Check rollout history", type: "command",
@@ -447,6 +499,11 @@ kubectl get pods -l app=webapp -w`,
 "terraform": [
   {
     id: "tf-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Terraform v1.17.3, local provider v2.9.1 (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Terraform: timestamp function", url: "https://developer.hashicorp.com/terraform/language/functions/timestamp" },
+    ],
     title: "Your First Terraform Configuration",
     difficulty: "Beginner",
     duration: "20 min",
@@ -488,7 +545,7 @@ resource "local_file" "app_config" {
   content  = jsonencode({
     environment = var.environment
     app_name    = var.app_name
-    created_at  = timestamp()
+    version     = "1.0.0"
     features = {
       logging   = true
       metrics   = true
@@ -511,7 +568,7 @@ output "config_content" {
         id: "tf1-2", title: "Initialize Terraform", type: "command",
         description: "Download providers and set up the working directory.",
         code: "terraform init",
-        expectedOutput: "Initializing provider plugins...\n- Installing hashicorp/local v2.4.x...\nTerraform has been successfully initialized!",
+        expectedOutput: "Initializing provider plugins...\n- Installing hashicorp/local v2.9.1...\nTerraform has been successfully initialized!",
         explanation: "init downloads provider plugins (like npm install). Creates .terraform/ directory and .terraform.lock.hcl to pin versions.",
       },
       {
@@ -525,15 +582,16 @@ output "config_content" {
       {
         id: "tf1-4", title: "Apply to create resources", type: "command",
         description: "Actually create the resources. Terraform will ask for confirmation.",
-        code: "terraform apply\n# Type 'yes' when prompted\nterraform show",
-        expectedOutput: "Apply complete! Resources: 1 added, 0 changed, 0 destroyed.",
-        explanation: "Terraform writes resource state to terraform.tfstate. This tracks what it created so it can update/destroy it later.",
+        code: "terraform apply\n# Type 'yes' when prompted\nterraform show\n\n# Apply again: the file already matches, so nothing changes\nterraform apply",
+        expectedOutput: "Apply complete! Resources: 1 added, 0 changed, 0 destroyed.\n...\nNo changes. Your infrastructure matches the configuration.",
+        explanation: "Terraform writes resource state to terraform.tfstate. This tracks what it created so it can update/destroy it later. The second apply changes nothing. Avoid timestamp() in a resource: its value is different every time, so every plan would show a change.",
       },
       {
         id: "tf1-5", title: "Modify and re-apply", type: "command",
         description: "Change the environment variable and apply. Terraform calculates the diff.",
         code: "terraform apply -var='environment=production'\nterraform show",
-        explanation: "Terraform detects that the file content changed and updates only that file. It doesn't recreate everything — just what changed.",
+        expectedOutput: "Apply complete! Resources: 1 added, 0 changed, 1 destroyed.",
+        explanation: "The content changed, so the local_file resource must be replaced: Terraform deletes the old file and writes a new one. The plan shows this as \"must be replaced\". Many cloud resources can be changed in place instead.",
       },
       {
         id: "tf1-6", title: "Destroy all resources", type: "command",
@@ -546,6 +604,12 @@ output "config_content" {
   },
   {
     id: "tf-lab-2",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Terraform v1.17.3 (2026-12-20): steps 1 and 2 as written. Step 3 ran against a local S3 mock (moto), not AWS: the lock file appeared during the apply and a second run was refused.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Terraform: S3 backend", url: "https://developer.hashicorp.com/terraform/language/backend/s3" },
+      { label: "Terraform: variable block", url: "https://developer.hashicorp.com/terraform/language/block/variable" },
+    ],
     title: "Modules and Remote State",
     difficulty: "Intermediate",
     duration: "30 min",
@@ -560,7 +624,10 @@ output "config_content" {
 cat > modules/app-config/main.tf << 'EOF'
 variable "app_name" { type = string }
 variable "environment" { type = string }
-variable "port" { type = number; default = 8080 }
+variable "port" {
+  type    = number
+  default = 8080
+}
 
 resource "local_file" "config" {
   filename = "\${path.module}/output/\${var.app_name}.json"
@@ -573,13 +640,14 @@ resource "local_file" "config" {
 
 output "config_path" { value = local_file.config.filename }
 EOF`,
-        explanation: "A module = a directory of .tf files. Accepts input variables, creates resources, exposes outputs. Call it multiple times with different inputs.",
+        explanation: "A module = a directory of .tf files. Accepts input variables, creates resources, exposes outputs. Call it multiple times with different inputs. A one-line block can hold only one argument, so the port variable needs several lines.",
       },
       {
-        id: "tf2-2", title: "Call the module", type: "code",
+        id: "tf2-2", title: "Call the module", type: "command",
         description: "Use the module to create multiple app configs without code duplication.",
-        language: "hcl",
-        code: `# main.tf — calls the module multiple times
+        language: "bash",
+        code: `# main.tf calls the module three times
+cat > main.tf << 'EOF'
 module "api_service" {
   source      = "./modules/app-config"
   app_name    = "api-service"
@@ -607,28 +675,34 @@ output "all_configs" {
     auth   = module.auth_service.config_path
     worker = module.worker.config_path
   }
-}`,
-        hint: "After adding modules, always run terraform init again — it installs module dependencies.",
+}
+EOF
+
+terraform init
+terraform apply    # Type 'yes' when prompted`,
+        expectedOutput: "Apply complete! Resources: 3 added, 0 changed, 0 destroyed.",
+        hint: "After adding a module, always run terraform init again. It installs the module and its provider.",
       },
       {
         id: "tf2-3", title: "Configure remote state (S3)", type: "code",
-        description: "Store state remotely so teams can collaborate and state is never lost.",
+        description: "Store state remotely so teams can share it. You need your own S3 bucket for this step, so read it first and run it only with an AWS account.",
         language: "hcl",
         code: `# backend.tf
 terraform {
+  required_version = ">= 1.11"
+
   backend "s3" {
-    bucket         = "mycompany-terraform-state"
-    key            = "production/app/terraform.tfstate"
-    region         = "ap-south-1"
-    
-    # State locking (prevents concurrent modifications)
-    dynamodb_table = "terraform-state-lock"
-    encrypt        = true
-    
-    # Use IAM role (no hardcoded credentials)
+    bucket       = "mycompany-terraform-state"
+    key          = "production/app/terraform.tfstate"
+    region       = "ap-south-1"
+    encrypt      = true
+    use_lockfile = true   # Lock with a .tflock file in the same bucket
+
+    # Use an IAM role (no hardcoded credentials)
   }
 }`,
-        explanation: "Remote state enables team collaboration, provides backup, and enables state locking (only one person can apply at a time via DynamoDB). Never commit .tfstate to git.",
+        hint: "Older projects use dynamodb_table = \"...\" for locking. Terraform now calls that deprecated and will remove it. Turn on bucket versioning so you can go back to an older state.",
+        explanation: "Remote state lets a team share one state file. The lock means only one person can apply at a time: Terraform writes a small .tflock object next to the state and deletes it when it finishes. Never commit .tfstate to git.",
       },
     ],
   },
@@ -641,6 +715,7 @@ terraform {
 "linux": [
   {
     id: "linux-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2) (2026-12-20): all steps.",
     title: "Linux Navigation and File Management",
     difficulty: "Beginner",
     duration: "20 min",
@@ -719,6 +794,7 @@ stat /tmp/permtest/file.txt`,
   },
   {
     id: "linux-lab-2",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2) (2026-12-20): steps 1 and 3. Step 2 needs an installed nginx service and was not run.",
     title: "Process Management and System Monitoring",
     difficulty: "Intermediate",
     duration: "25 min",
@@ -797,6 +873,11 @@ ss -s                      # Socket statistics summary`,
 "git": [
   {
     id: "git-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Git 2.43.0 (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Git: git-merge", url: "https://git-scm.com/docs/git-merge" },
+    ],
     title: "Git Fundamentals: Track Your Code",
     difficulty: "Beginner",
     duration: "20 min",
@@ -845,29 +926,41 @@ git commit -m "feat: add input validation"
 git log --oneline main..feature/login  # Commits not in main
 
 git checkout main
-git merge feature/login      # Merge feature into main
-git log --oneline --graph`,
-        explanation: "git merge feature/login creates a merge commit. Use git rebase for linear history (advanced). git log --graph shows the branch structure visually.",
+git merge feature/login      # Prints "Fast-forward": no merge commit
+git log --oneline --graph    # One straight line
+
+# Same kind of merge, but keep a merge commit
+git checkout -b feature/logout
+echo "function logout() {}" > logout.js
+git add logout.js
+git commit -m "feat: add logout function"
+git checkout main
+git merge --no-ff -m "Merge feature/logout" feature/logout
+git log --oneline --graph    # Now the branch is visible`,
+        explanation: "main had no new commits, so the first merge is a fast-forward: Git only moves main to the last feature commit and creates no merge commit. You get a merge commit when both branches have new commits, or when you ask for one with --no-ff.",
       },
       {
         id: "g1-4", title: "Undo mistakes", type: "command",
         description: "The most important skill: how to recover from mistakes.",
-        code: `# Amend last commit (fix message or add forgotten file)
+        code: `# Amend the last commit (fix its message or add a forgotten file)
 echo "extra.txt" >> .gitignore
 git add .gitignore
-git commit --amend -m "Initial commit: add README, .gitignore, and extra"
+git commit -m "chore: ignore extra"
+git commit --amend -m "chore: ignore extra.txt"  # Better message
 
 # Unstage a file (undo git add)
+touch accidental-file.txt
 git add accidental-file.txt  # Oops
 git restore --staged accidental-file.txt  # Unstage
 
 # Discard local changes (DESTRUCTIVE - can't undo)
 echo "broken code" > README.md
-git restore README.md  # Restore to last committed state
+git diff                     # Unstaged changes
+git restore README.md        # Restore to last committed state
 
-# Show what changed
-git diff                  # Unstaged changes
-git diff --staged         # Staged changes`,
+# Show what is staged
+git diff --staged            # Empty: nothing is staged`,
+        explanation: "git commit --amend replaces the last commit with a new one. Use it only on commits you have not pushed yet.",
         hint: "Never force-push to main branch in a team. git push --force rewrites history and overwrites teammates' work.",
       },
     ],
@@ -1011,6 +1104,7 @@ ansible-playbook -i inventory.ini setup-webserver.yml -v    # -vvv for max verbo
 "python": [
   {
     id: "py-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Python 3.12.3 (2026-12-20): all steps.",
     title: "Automate File Operations with Python",
     difficulty: "Beginner",
     duration: "20 min",
@@ -1168,6 +1262,7 @@ print(f"\\nEnv vars: {result.stdout.strip()}")`,
 "shell-scripting": [
   {
     id: "sh-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2) (2026-12-20): all steps.",
     title: "Write Production-Grade Bash Scripts",
     difficulty: "Intermediate",
     duration: "30 min",
@@ -1418,6 +1513,14 @@ avg_over_time(up{job="api-server"}[24h])`,
 "helm": [
   {
     id: "helm-lab-1",
+    run: "Run by Claude Code on Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Helm: quickstart guide", url: "https://helm.sh/docs/intro/quickstart/" },
+      { label: "Helm: chart repository deprecation", url: "https://helm.sh/blog/charts-repo-deprecation/" },
+      { label: "Helm: helm upgrade", url: "https://helm.sh/docs/helm/helm_upgrade/" },
+      { label: "Bitnami: changes to the catalog", url: "https://github.com/bitnami/containers/issues/83267" },
+    ],
     title: "Deploy Your First Helm Chart",
     difficulty: "Beginner",
     duration: "25 min",
@@ -1426,50 +1529,61 @@ avg_over_time(up{job="api-server"}[24h])`,
     interface: "terminal",
     steps: [
       { id: "h1-1", title: "Install and verify Helm", type: "command",
-        description: "Helm is the package manager for Kubernetes — like apt/npm but for K8s apps.",
+        description: "Helm is the package manager for Kubernetes — like apt/npm but for K8s apps. You need a running cluster, for example minikube or kind.",
         code: `helm version
-helm repo add stable https://charts.helm.sh/stable
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm repo update
-helm repo list`,
-        explanation: "Helm repos are like package registries. Bitnami provides production-grade charts for 100+ applications. Charts are versioned packages containing K8s YAML templates." },
+kubectl get nodes
+
+# The chart we will use: podinfo, a small demo web app
+CHART=oci://ghcr.io/stefanprodan/charts/podinfo
+helm show chart $CHART --version 6.11.2`,
+        explanation: "Charts are versioned packages of K8s YAML templates. Many publishers now keep them in container registries, and Helm reads those with an oci:// address, with no helm repo add. Older guides add the stable repository: it has been a read-only archive since November 2020." },
       { id: "h1-2", title: "Search and inspect a chart", type: "command",
         description: "Find a chart and understand what it will install before deploying.",
-        code: `helm search repo nginx
-helm show chart bitnami/nginx
-helm show values bitnami/nginx | head -50`,
-        explanation: "helm show values reveals all configurable options. Always review values before installing — understand what you're deploying." },
-      { id: "h1-3", title: "Install nginx with custom values", type: "command",
-        description: "Deploy nginx with custom configuration via --set or a values file.",
+        code: `helm search hub podinfo | head -5      # Search artifacthub.io
+helm show values $CHART --version 6.11.2 | head -50`,
+        explanation: "helm show values reveals all configurable options. Always review values before installing. Bitnami charts appear in many guides, but since August 2025 most free Bitnami images have moved to an archive called bitnamilegacy that gets no updates. Check where a chart's images come from before you depend on it." },
+      { id: "h1-3", title: "Install a chart with custom values", type: "command",
+        description: "Deploy podinfo with custom configuration via --set or a values file.",
         code: `# Install with overrides
-helm install my-nginx bitnami/nginx \
-  --set replicaCount=2 \
-  --set service.type=ClusterIP \
-  --namespace web --create-namespace
+helm install my-podinfo $CHART --version 6.11.2 \\
+  --set replicaCount=2 \\
+  --set ui.message="Hello from Helm" \\
+  --namespace web --create-namespace --wait
 
 helm list -n web
-helm status my-nginx -n web`,
-        expectedOutput: "NAME       NAMESPACE  STATUS    CHART          APP VERSION\nmy-nginx   web        deployed  nginx-15.x.x   1.25.x",
-        explanation: "--set overrides specific values. For multiple changes, use a values.yaml file: helm install my-nginx bitnami/nginx -f custom-values.yaml" },
+kubectl get pods -n web`,
+        expectedOutput: "NAME        NAMESPACE  REVISION  STATUS    CHART           APP VERSION\nmy-podinfo  web        1         deployed  podinfo-6.11.2  6.11.2\n\nNAME                          READY   STATUS    RESTARTS   AGE\nmy-podinfo-7b767bdcd4-7gw22   1/1     Running   0          13s\nmy-podinfo-7b767bdcd4-7v8fv   1/1     Running   0          13s",
+        explanation: "--set overrides specific values. For multiple changes, use a values file: helm install my-podinfo $CHART -f custom-values.yaml" },
       { id: "h1-4", title: "Upgrade with new values", type: "command",
-        description: "Scale up and change config with helm upgrade — zero-downtime.",
-        code: `helm upgrade my-nginx bitnami/nginx \
-  --set replicaCount=3 \
-  --set service.type=NodePort \
-  --namespace web
+        description: "Scale up with helm upgrade and keep your earlier values.",
+        code: `helm upgrade my-podinfo $CHART --version 6.11.2 \\
+  --reuse-values \\
+  --set replicaCount=3 \\
+  --namespace web --wait
 
-helm history my-nginx -n web`,
-        explanation: "helm upgrade reuses existing values unless overridden. Add --reuse-values to keep all previous custom values and only change what you specify." },
+helm get values my-podinfo -n web
+helm history my-podinfo -n web`,
+        expectedOutput: "USER-SUPPLIED VALUES:\nreplicaCount: 3\nui:\n  message: Hello from Helm",
+        explanation: "Without --reuse-values, an upgrade that uses --set goes back to the chart's defaults for everything else, so the ui.message from the install would be lost. In teams, keep all values in a file in Git and pass it with -f every time." },
       { id: "h1-5", title: "Rollback to previous version", type: "command",
-        description: "Something went wrong? Roll back to any previous revision instantly.",
-        code: `helm rollback my-nginx 1 --namespace web
-helm status my-nginx -n web
-helm history my-nginx -n web`,
-        explanation: "Helm stores complete history of each release. Rollback is instant — Helm just re-applies the previous rendered manifests." },
+        description: "Something went wrong? Roll back to any previous revision.",
+        code: `helm rollback my-podinfo 1 --namespace web --wait
+helm history my-podinfo -n web
+kubectl get pods -n web
+
+# Clean up
+helm uninstall my-podinfo -n web`,
+        expectedOutput: "Rollback was a success! Happy Helming!",
+        explanation: "Helm stores the history of each release. A rollback re-applies the manifests of the old revision and records that as a new revision (3 here). It does not undo database changes." },
     ],
   },
   {
     id: "helm-lab-2",
+    run: "Run by Claude Code on Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Helm: helm install", url: "https://helm.sh/docs/helm/helm_install/" },
+    ],
     title: "Create Your Own Helm Chart",
     difficulty: "Intermediate",
     duration: "35 min",
@@ -1480,24 +1594,31 @@ helm history my-nginx -n web`,
       { id: "h2-1", title: "Scaffold a new chart", type: "command",
         description: "helm create generates a complete chart structure you can customize.",
         code: `helm create myapp
-tree myapp/`,
-        expectedOutput: "myapp/\n├── Chart.yaml        # Chart metadata\n├── values.yaml       # Default values\n├── templates/\n│   ├── deployment.yaml\n│   ├── service.yaml\n│   ├── ingress.yaml\n│   └── _helpers.tpl  # Template helpers\n└── charts/           # Sub-charts (dependencies)" },
-      { id: "h2-2", title: "Customize Chart.yaml", type: "code",
+find myapp`,
+        expectedOutput: "myapp\nmyapp/Chart.yaml\nmyapp/values.yaml\nmyapp/charts\nmyapp/templates\nmyapp/templates/_helpers.tpl\nmyapp/templates/deployment.yaml\nmyapp/templates/service.yaml\n...",
+        explanation: "Chart.yaml holds the chart's details, values.yaml the default settings, templates/ the Kubernetes YAML, and charts/ the other charts this one depends on." },
+      { id: "h2-2", title: "Customize Chart.yaml", type: "command",
         description: "Chart.yaml defines the chart's identity and dependencies.",
-        language: "yaml",
-        code: `# myapp/Chart.yaml
+        language: "bash",
+        code: `cat > myapp/Chart.yaml << 'EOF'
 apiVersion: v2
 name: myapp
 description: My production web application
 type: application
 version: 1.0.0          # Chart version (bump when chart changes)
-appVersion: "2.1.0"     # App version being packaged
+appVersion: "1.29"      # App version being packaged (the image tag)
 
 dependencies:
-  - name: redis
-    version: "18.x.x"
-    repository: https://charts.bitnami.com/bitnami
-    condition: redis.enabled   # Only install if redis.enabled=true` },
+  - name: podinfo
+    version: "6.11.x"
+    repository: oci://ghcr.io/stefanprodan/charts
+    condition: podinfo.enabled   # Only install if podinfo.enabled=true
+EOF
+
+# Switch the dependency off by default, then download it
+printf '\\npodinfo:\\n  enabled: false\\n' >> myapp/values.yaml
+helm dependency update ./myapp`,
+        explanation: "helm dependency update downloads the listed charts into charts/ and writes Chart.lock. Without it, helm install stops because the dependency is missing." },
       { id: "h2-3", title: "Write a deployment template", type: "code",
         description: "Templates use Go templating. Values from values.yaml are accessible via .Values.",
         language: "yaml",
@@ -1522,7 +1643,8 @@ spec:
       - name: {{ .Chart.Name }}
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
         ports:
-        - containerPort: {{ .Values.service.port }}
+        - name: http   # templates/service.yaml points at this name
+          containerPort: {{ .Values.service.port }}
         {{- if .Values.resources }}
         resources:
           {{- toYaml .Values.resources | nindent 10 }}
@@ -1536,15 +1658,17 @@ spec:
         {{- end }}` },
       { id: "h2-4", title: "Test with --dry-run", type: "command",
         description: "Preview rendered YAML before actually deploying to the cluster.",
-        code: `# Dry run: render templates and validate but don't apply
-helm install myapp-test ./myapp --dry-run --debug
-
-# Lint the chart for errors
+        code: `# Lint the chart for errors
 helm lint ./myapp
 
-# Template: just render without installing
-helm template myapp-test ./myapp | head -60`,
-        explanation: "--dry-run sends templates to the API server for validation. --debug shows rendered templates. helm lint catches common mistakes. Always do this before real install." },
+# Template: just render, no cluster needed
+helm template myapp-test ./myapp | head -60
+
+# Dry run without the cluster, then checked by the cluster
+helm install myapp-test ./myapp --dry-run=client
+helm install myapp-test ./myapp --dry-run=server`,
+        expectedOutput: "1 chart(s) linted, 0 chart(s) failed",
+        explanation: "--dry-run=client renders the chart on your machine. --dry-run=server also sends the result to the API server, so it finds more problems, but it needs a cluster. Add --hide-secret when the chart contains Secrets: a dry run prints them." },
     ],
   },
 ],
@@ -1556,6 +1680,14 @@ helm template myapp-test ./myapp | head -60`,
 "jenkins": [
   {
     id: "jenkins-lab-1",
+    run: "Run by Claude Code on Docker Engine 29.2.1 with the jenkins:lts-jdk21 image (2026-12-20): steps 1 to 3. The pipeline ran up to the push: pushing to Docker Hub and the triggers in step 4 were not run.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Jenkins: installing with Docker", url: "https://www.jenkins.io/doc/book/installing/docker/" },
+      { label: "Jenkins: using a Jenkinsfile", url: "https://www.jenkins.io/doc/book/pipeline/jenkinsfile/" },
+      { label: "Jenkins: using Docker with Pipeline", url: "https://www.jenkins.io/doc/book/pipeline/docker/" },
+      { label: "Docker: Engine security", url: "https://docs.docker.com/engine/security/" },
+    ],
     title: "Build a CI Pipeline with Jenkins",
     difficulty: "Intermediate",
     duration: "30 min",
@@ -1564,27 +1696,51 @@ helm template myapp-test ./myapp | head -60`,
     interface: "terminal",
     steps: [
       { id: "j1-1", title: "Start Jenkins with Docker", type: "command",
-        description: "Run Jenkins locally for practice — the official Docker image includes all tools.",
-        code: `docker run -d --name jenkins \
-  -p 8080:8080 -p 50000:50000 \
-  -v jenkins_home:/var/jenkins_home \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  jenkins/jenkins:lts
+        description: "Run Jenkins locally for practice. The official Jenkins image has no docker command, so we add it, and we give Jenkins its own Docker engine in a second container.",
+        code: `docker network create jenkins
 
-# Get initial admin password
+# 1. A separate Docker engine for the builds (Docker-in-Docker)
+docker run -d --name jenkins-docker --privileged \\
+  --network jenkins --network-alias docker \\
+  -e DOCKER_TLS_CERTDIR=/certs \\
+  -v jenkins-docker-certs:/certs/client \\
+  -v jenkins_home:/var/jenkins_home \\
+  docker:dind
+
+# 2. Jenkins plus the docker command and the plugins this lab uses
+cat > Dockerfile.jenkins << 'EOF'
+FROM jenkins/jenkins:lts-jdk21
+COPY --from=docker:cli /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=docker:cli /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
+RUN jenkins-plugin-cli --plugins workflow-aggregator git junit docker-workflow
+EOF
+docker build -t my-jenkins -f Dockerfile.jenkins .
+
+# 3. Start Jenkins and point it at that engine
+docker run -d --name jenkins --network jenkins \\
+  -p 8080:8080 \\
+  -e DOCKER_HOST=tcp://docker:2376 \\
+  -e DOCKER_CERT_PATH=/certs/client \\
+  -e DOCKER_TLS_VERIFY=1 \\
+  -v jenkins_home:/var/jenkins_home \\
+  -v jenkins-docker-certs:/certs/client:ro \\
+  my-jenkins
+
+# Check that Jenkins can reach Docker
+docker exec jenkins docker version
+
+# Get the first admin password (wait about a minute), then open http://localhost:8080
 docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword`,
-        explanation: "Mounting /var/run/docker.sock lets Jenkins build Docker images inside the container — called Docker-in-Docker (DinD). jenkins_home volume persists config across restarts." },
+        explanation: "The docker:dind container is Docker-in-Docker: a second engine inside a container. Many guides mount /var/run/docker.sock instead. That is not Docker-in-Docker: Jenkins then controls your computer's own Docker, which is the same as root access to it. --privileged is also powerful, so use this setup only on your practice machine." },
       { id: "j1-2", title: "Write a Declarative Jenkinsfile", type: "code",
-        description: "Jenkinsfile defines your entire pipeline as code — lives in your repo.",
+        description: "Jenkinsfile defines your entire pipeline as code — lives in your repo. This one fits a Node.js app with a Dockerfile, a package-lock.json and tests for Node's built-in test runner.",
         language: "groovy",
         code: `// Jenkinsfile — place in root of your repository
 pipeline {
-    agent { docker { image 'node:20-alpine' } }
+    agent any   // Runs on Jenkins itself, which has the docker command
 
     environment {
-        APP_NAME    = 'myapp'
-        DOCKER_CRED = credentials('docker-hub-creds')
-        IMAGE_TAG   = "\${env.BUILD_NUMBER}"
+        IMAGE = "your-dockerhub-user/myapp:\${env.BUILD_NUMBER}"
     }
 
     options {
@@ -1593,22 +1749,18 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
+        stage('Install and Test') {
+            agent {
+                docker {
+                    image 'node:24-alpine'   // Node.js only for this stage
+                    reuseNode true           // Same workspace
+                }
+            }
             steps {
-                checkout scm
                 sh 'node --version && npm --version'
-            }
-        }
-
-        stage('Install') {
-            steps {
-                sh 'npm ci --prefer-offline'   // Faster than npm install
-            }
-        }
-
-        stage('Test') {
-            steps {
-                sh 'npm test -- --reporter junit --reporter-options output=results/junit.xml'
+                sh 'npm ci'   // Installs exactly what package-lock.json lists
+                sh 'mkdir -p results'
+                sh 'node --test --test-reporter=junit --test-reporter-destination=results/junit.xml'
             }
             post {
                 always {
@@ -1618,10 +1770,10 @@ pipeline {
         }
 
         stage('Build Docker Image') {
-            when { branch 'main' }   // Only on main branch
+            when { branch 'main' }   // Works in a Multibranch Pipeline job
             steps {
                 script {
-                    docker.build("\${APP_NAME}:\${IMAGE_TAG}")
+                    docker.build(env.IMAGE)
                 }
             }
         }
@@ -1630,9 +1782,10 @@ pipeline {
             when { branch 'main' }
             steps {
                 script {
-                    docker.withRegistry('https://registry.hub.docker.com', 'docker-hub-creds') {
-                        docker.image("\${APP_NAME}:\${IMAGE_TAG}").push()
-                        docker.image("\${APP_NAME}:\${IMAGE_TAG}").push('latest')
+                    // 'docker-hub-creds' is the ID of a credential in Jenkins
+                    docker.withRegistry('https://index.docker.io/v1/', 'docker-hub-creds') {
+                        docker.image(env.IMAGE).push()
+                        docker.image(env.IMAGE).push('latest')
                     }
                 }
             }
@@ -1640,31 +1793,31 @@ pipeline {
     }
 
     post {
-        success { echo "Pipeline succeeded — image pushed: \${APP_NAME}:\${IMAGE_TAG}" }
+        success { echo "Pipeline succeeded: \${env.IMAGE}" }
         failure { echo "Pipeline FAILED — check logs above" }
-        always  { cleanWs() }
+        always  { deleteDir() }   // Clean the workspace
     }
 }`,
-        explanation: "Declarative pipelines define WHAT to do (stages/steps). Scripted pipelines use Groovy for full flexibility. Use declarative unless you need advanced logic." },
+        explanation: "Only the test stage runs inside the node image. That image has no docker command, so a pipeline that puts everything in it fails at docker.build. Declarative pipelines define WHAT to do (stages/steps). Scripted pipelines use Groovy for full flexibility. Use declarative unless you need advanced logic." },
       { id: "j1-3", title: "Configure credentials securely", type: "command",
         description: "Jenkins Credentials store secrets — never hardcode them in Jenkinsfile.",
-        code: `# Via Jenkins UI: Manage Jenkins → Credentials → Add Credential
+        code: `# Via Jenkins UI: Manage Jenkins → Credentials → Add Credentials
 # Types:
-# - Username/Password (docker hub, git)
+# - Username with password (docker hub, git)
 # - Secret text (API keys)
-# - SSH private key (server access)
+# - SSH username with private key (server access)
 # - Certificate
 
-# In Jenkinsfile, use credentials() binding:
-# credentials('docker-hub-creds') → sets DOCKER_CRED_USR and DOCKER_CRED_PSW
-# Or use withCredentials block:
+# In a Jenkinsfile, environment { DOCKER_CRED = credentials('docker-hub-creds') }
+# also sets DOCKER_CRED_USR and DOCKER_CRED_PSW
+# Or use a withCredentials block. Note the single quotes around the sh command:
 # withCredentials([string(credentialsId: 'api-key', variable: 'API_KEY')]) {
-#     sh 'curl -H "Authorization: \$API_KEY" https://api.example.com'
+#     sh 'curl -H "Authorization: $API_KEY" https://api.example.com'
 # }
 
-# Query jobs via Jenkins CLI
-java -jar jenkins-cli.jar -s http://localhost:8080 -auth admin:$(cat password.txt) list-jobs`,
-        explanation: "Credentials are encrypted in Jenkins' credential store and only exposed to pipelines that explicitly request them. They never appear in logs (Jenkins masks them)." },
+# List jobs with the Jenkins CLI (uses the first admin password)
+docker exec jenkins sh -c 'curl -sO http://localhost:8080/jnlpJars/jenkins-cli.jar --output-dir /tmp && java -jar /tmp/jenkins-cli.jar -s http://localhost:8080 -auth admin:$(cat /var/jenkins_home/secrets/initialAdminPassword) list-jobs'`,
+        explanation: "Credentials are encrypted in Jenkins' credential store and given only to pipelines that ask for them. Jenkins replaces a secret with **** in the log, but only when it sees the exact value. A changed form, such as base64, is printed as it is. The Jenkins docs say masking only reduces the risk, so never print a secret." },
       { id: "j1-4", title: "Trigger builds automatically", type: "code",
         description: "Configure Jenkins to build on every commit using webhooks.",
         language: "groovy",
@@ -1695,6 +1848,12 @@ pipeline {
 "argocd": [
   {
     id: "argocd-lab-1",
+    run: "Run by Claude Code on Argo CD CLI v3.6.7, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps except the password change.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Argo CD: getting started", url: "https://argo-cd.readthedocs.io/en/stable/getting_started/" },
+      { label: "Argo CD: automated sync policy", url: "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/" },
+    ],
     title: "GitOps with ArgoCD",
     difficulty: "Intermediate",
     duration: "30 min",
@@ -1705,17 +1864,18 @@ pipeline {
       { id: "a1-1", title: "Install ArgoCD", type: "command",
         description: "Deploy ArgoCD to your Kubernetes cluster.",
         code: `kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts \\
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 
 # Wait for ArgoCD to be ready
-kubectl wait --for=condition=Ready pod -l app.kubernetes.io/name=argocd-server -n argocd --timeout=120s
+kubectl wait --for=condition=Available deployment --all -n argocd --timeout=300s
 
 # Access the UI (port-forward)
 kubectl port-forward svc/argocd-server -n argocd 8080:443 &
 
 # Get initial admin password
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d`,
-        explanation: "ArgoCD runs inside Kubernetes and watches Git repos. It continuously compares live cluster state to the desired state in Git, and syncs any drift." },
+        explanation: "ArgoCD runs inside Kubernetes and watches Git repos. It continuously compares live cluster state to the desired state in Git, and syncs any drift. --server-side is needed because one of its resource definitions is too large for a normal kubectl apply." },
       { id: "a1-2", title: "Login and configure ArgoCD CLI", type: "command",
         description: "Connect the argocd CLI to your server.",
         code: `# Login
@@ -1728,32 +1888,42 @@ argocd account update-password
 argocd app list` },
       { id: "a1-3", title: "Create an Application", type: "command",
         description: "Tell ArgoCD which Git repo + path to watch and deploy.",
-        code: `argocd app create my-app \
-  --repo https://github.com/argoproj/argocd-example-apps.git \
-  --path guestbook \
-  --dest-server https://kubernetes.default.svc \
-  --dest-namespace default \
-  --sync-policy automated \
-  --auto-prune \
+        code: `argocd app create my-app \\
+  --repo https://github.com/argoproj/argocd-example-apps.git \\
+  --path helm-guestbook \\
+  --dest-server https://kubernetes.default.svc \\
+  --dest-namespace default \\
+  --sync-policy automated \\
+  --auto-prune \\
   --self-heal
 
 argocd app get my-app`,
         explanation: "--sync-policy automated syncs on every Git commit. --auto-prune deletes K8s resources removed from Git. --self-heal corrects manual kubectl changes (drift remediation)." },
-      { id: "a1-4", title: "Sync and monitor", type: "command",
-        description: "Trigger a manual sync and watch the deployment.",
-        code: `# Manual sync
-argocd app sync my-app
+      { id: "a1-4", title: "Sync, monitor and roll back", type: "command",
+        description: "Watch the sync, deploy a change, then roll back. A rollback needs an earlier deployment in the history, and automated sync must be off.",
+        code: `# Wait for the first automated sync. To start one yourself: argocd app sync my-app
+argocd app wait my-app --sync --health --timeout 180
 
-# Watch sync status
-argocd app wait my-app --sync
+# Make a second deployment: 2 replicas instead of 1. Automated sync applies it
+argocd app set my-app --helm-set replicaCount=2
+sleep 20   # Give Argo CD time to notice the change
+argocd app wait my-app --sync --health --timeout 180
 
-# Get app status details
-argocd app get my-app
+# Each deployment is one line in the history (IDs 0 and 1)
 argocd app history my-app
+kubectl get deployment my-app-helm-guestbook
 
-# Rollback to previous version
-argocd app rollback my-app 1`,
-        explanation: "ArgoCD maintains a history of syncs. Rollback points Git HEAD back to a previous commit's state. The Git repo IS the source of truth — rolling back Git is rolling back the app." },
+# With automated sync on, a rollback is refused:
+# "rollback cannot be initiated when auto-sync is enabled". Turn it off first
+argocd app set my-app --sync-policy none
+
+# Roll back to the previous version (or give an ID from the history)
+argocd app rollback my-app
+kubectl get deployment my-app-helm-guestbook   # Back to 1 replica
+
+# When the cause is fixed, turn automated sync on again
+argocd app set my-app --sync-policy automated --auto-prune --self-heal`,
+        explanation: "A rollback re-applies an older deployment to the cluster. It does not change Git, so the next sync brings the newer version back. That is why Argo CD refuses a rollback while automated sync is on. The usual GitOps way is git revert: commit the fix and let Argo CD sync it. In real projects, also set values like replicaCount in Git, not with argocd app set." },
       { id: "a1-5", title: "Create AppProject for RBAC", type: "code",
         description: "AppProjects restrict which repos/clusters/namespaces a team can use.",
         language: "yaml",
@@ -1789,6 +1959,13 @@ spec:
 "grafana": [
   {
     id: "grafana-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Grafana (latest image) (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Grafana: alerting provisioning API", url: "https://grafana.com/docs/grafana/latest/developers/http_api/alerting_provisioning/" },
+      { label: "Grafana: queries and conditions", url: "https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rules/queries-conditions/" },
+      { label: "Docker: Compose file version and name", url: "https://docs.docker.com/reference/compose-file/version-and-name/" },
+    ],
     title: "Build a Production Dashboard in Grafana",
     difficulty: "Intermediate",
     duration: "30 min",
@@ -1798,9 +1975,8 @@ spec:
     steps: [
       { id: "g1-1", title: "Start Grafana + Prometheus stack", type: "command",
         description: "Run the complete monitoring stack with Docker Compose.",
-        language: "yaml",
+        language: "bash",
         code: `cat > docker-compose.yml << 'EOF'
-version: '3.8'
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -1836,13 +2012,14 @@ scrape_configs:
 EOF
 
 docker compose up -d`,
-        explanation: "This stack: Prometheus scrapes node-exporter metrics (CPU, memory, disk, network). Grafana visualizes Prometheus data. node-exporter exposes host OS metrics." },
+        explanation: "This stack: Prometheus scrapes node-exporter metrics (CPU, memory, disk, network). Grafana visualizes Prometheus data. In a container, node-exporter shows only part of the host; the full setup mounts the host's filesystem. Grafana needs about 30 seconds to start, so wait before the next step." },
       { id: "g1-2", title: "Add Prometheus data source", type: "command",
         description: "Connect Grafana to Prometheus via API — no manual UI clicking.",
-        code: `# Add data source via Grafana API
-curl -X POST http://admin:admin123@localhost:3000/api/datasources \
-  -H 'Content-Type: application/json' \
+        code: `# Add data source via Grafana API. We choose the uid, so later steps can use it
+curl -X POST http://admin:admin123@localhost:3000/api/datasources \\
+  -H 'Content-Type: application/json' \\
   -d '{
+    "uid": "prometheus",
     "name": "Prometheus",
     "type": "prometheus",
     "url": "http://prometheus:9090",
@@ -1851,61 +2028,73 @@ curl -X POST http://admin:admin123@localhost:3000/api/datasources \
   }'
 
 # Verify
-curl http://admin:admin123@localhost:3000/api/datasources`,
-        explanation: "Grafana provisioning via API/YAML is the production approach — enables Infrastructure as Code. Avoid manual UI configuration that can't be reproduced or version-controlled." },
+curl http://admin:admin123@localhost:3000/api/datasources/uid/prometheus/health`,
+        expectedOutput: "{\"message\":\"Successfully queried the Prometheus API.\",\"status\":\"OK\"}",
+        explanation: "Setting Grafana up through its API or YAML files means you can repeat it and keep it in Git. Avoid manual UI configuration that can't be reproduced or version-controlled." },
       { id: "g1-3", title: "Import a dashboard", type: "command",
-        description: "Grafana.com has 1000+ community dashboards. Import by ID.",
-        code: `# Import Node Exporter dashboard (ID: 1860)
-curl -X POST http://admin:admin123@localhost:3000/api/dashboards/import \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "dashboard": {"id": null, "title": "Node Exporter"},
-    "overwrite": true,
-    "inputs": [{"name": "DS_PROMETHEUS", "type": "datasource", "pluginId": "prometheus", "value": "Prometheus"}],
-    "folderId": 0
-  }'
+        description: "Grafana.com has thousands of community dashboards. Download one and import it. You need jq.",
+        code: `# Download Node Exporter Full (ID 1860) from grafana.com
+curl -sL https://grafana.com/api/dashboards/1860/revisions/latest/download -o node-exporter-full.json
 
-# Or import by Grafana.com ID
-curl -X POST http://admin:admin123@localhost:3000/api/dashboards/import \
-  -H 'Content-Type: application/json' \
-  -d '{"dashboardId": 1860, "overwrite": true, "inputs": [{"name":"DS_PROMETHEUS","type":"datasource","value":"Prometheus"}]}'`,
-        explanation: "Dashboard ID 1860 is the most popular Grafana dashboard — Node Exporter Full. Shows CPU, memory, disk, network for each server. Community dashboards save hours of work." },
+# Wrap it in an import request and send it
+jq '{dashboard: (. + {id: null}), overwrite: true, folderUid: "",
+     inputs: [.__inputs[]? | {name, type, pluginId, value: "prometheus"}]}' \\
+  node-exporter-full.json > import.json
+
+curl -X POST http://admin:admin123@localhost:3000/api/dashboards/import \\
+  -H 'Content-Type: application/json' \\
+  -d @import.json`,
+        hint: "In the UI: Dashboards → New → Import, type 1860, Load, choose the Prometheus data source, Import.",
+        explanation: "Dashboard 1860 (Node Exporter Full) shows CPU, memory, disk and network for each server. The API wants the dashboard's JSON, not only its ID. Community dashboards save hours of work, but read them before you trust them." },
       { id: "g1-4", title: "Create an alert rule", type: "command",
         description: "Alert when CPU usage stays above 80% for 5 minutes.",
-        code: `# Create alert rule via API
-curl -X POST http://admin:admin123@localhost:3000/api/v1/provisioning/alert-rules \
-  -H 'Content-Type: application/json' \
+        code: `# Alert rules live in a folder, so create one
+curl -X POST http://admin:admin123@localhost:3000/api/folders \\
+  -H 'Content-Type: application/json' \\
+  -d '{"uid": "infrastructure", "title": "Infrastructure"}'
+
+# A = the query, B = the condition (A is above 80)
+curl -X POST http://admin:admin123@localhost:3000/api/v1/provisioning/alert-rules \\
+  -H 'Content-Type: application/json' \\
   -d '{
     "title": "High CPU Usage",
-    "condition": "C",
+    "orgID": 1,
+    "folderUID": "infrastructure",
+    "ruleGroup": "cpu",
+    "condition": "B",
+    "for": "5m",
+    "noDataState": "NoData",
+    "execErrState": "Error",
     "data": [
       {
         "refId": "A",
-        "queryType": "",
-        "relativeTimeRange": {"from": 300, "to": 0},
+        "relativeTimeRange": {"from": 600, "to": 0},
         "datasourceUid": "prometheus",
         "model": {
-          "expr": "100 - (avg by(instance)(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
-          "refId": "A"
+          "refId": "A",
+          "instant": true,
+          "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\\"idle\\"}[5m])) * 100)"
         }
       },
       {
-        "refId": "C",
-        "queryType": "",
-        "datasourceUid": "-100",
+        "refId": "B",
+        "relativeTimeRange": {"from": 600, "to": 0},
+        "datasourceUid": "__expr__",
         "model": {
-          "conditions": [{"evaluator": {"params": [80], "type": "gt"}, "operator": {"type": "and"}, "query": {"params": ["A"]}, "reducer": {"type": "last"}}],
-          "type": "classic_conditions",
-          "refId": "C"
+          "refId": "B",
+          "type": "threshold",
+          "expression": "A",
+          "conditions": [{"evaluator": {"type": "gt", "params": [80]}}]
         }
       }
-    ],
-    "for": "5m",
-    "orgId": 1,
-    "folderUID": "general",
-    "ruleGroup": "infrastructure"
-  }'`,
-        explanation: "Grafana 9+ has unified alerting. Alert rules query data sources, evaluate conditions, and fire to notification channels (Slack, PagerDuty, email). 'for: 5m' means condition must be true for 5 min before firing." },
+    ]
+  }'
+
+# Check it, then clean up when you are done
+curl -s http://admin:admin123@localhost:3000/api/v1/provisioning/alert-rules | jq '.[].title'
+docker compose down -v`,
+        expectedOutput: "\"High CPU Usage\"",
+        explanation: "The quotes inside expr are written \\\" because the expression sits inside a JSON string. An alert rule runs a query, checks a condition, and sends the result to a contact point (Slack, PagerDuty, email). \"for\": \"5m\" means the condition must stay true for 5 minutes before the alert fires." },
     ],
   },
 ],
@@ -1917,6 +2106,15 @@ curl -X POST http://admin:admin123@localhost:3000/api/v1/provisioning/alert-rule
 "elk-stack": [
   {
     id: "elk-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Elastic Stack 9.6.0 (2026-12-20): all steps; the Kibana data view was created through its API, not by clicking.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "Elastic: Filebeat log input", url: "https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-log" },
+      { label: "Elastic: Filebeat filestream input", url: "https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-filestream" },
+      { label: "Elastic: ECS in Logstash", url: "https://www.elastic.co/docs/reference/logstash/ecs-ls" },
+      { label: "Elastic: Kibana data views", url: "https://www.elastic.co/docs/explore-analyze/find-and-organize/data-views" },
+      { label: "Docker: Compose file version and name", url: "https://docs.docker.com/reference/compose-file/version-and-name/" },
+    ],
     title: "Ship Logs to ELK Stack",
     difficulty: "Intermediate",
     duration: "35 min",
@@ -1925,28 +2123,29 @@ curl -X POST http://admin:admin123@localhost:3000/api/v1/provisioning/alert-rule
     interface: "terminal",
     steps: [
       { id: "e1-1", title: "Start the ELK stack", type: "code",
-        description: "Deploy Elasticsearch, Logstash, and Kibana with Docker Compose.",
+        description: "Write the Docker Compose file for Elasticsearch, Logstash, and Kibana. Give Docker at least 4 GB of memory. We start it in the next step.",
         language: "yaml",
-        code: `cat > docker-compose.yml << 'COMPOSE'
-version: '3.8'
+        code: `mkdir -p elk-lab && cd elk-lab
+cat > docker-compose.yml << 'COMPOSE'
+name: elk   # The network will be called elk_default
 services:
   elasticsearch:
-    image: elasticsearch:8.11.0
+    image: elasticsearch:9.6.0
     environment:
       - discovery.type=single-node
-      - xpack.security.enabled=false
+      - xpack.security.enabled=false   # Practice only, never in production
       - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
     ports: ["9200:9200"]
-    volumes: [es_data:/usr/share/elasticsearch/data]
+    volumes: ["es_data:/usr/share/elasticsearch/data"]
 
   logstash:
-    image: logstash:8.11.0
+    image: logstash:9.6.0
     volumes:
-      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
     depends_on: [elasticsearch]
 
   kibana:
-    image: kibana:8.11.0
+    image: kibana:9.6.0
     ports: ["5601:5601"]
     environment:
       ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
@@ -1954,7 +2153,8 @@ services:
 
 volumes:
   es_data:
-COMPOSE` },
+COMPOSE`,
+        explanation: "Keep all Elastic parts on the same version. Logstash needs no published port here, because Filebeat will join the same Docker network." },
       { id: "e1-2", title: "Create Logstash pipeline", type: "code",
         description: "Logstash config: input → filter → output. Parse nginx access logs.",
         language: "ruby",
@@ -1966,94 +2166,90 @@ input {
 }
 
 filter {
-  # Parse nginx access log format
+  # Parse the nginx access log line into fields
   grok {
     match => { "message" => "%{COMBINEDAPACHELOG}" }
   }
 
-  # Parse timestamp
+  # Use the time from the log line, not the time of arrival
   date {
     match => [ "timestamp", "dd/MMM/yyyy:HH:mm:ss Z" ]
     target => "@timestamp"
   }
 
-  # Convert numeric fields
-  mutate {
-    convert => {
-      "response" => "integer"
-      "bytes"    => "integer"
-    }
-  }
-
-  # Add geo info from IP
-  geoip {
-    source => "clientip"
-    target => "geoip"
-  }
-
-  # Remove raw message (already parsed)
-  mutate { remove_field => ["message", "timestamp"] }
+  # The line is parsed, so drop the raw copies
+  mutate { remove_field => ["message", "timestamp", "event"] }
 }
 
 output {
   elasticsearch {
-    hosts    => ["elasticsearch:9200"]
-    index    => "nginx-logs-%{+YYYY.MM.dd}"   # Daily index rotation
+    hosts => ["http://elasticsearch:9200"]
+    index => "nginx-logs-%{+YYYY.MM.dd}"   # One index per day
   }
 }
 EOF
-docker compose up -d`,
-        explanation: "Logstash pipeline: input receives data, filter parses/enriches, output sends to Elasticsearch. grok uses regex patterns to extract structured fields from unstructured log lines." },
+docker compose up -d
+docker compose ps`,
+        explanation: "Logstash pipeline: input receives data, filter parses/enriches, output sends to Elasticsearch. Since Logstash 8, grok uses Elastic's common field names: the status code is http.response.status_code and the client IP is source.address. Older guides use response and clientip." },
       { id: "e1-3", title: "Send logs with Filebeat", type: "command",
-        description: "Filebeat is a lightweight shipper that tails log files and sends to Logstash.",
-        code: `cat > filebeat.yml << 'EOF'
+        description: "Filebeat is a lightweight shipper that tails log files and sends to Logstash. First we write a small nginx-style log to ship.",
+        code: `# Write 50 sample log lines with the current time
+mkdir -p logs
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  for status in 200 200 404 500 502; do
+    echo "203.0.113.$i - - [$(date '+%d/%b/%Y:%H:%M:%S %z')] \\"GET /page HTTP/1.1\\" $status 512 \\"-\\" \\"curl/8.5.0\\"" >> logs/access.log
+  done
+done
+
+cat > filebeat.yml << 'EOF'
 filebeat.inputs:
-  - type: log
+  - type: filestream
+    id: nginx-access        # Every filestream input needs its own id
     enabled: true
     paths:
       - /var/log/nginx/access.log
     tags: ["nginx", "access"]
 
 output.logstash:
-  hosts: ["localhost:5044"]
-
-processors:
-  - add_host_metadata: {}
+  hosts: ["logstash:5044"]
 EOF
 
-# Run filebeat (needs sudo for log access)
-docker run -d \
-  -v $(pwd)/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro \
-  -v /var/log/nginx:/var/log/nginx:ro \
-  --name filebeat \
-  --network host \
-  elastic/filebeat:8.11.0 filebeat -e`,
-        explanation: "Filebeat reads log files from disk, handles backpressure (slows down if Logstash is busy), and maintains a state file to track position — so no logs are lost or duplicated on restart." },
+# Run Filebeat in the same network as Logstash
+docker run -d --name filebeat \\
+  --network elk_default \\
+  -v "$(pwd)/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro" \\
+  -v "$(pwd)/logs:/var/log/nginx:ro" \\
+  elastic/filebeat:9.6.0 -e --strict.perms=false`,
+        explanation: "Filebeat remembers how far it has read, so it continues there after a restart and slows down when Logstash is busy. It can send a line twice after a failure, but it does not lose it. Older guides use type: log: that input is disabled since Filebeat 9.0. A very small file (under 1024 bytes) is not read until it grows." },
       { id: "e1-4", title: "Query Elasticsearch and build Kibana dashboard", type: "command",
         description: "Verify data is indexed, then create visualizations in Kibana.",
-        code: `# Check data is indexed
-curl -s localhost:9200/_cat/indices?v | grep nginx
-curl -s localhost:9200/nginx-logs-*/_count
+        code: `# Check data is indexed (wait about a minute after step 3)
+curl -s 'localhost:9200/_cat/indices/nginx-logs-*?v'
+curl -s 'localhost:9200/nginx-logs-*/_count'
 
-# Sample query: count 5xx errors in last hour
-curl -X GET localhost:9200/nginx-logs-*/_search -H 'Content-Type: application/json' -d '{
+# Count 5xx errors in the last hour, by status code
+curl -s 'localhost:9200/nginx-logs-*/_search?size=0&filter_path=hits.total,aggregations' -H 'Content-Type: application/json' -d '{
   "query": {
     "bool": {
       "filter": [
         {"range": {"@timestamp": {"gte": "now-1h"}}},
-        {"range": {"response": {"gte": 500}}}
+        {"range": {"http.response.status_code": {"gte": 500}}}
       ]
     }
   },
   "aggs": {
-    "errors_by_status": {"terms": {"field": "response"}}
+    "errors_by_status": {"terms": {"field": "http.response.status_code"}}
   }
 }'
 
 # Open Kibana: http://localhost:5601
-# Stack Management → Index Patterns → Create "nginx-logs-*"
-# Analytics → Dashboard → Create → Add panels`,
-        explanation: "In Kibana: create an index pattern matching 'nginx-logs-*'. Then build dashboards: bar chart of status codes, line chart of requests/min, map of client IPs, table of slowest URLs." },
+# Stack Management → Data Views → Create data view, index pattern nginx-logs-*
+# Analytics → Dashboards → Create dashboard → add panels
+
+# Clean up
+# docker rm -f filebeat && docker compose down -v`,
+        expectedOutput: "{\"count\":50, ...}\n{\"hits\":{\"total\":{\"value\":20,\"relation\":\"eq\"}},\"aggregations\":{\"errors_by_status\":{...\"buckets\":[{\"key\":500,\"doc_count\":10},{\"key\":502,\"doc_count\":10}]}}}",
+        explanation: "Kibana needs a data view (called index pattern before version 8) that matches nginx-logs-*. Then build panels: a bar chart of status codes, a line chart of requests per minute, a table of the slowest or most common URLs." },
     ],
   },
 ],
@@ -2065,6 +2261,12 @@ curl -X GET localhost:9200/nginx-logs-*/_search -H 'Content-Type: application/js
 "nginx": [
   {
     id: "nginx-lab-1",
+    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, nginx 1.31.11 (2026-12-20): all steps.",
+    checkedOn: "2026-12-20",
+    sources: [
+      { label: "nginx: configuring HTTPS servers", url: "https://nginx.org/en/docs/http/configuring_https_servers.html" },
+      { label: "nginx: upstream module", url: "https://nginx.org/en/docs/http/ngx_http_upstream_module.html" },
+    ],
     title: "Nginx as Reverse Proxy and Load Balancer",
     difficulty: "Intermediate",
     duration: "30 min",
@@ -2074,104 +2276,129 @@ curl -X GET localhost:9200/nginx-logs-*/_search -H 'Content-Type: application/js
     steps: [
       { id: "n1-1", title: "Run 3 backend app instances", type: "command",
         description: "Simulate a real-world scenario with multiple app servers behind Nginx.",
-        code: `# Start 3 simple backend servers on different ports
-docker run -d --name app1 -p 3001:80 -e HOSTNAME=app1 nginx:alpine
-docker run -d --name app2 -p 3002:80 -e HOSTNAME=app2 nginx:alpine
-docker run -d --name app3 -p 3003:80 -e HOSTNAME=app3 nginx:alpine
+        code: `# One Docker network, so containers can reach each other by name
+docker network create lab-net
+
+# Start 3 backends. Each one answers with its own name
+for n in 1 2 3; do
+  docker run -d --name app$n --network lab-net nginx:alpine \\
+    sh -c "echo 'Hello from app$n' > /usr/share/nginx/html/index.html; exec nginx -g 'daemon off;'"
+done
 
 # Verify all 3 are running
-docker ps | grep app
-curl http://localhost:3001
-curl http://localhost:3002
-curl http://localhost:3003` },
+docker ps --filter network=lab-net
+for n in 1 2 3; do docker exec app$n wget -qO- http://127.0.0.1; done`,
+        expectedOutput: "Hello from app1\nHello from app2\nHello from app3" },
       { id: "n1-2", title: "Configure reverse proxy + load balancer", type: "code",
         description: "Write an Nginx config that distributes traffic across all 3 backends.",
         language: "nginx",
-        code: `cat > nginx.conf << 'EOF'
-events { worker_connections 1024; }
+        code: `mkdir -p conf.d ssl
+cat > conf.d/lab.conf << 'EOF'
+# Define upstream server pool
+upstream backend {
+    zone backend 64k;   # Share the counts between all Nginx worker processes
+    least_conn;         # Send to the server with the fewest active connections
 
-http {
-    # Define upstream server pool
-    upstream backend {
-        least_conn;   # Send to server with fewest active connections
+    # Leave a server out for 30s after 3 failures
+    server app1:80 weight=3 max_fails=3 fail_timeout=30s;  # Gets 3x more traffic
+    server app2:80 weight=1 max_fails=3 fail_timeout=30s;
+    server app3:80 weight=1 max_fails=3 fail_timeout=30s;
+}
 
-        server localhost:3001 weight=3;  # Gets 3x more traffic (more powerful)
-        server localhost:3002 weight=1;
-        server localhost:3003 weight=1;
+# Rate limiting: 10 req/sec per IP
+limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
 
-        # Health checks: remove server if 3 failures in 30s
-        # server localhost:3003 max_fails=3 fail_timeout=30s;
+server {
+    listen 80;
+    server_name localhost;
+
+    # Rate limit all /api/ routes
+    location /api/ {
+        limit_req zone=api burst=20 nodelay;
+        limit_req_status 429;
+
+        proxy_pass         http://backend/;   # The last / removes /api/ from the path
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+
+        # Timeouts
+        proxy_connect_timeout 5s;
+        proxy_read_timeout    60s;
     }
 
-    # Rate limiting: 10 req/sec per IP
-    limit_req_zone \$binary_remote_addr zone=api:10m rate=10r/s;
-
-    server {
-        listen 80;
-        server_name localhost;
-
-        # Rate limit all /api/ routes
-        location /api/ {
-            limit_req zone=api burst=20 nodelay;
-            limit_req_status 429;
-
-            proxy_pass         http://backend;
-            proxy_set_header   Host              \$host;
-            proxy_set_header   X-Real-IP         \$remote_addr;
-            proxy_set_header   X-Forwarded-For   \$proxy_add_x_forwarded_for;
-            proxy_set_header   X-Forwarded-Proto \$scheme;
-
-            # Timeouts
-            proxy_connect_timeout 5s;
-            proxy_read_timeout    60s;
-        }
-
-        # Health check endpoint (bypass rate limit)
-        location /health {
-            access_log off;
-            return 200 'OK';
-            add_header Content-Type text/plain;
-        }
-
-        # Static files served directly (not proxied)
-        location /static/ {
-            root /var/www;
-            expires 1y;
-            add_header Cache-Control "public, immutable";
-        }
+    # Health check endpoint (bypass rate limit)
+    location /health {
+        access_log off;
+        default_type text/plain;
+        return 200 'OK';
     }
 }
 EOF` },
       { id: "n1-3", title: "Start Nginx and test load balancing", type: "command",
         description: "Start Nginx and verify traffic is distributed across backends.",
-        code: `docker run -d --name nginx-lb \
-  --network host \
-  -v $(pwd)/nginx.conf:/etc/nginx/nginx.conf:ro \
+        code: `docker run -d --name nginx-lb --network lab-net \\
+  -p 80:80 -p 443:443 \\
+  -v "$(pwd)/conf.d:/etc/nginx/conf.d:ro" \\
+  -v "$(pwd)/ssl:/etc/nginx/ssl:ro" \\
   nginx:alpine
 
-# Test multiple requests — watch which backend responds
-for i in {1..9}; do
-  curl -s http://localhost:80/api/test | grep -i server
-done
+# Check the config, then send 10 requests and count who answered
+docker exec nginx-lb nginx -t
+for i in 1 2 3 4 5 6 7 8 9 10; do curl -s http://localhost/api/; done | sort | uniq -c
 
-# Test rate limiting
-for i in {1..15}; do
-  curl -s -o /dev/null -w "%{http_code}\n" http://localhost/api/test
-done
-# Should see 200 for first 10-20, then 429 Too Many Requests`,
-        explanation: "Nginx is extremely efficient — a single Nginx process can handle 10,000+ concurrent connections. It sits between clients and backends, providing: load balancing, SSL termination, caching, rate limiting, and connection pooling." },
+# Test rate limiting: 40 fast requests, count the status codes
+sleep 3
+curl -s -o /dev/null -w "%{http_code}\\n" "http://localhost/api/?n=[1-40]" | sort | uniq -c`,
+        expectedOutput: "6 Hello from app1\n2 Hello from app2\n2 Hello from app3\n\n21 200\n19 429",
+        explanation: "Weight 3 gives app1 about three of every five requests. The rate limit allows 10 requests a second plus a burst of 20; the rest get 429 Too Many Requests. Your numbers will differ a little." },
       { id: "n1-4", title: "Add SSL with self-signed cert", type: "command",
         description: "Enable HTTPS — in production use Let's Encrypt with certbot.",
         code: `# Generate self-signed certificate (for testing only)
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout ssl/nginx.key \
-  -out ssl/nginx.crt \
-  -subj "/C=IN/ST=KA/L=Bangalore/O=Test/CN=localhost"
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\
+  -keyout ssl/nginx.key \\
+  -out ssl/nginx.crt \\
+  -subj "/C=IN/ST=KA/L=Bangalore/O=Test/CN=localhost" \\
+  -addext "subjectAltName=DNS:localhost"
+
+# Add an HTTPS server that listens on port 443
+cat > conf.d/ssl.conf << 'EOF'
+server {
+    listen 443 ssl;
+    server_name localhost;
+
+    ssl_certificate     /etc/nginx/ssl/nginx.crt;
+    ssl_certificate_key /etc/nginx/ssl/nginx.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    location /health {
+        default_type text/plain;
+        return 200 'OK over HTTPS';
+    }
+
+    location / {
+        proxy_pass http://backend;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+EOF
+
+# Check the config and load it without stopping Nginx
+docker exec nginx-lb nginx -t && docker exec nginx-lb nginx -s reload
+sleep 1
 
 # Test SSL
-curl -k https://localhost/health   # -k skips cert verification for self-signed
-openssl s_client -connect localhost:443 -servername localhost 2>/dev/null | head -20`,
-        explanation: "In production: use certbot with Let's Encrypt for free auto-renewing certs. On AWS: use ACM (AWS Certificate Manager) + ALB — Nginx handles SSL termination on the LB, backends communicate plain HTTP internally." },
+curl --cacert ssl/nginx.crt https://localhost/health   # Trust our own certificate
+echo
+echo | openssl s_client -connect localhost:443 -servername localhost 2>/dev/null | grep -E "subject|TLSv|return code"
+
+# Clean up
+docker rm -f nginx-lb app1 app2 app3
+docker network rm lab-net`,
+        expectedOutput: "OK over HTTPS\nsubject=C = IN, ST = KA, L = Bangalore, O = Test, CN = localhost\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nVerify return code: 18 (self-signed certificate)",
+        explanation: "Nginx ends the HTTPS connection here and talks plain HTTP to the backends. This is called SSL termination. In production: use certbot with Let's Encrypt for free auto-renewing certs. On AWS, an Application Load Balancer with a certificate from ACM can do the same job." },
     ],
   },
 ],

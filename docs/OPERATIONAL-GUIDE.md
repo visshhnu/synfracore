@@ -923,6 +923,17 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       socket and `--network host`), the image `pw-linux` (Ubuntu 24.04 with
       procps, iproute2, lsof, dnsutils, curl, python3), and a kind cluster
       named `pw`. Delete them afterwards. Never part of a build.
+56. **`test:labs`** (LAB1, 2026-12-20) — the 23 DevOps labs
+    (`lib/data/labs/devops.ts`). Offline; only `bash -n` is executed. A lab
+    with a `run` record ("Run by … on … (date)") must still have the code
+    that was run (SHA-256 in `scripts/labs/devops-lab-runs.json`). YAML
+    files and JSON request bodies inside the steps must parse, and the
+    patterns fixed in LAB1 must not return (Compose `version:`, Node 20,
+    DynamoDB locking, Filebeat `log`, the old Helm and Bitnami repositories,
+    a mounted Docker socket). 9 in-memory self-tests.
+    - Changed a lab's code: run the lab again, update its `run` text, then
+      `node scripts/test-labs.mjs --write-hashes`. Never write hashes for
+      code that was not run.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -1058,7 +1069,8 @@ covered by the architecture overview above.
     Download: `practice-setup.sh` (`sh` is in the `proxy.ts` static-file
     list). Print in 6 parts. Learning path: `/paths/devops-engineer`.
     Guard: `test:prep-devops` (55). The existing labs were audited in
-    `docs/devops-labs-audit-2026-12-20.md` (report only, fixes open).
+    `docs/devops-labs-audit-2026-12-20.md` (fixed in LAB1, same date;
+    guard `test:labs`, 56).
   - **Entry points** (Phase 5, 2026-12-19; owner decision: the home is
     under Interview). `/interview` opens with a "Prep workbooks" section
     (one card per workbook: title, `tagline`, item count). The navbar's
@@ -2250,9 +2262,14 @@ writeup.
 
 ### Open items
 
-- **Backlog (2026-12-20, Phase 9; report only) — outdated or wrong steps in
-  the DevOps labs.** Ten steps fail or teach something wrong, 13 are
-  outdated: `docs/devops-labs-audit-2026-12-20.md`.
+- **Backlog (2026-12-20, LAB1) — the same outdated facts in lesson pages.**
+  The DevOps labs are fixed (`docs/devops-labs-audit-2026-12-20.md`), but
+  some `public/content` pages (Docker, Jenkins, Helm, Terraform, ELK) still
+  show Node 20, the archived Helm `stable` repository, DynamoDB locking or
+  the Filebeat `log` input. Not changed in LAB1 (labs only).
+- **Backlog (2026-12-20, LAB1) — `lib/data/labs.ts` is a stale copy** of all
+  labs. Only its types are imported (`components/tech/LabsSection.tsx`); the
+  pages load `lib/data/labs/<group>.ts`. Do not edit labs there.
 
 - **Backlog (noted 2026-12-19, DASH2 review; not fixed) — Supabase's
   default 1,000-row API cap.** PostgREST returns at most `max_rows` rows

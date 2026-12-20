@@ -29,6 +29,9 @@ type Lab = {
   objective: string;
   steps: LabStep[];
   interface?: "terminal" | "code-editor" | "sql-console" | "none";
+  run?: string;
+  sources?: { label: string; url: string }[];
+  checkedOn?: string;
 };
 
 type Props = {
@@ -86,7 +89,7 @@ function InteractiveConsole({
       }
       if (line.startsWith("kubectl ")) {
         if (line.includes("get pods")) return "NAME                     READY   STATUS    RESTARTS   AGE\nweb-app-7d4b9c5f8-x2k9p  1/1     Running   0          5m\nweb-app-7d4b9c5f8-n8t4r  1/1     Running   0          5m";
-        if (line.includes("get nodes")) return "NAME        STATUS   ROLES           AGE   VERSION\nnode-1      Ready    control-plane   10d   v1.28.0\nnode-2      Ready    <none>          10d   v1.28.0";
+        if (line.includes("get nodes")) return "NAME        STATUS   ROLES           AGE   VERSION\nnode-1      Ready    control-plane   10d   v1.37.0\nnode-2      Ready    <none>          10d   v1.37.0";
         if (line.includes("apply")) return "deployment.apps/web-app configured\nservice/web-app-svc created";
         return "[kubectl command executed]";
       }
@@ -191,8 +194,8 @@ function InteractiveConsole({
   return (
     <div style={{ border: `1px solid ${accentColor}33`, borderRadius: "12px", overflow: "hidden", margin: "16px 0", background: "#0D1117" }}>
       {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", background: "#161B22", borderBottom: `1px solid ${accentColor}33` }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px", color: accentColor, fontSize: "13px", fontWeight: 600 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", padding: "10px 16px", background: "#161B22", borderBottom: `1px solid ${accentColor}33` }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", color: accentColor, fontSize: "13px", fontWeight: 600 }}>
           {iconMap[type]}
           {labelMap[type]}
           <span style={{ color: "#8B949E", fontSize: "12px", fontWeight: 500 }} data-testid="lab-simulated">— {SIMULATED_LABEL}</span>
@@ -405,6 +408,18 @@ function LabCard({ lab, accentColor }: { lab: Lab; accentColor: string }) {
               </div>
             );
           })}
+
+          {/* Run record and official sources (LAB1) */}
+          {(lab.run || lab.sources) && (
+            <div data-testid="lab-checked" style={{ fontSize: "12px", lineHeight: 1.7, color: "var(--text-3)", borderTop: "1px solid var(--border)", paddingTop: "14px" }}>
+              {lab.run && <div>{lab.run}</div>}
+              {lab.sources && (
+                <div>Sources checked {lab.checkedOn}: {lab.sources.map((x, i) => (
+                  <span key={x.url}>{i > 0 && " · "}<a href={x.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-2)", textDecoration: "underline" }}>{x.label}</a></span>
+                ))}</div>
+              )}
+            </div>
+          )}
 
           {/* Interactive Console */}
           {lab.interface && lab.interface !== "none" && (

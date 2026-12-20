@@ -1,4 +1,43 @@
-# DevOps labs audit (2026-12-20, Phase 9): report only
+# DevOps labs audit (2026-12-20, Phase 9) and fixes (LAB1)
+
+**Status: all items in A and B are fixed (LAB1, 2026-12-20).** The tables in
+A, B and C below are the original report, kept as history. Guard:
+`test:labs`.
+
+## LAB1 result
+
+The "needs verification" items were settled by running the labs and by the
+official pages linked under each lab. 20 of the 23 labs now carry a run record.
+Not run: ansible-lab-1, prom-lab-1, net-lab-1 (unchanged in LAB1).
+
+Corrections to the report:
+
+- elk-lab-1, port 5044: true. Instead of publishing the port, Filebeat now
+  joins the Compose network, which also works on Docker Desktop.
+- tf-lab-2: `use_lockfile` replaces `dynamodb_table`. Tested against a local
+  S3 mock (moto), not AWS.
+- Kubernetes sample output shows v1.37.0, the version that was run. 1.38.0
+  came out on 2026-12-16; 1.37 is still supported.
+
+More defects, found only by running the labs, also fixed:
+
+| Lab | Defect |
+|---|---|
+| argocd-lab-1 | The install needs `--server-side`. A rollback also needs two deployments in the history; the lab made one |
+| nginx-lab-1 | The rate-limit test sent too few requests to ever show 429. The test paths returned 404. Without `zone`, every request went to app1 |
+| docker-lab-3 | `nginx.conf` was mounted but never created. "Zero-downtime update" was not true for Compose |
+| elk-lab-1 | Logstash 8+ uses new field names, so the 5xx query found nothing. No log file to ship on a fresh computer |
+| grafana-lab-1 | The alert used a data source uid and a folder that did not exist. The dashboard import sent no dashboard |
+| jenkins-lab-1 | The whole pipeline ran in the Node image, which has no docker command. `cleanWs` needs a plugin that was never installed |
+| helm-lab-1 | Said `helm upgrade --set` keeps earlier values. It does not without `--reuse-values` |
+| helm-lab-2 | The dependency was never downloaded. The template dropped the port name the Service uses |
+| git-lab-1 | `--amend` renamed the wrong commit, and one step added a file that did not exist |
+| tf-lab-1 | Said the file is updated; Terraform replaces it |
+| all labs | 36 lines lost their `\` line break, so long commands showed on one line |
+
+---
+
+# Original report
 
 Scope: the 23 labs in `lib/data/labs/devops.ts`, read line by line. Nothing in
 the labs was changed. Every lab now carries the label "Simulated output — run
