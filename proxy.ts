@@ -183,9 +183,10 @@ export default function proxy(req: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   // Static files skip the proxy. sql|bas (Phase 3, 2026-12-19): prep-workbook
-  // practice files under public/downloads/prep/ (.bas = Excel VBA module).
+  // practice files under public/downloads/prep/ (.bas = Excel VBA module; .sh added in
+  // Phase 9 for the DevOps practice script).
   matcher: [
-    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas)).*)",
+    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas|sh)).*)",
     "/(api|trpc)(.*)",
   ],
 };

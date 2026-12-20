@@ -904,6 +904,25 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     browser's done-checks (`components/paths/pathLocal.ts`, the
     `synfra_practice_best_<set>` key PracticeRunner writes) are tested
     in `test:progress`.
+55. **`test:prep-devops`** (Prep workbooks Phase 9, 2026-12-20) — runs the
+    28 bash and Git tasks of `/prep/devops` for real (Node
+    `child_process`, a fresh temp folder, an isolated Git identity, no
+    network, no Docker) and compares each output byte for byte with
+    `lib/data/prep/devops/build-results.json`. Same result on Windows
+    (Git Bash) and Linux. The 44 one-time runs are not repeated: the test
+    compares the SHA-256 of the code on the page with the code that ran.
+    It also runs `bash -n`, parses all YAML, checks the Jenkinsfile
+    structure (no Groovy or HCL parser in the repo) and fails if the
+    "Simulated output" label leaves `components/tech/LabEnvironment.tsx`.
+    - Changed a bash/Git solution:
+      `node scripts/prep/devops-runs.mjs --build`, then read the JSON diff.
+    - Changed a Linux, Docker, Kubernetes, Terraform or PromQL solution:
+      `node scripts/prep/devops-runs.mjs --once <id>`. It needs Docker and
+      three throwaway containers: `pw-tb` (docker CLI, kubectl, kind,
+      terraform, promtool, actionlint, bash, git; started with the Docker
+      socket and `--network host`), the image `pw-linux` (Ubuntu 24.04 with
+      procps, iproute2, lsof, dnsutils, curl, python3), and a kind cluster
+      named `pw`. Delete them afterwards. Never part of a build.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -1030,6 +1049,16 @@ covered by the architecture overview above.
     CRLF-only and compares text downloads with the source after
     normalising line endings), README; 166,012 bytes in all). Print in 4
     parts (Excel; basics + labs 1–8; labs 9–16; interview + plan).
+  - **DevOps Engineer workbook** (Phase 9, 2026-12-20, `/prep/devops`, data
+    in `lib/data/prep/devops/`): 15 sections, 192 items (83 tasks), and the
+    40-question `/practice/prep-devops-mock` (daily-pool tech-ai track).
+    Source: this site's DevOps content, rewritten; changing facts read in
+    official docs on 2026-12-20. 28 tasks re-run on every build, 44 run
+    once, 11 reviewed but not executed (Jenkins, GitHub Actions, Argo CD).
+    Download: `practice-setup.sh` (`sh` is in the `proxy.ts` static-file
+    list). Print in 6 parts. Learning path: `/paths/devops-engineer`.
+    Guard: `test:prep-devops` (55). The existing labs were audited in
+    `docs/devops-labs-audit-2026-12-20.md` (report only, fixes open).
   - **Entry points** (Phase 5, 2026-12-19; owner decision: the home is
     under Interview). `/interview` opens with a "Prep workbooks" section
     (one card per workbook: title, `tagline`, item count). The navbar's
@@ -2220,6 +2249,10 @@ writeup.
   needed again.
 
 ### Open items
+
+- **Backlog (2026-12-20, Phase 9; report only) — outdated or wrong steps in
+  the DevOps labs.** Ten steps fail or teach something wrong, 13 are
+  outdated: `docs/devops-labs-audit-2026-12-20.md`.
 
 - **Backlog (noted 2026-12-19, DASH2 review; not fixed) — Supabase's
   default 1,000-row API cap.** PostgREST returns at most `max_rows` rows

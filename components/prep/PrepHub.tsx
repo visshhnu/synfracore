@@ -92,7 +92,7 @@ export default function PrepHub({ meta, domainOptions, levelOptions, timeOptions
         <option value="">All</option>
         {opts.map((o) => {
           const n = count(k, o.value);
-          return <option key={o.value} value={o.value} disabled={n === 0 && filters[k] !== o.value}>{o.label} ({n})</option>;
+          return <option key={o.value} value={o.value} disabled={n === 0 && filters[k] !== o.value}>{`${o.label} (${n})`}</option>;
         })}
       </select>
     </label>
@@ -123,7 +123,9 @@ export default function PrepHub({ meta, domainOptions, levelOptions, timeOptions
         {select("level", "Level", levelOptions.map((l) => ({ value: l, label: l })))}
         {select("time", "Time to finish", timeOptions.map((t) => ({ value: t.id, label: t.label })))}
         <span className="ph-count" aria-live="polite" data-testid="prep-count">
-          Showing {shown.length} of {meta.length}
+          {/* Template strings on this page: JSX text beside {values} adds a
+              marker comment each time, and the hub has a byte budget. */}
+          {`Showing ${shown.length} of ${meta.length}`}
           {active && <> · <button type="button" className="ph-clear" onClick={() => { setFilters(NONE); window.history.replaceState(null, "", window.location.pathname); }}>Clear filters</button></>}
         </span>
       </div>
@@ -142,12 +144,12 @@ export default function PrepHub({ meta, domainOptions, levelOptions, timeOptions
               <Link href={`/prep/${m.slug}`} className="ph-name">{m.title}</Link>
               <p className="ph-line">{m.tagline}</p>
               <div className="ph-meta">
-                {m.items} items · about {m.hours} h{m.updated && <> · updated {m.updated}</>}
-                <br />For: {m.roles.join(", ")}
+                {`${m.items} items · about ${m.hours} h${m.updated ? ` · updated ${m.updated}` : ""}`}
+                <br />{`For: ${m.roles.join(", ")}`}
               </div>
               <div className="ph-links">
                 <Link href={`/prep/${m.slug}`}>Open workbook →</Link>
-                {m.mock && <Link href={`/practice/${m.mock.slug}`}>Mock test ({m.mock.questions} questions) →</Link>}
+                {m.mock && <Link href={`/practice/${m.mock.slug}`}>{`Mock test (${m.mock.questions} questions) →`}</Link>}
               </div>
               <div className="ph-progress" aria-label={ticks ? `${pctOf(n, m.items)}% ticked` : undefined}>
                 <div className="ph-bar"><div style={{ width: `${ticks ? pctOf(n, m.items) : 0}%`, background: m.color }} /></div>

@@ -70,6 +70,25 @@ export const PAGES = {
   "/prep/excel-vba/print/vba-labs": "prep/excel-vba/print/vba-labs",
   "/prep/excel-vba/print/vba-labs-advanced": "prep/excel-vba/print/vba-labs-advanced",
   "/prep/excel-vba/print/interview": "prep/excel-vba/print/interview",
+  // Phase 9: the DevOps workbook, its heaviest sections and every print part.
+  "/prep/devops": "prep/devops",
+  "/prep/devops/linux-tasks": "prep/devops/linux-tasks",
+  "/prep/devops/shell-tasks": "prep/devops/shell-tasks",
+  "/prep/devops/git": "prep/devops/git",
+  "/prep/devops/docker": "prep/devops/docker",
+  "/prep/devops/kubernetes": "prep/devops/kubernetes",
+  "/prep/devops/cicd": "prep/devops/cicd",
+  "/prep/devops/terraform": "prep/devops/terraform",
+  "/prep/devops/monitoring": "prep/devops/monitoring",
+  "/prep/devops/troubleshooting": "prep/devops/troubleshooting",
+  "/prep/devops/interview-questions": "prep/devops/interview-questions",
+  "/prep/devops/print/linux-shell": "prep/devops/print/linux-shell",
+  "/prep/devops/print/git-docker": "prep/devops/print/git-docker",
+  "/prep/devops/print/kubernetes": "prep/devops/print/kubernetes",
+  "/prep/devops/print/pipelines": "prep/devops/print/pipelines",
+  "/prep/devops/print/operate": "prep/devops/print/operate",
+  "/prep/devops/print/interview": "prep/devops/print/interview",
+  "/practice/prep-devops-mock": "practice/prep-devops-mock",
   "/practice/prep-excel-vba-mock": "practice/prep-excel-vba-mock",
   // Phase 5 (2026-12-19): pages that gained a prep-workbook entry point.
   "/interview": "interview",
@@ -88,6 +107,8 @@ export const PAGES = {
   "/paths": "paths",
   "/paths/mis-executive": "paths/mis-executive",
   "/paths/home-health-coder": "paths/home-health-coder",
+  "/paths/devops-engineer": "paths/devops-engineer",
+  "/academies/devops/docker/labs": "academies/devops/docker/labs",
 };
 
 /** Pages measured only from a fixture build; skipped (not failed) when the

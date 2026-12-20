@@ -23,6 +23,7 @@ function loadModule(entryPoint) {
 const I = loadModule(join(ROOT, "lib/progress/insights.ts"));
 const { buildDashboardView } = loadModule(join(ROOT, "lib/progress/dashboardView.ts"));
 const F = loadModule(join(ROOT, "lib/progress/dashboardFixture.ts"));
+const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
 
 let failures = 0;
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -126,7 +127,7 @@ console.log("\n== dashboard view on fixtures");
   check("next step = resume the open Power BI lesson", v.nextStep.rule === "resume" && v.nextStep.href === "/academies/data/power-bi/intermediate", JSON.stringify(v.nextStep));
   check("score chart has the 70% pass mark for the track mock", v.scores.some((s) => s.passPct === 70));
   check("practice list still shows the newest 5", v.latestResults.length === 5 && v.latestResults[0].id === "p1");
-  check("every card's data is present (domains, prep, tracks, continue)", v.domains.length === 3 && v.prepList.length === 3 && v.tracks.length === 1 && v.continueList.length === 3);
+  check("every card's data is present (domains, prep, tracks, continue)", v.domains.length === 3 && prepWorkbooks.length >= 4 && eq(v.prepList.map((w) => w.slug).sort(), prepWorkbooks.map((w) => w.slug).sort()) && v.tracks.length === 1 && v.continueList.length === 3, JSON.stringify({ domains: v.domains.length, prep: v.prepList.map((w) => w.slug), tracks: v.tracks.length, continue: v.continueList.length }));
   const n = buildDashboardView({ ...F.fixtureNew, nowIso: F.FIXTURE_NOW, sectionTotals: {} });
   check("new learner: friendly empty state, start step, zero stats", n.isNew && n.nextStep.rule === "start" && n.lessonsCompleted === 0 && n.streak === 0 && n.scores.length === 0 && n.prepList.every((w) => w.done === 0));
 }

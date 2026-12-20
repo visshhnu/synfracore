@@ -44,6 +44,32 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "Home Health mock test", set: "prep-home-health-mock" },
     ],
   },
+  {
+    slug: "devops-engineer",
+    role: "DevOps Engineer",
+    summary: "From Linux, Git and container lessons to pipelines, Terraform and monitoring, then the DevOps workbook and its mock test.",
+    color: "#3B82F6",
+    roadmap: "devops-engineer",
+    steps: [
+      { kind: "lessons", title: "Linux", academy: "devops", technology: "linux", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Shell scripting", academy: "devops", technology: "shell-scripting", sections: ["overview"] },
+      { kind: "lessons", title: "Git", academy: "devops", technology: "git", sections: ["overview", "fundamentals"] },
+      { kind: "lessons", title: "Docker", academy: "devops", technology: "docker", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Kubernetes", academy: "devops", technology: "kubernetes", sections: ["fundamentals", "intermediate", "advanced"] },
+      { kind: "lessons", title: "Jenkins", academy: "devops", technology: "jenkins", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "GitHub Actions", academy: "devops", technology: "github-actions", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Terraform", academy: "devops", technology: "terraform", sections: ["notes"] },
+      { kind: "lessons", title: "GitOps with Argo CD", academy: "devops", technology: "argocd", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Monitoring with Prometheus", academy: "devops", technology: "prometheus", sections: ["fundamentals", "intermediate"] },
+      { kind: "prep", title: "DevOps workbook: plan, doubts, Linux and shell", workbook: "devops", part: "linux-shell" },
+      { kind: "prep", title: "DevOps workbook: Git and Docker", workbook: "devops", part: "git-docker" },
+      { kind: "prep", title: "DevOps workbook: Kubernetes", workbook: "devops", part: "kubernetes" },
+      { kind: "prep", title: "DevOps workbook: CI/CD and Terraform", workbook: "devops", part: "pipelines" },
+      { kind: "prep", title: "DevOps workbook: GitOps, monitoring and troubleshooting", workbook: "devops", part: "operate" },
+      { kind: "prep", title: "DevOps workbook: interview questions and HR round", workbook: "devops", part: "interview" },
+      { kind: "mock", title: "DevOps mock test", set: "prep-devops-mock" },
+    ],
+  },
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

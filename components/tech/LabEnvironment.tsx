@@ -2,6 +2,9 @@
 import { useState, useRef, useEffect } from "react";
 import { Play, RotateCcw, Copy, Check, Terminal, Code2, Database, Globe, BookOpen, ChevronRight, ChevronDown, CheckCircle, Circle, AlertCircle, Loader2 } from "lucide-react";
 
+/** Shown on every simulated console and sample output (Phase 9 owner decision). */
+export const SIMULATED_LABEL = "Simulated output — run it yourself to see real results";
+
 // ─────────────────────────────────────────────────────────
 // Types
 // ─────────────────────────────────────────────────────────
@@ -55,7 +58,8 @@ function InteractiveConsole({
   const textRef = useRef<HTMLTextAreaElement>(null);
   const outputRef = useRef<HTMLDivElement>(null);
 
-  // Simulated execution (safe, educational)
+  // Simulated execution (safe, educational). Nothing here runs a real
+  // command: every result is a canned sample, labelled SIMULATED_LABEL.
   const simulate = (cmd: string): string => {
     const line = cmd.trim();
     if (!line || line.startsWith("#")) return "";
@@ -146,6 +150,7 @@ function InteractiveConsole({
     const lines = code.split("\n").filter(l => l.trim());
     const newOutput: string[] = [];
 
+    newOutput.push(`# ${SIMULATED_LABEL}`);
     newOutput.push(`$ Running at ${new Date().toLocaleTimeString()}`);
     newOutput.push("─".repeat(40));
 
@@ -190,7 +195,7 @@ function InteractiveConsole({
         <div style={{ display: "flex", alignItems: "center", gap: "8px", color: accentColor, fontSize: "13px", fontWeight: 600 }}>
           {iconMap[type]}
           {labelMap[type]}
-          <span style={{ color: "#444", fontSize: "12px" }}>— Simulated (safe)</span>
+          <span style={{ color: "#8B949E", fontSize: "12px", fontWeight: 500 }} data-testid="lab-simulated">— {SIMULATED_LABEL}</span>
         </div>
         <div style={{ display: "flex", gap: "6px" }}>
           <button onClick={copy} style={{ background: "none", border: `1px solid #333`, color: "#aaa", padding: "4px 10px", borderRadius: "6px", cursor: "pointer", fontSize: "12px", display: "flex", alignItems: "center", gap: "4px" }}>
@@ -368,7 +373,7 @@ function LabCard({ lab, accentColor }: { lab: Lab; accentColor: string }) {
                   {/* Expected output */}
                   {step.expectedOutput && (
                     <div style={{ background: "#0D1117", border: "1px solid #30363D", borderRadius: "8px", padding: "12px 16px", marginBottom: "12px", fontFamily: "monospace", fontSize: "12px", color: "#3FB950" }}>
-                      <div style={{ color: "#484F58", fontSize: "12px", marginBottom: "6px" }}>Expected output:</div>
+                      <div style={{ color: "#8B949E", fontSize: "12px", marginBottom: "6px" }} data-testid="lab-simulated">Sample output. {SIMULATED_LABEL}:</div>
                       <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>{step.expectedOutput}</pre>
                     </div>
                   )}
@@ -407,7 +412,7 @@ function LabCard({ lab, accentColor }: { lab: Lab; accentColor: string }) {
               <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
                 <Terminal size={16} color={accentColor}/>
                 Practice Environment
-                <span style={{ background: "#3FB95022", color: "#3FB950", padding: "2px 8px", borderRadius: "4px", fontSize: "12px" }}>Safe Simulation</span>
+                <span style={{ background: "#3FB95022", color: "#3FB950", padding: "2px 8px", borderRadius: "4px", fontSize: "12px" }}>Simulated</span>
               </h4>
               <InteractiveConsole
                 type={lab.interface === "sql-console" ? "sql" : lab.interface === "code-editor" ? "code" : "terminal"}
@@ -477,7 +482,11 @@ export default function LabEnvironment({ labs, accentColor = "#3B82F6", techName
           </span>
         </div>
         <p style={{ color: "var(--text-4)", fontSize: "14px", marginBottom: "16px" }}>
-          Real hands-on scenarios with an interactive practice environment. Click any lab to start, follow the steps, and mark each one complete.
+          Guided hands-on scenarios with a practice console. Click any lab to start, follow the steps, and mark each one complete.
+        </p>
+        {/* 2026-12-20 (Phase 9): the console and the sample outputs are simulated; say so plainly. */}
+        <p role="note" data-testid="lab-simulated-note" style={{ fontSize: "13px", lineHeight: 1.6, color: "var(--text-2)", background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "10px", padding: "10px 14px", marginBottom: "16px" }}>
+          <strong>{SIMULATED_LABEL}.</strong> The practice console and the sample outputs on this page are simulated, not a real machine. Run the commands on your own computer (Linux, WSL2 or a Linux VM, with Docker) to see real results.
         </p>
 
         {/* Stats row */}

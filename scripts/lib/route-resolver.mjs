@@ -40,6 +40,9 @@ export function createResolver(root) {
   const { roadmaps } = loadModule(root, join(root, "lib/data/navigation.ts"));
   const { emrCases } = loadModule(root, join(root, "lib/data/emr/index.ts"));
   const { tracks } = loadModule(root, join(root, "lib/data/tracks/cybersecurity.ts"));
+  // Learning paths (/paths, /paths/<role>), Phase 8.
+  const { learningPaths } = loadModule(root, join(root, "lib/data/paths/index.ts"));
+  const learningPathUrls = new Set(["/paths", ...learningPaths.map((p) => `/paths/${p.slug}`)]);
   // Prep workbooks (/prep, /prep/<wb>, /prep/<wb>/<section>, /prep/<wb>/print).
   const { prepWorkbooks } = loadModule(root, join(root, "lib/data/prep/index.ts"));
   // Phase 3: print parts (/prep/<wb>/print/<part>) too.
@@ -82,7 +85,7 @@ export function createResolver(root) {
     if (STATIC_PAGES.has(href)) return true;
 
     if (trackModulePaths.has(href)) return true;
-    if (prepPaths.has(href)) return true;
+    if (prepPaths.has(href) || learningPathUrls.has(href)) return true;
     // Prep practice files: static files under public/downloads/ (Phase 3).
     if (href.startsWith("/downloads/") && !href.includes("..")) return existsSync(join(root, "public", ...decodeURIComponent(href).split("/")));
 

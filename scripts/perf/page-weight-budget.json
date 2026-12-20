@@ -243,5 +243,105 @@
     "html": 87483,
     "inlineRsc": 36474,
     "rsc": 32278
+  },
+  "/prep/devops": {
+    "html": 98864,
+    "inlineRsc": 40412,
+    "rsc": 35624
+  },
+  "/prep/devops/linux-tasks": {
+    "html": 201762,
+    "inlineRsc": 99806,
+    "rsc": 88448
+  },
+  "/prep/devops/shell-tasks": {
+    "html": 149416,
+    "inlineRsc": 70501,
+    "rsc": 62213
+  },
+  "/prep/devops/git": {
+    "html": 149526,
+    "inlineRsc": 70903,
+    "rsc": 62386
+  },
+  "/prep/devops/docker": {
+    "html": 180207,
+    "inlineRsc": 87713,
+    "rsc": 77582
+  },
+  "/prep/devops/kubernetes": {
+    "html": 218838,
+    "inlineRsc": 108126,
+    "rsc": 96642
+  },
+  "/prep/devops/cicd": {
+    "html": 168773,
+    "inlineRsc": 81665,
+    "rsc": 72827
+  },
+  "/prep/devops/terraform": {
+    "html": 150610,
+    "inlineRsc": 71236,
+    "rsc": 63128
+  },
+  "/prep/devops/monitoring": {
+    "html": 149191,
+    "inlineRsc": 70502,
+    "rsc": 62803
+  },
+  "/prep/devops/troubleshooting": {
+    "html": 135732,
+    "inlineRsc": 62356,
+    "rsc": 56044
+  },
+  "/prep/devops/interview-questions": {
+    "html": 196590,
+    "inlineRsc": 90051,
+    "rsc": 81652
+  },
+  "/prep/devops/print/linux-shell": {
+    "html": 267560,
+    "inlineRsc": 149887,
+    "rsc": 130925
+  },
+  "/prep/devops/print/git-docker": {
+    "html": 223909,
+    "inlineRsc": 121475,
+    "rsc": 105973
+  },
+  "/prep/devops/print/kubernetes": {
+    "html": 200676,
+    "inlineRsc": 105510,
+    "rsc": 93465
+  },
+  "/prep/devops/print/pipelines": {
+    "html": 216530,
+    "inlineRsc": 115641,
+    "rsc": 102015
+  },
+  "/prep/devops/print/operate": {
+    "html": 221216,
+    "inlineRsc": 119915,
+    "rsc": 105875
+  },
+  "/prep/devops/print/interview": {
+    "html": 194931,
+    "inlineRsc": 105896,
+    "rsc": 93097
+  },
+  "/practice/prep-devops-mock": {
+    "html": 174813,
+    "inlineRsc": 49586,
+    "rsc": 44573
+  },
+  "/paths/devops-engineer": {
+    "html": 90410,
+    "inlineRsc": 37487,
+    "rsc": 33039
+  },
+  "/academies/devops/docker/labs": {
+    "html": 127322,
+    "inlineRsc": 55201,
+    "rsc": 48225
   }
 }

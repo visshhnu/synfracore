@@ -52,6 +52,8 @@
 //      - Phase 4: "data-checked" only on a task with an expected result
 //        (test:prep-excel recomputes the value); any item showing VBA code
 //        is "code-reviewed" (or needs-verification) and vice versa.
+//      - Phase 9: "code-reviewed" code that isn't VBA names its engine
+//        (verification.engine), shows code, cites a source, stores no output.
 //      - Downloads: .bas files ship CRLF-only; text downloads equal the source
 //        after normalising line endings, binary ones byte for byte.
 //      - Downloads: every listed file exists under public/downloads/prep/<wb>/,
@@ -161,6 +163,24 @@ export const EXPECTED = {
     scenarios: { items: 10 },
     "study-plan": { items: 3 },
   },
+  // Phase 9, from the approved outline (docs/tasks, 15 sections incl. the mock).
+  devops: {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 10, prefixed: { prefix: "w", count: 10 } },
+    "linux-tasks": { items: 20, prefixed: { prefix: "l", count: 20 } },
+    "shell-tasks": { items: 10, prefixed: { prefix: "b", count: 10 } },
+    git: { items: 10, prefixed: { prefix: "g", count: 10 } },
+    docker: { items: 15, prefixed: { prefix: "d", count: 15 } },
+    kubernetes: { items: 20, prefixed: { prefix: "k", count: 20 } },
+    cicd: { items: 10, ids: ["j01", "j02", "j03", "j04", "j05", "j06", "a01", "a02", "a03", "a04"] },
+    terraform: { items: 10, prefixed: { prefix: "t", count: 10 } },
+    gitops: { items: 8, prefixed: { prefix: "o", count: 8 } },
+    monitoring: { items: 10, prefixed: { prefix: "m", count: 10 } },
+    troubleshooting: { items: 15, prefixed: { prefix: "x", count: 15 } },
+    "interview-questions": { items: 40, prefixed: { prefix: "q", count: 40 } },
+    "hr-round": { items: 10, prefixed: { prefix: "h", count: 10 } },
+    "study-plan": { items: 3 },
+  },
 };
 /** Stored run outputs, copied byte for byte from the source workbook. */
 export const RESULT_COPIES = [
@@ -169,9 +189,9 @@ export const RESULT_COPIES = [
   ["lib/data/prep/excel-vba/answers.json", "docs/source-material/prep-workbooks/excel-vba/build/answers.json"],
 ];
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
-const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas)$/i;
+const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -369,7 +389,17 @@ export function checkWorkbooks(workbooks, ctx) {
           // Phase 4: data-checked = an Excel task's expected value recomputed by
           // test:prep-excel; code-reviewed = VBA shown as code, not executed.
           if (v.status === "data-checked" && !(item.type === "task" && item.expected?.trim())) p(I, "data-checked but there is no expected result to check");
-          if (v.status === "code-reviewed" && !hasVbaCode(item)) p(I, "code-reviewed but the item shows no VBA code");
+          // Phase 9: code-reviewed also covers code for another engine
+          // (Jenkins, a GitHub repository, Argo CD): it must name that engine,
+          // show the code, cite a source and never claim a run.
+          if (v.status === "code-reviewed" && !hasVbaCode(item) && !v.engine) p(I, "code-reviewed but the item shows no VBA code and names no engine");
+          if (v.engine !== undefined) {
+            if (v.status !== "code-reviewed" || hasVbaCode(item)) p(I, "verification.engine is only for code-reviewed code that isn't VBA");
+            if (!v.engine.trim()) p(I, "verification.engine is empty");
+            if (!(item.type === "task" && item.solution?.some((c) => c.code?.trim()))) p(I, "names an engine but shows no code");
+            if (item.output) p(I, "reviewed, not executed, but it stores an output");
+            if ((item.sources ?? []).length === 0) p(I, "reviewed code for another engine needs a cited source");
+          }
           if (hasVbaCode(item) && !["code-reviewed", "needs-verification"].includes(v.status)) p(I, `shows VBA code but is "${v.status}" (VBA is never executed here: use code-reviewed)`);
           if (v.status === "run-verified" && !(item.type === "task" && item.output) && !(item.type !== "task" && /^Run by .+ on .+\(\d{4}-\d\d-\d\d\): \S/.test(v.method ?? ""))) p(I, "run-verified but there is no stored output (or, for a non-task item, a method that names the run: \"Run by … on … (YYYY-MM-DD): …\")");
         }
@@ -661,6 +691,7 @@ function selfTest(workbooks, ctx, entryLinks) {
   expectHit("run-verified without output", (wb) => { const t = misItem(wb, "pq2"); t.verification.status = "run-verified"; }, "no stored output");
   expectHit("Q&A run-verified without a named run", (wb) => { misItem(wb, "pyq11").verification = { status: "run-verified", method: "Ran it.", checkedOn: "2026-12-19" }; }, "no stored output");
   const xv = (wb) => wb.find((w) => w.slug === "excel-vba");
+  const dvItem = (wb, id) => wb.find((w) => w.slug === "devops").sections.flatMap((s) => s.items).find((i) => i.id === id);
   const xvItem = (wb, id) => xv(wb).sections.flatMap((s) => s.items).find((i) => i.id === id);
   expectHit("VBA lab marked author-reviewed", (wb) => { xvItem(wb, "l01").verification.status = "author-reviewed"; }, "VBA is never executed here");
   expectHit("code-reviewed without VBA code", (wb) => { xvItem(wb, "q01").verification.status = "code-reviewed"; }, "shows no VBA code");
@@ -668,6 +699,11 @@ function selfTest(workbooks, ctx, entryLinks) {
   expectHit("task with neither code nor steps", (wb) => { delete xvItem(wb, "e07").steps; }, "no solution code or click path");
   expectHit("Excel lab id drift", (wb) => { xvItem(wb, "l12").id = "l17"; }, "README order");
   expectHit("excel-vba download drift", (wb) => { xv(wb).downloads[4].bytes += 1; }, "downloads says");
+  // Phase 9: code-reviewed with a named engine.
+  expectHit("engine on a run-verified task", (wb) => { dvItem(wb, "d01").verification.engine = "Docker"; }, "verification.engine is only for");
+  expectHit("reviewed code without an engine", (wb) => { delete dvItem(wb, "j01").verification.engine; }, "names no engine");
+  expectHit("reviewed code that stores an output", (wb) => { dvItem(wb, "j01").output = { label: "x", text: "y" }; }, "stores an output");
+  expectHit("reviewed code without a source", (wb) => { dvItem(wb, "a01").sources = []; }, "needs a cited source");
   expectHit("not-executed without a source", (wb) => { const t = misItem(wb, "pq3"); t.sources = []; }, "not-executed but no source");
   expectHit("code block without code", (wb) => { misItem(wb, "sql-execution-order").body[0].code.code = ""; }, "needs a label, lang and code");
   expectHit("download size drift", (wb) => { mis(wb).downloads[0].bytes += 1; }, "downloads says");

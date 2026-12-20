@@ -1,0 +1,222 @@
+{
+ "d01": {
+  "sha": "eb70c4ab98f40706c4613f5d2f6ce313fd8793cc5ffa4af998e1b06ce7690b79",
+  "engine": "Docker Engine 29.2.1",
+  "text": "Hello from a container, running as root\n1.0.0"
+ },
+ "d02": {
+  "sha": "c183c850cfa898add1f448860623cda5676415a13920c4694fba5cc264c78a19",
+  "engine": "Docker Engine 29.2.1",
+  "text": "slow: 2 steps came from the cache\nfast: 3 steps came from the cache"
+ },
+ "d03": {
+  "sha": "e95ba656439901f399668c9f1ef7e54a32bcf1acdd8d018e99ef0a0c6f843363",
+  "engine": "Docker Engine 29.2.1",
+  "text": "claims service ready\npw-big: 66984 KB\npw-small: 28 KB"
+ },
+ "d04": {
+  "sha": "d3a31d0df794b322839f5b80a6e8b844ef9f7a231c670c857927edc08266ae75",
+  "engine": "Docker Engine 29.2.1",
+  "text": "without:\n.env\n.git\nDockerfile\napp.js\nwith:\napp.js"
+ },
+ "d05": {
+  "sha": "3ac704804d9261337dd612016d8247e8a8636ae8e4bb301b884f09f3e532afd4",
+  "engine": "Docker Engine 29.2.1",
+  "text": "backup --mode=daily\nbackup --mode=weekly\n1970"
+ },
+ "d06": {
+  "sha": "c9e6864a8a2410add7ce6c23260d415c68c840813d19246e5d39ba4cc03eada4",
+  "engine": "Docker Engine 29.2.1",
+  "text": "volume:    kept\ncontainer: cat: can't open '/tmp/b.txt': No such file or directory"
+ },
+ "d07": {
+  "sha": "1d72066c2d860f9eeb05677a462bf1b8d2300ce0fea351c2bc84a226b823025d",
+  "engine": "Docker Engine 29.2.1",
+  "text": "default network:\nUnable to find image 'busybox:1.37' locally\nown network:\n<title>Welcome to nginx!</title>"
+ },
+ "d08": {
+  "sha": "a763524133f6010b976c77cbc0e24a4d7c771d7d154c03200e879d9af1b5eca1",
+  "engine": "Docker Engine 29.2.1",
+  "text": "pw-app: Exited (2)\nexit=2 oom=false\nsh: DB_HOST: is not set\n--- fixed:\nconnected to db-01"
+ },
+ "d09": {
+  "sha": "e916ddece4ed6dc675918ba573fd0ccc1bcaf570701770be4f6094c13d9401f0",
+  "engine": "Docker Engine 29.2.1",
+  "text": "exit=137 oom=true\nan app error gives its own code: 3"
+ },
+ "d10": {
+  "sha": "be238fc3027a680a14cffe1288b9a140c13a8e17d49bf6241eccbeb90ffb38d9",
+  "engine": "Docker Engine 29.2.1",
+  "text": "at start: starting\nlater:    healthy\napp"
+ },
+ "d11": {
+  "sha": "b38cecea6d09a2e9fc4824b8a12e12d6f7ecfb319f341905b3885bb15bc10428",
+  "engine": "Docker Engine 29.2.1",
+  "text": "OK\napproved"
+ },
+ "k01": {
+  "sha": "d2286861eec4de505be01405abed4545177b02b3b22826267d34b5099b3965f1",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k01 created\ndeployment.apps/web created\ndeployment \"web\" successfully rolled out\ndeployment \"web\" successfully rolled out\nNAME                  READY   UP-TO-DATE   AVAILABLE   AGE\ndeployment.apps/web   2/2     2            2           20s\n\nNAME                             DESIRED   CURRENT   READY   AGE\nreplicaset.apps/web-587bcb4dcb   2         2         2       20s\nnamespace \"k01\" deleted"
+ },
+ "k02": {
+  "sha": "0ab99f6a2b18a4b371d7a58eb71255dd3eb35193c3f33593d5cc88a001464ee5",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k02 created\ndeployment.apps/web created\nservice/web exposed\ndeployment \"web\" successfully rolled out\nready address: 10.244.0.8\nready address: 10.244.0.9\n<title>Welcome to nginx!</title>\nnamespace \"k02\" deleted"
+ },
+ "k03": {
+  "sha": "75dd28ff2e135714ba905df05543bd118217b5680abe8623adc7cdeb3d043aa7",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k03 created\ndeployment.apps/web created\ndeployment \"web\" successfully rolled out\nservice/web created\nservice/web selector updated\nselector: {\"app\":\"website\"}\nlabels:   web\naddresses: []\nservice/web selector updated\nfixed:     1 address\nnamespace \"k03\" deleted"
+ },
+ "k04": {
+  "sha": "a509110651d959abc49257cdb7f76bd4bd24687b778c113bb47e1e8496090b31",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k04 created\npod/web created\nservice/web exposed\npod/web condition met\n1. 0/1 Running restarts=0, ready for traffic: false\npod/web condition met\n2. 1/1 Running restarts=0, ready for traffic: true\nnamespace \"k04\" deleted"
+ },
+ "k05": {
+  "sha": "0e4ace9bad9a23f1032f5e9315a8ee3da2b33b637ed4d6d5623b605411bc9b87",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k05 created\nconfigmap/app created\nsecret/db created\npod/show created\npod/show condition met\nlevel=info password-length=13\nanyone with read access: practice-only\nnamespace \"k05\" deleted"
+ },
+ "k06": {
+  "sha": "658cd90d228434f377927e161229b124845d733ec06bd6fcc9fb6e355f97eb18",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k06 created\npod/app created\napp 0/1 CrashLoopBackOff\nstarting\nERROR: cannot read /config/app.yaml\nlast exit code: 1\nnamespace \"k06\" deleted"
+ },
+ "k07": {
+  "sha": "e8766df2da8f8ca34150db83e5ecb4ee8d706f972929e093b088cfffb29e230d",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k07 created\ndeployment.apps/web created\n0/1 ErrImagePull\nFailed to pull image \"nginx:1.29-alpin\"\ndeployment.apps/web image updated\ndeployment \"web\" successfully rolled out\nnamespace \"k07\" deleted"
+ },
+ "k08": {
+  "sha": "8b596465651a04bd9f1f6da064b5f49c5bb43c027b80d551dbfaaab506482389",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k08 created\npod/hungry created\npod/hungry condition met\nOOMKilled exit=137\nQoS class: Burstable\nnamespace \"k08\" deleted"
+ },
+ "k09": {
+  "sha": "2d10977a3d719afd8b33da8c9e522a47108bc2e4a3372b592adf1a10123fd97d",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k09 created\ndeployment.apps/web created\ndeployment \"web\" successfully rolled out\ndeployment.apps/web image updated\nerror: timed out waiting for the condition\nstill available: 3 of 3\ndeployment.apps/web rolled back\ndeployment \"web\" successfully rolled out\nnginx:1.28-alpine\nnamespace \"k09\" deleted"
+ },
+ "k10": {
+  "sha": "fd4c3204bd6baef5b113d7b41fb541fb941c11374344bc00e8736a549678c910",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k10 created\ndeployment.apps/big created\ndeployment.apps/big resource requirements updated\n0/1 Pending\n1/1 Running\n0/1 nodes are available: 1 Insufficient cpu\ndeployment.apps/big resource requirements updated\ndeployment \"big\" successfully rolled out\nnamespace \"k10\" deleted"
+ },
+ "k11": {
+  "sha": "29a217a65620d19df0ddd6a36b7621dc2fda8e99b45f69b8ec461ab51b9fc15c",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k11 created\njob.batch/report created\njob.batch/report condition met\nreport finished\ncronjob.batch/nightly created\ncronjob.batch/nightly patched\njob.batch/test-run created\njob.batch/test-run condition met\nnightly cleanup finished\nnamespace \"k11\" deleted"
+ },
+ "k12": {
+  "sha": "1686dda3ef421dd5f6e0c144153e014ca583c3353ecccc0267d86c1cb4d4878b",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k12 created\npersistentvolumeclaim/data created\nwritten\nclaim-42\ndata Bound 100Mi RWO\nnamespace \"k12\" deleted"
+ },
+ "k13": {
+  "sha": "cfc3e47f5d8b9519e96e09bfcf269e93e80be62a97e95020c75c71dee570b83e",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/k13 created\nserviceaccount/viewer created\nrole.rbac.authorization.k8s.io/pod-reader created\nrolebinding.rbac.authorization.k8s.io/viewer-reads created\nlist pods                    yes\ndelete pods                  no\nget secrets                  no\nlist pods in default         no\nnamespace \"k13\" deleted"
+ },
+ "k14": {
+  "sha": "916ab731d98c3aef752ddff2037eb6764231da2f22b263b7e3fccce305c49193",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "FIELD: maxSurge <IntOrString>\nNAME               OS\npw-control-plane   Debian GNU/Linux 13 (trixie)\nunknown field \"spec.selectors\""
+ },
+ "l09": {
+  "sha": "d8d89ed91d20f4e9589cc2120e30b6976f7394fa7807198066eceb5b8b77f1a8",
+  "engine": "Ubuntu 24.04 (container), as root",
+  "text": "    PID STAT COMMAND\n      7 S    bash -c trap \"\" TERM; while true; do sleep 1; done\nstill running after SIGTERM\nexit code: 137"
+ },
+ "l10": {
+  "sha": "4d1e9fbe573f429c6aacfca7fc249e19d8754bd02188e61d10ddd81537d96627",
+  "engine": "Ubuntu 24.04 (container), as root",
+  "text": "drwxrws--- 2770 root release /srv/release\n-rw-r----- 640 asha release /srv/release/version.txt\nv1.4.0\ncat: /srv/release/version.txt: Permission denied"
+ },
+ "l11": {
+  "sha": "95a52b0dac4a169a35ee55292abc0c85aa5f9ae394827486f7f341867024bcf8",
+  "engine": "Ubuntu 24.04 (container), as root",
+  "text": "ls: cannot access '/tmp/big.log': No such file or directory\npython3   7 root    3w   REG  0,290 50000000     0 716148 /tmp/big.log (deleted)\nsize now: 0 bytes"
+ },
+ "l12": {
+  "sha": "f4ed89981dac891b9950cfe6f49944170e06b184d519ef8c2ba7ea655d85052e",
+  "engine": "Ubuntu 24.04 (container), as root",
+  "text": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:((\"python3\",pid=8,fd=3))\nport 8080: HTTP 200\ncurl: (7) Failed to connect to 127.0.0.1 port 8081 after 0 ms: Couldn't connect to server"
+ },
+ "l13": {
+  "sha": "fc30fe4c264b5717e21b0cb1a522ee0f235247c5e942b0cacbedce55259eeda5",
+  "engine": "systemd 257 (Debian 13 container), as root",
+  "text": "NRestarts=1\nActiveState=activating\nStarted claims-worker.service - Claims worker (practice).\nworker started\nworker lost its database\nclaims-worker.service: Main process exited, code=exited, status=1/FAILURE\nclaims-worker.service: Failed with result 'exit-code'.\nclaims-worker.service: Scheduled restart job, restart counter is at 1.\nStarted claims-worker.service - Claims worker (practice).\nworker started"
+ },
+ "l14": {
+  "sha": "6d015226c2ca3b043da2901a34f596f169b326a2ed7c882df50ea8d5e6e73f81",
+  "engine": "Ubuntu 24.04 (container), as root",
+  "text": "programs see:  192.0.2.50      claims.internal\nDNS says:\nDNS status:    status: NXDOMAIN\nexample.com.\t\t252\tIN\tA\t172.66.147.243\nexample.com.\t\t252\tIN\tA\t104.20.23.154"
+ },
+ "m01": {
+  "sha": "b2dcc27d49fe67f2c88e473fbadb0b8ab2bc9d9c951ec75309d11ab8872a44c7",
+  "engine": "promtool 3.17.0",
+  "text": "Processing test file: test.yml\n  SUCCESS"
+ },
+ "m02": {
+  "sha": "22631986f37379ec89b773c4c0a04fb55a7fbd76c78c59a9c31ed27b03175554",
+  "engine": "promtool 3.17.0",
+  "text": "Checking rules.yml\n  SUCCESS: 1 rules found\n\nProcessing test file: test.yml\n  SUCCESS"
+ },
+ "m03": {
+  "sha": "9d5b8f997f136298ac5a6d4bb288bc6bfbfda5a30b3547cf2e66d7071a3d4f18",
+  "engine": "promtool 3.17.0",
+  "text": "Processing test file: test.yml\n  SUCCESS"
+ },
+ "m04": {
+  "sha": "442519025df4a484537896f87d6f4b89e2a130d6644b942a0bd39675660db6a0",
+  "engine": "promtool 3.17.0",
+  "text": "Checking rules.yml\n  SUCCESS: 1 rules found\n\nProcessing test file: test.yml\n  SUCCESS"
+ },
+ "o02": {
+  "sha": "e44390f81484ef72198029e25c744cb16995a496379744b8a5377f57f712b361",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/o02 created\nconfigmap/blue created\ndeployment.apps/web-blue created\nconfigmap/green created\ndeployment.apps/web-green created\ndeployment \"web-blue\" successfully rolled out\ndeployment \"web-green\" successfully rolled out\nservice/web created\npod/client created\nswitched to blue -> version: blue\nswitched to green -> version: green\nswitched to blue -> version: blue\nnamespace \"o02\" deleted"
+ },
+ "o03": {
+  "sha": "723803c364cdfa398b8ed09939143e4011f2ab845f266437ac68d4fe20a55bdd",
+  "engine": "Kubernetes v1.37.0 (kind)",
+  "text": "namespace/o03 created\nconfigmap/stable created\ndeployment.apps/web-stable created\nconfigmap/canary created\ndeployment.apps/web-canary created\ndeployment \"web-stable\" successfully rolled out\ndeployment \"web-canary\" successfully rolled out\nservice/web created\npod/client created\n     24 canary\n    176 stable\nnamespace \"o03\" deleted"
+ },
+ "t01": {
+  "sha": "4dd36f0b60c25f215d5b647ed2dc4190803a25d21fc852c412256b1da1f9d0eb",
+  "engine": "Terraform v1.17.3",
+  "text": "Plan: 1 to add, 0 to change, 0 to destroy.\nApply complete! Resources: 1 added, 0 changed, 0 destroyed.\nlog_level=info\nNo changes. Your infrastructure matches the configuration."
+ },
+ "t02": {
+  "sha": "3ec034169963df4b7aca288393ee95681407a9f1f18369f02f639d49337138ac",
+  "engine": "Terraform v1.17.3",
+  "text": "env must be test or prod.\ncopies: 3"
+ },
+ "t03": {
+  "sha": "c9038bc769e456c17760674d0c5f273afcd2524d9a15d9dc5102f45f5c5e1ba1",
+  "engine": "Terraform v1.17.3",
+  "text": "Apply complete! Resources: 3 added, 0 changed, 0 destroyed.\nlocal_file.service[\"api\"]\nlocal_file.service[\"worker\"]\nrandom_pet.name\n filename = \"./api.txt\"\nthe random name did not change"
+ },
+ "t04": {
+  "sha": "e6f1323653f5948615c5f0e0f6f82e12159e7ca7b83c43888eb1aea76f55d1f2",
+  "engine": "Terraform v1.17.3",
+  "text": "plan exit code: 2\nPlan: 1 to add, 0 to change, 0 to destroy.\nport=8080"
+ },
+ "t05": {
+  "sha": "87479198972f182dff6f0d854b629b816c4e347f1c3beb1373be7361bcfac8f6",
+  "engine": "Terraform v1.17.3",
+  "text": "Apply complete! Resources: 2 added, 0 changed, 0 destroyed.\n[\"./out/claims.conf\",\"./out/billing.conf\"]\nname=billing\nport=9090"
+ },
+ "t06": {
+  "sha": "e6b74131c201e875dc721d8e1a0ca5f67877f064bc2b5d3f08402a273f0e4cf8",
+  "engine": "Terraform v1.17.3",
+  "text": "Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.\nApply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.\nplan exit code after import: 0\n24601"
+ },
+ "t07": {
+  "sha": "4aa92e9b70744d44aaadbcc205d829252b97f7d62147f0676dd19876e298ee97",
+  "engine": "Terraform v1.17.3",
+  "text": "simple rename: Plan: 1 to add, 0 to change, 1 to destroy.\nwith moved:    Plan: 0 to add, 0 to change, 0 to destroy.\n # random_pet.x has moved to random_pet.server_name\nApply complete! Resources: 0 added, 0 changed, 0 destroyed."
+ }
+}

@@ -9,7 +9,7 @@ export function PathStrip({ marginBottom = "28px" }: { marginBottom?: string }) 
     <p className="pp-strip" style={{ marginBottom }} data-testid="path-strip">
       <strong style={{ color: "var(--text-1)" }}>Learning paths by job role:</strong>
       {learningPaths.map((p) => (
-        <Link key={p.slug} href={`/paths/${p.slug}`} prefetch={false} style={{ ["--pc" as string]: p.color }} className="pp-strip-link">{p.role} →</Link>
+        <Link key={p.slug} href={`/paths/${p.slug}`} prefetch={false} style={{ ["--pc" as string]: p.color }} className="pp-strip-link">{`${p.role} →`}</Link>
       ))}
       <Link href="/paths" prefetch={false} style={{ color: "var(--text-3)" }}>All paths</Link>
     </p>

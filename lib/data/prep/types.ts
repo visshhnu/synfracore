@@ -27,7 +27,7 @@ export const VERIFICATION_STATUSES = [
   "author-reviewed", // a plain definition with no changing facts; no badge either way
   "not-executed", // code written from vendor docs (Power Query M, DAX) that cannot run here
   "data-checked", // Excel: expected value recomputed from the practice data on every build; formula not run in Excel
-  "code-reviewed", // VBA: reviewed line by line, not executed in Excel
+  "code-reviewed", // reviewed line by line, not executed: VBA (Excel), or code that needs the `engine` named in the record (Jenkins, Argo CD)
   "needs-verification", // not yet checked against a current source
 ] as const;
 export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
@@ -37,6 +37,9 @@ export type Source = { label: string; url: string };
 
 export type Verification = {
   status: VerificationStatus;
+  /** code-reviewed only, for code other than VBA: what it needs to run
+   * ("Jenkins", "a GitHub repository"). Shown in the note under the item. */
+  engine?: string;
   /** What was done, in plain words ("read against 42 CFR 484.55, 2024 CFR edition"). */
   method: string;
   /** ISO date the check was done (YYYY-MM-DD). */

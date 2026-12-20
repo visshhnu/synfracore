@@ -1,6 +1,6 @@
 # Prep Workbook Method
 
-How the three prep workbooks (Home Health Coding, MIS, Excel & VBA) were
+How the four prep workbooks (Home Health Coding, MIS, Excel & VBA, DevOps) were
 built, and how to build the next one the same way. Written 2026-12-19,
 after Phases 0–5 (commits `0dc4d31` → `6110fe5`) and Dashboard v2.
 
@@ -15,6 +15,11 @@ Live today:
 | Home Health Coding | `home-health` | 15 | 125 | 40 MCQ | yes | none | 4 |
 | MIS | `mis` | 16 | 159 | 40 MCQ | no | 14 files | 4 |
 | Excel & VBA | `excel-vba` | 9 | 89 | 30 MCQ | no | 6 files | 4 |
+| DevOps Engineer | `devops` | 15 | 192 | 40 MCQ | no | 2 files | 6 |
+
+The DevOps workbook (Phase 9) has no founder guide: its source is this
+site's own DevOps content, selected and rewritten, with changing facts read
+in the official docs.
 
 ---
 
@@ -143,7 +148,7 @@ Every item has exactly one status. The UI shows it in `VerificationNote`
 | `author-reviewed` | A plain definition with no facts that change | Author | No badge | `check:prep`: never on a `volatile` item |
 | `not-executed` | Code written from vendor docs that cannot run here (Power Query M, DAX) | Author, citing the docs | "Written from Microsoft docs, not executed." | `check:prep`: needs a cited source |
 | `data-checked` | Excel: the expected value is recomputed from the practice data on every build; the formula is not run in Excel | `test:prep-excel` | "Expected result re-checked against the practice data (<date>); formula not run in Excel." | `check:prep` (task with `expected`) + `test:prep-excel` |
-| `code-reviewed` | VBA: reviewed line by line, not executed in Excel | Author | "Reviewed line by line, not executed in Excel." | `check:prep`: any item showing VBA code must be `code-reviewed` (or needs-verification), and vice versa |
+| `code-reviewed` | Code reviewed line by line, not executed: VBA, or code for an engine we don't have (Jenkins, a GitHub repository, Argo CD), named in `verification.engine` | Author | "Reviewed line by line, not executed in Excel." / "… not executed here (needs <engine>)." | `check:prep`: VBA code must be `code-reviewed` (or needs-verification); other code must name its engine, show the code, cite a source and store no output |
 | `needs-verification` | Not yet checked against a current source | n/a | "Needs verification — recheck against current source." | n/a: this is the honest default |
 
 Rules:
@@ -164,6 +169,7 @@ Rules:
   | `home-health` | 40 of 125 | – | – | – | – |
   | `mis` | 4 of 159 | 11 | – | – | 42 |
   | `excel-vba` | 3 of 89 | – | 14 | 24 | – |
+  | `devops` | 0 of 192 | – | – | 11 | 72 (28 on every build, 44 once) |
 
 ## 4. Run-verified: who, what, when
 
@@ -175,6 +181,8 @@ A page never shows an output that was not produced by a real run.
 | 14 MIS Python tasks | Source-workbook author | pandas 3.0.5 on the CSVs | same | `mis/build/py_results.json` → `lib/data/prep/mis/py-results.json` (byte for byte) | No pandas job (Phase 0 decision); the byte-copy check only |
 | Non-task facts (e.g. MIS mock Q40, the P02 note, pyq12) | The tech lead | pandas 3.0.5 | 2026-12-19 | The item's `verification.method` | `check:prep` requires the method to read `Run by <who> on <what> (<YYYY-MM-DD>): <what was checked>` |
 | Excel expected answers | Source-workbook author | pandas on the practice workbook | at source build | `excel-vba/build/answers.json` → `lib/data/prep/excel-vba/answers.json` (byte for byte) | `test:prep-excel` recomputes each number in JS (status `data-checked`, not run-verified) |
+| 28 DevOps bash and Git tasks | Claude Code | Bash and Git in a temp folder | every predeploy | `lib/data/prep/devops/build-results.json` | `test:prep-devops` runs them again, byte for byte |
+| 44 DevOps Linux, Docker, Kubernetes, Terraform and PromQL tasks | Claude Code | The engine named in each entry | once, 2026-12-20 | `lib/data/prep/devops/once-results.json` | Not re-run; `test:prep-devops` compares the SHA-256 of the code |
 
 Rules:
 
@@ -256,6 +264,7 @@ Applies to a workbook with `healthcare: true` (today: `home-health`).
 | `npm run check:prep` (+ `--self-test`) | Schema and ids; README count parity (`EXPECTED`, `EXPECTED_MOCK`); every link resolves; healthcare-only ICD-10-CM / SDOH / I69 checks; personal-data hashes; 10-word copying (prose only, not code or outputs); notes, charts and tasks well-formed; status rules (§3–4); stored outputs byte-equal to source; downloads (§8); print parts (§7); entry points (§10); mock test: count, premium label, no answer position over 40%, text passes the SDOH and denylist checks. The self-test plants each violation **in memory** and expects it caught. |
 | `npm run test:prep-sql` (+ self-test) | A SQL task's SQLite version (in `node:sqlite`, on the downloadable CSVs) doesn't reproduce the stored MariaDB output; a dataset fact on the page doesn't match the data |
 | `npm run test:prep-excel` (+ self-test) | `answers.json` ≠ what the downloadable `.xlsx` files give; a data-checked task or lab states a different number; a lab's VBA procedure is not verbatim in `All_VBA_Macros.bas` (UserForm Lab 12 and events Lab 14 excepted) |
+| `npm run test:prep-devops` (+ self-test) | A bash or Git task's real output differs from the stored one; one-time-run code edited without a new run; YAML that does not parse; a broken Jenkinsfile structure; the "Simulated output" lab label is missing |
 | `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
 | `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
 | `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |
@@ -390,7 +399,7 @@ its budget + 10%.
   - No table, migration or new kind.
   - Mock-test results are ordinary `practice_results` rows.
 
-## 11. Adding workbook #4: step by step
+## 11. Adding the next workbook: step by step
 
 Each phase follows the same loop: build, report, the owner reviews, then
 the next phase. Work on a feature branch, run `npm run predeploy` before

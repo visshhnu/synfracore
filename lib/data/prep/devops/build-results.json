@@ -1,0 +1,142 @@
+{
+ "b01": {
+  "sha": "760be12113ca896f29137ba464bd08bc9a17d9f5f947b0f20a0b312813eb8d70",
+  "engine": "every build",
+  "text": "normal: carried on, exit code 0\nstrict: stopped, exit code 1\nstrict: an unset variable is an error"
+ },
+ "b02": {
+  "sha": "71030cb4fe1378081cf4998dccfc408cd9083874cc49b91106178b76c4725e8e",
+  "engine": "every build",
+  "text": "report     2\nbilling    1\ngateway    1"
+ },
+ "b03": {
+  "sha": "b1fdf45a57b5a2673599020278229a575bae45dd5165f9a5e35757a01e019922",
+  "engine": "every build",
+  "text": "try 1 failed, waiting 1s\ntry 2 failed, waiting 2s\nworked on try 3"
+ },
+ "b04": {
+  "sha": "0d93c1157a241da0f667beef90f00b695f0dfe25c3161c04681ba99a6c8d5daf",
+  "engine": "every build",
+  "text": "deleting backups/claims-2026-12-15.sql\ndeleting backups/claims-2026-12-14.sql\nkept:\nclaims-2026-12-16.sql\nclaims-2026-12-17.sql\nclaims-2026-12-18.sql"
+ },
+ "b05": {
+  "sha": "cf4802be4d4658e6cc5fe60eae9a202d70b6ce0761ec194fb7206bceb09086ce",
+  "engine": "every build",
+  "text": "environment=test dry_run=yes\nenvironment=prod dry_run=no\nUsage: deploy.sh -e <test|prod> [-n]\nexit code 2"
+ },
+ "b06": {
+  "sha": "435c69a01f42523a55de77bee94b1d6649b2c4591b98551644450d469cfe8be4",
+  "engine": "every build",
+  "text": "env,servers,cpu,memory_gb\nprod,3,16,48\nshared,1,8,16\ntest,1,2,4\ntotal,5,26,68"
+ },
+ "b07": {
+  "sha": "dbbe1f8498e0531597aff2c92eccbf41d6cbaa62f9a244a8dc0a0210c012d170",
+  "engine": "every build",
+  "text": "step 1 ok\ncleaned up\njob failed with exit code 1\nfolder is gone"
+ },
+ "b08": {
+  "sha": "5a53fa98b8be53c960d8f2b0bf9e6f79e8e818cb9daf02cb8607a15f7d3fd621",
+  "engine": "every build",
+  "text": "2xx 7\n4xx 2\n5xx 3"
+ },
+ "b09": {
+  "sha": "4428ef4b910e776bdbe35a2f81f952fb11bff72dc5ca9204f0e133145b3ab72e",
+  "engine": "every build",
+  "text": "empty:   DB_PASSWORD\nmissing: API_URL\nproblems: 2\ndeploy stopped"
+ },
+ "b10": {
+  "sha": "d075ddd8f1c050105af0c869603b06834a1a1b96e209d3b8b24d952def913e6e",
+  "engine": "every build",
+  "text": "refused: ''\nexit code 2\nwould delete logs/debug.log\ndeleted logs/debug.log\naccess.log\napp.log"
+ },
+ "g01": {
+  "sha": "397bb05190e64dad9fc597ce68ff66d48cb5528758225b941e6a325cd8913e8b",
+  "engine": "every build",
+  "text": "*   merge login\n|\\\n| * add login page\n|/\n* fix typo\n* start"
+ },
+ "g02": {
+  "sha": "d9c7f1e29a5b19e7f954a226438cbb33118e711beee611691555cc83490cf943",
+  "engine": "every build",
+  "text": "* feature: part 2\n* feature: part 1\n* main: hotfix\n* start"
+ },
+ "g03": {
+  "sha": "8fe996373f1ed1e1ca91d936539b8c2835162614e27f4b226cd62ef9cfaf05eb",
+  "engine": "every build",
+  "text": "conflict in: app.yaml\n<<<<<<< HEAD\nreplicas: 3\n=======\nreplicas: 5\n>>>>>>> scale-up\n--- after:\nreplicas: 5\nmerge scale-up, keep 5"
+ },
+ "g04": {
+  "sha": "0c6f3198168bd2db3ce9c16b6c1bae83a1a8da7cf631fcbac1cee1de2c7343f5",
+  "engine": "every build",
+  "text": "Revert \"remove timeout\"\nremove timeout\nset timeout\ntimeout=30"
+ },
+ "g05": {
+  "sha": "2ceafb372250081996b1ddfdceb5531f68e2ae486c535dc322c933e7508e2d8b",
+  "engine": "every build",
+  "text": "soft: file has v2, status 'M  file.txt'\nmixed: file has v2, status ' M file.txt'\nhard: file has v1, status ''"
+ },
+ "g06": {
+  "sha": "dee0f429aca0e25eb74616a52732af2a839124a75131d724026419f49532b10c",
+  "engine": "every build",
+  "text": "v1.4.0          Release 1.4.0\nv1.4.0-2-g<commit id>"
+ },
+ "g07": {
+  "sha": "f714276059acca76f7b4e33e98863f342bed16d857483cbf4c98a46c69403ee5",
+  "engine": "every build",
+  "text": "fix login crash\nrelease 1.4\napp.txt\nfix.txt\n(cherry picked from commit <id>)"
+ },
+ "g08": {
+  "sha": "fb8a65e125a7a69e1c00755e634296688ca3c34d95464f0c7a27a10ae2634311",
+  "engine": "every build",
+  "text": "first bad commit: change 6"
+ },
+ "l01": {
+  "sha": "9c42b7f99ccc3d6375ea72de144f6dfd40f17e99e972e43928b86c8f220e11ee",
+  "engine": "every build",
+  "text": "20000 ./logs/debug.log\n973 ./logs/access.log\n517 ./logs/app.log"
+ },
+ "l02": {
+  "sha": "9520a8c7bc50cdd2db67df2b6d8cd83d62a1d63d7ff959c758600bcec4d6a0c5",
+  "engine": "every build",
+  "text": "3:2026-12-20T09:02:30 ERROR report   database connection timed out\n4:2026-12-20T09:02:41 ERROR report   database connection timed out\n5:2026-12-20T09:03:02 ERROR gateway  upstream report returned 502\n8:2026-12-20T09:05:20 ERROR billing  payment queue is full\nerrors: 4"
+ },
+ "l03": {
+  "sha": "cc2933487a8979d10c89caa1c5c33135074b00f1215c4e95d7d809f5d1906a86",
+  "engine": "every build",
+  "text": "5 192.0.2.10\n3 198.51.100.7\n2 192.0.2.25\n2 192.0.2.31"
+ },
+ "l04": {
+  "sha": "5061c4760935565987de7f2b4537da69f0ac2580c134a933719c77310e50825b",
+  "engine": "every build",
+  "text": "requests: 12\n5xx: 3 (25.0%)\nfailing path: /report x3"
+ },
+ "l05": {
+  "sha": "1a82601f087cb928ca24d03f08cf5365a3991ae28e49e5e4db0426d553163279",
+  "engine": "every build",
+  "text": "2c2\n<   listen 8080;\n---\n>   listen 9090;"
+ },
+ "l06": {
+  "sha": "e7150c43c46258309eec407851d92254fa32081f911d81b2a5e3f5310fd913d3",
+  "engine": "every build",
+  "text": "root 0 /bin/bash\nkiran 1001 /bin/bash\nasha 1002 /bin/zsh"
+ },
+ "l07": {
+  "sha": "8351eceb0806f56be17bb2b7ca86e61f370496fe45093e3503676baddd7788a4",
+  "engine": "every build",
+  "text": "backups/claims-2026-12-14.sql\nbackups/claims-2026-12-15.sql\nbackups/claims-2026-12-16.sql"
+ },
+ "l08": {
+  "sha": "efc3322b87d222cfac1e9564c8191e24d973b446edaca8e39a2900a95afdf763",
+  "engine": "every build",
+  "text": "ls failed (exit code is not 0)\nout.txt: 1 line, err.txt: 1 line\ninventory.csv"
+ },
+ "m05": {
+  "sha": "644a9d924b717d34c57edc81072ef49351712ed2ee979a21d08dbb8e7c6df347",
+  "engine": "every build",
+  "text": "99%    allows 432.0 minutes\n99.9%  allows 43.2 minutes\n99.95% allows 21.6 minutes\nused 18.0 of 43.2 minutes: 58% left"
+ },
+ "m06": {
+  "sha": "381ba0fc04d99d3b2a7197070c39368e146c27e6cc4b873636ea4f95d23ec94e",
+  "engine": "every build",
+  "text": "error%  burn   budget gone in   used in 1 hour\n0.1     1.0    30.0 days        0.14%\n0.6     6.0    5.0  days        0.83%\n1.44    14.4   2.1  days        2.00%"
+ }
+}
