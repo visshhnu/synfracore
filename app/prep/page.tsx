@@ -5,6 +5,7 @@ import { getPracticeSet } from "@/lib/data/practice";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
 import PrepHub, { type HubMeta } from "@/components/prep/PrepHub";
+import { PathStrip } from "@/components/paths/PathLinks";
 
 // Static, prerendered — /prep is in PUBLIC_STATIC_PREFIXES (proxy.ts) and
 // must never call auth()/headers()/cookies() (npm run check:static-no-auth).
@@ -36,6 +37,7 @@ export default function PrepIndexPage() {
       <p style={{ color: "var(--text-3)", fontSize: "15px", lineHeight: 1.7, marginBottom: "20px", maxWidth: "720px" }}>
         Focused workbooks for a job interview. Try each question first, then open the answer and tick what you can do. Free, no login needed.
       </p>
+      <PathStrip marginBottom="22px" />
       <PrepHub
         meta={meta}
         domainOptions={[...PREP_DOMAINS]}

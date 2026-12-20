@@ -889,6 +889,21 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     the generated practice-set / interview-role map
     (`lib/data/titles.generated.ts`, `npm run generate:dashboard-titles`;
     this test fails if it is stale); the acronym map is the fallback only.
+    Learning paths (Phase 8): the "path" rule comes after the mock rules
+    and before the prep-section rule, and only once a learner has started
+    a path's lessons AND another kind of step.
+54. **`check:paths`** (Learning paths Phase 8, 2026-12-20) — every
+    learning path (`lib/data/paths/index.ts`) points at content that
+    exists: lesson sections in the content registry, prep workbook
+    `printParts`, Practice EMR case ids, `/practice` mock sets, a real
+    roadmap (used by one path only, and linking back via
+    `pathForRoadmap`), and a certificate only where the career track has
+    a mock exam. Steps must run lessons → prep → emr → mock with no unit
+    repeated. `--self-test` plants each violation in memory and confirms
+    it is caught. The progress maths (`lib/paths/progress.ts`) and this
+    browser's done-checks (`components/paths/pathLocal.ts`, the
+    `synfra_practice_best_<set>` key PracticeRunner writes) are tested
+    in `test:progress`.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -1036,6 +1051,27 @@ covered by the architecture overview above.
     stored output (CI re-runs the SQLite versions with `node:sqlite`; no
     sql.js, no MariaDB job, no Python job); mock tests + downloads carry the
     label "Premium · Free during launch" (label only, no gating).
+
+- **Learning paths** (`/paths`, Phase 8 2026-12-20) — one page per job role
+  (`/paths/mis-executive`, `/paths/home-health-coder`) that orders content
+  that already exists: academy lessons → prep workbook parts → Practice
+  EMR cases → mock tests (→ a career-track certificate, only where one
+  exists; none yet). Data: `lib/data/paths/index.ts`; resolved at build
+  time by `lib/paths/resolve.ts` into compact steps; progress maths in
+  `lib/paths/progress.ts` (every step weighs the same; Resume = the first
+  unfinished unit of the first unfinished step).
+  - Static pages (`/paths` is in `PUBLIC_STATIC_PREFIXES`). Progress comes
+    from this browser only (`components/paths/pathLocal.ts`): lesson and
+    prep ticks (G0 keys; ProgressSync writes a signed-in learner's account
+    ticks back into them), Practice EMR case state (attempts > 0) and
+    `synfra_practice_best_<set>`, which PracticeRunner now writes when a
+    whole set is finished (outside the sync prefix: never uploaded). A
+    mock finished signed-in on another device does not show on the path
+    page (needs a sync change; deferred).
+  - Links: `/prep` and `/interview` (a "Learning paths by job role"
+    strip), and the matching roadmap (`pathForRoadmap`). Dashboard: the
+    next-best-step "path" rule, from the existing `lesson_progress` and
+    `practice_results` reads (no new query). Guard: `check:paths` (54).
 
 - **Cybersecurity & Ethical Hacking track** (SEC1 Stage 2, 2026-12-13) —
   a career track, not a topic list, at `/roadmaps/cybersecurity-ethical-hacking`

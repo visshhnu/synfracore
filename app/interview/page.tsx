@@ -7,6 +7,7 @@ import type { InterviewRoleCategory } from "@/lib/data/interview-bank";
 import { featuredPrepCards } from "@/lib/data/prep/entryPoints";
 import { prepWorkbooks } from "@/lib/data/prep";
 import { PrepWorkbookCard } from "@/components/prep/PrepCallout";
+import { PathStrip } from "@/components/paths/PathLinks";
 
 // Order is deliberate (tech first, since it's the largest and most-linked
 // group), not alphabetical. A heading only renders once at least one role
@@ -105,6 +106,8 @@ export default function InterviewPage() {
           {/* Phase 7: a short strip, most relevant first; the full list with filters is /prep. */}
           {featuredPrepCards(3).map((card) => <PrepWorkbookCard key={card.slug} card={card} label="Workbook" />)}
         </div>
+        {/* Phase 8: the learning paths (lessons → workbooks → mock tests, by job role). */}
+        <div style={{ marginTop: "14px" }}><PathStrip marginBottom="0" /></div>
       </section>
 
       {/* JD Match banner */}

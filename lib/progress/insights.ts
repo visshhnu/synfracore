@@ -6,6 +6,9 @@ import { activityTarget, resultHref, resultTitle, type ActivityLike, type Result
 import { getTrackByMockSet, getTrack } from "@/lib/data/tracks/cybersecurity";
 import { getWorkbook } from "@/lib/data/prep";
 import { PREP_ACADEMY } from "./prepAcademy";
+import { learningPaths } from "@/lib/data/paths";
+import { resolvePath } from "@/lib/paths/resolve";
+import { kindsStarted, pathProgress, serverIsDone } from "@/lib/paths/progress";
 
 export type ActivityLogRow = { created_at: string; activity_type: string; academy_slug: string | null };
 export type TimedResult = ResultLike & { created_at: string };
@@ -154,7 +157,7 @@ export function scoreSeries(results: TimedResult[], max = 20): ScorePoint[] {
 
 // ── "Your next best step" (rule-based, no AI) ───────────────────────────
 
-export type NextStep = { rule: "resume" | "weakest" | "mock" | "prep" | "start"; title: string; href: string; reason: string };
+export type NextStep = { rule: "resume" | "weakest" | "mock" | "path" | "prep" | "start"; title: string; href: string; reason: string };
 
 export type NextStepInput = {
   /** "Continue" targets, newest first (continueItems), with their row. */
@@ -177,8 +180,11 @@ export type NextStepInput = {
  * 2. the weakest practice area (lowest average, at least 5 answers);
  * 3. a mock test not yet taken in a track or prep workbook the learner has
  *    started;
- * 4. the prep workbook section with the fewest ticks (in a started workbook);
- * 5. otherwise: a first step.
+ * 4. the next step of a learning path the learner is following (its lessons
+ *    AND another kind of step started, e.g. a workbook — Phase 8; a
+ *    workbook-and-mock learner keeps rules 3 and 5);
+ * 5. the prep workbook section with the fewest ticks (in a started workbook);
+ * 6. otherwise: a first step.
  */
 export function nextBestStep(input: NextStepInput): NextStep {
   for (const r of input.recent) {
@@ -205,6 +211,15 @@ export function nextBestStep(input: NextStepInput): NextStep {
     if (mock && !taken.has(mock.setSlug)) {
       return { rule: "mock", title: `Take the mock test: ${getWorkbook(w.slug)!.title}`, href: `/practice/${mock.setSlug}`, reason: `You've ticked ${w.done} items in this workbook but haven't taken its mock test.` };
     }
+  }
+  const isDone = serverIsDone(input.completedKeys, input.results);
+  for (const path of learningPaths) {
+    const steps = resolvePath(path);
+    const p = pathProgress(steps, isDone);
+    const kinds = kindsStarted(steps, p);
+    if (p.current === null || !p.resumeHref || !kinds.has("lessons") || kinds.size < 2) continue;
+    const cap = input.resultsCap ? ` Mock tests are checked in your last ${input.resultsCap} results.` : "";
+    return { rule: "path", title: `Next on your ${path.role} path: ${steps[p.current].title}`, href: p.resumeHref, reason: `You are ${p.pct}% through the ${path.role} learning path (${p.stepsDone} of ${steps.length} steps done).${cap}` };
   }
   let best: { wb: string; s: NextStepInput["prep"][number]["sections"][number] } | null = null;
   for (const w of started) for (const s of w.sections) {

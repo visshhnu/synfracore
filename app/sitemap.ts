@@ -12,6 +12,7 @@ import { prepWorkbooks } from "@/lib/data/prep";
 import { educationBoards } from "@/lib/data/education";
 import { hindiPilotPages } from "@/lib/data/hindiPilot";
 import { tracks } from "@/lib/data/tracks/cybersecurity";
+import { learningPaths } from "@/lib/data/paths";
 
 const BASE = "https://synfracore.com";
 
@@ -173,6 +174,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     w.sections.forEach((s) => {
       entries.push({ url: `${BASE}/prep/${w.slug}/${s.slug}`, lastModified: src(`lib/data/prep/${w.slug}/${s.slug}.ts`), changeFrequency: "monthly", priority: 0.6 });
     });
+  });
+
+  // 9d. Learning paths (Phase 8, 2026-12-20): the index and each path.
+  entries.push({ url: `${BASE}/paths`, lastModified: src("app/paths/page.tsx", "lib/data/paths/index.ts"), changeFrequency: "monthly", priority: 0.7 });
+  learningPaths.forEach((p) => {
+    entries.push({ url: `${BASE}/paths/${p.slug}`, lastModified: src("lib/data/paths/index.ts"), changeFrequency: "monthly", priority: 0.7 });
   });
 
   // 10. /learn (lib/data/education.ts) — a board page, every subject page,

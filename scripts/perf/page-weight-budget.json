@@ -228,5 +228,20 @@
     "html": 152851,
     "inlineRsc": 78556,
     "rsc": 67833
+  },
+  "/paths": {
+    "html": 80308,
+    "inlineRsc": 32467,
+    "rsc": 28906
+  },
+  "/paths/mis-executive": {
+    "html": 90077,
+    "inlineRsc": 38028,
+    "rsc": 33465
+  },
+  "/paths/home-health-coder": {
+    "html": 87483,
+    "inlineRsc": 36474,
+    "rsc": 32278
   }
 }

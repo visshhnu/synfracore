@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/data/practice/types";
 import { useSaveProgress } from "@/lib/progress/useSaveProgress";
+import { writePracticeBest } from "@/lib/progress/practiceLocal";
 
 type Props = {
   questions: PracticeQuestion[];
@@ -17,8 +18,10 @@ type Props = {
 // Phase-B2 Part 1.3: the ONLY client-side piece of /practice/[slug] — no
 // login, no network call, no Supabase. Score and per-question "checked"
 // state live in memory only (component state), reset on page reload by
-// design; this is a free practice tool, not a tracked assessment (that's
-// what the Supabase-backed /question-bank is for, untouched by this task).
+// design (Phase 8: only the best score of a finished set is kept in this
+// browser, lib/progress/practiceLocal.ts); this is a free practice tool,
+// not a tracked assessment (that's what the Supabase-backed /question-bank
+// is for, untouched by this task).
 //
 // The question/option TEXT itself is passed in as a prop already known at
 // build time (from the static PracticeSet data) and rendered directly by
@@ -44,6 +47,9 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
   useEffect(() => {
     if (!finished || savedRef.current || !setSlug) return;
     savedRef.current = true;
+    // Phase 8: this browser's best, for the learning paths. Whole sets only
+    // (a track module page shows part of a set and passes `detail`).
+    if (!detail) writePracticeBest(setSlug, score, questions.length);
     saveProgress({ type: "result", kind: "practice-set", itemId: setSlug, score, total: questions.length, ...(detail ? { detail } : {}) });
   }, [finished, setSlug, score, questions.length, saveProgress, detail]);
 

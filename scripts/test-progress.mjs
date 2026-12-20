@@ -334,6 +334,62 @@ console.log("\n== /prep hub");
   delete globalThis.window;
 }
 
+// ---- Phase 8: learning paths (progress math, this browser's done-checks)
+console.log("\n== learning paths");
+{
+  const P = loadModule(join(ROOT, "lib/paths/progress.ts"));
+  const { resolvePath } = loadModule(join(ROOT, "lib/paths/resolve.ts"));
+  const { learningPaths } = loadModule(join(ROOT, "lib/data/paths/index.ts"));
+  const PL = loadModule(join(ROOT, "lib/progress/practiceLocal.ts"));
+  const L = loadModule(join(ROOT, "components/paths/pathLocal.ts"));
+
+  // A small fixture path: 2 lessons, 3 prep items over 2 pages, 1 case, 1 mock.
+  const steps = [
+    { title: "Lessons", kind: "lessons", base: "data|excel|", groups: [{ h: "/academies/data/excel/fundamentals", ids: ["fundamentals"] }, { h: "/academies/data/excel/intermediate", ids: ["intermediate"] }] },
+    { title: "Workbook", kind: "prep", base: "prep|mis|", anchor: true, groups: [{ h: "/prep/mis/a", ids: ["a1", "a2"] }, { h: "/prep/mis/b", ids: ["b1"] }] },
+    { title: "Case", kind: "emr", base: "emr:", groups: [{ h: "/emr-practice/case-01", ids: ["case-01"] }] },
+    { title: "Mock", kind: "mock", base: "set:", groups: [{ h: "/practice/prep-mis-mock", ids: ["prep-mis-mock"] }] },
+  ];
+  const none = P.pathProgress(steps, () => false);
+  check("paths: nothing done → 0%, not started, resume = the first unit", none.pct === 0 && !none.started && none.current === 0 && none.resumeHref === "/academies/data/excel/fundamentals", JSON.stringify(none));
+  const done1 = new Set(["data|excel|fundamentals", "data|excel|intermediate", "prep|mis|a1"]);
+  const p1 = P.pathProgress(steps, (k) => done1.has(k));
+  // step fractions 1, 1/3, 0, 0 → 1.333/4 = 33%
+  check("paths: % = mean of step fractions (every step weighs the same)", p1.pct === 33 && p1.stepsDone === 1, JSON.stringify(p1));
+  check("paths: resume = first unfinished unit of the first unfinished step, with its #item", p1.current === 1 && p1.resumeHref === "/prep/mis/a#a2", JSON.stringify(p1));
+  check("paths: kinds started", [...P.kindsStarted(steps, p1)].sort().join() === "lessons,prep");
+  const all = P.pathProgress(steps, () => true);
+  check("paths: everything done → 100%, no resume", all.pct === 100 && all.current === null && all.resumeHref === null && all.stepsDone === 4);
+  const isDone = P.serverIsDone(new Set(["data|excel|fundamentals", "prep|mis|b1"]), [{ kind: "emr", item_id: "case-01" }, { kind: "practice-set", item_id: "prep-mis-mock" }, { kind: "daily", item_id: "prep-mis-mock" }]);
+  check("paths: server done-check reads lesson keys, EMR and practice-set results only", isDone("data|excel|fundamentals") && isDone("prep|mis|b1") && isDone("emr:case-01") && isDone("set:prep-mis-mock") && !isDone("emr:case-02") && !isDone("data|excel|intermediate"));
+  const real = learningPaths.map((p) => resolvePath(p));
+  check("paths: real paths resolve, every step has units", real.every((ss) => ss.length > 0 && ss.every((s) => P.unitKeys(s).length > 0)));
+  check("paths: prep units are real item keys (prep|<wb>|<item>)", real[0].filter((s) => s.kind === "prep").every((s) => P.unitKeys(s).every((k) => /^prep\|(mis|excel-vba)\|[a-z0-9-]+$/.test(k))));
+
+  const store = new Map();
+  const ls = { get length() { return store.size; }, key: (i) => [...store.keys()][i] ?? null, getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  globalThis.window = { localStorage: ls };
+  check("paths: practice best key is outside the sync prefix (never uploaded)", !PL.PRACTICE_BEST_PREFIX.startsWith("synfra_progress_"));
+  PL.writePracticeBest("prep-mis-mock", 20, 40);
+  PL.writePracticeBest("prep-mis-mock", 12, 40); // lower: kept 20
+  check("paths: practice best keeps the higher score", eq(PL.readPracticeBest("prep-mis-mock"), { score: 20, total: 40 }));
+  PL.writePracticeBest("../evil", 1, 2);
+  PL.writePracticeBest("prep-mis-mock", 41, 40);
+  check("paths: bad slug or score > total is not written", store.size === 1 && PL.readPracticeBest("prep-mis-mock").score === 20);
+  ls.setItem("synfra_practice_best_x", "{bad");
+  check("paths: a corrupt best is ignored", PL.readPracticeBest("x") === null);
+  ls.setItem("synfra_progress_data_excel_fundamentals", "1");
+  ls.setItem("synfra_progress_prep_mis_a1", "0");
+  ls.setItem("synfracore-emr-practice:case-01", JSON.stringify({ status: "submitted", bestScore: 70, attempts: 1 }));
+  ls.setItem("synfracore-emr-practice:case-02", JSON.stringify({ status: "in-progress", bestScore: 0, attempts: 0 }));
+  check("paths: local done-check — lesson tick, '0' is not done, EMR needs an attempt, mock needs a finish",
+    L.localIsDone("data|excel|fundamentals") && !L.localIsDone("prep|mis|a1") && L.localIsDone("emr:case-01") && !L.localIsDone("emr:case-02") && L.localIsDone("set:prep-mis-mock") && !L.localIsDone("set:prep-excel-vba-mock") && !L.localIsDone("bad-key"));
+  globalThis.window = { get localStorage() { throw new Error("blocked"); } };
+  check("paths: blocked storage → nothing done, no throw", !L.localIsDone("data|excel|fundamentals") && !L.localIsDone("set:prep-mis-mock"));
+  PL.writePracticeBest("prep-mis-mock", 1, 2); // must not throw
+  delete globalThis.window;
+}
+
 if (failures > 0) {
   console.error(`\ntest:progress — ${failures} check(s) failed.`);
   process.exit(1);

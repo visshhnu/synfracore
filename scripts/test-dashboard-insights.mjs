@@ -91,6 +91,20 @@ console.log("\n== next best step (rule order)");
   check("4. mock taken → the section with the fewest ticks (by share, unfinished only)", r4.rule === "prep" && r4.href === "/prep/mis/power-query" && r4.reason.includes("0 of 5"), JSON.stringify(r4));
   const r5 = I.nextBestStep({ ...base, prep: [{ slug: "mis", done: 0, sections: prep[0].sections.map((s) => ({ ...s, done: 0 })) }] });
   check("5. nothing started → a first step, not a prep section", r5.rule === "start" && r5.href === "/academies", JSON.stringify(r5));
+
+  // Phase 8: a learning path the learner follows across two kinds of step.
+  const onPath = new Set(["data|mis-overview|overview", "data|excel|fundamentals", "prep|mis|s01"]);
+  const misMock = [{ kind: "practice-set", item_id: "prep-mis-mock", score: 3, total: 4 }];
+  const rp = I.nextBestStep({ ...base, completedKeys: onPath, prep, results: misMock });
+  check("4. path: lessons + workbook started → next unfinished path step, before the prep section", rp.rule === "path" && rp.href === "/academies/data/excel/intermediate" && rp.title === "Next on your MIS Executive path: Excel for MIS" && /^You are \d+% through the MIS Executive learning path \(2 of 14 steps done\)\.$/.test(rp.reason), JSON.stringify(rp));
+  const rpOne = I.nextBestStep({ ...base, completedKeys: new Set(["prep|mis|s01"]), prep, results: misMock });
+  check("4. path: workbook ticks + its mock (no lessons) are not 'following the path' → prep rule as before", rpOne.rule === "prep", JSON.stringify(rpOne));
+  const rpLess = I.nextBestStep({ ...base, completedKeys: new Set(["data|excel|fundamentals", "data|sql|fundamentals"]) });
+  check("4. path: lessons alone are not 'following the path' either → start", rpLess.rule === "start", JSON.stringify(rpLess));
+  const rpCap = I.nextBestStep({ ...base, completedKeys: onPath, prep, results: misMock, resultsCap: 100 });
+  check("4. path: capped results read is said in the reason", rpCap.rule === "path" && rpCap.reason.endsWith("Mock tests are checked in your last 100 results."), JSON.stringify(rpCap));
+  const rpMock = I.nextBestStep({ ...base, completedKeys: onPath, prep });
+  check("4. path: the started workbook's untaken mock (rule 3) still comes first", rpMock.rule === "mock" && rpMock.href === "/practice/prep-mis-mock", JSON.stringify(rpMock));
 }
 
 console.log("\n== Ask AI prompt is privacy-safe");

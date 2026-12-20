@@ -84,6 +84,10 @@ export const PAGES = {
   // from the fixture render of the same component (DashboardScreen) with
   // fictional data — present only after `npm run build:dashboard-fixture`.
   "/dashboard": "fixture/dashboard",
+  // Learning paths (Phase 8, 2026-12-20): the index and both paths.
+  "/paths": "paths",
+  "/paths/mis-executive": "paths/mis-executive",
+  "/paths/home-health-coder": "paths/home-health-coder",
 };
 
 /** Pages measured only from a fixture build; skipped (not failed) when the
