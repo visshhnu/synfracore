@@ -122,18 +122,19 @@ http {
 
 **Q: Nginx as ingress controller in Kubernetes.**
 
-```yaml
-# Install nginx ingress controller
-helm upgrade --install nginx-ingress ingress-nginx/ingress-nginx   --set controller.replicaCount=2   --set controller.service.type=LoadBalancer
+> **Ingress NGINX retired (March 2026).** The Kubernetes project's community controller, `ingress-nginx` ([kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx), now archived), gets no more releases, bug fixes or security fixes. Existing installs keep running but stay exposed to any new vulnerability. For new work, use [Gateway API](https://gateway-api.sigs.k8s.io/), the modern replacement for Ingress, or a maintained Ingress controller from the [Kubernetes list](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/). F5's NGINX Ingress Controller (`nginx/kubernetes-ingress`) is a separate product and is still maintained. Sources: [Kubernetes blog, 11 Nov 2025](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/); [Kubernetes Steering and Security Response Committees, 29 Jan 2026](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/) (checked 2026-12-22).
 
-# Ingress resource
+A good answer today: the community ingress-nginx controller is retired, so new clusters use Gateway API (a Gateway plus HTTPRoutes, run by an implementation such as Envoy Gateway or NGINX Gateway Fabric) or a maintained Ingress controller. Existing ingress-nginx setups look like this:
+
+```yaml
+# Legacy Ingress resource for the retired ingress-nginx controller
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: my-ingress
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
-    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/limit-rps: "100"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
@@ -209,8 +210,8 @@ RATE LIMITING: limit_req_zone + limit_req (per IP, burst allowed)
 PROXY HEADERS: X-Real-IP, X-Forwarded-For, X-Forwarded-Proto (backend sees real IP)
 CACHING: proxy_cache for backend | expires + Cache-Control for static
 
-K8S INGRESS: nginx-ingress controller + Ingress resource
-Annotations: rate-limit, ssl-redirect, rewrite-target, timeouts
+K8S INGRESS: community ingress-nginx retired Mar 2026 → Gateway API (Gateway + HTTPRoute)
+Legacy ingress-nginx annotations: limit-rps, ssl-redirect, rewrite-target, timeouts
 cert-manager auto-provisions TLS certificates
 
 DEBUG:

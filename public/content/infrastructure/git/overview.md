@@ -143,7 +143,7 @@ jobs:
           --create-namespace \
           --set image.tag=${{ github.sha }} \
           --values helm/values-staging.yaml \
-          --wait --timeout 5m --atomic
+          --wait --timeout 5m --rollback-on-failure
 
     - name: Smoke test
       run: |
@@ -175,7 +175,7 @@ jobs:
           --create-namespace \
           --set image.tag=${{ github.sha }} \
           --values helm/values-prod.yaml \
-          --wait --timeout 10m --atomic
+          --wait --timeout 10m --rollback-on-failure
 
     - name: Notify Slack
       if: always()

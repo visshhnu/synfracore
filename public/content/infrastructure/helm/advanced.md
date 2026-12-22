@@ -61,15 +61,15 @@ helm template my-app ./chart \
 # Helmfile — manage multiple Helm releases declaratively
 # helmfile.yaml
 repositories:
-  - name: ingress-nginx
-    url: https://kubernetes.github.io/ingress-nginx
+  - name: traefik
+    url: https://traefik.github.io/charts
 
 releases:
-  - name: ingress
-    namespace: ingress-nginx
-    chart: ingress-nginx/ingress-nginx
-    version: "4.8.3"
-    values: [infra/ingress-values.yaml]
+  - name: traefik              # serves Ingress and Gateway API
+    namespace: traefik
+    chart: traefik/traefik
+    version: "43.3.1"
+    values: [infra/traefik-values.yaml]
 
   - name: cert-manager
     namespace: cert-manager

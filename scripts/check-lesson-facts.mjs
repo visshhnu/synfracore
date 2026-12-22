@@ -2,12 +2,21 @@
 // check:lesson-facts (LESSON1, 2026-12-22). LAB1 corrected outdated facts in
 // the DevOps labs (lib/data/labs/devops.ts, guarded by test:labs). LESSON1
 // made the same corrections in the lesson pages for Docker, Jenkins, Helm,
-// Terraform and the ELK Stack. This guard keeps them from coming back.
+// Terraform and the ELK Stack; LESSON2 (2026-12-22) widened it to every
+// DevOps technology. This guard keeps them from coming back.
 //
-// Scope: every .md file under public/content/{devops,infrastructure}/
-// {docker,jenkins,helm,terraform,elk-stack}/, both the files the content
-// registry serves today and the shadowed copies it could serve after a
-// registry change. Each rule is checked line by line; `code: true` rules
+// Scope: every .md file under public/content/{devops,infrastructure}/<tech>/
+// for every technology folder there, both the files the content registry
+// serves today and the shadowed copies it could serve after a registry
+// change.
+//
+// Ingress NGINX (LESSON2): the community ingress-nginx controller was
+// retired in March 2026. Any lesson (all of public/content), lab
+// (lib/data/labs) or workbook (lib/data/prep) that names it, or uses its
+// annotations or "ingressClassName: nginx", must carry the retirement note
+// (it starts with INGRESS_NOTE). Lines about F5's separate NGINX Ingress
+// Controller or NGINX Gateway Fabric don't count, nor does a line that
+// itself says the controller was retired in March 2026. Each rule is checked line by line; `code: true` rules
 // apply only inside ``` fences (prose may name an old flag to explain it).
 // A rule's `unless` lets a line that explains the old form pass.
 //
@@ -17,8 +26,20 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
-const TECHS = ["docker", "jenkins", "helm", "terraform", "elk-stack"];
-const DIRS = ["devops", "infrastructure"].flatMap((r) => TECHS.map((t) => join(ROOT, "public/content", r, t)));
+const ROOTS = ["devops", "infrastructure"].map((r) => join(ROOT, "public/content", r));
+const TECHS = [...new Set(ROOTS.flatMap((r) => existsSync(r) ? readdirSync(r, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []))].sort();
+const DIRS = ROOTS.flatMap((r) => TECHS.map((t) => join(r, t)));
+
+const INGRESS_NOTE = "**Ingress NGINX retired (March 2026).**";
+const INGRESS_RE = /ingress[ _-]?nginx|nginx[ -]ingress|nginx\.ingress\.kubernetes\.io|ingressClassName:\s*["']?nginx\b|kubernetes\.io\/ingress\.class["']?:\s*["']?nginx\b|addons enable ingress\b/i;
+const INGRESS_UNLESS = /\bF5\b|Gateway Fabric|kubernetes-ingress\b|retired (in )?March 2026/;
+/** Lines naming ingress-nginx in a text that lacks the retirement note. */
+function ingressScan(text) {
+  if (text.includes(INGRESS_NOTE)) return [];
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { if (INGRESS_RE.test(l) && !INGRESS_UNLESS.test(l)) out.push({ line: i + 1, why: "ingress-nginx (retired March 2026) without the retirement note" }); });
+  return out;
+}
 
 const RULES = [
   { re: /^\s*version:\s*['"]?[23](\.\d+)?['"]?\s*$/, why: "Compose `version:` line is obsolete (Compose spec)" },
@@ -31,7 +52,7 @@ const RULES = [
   { re: /^\s*-\s*type:\s*log\s*$/, why: "Filebeat log input was removed in 9.0 (use filestream with an id)" },
   { re: /api\/index_patterns|\bindex patterns?\b/i, unless: /formerly/i, why: "Kibana index patterns are now data views" },
   { re: /npm (ci|install) [^`\n]*--(only=)?production\b/, why: "npm --production is deprecated (use --omit=dev)" },
-  { re: /docker\.sock:\//, why: "mounting the host Docker socket gives the container control of the host" },
+  { re: /docker\.sock:\/[^\s:]*(?!:ro)(\s|$|['"\\])/, why: "a read-write host Docker socket mount gives the container control of the host (monitoring agents mount it :ro, as their docs do)" },
   { re: /lts-jdk(8|11|17)\b|openjdk-(8|11|17)-jre|\bopenjdk:\d/, why: "Jenkins no longer supports Java 17 (use 21 or 25); openjdk images are deprecated" },
   { re: /get-helm-3|helm-v3\.\d/, why: "Helm 3 installer; current is Helm 4" },
   { re: /\bdocker:(1\d|2[0-8])(-dind)?\b/, why: "old Docker image (current Engine is 29.x)" },
@@ -67,6 +88,7 @@ function selfTest() {
     "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash", "image: docker:24-dind",
     "docker --version   # Docker version 25.x.x", fence("helm upgrade x ./c --atomic"),
     fence("helm install x ./c --dry-run --debug"), "the default is maxUnavailable=1, maxSurge=1",
+    "  -v /var/run/docker.sock:/var/run/docker.sock \\", "      - /var/run/docker.sock:/var/run/docker.sock",
   ];
   const good = [
     "services:", "compose.yaml — (older name: docker-compose.yml)", "FROM node:24-alpine", "FROM node:24.24-alpine3.25",
@@ -76,11 +98,16 @@ function selfTest() {
     "image: docker:29-dind", "Helm 3 called this flag `--atomic`", fence("helm x --rollback-on-failure  # (Helm 3: --atomic)"),
     fence("helm install x ./c --dry-run=client --debug"), "## Is `helm install --dry-run` sufficient?",
     "      maxSurge: 1", "kubectl apply --dry-run=server -f -", "version: 2.1.0  # chart version",
+    "  -v /var/run/docker.sock:/var/run/docker.sock:ro \\", "      - /var/run/docker.sock:/var/run/docker.sock:ro",
   ];
   const fails = [];
   for (const s of bad) if (scan(s).length === 0) fails.push(`self-test: not caught: ${s}`);
   for (const s of good) if (scan(s).length) fails.push(`self-test: false alarm (${scan(s)[0].why}): ${s}`);
-  return { fails, n: bad.length + good.length };
+  const ingBad = ["helm install x ingress-nginx/ingress-nginx", "    nginx.ingress.kubernetes.io/limit-rps: \"10\"", "  ingressClassName: nginx", "NGINX Ingress  — canary annotations", "minikube addons enable ingress"];
+  const ingGood = ["F5's NGINX Ingress Controller is maintained", "NGINX Gateway Fabric (Gateway API)", "the ingress-nginx controller was retired in March 2026", "  ingressClassName: traefik", `> ${INGRESS_NOTE} …\nhelm install x ingress-nginx/ingress-nginx`];
+  for (const s of ingBad) if (ingressScan(s).length === 0) fails.push(`self-test: ingress not caught: ${s}`);
+  for (const s of ingGood) if (ingressScan(s).length) fails.push(`self-test: ingress false alarm: ${s}`);
+  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length };
 }
 
 function walk(dir) {
@@ -92,11 +119,15 @@ function walk(dir) {
   const { fails, n } = selfTest();
   const files = DIRS.flatMap(walk);
   const problems = [...fails];
-  for (const f of files) for (const p of scan(readFileSync(f, "utf8"))) problems.push(`${relative(ROOT, f).replace(/\\/g, "/")}:${p.line}: ${p.why}`);
+  const rel = (f) => relative(ROOT, f).replace(/\\/g, "/");
+  for (const f of files) for (const p of scan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  const walkAll = (dir, ext) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walkAll(join(dir, d.name), ext) : ext.test(d.name) ? [join(dir, d.name)] : []);
+  const ingressFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...walkAll(join(ROOT, "lib/data/labs"), /\.ts$/), ...walkAll(join(ROOT, "lib/data/prep"), /\.ts$/)];
+  for (const f of ingressFiles) for (const p of ingressScan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} lesson files, ${RULES.length} rules, ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx note check on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
 }

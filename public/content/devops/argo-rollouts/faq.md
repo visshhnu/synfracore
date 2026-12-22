@@ -10,7 +10,7 @@ No — they're separate, independently useful tools. Argo Rollouts works on its 
 
 ## Does Argo Rollouts require a service mesh like Istio?
 
-No. Nginx Ingress, AWS ALB, Traefik, and other ingress controllers support weighted traffic splitting without a full service mesh. A service mesh (Istio, or an SMI-compliant mesh) provides more granular control — header-based routing, fault injection — but isn't a hard requirement for basic canary traffic shifting to work.
+No. Ingress controllers such as AWS ALB and Traefik, and Gateway API implementations (through the Argo Rollouts Gateway API plugin), support weighted traffic splitting without a full service mesh. The community ingress-nginx controller also works with Argo Rollouts but was retired in March 2026 and gets no security fixes ([Kubernetes blog](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)). A service mesh (Istio, or an SMI-compliant mesh) provides more granular control — header-based routing, fault injection — but isn't a hard requirement for basic canary traffic shifting to work.
 
 ## What happens to in-flight requests when an automatic rollback triggers?
 

@@ -2,7 +2,7 @@
 
 **Before you start:** basic Linux/CLI comfort and a rough idea of what HTTP/HTTPS and DNS do are assumed. No prior web-server administration experience is needed.
 
-Nginx (pronounced "engine-x") is the most widely deployed web server in the world. It powers over 34% of all websites and is the default reverse proxy in Kubernetes ingress, Docker environments, and cloud architectures.
+Nginx (pronounced "engine-x") is the most widely deployed web server in the world. It powers over 34% of all websites and is widely used as a reverse proxy in Kubernetes, Docker environments, and cloud architectures.
 
 **Analogy** — Think of Nginx like a hotel front desk, not a hotel room. Guests never walk directly to a specific room on their own — they go to the front desk, which checks them in, decides which room they actually get, and can even say "that room's full, here's another one nearby" (load balancing across backends). The front desk also handles things no individual room should have to (checking ID at check-in, holding packages, security) — that's SSL termination and rate limiting, handled once at the front door instead of by every backend server individually.
 
@@ -232,13 +232,14 @@ http {
 }
 ```
 
-## Nginx as Kubernetes Ingress
+## Nginx and Kubernetes: Ingress and Gateway API
+
+> **Ingress NGINX retired (March 2026).** The Kubernetes project's community controller, `ingress-nginx` ([kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx), now archived), gets no more releases, bug fixes or security fixes. Existing installs keep running but stay exposed to any new vulnerability. For new work, use [Gateway API](https://gateway-api.sigs.k8s.io/), the modern replacement for Ingress, or a maintained Ingress controller from the [Kubernetes list](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/). F5's NGINX Ingress Controller (`nginx/kubernetes-ingress`) is a separate product and is still maintained. Sources: [Kubernetes blog, 11 Nov 2025](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/); [Kubernetes Steering and Security Response Committees, 29 Jan 2026](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/) (checked 2026-12-22).
+
+NGINX-based options that are maintained today: F5's NGINX Ingress Controller (Ingress API) and NGINX Gateway Fabric (Gateway API). The example below is the old ingress-nginx way, kept because many existing clusters still run it; the `nginx.ingress.kubernetes.io/*` annotations work only with that controller.
 
 ```yaml
-# ingress-nginx controller handles all K8s Ingress resources
-# Install via Helm:
-# helm install ingress-nginx ingress-nginx/ingress-nginx
-
+# Legacy: an Ingress for the retired ingress-nginx controller
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -281,6 +282,70 @@ spec:
             port:
               number: 80
 ```
+
+The same routing with Gateway API: a Gateway holds the listeners and TLS, and HTTPRoutes hold the rules. The redirect and the timeout are standard fields; rate limiting, CORS and basic auth are not in the core API, so each implementation adds them as its own policy resources.
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: myapp-gateway
+spec:
+  gatewayClassName: example       # set by the implementation you install
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+    hostname: api.myapp.com
+  - name: https
+    protocol: HTTPS
+    port: 443
+    hostname: api.myapp.com
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - name: myapp-tls           # same TLS Secret as before
+---
+# Redirect HTTP to HTTPS (was the ssl-redirect annotation)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: redirect-to-https
+spec:
+  parentRefs:
+  - name: myapp-gateway
+    sectionName: http
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        statusCode: 301
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: myapp
+spec:
+  parentRefs:
+  - name: myapp-gateway
+    sectionName: https
+  rules:
+  - matches:
+    - path: { type: PathPrefix, value: /v1/ }
+    timeouts:
+      request: 60s                # was the proxy-read-timeout annotation
+    backendRefs:
+    - name: api-service
+      port: 80
+  - matches:
+    - path: { type: PathPrefix, value: /auth/ }
+    backendRefs:
+    - name: auth-service
+      port: 80
+```
+
+Checked with `kubectl apply --dry-run=server` against Kubernetes v1.37.4 with the Gateway API v1.7.1 CRDs (2026-12-22). `gatewayClassName: example` is a placeholder for your implementation's class.
 
 ## Performance Tuning
 

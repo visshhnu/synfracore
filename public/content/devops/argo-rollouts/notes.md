@@ -54,8 +54,11 @@ BACKGROUND analysis → runs continuously in parallel from a `startingStep`,
 ## Traffic Providers (need one for precise weight enforcement)
 
 ```
-Istio, AWS ALB, NGINX Ingress, SMI (Linkerd + others), Ambassador, Traefik
+Istio, AWS ALB, Gateway API (plugin), Traefik, Ambassador,
+NGINX Ingress (ingress-nginx, retired Mar 2026), SMI (archived 2023)
 ```
+
+> **Ingress NGINX retired (March 2026).** The Kubernetes project's community controller, `ingress-nginx` ([kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx), now archived), gets no more releases, bug fixes or security fixes. Existing installs keep running but stay exposed to any new vulnerability. For new work, use [Gateway API](https://gateway-api.sigs.k8s.io/), the modern replacement for Ingress, or a maintained Ingress controller from the [Kubernetes list](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/). F5's NGINX Ingress Controller (`nginx/kubernetes-ingress`) is a separate product and is still maintained. Sources: [Kubernetes blog, 11 Nov 2025](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/); [Kubernetes Steering and Security Response Committees, 29 Jan 2026](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/) (checked 2026-12-22).
 Without one configured, canary steps still execute (scaling pod counts per step) but actual traffic split approximates via basic Service load-balancing, not an enforced exact percentage.
 
 ## Pairing with ArgoCD

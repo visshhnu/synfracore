@@ -2,7 +2,7 @@
 
 ```bash
 # ── REPOS ──────────────────────────────────────────────────
-helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+helm repo add traefik https://traefik.github.io/charts
 helm repo add cert-manager https://charts.jetstack.io
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update                               # Refresh all repos

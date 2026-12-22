@@ -87,12 +87,13 @@ A **Deployment** manages a set of identical, interchangeable Pods and handles ro
 ### Module 04 — Networking
 *Services, Ingress, DNS*
 
-Every Pod gets its own IP address, but Pods are constantly being replaced with new ones that get new IPs — so nothing else in the cluster can reliably hold onto a Pod's address directly. A **Service** solves this: it gives a stable address that always routes to whichever Pods currently match a label, regardless of how many times they've been replaced. An **Ingress** builds on top of Services to route external web traffic (HTTP/HTTPS) by hostname or URL path. **Network Policies** act as firewall rules between Pods.
+Every Pod gets its own IP address, but Pods are constantly being replaced with new ones that get new IPs — so nothing else in the cluster can reliably hold onto a Pod's address directly. A **Service** solves this: it gives a stable address that always routes to whichever Pods currently match a label, regardless of how many times they've been replaced. An **Ingress** builds on top of Services to route external web traffic (HTTP/HTTPS) by hostname or URL path; **Gateway API** is its modern successor, with the same ideas split into a Gateway (the entry point) and Routes (the rules). **Network Policies** act as firewall rules between Pods.
 
 **Topics covered:**
 
 - ClusterIP, NodePort, LoadBalancer — 🟡 Intermediate
 - Ingress Controllers — 🟡 Intermediate
+- Gateway API (Gateway, HTTPRoute) — 🟡 Intermediate
 - CoreDNS (the internal DNS service that lets Pods find Services by name instead of IP) — 🟡 Intermediate
 - Network Policies — 🔴 Advanced
 

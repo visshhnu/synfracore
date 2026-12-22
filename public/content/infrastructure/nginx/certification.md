@@ -137,16 +137,18 @@ http {
 
 ---
 
-## NGINX as Kubernetes Ingress
+## NGINX in Kubernetes: Ingress and Gateway API
+
+> **Ingress NGINX retired (March 2026).** The Kubernetes project's community controller, `ingress-nginx` ([kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx), now archived), gets no more releases, bug fixes or security fixes. Existing installs keep running but stay exposed to any new vulnerability. For new work, use [Gateway API](https://gateway-api.sigs.k8s.io/), the modern replacement for Ingress, or a maintained Ingress controller from the [Kubernetes list](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/). F5's NGINX Ingress Controller (`nginx/kubernetes-ingress`) is a separate product and is still maintained. Sources: [Kubernetes blog, 11 Nov 2025](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/); [Kubernetes Steering and Security Response Committees, 29 Jan 2026](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/) (checked 2026-12-22).
 
 ```yaml
-# Annotations control NGINX behavior per Ingress
+# Legacy: annotations for the retired ingress-nginx controller
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
-    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/limit-rps: "100"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
 spec:
@@ -162,6 +164,25 @@ spec:
             pathType: Prefix
             backend:
               service: {name: api-svc, port: {number: 80}}
+```
+
+The current way, Gateway API: the app team writes an HTTPRoute that attaches to a Gateway.
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: api
+spec:
+  parentRefs:
+  - name: web-gateway             # the Gateway (listeners, TLS) the platform team runs
+  hostnames: ["api.example.com"]
+  rules:
+  - matches:
+    - path: { type: PathPrefix, value: / }
+    backendRefs:
+    - name: api-svc
+      port: 80
 ```
 
 ## Revision Notes
@@ -184,6 +205,7 @@ RATE LIMITING:
 PROXY HEADERS: always set X-Real-IP + X-Forwarded-For + Host
 SSL: TLSv1.2+, strong ciphers, HSTS header
 
-NGINX INGRESS: most popular K8s ingress controller
-  Configure via annotations | ingressClassName: nginx
+INGRESS: community ingress-nginx retired Mar 2026 (no fixes)
+  Current path: Gateway API (GatewayClass → Gateway → HTTPRoute)
+  Maintained NGINX options: F5 NGINX Ingress Controller, NGINX Gateway Fabric
 ```

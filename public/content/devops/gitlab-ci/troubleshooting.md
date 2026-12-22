@@ -89,9 +89,9 @@ deploy_production:
 ```yaml
 build:
   stage: build
-  image: docker:24
+  image: docker:29
   services:
-    - docker:24-dind          # provides the Docker daemon the job connects to
+    - docker:29-dind          # provides the Docker daemon the job connects to
   variables:
     DOCKER_HOST: tcp://docker:2376
     DOCKER_TLS_CERTDIR: "/certs"

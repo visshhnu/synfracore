@@ -235,7 +235,7 @@ git pull origin "${VERSION:-main}"
 
 # Install dependencies
 log "Installing dependencies..."
-npm ci --only=production
+npm ci --omit=dev
 
 # Build
 log "Building..."

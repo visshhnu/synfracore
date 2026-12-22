@@ -263,7 +263,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: ingress-nginx
+          kubernetes.io/metadata.name: gateway-system   # namespace of your Gateway / ingress controller
 ```
 
 ## Cost Optimisation

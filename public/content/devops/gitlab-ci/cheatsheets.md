@@ -12,8 +12,8 @@ variables:
 
 build:
   stage: build
-  image: docker:26
-  services: [docker:26-dind]
+  image: docker:29
+  services: [docker:29-dind]
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE .
@@ -22,7 +22,7 @@ build:
 
 test:
   stage: test
-  image: node:20
+  image: node:24
   script: [npm ci, npm test]
   coverage: '/Coverage: \d+\.\d+%/'
   artifacts:

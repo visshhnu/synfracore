@@ -61,7 +61,62 @@ envFrom:
 }
 ```
 
-An Ingress is a separate resource routing external HTTP/HTTPS by host/path to one or more Services — it needs an Ingress Controller (NGINX, Traefik) actually running in the cluster to do anything; the resource alone is just a routing spec. Production pattern: one `LoadBalancer` Service for the Ingress Controller itself, `ClusterIP` for everything it routes to — this avoids paying for (and managing) a separate cloud load balancer per service.
+An Ingress is a separate resource routing external HTTP/HTTPS by host/path to one or more Services — it needs an Ingress Controller (for example Traefik, HAProxy or your cloud provider's controller) actually running in the cluster to do anything; the resource alone is just a routing spec. Production pattern: one `LoadBalancer` Service for the Ingress Controller itself, `ClusterIP` for everything it routes to — this avoids paying for (and managing) a separate cloud load balancer per service.
+
+> **Ingress NGINX retired (March 2026).** The Kubernetes project's community controller, `ingress-nginx` ([kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx), now archived), gets no more releases, bug fixes or security fixes. Existing installs keep running but stay exposed to any new vulnerability. For new work, use [Gateway API](https://gateway-api.sigs.k8s.io/), the modern replacement for Ingress, or a maintained Ingress controller from the [Kubernetes list](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/). F5's NGINX Ingress Controller (`nginx/kubernetes-ingress`) is a separate product and is still maintained. Sources: [Kubernetes blog, 11 Nov 2025](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/); [Kubernetes Steering and Security Response Committees, 29 Jan 2026](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/) (checked 2026-12-22).
+
+### Gateway API — the current way to route traffic in
+
+Gateway API (`gateway.networking.k8s.io`, v1 resources; current release v1.7.1) does the same job as Ingress and splits it by role:
+
+- **GatewayClass** — which implementation runs the traffic (installed by the platform team; for example Envoy Gateway, Istio, Cilium, Kong, Traefik or NGINX Gateway Fabric).
+- **Gateway** — the entry point: listeners, ports, hostnames and TLS. Owned by the cluster operator.
+- **HTTPRoute** — the routing rules: hostnames, path matches and backend Services. Owned by each app team, in its own namespace.
+
+What you learned for Ingress carries over: host and path rules become HTTPRoute `matches`, and the Ingress controller becomes a Gateway implementation. Things Ingress could only do through controller-specific annotations — traffic weights, header matches, redirects — are part of the standard API. The Ingress API itself still works but is frozen: it gets no new features.
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: web
+  namespace: infra
+spec:
+  gatewayClassName: example        # set by the Gateway API implementation you install
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+    allowedRoutes:
+      namespaces:
+        from: All                  # let app teams attach routes from their namespaces
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shop
+  namespace: production
+spec:
+  parentRefs:
+  - name: web
+    namespace: infra
+  hostnames: ["shop.example.com"]
+  rules:
+  - matches:
+    - path: { type: PathPrefix, value: /api }
+    backendRefs:                   # weights are part of the standard API
+    - name: api-v1
+      port: 80
+      weight: 90
+    - name: api-v2
+      port: 80
+      weight: 10
+  - backendRefs:                   # everything else goes to the frontend
+    - name: frontend
+      port: 80
+```
+
+Both manifests were checked with `kubectl apply --dry-run=server` against Kubernetes v1.37.4 with the Gateway API v1.7.1 CRDs installed (2026-12-22). `gatewayClassName: example` is a placeholder: use the class your implementation creates (`kubectl get gatewayclass`).
 
 ## Storage: PV, PVC, StorageClass
 

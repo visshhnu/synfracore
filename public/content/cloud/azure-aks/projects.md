@@ -46,21 +46,25 @@ Zero-downtime blue-green deployments with automatic health validation and instan
 
 ```yaml
 # Traffic split: 90% blue, 10% green (canary phase)
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
-  annotations:
-    nginx.ingress.kubernetes.io/canary: "true"
-    nginx.ingress.kubernetes.io/canary-weight: "10"
+  name: api
 spec:
+  parentRefs:
+  - name: app-gateway             # a Gateway from your implementation, e.g. Application Gateway for Containers
+  hostnames: ["api.example.com"]
   rules:
-  - host: api.example.com
-    http:
-      paths:
-      - path: /
-        backend:
-          service: {name: green-service, port: {number: 80}}
+  - backendRefs:
+    - name: blue-service
+      port: 80
+      weight: 90
+    - name: green-service
+      port: 80
+      weight: 10
 ```
+
+Gateway API weights replace the old ingress-nginx canary annotations (that controller was retired in March 2026). Checked with `kubectl apply --dry-run=server` against the Gateway API v1.7.1 CRDs (2026-12-22).
 
 **Steps:** Deploy blue, deploy green (no traffic), canary 10%, validate metrics, full cutover or rollback
 

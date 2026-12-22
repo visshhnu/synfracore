@@ -17,7 +17,6 @@ Applications → Promtail (agent, runs on each host) → Loki (aggregator) → G
 ## Install with Docker Compose
 
 ```yaml
-version: "3"
 services:
   loki:
     image: grafana/loki:2.9.0

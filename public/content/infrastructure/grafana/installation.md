@@ -17,7 +17,7 @@ docker run -d \
 ## Option 2: Docker Compose with Prometheus
 
 ```yaml
-# docker-compose.yml
+# compose.yaml
 services:
   prometheus:
     image: prom/prometheus:latest

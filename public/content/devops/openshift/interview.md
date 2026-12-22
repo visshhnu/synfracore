@@ -219,7 +219,7 @@ spec:
     image: maven:3.9-eclipse-temurin-17
     command: [sleep, infinity]
   - name: docker
-    image: docker:24-dind
+    image: docker:29-dind
     securityContext:
       privileged: true
 """

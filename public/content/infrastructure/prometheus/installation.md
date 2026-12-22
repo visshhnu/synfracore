@@ -21,8 +21,8 @@ scrape_configs:
       - targets: ["node-exporter:9100"]
 EOF
 
-# docker-compose.yml
-cat > docker-compose.yml << 'EOF'
+# compose.yaml
+cat > compose.yaml << 'EOF'
 services:
   prometheus:
     image: prom/prometheus:latest

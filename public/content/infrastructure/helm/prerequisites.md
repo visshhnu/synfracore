@@ -52,7 +52,7 @@ You need a cluster to install charts into:
 ## Nice to Have
 
 ### Understanding of the Apps You're Deploying
-Helm charts configure Kubernetes apps. Understanding what Prometheus, Grafana, nginx-ingress, and PostgreSQL do makes their chart values.yaml make sense.
+Helm charts configure Kubernetes apps. Understanding what Prometheus, Grafana, an ingress or Gateway API controller (such as Traefik), and PostgreSQL do makes their chart values.yaml make sense.
 
 ### Jinja2 or Go Templates
 Helm uses Go templates. If you've used Jinja2 (Ansible/Python), the concepts are similar.

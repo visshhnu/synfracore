@@ -51,7 +51,7 @@ helm version
 
 # Add popular repositories
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+helm repo add traefik https://traefik.github.io/charts
 
 # Update all repos
 helm repo update
@@ -66,8 +66,8 @@ helm search hub wordpress          # Search Artifact Hub (all public charts)
 
 ```bash
 # Install a chart
-helm install my-nginx ingress-nginx/ingress-nginx \
-  --namespace ingress-nginx \
+helm install traefik traefik/traefik \
+  --namespace traefik \
   --create-namespace
 
 # Install with custom values
@@ -83,7 +83,7 @@ helm list -A                        # All namespaces
 helm list -n production             # Specific namespace
 
 # Check status
-helm status my-nginx -n ingress-nginx
+helm status traefik -n traefik
 
 # See rendered templates (dry run)
 helm template my-app ./my-chart --values values-prod.yaml
@@ -111,8 +111,8 @@ helm rollback my-app 2 -n production # Roll back to revision 2
 helm uninstall my-app -n production
 
 # Show chart values
-helm show values ingress-nginx/ingress-nginx > defaults.yaml
-helm get values my-nginx -n ingress-nginx  # Currently applied values
+helm show values traefik/traefik > defaults.yaml
+helm get values traefik -n traefik         # Currently applied values
 ```
 
 ## Try It (2 Minutes)

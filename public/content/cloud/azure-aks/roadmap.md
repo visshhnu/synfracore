@@ -17,7 +17,9 @@
 - Network models: kubenet (simpler, NAT-based) vs. Azure CNI (pods get real VNet IPs) — and the real tradeoff each makes in IP address consumption vs. networking simplicity
 - Azure Container Registry (ACR) integration for pulling images without managing separate registry credentials
 - Workload Identity (the current recommended pattern) for letting pods authenticate to Azure services without embedded credentials, and why this replaced the older pod-identity approaches
-- Ingress options (Application Gateway Ingress Controller, NGINX ingress) for routing external traffic into the cluster
+- Ingress and Gateway API options for routing external traffic into the cluster (Application Gateway for Containers supports both; [Microsoft Learn](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/overview)). The community ingress-nginx controller was retired in March 2026
+
+> **Ingress NGINX retired (March 2026).** The Kubernetes project's community controller, `ingress-nginx` ([kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx), now archived), gets no more releases, bug fixes or security fixes. Existing installs keep running but stay exposed to any new vulnerability. For new work, use [Gateway API](https://gateway-api.sigs.k8s.io/), the modern replacement for Ingress, or a maintained Ingress controller from the [Kubernetes list](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/). F5's NGINX Ingress Controller (`nginx/kubernetes-ingress`) is a separate product and is still maintained. Sources: [Kubernetes blog, 11 Nov 2025](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/); [Kubernetes Steering and Security Response Committees, 29 Jan 2026](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/) (checked 2026-12-22).
 
 **Checkpoint:** can you explain the real tradeoff between kubenet and Azure CNI in terms of IP address planning, not just "CNI is more advanced"?
 

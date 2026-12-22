@@ -43,7 +43,7 @@ scrape_configs:
 ## Nice to Have
 
 ### Docker Basics
-The fastest way to run Prometheus is with Docker Compose. Understanding `docker-compose.yml` helps tremendously.
+The fastest way to run Prometheus is with Docker Compose. Understanding `compose.yaml` (older projects name it `docker-compose.yml`) helps tremendously.
 
 ### Kubernetes (for Production Prometheus)
 Most production Prometheus deployments run in Kubernetes using the Prometheus Operator. Kubernetes knowledge is needed for the Advanced section.

@@ -18,7 +18,7 @@ A meaningful share of this course's dashboard examples reference Kubernetes conc
 
 ### 4. Comfort with YAML and basic command-line usage (required)
 
-Grafana's provisioning system (data sources, dashboards, alert rules as code) is YAML-based, and this course's material assumes you can read and lightly modify YAML without it being new syntax to decode. Basic Docker familiarity is also assumed for the installation examples (`docker run`, `docker-compose up`) — if these are unfamiliar, a quick pass over basic Docker usage first will remove friction from the Installation section specifically.
+Grafana's provisioning system (data sources, dashboards, alert rules as code) is YAML-based, and this course's material assumes you can read and lightly modify YAML without it being new syntax to decode. Basic Docker familiarity is also assumed for the installation examples (`docker run`, `docker compose up`) — if these are unfamiliar, a quick pass over basic Docker usage first will remove friction from the Installation section specifically.
 
 ### 5. What you do *not* need yet
 

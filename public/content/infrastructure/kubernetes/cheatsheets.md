@@ -126,13 +126,11 @@ spec:
   - port: 80
     targetPort: 8080
 
-# Ingress
+# Ingress (needs an Ingress controller; for new work see Gateway API HTTPRoute)
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: app-ingress
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   rules:
   - host: app.example.com

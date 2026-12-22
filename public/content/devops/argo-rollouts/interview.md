@@ -20,6 +20,6 @@ Argo Rollouts creates an AnalysisRun when a canary step reaches an analysis step
 Uses VirtualService (Istio) or TargetGroupBinding (AWS ALB) to control traffic weights between stable and canary versions. The Rollout controller adjusts weights progressively as the canary moves through steps. This gives real user traffic validation at low risk.
 
 **Q: Can Argo Rollouts work without a service mesh?**
-Yes — Nginx ingress, Traefik, AWS ALB, and other ingress controllers support weighted traffic splitting. The rollout controller adjusts ingress annotations or target group weights. Istio provides the most granular control (header-based, fault injection) but is not required.
+Yes — ingress controllers such as Traefik and AWS ALB, and Gateway API implementations (via the Argo Rollouts Gateway API plugin), support weighted traffic splitting. The community ingress-nginx controller works too but was retired in March 2026, so avoid it for new setups. The rollout controller adjusts ingress annotations or target group weights. Istio provides the most granular control (header-based, fault injection) but is not required.
 
 

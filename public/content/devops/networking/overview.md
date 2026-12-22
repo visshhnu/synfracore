@@ -382,7 +382,7 @@ spec:
     - protocol: TCP
       port: 5432
 
-# 3. Allow ingress controller to reach all app pods
+# 3. Allow the Gateway (or ingress controller) to reach all app pods
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -394,7 +394,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          name: ingress-nginx
+          kubernetes.io/metadata.name: gateway-system   # namespace your Gateway runs in
     ports:
     - protocol: TCP
       port: 8080

@@ -9,7 +9,7 @@
 Complete Prometheus + Grafana + AlertManager stack monitoring a Node.js application.
 
 ```yaml
-# docker-compose.yml
+# compose.yaml
 services:
   prometheus:
     image: prom/prometheus:latest

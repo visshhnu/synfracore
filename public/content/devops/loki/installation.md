@@ -47,8 +47,7 @@ kubectl get pods -n logging -l app.kubernetes.io/name=promtail
 ## Install Loki — Docker Compose (Local Development)
 
 ```yaml
-# docker-compose.yml
-version: "3.8"
+# compose.yaml
 services:
   loki:
     image: grafana/loki:latest

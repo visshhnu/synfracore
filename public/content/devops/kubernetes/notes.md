@@ -60,7 +60,7 @@ kubectl slow / API timeout      -> often etcd or API server resource
 ```
 Kubernetes term    | Docker Compose equivalent
 ----------------------|--------------------------------
-Pod                     | A service in docker-compose.yml (roughly)
+Pod                     | A service in compose.yaml (roughly)
 Deployment               | (no direct equivalent — adds rollout/scaling)
 Service                    | (no direct equivalent — stable network identity)
 ConfigMap/Secret            | environment / .env file

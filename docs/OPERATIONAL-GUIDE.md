@@ -987,8 +987,22 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     issue 83267, Elastic Filebeat log and filestream inputs, Kibana data
     views and its data views API, Elastic Logstash geoip and ECS pages,
     Jenkins Java support policy and Linux install page, Kubernetes
-    Deployments, Amazon EKS Kubernetes versions. Other DevOps technologies
-    are not covered yet (29 hits on 2026-12-22; see §9).
+    Deployments, Amazon EKS Kubernetes versions.
+    - LESSON2 (2026-12-22): covers every technology folder under
+      `public/content/{devops,infrastructure}/` (48), not just the five.
+      The Docker-socket rule now allows a `:ro` mount (Datadog's and
+      Promtail's documented setup) and still fails a read-write one.
+    - LESSON2, Ingress NGINX: the community `ingress-nginx` controller was
+      retired in March 2026 (no releases, bug fixes or security fixes;
+      Kubernetes blog 2025-11-11 and the Steering/SRC statement 2026-01-29).
+      Any lesson (all of `public/content`), lab (`lib/data/labs`) or
+      workbook (`lib/data/prep`) that names it, uses its
+      `nginx.ingress.kubernetes.io/*` annotations or `ingressClassName:
+      nginx`, must carry the retirement note ("**Ingress NGINX retired (March
+      2026).**", with sources, Gateway API as the current path, and the
+      separate, maintained F5 NGINX Ingress Controller named). Lines about
+      F5's controller or NGINX Gateway Fabric, and lines that themselves say
+      "retired in March 2026", pass. 61 in-memory self-tests in all.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2335,12 +2349,23 @@ writeup.
     module: `terraform init -backend=false && terraform validate` →
     "Success! The configuration is valid." (Terraform v1.14.3; eks 21.30.2,
     vpc 6.9.0, aws provider 6.75.0). No AWS credentials used.
-- **Open (2026-12-22, LESSON1) — the same patterns in other DevOps
-  lessons.** 29 hits outside those five technologies (Grafana 5,
-  Prometheus 4, GitLab CI 4, Datadog 3, Loki 2, Git 2, Kubernetes,
-  OpenShift, Shell Scripting, Tekton: Compose `version:` lines, Node 20
-  images and similar). Fix them, then widen `TECHS` in
-  `scripts/check-lesson-facts.mjs`.
+- **Fixed (2026-12-22, LESSON2) — the same patterns in other DevOps
+  lessons.** The 29 hits (Grafana, Prometheus, GitLab CI, Datadog, Loki,
+  Git, Kubernetes, OpenShift, Shell Scripting, Tekton) are corrected; two
+  Datadog and one Loki socket mount were already `:ro` as the vendors
+  document, and the rule now allows that. `check:lesson-facts` covers all
+  48 DevOps technologies.
+- **Fixed (2026-12-22, LESSON2) — Ingress NGINX retirement.** 16 lesson files
+  that used or named ingress-nginx now carry the retirement note or no
+  longer use it; Gateway API is taught in Kubernetes Intermediate and the
+  NGINX lessons (examples checked with `kubectl apply --dry-run=server`,
+  Kubernetes v1.37.4 + Gateway API v1.7.1 CRDs). No labs or workbooks
+  used it.
+- **Open (2026-12-22, LESSON2) — Promtail reached end of life on
+  2026-03-02** (Grafana Loki docs, "Promtail agent": no future support or
+  updates; feature work moves to Grafana Alloy). The Loki lessons use
+  Promtail throughout (about 70 mentions across `devops/loki` and
+  `infrastructure/loki`). Needs its own rewrite to Grafana Alloy.
 - **Fixed (2026-12-22, LESSON1) — `lib/data/labs.ts` stale copy deleted.**
   Its only importer was a type-only import in
   `components/tech/LabsSection.tsx`, now `import type { Lab } from

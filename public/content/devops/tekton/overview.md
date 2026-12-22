@@ -90,7 +90,7 @@ spec:
   - name: source
   steps:
   - name: test
-    image: node:20-alpine
+    image: node:24-alpine
     workingDir: $(workspaces.source.path)
     script: |
       npm ci

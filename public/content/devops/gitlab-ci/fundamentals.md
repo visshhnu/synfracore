@@ -27,7 +27,7 @@ stages: [build, test, deploy]
 
 build-job:
   stage: build
-  image: node:20
+  image: node:24
   script:
     - npm ci
     - npm run build
@@ -40,7 +40,7 @@ build-job:
 
 test-job:
   stage: test
-  image: node:20
+  image: node:24
   script: [npm test]
 
 deploy-job:
