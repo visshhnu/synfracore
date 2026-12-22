@@ -15,7 +15,7 @@ The single most important table to understand before any OCP interview:
 | Feature | Kubernetes | OpenShift |
 |---|---|---|
 | Ingress | Kubernetes Ingress (needs controller) | Routes (HAProxy built-in) |
-| Deployment | Deployment | Deployment + DeploymentConfig (legacy) |
+| Deployment | Deployment | Deployment + DeploymentConfig (deprecated since OCP 4.14) |
 | Image builds | External CI required | BuildConfig + ImageStream built-in |
 | Security | Basic RBAC | RBAC + Security Context Constraints (SCCs) |
 | Authentication | External IdP only | Built-in OAuth server (HTPasswd, LDAP, OIDC) |

@@ -12,7 +12,7 @@ A note on framing: all three scenarios below are illustrative/composite — comm
 
 **What actually prevents this:**
 - **Treat any Pod label change as requiring an explicit check of every Service selector that might reference those labels** — this is a real, structural dependency between two objects that Kubernetes itself doesn't validate for you at apply time.
-- **Use `kubectl get endpoints <service-name>` as a standard post-deploy verification step**, not just checking Pod status — an empty endpoints list is the direct, fast signal that a Service has zero matching Pods, catching this exact failure mode before it becomes a production incident.
+- **Use `kubectl get endpointslices -l kubernetes.io/service-name=<service-name>` as a standard post-deploy verification step**, not just checking Pod status — ENDPOINTS showing `<unset>` is the direct, fast signal that a Service has zero matching Pods, catching this exact failure mode before it becomes a production incident.
 - **Consider using a consistent, deliberately stable label (like `app: my-service`) specifically for Service selection**, kept separate from other labels used for organizational/reporting purposes that are more likely to be "cleaned up" in future refactors — reducing the surface area of labels a Service selector actually depends on.
 
 ---

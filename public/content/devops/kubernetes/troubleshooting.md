@@ -84,10 +84,11 @@ kubectl apply -f pvc.yaml
 
 **Debug steps:**
 ```bash
-# Check endpoints — empty = selector doesn't match any pods
-kubectl get endpoints my-service -n production
-# Should show pod IPs: "10.0.0.5:8080,10.0.0.6:8080"
-# If empty: selector is wrong
+# Check the Service's EndpointSlices — <unset> = selector doesn't match any pods
+kubectl get endpointslices -l kubernetes.io/service-name=my-service -n production
+# Should show pod IPs in ENDPOINTS: "10.0.0.5,10.0.0.6"
+# If ENDPOINTS is <unset>: selector is wrong
+# (kubectl get endpoints still works but warns: v1 Endpoints is deprecated in v1.33+; use EndpointSlice)
 
 # Compare service selector vs pod labels
 kubectl describe service my-service | grep Selector
@@ -174,13 +175,18 @@ Everything below assumes a **self-managed cluster where you have node-level acce
 kubectl get --raw /metrics | grep apiserver_request_duration
 
 # Check etcd health
-kubectl exec -it etcd-master -n kube-system -- etcdctl endpoint health
+# (kubeadm cluster: the pod is etcd-<control-plane-node>; etcdctl needs the TLS flags)
+kubectl -n kube-system exec etcd-<control-plane-node> -- etcdctl \
+  --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key \
+  endpoint health
 
-# Check component health -- NOT via `kubectl get componentstatuses`, which
-# is deprecated (since 1.19) and unreliable/meaningless on managed control
+# Check component health -- NOT via componentstatuses (deprecated since v1.19),
+# which is unreliable/meaningless on managed control
 # planes where there's no user-visible scheduler/controller-manager pod to
-# check at all. Use the raw healthz endpoint instead:
-kubectl get --raw='/healthz?verbose'
+# check at all. Use the API server's readyz endpoint instead (/healthz is
+# deprecated since v1.16; /livez and /readyz replace it):
+kubectl get --raw='/readyz?verbose'
 kubectl top nodes
 kubectl top pods -n kube-system
 ```

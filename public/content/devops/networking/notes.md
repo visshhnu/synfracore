@@ -243,7 +243,7 @@ If curl hangs with NO TLS output at all (not even a failed attempt) →
 problem is likely BELOW TLS, at TCP/routing/firewall level — check
 port reachability before assuming a TLS-specific issue.
 
-Kubernetes-specific: empty `kubectl get endpoints` → Service selector
+Kubernetes-specific: `<unset>` ENDPOINTS from `kubectl get endpointslices -l kubernetes.io/service-name=<svc>` (EndpointSlice; v1 Endpoints is deprecated in v1.33+) → Service selector
 doesn't match any pod's labels (check `kubectl describe svc` for the
 selector, `kubectl get pods --show-labels` to compare) — a very common
 real cause of "the Service exists but nothing reaches the pod."

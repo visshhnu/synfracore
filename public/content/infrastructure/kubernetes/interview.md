@@ -232,7 +232,7 @@ Common causes:
 **Q: A service is slow. How do you investigate?**
 1. Check pod metrics: `kubectl top pods`
 2. Check logs: `kubectl logs -f deployment/app`
-3. Check endpoints: `kubectl get endpoints service-name` (is service routing to correct pods?)
+3. Check endpoints: `kubectl get endpointslices -l kubernetes.io/service-name=service-name` (EndpointSlice; is service routing to correct pods?)
 4. Check resource pressure: CPU throttling (limits too low), memory pressure
 5. Use distributed tracing (Jaeger) if available
 6. Check downstream services — is database slow?

@@ -340,7 +340,8 @@ If you have `kubectl` access to any Kubernetes cluster (EKS or otherwise, even M
 kubectl cluster-info                 # shows the API server endpoint you're talking to —
                                        # this is the part EKS manages FOR you
 kubectl get nodes                    # these are the part YOU manage (or Fargate manages per-pod)
-kubectl get componentstatuses 2>/dev/null || echo "not exposed on EKS — that's the point:
-                                       # you never touch etcd/scheduler internals directly"
+kubectl get --raw='/readyz?verbose'  # API server health checks: all you see of the control plane
+                                       # (ComponentStatus is deprecated since v1.19);
+                                       # you never touch etcd/scheduler internals directly
 ```
 No cluster handy? Reason through it instead: if AWS patches a critical CVE in the Kubernetes API server, does your application need to be redeployed, or does the fix land underneath you without any action on your part? What's different if the CVE were instead in the container runtime on your worker nodes?

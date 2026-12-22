@@ -6,7 +6,7 @@
 
 ### 1. (Domain: OCP vs Kubernetes) What are the key architectural differences between OpenShift and vanilla Kubernetes?
 
-**Answer:** OCP replaces Ingress with Routes (HAProxy-based), replaces PodSecurityPolicy with Security Context Constraints (SCC), ships a built-in image registry, and extends kubectl with the `oc` CLI, which is a superset adding OCP-specific commands. OCP also bundles CI/CD (Tekton), integrated monitoring (Prometheus+Grafana), a web console, and an OAuth server out of the box — vanilla Kubernetes leaves all of these as separate installs.
+**Answer:** OCP's own way in is the Route (HAProxy-based); it also turns standard Ingress objects into Routes, and since OCP 4.19 supports Gateway API (generally available). Instead of Kubernetes' PodSecurityPolicy (removed in 1.25) it uses Security Context Constraints (SCC), ships a built-in image registry, and extends kubectl with the `oc` CLI, which is a superset adding OCP-specific commands. OCP also bundles CI/CD (Tekton), integrated monitoring (Prometheus+Grafana), a web console, and an OAuth server out of the box — vanilla Kubernetes leaves all of these as separate installs.
 
 ---
 

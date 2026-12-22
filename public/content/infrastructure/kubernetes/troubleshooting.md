@@ -85,8 +85,8 @@ kubectl describe pod <pod-name>   # Shows exact error
 # 1. Check service exists and has correct selector
 kubectl describe svc myservice
 
-# 2. Check endpoints (should show pod IPs, not <none>!)
-kubectl get endpoints myservice
+# 2. Check the EndpointSlices (ENDPOINTS should show pod IPs, not <unset>!)
+kubectl get endpointslices -l kubernetes.io/service-name=myservice
 
 # 3. Verify pod labels match service selector
 kubectl get pods --show-labels | grep app=myapp

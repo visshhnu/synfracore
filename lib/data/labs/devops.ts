@@ -353,7 +353,7 @@ EOF`,
         code: `kubectl expose deployment web-app --port=80 --type=ClusterIP
 kubectl get service web-app
 kubectl describe service web-app`,
-        explanation: "ClusterIP is internal-only. The Endpoints list shows which Pod IPs the Service load-balances to. This list updates automatically as pods are added/removed.",
+        explanation: "ClusterIP is internal-only. The Endpoints line in the describe output shows which Pod IPs the Service load-balances to. It updates automatically as pods are added/removed. The objects behind it are EndpointSlices: kubectl get endpointslices -l kubernetes.io/service-name=web-app (v1 Endpoints is deprecated in v1.33+).",
       },
       {
         id: "k1-5", title: "Scale up and down", type: "command",

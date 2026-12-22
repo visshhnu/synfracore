@@ -30,7 +30,7 @@ scrape_configs:
 
 # For K8s, check ServiceMonitor
 kubectl describe servicemonitor myapp -n monitoring
-kubectl get endpoints myapp -n production  # are endpoints correct?
+kubectl get endpointslices -l kubernetes.io/service-name=myapp -n production  # are the Pod IPs correct?
 ```
 
 ---

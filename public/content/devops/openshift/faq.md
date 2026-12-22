@@ -2,7 +2,7 @@
 
 ## Is OpenShift just Kubernetes with a different name, or are there real technical differences?
 
-Real technical differences, not just branding. OCP replaces Ingress with Routes (HAProxy-based, with three TLS termination modes), replaces PodSecurityPolicy with Security Context Constraints, ships a built-in image registry, and adds `oc`, a CLI that's a superset of `kubectl` with OCP-specific commands. It also bundles CI/CD, monitoring, a web console, and an OAuth server that vanilla Kubernetes leaves as separate installs.
+Real technical differences, not just branding. OCP's own way in is the Route (HAProxy-based, with three TLS termination modes); it also turns standard Ingress objects into Routes, and since OCP 4.19 supports Gateway API (generally available, managed by the Ingress Operator). Instead of Kubernetes' PodSecurityPolicy (removed in 1.25; upstream now uses Pod Security Admission) it uses Security Context Constraints, ships a built-in image registry, and adds `oc`, a CLI that's a superset of `kubectl` with OCP-specific commands. It also bundles CI/CD, monitoring, a web console, and an OAuth server that vanilla Kubernetes leaves as separate installs.
 
 ## Why do I get "unable to validate against any security context constraint" and what shouldn't I do to fix it?
 

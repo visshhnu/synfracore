@@ -2,7 +2,7 @@
 
 ## Control Plane Architecture Deep Dive
 
-The OCP control plane runs on **master nodes** — always 3 for HA. Each master runs:
+The OCP control plane runs on **control plane nodes** (older docs, node names like `master-0` and the `master` MachineConfigPool still say "master") — always 3 for HA. Each one runs:
 
 ```
 ┌─────────────────────────────────────────────────────────┐

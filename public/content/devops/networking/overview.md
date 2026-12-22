@@ -417,8 +417,8 @@ kubectl exec -it <pod> -- nslookup myservice.production
 kubectl exec -it <pod> -- curl -v http://myservice.production:8080/health
 
 # Step 3: Are endpoints populated?
-kubectl get endpoints myservice -n production
-# If empty → pod labels don't match Service selector
+kubectl get endpointslices -l kubernetes.io/service-name=myservice -n production
+# If ENDPOINTS is <unset> → pod labels don't match Service selector
 kubectl describe svc myservice -n production | grep Selector
 kubectl get pods --show-labels -n production | grep myapp
 

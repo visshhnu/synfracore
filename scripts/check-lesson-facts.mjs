@@ -24,6 +24,15 @@
 // PROMTAIL_NOTE). There is no line-level escape: a file that mentions
 // Promtail at all needs the note.
 //
+// Kubernetes/OpenShift (LESSON4, 2026-12-22): K8S_RULES run on the same
+// lesson/lab/workbook files, line by line: API versions no longer served,
+// PodSecurityPolicy (removed 1.25) and dockershim (removed 1.24) without
+// saying so, in-tree volume plugins, kubectl get endpoints (deprecated
+// v1.33+) without EndpointSlice, componentstatuses (deprecated v1.19+),
+// /healthz (deprecated v1.16), DeploymentConfig (deprecated OCP 4.14)
+// without saying so, `restricted` as the default SCC (restricted-v2 on
+// new OCP 4.11+ installs), tekton.dev/v1beta1 and external-secrets.io/v1beta1.
+//
 // Each rule is checked line by line; `code: true` rules
 // apply only inside ``` fences (prose may name an old flag to explain it).
 // A rule's `unless` lets a line that explains the old form pass.
@@ -83,6 +92,28 @@ const RULES = [
   { re: /maxUnavailable\s*[=:]\s*1\s*,\s*maxSurge\s*[=:]\s*1|default[^.\n]{0,60}max(Unavailable|Surge)\W{1,4}1\b/i, why: "rolling-update default is 25% / 25%" },
 ];
 
+// LESSON4 (2026-12-22): Kubernetes and OpenShift. These also run on the
+// labs (lib/data/labs) and workbooks (lib/data/prep), line by line.
+const K8S_RULES = [
+  { re: /apiVersion:\s*["']?(extensions\/v1beta1|apps\/v1beta[12]|networking\.k8s\.io\/v1beta1|policy\/v1beta1|batch\/v1beta1|autoscaling\/v2beta[12]|discovery\.k8s\.io\/v1beta1|flowcontrol\.apiserver\.k8s\.io\/v1beta[123]|rbac\.authorization\.k8s\.io\/v1beta1)\b/, unless: /no longer served|removed/i, why: "Kubernetes API version no longer served (deprecation guide; not served on v1.37)" },
+  { re: /PodSecurityPolicy|\bPSP\b/, unless: /removed|1\.25/, why: "PodSecurityPolicy was removed in Kubernetes 1.25 (say so; upstream uses Pod Security Admission)" },
+  { re: /dockershim/i, unless: /removed|1\.24/, why: "dockershim was removed in Kubernetes 1.24 (say so)" },
+  { re: /^\s*-?\s*(awsElasticBlockStore|azureDisk|azureFile|cinder|gcePersistentDisk|vsphereVolume|portworxVolume|cephfs|rbd|glusterfs):/, why: "in-tree volume plugin removed from Kubernetes (use the CSI driver)" },
+  { re: /kubectl get (endpoints|ep)\b/, unless: /EndpointSlice/i, why: "v1 Endpoints is deprecated in v1.33+ (use kubectl get endpointslices -l kubernetes.io/service-name=<svc>)" },
+  { re: /componentstatuses|kubectl get cs\b/, unless: /deprecated/i, why: "v1 ComponentStatus is deprecated in v1.19+ (use kubectl get --raw='/readyz?verbose')" },
+  { re: /--raw[= ]["']?\/healthz/, why: "/healthz is deprecated since v1.16 (use /livez or /readyz)" },
+  { re: /DeploymentConfig/, unless: /deprecated|legacy/i, why: "OpenShift DeploymentConfig is deprecated since OCP 4.14 (say so; use Deployment)" },
+  { re: /`restricted`[^.\n|]{0,60}\bdefault|\bdefault\b[^.\n|]{0,30}`restricted` SCC|^\|\s*`restricted`\s*\|\s*Default|^restricted\s+→.*default/i, unless: /restricted-v[23]|4\.1[01]|older|before/i, why: "the default SCC for new OCP 4.11+ installs is restricted-v2, not restricted" },
+  { re: /apiVersion:\s*["']?tekton\.dev\/v1beta1\b/, why: "Tekton v1beta1 Pipeline/Task/…Run are deprecated since Tekton Pipelines v0.50.0 (use tekton.dev/v1)" },
+  { re: /apiVersion:\s*["']?external-secrets\.io\/v1beta1\b/, why: "External Secrets v1beta1 is removed in ESO 3.0 (use external-secrets.io/v1)" },
+];
+/** K8S_RULES hits, line by line (no code-fence logic). */
+function k8sScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of K8S_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
+
 function scan(text) {
   const out = [];
   let inCode = false;
@@ -136,7 +167,27 @@ function selfTest() {
   const ptGood = ["Grafana Alloy ships logs", "Fluent Bit and Fluentd", `> ${PROMTAIL_NOTE} …\nPromtail ships logs`];
   for (const s of ptBad) if (promtailScan(s).length === 0) fails.push(`self-test: promtail not caught: ${s}`);
   for (const s of ptGood) if (promtailScan(s).length) fails.push(`self-test: promtail false alarm: ${s}`);
-  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length };
+  const k8sBad = [
+    "apiVersion: extensions/v1beta1", "apiVersion: networking.k8s.io/v1beta1", "apiVersion: policy/v1beta1", "apiVersion: batch/v1beta1",
+    "apiVersion: autoscaling/v2beta2", "apiVersion: apps/v1beta2", "apiVersion: discovery.k8s.io/v1beta1",
+    "SCCs replace PodSecurityPolicy", "use a PSP to block root", "Kubernetes talks to Docker via dockershim",
+    "    awsElasticBlockStore:", "  - gcePersistentDisk:", "kubectl get endpoints my-svc", "kubectl get ep web",
+    "kubectl get componentstatuses", "kubectl get cs", "kubectl get --raw='/healthz?verbose'",
+    "DeploymentConfig = OpenShift's extended Deployment", "| `restricted` | Default for all pods | ❌ |",
+    "The default `restricted` SCC prevents running as root", "restricted   → no root, no host access (default for all pods)",
+    "apiVersion: tekton.dev/v1beta1", "apiVersion: external-secrets.io/v1beta1",
+  ];
+  const k8sGood = [
+    "apiVersion: apps/v1", "apiVersion: networking.k8s.io/v1", "apiVersion: policy/v1", "apiVersion: autoscaling/v2", "apiVersion: discovery.k8s.io/v1",
+    "PodSecurityPolicy was removed in Kubernetes 1.25", "dockershim was removed in 1.24", "    csi:", "    ebs.csi.aws.com",
+    "kubectl get endpointslices -l kubernetes.io/service-name=web", "kubectl get endpoints still works (deprecated; use EndpointSlice)",
+    "componentstatuses (deprecated since v1.19)", "kubectl get --raw='/readyz?verbose'", "DeploymentConfig (deprecated since OCP 4.14)",
+    "DeploymentConfig is legacy", "| `restricted-v2` | Default for new OCP 4.11+ installs | ❌ |", "| `restricted` | Default on clusters installed before 4.11 | ❌ |",
+    "apiVersion: tekton.dev/v1", "apiVersion: external-secrets.io/v1", "  restricted: true",
+  ];
+  for (const s of k8sBad) if (k8sScan(s).length === 0) fails.push(`self-test: k8s not caught: ${s}`);
+  for (const s of k8sGood) if (k8sScan(s).length) fails.push(`self-test: k8s false alarm (${k8sScan(s)[0].why}): ${s}`);
+  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length };
 }
 
 function walk(dir) {
@@ -154,12 +205,12 @@ function walk(dir) {
   const ingressFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...walkAll(join(ROOT, "lib/data/labs"), /\.ts$/), ...walkAll(join(ROOT, "lib/data/prep"), /\.ts$/)];
   for (const f of ingressFiles) {
     const text = readFileSync(f, "utf8");
-    for (const p of [...ingressScan(text), ...promtailScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+    for (const p of [...ingressScan(text), ...promtailScan(text), ...k8sScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx and Promtail note checks on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
 }

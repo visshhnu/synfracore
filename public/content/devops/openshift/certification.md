@@ -54,7 +54,7 @@ oc cancel-build myapp-2
 # Much stricter defaults than vanilla Kubernetes
 
 oc get scc                            # List all SCCs
-oc describe scc restricted-v2         # Most restrictive (default)
+oc describe scc restricted-v2         # Default for new OCP 4.11+ installs
 oc describe scc anyuid                # Run as any UID
 oc describe scc privileged            # Full access
 
@@ -156,8 +156,8 @@ COMMON EX280 TASKS:
 OPENSHIFT vs KUBERNETES:
   Project = Namespace + additional metadata
   Route = Ingress (OpenShift's own implementation)
-  SCC = PodSecurityPolicy (deprecated) equivalent — STRICTER defaults
-  DeploymentConfig = OpenShift's extended Deployment (S2I integration)
+  SCC = OpenShift's pod security policy (Kubernetes' PodSecurityPolicy was removed in 1.25; upstream now uses Pod Security Admission) — STRICTER defaults
+  DeploymentConfig = OpenShift's extended Deployment (S2I integration) — deprecated since OCP 4.14; use Deployment
   BuildConfig = OpenShift's CI/CD build system (S2I)
   ImageStream = abstract image reference (decouples app from registry)
   OperatorHub = marketplace for Operators
@@ -166,6 +166,7 @@ KEY COMMAND PREFIX: oc adm policy (for RBAC + SCC)
 
 SCC ORDER (least → most privileged):
   restricted-v2 → restricted → nonroot → anyuid → hostmount-anyuid → privileged
+  (a rough order — Red Hat publishes no strict ranking)
 
 ROUTES: edge (TLS at router) | passthrough (TLS to pod) | reencrypt (TLS both)
 ```

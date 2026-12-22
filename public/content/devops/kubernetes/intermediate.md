@@ -139,8 +139,8 @@ spec:
 ## Debugging a Service that isn't routing traffic
 
 ```bash
-kubectl get endpoints myservice -n production
-# Empty output means the Service's label selector doesn't match any pod's labels — the #1 real cause
+kubectl get endpointslices -l kubernetes.io/service-name=myservice -n production
+# ENDPOINTS <unset> means the Service's label selector doesn't match any pod's labels — the #1 real cause
 
 kubectl describe svc myservice -n production | grep Selector
 kubectl get pods --show-labels -n production | grep myapp

@@ -71,7 +71,7 @@ kubeadm token create --print-join-command
 **Troubleshooting (30% CKA — most important!)**
 - Pod not starting: check Events, describe pod, inspect logs
 - Node NotReady: check kubelet status and logs
-- Network issues: check Services, Endpoints, DNS with nslookup
+- Network issues: check Services, EndpointSlices (`kubectl get endpointslices -l kubernetes.io/service-name=<svc>`), DNS with nslookup
 - etcd backup/restore: `etcdctl snapshot save/restore`
 
 **Cluster Architecture (25%)**

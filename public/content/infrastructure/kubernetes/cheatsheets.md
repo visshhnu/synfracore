@@ -158,7 +158,7 @@ kubectl describe pod <name> | grep -A5 Events
 # "Unschedulable" → PodDisruptionBudget
 
 # Service not reachable?
-kubectl get endpoints <svc-name>         # Should have pod IPs
+kubectl get endpointslices -l kubernetes.io/service-name=<svc-name>  # Should have pod IPs (EndpointSlice; v1 Endpoints is deprecated in v1.33+)
 nslookup <svc-name>.<namespace>          # DNS resolution from pod
 
 # OOMKilled?

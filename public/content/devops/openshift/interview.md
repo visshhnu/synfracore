@@ -69,17 +69,19 @@ Kubernetes Ingress is a standard API resource but requires a separately installe
 ## Security Context Constraints (SCCs)
 
 **What is SCC (Security Context Constraints)?**
-SCCs are OCP-specific security policies that control what a pod is allowed to do at the OS level — whether it can run as root, use privileged mode, access host networking, mount host paths, or use specific volume types. Every pod gets an SCC assigned at admission time. The default `restricted` SCC prevents running as root and applies to all pods automatically. This is the most common source of failures when migrating workloads from vanilla Kubernetes to OCP — images that run as root on K8s fail the `restricted` SCC on OCP.
+SCCs are OCP-specific security policies that control what a pod is allowed to do at the OS level — whether it can run as root, use privileged mode, access host networking, mount host paths, or use specific volume types. Every pod gets an SCC assigned at admission time. On new OCP 4.11+ installs the default SCC for authenticated users is `restricted-v2` (clusters installed earlier keep `restricted`); it prevents running as root and applies automatically. This is the most common source of failures when migrating workloads from vanilla Kubernetes to OCP — images that run as root on K8s fail the default `restricted-v2` SCC on OCP.
 
-**SCC hierarchy (most to least restrictive):**
+**SCC hierarchy (roughly most to least restrictive; Red Hat publishes no strict ranking):**
 ```
-restricted   → no root, no host access (default for all pods)
-nonroot      → any non-root UID
-anyuid       → any UID including root
-hostnetwork  → shares host network namespace
-hostpath     → can mount any host path
-privileged   → full host access (avoid in production)
+restricted-v2    → no root, no host access (default for new OCP 4.11+ installs)
+restricted       → no root (default on clusters installed before 4.11)
+nonroot-v2       → any non-root UID (nonroot is the older variant)
+anyuid           → any UID including root
+hostnetwork-v2   → shares host network namespace (hostnetwork is the older variant)
+hostmount-anyuid → can mount host paths, any UID
+privileged       → full host access (avoid in production)
 ```
+The OCP 4.22 docs also list `restricted-v3`, described as the most restrictive SCC of a new installation and its default for authenticated users (the release where it became the default: needs verification). `oc get scc` shows what your cluster has.
 
 ```bash
 # Check which SCC a pod is using
@@ -98,10 +100,11 @@ oc adm policy who-can use scc anyuid
 **Most common SCC error:**
 ```
 Error: pods is forbidden: unable to validate against any security context constraint:
-[provider "restricted": .spec.securityContext.runAsUser: Invalid value: 0:
+[provider "restricted-v2": .spec.securityContext.runAsUser: Invalid value: 0:
 must be in the ranges: [1000680000, 1000689999]]
 ```
-Fix: `oc adm policy add-scc-to-user anyuid -z default -n <project>`
+Fix: first make the image run as a non-root UID (the arbitrary-UID pattern: group 0, group-writable dirs). Only if it truly needs a fixed UID, grant `anyuid` to a dedicated ServiceAccount: `oc adm policy add-scc-to-user anyuid -z <app-sa> -n <project>` (not to `default`).
+(The message above shows the shape; exact wording varies by OCP version.)
 
 ---
 
@@ -239,10 +242,13 @@ spec:
 
 **How to configure Jenkins with OpenShift?**
 ```bash
-# Option 1: Jenkins Operator (recommended)
-oc apply -f jenkins-subscription.yaml  # Install via OperatorHub
+# Red Hat's Jenkins Operator was deprecated in OCP 4.9 and removed in 4.10,
+# and OCP 4.11 moved the OpenShift Jenkins images out of the install payload
+# (to the ocp-tools-4 repository). Current status: needs verification.
+# For new pipelines on OCP, consider OpenShift Pipelines (Tekton) — see Advanced.
 
-# Option 2: Jenkins template
+# If the cluster still has the Jenkins template:
+oc get template -n openshift | grep jenkins
 oc new-app jenkins-persistent -n jenkins-ns
 
 # Grant Jenkins service account permission to create pods
@@ -272,7 +278,7 @@ oc describe pod <agent-pod> -n build-ns
 # Look at Events section — see if it's SCC violation, resource issue, image pull error
 
 # 5. Common issues:
-# SCC: grant anyuid to jenkins service account
+# SCC: make the agent image run as non-root first; grant anyuid to the agent's ServiceAccount only if it truly needs a fixed UID
 # Resource quota exceeded: check quota with oc describe quota
 # Image pull error: check imagePullSecret configured
 # Network: check Jenkins can reach OCP API

@@ -18,7 +18,7 @@ Docker Compose coordinates multiple containers on one machine with no automatic 
 
 ## My Service and Deployment both look correctly configured, but traffic isn't reaching the Pods. What am I missing?
 
-Check whether the Service's `selector` labels actually match the Pods' current labels — this is a common, easy-to-miss mismatch, especially after any label change to the Deployment that isn't mirrored in the Service. `kubectl get endpoints <service-name>` directly shows whether the Service has any matched Pods at all; an empty list confirms this exact failure mode immediately.
+Check whether the Service's `selector` labels actually match the Pods' current labels — this is a common, easy-to-miss mismatch, especially after any label change to the Deployment that isn't mirrored in the Service. `kubectl get endpointslices -l kubernetes.io/service-name=<service-name>` directly shows whether the Service has any matched Pods at all; `<unset>` in the ENDPOINTS column confirms this exact failure mode immediately. (The older `kubectl get endpoints` still works but warns that v1 Endpoints is deprecated in v1.33+; EndpointSlice replaces it.)
 
 ## Why did my RBAC configuration work in one cluster/environment but fail with Forbidden errors in another, with identical manifests deployed?
 

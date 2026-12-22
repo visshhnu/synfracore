@@ -371,9 +371,13 @@ EOF
 # Workspace   — shared storage between Tasks
 # Trigger     — event-based pipeline execution
 
-# Example Pipeline
+# Example Pipeline (tekton.dev/v1: v1beta1 is deprecated since Tekton
+# Pipelines v0.50.0). ClusterTask no longer exists in current Tekton, so the
+# tasks are fetched with the cluster resolver from the openshift-pipelines
+# namespace. Check the task names and their params there first:
+#   oc get tasks -n openshift-pipelines   (task and param names: needs verification)
 cat <<EOF | oc apply -f -
-apiVersion: tekton.dev/v1beta1
+apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
   name: build-and-deploy
@@ -387,19 +391,31 @@ spec:
   tasks:
   - name: clone
     taskRef:
-      name: git-clone
-      kind: ClusterTask
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: git-clone
+      - name: namespace
+        value: openshift-pipelines
     workspaces:
     - name: output
       workspace: source
     params:
-    - name: url
+    - name: URL
       value: https://github.com/org/myapp
 
   - name: build
     taskRef:
-      name: buildah         # builds OCI image using Buildah
-      kind: ClusterTask
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: buildah         # builds OCI image using Buildah
+      - name: namespace
+        value: openshift-pipelines
     runAfter: [clone]
     workspaces:
     - name: source
@@ -410,8 +426,14 @@ spec:
 
   - name: deploy
     taskRef:
-      name: openshift-client
-      kind: ClusterTask
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: openshift-client
+      - name: namespace
+        value: openshift-pipelines
     runAfter: [build]
     params:
     - name: SCRIPT

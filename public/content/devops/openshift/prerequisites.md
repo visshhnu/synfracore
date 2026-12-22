@@ -10,7 +10,7 @@ OpenShift is Kubernetes, plus a genuinely large layer of Red Hat-specific toolin
 ```bash
 kubectl get pods, kubectl apply -f, kubectl describe
 ```
-Every module in this guide is a direct comparison to standard Kubernetes (Routes vs. Ingress, SCC vs. PodSecurityPolicy, `oc` vs. `kubectl`, DeploymentConfig vs. Deployment) — without solid vanilla K8s knowledge first, the comparisons have nothing to anchor to.
+Every module in this guide is a direct comparison to standard Kubernetes (Routes vs. Ingress and Gateway API, SCC vs. Pod Security Admission (PodSecurityPolicy was removed in Kubernetes 1.25), `oc` vs. `kubectl`, DeploymentConfig (deprecated since OCP 4.14) vs. Deployment) — without solid vanilla K8s knowledge first, the comparisons have nothing to anchor to.
 
 ### 2. Basic Enterprise/Compliance Context Awareness
 - Why an organization might choose a supported, vendor-backed Kubernetes distribution over self-managed vanilla Kubernetes

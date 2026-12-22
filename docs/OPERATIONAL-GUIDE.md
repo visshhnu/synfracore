@@ -1022,6 +1022,34 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       5000; Loki configuration reference, `limits_config`). 23 rules, 80
       in-memory self-tests. Against origin/main
       before LESSON3 it reports 119 problems (99 Promtail without the note).
+    - LESSON4 (2026-12-22), Kubernetes and OpenShift: 11 `K8S_RULES` run
+      line by line on every lesson, lab and workbook file (same scope as the
+      ingress check): API versions no longer served (extensions/v1beta1,
+      apps/v1beta1-2, networking.k8s.io/v1beta1, policy/v1beta1,
+      batch/v1beta1, autoscaling/v2beta1-2, discovery.k8s.io/v1beta1,
+      flowcontrol v1beta1-3, rbac v1beta1); PodSecurityPolicy/PSP unless the
+      line says removed/1.25; dockershim unless removed/1.24; in-tree volume
+      keys (awsElasticBlockStore, azureDisk, azureFile, cinder,
+      gcePersistentDisk, vsphereVolume, portworxVolume, cephfs, rbd,
+      glusterfs); `kubectl get endpoints|ep` without EndpointSlice on the
+      line; componentstatuses unless "deprecated"; `--raw /healthz`;
+      DeploymentConfig unless "deprecated"/"legacy"; `restricted` called the
+      default SCC (unless restricted-v2/v3, 4.10/4.11, older/before);
+      `tekton.dev/v1beta1`; `external-secrets.io/v1beta1`. Sources, checked
+      2026-12-22: Kubernetes deprecation guide, PodSecurityPolicy page,
+      dockershim FAQ, volume types reference (removed in-tree drivers),
+      EndpointSlice and Endpoints v1 pages, API health endpoints page;
+      openshift-docs (the docs.redhat.com source; the site refused automated
+      fetches) enterprise-4.11, 4.14, 4.19 and 4.22 release notes and
+      modules; Tekton Pipelines deprecations; External Secrets v1beta1
+      guide. Checked on a kind cluster (Kubernetes v1.37.0, kind v0.33.0,
+      kubectl v1.37.4) by the SynfraCore team on 2026-12-22: none of those
+      API versions is served; `kubectl get endpoints` warns "v1 Endpoints is
+      deprecated in v1.33+", `kubectl get componentstatuses` warns "v1
+      ComponentStatus is deprecated in v1.19+"; Tekton Pipelines v1.19.0 has
+      no ClusterTask; the external-secrets 3.0.0 CRDs serve only v1. 34 rules
+      in all, 123 in-memory self-tests. Against main before LESSON4 it
+      reports 30 problems in 22 files.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2419,6 +2447,49 @@ writeup.
   - `alloy validate` (v1.23.0) passes all 15 ```alloy blocks in the lessons
     (3 negative controls fail). 138 LogQL queries parse on Loki 3.7.11
     (the other rejects are prose like `rate()` and one PromQL query).
+- **Fixed (2026-12-22, LESSON4) — Kubernetes/OpenShift deprecations in
+  lessons and one lab.** 42 edits in 27 files: `kubectl get endpoints` →
+  `kubectl get endpointslices -l kubernetes.io/service-name=<svc>` (empty =
+  ENDPOINTS `<unset>`) in 12 lesson files and lab k1-4's explanation;
+  `/healthz` and componentstatuses → `/readyz?verbose`; the etcd health
+  command gets the real pod name and kubeadm TLS flags; ExternalSecret
+  v1beta1 → v1 (aws-eks advanced, argocd interview); the OpenShift Tekton
+  example → `tekton.dev/v1` with the cluster resolver instead of the
+  removed ClusterTask; OpenShift pages: PodSecurityPolicy said removed in
+  1.25, DeploymentConfig deprecated since OCP 4.14, restricted-v2 as the
+  default SCC for new 4.11+ installs (restricted on older clusters), the SCC
+  list corrected (no "hostpath" SCC; hostmount-anyuid, -v2 variants;
+  restricted-v3 noted with its default release "needs verification"),
+  Routes + Ingress-to-Route + Gateway API (GA in OCP 4.19), the Jenkins
+  Operator (removed in OCP 4.10) no longer recommended, `anyuid` only for a
+  dedicated ServiceAccount, "control plane nodes" wording. Every changed
+  manifest and command checked with `kubectl apply --dry-run=server` or run
+  on kind (Kubernetes v1.37.0) by the SynfraCore team on 2026-12-22.
+- **Open — report only (2026-12-22, LESSON4 scan) — Kubernetes/OpenShift
+  quiz rows in the production database.** Not changed (a migration like
+  0005 later): `docs/quiz-questions-openshift-python-shell.sql` line 68
+  (EUS explanation says EUS "permits skipping the odd version"; the OCP 4.22
+  "Control Plane Only update" doc: the control plane still goes 4.y →
+  4.y+1 → 4.y+2, only worker pools pause), line 76 (a strict SCC ranking
+  "per the certification guide" that Red Hat does not publish), line 47
+  (Routes vs Ingress as "the single biggest difference"; OCP also turns
+  Ingress objects into Routes and has Gateway API GA since 4.19), line 48
+  (SCCs "replace" PodSecurityPolicy; PSP was removed in Kubernetes 1.25;
+  the answer's restricted-v2 default is right for 4.11+);
+  `docs/quiz-questions-docker-kubernetes.sql` line 43 (explanation names
+  "nginx-ingress" as the example controller; retired March 2026);
+  `docs/quiz-questions-terraform-ansible-helm.sql` line 83 (`helm show
+  values bitnami/nginx`; Bitnami moved its images to bitnamilegacy, Aug
+  2025). Rows checked and fine: docker-kubernetes line 42 (apps/v1 is the
+  correct answer), k8s-storage-troubleshooting question 33 (componentstatuses
+  is a distractor), k8s-ckad-networking EndpointSlice question.
+- **Open — flagged (2026-12-22, LESSON4 scan), outside its scope.**
+  `public/content/devops/tekton/faq.md` (lines 11-13) teaches
+  `ClusterTask`, which Tekton Pipelines v1.19.0 no longer has (use the
+  cluster resolver). The release that removed ClusterTask: needs
+  verification. The OpenShift Jenkins status after 4.11 and the release
+  where `restricted-v3` became the default SCC: needs verification
+  (docs.redhat.com refused automated fetches; openshift-docs read in part).
 - **Fixed (2026-12-22, DB1; applied by the owner 2026-12-22 from main
   c4b4501, `psql -f`; verify/0005 after: same 6 ids, state new;
   `check:db-drift` PASS on `supabase/schema/prod-schema-2026-12-22.sql`) —

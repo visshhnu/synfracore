@@ -7,7 +7,7 @@
 # Use AWS load balancer, not exposed directly
 
 # Create ArgoCD with external secrets for cluster credentials
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: prod-us-cluster-secret

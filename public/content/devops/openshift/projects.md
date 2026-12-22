@@ -88,7 +88,7 @@ Simulate the operational work an OCP admin actually does after the cluster is al
 
 **Keep the error messages.** The SCC error in Project 1, the MCP degraded state in Project 3 — paste the actual `oc describe` output into your README. Employers care that you've seen real failures, not just happy paths.
 
-**Show the diff between OCP and vanilla Kubernetes** in your writeup wherever it's relevant (Routes vs Ingress, SCC vs PSA, DeploymentConfig vs Deployment) — that comparison is exactly what OCP interviews probe for.
+**Show the diff between OCP and vanilla Kubernetes** in your writeup wherever it's relevant (Routes vs Ingress and Gateway API, SCC vs PSA, DeploymentConfig (deprecated since OCP 4.14) vs Deployment) — that comparison is exactly what OCP interviews probe for.
 
 ## Portfolio Checklist
 

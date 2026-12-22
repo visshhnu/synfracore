@@ -135,7 +135,8 @@ oc explain deployment.spec.template.spec.containers
 
 | SCC | Use Case | Can Run as Root |
 |---|---|---|
-| `restricted` | Default for all pods | ❌ |
+| `restricted-v2` | Default for new OCP 4.11+ installs | ❌ |
+| `restricted` | Default on clusters installed before 4.11 | ❌ |
 | `nonroot` | Any non-root UID | ❌ |
 | `anyuid` | Legacy apps needing root | ✅ |
 | `privileged` | System-level workloads only | ✅ + host access |
@@ -184,7 +185,7 @@ openshift-storage        → OpenShift Data Foundation (ODF/Ceph)
 |---|---|
 | Project | project.openshift.io |
 | Route | route.openshift.io |
-| DeploymentConfig | apps.openshift.io |
+| DeploymentConfig (deprecated since OCP 4.14) | apps.openshift.io |
 | BuildConfig | build.openshift.io |
 | ImageStream | image.openshift.io |
 | ClusterVersion | config.openshift.io |

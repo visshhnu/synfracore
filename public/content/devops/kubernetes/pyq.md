@@ -36,7 +36,7 @@
 
 ### 6. (Domain: Networking) A Service exists and looks correctly configured, but traffic never reaches the intended Pods. What's the single most common root cause to check first?
 
-**Answer:** A mismatch between the Service's `selector` labels and the actual labels on the target Pods — a Service routes traffic based purely on label matching, and even a small, easy-to-miss discrepancy (a typo, a label that was updated on the Deployment but not correspondingly on the Service) means the Service has zero matching endpoints, silently routing nowhere. `kubectl get endpoints <service-name>` directly shows whether any Pods are actually matched — an empty endpoints list is the fast, direct confirmation of this specific failure mode.
+**Answer:** A mismatch between the Service's `selector` labels and the actual labels on the target Pods — a Service routes traffic based purely on label matching, and even a small, easy-to-miss discrepancy (a typo, a label that was updated on the Deployment but not correspondingly on the Service) means the Service has zero matching endpoints, silently routing nowhere. `kubectl get endpointslices -l kubernetes.io/service-name=<service-name>` directly shows whether any Pods are actually matched — an empty endpoints list is the fast, direct confirmation of this specific failure mode.
 
 ---
 

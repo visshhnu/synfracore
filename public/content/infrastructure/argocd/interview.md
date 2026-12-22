@@ -214,7 +214,7 @@ ArgoCD does NOT store secrets — it should never see secret values. Approaches:
 
 2. **External Secrets Operator**: ArgoCD deploys ExternalSecret CRDs; operator pulls from Vault/AWS Secrets Manager at runtime.
    ```yaml
-   apiVersion: external-secrets.io/v1beta1
+   apiVersion: external-secrets.io/v1
    kind: ExternalSecret
    spec:
      secretStoreRef:
