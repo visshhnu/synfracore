@@ -1,0 +1,21 @@
+NAMESPACE            NAME                                       READY   STATUS             RESTARTS       AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+kube-system          coredns-559f6c778d-kmd6q                   1/1     Running            0              6m42s   10.244.0.2   kp-control-plane   <none>           <none>
+kube-system          coredns-559f6c778d-nzvwh                   1/1     Running            0              6m42s   10.244.0.3   kp-control-plane   <none>           <none>
+kube-system          etcd-kp-control-plane                      1/1     Running            0              6m49s   172.19.0.4   kp-control-plane   <none>           <none>
+kube-system          kindnet-lvsqr                              1/1     Running            0              6m42s   172.19.0.4   kp-control-plane   <none>           <none>
+kube-system          kindnet-q57gj                              1/1     Running            0              6m37s   172.19.0.2   kp-worker          <none>           <none>
+kube-system          kindnet-tk7zf                              1/1     Running            0              6m37s   172.19.0.3   kp-worker2         <none>           <none>
+kube-system          kube-apiserver-kp-control-plane            1/1     Running            0              6m49s   172.19.0.4   kp-control-plane   <none>           <none>
+kube-system          kube-controller-manager-kp-control-plane   1/1     Running            0              6m49s   172.19.0.4   kp-control-plane   <none>           <none>
+kube-system          kube-proxy-mrp2l                           1/1     Running            0              6m42s   172.19.0.4   kp-control-plane   <none>           <none>
+kube-system          kube-proxy-nqqqq                           1/1     Running            0              6m37s   172.19.0.3   kp-worker2         <none>           <none>
+kube-system          kube-proxy-qz84t                           1/1     Running            0              6m37s   172.19.0.2   kp-worker          <none>           <none>
+kube-system          kube-scheduler-kp-control-plane            1/1     Running            0              6m49s   172.19.0.4   kp-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-75f7fc7dc5-x4bds    1/1     Running            0              6m42s   10.244.0.4   kp-control-plane   <none>           <none>
+shop-prod            api-755fc44d56-gmp55                       0/1     OOMKilled          4 (2m4s ago)   2m55s   10.244.2.5   kp-worker          <none>           <none>
+shop-prod            batch-57d95d7f6b-kfdgk                     0/1     Pending            0              2m54s   <none>       <none>             <none>           <none>
+shop-prod            cart-676bc4b6bf-8vmzm                      0/1     CrashLoopBackOff   4 (79s ago)    2m55s   10.244.1.5   kp-worker2         <none>           <none>
+shop-prod            report-7dc94d5759-5txtq                    0/1     ImagePullBackOff   0              2m55s   10.244.2.6   kp-worker          <none>           <none>
+shop-prod            web-587bcb4dcb-29jqf                       1/1     Running            0              2m55s   10.244.2.4   kp-worker          <none>           <none>
+shop-prod            web-587bcb4dcb-5dwbs                       1/1     Running            0              2m55s   10.244.1.4   kp-worker2         <none>           <none>
+shop-prod            web-587bcb4dcb-c796b                       1/1     Running            0              2m55s   10.244.2.3   kp-worker          <none>           <none>

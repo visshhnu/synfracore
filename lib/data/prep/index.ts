@@ -6,8 +6,9 @@ import { homeHealth } from "./home-health";
 import { mis } from "./mis";
 import { excelVba } from "./excel-vba";
 import { devops } from "./devops";
+import { k8sOpenshift } from "./k8s-openshift";
 
-export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops];
+export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops, k8sOpenshift];
 
 export function getWorkbook(slug: string): PrepWorkbook | undefined {
   return prepWorkbooks.find((w) => w.slug === slug);

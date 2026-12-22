@@ -1,0 +1,42 @@
+{
+ "t09": {
+  "sha": "bc2aff5ebab5a4a451e208f3e804db914ba9089f7b13a2985bab69b19fd4d8a2",
+  "command": "# Count shop-prod pods by the STATUS column (4th column with -A).\nawk '$1 == \"shop-prod\" {print $4}' pods.txt | sort | uniq -c | sort -k1,1nr -k2",
+  "output": "      3 Running\n      1 CrashLoopBackOff\n      1 ImagePullBackOff\n      1 OOMKilled\n      1 Pending",
+  "exit": 0,
+  "engine": "every build (bash on the downloadable snapshot)",
+  "date": "every build"
+ },
+ "t10": {
+  "sha": "1537855af9168204b0a7503b28772a09ecfc2b6f5025414b77c4e8a8cc56a1aa",
+  "command": "# Every pod that is not Running, or Running but not all containers ready.\nawk 'NR > 1 { split($3, r, \"/\"); if ($4 != \"Running\" || r[1] != r[2]) print $1 \"/\" $2, $3, $4 }' pods.txt",
+  "output": "shop-prod/api-755fc44d56-gmp55 0/1 OOMKilled\nshop-prod/batch-57d95d7f6b-kfdgk 0/1 Pending\nshop-prod/cart-676bc4b6bf-8vmzm 0/1 CrashLoopBackOff\nshop-prod/report-7dc94d5759-5txtq 0/1 ImagePullBackOff",
+  "exit": 0,
+  "engine": "every build (bash on the downloadable snapshot)",
+  "date": "every build"
+ },
+ "t11": {
+  "sha": "37c0c13958d32ad77d2a25e3d4662935eb44e4769f2376f92ee9e66c7c15dd89",
+  "command": "# The RESTARTS column can hold \"4 (2m4s ago)\": three words, not one.\necho \"naive: AGE is column 6\"\nawk '$1 == \"shop-prod\" {print $2, \"AGE=\" $6}' pods.txt | head -3\necho \"safe: count columns from the right for the fixed ones\"\nawk '$1 == \"shop-prod\" {print $2, \"NODE=\" $(NF-2)}' pods.txt | head -3",
+  "output": "naive: AGE is column 6\napi-755fc44d56-gmp55 AGE=(2m4s\nbatch-57d95d7f6b-kfdgk AGE=2m54s\ncart-676bc4b6bf-8vmzm AGE=(79s\nsafe: count columns from the right for the fixed ones\napi-755fc44d56-gmp55 NODE=kp-worker\nbatch-57d95d7f6b-kfdgk NODE=<none>\ncart-676bc4b6bf-8vmzm NODE=kp-worker2",
+  "exit": 0,
+  "engine": "every build (bash on the downloadable snapshot)",
+  "date": "every build"
+ },
+ "t12": {
+  "sha": "38768ff8b3899628ca52ae6375d34ae985ed279ff65a73034327b9f6fcace3b4",
+  "command": "# Warning events, grouped by REASON.\nawk 'NR > 1 && $2 == \"Warning\" {print $3}' events.txt | sort | uniq -c | sort -k1,1nr -k2",
+  "output": "      3 Failed\n      2 BackOff\n      1 FailedScheduling",
+  "exit": 0,
+  "engine": "every build (bash on the downloadable snapshot)",
+  "date": "every build"
+ },
+ "t13": {
+  "sha": "e900841bce857abb9e415d878eb3326e4600ec8ee226084691e7d886e2333fe1",
+  "command": "# Why is the Pending pod not scheduled? The scheduler says it in the event.\ngrep FailedScheduling events.txt | awk '{print $4}'\ngrep FailedScheduling events.txt | sed 's/.*FailedScheduling *[^ ]* *//' | cut -d. -f1",
+  "output": "pod/batch-57d95d7f6b-kfdgk\n0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu",
+  "exit": 0,
+  "engine": "every build (bash on the downloadable snapshot)",
+  "date": "every build"
+ }
+}

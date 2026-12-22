@@ -1,0 +1,394 @@
+{
+ "c01": {
+  "sha": "b9781bbc370a2b35fbf2122222c573d9bae916564d3d8fbef51fc915c81f0381",
+  "command": "kubectl create namespace c01 > /dev/null\nkubectl -n c01 create deployment shop --image=nginx:1.29-alpine --replicas=2 > /dev/null\nkubectl -n c01 rollout status deployment/shop --timeout=120s | tail -1\npod=$(kubectl -n c01 get pods -l app=shop -o jsonpath='{.items[0].metadata.name}')\nkubectl -n c01 get pod \"$pod\" -o jsonpath='pod owner:        {.metadata.ownerReferences[0].kind}/{.metadata.ownerReferences[0].name}{\"\\n\"}'\nrs=$(kubectl -n c01 get pod \"$pod\" -o jsonpath='{.metadata.ownerReferences[0].name}')\nkubectl -n c01 get replicaset \"$rs\" -o jsonpath='replicaset owner: {.metadata.ownerReferences[0].kind}/{.metadata.ownerReferences[0].name}{\"\\n\"}'\nkubectl delete namespace c01 --wait=false > /dev/null",
+  "output": "deployment \"shop\" successfully rolled out\npod owner:        ReplicaSet/shop-55b8c88c8\nreplicaset owner: Deployment/shop",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c02": {
+  "sha": "699eb3cae5c343e6471f2c2b66029c734b977d4fc49a97caaa4b4af3ebde4f7d",
+  "command": "kubectl create namespace c02 > /dev/null\nkubectl -n c02 create deployment shop --image=nginx:1.29-alpine --replicas=3 > /dev/null\nkubectl -n c02 rollout status deployment/shop --timeout=120s | tail -1\nkubectl -n c02 set image deployment/shop nginx=nginx:9.99-synfra > /dev/null\nkubectl -n c02 rollout status deployment/shop --timeout=25s > /dev/null 2>&1 || echo \"rollout stalled after 25 s: the new pods cannot pull their image\"\necho \"ready pods during the bad rollout: $(kubectl -n c02 get deployment shop -o jsonpath='{.status.readyReplicas}')\"\nkubectl -n c02 rollout undo deployment/shop > /dev/null\nkubectl -n c02 rollout status deployment/shop --timeout=120s | tail -1\nkubectl -n c02 get deployment shop -o jsonpath='image now: {.spec.template.spec.containers[0].image}{\"\\n\"}'\nkubectl delete namespace c02 --wait=false > /dev/null",
+  "output": "deployment \"shop\" successfully rolled out\nrollout stalled after 25 s: the new pods cannot pull their image\nready pods during the bad rollout: 3\ndeployment \"shop\" successfully rolled out\nimage now: nginx:1.29-alpine",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c03": {
+  "sha": "615b6368867982032730e4cd21d95f656fa2cb0f745a1ac120311697a8309900",
+  "command": "kubectl create namespace c03 > /dev/null\nkubectl -n c03 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Service\nmetadata: { name: db }\nspec:\n  clusterIP: None\n  selector: { app: db }\n  ports: [{ port: 80 }]\n---\napiVersion: apps/v1\nkind: StatefulSet\nmetadata: { name: db }\nspec:\n  serviceName: db\n  replicas: 3\n  selector: { matchLabels: { app: db } }\n  template:\n    metadata: { labels: { app: db } }\n    spec:\n      containers: [{ name: db, image: nginx:1.29-alpine }]\nYAML\nkubectl -n c03 rollout status statefulset/db --timeout=180s | tail -1\nkubectl -n c03 get pods -l app=db -o name\nkubectl -n c03 run dnsq --image=busybox:1.37 --restart=Never -q -i --rm -- nslookup db-1.db.c03.svc.cluster.local 2>/dev/null | grep -E '^Name:' | sort -u\nkubectl delete namespace c03 --wait=false > /dev/null",
+  "output": "partitioned roll out complete: 3 new pods have been updated...\npod/db-0\npod/db-1\npod/db-2\nName:\tdb-1.db.c03.svc.cluster.local",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c04": {
+  "sha": "92a5efabdf3c38fe681be805174da9bee4e218be09ddf29d55e440f070c2d20f",
+  "command": "kubectl create namespace c04 > /dev/null\nkubectl -n c04 apply -f - > /dev/null <<'YAML'\napiVersion: batch/v1\nkind: Job\nmetadata: { name: tally }\nspec:\n  completions: 3\n  parallelism: 2\n  backoffLimit: 2\n  template:\n    spec:\n      restartPolicy: Never\n      containers: [{ name: tally, image: busybox:1.37, command: [\"sh\", \"-c\", \"echo counted\"] }]\nYAML\nkubectl -n c04 wait --for=condition=Complete job/tally --timeout=120s\nkubectl -n c04 get job tally -o jsonpath='succeeded: {.status.succeeded}{\"\\n\"}'\nkubectl -n c04 create cronjob nightly --image=busybox:1.37 --schedule='30 1 * * *' -- sh -c 'echo nightly report' > /dev/null\nkubectl -n c04 create job nightly-manual --from=cronjob/nightly > /dev/null\nkubectl -n c04 wait --for=condition=Complete job/nightly-manual --timeout=120s\nkubectl -n c04 logs job/nightly-manual\nkubectl delete namespace c04 --wait=false > /dev/null",
+  "output": "job.batch/tally condition met\nsucceeded: 3\njob.batch/nightly-manual condition met\nnightly report",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c05": {
+  "sha": "88ed9731c88ae8fd72c745027d05dc04d1bf301fc91916b6d27d115ba5281823",
+  "command": "kubectl create namespace c05 > /dev/null\nkubectl -n c05 create configmap app --from-literal=MODE=blue > /dev/null\nkubectl -n c05 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: show }\nspec:\n  containers:\n    - name: show\n      image: busybox:1.37\n      command: [\"sleep\", \"600\"]\n      env: [{ name: MODE, valueFrom: { configMapKeyRef: { name: app, key: MODE } } }]\n      volumeMounts: [{ name: cfg, mountPath: /cfg }]\n  volumes: [{ name: cfg, configMap: { name: app } }]\nYAML\nkubectl -n c05 wait --for=condition=Ready pod/show --timeout=120s > /dev/null\nkubectl -n c05 create configmap app --from-literal=MODE=green --dry-run=client -o yaml | kubectl -n c05 apply -f - > /dev/null\nfor i in $(seq 1 40); do [ \"$(kubectl -n c05 exec show -- cat /cfg/MODE)\" = green ] && break; sleep 3; done\necho \"file: $(kubectl -n c05 exec show -- cat /cfg/MODE)\"\necho \"env:  $(kubectl -n c05 exec show -- printenv MODE)\"\nkubectl delete namespace c05 --wait=false > /dev/null",
+  "output": "file: green\nenv:  blue",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c06": {
+  "sha": "59737495a7b39b06adcd29e8a5c1b9abd12ddf59ba021176a5fcf54a88df842c",
+  "command": "kubectl create namespace c06 > /dev/null\nfor p in web:prod web:dev api:dev db:dev; do\n  kubectl -n c06 run \"${p%%:*}-${p##*:}\" --image=busybox:1.37 --labels=\"tier=${p%%:*},env=${p##*:}\" -- sleep 600 > /dev/null\ndone\nkubectl -n c06 get pods -l 'tier in (web,api),env!=prod' -o name | sort\nkubectl delete namespace c06 --wait=false > /dev/null",
+  "output": "pod/api-dev\npod/web-dev",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c07": {
+  "sha": "c79d433d34dfc700ffbe04d8539c9a905e3aa539bac0c88130e93e9315a1fe49",
+  "command": "kubectl create namespace c07 > /dev/null\nkubectl -n c07 apply -f - > /dev/null <<'YAML'\napiVersion: batch/v1\nkind: Job\nmetadata: { name: report }\nspec:\n  template:\n    spec:\n      restartPolicy: Never\n      initContainers:\n        - name: log-shipper\n          image: busybox:1.37\n          restartPolicy: Always\n          command: [\"sh\", \"-c\", \"echo shipper up; while true; do sleep 5; done\"]\n      containers:\n        - name: report\n          image: busybox:1.37\n          command: [\"sh\", \"-c\", \"echo report done\"]\nYAML\nkubectl -n c07 wait --for=condition=Complete job/report --timeout=120s\nkubectl -n c07 logs job/report -c log-shipper\nkubectl -n c07 logs job/report -c report\nkubectl delete namespace c07 --wait=false > /dev/null",
+  "output": "job.batch/report condition met\nshipper up\nreport done",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c08": {
+  "sha": "0b4f1a72dab82c22e202dd104ca4d3eecbe5030106f7c964542aa4089dbd6c66",
+  "command": "kubectl create namespace c08 > /dev/null\nkubectl -n c08 create deployment shop --image=nginx:1.29-alpine --replicas=2 > /dev/null\nkubectl -n c08 rollout status deployment/shop --timeout=120s | tail -1\nkubectl -n c08 delete deployment shop --cascade=orphan\nsleep 2\necho \"deployments: $(kubectl -n c08 get deployments --no-headers 2>/dev/null | wc -l)\"\necho \"replicasets: $(kubectl -n c08 get replicasets --no-headers | wc -l)\"\necho \"pods running: $(kubectl -n c08 get pods --field-selector=status.phase=Running --no-headers | wc -l)\"\nkubectl delete namespace c08 --wait=false > /dev/null",
+  "output": "deployment \"shop\" successfully rolled out\ndeployment.apps \"shop\" deleted from c08 namespace\ndeployments: 0\nreplicasets: 1\npods running: 2",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c09": {
+  "sha": "9cdaf06f4eeadc2047ac0ddd00297647be1d29224b6bcbf5639e948b6cce584f",
+  "command": "kubectl api-resources --no-headers | awk '$NF ~ /^(Deployment|CronJob|HorizontalPodAutoscaler|Ingress)$/ {print $NF, $(NF-2)}' | sort\nkubectl explain cronjob | head -2",
+  "output": "CronJob batch/v1\nDeployment apps/v1\nHorizontalPodAutoscaler autoscaling/v2\nIngress networking.k8s.io/v1\nGROUP:      batch\nKIND:       CronJob",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "g01": {
+  "sha": "5afc9349be8e6f66eeb1f9f6699a02e4241ce27fbd3ce2a8e9f276baf4605715",
+  "command": "helm create shop > /dev/null\nhelm lint shop | tail -1\nhelm template web shop --set replicaCount=3 | grep -E '^kind:|replicas:' | sort | uniq -c\nhelm template web shop --set image.tag=1.29-alpine | grep 'image:' | sed 's/^ *//'",
+  "output": "1 chart(s) linted, 0 chart(s) failed\n      1   replicas: 3\n      1 kind: Deployment\n      1 kind: Pod\n      1 kind: Service\n      1 kind: ServiceAccount\nimage: \"nginx:1.29-alpine\"\nimage: busybox",
+  "exit": 0,
+  "engine": "Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "g02": {
+  "sha": "06f34d2e8776bb65ffac778d8b3504fa9e589aef8e96fbe0656c7d841eac56e0",
+  "command": "kubectl create namespace g02 > /dev/null\nhelm create shop > /dev/null\nhelm install web shop -n g02 --set image.tag=1.29-alpine --wait --timeout 120s > /dev/null\nhelm upgrade web shop -n g02 --set image.tag=9.99-synfra --wait --timeout 30s --rollback-on-failure 2>&1 | grep -oE 'UPGRADE FAILED|rollback.*succeeded|release web failed.*' | head -2\nhelm history web -n g02 -o json | jq -r '.[] | \"\\(.revision)  \\(.status)  \\(.description | .[0:40])\"'\nhelm get values web -n g02\nhelm uninstall web -n g02 > /dev/null\nkubectl delete namespace g02 --wait=false > /dev/null",
+  "output": "UPGRADE FAILED\nrelease web failed, and has been rolled back due to rollback-on-failure being set: resource Deployment/g02/web-shop not ready. status: InProgress, message: Pending termination: 1\n1  superseded  Install complete\n2  failed  Upgrade \"web\" failed: resource Deploymen\n3  deployed  Rollback to 1\nUSER-SUPPLIED VALUES:\nimage:\n  tag: 1.29-alpine",
+  "exit": 0,
+  "engine": "Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "g03": {
+  "sha": "27b169adb4af4e3d858b5ea5b48bc28ab12fc48d6a2e398e345bdf6fbbfe6b5c",
+  "command": "helm create shop > /dev/null\nprintf 'replicaCount: 2\\nservice:\\n  port: 8080\\n' > prod.yaml\nprintf 'replicaCount: 4\\n' > override.yaml\nhelm template web shop -f prod.yaml -f override.yaml --set replicaCount=5 | grep -E '^  replicas:|port: 8080' | sort -u | sed 's/^ *//'",
+  "output": "- port: 8080\nreplicas: 5",
+  "exit": 0,
+  "engine": "Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n01": {
+  "sha": "e99f21f316f28ff87b7d6696e7030bd1cd019eb01e5f96dd153e5b7277746c42",
+  "command": "kubectl create namespace n01 > /dev/null\nkubectl -n n01 create deployment shop --image=nginx:1.29-alpine --replicas=2 > /dev/null\nkubectl -n n01 expose deployment shop --port=80 > /dev/null\nkubectl -n n01 create service nodeport shop-np --tcp=80:80 > /dev/null\nkubectl -n n01 set selector service/shop-np app=shop > /dev/null\nkubectl -n n01 rollout status deployment/shop --timeout=120s | tail -1\nkubectl -n n01 get services -o custom-columns=NAME:.metadata.name,TYPE:.spec.type,PORTS:.spec.ports[0].port,NODEPORT:.spec.ports[0].nodePort --sort-by=.metadata.name\necho \"pod IPs behind shop: $(kubectl -n n01 get endpointslices -l kubernetes.io/service-name=shop -o jsonpath='{.items[*].endpoints[*].addresses[0]}' | wc -w)\"\nnode=$(kubectl get node kp-worker -o jsonpath='{.status.addresses[?(@.type==\"InternalIP\")].address}')\nport=$(kubectl -n n01 get service shop-np -o jsonpath='{.spec.ports[0].nodePort}')\nkubectl -n n01 run c --image=busybox:1.37 --restart=Never -- wget -qO- -T 5 \"http://$node:$port\" > /dev/null\nkubectl -n n01 wait --for=jsonpath='{.status.phase}'=Succeeded pod/c --timeout=60s > /dev/null\nkubectl -n n01 logs c | grep -o '<title>.*</title>'\nkubectl delete namespace n01 --wait=false > /dev/null",
+  "output": "deployment \"shop\" successfully rolled out\nNAME      TYPE        PORTS   NODEPORT\nshop      ClusterIP   80      <none>\nshop-np   NodePort    80      32497\npod IPs behind shop: 2\n<title>Welcome to nginx!</title>",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n02": {
+  "sha": "676e72e6db4355cfa37b5fa701d3c20824b645408155b0ae2ff6560ac6effc78",
+  "command": "kubectl create namespace n02 > /dev/null\nkubectl create namespace n02-other > /dev/null\nkubectl -n n02-other create deployment billing --image=nginx:1.29-alpine > /dev/null\nkubectl -n n02-other expose deployment billing --port=80 > /dev/null\nkubectl -n n02-other rollout status deployment/billing --timeout=120s | tail -1\nkubectl -n n02 run c --image=busybox:1.37 --restart=Never -q -i --rm -- sh -c '\n  grep ^search /etc/resolv.conf\n  for n in billing billing.n02-other billing.n02-other.svc.cluster.local; do\n    if wget -q -O /dev/null -T 3 \"http://$n\"; then echo \"$n -> answers\"; else echo \"$n -> no answer\"; fi\n  done'\nkubectl delete namespace n02 n02-other --wait=false > /dev/null",
+  "output": "deployment \"billing\" successfully rolled out\nsearch n02.svc.cluster.local svc.cluster.local cluster.local\nbilling -> no answer\nbilling.n02-other -> answers\nbilling.n02-other.svc.cluster.local -> answers",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n03": {
+  "sha": "e8c0886b3dd5ccf2bf980383307180347156322bb15479ecb82223cd49b17d77",
+  "command": "kubectl create namespace n03 > /dev/null\nkubectl -n n03 create deployment db --image=nginx:1.29-alpine > /dev/null\nkubectl -n n03 expose deployment db --port=80 > /dev/null\nkubectl -n n03 rollout status deployment/db --timeout=120s | tail -1\ntry() { kubectl -n n03 run \"c$1\" --image=busybox:1.37 --labels=\"app=$2\" --restart=Never -q -i --rm -- wget -qO- -T 3 http://db > /dev/null 2>&1 && echo open || echo blocked; }\necho \"before any policy, from app=web:   $(try 1 web)\"\nkubectl -n n03 apply -f - > /dev/null <<'YAML'\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata: { name: default-deny-ingress }\nspec: { podSelector: {}, policyTypes: [Ingress] }\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata: { name: db-from-api }\nspec:\n  podSelector: { matchLabels: { app: db } }\n  policyTypes: [Ingress]\n  ingress:\n    - from: [{ podSelector: { matchLabels: { app: api } } }]\n      ports: [{ port: 80, protocol: TCP }]\nYAML\nsleep 3\necho \"after the policies, from app=web:  $(try 2 web)\"\necho \"after the policies, from app=api:  $(try 3 api)\"\nkubectl delete namespace n03 --wait=false > /dev/null",
+  "output": "deployment \"db\" successfully rolled out\nbefore any policy, from app=web:   open\nafter the policies, from app=web:  blocked\nafter the policies, from app=api:  open",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n04": {
+  "sha": "7a319d3537b37c50d6944608b1670d0a448f96f3515ef19328a86a1d2bb3fcfd",
+  "command": "kubectl create namespace n04 > /dev/null\nfor app in shop blog; do\n  kubectl -n n04 create deployment $app --image=registry.k8s.io/e2e-test-images/agnhost:2.53 -- /agnhost netexec --http-port=8080 > /dev/null\n  kubectl -n n04 expose deployment $app --port=80 --target-port=8080 > /dev/null\ndone\nkubectl -n n04 apply -f - > /dev/null <<'YAML'\napiVersion: gateway.networking.k8s.io/v1\nkind: Gateway\nmetadata: { name: web }\nspec:\n  gatewayClassName: eg\n  listeners: [{ name: http, protocol: HTTP, port: 80 }]\n---\napiVersion: gateway.networking.k8s.io/v1\nkind: HTTPRoute\nmetadata: { name: shop }\nspec:\n  parentRefs: [{ name: web }]\n  hostnames: [\"shop.synfracore.test\"]\n  rules: [{ backendRefs: [{ name: shop, port: 80 }] }]\n---\napiVersion: gateway.networking.k8s.io/v1\nkind: HTTPRoute\nmetadata: { name: blog }\nspec:\n  parentRefs: [{ name: web }]\n  hostnames: [\"blog.synfracore.test\"]\n  rules: [{ backendRefs: [{ name: blog, port: 80 }] }]\nYAML\nkubectl -n n04 rollout status deployment/shop deployment/blog --timeout=120s > /dev/null\nkubectl -n n04 wait --for=condition=Programmed gateway/web --timeout=180s\ngw=$(kubectl -n n04 get gateway web -o jsonpath='{.status.addresses[0].value}')\nkubectl -n n04 run c --image=busybox:1.37 --restart=Never -q -i --rm -- sh -c \"\n  for h in shop blog; do echo \\\"\\$h.synfracore.test -> \\$(wget -qO- -T 5 --header \\\"Host: \\$h.synfracore.test\\\" http://$gw/hostname | cut -d- -f1)\\\"; done\"\nkubectl -n n04 get httproute -o custom-columns=ROUTE:.metadata.name,HOST:.spec.hostnames[0],ACCEPTED:.status.parents[0].conditions[0].status\nkubectl delete namespace n04 --wait=false > /dev/null",
+  "output": "gateway.gateway.networking.k8s.io/web condition met\nshop.synfracore.test -> shop\nblog.synfracore.test -> blog\nROUTE   HOST                   ACCEPTED\nblog    blog.synfracore.test   True\nshop    shop.synfracore.test   True",
+  "exit": 0,
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n05": {
+  "sha": "9a47def128bb7b98f1a948ce0e8a98e9cf13ed0b0f12699d23a2532665e10f0b",
+  "command": "kubectl create namespace n05 > /dev/null\nfor v in v1 v2; do\n  kubectl -n n05 create deployment shop-$v --image=registry.k8s.io/e2e-test-images/agnhost:2.53 -- /agnhost netexec --http-port=8080 > /dev/null\n  kubectl -n n05 expose deployment shop-$v --port=80 --target-port=8080 > /dev/null\ndone\nkubectl -n n05 apply -f - > /dev/null <<'YAML'\napiVersion: gateway.networking.k8s.io/v1\nkind: Gateway\nmetadata: { name: web }\nspec:\n  gatewayClassName: eg\n  listeners: [{ name: http, protocol: HTTP, port: 80 }]\n---\napiVersion: gateway.networking.k8s.io/v1\nkind: HTTPRoute\nmetadata: { name: shop }\nspec:\n  parentRefs: [{ name: web }]\n  rules:\n    - backendRefs:\n        - { name: shop-v1, port: 80, weight: 90 }\n        - { name: shop-v2, port: 80, weight: 10 }\nYAML\nkubectl -n n05 rollout status deployment/shop-v1 deployment/shop-v2 --timeout=120s > /dev/null\nkubectl -n n05 wait --for=condition=Programmed gateway/web --timeout=180s\ngw=$(kubectl -n n05 get gateway web -o jsonpath='{.status.addresses[0].value}')\nkubectl -n n05 run c --image=busybox:1.37 --restart=Never -q -i --rm -- sh -c \"\n  for i in \\$(seq 1 200); do wget -qO- -T 5 http://$gw/hostname; echo; done | cut -d- -f1,2 | sort | uniq -c\"\nkubectl delete namespace n05 --wait=false > /dev/null",
+  "output": "gateway.gateway.networking.k8s.io/web condition met\n    180 shop-v1\n     20 shop-v2",
+  "exit": 0,
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n06": {
+  "sha": "89d57b08e52c37dc82c536fb8eccc2b46c48b81c49437d6ce512b7656f90a4c8",
+  "command": "kubectl create namespace n06 > /dev/null\nkubectl -n n06 create deployment admin --image=nginx:1.29-alpine > /dev/null\nkubectl -n n06 expose deployment admin --port=80 > /dev/null\nkubectl -n n06 rollout status deployment/admin --timeout=120s | tail -1\nkubectl -n n06 port-forward service/admin 8080:80 > /tmp/pf.log 2>&1 &\npf=$!\nfor i in $(seq 1 20); do grep -q Forwarding /tmp/pf.log && break; sleep 1; done\nhead -1 /tmp/pf.log\ncurl -s http://127.0.0.1:8080 | grep -o '<title>.*</title>'\nkill $pf\nkubectl delete namespace n06 --wait=false > /dev/null",
+  "output": "deployment \"admin\" successfully rolled out\nForwarding from 127.0.0.1:8080 -> 80\n<title>Welcome to nginx!</title>",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "o01": {
+  "sha": "c420c5fdf2b1e1c8095cc78633f34732c5c2a6a3dda00fef3f91e3b7799651c6",
+  "command": "kubectl create namespace o01 > /dev/null\nkubectl -n o01 create deployment pay --image=nginx:1.29-alpine --replicas=2 > /dev/null\nkubectl -n o01 create poddisruptionbudget pay --selector=app=pay --min-available=2 > /dev/null\nkubectl -n o01 rollout status deployment/pay --timeout=120s | tail -1\nnode=$(kubectl -n o01 get pods -l app=pay -o jsonpath='{.items[0].spec.nodeName}')\nkubectl cordon \"$node\"\nkubectl drain \"$node\" --ignore-daemonsets --delete-emptydir-data --pod-selector=app=pay --timeout=20s 2>&1 | grep -oE 'Cannot evict pod as it would violate the pod.s disruption budget' | sort -u\nkubectl -n o01 patch poddisruptionbudget pay --type=merge -p '{\"spec\":{\"minAvailable\":1}}' > /dev/null\nkubectl drain \"$node\" --ignore-daemonsets --delete-emptydir-data --pod-selector=app=pay --timeout=120s 2>&1 | grep -E 'evicted|drained' | sed 's/pod-[a-z0-9-]*/pod/' | sed 's/pay-[a-z0-9-]*/pay-<pod>/'\nkubectl uncordon \"$node\"\nkubectl delete namespace o01 --wait=false > /dev/null",
+  "output": "deployment \"pay\" successfully rolled out\nnode/kp-worker cordoned\nCannot evict pod as it would violate the pod's disruption budget\npod/pay-<pod> evicted\nnode/kp-worker drained\nnode/kp-worker uncordoned",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "o02": {
+  "sha": "dd2fa3269035da80d4f151dfed29de5b1dd35260a15dfa006f4c8308eec2019a",
+  "command": "# Inside the etcd static pod on the control-plane node (kubeadm layout).\nkubectl -n kube-system exec etcd-kp-control-plane -- etcdctl \\\n  --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt \\\n  --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key \\\n  snapshot save /var/lib/etcd/practice-snapshot.db 2>&1 | grep -o 'Snapshot saved at.*'\nkubectl -n kube-system exec etcd-kp-control-plane -- etcdutl snapshot status /var/lib/etcd/practice-snapshot.db -w table | head -5\nkubectl -n kube-system exec etcd-kp-control-plane -- etcdutl version | head -1\n# The etcd image has no shell or rm: delete the practice file from the node.\nkubectl create namespace o02 > /dev/null\nkubectl -n o02 debug node/kp-control-plane -q --profile=sysadmin --image=busybox:1.37 -- sleep 300 > /dev/null\npod=$(kubectl -n o02 get pods -o name | head -1)\nkubectl -n o02 wait --for=condition=Ready \"$pod\" --timeout=120s > /dev/null\nkubectl -n o02 exec \"$pod\" -- chroot /host rm /var/lib/etcd/practice-snapshot.db && echo \"practice snapshot removed from the node\"\nkubectl delete namespace o02 --wait=false > /dev/null",
+  "output": "Snapshot saved at /var/lib/etcd/practice-snapshot.db\n┌──────────┬──────────┬────────────┬────────────┬─────────┐\n│   HASH   │ REVISION │ TOTAL KEYS │ TOTAL SIZE │ VERSION │\n├──────────┼──────────┼────────────┼────────────┼─────────┤\n│ fc94cad2 │    20267 │        558 │      15 MB │   3.7.0 │\n└──────────┴──────────┴────────────┴────────────┴─────────┘\netcdutl version: 3.7.0\npractice snapshot removed from the node",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "o03": {
+  "sha": "c4ac6b5400814b3541998b0c567d462f3f5a10204329ff95bc0da6e73dd16f61",
+  "command": "kubectl create namespace o03 > /dev/null\n# A node debug pod that waits, so we can run commands on the node's own files.\nkubectl -n o03 debug node/kp-control-plane -q --profile=sysadmin --image=busybox:1.37 -- sleep 300 > /dev/null\npod=$(kubectl -n o03 get pods -o name | head -1)\nkubectl -n o03 wait --for=condition=Ready \"$pod\" --timeout=120s > /dev/null\nkubectl -n o03 exec \"$pod\" -- chroot /host kubeadm certs check-expiration 2>/dev/null | grep -E '^(CERTIFICATE|admin.conf|apiserver |ca )' | tr -s ' '\nkubectl delete namespace o03 --wait=false > /dev/null",
+  "output": "CERTIFICATE EXPIRES RESIDUAL TIME CERTIFICATE AUTHORITY EXTERNALLY MANAGED\nadmin.conf Dec 22, 2027 18:19 UTC 364d ca no\napiserver Dec 22, 2027 18:19 UTC 364d ca no\nCERTIFICATE AUTHORITY EXPIRES RESIDUAL TIME EXTERNALLY MANAGED\nca Dec 19, 2036 18:19 UTC 9y no",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "o04": {
+  "sha": "c75df451f4158b4212e4f3053e9da695f90f1a1b75e64b01fd66982848503708",
+  "command": "kubectl create namespace o04 > /dev/null\n# A request for an API version that is still served but deprecated is counted\n# by the API server. (Removed versions are not served at all.)\nkubectl get --raw /apis/flowcontrol.apiserver.k8s.io > /dev/null 2>&1\nkubectl -n o04 get endpoints > /dev/null 2>&1\nkubectl get --raw /metrics | grep '^apiserver_requested_deprecated_apis' | sed 's/{/ {/' | awk '{print $2}' | sort -u | head -5\nkubectl delete namespace o04 --wait=false > /dev/null",
+  "output": "{group=\"\",removed_release=\"\",resource=\"endpoints\",subresource=\"\",version=\"v1\"}",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s01": {
+  "sha": "e7ba05c92b28106eaee904635399ab9edda12cca90db61574c73d86c9fab717d",
+  "command": "kubectl create namespace s01 > /dev/null\nkubectl -n s01 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: guaranteed }\nspec:\n  containers: [{ name: c, image: busybox:1.37, command: [\"sleep\", \"600\"],\n    resources: { requests: { cpu: 100m, memory: 64Mi }, limits: { cpu: 100m, memory: 64Mi } } }]\n---\napiVersion: v1\nkind: Pod\nmetadata: { name: burstable }\nspec:\n  containers: [{ name: c, image: busybox:1.37, command: [\"sleep\", \"600\"],\n    resources: { requests: { cpu: 50m, memory: 32Mi }, limits: { memory: 64Mi } } }]\n---\napiVersion: v1\nkind: Pod\nmetadata: { name: besteffort }\nspec:\n  containers: [{ name: c, image: busybox:1.37, command: [\"sleep\", \"600\"] }]\nYAML\nkubectl -n s01 get pods -o custom-columns=POD:.metadata.name,QOS:.status.qosClass --sort-by=.metadata.name\nkubectl delete namespace s01 --wait=false > /dev/null",
+  "output": "POD          QOS\nbesteffort   BestEffort\nburstable    Burstable\nguaranteed   Guaranteed",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s02": {
+  "sha": "d1e8180cba79e1285e0403ccd5310f7347a09c906aa9e6342abce03fef38d3e3",
+  "command": "kubectl create namespace s02 > /dev/null\nkubectl -n s02 run big --image=busybox:1.37 --restart=Never --overrides='{\"spec\":{\"containers\":[{\"name\":\"big\",\"image\":\"busybox:1.37\",\"command\":[\"sleep\",\"600\"],\"resources\":{\"requests\":{\"cpu\":\"64\"}}}]}}' > /dev/null\nsleep 5\nkubectl -n s02 get pod big --no-headers | awk '{print $1, $3}'\nkubectl -n s02 events --for pod/big --types=Warning | grep -o 'FailedScheduling.*' | sed 's/ preemption:.*//'\nkubectl delete namespace s02 --wait=false > /dev/null",
+  "output": "big Pending\nFailedScheduling   Pod/big   0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu.",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s03": {
+  "sha": "3b3cfe24146bac5af152cac4ada59c101a854270b1d4c412fee31617564bbd49",
+  "command": "kubectl create namespace s03 > /dev/null\nkubectl taint node kp-worker2 dedicated=batch:NoSchedule > /dev/null\nkubectl -n s03 create deployment web --image=nginx:1.29-alpine --replicas=4 > /dev/null\nkubectl -n s03 rollout status deployment/web --timeout=120s | tail -1\necho \"web pods per node:\"; kubectl -n s03 get pods -l app=web -o jsonpath='{range .items[*]}{.spec.nodeName}{\"\\n\"}{end}' | sort | uniq -c\nkubectl -n s03 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: batch }\nspec:\n  nodeSelector: { kubernetes.io/hostname: kp-worker2 }\n  tolerations: [{ key: dedicated, operator: Equal, value: batch, effect: NoSchedule }]\n  containers: [{ name: c, image: busybox:1.37, command: [\"sleep\", \"600\"] }]\nYAML\nkubectl -n s03 wait --for=condition=Ready pod/batch --timeout=120s > /dev/null\nkubectl -n s03 get pod batch -o jsonpath='batch pod runs on: {.spec.nodeName}{\"\\n\"}'\nkubectl taint node kp-worker2 dedicated=batch:NoSchedule- > /dev/null\nkubectl delete namespace s03 --wait=false > /dev/null",
+  "output": "deployment \"web\" successfully rolled out\nweb pods per node:\n      4 kp-worker\nbatch pod runs on: kp-worker2",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s04": {
+  "sha": "b93ac74d59cb1873b8eac33432ba7e7f36041d914d3ad5b433be4170e48af609",
+  "command": "kubectl create namespace s04 > /dev/null\nkubectl label node kp-worker disk=ssd > /dev/null\nkubectl -n s04 apply -f - > /dev/null <<'YAML'\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: search }\nspec:\n  replicas: 3\n  selector: { matchLabels: { app: search } }\n  template:\n    metadata: { labels: { app: search } }\n    spec:\n      affinity:\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n              - matchExpressions: [{ key: disk, operator: In, values: [ssd] }]\n      containers: [{ name: c, image: nginx:1.29-alpine }]\nYAML\nkubectl -n s04 rollout status deployment/search --timeout=120s | tail -1\nkubectl -n s04 get pods -l app=search -o jsonpath='{range .items[*]}{.spec.nodeName}{\"\\n\"}{end}' | sort | uniq -c\nkubectl label node kp-worker disk- > /dev/null\nkubectl delete namespace s04 --wait=false > /dev/null",
+  "output": "deployment \"search\" successfully rolled out\n      3 kp-worker",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s05": {
+  "sha": "1c42c334f3c45d01cfcb5c9501e8f0000ef183093913fb11007cec2d93082557",
+  "command": "kubectl create namespace s05 > /dev/null\nkubectl -n s05 apply -f - > /dev/null <<'YAML'\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: cache }\nspec:\n  replicas: 3\n  selector: { matchLabels: { app: cache } }\n  template:\n    metadata: { labels: { app: cache } }\n    spec:\n      affinity:\n        podAntiAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            - labelSelector: { matchLabels: { app: cache } }\n              topologyKey: kubernetes.io/hostname\n      containers: [{ name: c, image: nginx:1.29-alpine }]\nYAML\nsleep 25\nkubectl -n s05 get pods -l app=cache -o custom-columns=STATUS:.status.phase,NODE:.spec.nodeName --no-headers | sort\nkubectl -n s05 get events --field-selector reason=FailedScheduling -o jsonpath='{.items[0].message}' | sed 's/ preemption:.*//'; echo\nkubectl delete namespace s05 --wait=false > /dev/null",
+  "output": "Pending   <none>\nRunning   kp-worker\nRunning   kp-worker2\n0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match pod anti-affinity rules.",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s06": {
+  "sha": "00e01d7705ef671c6c1433f7a59a1c847c437ee48511ba96ffbc2cc48ab73d4d",
+  "command": "kubectl create namespace s06 > /dev/null\nkubectl -n s06 apply -f - > /dev/null <<'YAML'\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: api }\nspec:\n  replicas: 4\n  selector: { matchLabels: { app: api } }\n  template:\n    metadata: { labels: { app: api } }\n    spec:\n      topologySpreadConstraints:\n        - maxSkew: 1\n          topologyKey: kubernetes.io/hostname\n          whenUnsatisfiable: DoNotSchedule\n          nodeTaintsPolicy: Honor   # skip nodes whose taints these pods do not tolerate\n          labelSelector: { matchLabels: { app: api } }\n      containers: [{ name: c, image: nginx:1.29-alpine }]\nYAML\nkubectl -n s06 rollout status deployment/api --timeout=120s | tail -1\nkubectl -n s06 get pods -l app=api -o jsonpath='{range .items[*]}{.spec.nodeName}{\"\\n\"}{end}' | sort | uniq -c\nkubectl delete namespace s06 --wait=false > /dev/null",
+  "output": "deployment \"api\" successfully rolled out\n      2 kp-worker\n      2 kp-worker2",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s07": {
+  "sha": "4e8a040816e47f89e188da8d9363ca6adcacfaff2a91153883451344662742ab",
+  "command": "kubectl create namespace s07 > /dev/null\nkubectl -n s07 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: LimitRange\nmetadata: { name: defaults }\nspec:\n  limits:\n    - type: Container\n      defaultRequest: { cpu: 100m, memory: 64Mi }\n      default: { cpu: 200m, memory: 128Mi }\n---\napiVersion: v1\nkind: ResourceQuota\nmetadata: { name: team }\nspec:\n  hard: { pods: \"2\", requests.cpu: \"1\" }\nYAML\nkubectl -n s07 run one --image=busybox:1.37 -- sleep 600 > /dev/null\nkubectl -n s07 get pod one -o jsonpath='filled in by the LimitRange: {.spec.containers[0].resources}{\"\\n\"}'\nkubectl -n s07 run two --image=busybox:1.37 -- sleep 600 > /dev/null\nkubectl -n s07 run three --image=busybox:1.37 -- sleep 600 2>&1 | cut -c1-150\nkubectl -n s07 get resourcequota team -o jsonpath='quota used: {.status.used}{\"\\n\"}'\nkubectl delete namespace s07 --wait=false > /dev/null",
+  "output": "filled in by the LimitRange: {\"limits\":{\"cpu\":\"200m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"}}\nError from server (Forbidden): pods \"three\" is forbidden: exceeded quota: team, requested: pods=1, used: pods=2, limited: pods=2\nquota used: {\"pods\":\"2\",\"requests.cpu\":\"200m\"}",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s08": {
+  "sha": "78081e41a275ca833019dcc6a0a4d1e6abff2cd38e46b96c8f74538154e44754",
+  "command": "kubectl create namespace s08 > /dev/null\nkubectl -n s08 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: app }\nspec:\n  containers: [{ name: app, image: busybox:1.37, command: [\"sleep\", \"600\"],\n    resources: { requests: { cpu: 100m }, limits: { cpu: 100m } } }]\nYAML\nkubectl -n s08 wait --for=condition=Ready pod/app --timeout=120s > /dev/null\nkubectl -n s08 patch pod app --subresource resize --patch '{\"spec\":{\"containers\":[{\"name\":\"app\",\"resources\":{\"requests\":{\"cpu\":\"200m\"},\"limits\":{\"cpu\":\"200m\"}}}]}}' > /dev/null\nfor i in $(seq 1 20); do [ \"$(kubectl -n s08 get pod app -o jsonpath='{.status.containerStatuses[0].resources.limits.cpu}')\" = 200m ] && break; sleep 2; done\nkubectl -n s08 get pod app -o jsonpath='spec cpu: {.spec.containers[0].resources.limits.cpu}, running with: {.status.containerStatuses[0].resources.limits.cpu}, restarts: {.status.containerStatuses[0].restartCount}{\"\\n\"}'\nkubectl delete namespace s08 --wait=false > /dev/null",
+  "output": "spec cpu: 200m, running with: 200m, restarts: 0",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "setup": {
+  "sha": "1cc9e8956cd1e1100a55611b0928b0d0b8551899eb625084be87c27e4955afba",
+  "command": "# One-time setup for the Gateway API tasks: Envoy Gateway (it installs the\n# Gateway API CRDs) and a GatewayClass whose proxy gets a ClusterIP Service,\n# because kind has no cloud load balancer.\nhelm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version 1.10.1 \\\n  -n envoy-gateway-system --create-namespace --wait --timeout 300s > /dev/null\nkubectl apply -f - > /dev/null <<'YAML'\napiVersion: gateway.envoyproxy.io/v1alpha1\nkind: EnvoyProxy\nmetadata: { name: clusterip, namespace: envoy-gateway-system }\nspec:\n  provider:\n    type: Kubernetes\n    kubernetes:\n      envoyService: { type: ClusterIP }\n---\napiVersion: gateway.networking.k8s.io/v1\nkind: GatewayClass\nmetadata: { name: eg }\nspec:\n  controllerName: gateway.envoyproxy.io/gatewayclass-controller\n  parametersRef: { group: gateway.envoyproxy.io, kind: EnvoyProxy, name: clusterip, namespace: envoy-gateway-system }\nYAML\nkubectl wait --for=condition=Accepted gatewayclass/eg --timeout=120s\nhelm list -n envoy-gateway-system -o json | sed 's/.*\"app_version\":\"\\([^\"]*\\)\".*/Envoy Gateway \\1/'\nkubectl get crd gateways.gateway.networking.k8s.io -o jsonpath='Gateway API CRDs {.metadata.annotations.gateway\\.networking\\.k8s\\.io/bundle-version}{\"\\n\"}'",
+  "output": "gatewayclass.gateway.networking.k8s.io/eg condition met\nEnvoy Gateway v1.10.1\nGateway API CRDs v1.6.1",
+  "exit": 0,
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t01": {
+  "sha": "b53ec8f7fb30be56cbeeaf70f510a50b9973e1bb35f6be2d55486d3a9b373958",
+  "command": "kubectl create namespace t01 > /dev/null\nkubectl -n t01 create deployment cart --image=busybox:1.37 -- sh -c 'echo \"cart: cannot reach redis-cart:6379\" >&2; exit 1' > /dev/null\n# Wait until it has crashed at least twice.\nfor i in $(seq 1 40); do\n  n=$(kubectl -n t01 get pods -l app=cart -o jsonpath='{.items[0].status.containerStatuses[0].restartCount}')\n  [ \"${n:-0}\" -ge 2 ] && break\n  sleep 3\ndone\npod=$(kubectl -n t01 get pods -l app=cart -o name)\nkubectl -n t01 get \"$pod\" -o jsonpath='restarts: {.status.containerStatuses[0].restartCount}, last exit code: {.status.containerStatuses[0].lastState.terminated.exitCode}{\"\\n\"}'\necho \"kubectl logs:\"; kubectl -n t01 logs \"$pod\"\necho \"kubectl logs --previous:\"; kubectl -n t01 logs \"$pod\" --previous 2>&1 | sed -E 's#containerd://[0-9a-f]+#containerd://<id>#'\nkubectl delete namespace t01 --wait=false > /dev/null",
+  "output": "restarts: 2, last exit code: 1\nkubectl logs:\ncart: cannot reach redis-cart:6379\nkubectl logs --previous:\nunable to retrieve container logs for containerd://<id>",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t02": {
+  "sha": "578fbadfb1ed3819fc49fd87a0b4a23fe2f2f4bc3b414c2169f170c36a2153b7",
+  "command": "kubectl create namespace t02 > /dev/null\nkubectl -n t02 create deployment report --image=nginx:9.99-synfra > /dev/null\nsleep 30\nkubectl -n t02 get pods -l app=report --no-headers | awk '{print $3}'\nkubectl -n t02 events --types=Warning | awk 'NR > 1' | grep -o 'Failed to pull image \"[^\"]*\": rpc error: code = NotFound' | head -1\nkubectl -n t02 set image deployment/report nginx=nginx:1.29-alpine > /dev/null\nkubectl -n t02 rollout status deployment/report --timeout=120s | tail -1\nkubectl delete namespace t02 --wait=false > /dev/null",
+  "output": "ImagePullBackOff\nFailed to pull image \"nginx:9.99-synfra\": rpc error: code = NotFound\ndeployment \"report\" successfully rolled out",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t03": {
+  "sha": "bcb68109e12dae5654c3c39380853eaa8ff87ff9ed2edfc14660e6963e924556",
+  "command": "kubectl create namespace t03 > /dev/null\nkubectl -n t03 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: api }\nspec:\n  restartPolicy: Never\n  containers:\n    - name: api\n      image: busybox:1.37\n      command: [\"sh\", \"-c\", \"tail /dev/zero\"]\n      resources: { requests: { memory: 32Mi }, limits: { memory: 32Mi } }\nYAML\nkubectl -n t03 wait --for=jsonpath='{.status.phase}'=Failed pod/api --timeout=120s > /dev/null\nkubectl -n t03 get pod api -o jsonpath='reason: {.status.containerStatuses[0].state.terminated.reason}, exit code: {.status.containerStatuses[0].state.terminated.exitCode}, memory limit: {.spec.containers[0].resources.limits.memory}{\"\\n\"}'\nkubectl delete namespace t03 --wait=false > /dev/null",
+  "output": "reason: OOMKilled, exit code: 137, memory limit: 32Mi",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t04": {
+  "sha": "4e1da85930aaf2a29e29b35917e4bc907f7d49a476935803725fc8d627dbaa91",
+  "command": "kubectl create namespace t04 > /dev/null\nkubectl -n t04 create configmap shop-config --from-literal=CURRENCY=INR > /dev/null\nkubectl -n t04 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: shop }\nspec:\n  containers:\n    - name: shop\n      image: busybox:1.37\n      command: [\"sleep\", \"600\"]\n      env: [{ name: TAX_RATE, valueFrom: { configMapKeyRef: { name: shop-config, key: TAX_RATE } } }]\nYAML\nsleep 8\nkubectl -n t04 get pod shop --no-headers | awk '{print \"status:\", $3}'\nkubectl -n t04 get pod shop -o jsonpath='message: {.status.containerStatuses[0].state.waiting.message}{\"\\n\"}'\nkubectl -n t04 create configmap shop-config --from-literal=CURRENCY=INR --from-literal=TAX_RATE=18 --dry-run=client -o yaml | kubectl -n t04 apply -f - > /dev/null\nkubectl -n t04 wait --for=condition=Ready pod/shop --timeout=120s\nkubectl delete namespace t04 --wait=false > /dev/null",
+  "output": "status: CreateContainerConfigError\nmessage: couldn't find key TAX_RATE in ConfigMap t04/shop-config\npod/shop condition met",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t05": {
+  "sha": "3d314776e23771c7f7ac71bdc252fa2aca3aadf1be16a70b7eae4b8d836f48be",
+  "command": "kubectl create namespace t05 > /dev/null\nkubectl -n t05 apply -f - > /dev/null <<'YAML'\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: web }\nspec:\n  replicas: 1\n  selector: { matchLabels: { app: web } }\n  template:\n    metadata: { labels: { app: web } }\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.29-alpine\n          readinessProbe: { httpGet: { path: /, port: 8080 }, periodSeconds: 2 }\nYAML\nkubectl -n t05 expose deployment web --port=80 > /dev/null\nsleep 20\nkubectl -n t05 get pods -l app=web --no-headers | awk '{print \"ready:\", $2, \"status:\", $3, \"restarts:\", $4}'\nkubectl -n t05 get endpointslices -l kubernetes.io/service-name=web -o jsonpath='endpoint ready: {.items[0].endpoints[0].conditions.ready}{\"\\n\"}'\nkubectl -n t05 events --types=Warning | grep -o 'Readiness probe failed: .*connection refused' | head -1 | sed -E 's#[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+#<pod-ip>#g'\nkubectl -n t05 patch deployment web --type=json -p='[{\"op\":\"replace\",\"path\":\"/spec/template/spec/containers/0/readinessProbe/httpGet/port\",\"value\":80}]' > /dev/null\nkubectl -n t05 rollout status deployment/web --timeout=120s | tail -1\nkubectl delete namespace t05 --wait=false > /dev/null",
+  "output": "ready: 0/1 status: Running restarts: 0\nendpoint ready: false\nReadiness probe failed: Get \"http://<pod-ip>:8080/\": dial tcp <pod-ip>:8080: connect: connection refused\ndeployment \"web\" successfully rolled out",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t06": {
+  "sha": "cb7302a55e220a1f3676a5a519a18e6990d73524453ee75fc7f71074d87dd70f",
+  "command": "kubectl create namespace t06 > /dev/null\nkubectl -n t06 run app --image=registry.k8s.io/pause:3.10 > /dev/null\nkubectl -n t06 wait --for=condition=Ready pod/app --timeout=120s > /dev/null\nkubectl -n t06 exec app -- sh -c 'echo hi' 2>&1 | grep -o 'exec: \"sh\".*' | cut -c1-60\n# An ephemeral debug container that shares the app container's processes.\nkubectl -n t06 debug app -q --image=busybox:1.37 --target=app --container=dbg -- sleep 300 > /dev/null\nkubectl -n t06 wait --for=jsonpath='{.status.ephemeralContainerStatuses[0].state.running}' pod/app --timeout=120s > /dev/null 2>&1 || sleep 10\nkubectl -n t06 exec app -c dbg -- sh -c 'ps -o pid,comm | head -3; echo \"resolver: $(grep ^nameserver /etc/resolv.conf)\"'\nkubectl -n t06 get pod app -o jsonpath='ephemeral containers: {.spec.ephemeralContainers[*].name}{\"\\n\"}'\nkubectl delete namespace t06 --wait=false > /dev/null",
+  "output": "exec: \"sh\": executable file not found in $PATH\nPID   COMMAND\n    1 pause\n   18 sleep\nresolver: nameserver 10.96.0.10\nephemeral containers: dbg",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t07": {
+  "sha": "3271ac6547760d41c42324af79bf53a5fb586851938aa703ddca5bb9f8187b22",
+  "command": "kubectl create namespace t07 > /dev/null\n# Stop the kubelet on one worker, with a timer that starts it again 120 s later.\nkubectl -n t07 debug node/kp-worker2 -q --profile=sysadmin --image=busybox:1.37 -- chroot /host sh -c 'systemd-run --on-active=120 systemctl start kubelet > /dev/null 2>&1; systemctl stop kubelet' > /dev/null\nfor i in $(seq 1 40); do [ \"$(kubectl get node kp-worker2 -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}')\" != True ] && break; sleep 3; done\nkubectl get node kp-worker2 --no-headers | awk '{print $1, $2}'\nkubectl get node kp-worker2 -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].reason}: {.status.conditions[?(@.type==\"Ready\")].message}{\"\\n\"}'\nkubectl get node kp-worker2 -o jsonpath='taints added: {.spec.taints[*].key}{\"\\n\"}'\nkubectl wait --for=condition=Ready node/kp-worker2 --timeout=240s\nkubectl delete namespace t07 --wait=false > /dev/null",
+  "output": "kp-worker2 NotReady\nNodeStatusUnknown: Kubelet stopped posting node status.\ntaints added: node.kubernetes.io/unreachable node.kubernetes.io/unreachable\nnode/kp-worker2 condition met",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t08": {
+  "sha": "b5163d51d8fd283f7246a7a7276536b5ec23fcda3381d91d2e40f70a56ada6c2",
+  "command": "kubectl create namespace t08 > /dev/null\nkubectl -n t08 create deployment web --image=nginx:1.29-alpine > /dev/null\nkubectl -n t08 create deployment worker --image=busybox:1.37 -- sh -c 'exit 3' > /dev/null\nsleep 30\necho \"Warnings only (the healthy web Deployment has none):\"\nkubectl -n t08 events --types=Warning | grep -o 'Warning.*' | sed -E 's/worker-[a-z0-9]+-[a-z0-9]+/worker-<pod>/g' | sed 's/ in pod .*//' | sort -u\nkubectl delete namespace t08 --wait=false > /dev/null",
+  "output": "Warnings only (the healthy web Deployment has none):\nWarning   BackOff   Pod/worker-<pod>   Back-off restarting failed container busybox",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v01": {
+  "sha": "f0a064adba130bb1d590c1661b63af8a573e30401393145257a88521c5542cd5",
+  "command": "kubectl create namespace v01 > /dev/null\nkubectl get storageclass -o custom-columns=NAME:.metadata.name,PROVISIONER:.provisioner,BINDING:.volumeBindingMode,RECLAIM:.reclaimPolicy\nkubectl -n v01 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: { name: orders }\nspec:\n  accessModes: [ReadWriteOnce]\n  resources: { requests: { storage: 1Gi } }\nYAML\nsleep 3\necho \"claim before any pod uses it: $(kubectl -n v01 get pvc orders -o jsonpath='{.status.phase}')\"\nkubectl -n v01 run writer --image=busybox:1.37 --restart=Never --overrides='{\"spec\":{\"containers\":[{\"name\":\"writer\",\"image\":\"busybox:1.37\",\"command\":[\"sleep\",\"600\"],\"volumeMounts\":[{\"name\":\"d\",\"mountPath\":\"/data\"}]}],\"volumes\":[{\"name\":\"d\",\"persistentVolumeClaim\":{\"claimName\":\"orders\"}}]}}' > /dev/null\nkubectl -n v01 wait --for=condition=Ready pod/writer --timeout=120s > /dev/null\necho \"claim after the pod is scheduled: $(kubectl -n v01 get pvc orders -o jsonpath='{.status.phase}')\"\nkubectl delete namespace v01 --wait=false > /dev/null",
+  "output": "NAME       PROVISIONER             BINDING                RECLAIM\nstandard   rancher.io/local-path   WaitForFirstConsumer   Delete\nclaim before any pod uses it: Pending\nclaim after the pod is scheduled: Bound",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v02": {
+  "sha": "29187e7334c7334ed4422dceacfe9711844d63708c5f8f7fe0fb2e2d8713236b",
+  "command": "kubectl create namespace v02 > /dev/null\nkubectl -n v02 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: { name: data }\nspec:\n  accessModes: [ReadWriteOnce]\n  resources: { requests: { storage: 1Gi } }\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata: { name: notes }\nspec:\n  replicas: 1\n  selector: { matchLabels: { app: notes } }\n  template:\n    metadata: { labels: { app: notes } }\n    spec:\n      containers:\n        - name: notes\n          image: busybox:1.37\n          command: [\"sleep\", \"3600\"]\n          volumeMounts: [{ name: data, mountPath: /data }, { name: scratch, mountPath: /scratch }]\n      volumes:\n        - { name: data, persistentVolumeClaim: { claimName: data } }\n        - { name: scratch, emptyDir: {} }\nYAML\nkubectl -n v02 rollout status deployment/notes --timeout=120s | tail -1\npod=$(kubectl -n v02 get pods -l app=notes -o jsonpath='{.items[0].metadata.name}')\nkubectl -n v02 exec \"$pod\" -- sh -c 'echo order-1042 > /data/last.txt; echo temp > /scratch/tmp.txt'\nkubectl -n v02 delete pod \"$pod\" --wait=true > /dev/null\nkubectl -n v02 rollout status deployment/notes --timeout=120s | tail -1\npod=$(kubectl -n v02 get pods -l app=notes -o jsonpath='{.items[0].metadata.name}')\necho \"PVC file after the new pod:      $(kubectl -n v02 exec \"$pod\" -- cat /data/last.txt)\"\necho \"emptyDir file after the new pod: $(kubectl -n v02 exec \"$pod\" -- sh -c 'cat /scratch/tmp.txt 2>/dev/null || echo gone')\"\nkubectl delete namespace v02 --wait=false > /dev/null",
+  "output": "deployment \"notes\" successfully rolled out\ndeployment \"notes\" successfully rolled out\nPVC file after the new pod:      order-1042\nemptyDir file after the new pod: gone",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v03": {
+  "sha": "570d0840b8da50228c8c53197fa46850dace57b2697b18ac50a05b88d7d6ea8b",
+  "command": "kubectl create namespace v03 > /dev/null\nkubectl -n v03 apply -f - > /dev/null <<'YAML'\napiVersion: apps/v1\nkind: StatefulSet\nmetadata: { name: queue }\nspec:\n  serviceName: queue\n  replicas: 2\n  selector: { matchLabels: { app: queue } }\n  template:\n    metadata: { labels: { app: queue } }\n    spec:\n      containers:\n        - name: q\n          image: busybox:1.37\n          command: [\"sh\", \"-c\", \"hostname > /data/owner; sleep 3600\"]\n          volumeMounts: [{ name: data, mountPath: /data }]\n  volumeClaimTemplates:\n    - metadata: { name: data }\n      spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 1Gi } } }\nYAML\nkubectl -n v03 rollout status statefulset/queue --timeout=180s | tail -1\nkubectl -n v03 get pvc -o custom-columns=CLAIM:.metadata.name,STATUS:.status.phase --sort-by=.metadata.name\nkubectl -n v03 scale statefulset queue --replicas=1 > /dev/null; sleep 5\necho \"claims after scaling to 1: $(kubectl -n v03 get pvc --no-headers | wc -l)\"\nkubectl delete namespace v03 --wait=false > /dev/null",
+  "output": "partitioned roll out complete: 2 new pods have been updated...\nCLAIM          STATUS\ndata-queue-0   Bound\ndata-queue-1   Bound\nclaims after scaling to 1: 2",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v04": {
+  "sha": "b481874275f53eddef5e6e0387f7be5d7a6e15068ce12a3f98de978d15c4d4fc",
+  "command": "kubectl create namespace v04 > /dev/null\nkubectl -n v04 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: web }\nspec:\n  containers:\n    - name: writer\n      image: busybox:1.37\n      command: [\"sh\", \"-c\", \"while true; do date -u +%H:%M:%S > /shared/now.txt; sleep 1; done\"]\n      volumeMounts: [{ name: shared, mountPath: /shared }]\n    - name: reader\n      image: busybox:1.37\n      command: [\"sleep\", \"600\"]\n      volumeMounts: [{ name: shared, mountPath: /shared, readOnly: true }]\n  volumes: [{ name: shared, emptyDir: { medium: Memory, sizeLimit: 16Mi } }]\nYAML\nkubectl -n v04 wait --for=condition=Ready pod/web --timeout=120s > /dev/null\nsleep 2\nkubectl -n v04 exec web -c reader -- sh -c 'test -s /shared/now.txt && echo \"reader sees the writer file\"; touch /shared/x 2>&1 | sed \"s/.*/reader write: &/\"'\nkubectl delete namespace v04 --wait=false > /dev/null",
+  "output": "reader sees the writer file\nreader write: touch: /shared/x: Read-only file system",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x01": {
+  "sha": "2a9ece812fd56d529fe6b4cfa78c27d3953315769cac7ea9533b9015c0f47170",
+  "command": "kubectl create namespace x01 > /dev/null\nkubectl -n x01 create serviceaccount deployer > /dev/null\nkubectl -n x01 create role deploy-only --verb=get,list,watch,update,patch --resource=deployments > /dev/null\nkubectl -n x01 create rolebinding deployer-deploy-only --role=deploy-only --serviceaccount=x01:deployer > /dev/null\nfor q in \"update deployments\" \"delete deployments\" \"get secrets\" \"update deployments -n default\"; do\n  printf '%-32s %s\\n' \"$q:\" \"$(kubectl -n x01 auth can-i $q --as=system:serviceaccount:x01:deployer)\"\ndone\nkubectl delete namespace x01 --wait=false > /dev/null",
+  "output": "update deployments:              yes\ndelete deployments:              no\nget secrets:                     no\nupdate deployments -n default:   no",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x02": {
+  "sha": "6632ea9fa242dabb102f4dbbd88206be545683572afb2d68c9e43146ce6b657c",
+  "command": "kubectl create namespace x02 > /dev/null\nkubectl -n x02 create serviceaccount app > /dev/null\necho \"token Secrets created for the new ServiceAccount: $(kubectl -n x02 get secrets --no-headers 2>/dev/null | wc -l)\"\nkubectl -n x02 apply -f - > /dev/null <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: with-token }\nspec:\n  serviceAccountName: app\n  containers: [{ name: c, image: busybox:1.37, command: [\"sleep\", \"600\"] }]\n---\napiVersion: v1\nkind: Pod\nmetadata: { name: no-token }\nspec:\n  serviceAccountName: app\n  automountServiceAccountToken: false\n  containers: [{ name: c, image: busybox:1.37, command: [\"sleep\", \"600\"] }]\nYAML\nkubectl -n x02 wait --for=condition=Ready pod/with-token pod/no-token --timeout=120s > /dev/null\nfor p in with-token no-token; do\n  printf '%-11s %s\\n' \"$p:\" \"$(kubectl -n x02 exec $p -- sh -c 'ls /var/run/secrets/kubernetes.io/serviceaccount 2>/dev/null | tr \"\\n\" \" \" || true')\"\ndone\nkubectl -n x02 get pod with-token -o jsonpath='token source: {.spec.volumes[0].projected.sources[0].serviceAccountToken}{\"\\n\"}'\nkubectl delete namespace x02 --wait=false > /dev/null",
+  "output": "token Secrets created for the new ServiceAccount: 0\nwith-token: ca.crt namespace token\nno-token:\ntoken source: {\"expirationSeconds\":3607,\"path\":\"token\"}",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x03": {
+  "sha": "8699b2356b27490c8977bc3fdf489143617ac38780c28d3c56dee5e4076f6d0f",
+  "command": "kubectl create namespace x03 > /dev/null\nkubectl label namespace x03 pod-security.kubernetes.io/enforce=restricted > /dev/null\nkubectl -n x03 run root-shell --image=busybox:1.37 -- sleep 600 2>&1 | fold -w 120 -s\nkubectl delete namespace x03 --wait=false > /dev/null",
+  "output": "Error from server (Forbidden): pods \"root-shell\" is forbidden: violates PodSecurity \"restricted:latest\":\nallowPrivilegeEscalation != false (container \"root-shell\" must set securityContext.allowPrivilegeEscalation=false),\nunrestricted capabilities (container \"root-shell\" must set securityContext.capabilities.drop=[\"ALL\"]), runAsNonRoot !=\ntrue (pod or container \"root-shell\" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container\n\"root-shell\" must set securityContext.seccompProfile.type to \"RuntimeDefault\" or \"Localhost\")",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x04": {
+  "sha": "1153730308415030fe0718afbde11a3542b46299688c327dbb542bf3ec784f80",
+  "command": "kubectl create namespace x04 > /dev/null\nkubectl label namespace x04 pod-security.kubernetes.io/enforce=restricted > /dev/null\nkubectl -n x04 apply -f - <<'YAML'\napiVersion: v1\nkind: Pod\nmetadata: { name: hardened }\nspec:\n  securityContext:\n    runAsNonRoot: true\n    runAsUser: 10001\n    seccompProfile: { type: RuntimeDefault }\n  containers:\n    - name: app\n      image: busybox:1.37\n      command: [\"sleep\", \"600\"]\n      securityContext:\n        allowPrivilegeEscalation: false\n        readOnlyRootFilesystem: true\n        capabilities: { drop: [ALL] }\nYAML\nkubectl -n x04 wait --for=condition=Ready pod/hardened --timeout=120s > /dev/null\nkubectl -n x04 exec hardened -- sh -c 'echo \"uid: $(id -u)\"; touch /x 2>&1 | sed \"s/^/write to root fs: /\"'\nkubectl delete namespace x04 --wait=false > /dev/null",
+  "output": "pod/hardened created\nuid: 10001\nwrite to root fs: touch: /x: Read-only file system",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x05": {
+  "sha": "e6288dd47dd536daad4e694710da8313bc2e8385da77ccb7731c3e22529fe038",
+  "command": "kubectl create namespace x05 > /dev/null\nkubectl label namespace x05 policy=pinned-images > /dev/null\nkubectl apply -f - > /dev/null <<'YAML'\napiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingAdmissionPolicy\nmetadata: { name: no-latest-tag }\nspec:\n  failurePolicy: Fail\n  matchConstraints:\n    resourceRules:\n      - { apiGroups: [\"apps\"], apiVersions: [\"v1\"], operations: [\"CREATE\", \"UPDATE\"], resources: [\"deployments\"] }\n  validations:\n    - expression: \"object.spec.template.spec.containers.all(c, c.image.contains(':') && !c.image.endsWith(':latest'))\"\n      message: \"use a pinned image tag, not latest or no tag\"\n---\napiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingAdmissionPolicyBinding\nmetadata: { name: no-latest-tag }\nspec:\n  policyName: no-latest-tag\n  validationActions: [Deny]\n  matchResources:\n    namespaceSelector: { matchLabels: { policy: pinned-images } }\nYAML\nsleep 3\nkubectl -n x05 create deployment a --image=nginx:latest 2>&1 | grep -o \"ValidatingAdmissionPolicy .*\"\nkubectl -n x05 create deployment b --image=nginx:1.29-alpine\nkubectl delete validatingadmissionpolicybinding no-latest-tag > /dev/null\nkubectl delete validatingadmissionpolicy no-latest-tag > /dev/null\nkubectl delete namespace x05 --wait=false > /dev/null",
+  "output": "ValidatingAdmissionPolicy 'no-latest-tag' with binding 'no-latest-tag' denied request: use a pinned image tag, not latest or no tag\ndeployment.apps/b created",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x06": {
+  "sha": "bdeb895a03df149da5f592f4c881170255365d7b743fa987caac1325696e1e21",
+  "command": "kubectl create namespace x06 > /dev/null\nkubectl -n x06 create serviceaccount ci > /dev/null\nkubectl -n x06 create role ci --verb=get,list --resource=pods,pods/log > /dev/null\nkubectl -n x06 create rolebinding ci --role=ci --serviceaccount=x06:ci > /dev/null\nkubectl -n x06 auth can-i --list --as=system:serviceaccount:x06:ci | grep -E '^(Resources|pods)' \nkubectl delete namespace x06 --wait=false > /dev/null",
+  "output": "Resources                                       Non-Resource URLs                      Resource Names   Verbs\npods/log                                        []                                     []               [get list]\npods                                            []                                     []               [get list]",
+  "exit": 0,
+  "engine": "Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ }
+}

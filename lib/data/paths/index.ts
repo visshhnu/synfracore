@@ -70,6 +70,28 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "DevOps mock test", set: "prep-devops-mock" },
     ],
   },
+  // Phase 10 (2026-12-22): starts where the DevOps path's Kubernetes ends.
+  {
+    slug: "kubernetes-openshift-engineer",
+    role: "Kubernetes & OpenShift Engineer",
+    summary: "From Kubernetes and OpenShift lessons to Helm and Argo CD, then the Kubernetes & OpenShift workbook, with tasks run on kind, and its mock test.",
+    color: "#326CE5",
+    roadmap: "platform-engineer",
+    steps: [
+      { kind: "lessons", title: "Kubernetes", academy: "devops", technology: "kubernetes", sections: ["fundamentals", "intermediate", "advanced", "troubleshooting"] },
+      { kind: "lessons", title: "OpenShift", academy: "devops", technology: "openshift", sections: ["fundamentals", "intermediate", "advanced", "troubleshooting"] },
+      { kind: "lessons", title: "Helm", academy: "devops", technology: "helm", sections: ["notes"] },
+      { kind: "lessons", title: "GitOps with Argo CD", academy: "devops", technology: "argocd", sections: ["fundamentals", "intermediate"] },
+      { kind: "prep", title: "Workbook: plan, doubts and core objects", workbook: "k8s-openshift", part: "objects" },
+      { kind: "prep", title: "Workbook: scheduling and networking", workbook: "k8s-openshift", part: "scheduling-network" },
+      { kind: "prep", title: "Workbook: storage and security", workbook: "k8s-openshift", part: "storage-security" },
+      { kind: "prep", title: "Workbook: troubleshooting and cluster operations", workbook: "k8s-openshift", part: "operate" },
+      { kind: "prep", title: "Workbook: OpenShift, Helm and GitOps", workbook: "k8s-openshift", part: "openshift" },
+      { kind: "prep", title: "Workbook: scenarios", workbook: "k8s-openshift", part: "scenarios" },
+      { kind: "prep", title: "Workbook: interview questions, HR round and study plan", workbook: "k8s-openshift", part: "interview" },
+      { kind: "mock", title: "Kubernetes & OpenShift mock test", set: "prep-k8s-openshift-mock" },
+    ],
+  },
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

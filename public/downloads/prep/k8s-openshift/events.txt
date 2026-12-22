@@ -1,0 +1,45 @@
+LAST SEEN   TYPE      REASON              OBJECT                         MESSAGE
+2m55s       Normal    SuccessfulCreate    replicaset/web-587bcb4dcb      Created pod: web-587bcb4dcb-c796b
+2m55s       Normal    Scheduled           pod/cart-676bc4b6bf-8vmzm      Successfully assigned shop-prod/cart-676bc4b6bf-8vmzm to kp-worker2
+2m55s       Normal    ScalingReplicaSet   deployment/report              Scaled up replica set report-7dc94d5759 from 0 to 1
+2m55s       Normal    ScalingReplicaSet   deployment/web                 Scaled up replica set web-587bcb4dcb from 0 to 3
+2m55s       Normal    SuccessfulCreate    replicaset/web-587bcb4dcb      Created pod: web-587bcb4dcb-29jqf
+2m55s       Normal    SuccessfulCreate    replicaset/web-587bcb4dcb      Created pod: web-587bcb4dcb-5dwbs
+2m55s       Normal    ScalingReplicaSet   deployment/api                 Scaled up replica set api-755fc44d56 from 0 to 1
+2m55s       Normal    Scheduled           pod/web-587bcb4dcb-c796b       Successfully assigned shop-prod/web-587bcb4dcb-c796b to kp-worker
+2m55s       Normal    Scheduled           pod/web-587bcb4dcb-29jqf       Successfully assigned shop-prod/web-587bcb4dcb-29jqf to kp-worker
+2m55s       Normal    Scheduled           pod/web-587bcb4dcb-5dwbs       Successfully assigned shop-prod/web-587bcb4dcb-5dwbs to kp-worker2
+2m55s       Normal    Scheduled           pod/api-755fc44d56-gmp55       Successfully assigned shop-prod/api-755fc44d56-gmp55 to kp-worker
+2m55s       Normal    ScalingReplicaSet   deployment/cart                Scaled up replica set cart-676bc4b6bf from 0 to 1
+2m55s       Normal    SuccessfulCreate    replicaset/api-755fc44d56      Created pod: api-755fc44d56-gmp55
+2m55s       Normal    SuccessfulCreate    replicaset/cart-676bc4b6bf     Created pod: cart-676bc4b6bf-8vmzm
+2m54s       Normal    Created             pod/web-587bcb4dcb-c796b       Container created
+2m54s       Normal    Pulling             pod/web-587bcb4dcb-5dwbs       Pulling image "nginx:1.29-alpine"
+2m54s       Normal    Pulled              pod/web-587bcb4dcb-29jqf       Container image "nginx:1.29-alpine" already present on machine and can be accessed by the pod
+2m54s       Normal    SuccessfulCreate    replicaset/report-7dc94d5759   Created pod: report-7dc94d5759-5txtq
+2m54s       Normal    ScalingReplicaSet   deployment/batch               Scaled up replica set batch-57d95d7f6b from 0 to 1
+2m54s       Normal    Scheduled           pod/report-7dc94d5759-5txtq    Successfully assigned shop-prod/report-7dc94d5759-5txtq to kp-worker
+2m54s       Normal    SuccessfulCreate    replicaset/batch-57d95d7f6b    Created pod: batch-57d95d7f6b-kfdgk
+2m54s       Normal    Pulled              pod/web-587bcb4dcb-c796b       Container image "nginx:1.29-alpine" already present on machine and can be accessed by the pod
+2m54s       Warning   FailedScheduling    pod/batch-57d95d7f6b-kfdgk     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+2m54s       Normal    Created             pod/web-587bcb4dcb-29jqf       Container created
+2m53s       Normal    Started             pod/web-587bcb4dcb-29jqf       Container started
+2m53s       Normal    Started             pod/web-587bcb4dcb-c796b       Container started
+2m53s       Normal    Pulling             pod/api-755fc44d56-gmp55       Pulling image "busybox:1.37"
+2m46s       Normal    Pulled              pod/api-755fc44d56-gmp55       Successfully pulled image "busybox:1.37" in 6.956s (6.956s including waiting). Image size: 2221436 bytes.
+2m37s       Normal    Pulled              pod/web-587bcb4dcb-5dwbs       Successfully pulled image "nginx:1.29-alpine" in 16.961s (16.961s including waiting). Image size: 26013346 bytes.
+2m37s       Normal    Created             pod/web-587bcb4dcb-5dwbs       Container created
+2m37s       Normal    Started             pod/web-587bcb4dcb-5dwbs       Container started
+79s         Normal    Created             pod/cart-676bc4b6bf-8vmzm      Container created
+79s         Normal    Started             pod/cart-676bc4b6bf-8vmzm      Container started
+79s         Normal    Pulled              pod/cart-676bc4b6bf-8vmzm      Container image "busybox:1.37" already present on machine and can be accessed by the pod
+73s         Normal    Pulling             pod/report-7dc94d5759-5txtq    Pulling image "nginx:9.99-synfra"
+71s         Warning   Failed              pod/report-7dc94d5759-5txtq    Failed to pull image "nginx:9.99-synfra": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:9.99-synfra": failed to resolve reference "docker.io/library/nginx:9.99-synfra": docker.io/library/nginx:9.99-synfra: not found
+71s         Warning   Failed              pod/report-7dc94d5759-5txtq    Error: ErrImagePull
+66s         Normal    Pulled              pod/api-755fc44d56-gmp55       Container image "busybox:1.37" already present on machine and can be accessed by the pod
+66s         Normal    Started             pod/api-755fc44d56-gmp55       Container started
+66s         Normal    Created             pod/api-755fc44d56-gmp55       Container created
+65s         Warning   BackOff             pod/api-755fc44d56-gmp55       Back-off restarting failed container api in pod api-755fc44d56-gmp55_shop-prod(fbbbc5a9-e5fa-4084-8827-ce7da9af5843)
+10s         Warning   BackOff             pod/cart-676bc4b6bf-8vmzm      Back-off restarting failed container busybox in pod cart-676bc4b6bf-8vmzm_shop-prod(c98e13e1-bb0a-4330-b73e-b056ebe53970)
+8s          Normal    BackOff             pod/report-7dc94d5759-5txtq    Back-off pulling image "nginx:9.99-synfra"
+8s          Warning   Failed              pod/report-7dc94d5759-5txtq    Error: ImagePullBackOff

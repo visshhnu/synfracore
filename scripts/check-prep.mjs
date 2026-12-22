@@ -181,7 +181,55 @@ export const EXPECTED = {
     "hr-round": { items: 10, prefixed: { prefix: "h", count: 10 } },
     "study-plan": { items: 3 },
   },
+  // Phase 10, from the task file (docs/tasks, 16 sections incl. the mock).
+  "k8s-openshift": {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    "core-objects": { items: 15, prefixed: { prefix: "c", count: 15 } },
+    scheduling: { items: 12, prefixed: { prefix: "s", count: 12 } },
+    networking: { items: 12, prefixed: { prefix: "n", count: 12 } },
+    storage: { items: 8, prefixed: { prefix: "v", count: 8 } },
+    security: { items: 12, prefixed: { prefix: "x", count: 12 } },
+    troubleshooting: { items: 15, prefixed: { prefix: "t", count: 15 } },
+    "cluster-ops": { items: 8, prefixed: { prefix: "o", count: 8 } },
+    "openshift-essentials": { items: 15, prefixed: { prefix: "e", count: 15 } },
+    "openshift-ops": { items: 10, prefixed: { prefix: "p", count: 10 } },
+    "helm-gitops": { items: 8, prefixed: { prefix: "g", count: 8 } },
+    scenarios: { items: 12, prefixed: { prefix: "sc", count: 12 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "i", count: 35 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 3 },
+  },
 };
+/** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
+ * RECORDS { sha, command, output, exit, engine, date } (written by
+ * scripts/prep/k8s-openshift-runs.mjs). In these workbooks an item may claim
+ * a run ("run-verified", or "Run by …" in its method) only when a record for
+ * its id exists, exited 0, matches the code and output shown, and the label
+ * names the record's engine and date. Definitions, glossary items, notes and
+ * Q&A are never marked as run. */
+export const RUN_RECORDS = {
+  "k8s-openshift": ["lib/data/prep/k8s-openshift/runs/kind-records.json", "lib/data/prep/k8s-openshift/runs/build-records.json"],
+};
+/** Pure: problems with run claims in one workbook against its records. */
+export function runRecordProblems(w, records) {
+  const out = [];
+  for (const s of w.sections) for (const item of s.items) {
+    const I = `${w.slug}/${s.slug}#${item.id}`, v = item.verification ?? {};
+    const claims = v.status === "run-verified" || /\bRun by\b/.test(v.method ?? "");
+    if (!claims) continue;
+    if (item.type !== "task") { out.push(`${I}: a ${item.type} item claims a run; definitions, glossary items and concepts are never marked as run`); continue; }
+    const r = records[item.id];
+    if (!r) { out.push(`${I}: claims a run with no stored run record`); continue; }
+    if (r.exit !== 0) out.push(`${I}: its run record exited ${r.exit}`);
+    if (v.status !== "run-verified") out.push(`${I}: says "Run by" but is "${v.status}"`);
+    if (sha256(item.solution?.[0]?.code ?? "") !== r.sha || item.solution?.[0]?.code !== r.command) out.push(`${I}: the code shown is not the code in its run record`);
+    if (item.output?.text !== r.output) out.push(`${I}: the output shown is not the output in its run record`);
+    if (/\bRun by\b/.test(v.method ?? "") && !(v.method.includes(r.engine) && v.method.includes(`(${r.date})`))) out.push(`${I}: the "Run by" label does not name its record's engine and date`);
+  }
+  return out;
+}
+
 /** Stored run outputs, copied byte for byte from the source workbook. */
 export const RESULT_COPIES = [
   ["lib/data/prep/mis/sql-results.json", "docs/source-material/prep-workbooks/mis/build/sql_results.json"],
@@ -191,7 +239,7 @@ export const RESULT_COPIES = [
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
 const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -520,6 +568,8 @@ export function checkWorkbooks(workbooks, ctx) {
       if (hasDenied(`${q.question} ${q.options.join(" ")} ${q.explanation}`, denyHashes, memo)) p(`${M} ${q.id}`, "contains a denylisted personal-data token (value not printed)");
     }
   }
+  // Phase 10: run claims need a stored run record (RUN_RECORDS).
+  for (const w of workbooks) if (ctx.runRecords?.[w.slug]) problems.push(...runRecordProblems(w, ctx.runRecords[w.slug]));
   return problems;
 }
 
@@ -605,6 +655,7 @@ function buildContext() {
     practiceSets: new Map(practiceSets.map((x) => [x.slug, x])),
     resultCopies: RESULT_COPIES.map(([file, source]) => ({ file, source, same: existsSync(join(ROOT, file)) && existsSync(join(ROOT, source)) && readFileSync(join(ROOT, file)).equals(readFileSync(join(ROOT, source))) })),
     readDownload,
+    runRecords: Object.fromEntries(Object.entries(RUN_RECORDS).map(([wb, files]) => [wb, Object.assign({}, ...files.map((f) => (existsSync(join(ROOT, f)) ? JSON.parse(readFileSync(join(ROOT, f), "utf8")) : {})))])),
   };
 }
 
@@ -731,6 +782,31 @@ function selfTest(workbooks, ctx, entryLinks) {
     const read = (w, f) => { const r = ctx.readDownload(w, f); return f === "employees.csv" ? { ...r, text: () => r.text() + tok } : r; };
     const probs = checkWorkbooks(clone(), { ...ctx, readDownload: read, denyHashes: new Set([sha256(tok)]) });
     if (!probs.some((x) => x.includes("employees.csv") && x.includes("denylisted") && !x.includes(tok))) { fail++; console.log("  FAIL: denylisted token in a download not caught, or value printed"); }
+  }
+  // Phase 10 (owner rule): run claims need a stored run record. In memory only.
+  {
+    const ko = (wb) => wb.find((w) => w.slug === "k8s-openshift");
+    const koItem = (wb, id) => ko(wb).sections.flatMap((s) => s.items).find((i) => i.id === id);
+    const recs = ctx.runRecords["k8s-openshift"];
+    const ranTask = ko(workbooks).sections.flatMap((s) => s.items).find((i) => i.type === "task" && i.verification?.status === "run-verified" && recs[i.id]);
+    if (!ranTask) { fail++; console.log("  FAIL: no run-verified k8s-openshift task to mutate"); }
+    else {
+      const id = ranTask.id;
+      const withRecords = (r) => ({ ...ctx, runRecords: { ...ctx.runRecords, "k8s-openshift": r } });
+      const hitWith = (name, mutate, records, needle) => {
+        const wb = clone(); mutate(wb);
+        if (!checkWorkbooks(wb, withRecords(records)).some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: ${name} — not caught`); }
+      };
+      const { [id]: _gone, ...without } = recs;
+      hitWith("run claim with no stored record", () => {}, without, "claims a run with no stored run record");
+      hitWith("run record that failed", () => {}, { ...recs, [id]: { ...recs[id], exit: 1 } }, "its run record exited 1");
+      hitWith("glossary marked as run", (wb) => { koItem(wb, "c15").verification = { status: "run-verified", method: "Run by the SynfraCore team.", checkedOn: "2026-12-22" }; }, recs, "never marked as run");
+      hitWith("Q&A with a Run by label", (wb) => { koItem(wb, "c10").verification.method = "Run by the SynfraCore team on kind (2026-12-22)."; }, recs, "never marked as run");
+      hitWith("edited output", (wb) => { koItem(wb, id).output.text += "\nextra line"; }, recs, "the output shown is not the output in its run record");
+      hitWith("edited code", (wb) => { koItem(wb, id).solution[0].code += "\n# edited"; }, recs, "the code shown is not the code in its run record");
+      hitWith("label with the wrong date", (wb) => { const v = koItem(wb, id).verification; v.method = v.method.replace(`(${recs[id].date})`, "(2026-01-01)"); }, recs, "does not name its record's engine and date");
+      hitWith("Run by label on a reviewed task", (wb) => { koItem(wb, id).verification.status = "code-reviewed"; }, recs, `says "Run by" but is "code-reviewed"`);
+    }
   }
   // A planted fake token, hashed in memory only — never written to disk.
   const planted = "zqxplantedtoken";

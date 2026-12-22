@@ -1,0 +1,177 @@
+{
+ "c03#1": {
+  "sha": "d0895fb9628d5799387f294075f3883259cfefa1ce445e7963ecad1f4b30cb82",
+  "exit": 0,
+  "output": "service/db created (server dry run)\nstatefulset.apps/db created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c04#1": {
+  "sha": "256a1e8d6b875944e289e82fc4ab00471db13bd78f623d31d83454933d4cad7e",
+  "exit": 0,
+  "output": "job.batch/tally created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c05#1": {
+  "sha": "369b6a79131465ee27bcbfe5aaebda69e7e1ee396955988d73e72a6efe889e68",
+  "exit": 0,
+  "output": "pod/show created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "c07#1": {
+  "sha": "73df77d0cb53791222db12c2541d43fdac58ce1973316ff693fd4dc327324b88",
+  "exit": 0,
+  "output": "job.batch/report created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n03#1": {
+  "sha": "6ae14f117d4ffe743aa7c5f4b1b51f3bd220a9603a2537c0cad679d1e3b5abca",
+  "exit": 0,
+  "output": "networkpolicy.networking.k8s.io/default-deny-ingress created (server dry run)\nnetworkpolicy.networking.k8s.io/db-from-api created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n04#1": {
+  "sha": "5bb5ffd312010e86115f71fd25b6fd670db98aebdaee604c736eb4fe85ef3309",
+  "exit": 0,
+  "output": "gateway.gateway.networking.k8s.io/web created (server dry run)\nhttproute.gateway.networking.k8s.io/shop created (server dry run)\nhttproute.gateway.networking.k8s.io/blog created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "n05#1": {
+  "sha": "bdeb8a670c409b526f6ed65f01a739a2ee0c8717dd925c2e6a9d4f2df961f00e",
+  "exit": 0,
+  "output": "gateway.gateway.networking.k8s.io/web created (server dry run)\nhttproute.gateway.networking.k8s.io/shop created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s01#1": {
+  "sha": "87f6bf8ed717586ae5a785d616907570af9ab39cf011bc5e1c08a7cdbae5300e",
+  "exit": 0,
+  "output": "pod/guaranteed created (server dry run)\npod/burstable created (server dry run)\npod/besteffort created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s03#1": {
+  "sha": "bcaedd1d1cc10c8c964a275f938bca59fb5bfa976c731a77845ad6895884b630",
+  "exit": 0,
+  "output": "pod/batch created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s04#1": {
+  "sha": "f9246beb5572dcafafa774d43de9c4ba69affe2f961f8e907f1ced917c1aec05",
+  "exit": 0,
+  "output": "deployment.apps/search created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s05#1": {
+  "sha": "665c9c78bf0fcef9b5360a45f8d48e830d2e78bd0af73435fde2dccc47dd88bb",
+  "exit": 0,
+  "output": "deployment.apps/cache created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s06#1": {
+  "sha": "00ba44872dd29abdaee0afd1f9f3ac46048ba8464610b2cda8047ad322c6d368",
+  "exit": 0,
+  "output": "deployment.apps/api created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s07#1": {
+  "sha": "f701c15d0e21a812a01f6a1a9a68e58fe40d06df2fda1c891d7942a04cfe6957",
+  "exit": 0,
+  "output": "limitrange/defaults created (server dry run)\nresourcequota/team created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "s08#1": {
+  "sha": "01830dd564a72e16129229a9df716e4a613c13296f43bdb94f671db968811865",
+  "exit": 0,
+  "output": "pod/app created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "setup#1": {
+  "sha": "1d50b710ed4abd2eb82c7c5c5576e9485eb75e36aaa6bfbfafe77e3b451ac71f",
+  "exit": 0,
+  "output": "envoyproxy.gateway.envoyproxy.io/clusterip unchanged (server dry run)\ngatewayclass.gateway.networking.k8s.io/eg unchanged (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t03#1": {
+  "sha": "6c97b04798a5fa823f6c75bfa0a705173bbda22813a9040fc7440988b47165d0",
+  "exit": 0,
+  "output": "pod/api created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t04#1": {
+  "sha": "f9689b4ad3b4b12baa2f4e5d65a0f265ddf259f312774365db05fb2709cf32a8",
+  "exit": 0,
+  "output": "pod/shop created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "t05#1": {
+  "sha": "4a83e6e23281aa5e2d6021faeae574079e731ac5495905935069095e224bf5e5",
+  "exit": 0,
+  "output": "deployment.apps/web created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v01#1": {
+  "sha": "837fbc0ccf4a947c6ad77825241aa284c643090f7617861e4e45c0c1098bdeb4",
+  "exit": 0,
+  "output": "persistentvolumeclaim/orders created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v02#1": {
+  "sha": "fc4b371dd1f4ec7426fb8dfdcabd0d32a1115da461125f7e352b712369ffc785",
+  "exit": 0,
+  "output": "persistentvolumeclaim/data created (server dry run)\ndeployment.apps/notes created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v03#1": {
+  "sha": "a51a17f326a9fd0e673f3e3a68bebff8bee079454734faabcd8d039894a99149",
+  "exit": 0,
+  "output": "statefulset.apps/queue created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "v04#1": {
+  "sha": "0c238e78e16c6b362380714b729575fa03e5b620ddaf9c54322708fe1aee05ad",
+  "exit": 0,
+  "output": "pod/web created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x02#1": {
+  "sha": "b74d96c238ee7fd471cf012919ffc7a831d6a9380737605334054bd018abbd70",
+  "exit": 0,
+  "output": "pod/with-token created (server dry run)\npod/no-token created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x04#1": {
+  "sha": "6eaac1ce62c7db6c73e012ca74f2da30c4332303be85da71616b61f54f81edef",
+  "exit": 0,
+  "output": "pod/hardened created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ },
+ "x05#1": {
+  "sha": "e154fe78e4208b972393c4dac972d2d8bd6c338378741a0652d52468e8320613",
+  "exit": 0,
+  "output": "validatingadmissionpolicy.admissionregistration.k8s.io/no-latest-tag created (server dry run)\nvalidatingadmissionpolicybinding.admissionregistration.k8s.io/no-latest-tag created (server dry run)",
+  "engine": "Envoy Gateway v1.10.1, Kubernetes v1.37.0 (kind v0.33.0)",
+  "date": "2026-12-22"
+ }
+}

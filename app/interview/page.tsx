@@ -103,8 +103,9 @@ export default function InterviewPage() {
           <Link href="/prep" prefetch={false} style={{ fontSize: "13px", fontWeight: 600, color: "#3B82F6", textDecoration: "none" }}>See all {prepWorkbooks.length} workbooks →</Link>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "14px" }}>
-          {/* Phase 7: a short strip, most relevant first; the full list with filters is /prep. */}
-          {featuredPrepCards(3).map((card) => <PrepWorkbookCard key={card.slug} card={card} label="Workbook" />)}
+          {/* Phase 7: a short strip, most relevant first; the full list with filters is /prep.
+              Phase 10: 4 cards (k8s-openshift added; home-health stays visible). */}
+          {featuredPrepCards(4).map((card) => <PrepWorkbookCard key={card.slug} card={card} label="Workbook" />)}
         </div>
         {/* Phase 8: the learning paths (lessons → workbooks → mock tests, by job role). */}
         <div style={{ marginTop: "14px" }}><PathStrip marginBottom="0" /></div>

@@ -13,12 +13,14 @@ export const PREP_ENTRY_LINKS: Record<string, string> = {
   "/academies/data/mis-executive": "mis",
   "/academies/data/excel": "excel-vba",
   "/roadmaps/devops-engineer": "devops",
-  "/roadmaps/platform-engineer": "devops",
+  "/roadmaps/platform-engineer": "k8s-openshift", // Phase 10: was devops
   "/academies/devops/linux": "devops",
   "/academies/devops/shell-scripting": "devops",
   "/academies/devops/git": "devops",
   "/academies/devops/docker": "devops",
-  "/academies/devops/kubernetes": "devops",
+  "/academies/devops/kubernetes": "k8s-openshift", // Phase 10: was devops (its basics stay linked from the workbook)
+  "/academies/devops/openshift": "k8s-openshift",
+  "/academies/devops/helm": "k8s-openshift",
   "/academies/devops/jenkins": "devops",
   "/academies/devops/github-actions": "devops",
   "/academies/devops/terraform": "devops",
@@ -42,7 +44,7 @@ export function prepCardForPath(path: string): PrepCard | undefined {
 /** Phase 7: the workbooks /interview shows first, most relevant first
  * (owner-curated). check:prep fails on an unknown slug. The strip is
  * topped up from the registry order when this lists fewer than asked. */
-export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "home-health", "excel-vba"];
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "k8s-openshift", "home-health", "excel-vba"];
 
 export function featuredPrepCards(n = 3): PrepCard[] {
   const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];

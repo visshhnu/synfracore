@@ -30,6 +30,7 @@ import { prepHomeHealthMock } from "./sets/prep-home-health-mock";
 import { prepMisMock } from "./sets/prep-mis-mock";
 import { prepExcelVbaMock } from "./sets/prep-excel-vba-mock";
 import { prepDevopsMock } from "./sets/prep-devops-mock";
+import { prepK8sOpenshiftMock } from "./sets/prep-k8s-openshift-mock";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -59,6 +60,7 @@ export const practiceSets: PracticeSet[] = [
   prepMisMock,
   prepExcelVbaMock,
   prepDevopsMock,
+  prepK8sOpenshiftMock,
 ];
 
 // SEC1 Stage 3: timed mock exams. Validated like every set (the sets folder

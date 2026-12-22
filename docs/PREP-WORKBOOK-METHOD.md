@@ -1,6 +1,7 @@
 # Prep Workbook Method
 
-How the four prep workbooks (Home Health Coding, MIS, Excel & VBA, DevOps) were
+How the five prep workbooks (Home Health Coding, MIS, Excel & VBA, DevOps,
+Kubernetes & OpenShift) were
 built, and how to build the next one the same way. Written 2026-12-19,
 after Phases 0–5 (commits `0dc4d31` → `6110fe5`) and Dashboard v2.
 
@@ -16,10 +17,12 @@ Live today:
 | MIS | `mis` | 16 | 159 | 40 MCQ | no | 14 files | 4 |
 | Excel & VBA | `excel-vba` | 9 | 89 | 30 MCQ | no | 6 files | 4 |
 | DevOps Engineer | `devops` | 15 | 192 | 40 MCQ | no | 2 files | 6 |
+| Kubernetes & OpenShift Engineer | `k8s-openshift` | 16 | 182 | 40 MCQ | no | 4 files | 7 |
 
 The DevOps workbook (Phase 9) has no founder guide: its source is this
 site's own DevOps content, selected and rewritten, with changing facts read
-in the official docs.
+in the official docs. The Kubernetes & OpenShift workbook (Phase 10) is
+built the same way, with one stricter rule for its runs (§4, rule 5).
 
 ---
 
@@ -170,6 +173,7 @@ Rules:
   | `mis` | 4 of 159 | 11 | – | – | 42 |
   | `excel-vba` | 3 of 89 | – | 14 | 24 | – |
   | `devops` | 0 of 192 | – | – | 11 | 72 (28 on every build, 44 once) |
+  | `k8s-openshift` | 3 of 182 | – | – | 11 (OpenShift tasks + Argo CD Application) | 53 (5 on every build, 48 once on kind) |
 
 ## 4. Run-verified: who, what, when
 
@@ -183,6 +187,9 @@ A page never shows an output that was not produced by a real run.
 | Excel expected answers | Source-workbook author | pandas on the practice workbook | at source build | `excel-vba/build/answers.json` → `lib/data/prep/excel-vba/answers.json` (byte for byte) | `test:prep-excel` recomputes each number in JS (status `data-checked`, not run-verified) |
 | 28 DevOps bash and Git tasks | Claude Code | Bash and Git in a temp folder | every predeploy | `lib/data/prep/devops/build-results.json` | `test:prep-devops` runs them again, byte for byte |
 | 44 DevOps Linux, Docker, Kubernetes, Terraform and PromQL tasks | Claude Code | The engine named in each entry | once, 2026-12-20 | `lib/data/prep/devops/once-results.json` | Not re-run; `test:prep-devops` compares the SHA-256 of the code |
+| 48 Kubernetes/OpenShift-workbook kind tasks (+ 1 setup script) | The SynfraCore team (Claude Code) | Kubernetes v1.37.0 on kind v0.33.0 (3 nodes), kubectl 1.37.4, Helm v4.3.3, Envoy Gateway v1.10.1 / Gateway API v1.6.1 | once, 2026-12-22 | `lib/data/prep/k8s-openshift/runs/kind-records.json` (scripts in `runs/kind/`) | Not re-run; `test:prep-k8s-openshift` compares the SHA-256 of each script |
+| 5 Kubernetes/OpenShift-workbook snapshot tasks (t09–t13) | Claude Code | bash on the downloadable snapshot files | every predeploy | `lib/data/prep/k8s-openshift/runs/build-records.json` | `test:prep-k8s-openshift` runs them again, byte for byte |
+| 25 YAML blocks in the same workbook | Claude Code | `kubectl apply --dry-run=server` on the same kind cluster | once, 2026-12-22 | `lib/data/prep/k8s-openshift/runs/dry-run-records.json` | SHA-256 of each block compared |
 
 Rules:
 
@@ -198,6 +205,24 @@ Rules:
    - It also re-counts the dataset facts the "Start here" page states.
 4. If a new engine can't run something, don't fake it. Use `not-executed`,
    `data-checked` or `code-reviewed`, with the label the page shows.
+5. **Run records first (owner rule, Phase 10, 2026-12-22).** For a
+   workbook listed in `RUN_RECORDS` (`check-prep.mjs`; today
+   `k8s-openshift`), every task is run **before** its page text is written,
+   and the run is stored as a record `{ sha, command, output, exit, engine,
+   date }`. The "Run by the SynfraCore team on <engine> (<date>)" label,
+   the code and the output on the page are generated from that record
+   (`onceTask`/`buildTask` in the workbook's `sources.ts`); a task with no
+   usable record shows "Reviewed against <source>, not executed" instead.
+   - `check:prep` fails when an item claims a run with no record, when the
+     record exited non-zero, when the code or output shown differs from the
+     record, when the label does not name the record's engine and date, and
+     whenever a definition, glossary item, note or Q&A claims a run.
+   - `test:prep-k8s-openshift` checks the records against the scripts on
+     disk (SHA-256), re-runs the snapshot tasks byte for byte, and requires
+     a passing `kubectl apply --dry-run=server` record for every YAML block.
+   - Items about a product with no cluster to run on (OpenShift) say
+     "Reviewed against Red Hat docs (OCP 4.22 / OpenShift 5.0 source,
+     <date>), not executed", and name the doc module.
 
 ## 5. Healthcare review gate
 
@@ -265,6 +290,7 @@ Applies to a workbook with `healthcare: true` (today: `home-health`).
 | `npm run test:prep-sql` (+ self-test) | A SQL task's SQLite version (in `node:sqlite`, on the downloadable CSVs) doesn't reproduce the stored MariaDB output; a dataset fact on the page doesn't match the data |
 | `npm run test:prep-excel` (+ self-test) | `answers.json` ≠ what the downloadable `.xlsx` files give; a data-checked task or lab states a different number; a lab's VBA procedure is not verbatim in `All_VBA_Macros.bas` (UserForm Lab 12 and events Lab 14 excepted) |
 | `npm run test:prep-devops` (+ self-test) | A bash or Git task's real output differs from the stored one; one-time-run code edited without a new run; YAML that does not parse; a broken Jenkinsfile structure; the "Simulated output" lab label is missing |
+| `npm run test:prep-k8s-openshift` (+ self-test) | A snapshot task's output differs from its record; a kind script edited without a new run (SHA-256), or its record missing, failed, empty, or showing unexpected error text; a YAML block that does not parse or has no passing `kubectl apply --dry-run=server` record; `bash -n` fails; a recorded task not shown as run, or a run shown without a script |
 | `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
 | `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
 | `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |

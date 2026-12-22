@@ -1050,6 +1050,37 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       no ClusterTask; the external-secrets 3.0.0 CRDs serve only v1. 34 rules
       in all, 123 in-memory self-tests. Against main before LESSON4 it
       reports 30 problems in 22 files.
+60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
+    the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
+    come first; a "Run by the SynfraCore team on … (date)" label exists only
+    where a stored run record does). Run records live in
+    `lib/data/prep/k8s-openshift/runs/`: `kind-records.json` (one real run
+    of each `runs/kind/<id>.sh` on a throwaway kind cluster), `build-records.json`
+    (the snapshot tasks, `runs/build/<id>.sh`) and `dry-run-records.json`
+    (every YAML heredoc through `kubectl apply --dry-run=server`). Each
+    record is `{ sha, command, output, exit, engine, date }`. The gate
+    re-runs the snapshot tasks byte for byte on every predeploy (bash and awk
+    on the downloadable `pods.txt`/`events.txt`/`nodes.txt`, no cluster);
+    checks that every kind script has a record with exit 0, a non-empty
+    output and the SHA-256 and text of the script on disk; fails on error
+    text in an output unless that task exists to show the error; parses
+    every YAML block and requires its passing server dry run; runs `bash -n`;
+    and checks that the workbook shows exactly the recorded tasks as run.
+    17 in-memory self-tests. `check:prep` adds the page side
+    (`RUN_RECORDS`): an item that claims a run needs a record for its id
+    that exited 0, the code and output shown must equal the record's, the
+    label must name the record's engine and `(date)`, and definitions,
+    glossary items, notes and Q&A can never claim a run (8 more self-tests).
+    - Changed a kind task: `node scripts/prep/k8s-openshift-runs.mjs --kind
+      <id> --kubeconfig <file>` and then `--dry-run --kubeconfig <file>`
+      (needs Docker, a kind cluster with 1 control-plane and 2 worker nodes
+      named `kp`, the image `alpine/k8s:1.37.4` on the `kind` network, and
+      the one-time `setup` task for Envoy Gateway). Read the JSON diff.
+      Delete the cluster afterwards. Never part of a build.
+    - Changed a snapshot task: `node scripts/prep/k8s-openshift-runs.mjs --build`.
+    - The runner passes the script in an environment variable with stdin at
+      /dev/null: fed on stdin, `kubectl run -i` swallowed the rest of the
+      script (found and fixed during the first run, 2026-12-22).
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -1187,6 +1218,26 @@ covered by the architecture overview above.
     Guard: `test:prep-devops` (55). The existing labs were audited in
     `docs/devops-labs-audit-2026-12-20.md` (fixed in LAB1, same date;
     guard `test:labs`, 56).
+  - **Kubernetes & OpenShift Engineer workbook** (Phase 10, 2026-12-22,
+    `/prep/k8s-openshift`, data in `lib/data/prep/k8s-openshift/`): 16
+    sections, 182 items, and the 40-question
+    `/practice/prep-k8s-openshift-mock`. Intermediate → Advanced. Source:
+    this site's Kubernetes, OpenShift, Helm, Argo CD and networking lessons,
+    rewritten; the DevOps workbook is linked for the basics, not repeated.
+    Kubernetes tasks were run first, on kind (Kubernetes v1.37.0, kind
+    v0.33.0, Helm v4.3.3, Envoy Gateway v1.10.1), and every "Run by" label
+    is generated from a run record (guard 60). OpenShift items were reviewed
+    against the Red Hat docs source (openshift-docs `enterprise-4.22` and
+    `enterprise-5.0`, 2026-12-22) and are marked not executed. Gateway API
+    is taught as the current way in; Ingress as the older API with the
+    retirement note; Routes as OpenShift's own. Downloads: `pods.txt`,
+    `events.txt`, `nodes.txt` (a saved broken namespace) and `README.md`
+    (`txt` added to the `proxy.ts` static-file list). Print in 7 parts.
+    Learning path: `/paths/kubernetes-openshift-engineer` (roadmap
+    `platform-engineer`). Entry points: the Kubernetes, OpenShift and Helm
+    technology pages and the platform-engineer roadmap now show this
+    workbook (the Kubernetes page and the roadmap showed the DevOps one
+    before); `/interview` shows 4 workbook cards instead of 3.
   - **Entry points** (Phase 5, 2026-12-19; owner decision: the home is
     under Interview). `/interview` opens with a "Prep workbooks" section
     (one card per workbook: title, `tagline`, item count). The navbar's
@@ -2032,7 +2083,10 @@ data centre this site is served from, not the Worker.
   four `print/<part>` pages and `/practice/prep-mis-mock`, Home
   Health's four `print/<part>` pages, and for Excel & VBA
   `/prep/excel-vba`, `excel-tasks`, both lab sections, its four
-  `print/<part>` pages and `/practice/prep-excel-vba-mock` — a print part grows with every new
+  `print/<part>` pages and `/practice/prep-excel-vba-mock`, and since
+  2026-12-22 every `/prep/k8s-openshift` page (hub, 16 sections, print
+  index, seven print parts), `/practice/prep-k8s-openshift-mock` and
+  `/paths/kubernetes-openshift-engineer` — a print part grows with every new
   section in it, so raise its budget in the same reviewed change; every
   print part is kept lighter than `/`) grows past
   `scripts/perf/page-weight-budget.json` + 10 % (raw HTML, inline RSC, .rsc).
@@ -2483,6 +2537,17 @@ writeup.
   2025). Rows checked and fine: docker-kubernetes line 42 (apps/v1 is the
   correct answer), k8s-storage-troubleshooting question 33 (componentstatuses
   is a distractor), k8s-ckad-networking EndpointSlice question.
+- **Open — report only (2026-12-22, PREP10 lab audit).** The Kubernetes
+  labs in `lib/data/labs/devops.ts` are linked from the new workbook and
+  were read against its runs: `k8s-lab-2` step k2-4 pipes `kubectl exec
+  -it … | sort` (`-t` with a pipe prints "Unable to use a TTY" and can add
+  carriage returns; `kubectl exec deploy/app-with-config -- env` is
+  enough); `k8s-lab-3` rolls `nginx:1.24-alpine` → `1.25-alpine` (old
+  tags, still pullable; not wrong). The Helm labs match Helm 4. There are
+  no OpenShift labs. Nothing changed.
+- **Backlog (owner, 2026-12-22): migration 0006** for the six quiz rows of the
+  LESSON4 "report only" item above, and the Tekton `faq.md` ClusterTask fix
+  in the item below.
 - **Open — flagged (2026-12-22, LESSON4 scan), outside its scope.**
   `public/content/devops/tekton/faq.md` (lines 11-13) teaches
   `ClusterTask`, which Tekton Pipelines v1.19.0 no longer has (use the

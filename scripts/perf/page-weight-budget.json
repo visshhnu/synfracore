@@ -230,9 +230,9 @@
     "rsc": 67833
   },
   "/paths": {
-    "html": 80308,
-    "inlineRsc": 32467,
-    "rsc": 28906
+    "html": 85748,
+    "inlineRsc": 36346,
+    "rsc": 32223
   },
   "/paths/mis-executive": {
     "html": 90077,
@@ -343,5 +343,140 @@
     "html": 127322,
     "inlineRsc": 55201,
     "rsc": 48225
+  },
+  "/prep/k8s-openshift": {
+    "html": 103644,
+    "inlineRsc": 43395,
+    "rsc": 38193
+  },
+  "/prep/k8s-openshift/one-hour-plan": {
+    "html": 101946,
+    "inlineRsc": 47094,
+    "rsc": 41930
+  },
+  "/prep/k8s-openshift/doubts": {
+    "html": 109398,
+    "inlineRsc": 48058,
+    "rsc": 42982
+  },
+  "/prep/k8s-openshift/core-objects": {
+    "html": 191755,
+    "inlineRsc": 95054,
+    "rsc": 84850
+  },
+  "/prep/k8s-openshift/scheduling": {
+    "html": 174378,
+    "inlineRsc": 85118,
+    "rsc": 75933
+  },
+  "/prep/k8s-openshift/networking": {
+    "html": 170811,
+    "inlineRsc": 83500,
+    "rsc": 74483
+  },
+  "/prep/k8s-openshift/storage": {
+    "html": 139975,
+    "inlineRsc": 65995,
+    "rsc": 58829
+  },
+  "/prep/k8s-openshift/security": {
+    "html": 163051,
+    "inlineRsc": 79027,
+    "rsc": 70495
+  },
+  "/prep/k8s-openshift/troubleshooting": {
+    "html": 188859,
+    "inlineRsc": 92743,
+    "rsc": 82650
+  },
+  "/prep/k8s-openshift/cluster-ops": {
+    "html": 139117,
+    "inlineRsc": 65502,
+    "rsc": 58583
+  },
+  "/prep/k8s-openshift/openshift-essentials": {
+    "html": 174898,
+    "inlineRsc": 85813,
+    "rsc": 77420
+  },
+  "/prep/k8s-openshift/openshift-ops": {
+    "html": 141967,
+    "inlineRsc": 66823,
+    "rsc": 59742
+  },
+  "/prep/k8s-openshift/helm-gitops": {
+    "html": 132427,
+    "inlineRsc": 62063,
+    "rsc": 55188
+  },
+  "/prep/k8s-openshift/scenarios": {
+    "html": 142029,
+    "inlineRsc": 67689,
+    "rsc": 60854
+  },
+  "/prep/k8s-openshift/interview-questions": {
+    "html": 235214,
+    "inlineRsc": 117480,
+    "rsc": 105923
+  },
+  "/prep/k8s-openshift/hr-round": {
+    "html": 107697,
+    "inlineRsc": 46493,
+    "rsc": 41623
+  },
+  "/prep/k8s-openshift/study-plan": {
+    "html": 101649,
+    "inlineRsc": 46269,
+    "rsc": 40781
+  },
+  "/prep/k8s-openshift/print": {
+    "html": 88056,
+    "inlineRsc": 37964,
+    "rsc": 33645
+  },
+  "/prep/k8s-openshift/print/objects": {
+    "html": 209628,
+    "inlineRsc": 112904,
+    "rsc": 99812
+  },
+  "/prep/k8s-openshift/print/scheduling-network": {
+    "html": 235858,
+    "inlineRsc": 127663,
+    "rsc": 113011
+  },
+  "/prep/k8s-openshift/print/storage-security": {
+    "html": 199919,
+    "inlineRsc": 106242,
+    "rsc": 93982
+  },
+  "/prep/k8s-openshift/print/operate": {
+    "html": 216920,
+    "inlineRsc": 116380,
+    "rsc": 103045
+  },
+  "/prep/k8s-openshift/print/openshift": {
+    "html": 246481,
+    "inlineRsc": 137186,
+    "rsc": 122080
+  },
+  "/prep/k8s-openshift/print/scenarios": {
+    "html": 133783,
+    "inlineRsc": 66854,
+    "rsc": 59352
+  },
+  "/prep/k8s-openshift/print/interview": {
+    "html": 234548,
+    "inlineRsc": 131715,
+    "rsc": 116193
+  },
+  "/practice/prep-k8s-openshift-mock": {
+    "html": 181040,
+    "inlineRsc": 54325,
+    "rsc": 48940
+  },
+  "/paths/kubernetes-openshift-engineer": {
+    "html": 90853,
+    "inlineRsc": 38708,
+    "rsc": 34076
   }
 }
