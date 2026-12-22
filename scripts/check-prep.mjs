@@ -667,11 +667,18 @@ export function checkEntryPoints(entryLinks, workbooks, { resolves, emrCaseIds }
   // Phase 7: the /interview strip's curated order.
   for (const slug of featured) if (!slugs.has(slug)) problems.push(`featured: PREP_INTERVIEW_FEATURED names unknown workbook "${slug}"`);
   if (new Set(featured).size !== featured.length) problems.push("featured: PREP_INTERVIEW_FEATURED has a duplicate slug");
-  for (const [path, slug] of Object.entries(entryLinks)) {
+  const linked = new Set();
+  for (const [path, value] of Object.entries(entryLinks)) {
     if (!resolves(path)) problems.push(`entry link: page "${path}" does not resolve to a real page`);
-    if (!slugs.has(slug)) problems.push(`entry link: "${path}" points at unknown workbook "${slug}"`);
+    const list = Array.isArray(value) ? value : [value];
+    if (!list.length) problems.push(`entry link: "${path}" lists no workbook`);
+    if (new Set(list).size !== list.length) problems.push(`entry link: "${path}" lists a workbook twice`);
+    for (const slug of list) {
+      linked.add(slug);
+      if (!slugs.has(slug)) problems.push(`entry link: "${path}" points at unknown workbook "${slug}"`);
+    }
   }
-  for (const slug of slugs) if (!Object.values(entryLinks).includes(slug)) problems.push(`entry link: workbook "${slug}" has no entry point outside /prep`);
+  for (const slug of slugs) if (!linked.has(slug)) problems.push(`entry link: workbook "${slug}" has no entry point outside /prep`);
   // Every Practice EMR case page links to exactly one practice chart.
   const charts = workbooks.flatMap((w) => w.sections.flatMap((s) => s.items)).filter((i) => i.type === "chart" && i.emrCase);
   for (const id of emrCaseIds) {
@@ -831,6 +838,9 @@ function selfTest(workbooks, ctx, entryLinks) {
   if (checkEntryPoints(entryLinks, clone(), ctx).length) { fail++; console.log("  FAIL: real entry points are not clean"); }
   entryHit("entry link to a missing page", { ...entryLinks, "/academies/data/no-such-tech": "mis" }, clone(), "does not resolve");
   entryHit("entry link to an unknown workbook", { ...entryLinks, "/roadmaps/data-analyst": "nope" }, clone(), "unknown workbook");
+  entryHit("unknown workbook inside a list", { ...entryLinks, "/roadmaps/data-analyst": ["mis", "nope"] }, clone(), "unknown workbook");
+  entryHit("same workbook twice in a list", { ...entryLinks, "/roadmaps/data-analyst": ["mis", "mis"] }, clone(), "lists a workbook twice");
+  entryHit("empty list", { ...entryLinks, "/roadmaps/data-analyst": [] }, clone(), "lists no workbook");
   entryHit("workbook with no entry point", Object.fromEntries(Object.entries(entryLinks).filter(([, v]) => v !== "excel-vba")), clone(), "has no entry point");
   { const wb = clone(); const c = item(wb, "c01"); c.emrCase = { ...c.emrCase, id: "case-02" }; entryHit("two charts on one EMR case", entryLinks, wb, "matches 2 practice charts"); }
 

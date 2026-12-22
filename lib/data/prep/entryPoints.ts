@@ -3,8 +3,9 @@
 // every path here is a real page and every workbook slug exists.
 import { getWorkbook, prepWorkbooks, workbookItemIds } from "./index";
 
-/** Site page → the workbook its callout card links to. */
-export const PREP_ENTRY_LINKS: Record<string, string> = {
+/** Site page → the workbook(s) its callout cards link to (a list shows
+ * one card per workbook, in that order). */
+export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/roadmaps/healthcare-coder": "home-health",
   "/academies/healthcare/home-health-coding": "home-health",
   "/roadmaps/data-analyst": "mis",
@@ -13,7 +14,7 @@ export const PREP_ENTRY_LINKS: Record<string, string> = {
   "/academies/data/mis-executive": "mis",
   "/academies/data/excel": "excel-vba",
   "/roadmaps/devops-engineer": "devops",
-  "/roadmaps/platform-engineer": "k8s-openshift", // Phase 10: was devops
+  "/roadmaps/platform-engineer": ["devops", "k8s-openshift"], // Phase 10: both (owner review, 2026-12-23)
   "/academies/devops/linux": "devops",
   "/academies/devops/shell-scripting": "devops",
   "/academies/devops/git": "devops",
@@ -35,9 +36,10 @@ export function prepCard(slug: string): PrepCard | undefined {
   return w && { slug: w.slug, title: w.title, tagline: w.tagline, items: workbookItemIds(w).length, color: w.color };
 }
 
-export function prepCardForPath(path: string): PrepCard | undefined {
-  const slug = PREP_ENTRY_LINKS[path];
-  return slug ? prepCard(slug) : undefined;
+export function prepCardsForPath(path: string): PrepCard[] {
+  const v = PREP_ENTRY_LINKS[path];
+  const slugs = v === undefined ? [] : Array.isArray(v) ? v : [v];
+  return slugs.map((s) => prepCard(s)).filter((c): c is PrepCard => Boolean(c));
 }
 
 

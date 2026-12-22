@@ -18,7 +18,7 @@ export function PrepWorkbookCard({ card, label = "Interview prep workbook" }: { 
 }
 
 /** The card wrapped with spacing, for a page section. */
-export function PrepCallout({ card, marginBottom = "32px" }: { card: PrepCard | undefined; marginBottom?: string }) {
-  if (!card) return null;
-  return <div style={{ marginBottom }}><PrepWorkbookCard card={card} /></div>;
+export function PrepCallout({ cards, marginBottom = "32px" }: { cards: PrepCard[]; marginBottom?: string }) {
+  if (!cards.length) return null;
+  return <div style={{ marginBottom, display: "grid", gap: "12px" }}>{cards.map((card) => <PrepWorkbookCard key={card.slug} card={card} />)}</div>;
 }

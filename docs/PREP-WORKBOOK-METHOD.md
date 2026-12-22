@@ -414,9 +414,12 @@ its budget + 10%.
   - the progress API's accepted ids (`withPrepItems`).
 - **By hand: `PREP_ENTRY_LINKS` in `lib/data/prep/entryPoints.ts`.** It
   maps site pages (roadmaps, academy technology pages) to the workbook
-  their `PrepCallout` card links to.
+  their `PrepCallout` card links to, or to a list of workbooks (one card
+  each, in order; `/roadmaps/platform-engineer` shows DevOps and
+  Kubernetes & OpenShift).
   - `check:prep` fails if a page doesn't resolve, a slug isn't a
-    workbook, or a workbook has no entry point.
+    workbook, a list is empty or repeats a workbook, or a workbook has
+    no entry point.
   - Healthcare: each `/emr-practice/<case>` page links to its practice
     chart, from the chart's `emrCase`.
 - **Progress:** ticks reuse the existing system unchanged.

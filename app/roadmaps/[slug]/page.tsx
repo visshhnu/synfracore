@@ -10,7 +10,7 @@ import RoadmapTree from "@/components/roadmap/RoadmapTree";
 import ExamCountdownCard from "@/components/daily/ExamCountdownCard";
 import TrackProgressBar from "@/components/tracks/TrackProgressBar";
 import { getTrack } from "@/lib/data/tracks/cybersecurity";
-import { prepCardForPath } from "@/lib/data/prep/entryPoints";
+import { prepCardsForPath } from "@/lib/data/prep/entryPoints";
 import { PrepCallout } from "@/components/prep/PrepCallout";
 import { PathCallout } from "@/components/paths/PathLinks";
 import { pathForRoadmap } from "@/lib/data/paths";
@@ -89,7 +89,7 @@ export default async function RoadmapDetailPage({ params }: Props) {
       {COUNTDOWN_ROADMAPS.has(slug) && <ExamCountdownCard path={`/roadmaps/${slug}`} />}
 
       {/* Phase 5: the matching interview prep workbook (lib/data/prep/entryPoints.ts). */}
-      <PrepCallout card={prepCardForPath(`/roadmaps/${slug}`)} />
+      <PrepCallout cards={prepCardsForPath(`/roadmaps/${slug}`)} />
 
       {/* Phase 8: the guided learning path for this role, where one exists. */}
       <PathCallout path={pathForRoadmap(slug)} />

@@ -1235,9 +1235,10 @@ covered by the architecture overview above.
     (`txt` added to the `proxy.ts` static-file list). Print in 7 parts.
     Learning path: `/paths/kubernetes-openshift-engineer` (roadmap
     `platform-engineer`). Entry points: the Kubernetes, OpenShift and Helm
-    technology pages and the platform-engineer roadmap now show this
-    workbook (the Kubernetes page and the roadmap showed the DevOps one
-    before); `/interview` shows 4 workbook cards instead of 3.
+    technology pages now show this workbook (the Kubernetes page showed
+    the DevOps one before); the platform-engineer roadmap shows both the
+    DevOps and this workbook (owner review, 2026-12-23: `PREP_ENTRY_LINKS`
+    takes a list); `/interview` shows 4 workbook cards instead of 3.
   - **Entry points** (Phase 5, 2026-12-19; owner decision: the home is
     under Interview). `/interview` opens with a "Prep workbooks" section
     (one card per workbook: title, `tagline`, item count). The navbar's
