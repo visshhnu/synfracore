@@ -32,6 +32,9 @@
 // /healthz (deprecated v1.16), DeploymentConfig (deprecated OCP 4.14)
 // without saying so, `restricted` as the default SCC (restricted-v2 on
 // new OCP 4.11+ installs), tekton.dev/v1beta1 and external-secrets.io/v1beta1.
+// LESSON5 (2026-12-23): Tekton ClusterTask (removed in Pipelines v1.0.0),
+// hub.tekton.dev (shut down 2026-01-08) and the old storage.googleapis.com
+// release host.
 //
 // Each rule is checked line by line; `code: true` rules
 // apply only inside ``` fences (prose may name an old flag to explain it).
@@ -106,6 +109,10 @@ const K8S_RULES = [
   { re: /`restricted`[^.\n|]{0,60}\bdefault|\bdefault\b[^.\n|]{0,30}`restricted` SCC|^\|\s*`restricted`\s*\|\s*Default|^restricted\s+→.*default/i, unless: /restricted-v[23]|4\.1[01]|older|before/i, why: "the default SCC for new OCP 4.11+ installs is restricted-v2, not restricted" },
   { re: /apiVersion:\s*["']?tekton\.dev\/v1beta1\b/, why: "Tekton v1beta1 Pipeline/Task/…Run are deprecated since Tekton Pipelines v0.50.0 (use tekton.dev/v1)" },
   { re: /apiVersion:\s*["']?external-secrets\.io\/v1beta1\b/, why: "External Secrets v1beta1 is removed in ESO 3.0 (use external-secrets.io/v1)" },
+  // LESSON5 (2026-12-23): Tekton.
+  { re: /clustertask/i, unless: /removed|deprecated|gone|no longer|replac/i, why: "Tekton ClusterTask was removed in Tekton Pipelines v1.0.0 (use a Task in a shared namespace + the cluster resolver)" },
+  { re: /hub\.tekton\.dev/, unless: /shut down/i, why: "Tekton Hub (hub.tekton.dev) was shut down on 2026-01-08 (use Artifact Hub)" },
+  { re: /storage\.googleapis\.com\/tekton-releases/, why: "Tekton releases are published at infra.tekton.dev (the storage.googleapis.com latest paths stopped at old versions)" },
 ];
 /** K8S_RULES hits, line by line (no code-fence logic). */
 function k8sScan(text) {
@@ -176,6 +183,8 @@ function selfTest() {
     "DeploymentConfig = OpenShift's extended Deployment", "| `restricted` | Default for all pods | ❌ |",
     "The default `restricted` SCC prevents running as root", "restricted   → no root, no host access (default for all pods)",
     "apiVersion: tekton.dev/v1beta1", "apiVersion: external-secrets.io/v1beta1",
+    "      kind: ClusterTask", "kubectl get clustertask git-clone -o yaml", "- [Tekton Hub (ClusterTasks)](https://hub.tekton.dev/)",
+    "kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml",
   ];
   const k8sGood = [
     "apiVersion: apps/v1", "apiVersion: networking.k8s.io/v1", "apiVersion: policy/v1", "apiVersion: autoscaling/v2", "apiVersion: discovery.k8s.io/v1",
@@ -184,6 +193,8 @@ function selfTest() {
     "componentstatuses (deprecated since v1.19)", "kubectl get --raw='/readyz?verbose'", "DeploymentConfig (deprecated since OCP 4.14)",
     "DeploymentConfig is legacy", "| `restricted-v2` | Default for new OCP 4.11+ installs | ❌ |", "| `restricted` | Default on clusters installed before 4.11 | ❌ |",
     "apiVersion: tekton.dev/v1", "apiVersion: external-secrets.io/v1", "  restricted: true",
+    "ClusterTask was removed in Tekton Pipelines v1.0.0", "Artifact Hub (Tekton Hub, hub.tekton.dev, shut down on 2026-01-08)",
+    "kubectl apply -f https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml", "    taskRef:\n      resolver: cluster",
   ];
   for (const s of k8sBad) if (k8sScan(s).length === 0) fails.push(`self-test: k8s not caught: ${s}`);
   for (const s of k8sGood) if (k8sScan(s).length) fails.push(`self-test: k8s false alarm (${k8sScan(s)[0].why}): ${s}`);

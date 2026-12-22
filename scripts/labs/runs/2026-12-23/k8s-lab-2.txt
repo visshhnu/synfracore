@@ -1,0 +1,62 @@
+# Run record — LESSON5
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 (alpine/k8s:1.37.4), Docker 29.2.1
+# what: every step of k8s-lab-2 (lib/data/labs/devops.ts), exact code, in order
+# exit: 0
+# ---- output ----
+===== k2-1
+configmap/app-config created
+Name:         app-config
+Namespace:    default
+Labels:       <none>
+Annotations:  <none>
+
+Data
+====
+APP_ENV:
+----
+production
+
+LOG_LEVEL:
+----
+info
+
+MAX_CONNECTIONS:
+----
+100
+
+
+BinaryData
+====
+
+Events:  <none>
+(exit 0)
+===== k2-2
+secret/app-secrets created
+apiVersion: v1
+data:
+  API_KEY: c2stcHJvZC1hYmMxMjM=
+  DB_PASSWORD: c3VwZXItc2VjcmV0LXB3
+kind: Secret
+metadata:
+  creationTimestamp: "2026-12-22T21:36:12Z"
+  name: app-secrets
+  namespace: default
+  resourceVersion: "633"
+  uid: cf4e4154-64b8-4f21-89b7-af881cb239a0
+type: Opaque
+(exit 0)
+===== k2-3
+deployment.apps/app-with-config created
+Waiting for deployment "app-with-config" rollout to finish: 0 of 1 updated replicas are available...
+deployment "app-with-config" successfully rolled out
+(exit 0)
+===== k2-4
+API_KEY=sk-prod-abc123
+APP_ENV=production
+DB_PASSWORD=super-secret-pw
+LOG_LEVEL=info
+MAX_CONNECTIONS=100
+POD_NAME=app-with-config-7757cf9886-549hw
+(exit 0)
+exit=0

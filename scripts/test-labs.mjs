@@ -24,11 +24,16 @@ function load() {
   return Object.values(mod.exports.labs_devops).flat();
 }
 const hashOf = (lab) => createHash("sha256").update(lab.steps.map((s) => `${s.id}\n${s.code ?? ""}`).join("\n\0")).digest("hex");
-// TRUST2: run records speak as the team, and all carry the date that the
-// "Tested by the SynfraCore team …" line in LabEnvironment.tsx states.
+// TRUST2: run records speak as the team. LESSON5: each run date needs a
+// "Tested by the SynfraCore team …" line in LAB_TESTED_LINES
+// (LabEnvironment.tsx) that states the same date.
 const RUN = /^Run by the SynfraCore team on .+ \((\d{4}-\d{2}-\d{2})\)(: .+)?\.$/;
-const TESTED_ON = /export const LAB_TESTED_ON = "(\d{4}-\d{2}-\d{2})"/.exec(readFileSync(join(ROOT, "components/tech/LabEnvironment.tsx"), "utf8"))?.[1];
-if (!TESTED_ON) { console.error("test:labs — LAB_TESTED_ON not found in components/tech/LabEnvironment.tsx"); process.exit(1); }
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const TESTED = Object.fromEntries([...readFileSync(join(ROOT, "components/tech/LabEnvironment.tsx"), "utf8")
+  .matchAll(/^ {2}"(\d{4}-\d{2}-\d{2})": "(Tested by the SynfraCore team on [^"]+)",$/gm)].map((m) => [m[1], m[2]]));
+if (!Object.keys(TESTED).length) { console.error("test:labs — LAB_TESTED_LINES not found in components/tech/LabEnvironment.tsx"); process.exit(1); }
+const human = (d) => { const [y, m, day] = d.split("-").map(Number); return `(${day} ${MONTHS[m - 1]} ${y})`; };
+const lineProblems = Object.entries(TESTED).filter(([d, line]) => !line.includes(human(d))).map(([d]) => `LAB_TESTED_LINES["${d}"] does not state ${human(d)}`);
 
 const BANNED = [
   [/^version: *['"]?[23](\.\d)?['"]? *$/m, "Compose version line (obsolete)"],
@@ -41,6 +46,10 @@ const BANNED = [
   [/\{[^{}"\n]*=[^{}\n]*;[^{}\n]*\}/, "two HCL arguments on one line"],
   [/timestamp\(\)/, "timestamp() in a resource (never-ending diff)"],
   [/npm install --production\b/, "npm --production (use --omit=dev)"],
+  // LESSON5: a TTY flag on exec whose output goes into a pipe.
+  [/\bexec\s+-(?:it|ti|t)\b[^\n]*\|/, "kubectl exec -t/-it piped into another command (drop -t: no TTY for a pipe)"],
+  // LESSON5: nginx release lines older than the current legacy one (1.28).
+  [/\bnginx:1\.(?:[0-9]|1\d|2[0-7])(?:\.\d+)?\b/, "nginx tag older than 1.28 (out of support; use the stable 1.30 or mainline 1.31 line)"],
 ];
 
 /** Every heredoc in a step: [file name, body]. */
@@ -52,7 +61,7 @@ function check(labs, hashes, source) {
     if (lab.run !== undefined) {
       const m = RUN.exec(lab.run);
       if (!m || Number.isNaN(Date.parse(m[1]))) out.push(`${lab.id}: run record must read "Run by the SynfraCore team on … (YYYY-MM-DD)…."`);
-      else if (m[1] !== TESTED_ON) out.push(`${lab.id}: run date ${m[1]} differs from LAB_TESTED_ON ${TESTED_ON}: update the "Tested by" line in LabEnvironment.tsx`);
+      else if (!TESTED[m[1]]) out.push(`${lab.id}: run date ${m[1]} has no "Tested by" line in LAB_TESTED_LINES (LabEnvironment.tsx)`);
       if (hashes[lab.id] !== hashOf(lab)) out.push(`${lab.id}: code changed since the recorded run. Run it again, update "run", then --write-hashes`);
     }
     if (lab.sources) {
@@ -84,7 +93,7 @@ if (process.argv.includes("--write-hashes")) {
   process.exit(0);
 }
 const hashes = JSON.parse(readFileSync(HASHES, "utf8"));
-const problems = check(labs, hashes, source);
+const problems = [...lineProblems, ...check(labs, hashes, source)];
 
 // bash -n on the shell steps of labs that were run.
 for (const lab of labs.filter((l) => l.run)) for (const s of lab.steps) {
@@ -101,7 +110,9 @@ const planted = [
   ["changed code after a run", mutate("git-lab-1", (l) => rep(l, "g1-2", "git init", "git init .")), /git-lab-1: code changed/],
   ["run record without a date", mutate("git-lab-1", (l) => { l.run = "Run by someone."; }), /run record/],
   ["run record not in the team's voice", mutate("git-lab-1", (l) => { l.run = l.run.replace("the SynfraCore team", "a tool"); }), /run record/],
-  ["run date unlike the Tested-by line", mutate("git-lab-1", (l) => { l.run = l.run.replace(TESTED_ON, "2026-12-21"); }), /differs from LAB_TESTED_ON/],
+  ["run date with no Tested-by line", mutate("git-lab-1", (l) => { l.run = l.run.replace(/\(\d{4}-\d{2}-\d{2}\)/, "(2026-12-21)"); }), /has no "Tested by" line/],
+  ["kubectl exec -it into a pipe", mutate("k8s-lab-2", (l) => rep(l, "k2-4", "kubectl exec deploy", "kubectl exec -it deploy")), /exec -t\/-it piped/],
+  ["old nginx tag", mutate("k8s-lab-3", (l) => rep(l, "k3-1", "nginx:1.30-alpine", "nginx:1.24-alpine")), /nginx tag older/],
   ["Compose version line", mutate("grafana-lab-1", (l) => rep(l, "g1-1", "services:", "version: '3.8'\nservices:")), /Compose version/],
   ["one-line HCL block", mutate("tf-lab-2", (l) => rep(l, "tf2-1", '{ type = string }', "{ type = number; default = 1 }")), /two HCL/],
   ["unescaped quote in JSON", mutate("grafana-lab-1", (l) => rep(l, "g1-4", '\\"idle\\"', '"idle"')), /not valid JSON/],

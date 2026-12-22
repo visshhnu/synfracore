@@ -8,7 +8,7 @@
 
 - Core objects — `Task`, `Pipeline`, `PipelineRun`, `Trigger`
 - Tekton vs. Jenkins vs. GitHub Actions — the no-central-server distinction
-- `ClusterTask` for cross-namespace reuse
+- Sharing Tasks across namespaces with the cluster resolver (`ClusterTask` was removed in Tekton Pipelines v1.0.0)
 - `Workspace` for sharing data between Tasks
 
 ### Phase 2: Triggers and Event-Driven Pipelines (2-3 days)

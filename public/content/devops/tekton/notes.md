@@ -12,7 +12,8 @@ Task         — a reusable unit of work (like a function), runs as
 Pipeline     — chains Tasks together, with parameters passing between
 PipelineRun  — one actual EXECUTION of a Pipeline (creates real pods)
 Trigger      — webhook event -> PipelineRun (event-driven invocation)
-ClusterTask  — a Task reusable ACROSS namespaces (vs. namespace-scoped Task)
+Cluster resolver — fetch a Task from ANOTHER namespace (replaces
+               ClusterTask, removed in Tekton Pipelines v1.0.0)
 Workspace    — shared filesystem between Tasks — WITHOUT this, Tasks
                (separate pods) have NO visibility into each other's
                filesystem at all
@@ -75,5 +76,5 @@ Pipeline               | Pipeline / Workflow
 PipelineRun             | A specific pipeline execution
 Trigger + EventListener  | Webhook trigger
 Workspace                | Shared workspace / artifact passing
-ClusterTask               | Shared Library (cross-namespace reuse)
+Task + cluster resolver   | Shared Library (cross-namespace reuse)
 ```

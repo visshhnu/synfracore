@@ -95,7 +95,7 @@ tasks:
 
 ### Tekton Chains configuration
 ```bash
-kubectl apply -f https://storage.googleapis.com/tekton-releases/chains/latest/release.yaml
+kubectl apply -f https://infra.tekton.dev/tekton-releases/chains/latest/release.yaml
 
 kubectl patch configmap chains-config -n tekton-chains \
   -p='{"data":{"artifacts.taskrun.format":"in-toto","artifacts.oci.storage":"oci"}}'

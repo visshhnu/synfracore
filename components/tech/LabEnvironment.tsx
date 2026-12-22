@@ -6,10 +6,20 @@ import { Play, RotateCcw, Copy, Check, Terminal, Code2, Database, Globe, BookOpe
 export const SIMULATED_LABEL = "Simulated output — run it yourself to see real results";
 
 /** TRUST2 (owner wording, 2026-12-22): shown above the run record of every
- * lab that was really run. test:labs checks every run record is dated
- * LAB_TESTED_ON, so this line can't drift from the records it sums up. */
-export const LAB_TESTED_ON = "2026-12-20";
-export const LAB_TESTED_LINE = "Tested by the SynfraCore team on Ubuntu 24.04 · Docker 29.2.1 (20 Dec 2026) — run it on your machine with the same steps.";
+ * lab that was really run. LESSON5 (2026-12-23): one line per run date, so a
+ * lab re-run on a later day shows that day and the others keep theirs.
+ * test:labs checks every run record's date has a line here, and that the
+ * line states that same date. */
+export const LAB_TESTED_LINES: Record<string, string> = {
+  "2026-12-20": "Tested by the SynfraCore team on Ubuntu 24.04 · Docker 29.2.1 (20 Dec 2026) — run it on your machine with the same steps.",
+  "2026-12-23": "Tested by the SynfraCore team on kind v0.33.0 (Kubernetes v1.37.0) · Docker 29.2.1 (23 Dec 2026) — run it on your machine with the same steps.",
+};
+
+/** The line for one lab: the date is read from its run record. */
+export function labTestedLine(run: string): string | undefined {
+  const date = /\((\d{4}-\d{2}-\d{2})\)(: .+)?\.$/.exec(run)?.[1];
+  return date ? LAB_TESTED_LINES[date] : undefined;
+}
 
 // ─────────────────────────────────────────────────────────
 // Types
@@ -418,7 +428,7 @@ function LabCard({ lab, accentColor }: { lab: Lab; accentColor: string }) {
           {/* Run record and official sources (LAB1) */}
           {(lab.run || lab.sources) && (
             <div data-testid="lab-checked" style={{ fontSize: "12px", lineHeight: 1.7, color: "var(--text-3)", borderTop: "1px solid var(--border)", paddingTop: "14px" }}>
-              {lab.run && <div data-testid="lab-tested" style={{ fontWeight: 600, color: "var(--text-2)" }}>{LAB_TESTED_LINE}</div>}
+              {lab.run && labTestedLine(lab.run) && <div data-testid="lab-tested" style={{ fontWeight: 600, color: "var(--text-2)" }}>{labTestedLine(lab.run)}</div>}
               {lab.run && <div>{lab.run}</div>}
               {lab.sources && (
                 <div>Sources checked {lab.checkedOn}: {lab.sources.map((x, i) => (

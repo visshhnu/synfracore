@@ -11,7 +11,7 @@ Shared filesystem between tasks. Backed by PVC, ConfigMap, Secret, or emptyDir. 
 
 
 **Q: How does Tekton handle multi-repo pipelines?**
-Tekton ClusterTasks and Tasks are Kubernetes CRDs — reusable across namespaces. Tekton Hub provides community tasks. For multi-repo: define tasks in a shared namespace or Tekton catalog, reference from Pipelines in any namespace. EventListeners with Triggers can start PipelineRuns from webhooks across repositories.
+Tasks are Kubernetes CRDs. To reuse one across namespaces, keep it in a shared namespace and fetch it with the cluster resolver (`taskRef: { resolver: cluster }`); `ClusterTask` was removed in Tekton Pipelines v1.0.0. The Tekton Catalog provides community tasks. For multi-repo: define tasks in a shared namespace, reference them from Pipelines in any namespace. EventListeners with Triggers can start PipelineRuns from webhooks across repositories.
 
 **Q: What is Tekton Chains?**
 Tekton Chains is a Kubernetes controller for supply chain security. Automatically signs Tekton TaskRun results using Sigstore/Cosign. Creates attestations (provenance) for built artifacts. Stores signatures and attestations in OCI registries or transparency logs. Enables SLSA (Supply chain Levels for Software Artifacts) compliance.

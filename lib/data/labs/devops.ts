@@ -372,7 +372,11 @@ kubectl describe service web-app`,
   },
   {
     id: "k8s-lab-2",
-    run: "Run by the SynfraCore team on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-23): all steps.",
+    checkedOn: "2026-12-23",
+    sources: [
+      { label: "Kubernetes: kubectl exec", url: "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/" },
+    ],
     title: "ConfigMaps, Secrets, and Environment Variables",
     difficulty: "Intermediate",
     duration: "25 min",
@@ -432,22 +436,24 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
-EOF`,
+EOF
+kubectl rollout status deployment/app-with-config`,
       },
       {
         id: "k2-4", title: "Verify env vars inside pod", type: "verify",
-        description: "Exec into the pod and verify the environment variables are injected.",
-        code: "kubectl exec -it deploy/app-with-config -- env | sort | grep -E 'LOG_LEVEL|MAX_CONN|APP_ENV|DB_PASS|API_KEY|POD_NAME'",
+        description: "Run env inside the pod and check that the variables are injected. No -it here: the output goes into a pipe, not to your terminal, so the command needs no TTY and no stdin.",
+        code: "kubectl exec deploy/app-with-config -- env | sort | grep -E 'LOG_LEVEL|MAX_CONN|APP_ENV|DB_PASS|API_KEY|POD_NAME'",
         expectedOutput: "API_KEY=sk-prod-abc123\nAPP_ENV=production\nDB_PASSWORD=super-secret-pw\nLOG_LEVEL=info\nMAX_CONNECTIONS=100\nPOD_NAME=app-with-config-xxx",
       },
     ],
   },
   {
     id: "k8s-lab-3",
-    run: "Run by the SynfraCore team on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
-    checkedOn: "2026-12-20",
+    run: "Run by the SynfraCore team on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-23): all steps.",
+    checkedOn: "2026-12-23",
     sources: [
       { label: "Kubernetes: Deployments", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" },
+      { label: "nginx.org: stable 1.30, mainline 1.31", url: "https://nginx.org/en/download.html" },
     ],
     title: "Rolling Updates and Rollbacks",
     difficulty: "Intermediate",
@@ -458,14 +464,14 @@ EOF`,
     steps: [
       {
         id: "k3-1", title: "Deploy v1", type: "command",
-        description: "Create a deployment with version 1.0 (simulated with nginx 1.24).",
-        code: `kubectl create deployment webapp --image=nginx:1.24-alpine --replicas=4
+        description: "Create a deployment with version 1.0 (simulated with nginx 1.30, the stable line).",
+        code: `kubectl create deployment webapp --image=nginx:1.30-alpine --replicas=4
 kubectl rollout status deployment/webapp`,
       },
       {
         id: "k3-2", title: "Update to v2 (rolling)", type: "command",
         description: "Update the image. Kubernetes replaces the pods in small batches. The defaults are maxUnavailable 25% and maxSurge 25%. With 4 replicas, that is 1 pod down and 1 extra pod at most.",
-        code: `kubectl set image deployment/webapp nginx=nginx:1.25-alpine
+        code: `kubectl set image deployment/webapp nginx=nginx:1.31-alpine
 kubectl rollout status deployment/webapp --timeout=2m
 
 # See the limits this Deployment uses

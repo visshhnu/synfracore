@@ -42,7 +42,7 @@ Tekton is a Kubernetes-native CI/CD framework — each pipeline step runs as a K
 
 - Tekton vs Jenkins vs GitHub Actions — 🟢 Beginner
 - CRD-based: Task, Pipeline, PipelineRun — 🟢 Beginner
-- ClusterTask — reusable across namespaces — 🟡 Intermediate
+- Sharing Tasks across namespaces with the cluster resolver — 🟡 Intermediate
 - Workspace — share data between tasks — 🟡 Intermediate
 
 ```bash
@@ -54,13 +54,18 @@ Tekton is a Kubernetes-native CI/CD framework — each pipeline step runs as a K
 # Workspace  — shared storage between Tasks (like a volume)
 
 # Install Tekton Pipelines
-kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
+kubectl apply -f https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml
 
 # Install Tekton Dashboard (optional UI)
-kubectl apply -f https://storage.googleapis.com/tekton-releases/dashboard/latest/release.yaml
+kubectl apply -f https://infra.tekton.dev/tekton-releases/dashboard/latest/release.yaml
 
-# Install Tekton Catalog (ClusterTasks like git-clone, kaniko, kubectl)
-kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
+# Install shared Tasks from the Tekton Catalog into one namespace
+# (ClusterTask was removed in Tekton Pipelines v1.0.0; pipelines fetch
+# these with the cluster resolver)
+kubectl create namespace tekton-tasks
+kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
+kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/kaniko/0.7/kaniko.yaml
+kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/kubernetes-actions/0.2/kubernetes-actions.yaml
 
 # Check installation
 kubectl get pods -n tekton-pipelines
@@ -112,8 +117,14 @@ spec:
   tasks:
   - name: clone
     taskRef:
-      name: git-clone
-      kind: ClusterTask
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: git-clone
+      - name: namespace
+        value: tekton-tasks
     params:
     - name: url
       value: $(params.git-url)
@@ -131,8 +142,14 @@ spec:
 
   - name: build-push
     taskRef:
-      name: kaniko
-      kind: ClusterTask
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: kaniko
+      - name: namespace
+        value: tekton-tasks
     runAfter: [test]
     params:
     - name: IMAGE
@@ -143,8 +160,14 @@ spec:
 
   - name: deploy
     taskRef:
-      name: kubernetes-actions
-      kind: ClusterTask
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: kubernetes-actions
+      - name: namespace
+        value: tekton-tasks
     runAfter: [build-push]
     params:
     - name: script
@@ -293,7 +316,7 @@ tkn pipelinerun rerun build-deploy-xyz
 
 **Q3. What are the main components of Tekton?**
 
-**A:** **Problem:** Tekton's CRD-only design means there's no single "Tekton service" to point at — the components are the CRD types themselves plus the Triggers subsystem. **Solution:** `Task`/`ClusterTask` (reusable units of work, ClusterTask scoped cluster-wide instead of one namespace), `Pipeline` (chains Tasks with `runAfter` and parameter passing), `PipelineRun` (one execution, creates the actual pods), `Workspace` (shared filesystem between Tasks — e.g. `git-clone` writes source code a later `build` Task reads), and `Trigger`/`EventListener`/`TriggerBinding`/`TriggerTemplate` (the event-driven layer that creates PipelineRuns from webhooks). **Result:** the Tekton Catalog (`git-clone`, `kaniko`, `kubectl` ClusterTasks) covers most common steps out of the box, so a real pipeline is usually assembling existing Catalog Tasks via `runAfter` rather than writing custom Task definitions from scratch.
+**A:** **Problem:** Tekton's CRD-only design means there's no single "Tekton service" to point at — the components are the CRD types themselves plus the Triggers subsystem. **Solution:** `Task` (reusable unit of work; shared across namespaces by keeping it in one namespace and fetching it with the cluster resolver, since `ClusterTask` was removed in Tekton Pipelines v1.0.0), `Pipeline` (chains Tasks with `runAfter` and parameter passing), `PipelineRun` (one execution, creates the actual pods), `Workspace` (shared filesystem between Tasks — e.g. `git-clone` writes source code a later `build` Task reads), and `Trigger`/`EventListener`/`TriggerBinding`/`TriggerTemplate` (the event-driven layer that creates PipelineRuns from webhooks). **Result:** the Tekton Catalog (`git-clone`, `kaniko`, `kubernetes-actions` Tasks) covers most common steps out of the box, so a real pipeline is usually assembling existing Catalog Tasks via `runAfter` rather than writing custom Task definitions from scratch.
 
 ---
 
@@ -305,7 +328,7 @@ tkn pipelinerun rerun build-deploy-xyz
 
 **Q5. What is your production experience with Tekton?**
 
-**A:** This is a genuinely personal question — answer with a real incident using the Problem → Solution → Result structure: what broke (a Workspace PVC that ran out of space mid-build, a webhook that stopped firing after a GitHub token rotation, a ClusterTask upgrade that changed a parameter's default), your actual diagnostic sequence, and what the root cause turned out to be. Interviewers are listening for whether you have real operational experience, not textbook recall.
+**A:** This is a genuinely personal question — answer with a real incident using the Problem → Solution → Result structure: what broke (a Workspace PVC that ran out of space mid-build, a webhook that stopped firing after a GitHub token rotation, a shared Catalog Task upgrade that changed a parameter's default), your actual diagnostic sequence, and what the root cause turned out to be. Interviewers are listening for whether you have real operational experience, not textbook recall.
 
 ---
 
@@ -342,7 +365,7 @@ tkn pipelinerun rerun build-deploy-xyz
 ## Official Resources
 
 - [Tekton Documentation](https://tekton.dev/docs/)
-- [Tekton Hub (ClusterTasks)](https://hub.tekton.dev/)
+- [Artifact Hub: Tekton tasks](https://artifacthub.io/packages/search?kind=7) (Tekton Hub, hub.tekton.dev, shut down on 2026-01-08)
 - [OpenShift Pipelines (Tekton)](https://docs.openshift.com/container-platform/4.16/cicd/pipelines/understanding-openshift-pipelines.html)
 
 ---

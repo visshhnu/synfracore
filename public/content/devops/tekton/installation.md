@@ -5,7 +5,7 @@
 The core CRDs and controllers — required for everything else in this guide:
 
 ```bash
-kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
+kubectl apply -f https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml
 
 # Verify the controllers are running
 kubectl get pods -n tekton-pipelines
@@ -30,8 +30,8 @@ tkn version
 Needed once pipelines should start automatically from a Git webhook rather than manual invocation:
 
 ```bash
-kubectl apply -f https://storage.googleapis.com/tekton-releases/triggers/latest/release.yaml
-kubectl apply -f https://storage.googleapis.com/tekton-releases/triggers/latest/interceptors.yaml
+kubectl apply -f https://infra.tekton.dev/tekton-releases/triggers/latest/release.yaml
+kubectl apply -f https://infra.tekton.dev/tekton-releases/triggers/latest/interceptors.yaml
 
 kubectl get pods -n tekton-pipelines -l app.kubernetes.io/part-of=tekton-triggers
 ```
@@ -39,7 +39,7 @@ kubectl get pods -n tekton-pipelines -l app.kubernetes.io/part-of=tekton-trigger
 ## Install the Tekton Dashboard (Optional UI)
 
 ```bash
-kubectl apply -f https://storage.googleapis.com/tekton-releases/dashboard/latest/release.yaml
+kubectl apply -f https://infra.tekton.dev/tekton-releases/dashboard/latest/release.yaml
 
 kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
 # Dashboard available at http://localhost:9097

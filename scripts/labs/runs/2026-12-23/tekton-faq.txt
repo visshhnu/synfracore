@@ -1,0 +1,31 @@
+# Run record — LESSON5
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 (alpine/k8s:1.37.4), Docker 29.2.1, Tekton Pipelines v1.19.0
+# what: install Tekton Pipelines (infra.tekton.dev latest), then the tekton/faq.md cluster-resolver example as a PipelineRun
+# exit: 0
+# ---- output ----
+pod/tekton-events-controller-768964b48c-bf4rq condition met
+pod/tekton-pipelines-controller-699cb79489-qhrn5 condition met
+pod/tekton-pipelines-webhook-55fb68d8d6-wkkht condition met
+pod/tekton-pipelines-remote-resolvers-75dd9f95fc-7f986 condition met
+v1.19.0
+enable-cluster-resolver=true
+customresourcedefinition.apiextensions.k8s.io/customruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/pipelineruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/pipelines.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/resolutionrequests.resolution.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/stepactions.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/taskruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/tasks.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/verificationpolicies.tekton.dev
+exit=0
+namespace/tekton-tasks created
+namespace/team-a created
+task.tekton.dev/say-hello created
+pipeline.tekton.dev/greet created
+pipelinerun.tekton.dev/greet-run-d69bb created
+pipelinerun.tekton.dev/greet-run-d69bb condition met
+SUCCEEDED   REASON
+True        Succeeded
+Hello from a shared Task, team-a
+exit=0

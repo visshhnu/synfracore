@@ -72,9 +72,9 @@ steps:
     limits: { memory: "4Gi", cpu: "2" }     # raised after confirming OOMKill was the cause
 ```
 
-## A `ClusterTask` from the Catalog starts behaving differently after no visible change
+## A shared Catalog Task starts behaving differently after no visible change
 
-**Symptom:** a pipeline that previously worked starts failing (or silently changes behavior) on a step using a Catalog `ClusterTask` like `git-clone` or `kaniko`, without any change to the pipeline's own YAML.
+**Symptom:** a pipeline that previously worked starts failing (or silently changes behavior) on a step using a shared Catalog Task like `git-clone` or `kaniko` (kept in one namespace and fetched with the cluster resolver), without any change to the pipeline's own YAML.
 
 **Root cause:** referencing a Catalog Task without pinning its version — installing `git-clone` from the `main` branch of the catalog repo, or re-applying a Task manifest without checking its version, means a later re-install can silently pull in a newer version with different defaults or parameter names.
 
@@ -82,18 +82,22 @@ steps:
 
 ```bash
 # Pinned to a specific version — reproducible, won't silently change
-kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
+kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
 ```
 
 ```yaml
 taskRef:
-  name: git-clone
-  kind: ClusterTask
-  # if the Catalog Task supports it, pin explicitly via params/version rather than
-  # assuming whatever is currently installed in the cluster is the version intended
+  resolver: cluster          # ClusterTask was removed in Tekton Pipelines v1.0.0
+  params:
+  - name: kind
+    value: task
+  - name: name
+    value: git-clone
+  - name: namespace
+    value: tekton-tasks      # the namespace that holds the pinned version
 ```
 
-If a Task's behavior changed unexpectedly, `kubectl get clustertask git-clone -o yaml` shows exactly what's currently installed — compare that against the version the pipeline was written and tested against.
+If a Task's behavior changed unexpectedly, `kubectl get task git-clone -n tekton-tasks -o jsonpath='{.metadata.labels.app\.kubernetes\.io/version}'` prints the Catalog version that is installed (`0.9` here) — compare that against the version the pipeline was written and tested against.
 
 ## Parameter substitution silently resolves to an empty string instead of failing
 
@@ -134,6 +138,6 @@ For logs that need to survive past pod garbage collection, this needs an explici
 
 - [Tekton Documentation](https://tekton.dev/docs/)
 - [Tekton Triggers Documentation](https://tekton.dev/docs/triggers/)
-- [Tekton Hub (ClusterTasks)](https://hub.tekton.dev/)
+- [Artifact Hub: Tekton tasks](https://artifacthub.io/packages/search?kind=7) (Tekton Hub, hub.tekton.dev, shut down on 2026-01-08)
 
 ---

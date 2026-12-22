@@ -1,0 +1,61 @@
+# Run record — LESSON5
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 (alpine/k8s:1.37.4), Docker 29.2.1, Tekton Pipelines v1.19.0, Triggers v0.37.5, Dashboard v0.75.0
+# what: the five infra.tekton.dev URLs, the overview's Catalog install lines, server dry run of every changed Tekton YAML block, the troubleshooting version command, a kind: ClusterTask taskRef
+# exit: 0
+# ---- output ----
+===== clean start
+namespace "tekton-tasks" deleted
+namespace "team-a" deleted
+===== infra.tekton.dev URLs in the lessons
+applied https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml
+applied https://infra.tekton.dev/tekton-releases/triggers/latest/release.yaml
+applied https://infra.tekton.dev/tekton-releases/triggers/latest/interceptors.yaml
+applied https://infra.tekton.dev/tekton-releases/dashboard/latest/release.yaml
+applied https://infra.tekton.dev/tekton-releases/chains/latest/release.yaml
+tekton-pipelines: all pods Ready
+tekton-pipelines-resolvers: all pods Ready
+tekton-chains: all pods Ready
+tekton-chains-controller            <none>
+tekton-dashboard                    <none>
+tekton-events-controller            <none>
+tekton-pipelines-controller         <none>
+tekton-pipelines-remote-resolvers   <none>
+tekton-pipelines-webhook            <none>
+tekton-triggers-controller          <none>
+tekton-triggers-core-interceptors   <none>
+tekton-triggers-webhook             <none>
+===== overview: catalog install (exact lines)
+namespace/tekton-tasks created
+task.tekton.dev/git-clone created
+task.tekton.dev/kaniko created
+task.tekton.dev/kubernetes-actions created
+===== overview: Pipeline (server dry run)
+task.tekton.dev/run-tests created (server dry run)
+pipeline.tekton.dev/build-deploy created (server dry run)
+===== fundamentals: Task + Pipeline (server dry run)
+task.tekton.dev/docker-build-push created (server dry run)
+pipeline.tekton.dev/ci-pipeline created (server dry run)
+===== fundamentals: Triggers (server dry run)
+eventlistener.triggers.tekton.dev/github-listener created (server dry run)
+triggerbinding.triggers.tekton.dev/github-push-binding created (server dry run)
+triggertemplate.triggers.tekton.dev/ci-pipeline-template created (server dry run)
+===== faq: YAML (server dry run, namespaces exist)
+task.tekton.dev/say-hello created (server dry run)
+pipeline.tekton.dev/greet created (server dry run)
+===== troubleshooting: version check (exact command)
+0.9
+===== the removed kind is refused
+Error from server (BadRequest): error when creating "STDIN": admission webhook "validation.webhook.pipeline.tekton.dev" denied the request: validation failed: invalid value: custom task ref must specify apiVersion: spec.tasks[0].taskRef.apiVersion
+exit=0
+tekton-chains-controller <no value>
+tekton-dashboard v0.75.0
+tekton-events-controller v1.19.0
+tekton-pipelines-controller v1.19.0
+tekton-pipelines-webhook v1.19.0
+tekton-triggers-controller v0.37.5
+tekton-triggers-core-interceptors v0.37.5
+tekton-triggers-webhook v0.37.5
+tekton-dashboard ghcr.io/tektoncd/dashboard/dashboard-9623576a202fe86c8b7d1bc489905f86:v0.75.0
+tekton-triggers-controller ghcr.io/tektoncd/triggers/controller-f656ca31de179ab913fa76abc255c315:v0.37.5
+exit=0

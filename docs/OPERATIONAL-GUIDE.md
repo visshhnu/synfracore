@@ -927,18 +927,21 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (`lib/data/labs/devops.ts`). Offline; only `bash -n` is executed. A lab
     with a `run` record ("Run by the SynfraCore team on … (date)") must
     still have the code that was run (SHA-256 in
-    `scripts/labs/devops-lab-runs.json`), and every run date must equal
-    `LAB_TESTED_ON` in `components/tech/LabEnvironment.tsx`, the date in
-    the "Tested by the SynfraCore team on …" line shown above each run
-    record (TRUST2). YAML
+    `scripts/labs/devops-lab-runs.json`), and every run date must have a
+    "Tested by the SynfraCore team on …" line in `LAB_TESTED_LINES`
+    (`components/tech/LabEnvironment.tsx`) that states that same date; the
+    lab page shows the line for its own run date (TRUST2; per date since
+    LESSON5, 2026-12-23, when k8s-lab-2 and k8s-lab-3 were re-run). YAML
     files and JSON request bodies inside the steps must parse, and the
     patterns fixed in LAB1 must not return (Compose `version:`, Node 20,
     DynamoDB locking, Filebeat `log`, the old Helm and Bitnami repositories,
-    a mounted Docker socket). 11 in-memory self-tests.
+    a mounted Docker socket), nor (LESSON5) `kubectl exec -t/-it` piped
+    into another command or an nginx tag older than 1.28. 13 in-memory
+    self-tests.
     - Changed a lab's code: run the lab again, update its `run` text, then
       `node scripts/test-labs.mjs --write-hashes`. Never write hashes for
-      code that was not run. A re-run on a new date or setup also means
-      updating `LAB_TESTED_ON` and `LAB_TESTED_LINE`.
+      code that was not run. A re-run on a new date or setup needs a
+      `LAB_TESTED_LINES` entry for that date (the other labs keep theirs).
 57. **`check:trust-wording`** (TRUST2, 2026-12-22) — SynfraCore speaks as
     "we / the SynfraCore team", founded by Vishnu B (named only as Founder on
     /about and in the JSON-LD). Fails on status wording ("coming soon",
@@ -1047,9 +1050,27 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       API versions is served; `kubectl get endpoints` warns "v1 Endpoints is
       deprecated in v1.33+", `kubectl get componentstatuses` warns "v1
       ComponentStatus is deprecated in v1.19+"; Tekton Pipelines v1.19.0 has
-      no ClusterTask; the external-secrets 3.0.0 CRDs serve only v1. 34 rules
-      in all, 123 in-memory self-tests. Against main before LESSON4 it
-      reports 30 problems in 22 files.
+      no ClusterTask; the external-secrets 3.0.0 CRDs serve only v1. Against
+      main before LESSON4 it reports 30 problems in 22 files.
+    - LESSON5 (2026-12-23) adds three Tekton rules: `ClusterTask` (any
+      case) unless the line says removed/deprecated/gone/no longer/replaced;
+      `hub.tekton.dev` unless "shut down"; `storage.googleapis.com/
+      tekton-releases`. Sources, checked 2026-12-23: Tekton Pipelines
+      v1.0.0 release notes ("remove clustertask support", #8601) and
+      deprecations page (deprecated v0.41.0); Tekton cluster resolver docs;
+      openshift-docs `pipelines-docs-1.25` (ClusterTask removed in
+      OpenShift Pipelines 1.17; Red Hat tasks in `openshift-pipelines`);
+      the archived `tektoncd/hub` README (hub.tekton.dev shut down
+      2026-01-08) and the `tektoncd/catalog` README (use Artifact Hub);
+      Tekton install docs (`infra.tekton.dev`; the old
+      storage.googleapis.com `latest` paths served pipeline v1.6.0 and
+      dashboard v0.63.1 that day). Run by the SynfraCore team on 2026-12-23
+      on kind v0.33.0 (Kubernetes v1.37.0): the five `infra.tekton.dev`
+      URLs installed Pipelines v1.19.0, Triggers v0.37.5, Dashboard v0.75.0
+      and Chains; every changed Tekton YAML block passed `kubectl apply
+      --dry-run=server`; the FAQ's cluster-resolver Pipeline ran and
+      succeeded; a `kind: ClusterTask` taskRef is refused by the admission
+      webhook. 37 rules in all, 131 in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -2538,22 +2559,37 @@ writeup.
   2025). Rows checked and fine: docker-kubernetes line 42 (apps/v1 is the
   correct answer), k8s-storage-troubleshooting question 33 (componentstatuses
   is a distractor), k8s-ckad-networking EndpointSlice question.
-- **Open — report only (2026-12-22, PREP10 lab audit).** The Kubernetes
-  labs in `lib/data/labs/devops.ts` are linked from the new workbook and
-  were read against its runs: `k8s-lab-2` step k2-4 pipes `kubectl exec
-  -it … | sort` (`-t` with a pipe prints "Unable to use a TTY" and can add
-  carriage returns; `kubectl exec deploy/app-with-config -- env` is
-  enough); `k8s-lab-3` rolls `nginx:1.24-alpine` → `1.25-alpine` (old
-  tags, still pullable; not wrong). The Helm labs match Helm 4. There are
-  no OpenShift labs. Nothing changed.
+- **Fixed (2026-12-23, LESSON5) — PREP10 lab audit.** `k8s-lab-2` step
+  k2-4 now runs `kubectl exec deploy/app-with-config -- env | sort | grep …`
+  (no `-it` into a pipe; k2-3 waits for the rollout first); `k8s-lab-3`
+  rolls `nginx:1.30-alpine` (stable) → `1.31-alpine` (mainline;
+  nginx.org, 2026-12-23). Both re-run on kind v0.33.0 / Kubernetes v1.37.0
+  on 2026-12-23, all steps exit 0; `test:labs` now refuses both patterns.
 - **Backlog (owner, 2026-12-22): migration 0006** for the six quiz rows of the
-  LESSON4 "report only" item above, and the Tekton `faq.md` ClusterTask fix
-  in the item below.
-- **Open — flagged (2026-12-22, LESSON4 scan), outside its scope.**
-  `public/content/devops/tekton/faq.md` (lines 11-13) teaches
-  `ClusterTask`, which Tekton Pipelines v1.19.0 no longer has (use the
-  cluster resolver). The release that removed ClusterTask: needs
-  verification. The OpenShift Jenkins status after 4.11 and the release
+  LESSON4 "report only" item above.
+- **Fixed (2026-12-23, LESSON5) — Tekton ClusterTask.** `faq.md` and the
+  other Tekton lessons (fundamentals, overview, interview, notes, pyq,
+  roadmap, troubleshooting) teach a `Task` in a shared namespace plus the
+  cluster resolver; ClusterTask was removed in Tekton Pipelines v1.0.0
+  (2025-05-01) and in OpenShift Pipelines 1.17. Also fixed: install URLs
+  moved to `infra.tekton.dev`, Tekton Hub links (shut down 2026-01-08)
+  replaced with Artifact Hub, and the flattened YAML in
+  `tekton/fundamentals.md` re-indented (and dry-run on the server). Guard
+  59 records the sources and the run.
+- **Open — flagged (2026-12-23, LESSON5), outside its scope.**
+  (1) `public/content/devops/ebpf/fundamentals.md` and
+  `public/content/devops/fluxcd/fundamentals.md` have the same flattened
+  (unindented, invalid) YAML blocks and headings ending in "›" that
+  `tekton/fundamentals.md` had; `essentials/human-essentials/
+  intermediate.md` has a heading ending in "›". (2) Kaniko
+  (`gcr.io/kaniko-project/executor`, the Catalog `kaniko` Task) is used
+  in the Tekton lessons; its upstream repository was archived on
+  2025-06-03 — owner decision whether to teach Buildah instead. (3) The
+  Catalog `maven` Task in `tekton/fundamentals.md`'s example may need a
+  `maven-settings` workspace that the Pipeline does not bind: needs
+  verification.
+- **Open — flagged (2026-12-22, LESSON4 scan), outside its scope.** The
+  OpenShift Jenkins status after 4.11 and the release
   where `restricted-v3` became the default SCC: needs verification
   (docs.redhat.com refused automated fetches; openshift-docs read in part).
 - **Fixed (2026-12-22, DB1; applied by the owner 2026-12-22 from main

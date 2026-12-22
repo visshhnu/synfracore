@@ -67,6 +67,6 @@ tasks:
 
 ---
 
-### 10. (Domain: ClusterTask vs Task) When would you define a `ClusterTask` instead of a namespace-scoped `Task`, and what's the actual tradeoff?
+### 10. (Domain: sharing Tasks) How do you share one Task across every team's namespace now that `ClusterTask` is gone, and what's the actual tradeoff?
 
-**Answer:** A `ClusterTask` is reusable across every namespace in the cluster, making it the right choice for genuinely common, org-wide reusable steps (like the Catalog's `git-clone` or `kaniko` Tasks) that many teams' pipelines need identically. The tradeoff is governance — a `ClusterTask` change affects every namespace using it simultaneously, requiring more careful review and versioning discipline than a namespace-scoped `Task` that only affects one team's own pipelines.
+**Answer:** `ClusterTask` was deprecated in Tekton Pipelines v0.41.0 and removed in v1.0.0. Keep the shared Task as an ordinary namespace-scoped `Task` in one namespace (for example `tekton-tasks`) and have each Pipeline fetch it with the cluster resolver (`taskRef: { resolver: cluster, params: [kind, name, namespace] }`). That suits genuinely common, org-wide steps (like the Catalog's `git-clone` or `kaniko` Tasks) that many teams' pipelines need identically. The tradeoff is governance — a change to the shared Task reaches every pipeline that fetches it at once, so it needs more careful review and versioning discipline than a Task only one team uses; an admin can restrict which namespaces the resolver may read (`allowed-namespaces`, `blocked-namespaces`).
