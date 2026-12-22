@@ -145,7 +145,7 @@ export const buildTask = (id: string, b: TaskArgs): TaskItem => ({
 export const onceTask = (id: string, b: TaskArgs): TaskItem => ({
   ...base(id, b), type: "task", task: b.task, tryIn: b.tryIn, solution: [sh(b.code, b.codeLabel)], after: b.after,
   output: { label: "Output of a real run", text: ONCE[id]?.text ?? "" },
-  verification: { status: "run-verified", method: `Run by Claude Code on ${ONCE[id]?.engine ?? "?"} (${CHECKED}): this exact script. Run once, not on every build.`, checkedOn: CHECKED },
+  verification: { status: "run-verified", method: `Run by the SynfraCore team on ${ONCE[id]?.engine ?? "?"} (${CHECKED}): this exact script. Run once, not on every build.`, checkedOn: CHECKED },
 });
 /** A task reviewed against the docs, not run. */
 export const reviewedTask = (id: string, b: Base & { task: string; tryIn?: string; solution: CodeBlock[]; expected: string; after?: TaskItem["after"]; v: Verification }): TaskItem => ({

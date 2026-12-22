@@ -77,7 +77,7 @@ export default function Footer() {
               <Image src={logoSrc} alt="SynfraCore" width={378} height={300} className="footer-logo-mobile" style={{ height: "44px", width: "auto" }} />
             </Link>
             <p style={{ color: "var(--text-3)", fontSize: "13px", lineHeight: 1.75, maxWidth: "260px", marginBottom: "20px" }}>
-              Free, practical learning for tech, exams and job skills — in simple English. Built by a practitioner.
+              Free, practical learning for tech, exams and job skills — in simple English. Prepared by the SynfraCore team.
             </p>
             {/* Newsletter signup */}
             <div style={{ marginTop: "18px" }}>

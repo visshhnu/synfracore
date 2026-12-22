@@ -45,7 +45,7 @@ export async function connectTelegram(formData: FormData): Promise<ActionResult>
   // wrangler.jsonc's plain vars. Unset means no bot has been created via
   // BotFather yet; a real, temporary "not ready" state, not a bug.
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
-  if (!botToken) return { success: false, error: "Telegram isn't configured yet — check back soon." };
+  if (!botToken) return { success: false, error: "Telegram channel alerts aren't available right now." };
 
   const verified = await verifyTelegramChannelAdmin(botToken, chatIdentifier);
   if (!verified.ok) return { success: false, error: verified.error };

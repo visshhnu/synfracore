@@ -175,7 +175,7 @@ export const certifications = [
   // certDetail entry below (deliberately; CC-TASK-PHASE-C6 asks for no exam
   // length, question count, or passing score, none of which this platform
   // can currently verify) — the detail page degrades gracefully to its
-  // existing "Detailed study guide coming soon" state for any id with no
+  // existing "Study for <cert>" fallback state for any id with no
   // certDetail row, confirmed by reading app/certifications/[id]/page.tsx.
   { id: "google-ads-search-cert", name: "Google Ads Search Certification", code: "Skillshop", provider: "Google", color: "#4285F4", level: "Foundational" },
   { id: "google-analytics-cert", name: "Google Analytics Certification", code: "Skillshop", provider: "Google", color: "#4285F4", level: "Foundational" },
@@ -351,11 +351,9 @@ export const GUIDE_EXCLUDED_SECTIONS = ["roadmap", "projects", "certification"];
 // Each returned section now also carries `hasContent: boolean` — whether
 // real content actually exists for this academy/technology/section, not
 // just whether the section is conceptually part of this technology's
-// shape. Consumers use this to gray out / label unwritten sections rather
-// than hiding them outright (a technology with no Labs content still
-// shows a "Labs" entry, just visually marked as not-yet-written) — see
-// the section-route sidebar, module grid, WhatNext, and MobileSectionNav
-// for the actual rendering. "labs" is checked against the separate
+// shape. Since TRUST2 (2026-12-22) every clickable list uses
+// getWrittenSectionsForTechnology() below, which drops unwritten sections
+// instead of labelling them. "labs" is checked against the separate
 // lib/data/labs/existence.ts index (Labs content isn't in the markdown
 // content registry at all — it's a different data source entirely, see
 // components/tech/LabsSection.tsx), not hasContent().
@@ -373,8 +371,26 @@ export function getSectionsForTechnology(
     : base;
   return scoped.map((s) => ({
     ...s,
+    // TRUST2: a labs tab also counts as written when the technology has a
+    // labs.md lesson but no interactive labs (5 technologies, e.g. the MIS
+    // learning path's data/mis-executive/labs) — before this, that tab
+    // showed an empty "Labs" placeholder even though the lesson existed.
     hasContent: s.slug === "labs"
-      ? hasLabsContent(academySlug, technologySlug)
+      ? hasLabsContent(academySlug, technologySlug) || hasContent(academySlug, technologySlug, s.slug)
       : hasContent(academySlug, technologySlug, s.slug),
   }));
+}
+
+// TRUST2 (2026-12-22): navigation must never lead to an empty page. Every
+// section list a learner can click (section sidebar, mobile section nav,
+// technology module grid, WhatNext) and generateStaticParams use THIS list,
+// which drops sections with no written content. An unwritten section's URL
+// redirects to its technology page (see the section route).
+export function getWrittenSectionsForTechnology(
+  tech: Pick<Technology, "contentScope">,
+  isNonTech: boolean,
+  academySlug: string,
+  technologySlug: string
+): SectionWithStatus[] {
+  return getSectionsForTechnology(tech, isNonTech, academySlug, technologySlug).filter((s) => s.hasContent);
 }

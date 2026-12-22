@@ -90,9 +90,9 @@ print(df[["claim_no", "recd_date", "claimed_amt", "emp_id"]].head(3).to_string(i
         },
       ],
       output: pyOutput("P02"),
-      whyItMatters: "This is the daily reality of MIS: title rows, totals, mixed date formats, currency text. REAL TRAP (run by the tech lead on pandas 3.0.5, 2026-12-19): pd.to_datetime(..., format='mixed', dayfirst=True) turns the ISO date 2026-10-01 into 10-Jan-2026 — silently. Parse each known format explicitly with errors='coerce', fill the gaps, then assert nothing is left unparsed. Always check min/max dates after parsing, and drop the total row BEFORE summing, or you double the total.",
+      whyItMatters: "This is the daily reality of MIS: title rows, totals, mixed date formats, currency text. REAL TRAP (run by the SynfraCore team on pandas 3.0.5, 2026-12-19): pd.to_datetime(..., format='mixed', dayfirst=True) turns the ISO date 2026-10-01 into 10-Jan-2026 — silently. Parse each known format explicitly with errors='coerce', fill the gaps, then assert nothing is left unparsed. Always check min/max dates after parsing, and drop the total row BEFORE summing, or you double the total.",
       sources: [pandas3],
-      verification: pyRunVerified("The format='mixed', dayfirst=True trap in the note below was run by the tech lead on pandas 3.0.5 (2026-12-19): 2026-10-01 came back as 2026-01-10."),
+      verification: pyRunVerified("The format='mixed', dayfirst=True trap in the note below was run by the SynfraCore team on pandas 3.0.5 (2026-12-19): 2026-10-01 came back as 2026-01-10."),
     },
     {
       id: "p03",

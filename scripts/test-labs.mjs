@@ -24,7 +24,11 @@ function load() {
   return Object.values(mod.exports.labs_devops).flat();
 }
 const hashOf = (lab) => createHash("sha256").update(lab.steps.map((s) => `${s.id}\n${s.code ?? ""}`).join("\n\0")).digest("hex");
-const RUN = /^Run by [^()]+ on .+ \((\d{4}-\d{2}-\d{2})\)(: .+)?\.$/;
+// TRUST2: run records speak as the team, and all carry the date that the
+// "Tested by the SynfraCore team …" line in LabEnvironment.tsx states.
+const RUN = /^Run by the SynfraCore team on .+ \((\d{4}-\d{2}-\d{2})\)(: .+)?\.$/;
+const TESTED_ON = /export const LAB_TESTED_ON = "(\d{4}-\d{2}-\d{2})"/.exec(readFileSync(join(ROOT, "components/tech/LabEnvironment.tsx"), "utf8"))?.[1];
+if (!TESTED_ON) { console.error("test:labs — LAB_TESTED_ON not found in components/tech/LabEnvironment.tsx"); process.exit(1); }
 
 const BANNED = [
   [/^version: *['"]?[23](\.\d)?['"]? *$/m, "Compose version line (obsolete)"],
@@ -47,7 +51,8 @@ function check(labs, hashes, source) {
   for (const lab of labs) {
     if (lab.run !== undefined) {
       const m = RUN.exec(lab.run);
-      if (!m || Number.isNaN(Date.parse(m[1]))) out.push(`${lab.id}: run record must read "Run by … on … (YYYY-MM-DD)…."`);
+      if (!m || Number.isNaN(Date.parse(m[1]))) out.push(`${lab.id}: run record must read "Run by the SynfraCore team on … (YYYY-MM-DD)…."`);
+      else if (m[1] !== TESTED_ON) out.push(`${lab.id}: run date ${m[1]} differs from LAB_TESTED_ON ${TESTED_ON}: update the "Tested by" line in LabEnvironment.tsx`);
       if (hashes[lab.id] !== hashOf(lab)) out.push(`${lab.id}: code changed since the recorded run. Run it again, update "run", then --write-hashes`);
     }
     if (lab.sources) {
@@ -95,6 +100,8 @@ const rep = (lab, id, a, b) => { const s = step(lab, id); if (!s.code.includes(a
 const planted = [
   ["changed code after a run", mutate("git-lab-1", (l) => rep(l, "g1-2", "git init", "git init .")), /git-lab-1: code changed/],
   ["run record without a date", mutate("git-lab-1", (l) => { l.run = "Run by someone."; }), /run record/],
+  ["run record not in the team's voice", mutate("git-lab-1", (l) => { l.run = l.run.replace("the SynfraCore team", "a tool"); }), /run record/],
+  ["run date unlike the Tested-by line", mutate("git-lab-1", (l) => { l.run = l.run.replace(TESTED_ON, "2026-12-21"); }), /differs from LAB_TESTED_ON/],
   ["Compose version line", mutate("grafana-lab-1", (l) => rep(l, "g1-1", "services:", "version: '3.8'\nservices:")), /Compose version/],
   ["one-line HCL block", mutate("tf-lab-2", (l) => rep(l, "tf2-1", '{ type = string }', "{ type = number; default = 1 }")), /two HCL/],
   ["unescaped quote in JSON", mutate("grafana-lab-1", (l) => rep(l, "g1-4", '\\"idle\\"', '"idle"')), /not valid JSON/],

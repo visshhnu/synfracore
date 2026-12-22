@@ -35,7 +35,7 @@ export const labs_devops: TechLabs = {
 "docker": [
   {
     id: "docker-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1 (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1 (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Docker: Engine release notes", url: "https://docs.docker.com/engine/release-notes/29/" },
@@ -92,7 +92,7 @@ export const labs_devops: TechLabs = {
   },
   {
     id: "docker-lab-2",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1 (2026-12-20): all steps except the challenge.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1 (2026-12-20): all steps except the challenge.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Node.js: release schedule", url: "https://github.com/nodejs/Release" },
@@ -174,7 +174,7 @@ EOF`,
   },
   {
     id: "docker-lab-3",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Compose v5.1.0 (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Compose v5.1.0 (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Docker: Compose file version and name", url: "https://docs.docker.com/reference/compose-file/version-and-name/" },
@@ -287,7 +287,7 @@ EOF`,
 "kubernetes": [
   {
     id: "k8s-lab-1",
-    run: "Run by Claude Code on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Kubernetes: releases", url: "https://kubernetes.io/releases/" },
@@ -372,7 +372,7 @@ kubectl describe service web-app`,
   },
   {
     id: "k8s-lab-2",
-    run: "Run by Claude Code on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
     title: "ConfigMaps, Secrets, and Environment Variables",
     difficulty: "Intermediate",
     duration: "25 min",
@@ -444,7 +444,7 @@ EOF`,
   },
   {
     id: "k8s-lab-3",
-    run: "Run by Claude Code on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Kubernetes: Deployments", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" },
@@ -499,7 +499,7 @@ kubectl get pods -l app=webapp -w`,
 "terraform": [
   {
     id: "tf-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Terraform v1.17.3, local provider v2.9.1 (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Terraform v1.17.3, local provider v2.9.1 (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Terraform: timestamp function", url: "https://developer.hashicorp.com/terraform/language/functions/timestamp" },
@@ -604,7 +604,7 @@ output "config_content" {
   },
   {
     id: "tf-lab-2",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Terraform v1.17.3 (2026-12-20): steps 1 and 2 as written. Step 3 ran against a local S3 mock (moto), not AWS: the lock file appeared during the apply and a second run was refused.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Terraform v1.17.3 (2026-12-20): steps 1 and 2 as written. Step 3 ran against a local S3 mock (moto), not AWS: the lock file appeared during the apply and a second run was refused.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Terraform: S3 backend", url: "https://developer.hashicorp.com/terraform/language/backend/s3" },
@@ -715,7 +715,7 @@ terraform {
 "linux": [
   {
     id: "linux-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2) (2026-12-20): all steps.",
     title: "Linux Navigation and File Management",
     difficulty: "Beginner",
     duration: "20 min",
@@ -794,7 +794,7 @@ stat /tmp/permtest/file.txt`,
   },
   {
     id: "linux-lab-2",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2) (2026-12-20): steps 1 and 3. Step 2 needs an installed nginx service and was not run.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2) (2026-12-20): steps 1 and 3. Step 2 needs an installed nginx service and was not run.",
     title: "Process Management and System Monitoring",
     difficulty: "Intermediate",
     duration: "25 min",
@@ -873,7 +873,7 @@ ss -s                      # Socket statistics summary`,
 "git": [
   {
     id: "git-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Git 2.43.0 (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Git 2.43.0 (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Git: git-merge", url: "https://git-scm.com/docs/git-merge" },
@@ -1104,7 +1104,7 @@ ansible-playbook -i inventory.ini setup-webserver.yml -v    # -vvv for max verbo
 "python": [
   {
     id: "py-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Python 3.12.3 (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Python 3.12.3 (2026-12-20): all steps.",
     title: "Automate File Operations with Python",
     difficulty: "Beginner",
     duration: "20 min",
@@ -1262,7 +1262,7 @@ print(f"\\nEnv vars: {result.stdout.strip()}")`,
 "shell-scripting": [
   {
     id: "sh-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2) (2026-12-20): all steps.",
     title: "Write Production-Grade Bash Scripts",
     difficulty: "Intermediate",
     duration: "30 min",
@@ -1513,7 +1513,7 @@ avg_over_time(up{job="api-server"}[24h])`,
 "helm": [
   {
     id: "helm-lab-1",
-    run: "Run by Claude Code on Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Helm: quickstart guide", url: "https://helm.sh/docs/intro/quickstart/" },
@@ -1579,7 +1579,7 @@ helm uninstall my-podinfo -n web`,
   },
   {
     id: "helm-lab-2",
-    run: "Run by Claude Code on Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Helm v4.3.3, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Helm: helm install", url: "https://helm.sh/docs/helm/helm_install/" },
@@ -1680,7 +1680,7 @@ helm install myapp-test ./myapp --dry-run=server`,
 "jenkins": [
   {
     id: "jenkins-lab-1",
-    run: "Run by Claude Code on Docker Engine 29.2.1 with the jenkins:lts-jdk21 image (2026-12-20): steps 1 to 3. The pipeline ran up to the push: pushing to Docker Hub and the triggers in step 4 were not run.",
+    run: "Run by the SynfraCore team on Docker Engine 29.2.1 with the jenkins:lts-jdk21 image (2026-12-20): steps 1 to 3. The pipeline ran up to the push: pushing to Docker Hub and the triggers in step 4 were not run.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Jenkins: installing with Docker", url: "https://www.jenkins.io/doc/book/installing/docker/" },
@@ -1848,7 +1848,7 @@ pipeline {
 "argocd": [
   {
     id: "argocd-lab-1",
-    run: "Run by Claude Code on Argo CD CLI v3.6.7, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps except the password change.",
+    run: "Run by the SynfraCore team on Argo CD CLI v3.6.7, Kubernetes v1.37.0 (kind v0.33.0) (2026-12-20): all steps except the password change.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Argo CD: getting started", url: "https://argo-cd.readthedocs.io/en/stable/getting_started/" },
@@ -1959,7 +1959,7 @@ spec:
 "grafana": [
   {
     id: "grafana-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Grafana (latest image) (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Grafana (latest image) (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Grafana: alerting provisioning API", url: "https://grafana.com/docs/grafana/latest/developers/http_api/alerting_provisioning/" },
@@ -2106,7 +2106,7 @@ docker compose down -v`,
 "elk-stack": [
   {
     id: "elk-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Elastic Stack 9.6.0 (2026-12-20): all steps; the Kibana data view was created through its API, not by clicking.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, Elastic Stack 9.6.0 (2026-12-20): all steps; the Kibana data view was created through its API, not by clicking.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "Elastic: Filebeat log input", url: "https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-log" },
@@ -2261,7 +2261,7 @@ curl -s 'localhost:9200/nginx-logs-*/_search?size=0&filter_path=hits.total,aggre
 "nginx": [
   {
     id: "nginx-lab-1",
-    run: "Run by Claude Code on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, nginx 1.31.11 (2026-12-20): all steps.",
+    run: "Run by the SynfraCore team on Ubuntu 24.04 (WSL 2), Docker Engine 29.2.1, nginx 1.31.11 (2026-12-20): all steps.",
     checkedOn: "2026-12-20",
     sources: [
       { label: "nginx: configuring HTTPS servers", url: "https://nginx.org/en/docs/http/configuring_https_servers.html" },

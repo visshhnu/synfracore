@@ -925,15 +925,38 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       named `pw`. Delete them afterwards. Never part of a build.
 56. **`test:labs`** (LAB1, 2026-12-20) — the 23 DevOps labs
     (`lib/data/labs/devops.ts`). Offline; only `bash -n` is executed. A lab
-    with a `run` record ("Run by … on … (date)") must still have the code
-    that was run (SHA-256 in `scripts/labs/devops-lab-runs.json`). YAML
+    with a `run` record ("Run by the SynfraCore team on … (date)") must
+    still have the code that was run (SHA-256 in
+    `scripts/labs/devops-lab-runs.json`), and every run date must equal
+    `LAB_TESTED_ON` in `components/tech/LabEnvironment.tsx`, the date in
+    the "Tested by the SynfraCore team on …" line shown above each run
+    record (TRUST2). YAML
     files and JSON request bodies inside the steps must parse, and the
     patterns fixed in LAB1 must not return (Compose `version:`, Node 20,
     DynamoDB locking, Filebeat `log`, the old Helm and Bitnami repositories,
-    a mounted Docker socket). 9 in-memory self-tests.
+    a mounted Docker socket). 11 in-memory self-tests.
     - Changed a lab's code: run the lab again, update its `run` text, then
       `node scripts/test-labs.mjs --write-hashes`. Never write hashes for
-      code that was not run.
+      code that was not run. A re-run on a new date or setup also means
+      updating `LAB_TESTED_ON` and `LAB_TESTED_LINE`.
+57. **`check:trust-wording`** (TRUST2, 2026-12-22) — SynfraCore speaks as
+    "we / the SynfraCore team", founded by Vishnu B (named only as Founder on
+    /about and in the JSON-LD). Fails on status wording ("coming soon",
+    "check back soon", "launching soon", "stay tuned", "not yet written",
+    "our experts are writing", "built by a practitioner", "startup phase")
+    in `app/`, `components/`, `lib/`, `proxy.ts`, `public/content/**/*.md`
+    and `public/llms.txt`; and on identity wording ("one person", "solo",
+    "early stage", "beta", "being prepared", "being developed", "under
+    construction", "work in progress") in the site code only, because lessons
+    use those legitimately (analogies, git stash, CKD stage). Legitimate
+    lesson uses in `lib/` are allow-listed by file + phrase + line pattern in
+    the script (EMR "help from one person", the Terraform lock, interview
+    answers, …). 14 in-memory self-tests.
+    - Instead of promising content: hide the empty block, or point to
+      related content. Unwritten academy sections are not listed anywhere
+      (`getWrittenSectionsForTechnology` in `lib/data/navigation.ts`) and
+      their URLs redirect to the technology page.
+    - Never add team-member names, a team size or a department list.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2270,6 +2293,17 @@ writeup.
 - **Backlog (2026-12-20, LAB1) — `lib/data/labs.ts` is a stale copy** of all
   labs. Only its types are imported (`components/tech/LabsSection.tsx`); the
   pages load `lib/data/labs/<group>.ts`. Do not edit labs there.
+- **Backlog (2026-12-22, found in TRUST2 QA; not fixed) — navbar logo
+  squeezed at 390 px before scrolling.** At the top of every page (seen on
+  `/`, `/about`, `/prep`) the mobile navbar logo measures 16×26 px (a thin
+  pill); after scrolling it is 26×26. `components/layout/Navbar.tsx` was
+  not touched by TRUST2, so this predates it. Fix in a separate Navbar
+  change and re-check with `test:navbar-menus`.
+- **Budget raised (2026-12-22, TRUST2) — `/prep` page weight** in
+  `scripts/perf/page-weight-budget.json`: 78,359 / 31,174 / 27,756 →
+  87,810 / 35,655 / 31,597 B (HTML / inline RSC / .rsc). The old figure
+  predates the 4th workbook card on the hub; TRUST2's larger Organization
+  JSON-LD (+~255 B on every page) pushed it past +10 %. Only `/prep` changed.
 
 - **Backlog (noted 2026-12-19, DASH2 review; not fixed) — Supabase's
   default 1,000-row API cap.** PostgREST returns at most `max_rows` rows

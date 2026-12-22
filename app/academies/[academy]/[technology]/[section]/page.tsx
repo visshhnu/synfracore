@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getAcademy, getTechnology } from "@/lib/data/academies";
-import { nonTechAcademyIds, technologyExamTypeMap, technologyPyqSubjectMap, getSectionsForTechnology } from "@/lib/data/navigation";
+import { nonTechAcademyIds, technologyExamTypeMap, technologyPyqSubjectMap, getWrittenSectionsForTechnology } from "@/lib/data/navigation";
+import { hasLabsContent } from "@/lib/data/labs/existence";
 import { hasContent, fetchContentEdge, getContentFilePath } from "@/lib/content";
 import { getLastUpdated } from "@/lib/content/last-updated";
 import { getFirstPublicPaperByExamType, getPublicCollectionsBySubject } from "@/lib/supabase/public";
@@ -104,7 +105,7 @@ export function generateStaticParams() {
   return academies.flatMap((a) => {
     const isNonTech = nonTechAcademyIds.includes(a.slug);
     return a.domains.flatMap((d) => d.technologies).flatMap((t) =>
-      getSectionsForTechnology(t, isNonTech, a.slug, t.slug).map((s) => ({
+      getWrittenSectionsForTechnology(t, isNonTech, a.slug, t.slug).map((s) => ({
         academy: a.slug, technology: t.slug, section: s.slug,
       }))
     );
@@ -136,15 +137,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ogImageParams: { academy: aSlug, title: techName, section: sectionLabel },
   });
 
-  // Labs never has markdown content by design (it's the interactive labs
-  // tab, not a written lesson) — don't noindex it just because hasContent()
-  // is false for it. Every other section with no written content yet is a
-  // real, live, crawlable "Not yet written" placeholder page (the tab bar
-  // links to it unconditionally, see the nav render below) — indexable by
-  // default until now, which is exactly the kind of thin-content page
-  // Search Console flags as "crawled/discovered — currently not indexed".
-  // noindex still allows follow, so link equity through this page (e.g. to
-  // sibling sections that DO have content) is unaffected.
+  // Belt and braces (TRUST2): an unwritten section is no longer linked or
+  // prerendered, and the page itself redirects it to the technology page.
+  // If one is ever served anyway, keep it out of the index. Interactive labs
+  // have no markdown, so labs is exempt from this hasContent() test.
   if (section !== "labs" && !hasContent(aSlug, tSlug, section)) {
     meta.robots = { index: false, follow: true };
   }
@@ -159,13 +155,19 @@ export default async function SectionPage({ params }: Props) {
   if (!academy || !tech) redirect("/academies");
 
   const isNonTech = nonTechAcademyIds.includes(aSlug);
-  const activeSections = getSectionsForTechnology(tech, isNonTech, aSlug, tSlug);
+  // TRUST2: only written sections are listed or served. An unwritten (or
+  // unknown) section URL is not prerendered; on demand it redirects to the
+  // technology page, which lists only what exists — never an empty page.
+  const activeSections = getWrittenSectionsForTechnology(tech, isNonTech, aSlug, tSlug);
   const sectionData = activeSections.find((s) => s.slug === section);
+  if (!sectionData) redirect(`/academies/${aSlug}/${tSlug}`);
   const currentIndex = activeSections.findIndex((s) => s.slug === section);
   const prevSection = currentIndex > 0 ? activeSections[currentIndex - 1] : null;
   const nextSection = currentIndex < activeSections.length - 1 ? activeSections[currentIndex + 1] : null;
 
-  const isLabs = section === "labs";
+  // A labs tab renders interactive labs when the technology has them, and
+  // otherwise its labs.md lesson like any other section (TRUST2).
+  const isLabs = section === "labs" && hasLabsContent(aSlug, tSlug);
   const isInterview = section === "interview";
   const isOverview = section === "overview";
 
@@ -303,16 +305,10 @@ export default async function SectionPage({ params }: Props) {
                 fontWeight: s.slug === section ? 600 : 400,
                 color: s.slug === section ? "var(--accent)" : "var(--text-3)",
                 background: s.slug === section ? "var(--bg-2)" : "transparent",
-                opacity: s.hasContent ? 1 : 0.45,
               }}
             >
               <span style={{ fontSize: "14px" }}>{s.icon}</span>
               {s.label}
-              {!s.hasContent && (
-                <span style={{ marginLeft: "auto", fontSize: "9px", fontWeight: 600, padding: "1px 6px", borderRadius: "10px", background: "var(--bg-2)", color: "var(--text-4)", whiteSpace: "nowrap" }}>
-                  Not yet written
-                </span>
-              )}
             </Link>
           ))}
           {practiceExamPaper && (

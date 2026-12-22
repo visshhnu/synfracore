@@ -153,7 +153,7 @@ Always provide: accurate technical answers, working code examples in fenced bloc
       if (data.status === "coming_soon") {
         // AI_ASSISTANT_ENABLED=false state — a real, controlled response,
         // not an error. Show it as-is rather than the generic fallback.
-        reply = data.message || "SynfraAI is launching soon.";
+        reply = data.message || "The SynfraCore AI Assistant is switched off right now.";
       } else if (data.status === "quota_exceeded") {
         // Sitewide daily Neuron-quota gate — also a real, controlled
         // response, not an error.

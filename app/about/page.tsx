@@ -4,7 +4,19 @@ import { academies as allAcademies } from "@/lib/data/academies";
 import { getRegisteredContentCount } from "@/lib/content";
 export const metadata = {
   title: "About SynfraCore",
-  description: "SynfraCore was founded by Vishnu B, a DevOps engineer with 10+ years of experience, to solve the real problem in learning technology: not a shortage of content, but not knowing where to start.",
+  description: "SynfraCore is founded by Vishnu B and run by the SynfraCore team. Free, practical learning for tech, exams and job skills, prepared by the team from hands-on work and checked against official sources.",
+};
+
+// TRUST2 (2026-12-22): Person JSON-LD for the founder. The name is exactly
+// the one shown in the hero below. No `sameAs`: the site links no personal
+// profile of the founder, and none is invented here.
+const founderJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vishnu B",
+  jobTitle: "Founder",
+  image: "https://synfracore.com/about/vishnu-founder.jpg",
+  worksFor: { "@type": "Organization", name: "SynfraCore", url: "https://synfracore.com" },
 };
 
 // Derived from academies.ts, not hand-maintained — this page previously had
@@ -44,39 +56,32 @@ const academies = [
   { icon: "📝", name: "Competitive Exams", techs: "GATE CSE/ECE, JEE, NEET, UPSC, SSC CGL, RRB NTPC" },
 ];
 
-// Founder-story sections (2-6) — each kept as its own block with generous
-// spacing rather than one long block of text, per the "read like a real
-// letter, not a marketing page" brief. Body copy stays in first person
-// throughout this part of the page; the factual/marketing sections further
-// down (Stats, What We Cover, Our Approach) keep their existing "we" voice
-// since they're presented as supporting information after the personal
-// narrative, not as the page's primary voice.
-// Rewritten 2026-09-13 for plain, conversational, everyday language — same
-// facts and structure as before, just shorter sentences and simpler words.
-// The old copy read like an essay; this should read like Vishnu actually
-// talking about his own project.
-const letterSections = [
-  {
-    heading: "Why I started SynfraCore",
-    paragraphs: [
-      "I have an MCA degree, and I've worked as a DevOps engineer for over 10 years. In that time, I've learned a lot of tools the hard way — reading outdated blog posts, following tutorials that assumed I already knew things I didn't, and piecing together the real picture from five different sources at once.",
-      "Here's the thing I kept noticing, no matter what I was learning: the problem was never too little content. It was the opposite. There's more tutorials, videos, and documentation out there than anyone could get through in a lifetime. The real problem was always the same — knowing where to start, and what order to learn things in so it actually builds up instead of leaving gaps.",
-      "That's the exact problem SynfraCore is here to solve. It's not meant to be one more place with content. It's meant to be the place that tells you where to start, and gives you a real path — one that ends with you actually knowing something, not just having watched a video about it.",
-    ],
-  },
+// TRUST2 (2026-12-22): the founder speaks in the first person ONLY in the
+// short intro below (name, photo, background). Every section after it is in
+// the team's voice ("we / the SynfraCore team"). Never add a team size,
+// team-member names or a department list here; `npm run check:trust-wording`
+// guards the banned status wording sitewide.
+const founderIntro = {
+  heading: "Why SynfraCore started",
+  paragraphs: [
+    "I have an MCA degree and over 10 years as a DevOps engineer. In that time I kept noticing the same thing: the problem was never too little content. It was knowing where to start, and in what order to learn so it builds up instead of leaving gaps.",
+    "SynfraCore was started to solve that: one place that shows you where to start and gives you a real path, one that ends with you able to do the thing, not just having watched a video about it.",
+  ],
+};
+
+const teamSections = [
   {
     heading: "Learning that actually sticks",
     paragraphs: [
-      "Most people today try to learn from short-form content — reels, shorts, 60-second explainers. Those are fine for finding out something exists. But they're not how anyone actually learns to use it.",
-      "Real learning happens when you read something deep enough to understand the \"why\", not just the \"what\". It happens when you actually try things — run the command, break the config, see what happens. It happens when something doesn't work the way the tutorial said, and you have to figure out why — that's usually where real understanding kicks in. And it happens when you build something with it, even something small. That's the only way to know what you actually understood, versus what you just recognized.",
-      "Every technology on this platform is built around that cycle. Not around what's quick to consume — around what actually leaves you able to do the thing afterward.",
+      "Short videos are fine for finding out that something exists. They are not how anyone learns to use it.",
+      "Real learning happens when you read deep enough to understand the \"why\", when you run the command, break the config and see what happens, and when you build something with it, even something small. We build every technology on SynfraCore around that cycle.",
     ],
   },
   {
     heading: "Beyond just technology",
     paragraphs: [
-      "Outside of DevOps, I've spent real time around the healthcare industry, and it changed how I think about what a learning platform should cover. Health and career aren't separate things. An engineer who doesn't take care of their health is one bad year away from losing the career they spent ten years building.",
-      "That's part of why SynfraCore has real content on health and medical coding too. It's not an afterthought bolted onto a tech platform — I think it's something people building demanding careers actually need, alongside the technical skills.",
+      "Health and career aren't separate things. An engineer who doesn't look after their health can lose the career they spent ten years building.",
+      "That's why SynfraCore also covers health and medical coding. It isn't an afterthought bolted onto a tech platform: people building demanding careers need it alongside the technical skills.",
     ],
   },
   {
@@ -86,13 +91,16 @@ const letterSections = [
       "Today everything on SynfraCore is free. Some practice papers are marked Premium. They're free for signed-in users during our launch period and may need a paid plan later. Core lessons will always stay free.",
     ],
   },
-  {
-    heading: "This is just the beginning",
-    paragraphs: [
-      "Right now, SynfraCore is one person — me — building as much as I honestly can, as well as I can. That's not the plan long-term. I've always wanted this to grow into something people build with, not just learn from. If you know a subject well enough to teach it, spot a gap in what's here, or want to help with content, code, or feedback — I want to hear from you.",
-      "This platform gets better every time someone who really knows a subject helps make it more accurate, more complete, or more honest about what beginners actually struggle with.",
-    ],
-  },
+];
+
+// TRUST2 — the three parts of the prep method, as they really work in the
+// repo: `verification` on every prep item and `run` on every lab (check:prep,
+// test:labs), `sources` + `checkedOn` dates (check:exam-dates, check:prep),
+// and ExpertReview records with no names (lib/data/prep/types.ts).
+const prepMethod = [
+  { title: "Run-verified outputs", desc: "Where a command, script or lab can be run, we run it and record the tool versions and the date. Where it can't be run, the page says so." },
+  { title: "Official sources with dates", desc: "Exam dates, medical codes, tool versions and rules name their official source and the day we last checked it." },
+  { title: "Expert review records", desc: "When a subject expert reviews a page, the page shows the reviewer's role, credential and review date. Pages that are still waiting for review say so." },
 ];
 
 // CC-TASK-T1 Part 3 — "How content is made and checked". Every guard named
@@ -116,10 +124,11 @@ export default function AboutPage() {
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "56px 24px" }}>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderJsonLd) }} />
+
       {/* ============================================================
-          Founder letter — Sections 1-6. Deliberately narrower (720px)
-          and more spaced out than the factual sections below, so it
-          reads like a real letter rather than a marketing page.
+          Founder intro, then the team's voice. Deliberately narrower
+          (720px) and more spaced out than the factual sections below.
           ============================================================ */}
       <div style={{ maxWidth: "720px", margin: "0 auto 96px" }}>
 
@@ -173,8 +182,8 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Sections 2-6 */}
-        {letterSections.map((s) => (
+        {/* Founder intro (first person), then the team's voice */}
+        {[founderIntro, ...teamSections].map((s) => (
           <div key={s.heading} style={{ marginTop: "72px" }}>
             <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "22px", color: "var(--text-1)", marginBottom: "20px" }}>
               {s.heading}
@@ -186,6 +195,42 @@ export default function AboutPage() {
             ))}
           </div>
         ))}
+
+        {/* TRUST2 — the team and how we work */}
+        <div id="team" style={{ marginTop: "72px" }}>
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "22px", color: "var(--text-1)", marginBottom: "20px" }}>
+            The SynfraCore team and how we work
+          </h2>
+          <p style={{ fontSize: "16.5px", lineHeight: 1.85, color: "var(--text-2)", margin: 0 }}>
+            SynfraCore is founded by Vishnu B and run by the SynfraCore team. All original material on the site (lessons, labs, practice questions and prep workbooks) is prepared by the team.
+          </p>
+
+          <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "18px", color: "var(--text-1)", margin: "32px 0 12px" }}>
+            How we prepare and check content
+          </h3>
+          <p style={{ fontSize: "16.5px", lineHeight: 1.85, color: "var(--text-2)", margin: "0 0 12px" }}>
+            Prepared by the SynfraCore team from hands-on work; AI tools help align, simplify and check the language; people review it.
+          </p>
+          <ul style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--text-2)", margin: "0 0 12px", paddingLeft: "22px" }}>
+            {prepMethod.map((m) => (
+              <li key={m.title}><strong>{m.title}:</strong> {m.desc}</li>
+            ))}
+          </ul>
+          <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--text-2)", margin: 0 }}>
+            You can see these records on our <Link href="/prep" style={{ color: "var(--accent)", textDecoration: "underline" }}>prep workbooks</Link> and DevOps labs. The automated checks are listed in{" "}
+            <a href="#how-content-is-checked" style={{ color: "var(--accent)", textDecoration: "underline" }}>How content is made and checked</a>.
+          </p>
+
+          <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "18px", color: "var(--text-1)", margin: "32px 0 12px" }}>
+            Our team is growing
+          </h3>
+          <p style={{ fontSize: "16.5px", lineHeight: 1.85, color: "var(--text-2)", margin: "0 0 16px" }}>
+            Reviewers and contributors are welcome. If you know a subject well enough to teach it, spot a gap, or want to help with content, code or feedback, we want to hear from you.
+          </p>
+          <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--bg-1)", border: "1px solid var(--border)", color: "var(--text-1)", padding: "12px 22px", borderRadius: "12px", textDecoration: "none", fontSize: "15px", fontWeight: 600 }}>
+            Join us as a reviewer or contributor →
+          </Link>
+        </div>
 
         {/* Closing line */}
         <p
@@ -255,7 +300,7 @@ export default function AboutPage() {
               We want you to know exactly how far you can trust a page here.
             </p>
             <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
-              <strong>How it is written.</strong> Most lessons, notes and practice material on SynfraCore were prepared by the founder and a small team, from hands-on work and study. We use AI to align the material to a common structure, simplify the language and add examples. Every page is then checked against official sources, such as exam notifications, the official medical code lists and vendor documentation, and by the automated checks below. Not every page has yet been reviewed by an independent, credentialed subject expert, and we show that openly.
+              <strong>How it is written.</strong> Prepared by the SynfraCore team from hands-on work; AI tools help align, simplify and check the language; people review it. Every page is then checked against official sources, such as exam notifications, the official medical code lists and vendor documentation, and by the automated checks below. Not every page has yet been reviewed by an independent, credentialed subject expert, and we show that openly.
             </p>
             <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 8px" }}>
               <strong>What is checked automatically.</strong> Before the site is updated, automated checks run. If one fails, the update is blocked. Some of them:
@@ -269,7 +314,7 @@ export default function AboutPage() {
               These checks catch wrong numbers, invalid codes and stale dates. They cannot tell whether an explanation is the best one, or whether a rule was understood correctly. Only a person who knows the subject can do that.
             </p>
             <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
-              <strong>What is not expert-reviewed yet.</strong> Our main healthcare pages (home health coding and the Practice EMR) and our Hindi pages are awaiting expert review. No certified medical coder and no Hindi-medium teacher has signed them off yet. We show this openly: each of those pages has a line at the top with its sources, the date it was last checked, and &ldquo;Expert review: pending&rdquo;. When a real expert reviews a page, their name and credential will appear there.
+              <strong>What is not expert-reviewed yet.</strong> Our main healthcare pages (home health coding and the Practice EMR) and our Hindi pages are awaiting expert review. No certified medical coder and no Hindi-medium teacher has signed them off yet. We show this openly: each of those pages has a line at the top with its sources, the date it was last checked, and &ldquo;Expert review: pending&rdquo;. When a real expert reviews a page, the reviewer&apos;s role, credential and review date will appear there.
             </p>
             <p style={{ color: "var(--text-2)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 12px" }}>
               Content may contain mistakes. Always confirm exam dates, codes and rules with the official source.

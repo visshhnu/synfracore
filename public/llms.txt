@@ -1,0 +1,9 @@
+# SynfraCore
+
+> SynfraCore (https://synfracore.com) is a free learning platform for tech, exams and job skills, in simple English. It is founded by Vishnu B and run by the SynfraCore team. Prepared by the SynfraCore team from hands-on work; AI tools help align, simplify and check the language; people review it.
+
+- How content is checked: commands, scripts and labs are run and the tool versions and date are recorded; facts such as exam dates, medical codes and tool versions name their official source and the date last checked; expert review records show the reviewer's role, credential and date, and pages still awaiting review say so. Automated checks run before every site update: https://synfracore.com/about#how-content-is-checked
+- Strongest areas: DevOps & Cloud (https://synfracore.com/academies/devops, https://synfracore.com/academies/cloud), Data and MIS (https://synfracore.com/academies/data), Healthcare coding (https://synfracore.com/academies/healthcare) and Security (https://synfracore.com/academies/security).
+- Interview prep workbooks: https://synfracore.com/prep — learning paths by job role: https://synfracore.com/paths
+- Pricing: the core is free. Some practice papers carry a Premium label; they are free for signed-in users today and may need a paid plan later. Core lessons stay free.
+- About the founder and the team: https://synfracore.com/about — contact and contributing: https://synfracore.com/contact

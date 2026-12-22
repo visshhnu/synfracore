@@ -103,7 +103,7 @@ export async function POST(request: Request) {
   // a signed-in account.
   if (process.env.AI_ASSISTANT_ENABLED !== "true") {
     return Response.json(
-      { status: "coming_soon", message: "SynfraCore AI Assistant launching soon" },
+      { status: "coming_soon", message: "The SynfraCore AI Assistant is switched off right now. Use the search or the academies to find a lesson." },
       { status: 200, headers: corsHeaders() }
     );
   }

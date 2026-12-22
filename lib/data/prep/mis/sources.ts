@@ -59,7 +59,7 @@ export const pyRunVerified = (extra = ""): Verification => ({
  * non-task item whose method starts "Run by … on …". */
 export const externalRun = (what: string): Verification => ({
   status: "run-verified",
-  method: `Run by the tech lead on pandas 3.0.5 (${CHECKED}): ${what}`,
+  method: `Run by the SynfraCore team on pandas 3.0.5 (${CHECKED}): ${what}`,
   checkedOn: CHECKED,
 });
 

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChevronDown, X, Sparkles, Check } from "lucide-react";
-import { nonTechAcademyIds, getSectionsForTechnology } from "@/lib/data/navigation";
+import { nonTechAcademyIds, getWrittenSectionsForTechnology } from "@/lib/data/navigation";
 import TechIcon from "@/components/icons/TechIcon";
 
 interface Props {
@@ -40,7 +40,8 @@ interface Props {
 export default function MobileSectionNav({ academy, technology, currentSection, techName, techIcon, accentColor = "#6366F1", practiceExamsHref, contentScope }: Props) {
   const [open, setOpen] = useState(false);
   const isNonTech = nonTechAcademyIds.includes(academy);
-  const sections = getSectionsForTechnology({ contentScope }, isNonTech, academy, technology);
+  // TRUST2: written sections only, same list as the desktop sidebar.
+  const sections = getWrittenSectionsForTechnology({ contentScope }, isNonTech, academy, technology);
   const current = sections.find(s => s.slug === currentSection);
 
   useEffect(() => {
@@ -139,18 +140,12 @@ export default function MobileSectionNav({ academy, technology, currentSection, 
                   padding: "12px 12px", borderRadius: "10px", marginBottom: "2px",
                   textDecoration: "none",
                   background: isActive ? "var(--bg-2)" : "transparent",
-                  opacity: s.hasContent ? 1 : 0.45,
                 }}
               >
                 <span style={{ fontSize: "16px", flexShrink: 0 }}>{s.icon}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: "14px", fontWeight: isActive ? 700 : 500, color: isActive ? "var(--accent)" : "var(--text-2)" }}>{s.label}</div>
                 </div>
-                {!s.hasContent && (
-                  <span style={{ fontSize: "9px", fontWeight: 600, padding: "1px 6px", borderRadius: "10px", background: "var(--bg-2)", color: "var(--text-4)", whiteSpace: "nowrap", flexShrink: 0 }}>
-                    Not yet written
-                  </span>
-                )}
                 {isActive && <Check size={16} color={accentColor} style={{ flexShrink: 0 }} />}
               </Link>
             );

@@ -13,7 +13,7 @@ const metaChapterCount = educationBoards
 
 export const metadata: Metadata = pageMetadata({
   title: "Academy — Chapter-wise Learning for Every Exam",
-  description: `${metaChapterCount}+ chapters across Class 10, Class 12, JEE, NEET, GATE CSE, Banking, UPSC, SSC, Defence, Career, and Finance. Prepared by practitioners with PYQs, MCQs, and revision notes.`,
+  description: `${metaChapterCount}+ chapters across Class 10, Class 12, JEE, NEET, GATE CSE, Banking, UPSC, SSC, Defence, Career, and Finance. Prepared by the SynfraCore team with PYQs, MCQs, and revision notes.`,
   keywords: ["JEE preparation","NEET preparation","GATE CSE","Banking exam","Class 10 CBSE","UPSC","SSC CGL","SynfraCore Academy"],
   path: "/learn",
 });
@@ -35,7 +35,6 @@ const boardCategory: Record<string, string> = {
 
 export default function LearnPage() {
   const live = educationBoards.filter(b => liveBoardSlugs.includes(b.slug));
-  const soon: typeof educationBoards = [];
 
   const totalChapters = live.reduce((acc, b) => acc + b.subjects.reduce((a, s) => a + s.chapters.length, 0), 0);
 
@@ -120,29 +119,6 @@ export default function LearnPage() {
         </div>
       </div>
 
-      {/* Coming soon */}
-      {soon.length > 0 && (
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
-            <span style={{ background: "var(--bg-2)", color: "var(--text-4)", fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "6px" }}>COMING SOON</span>
-            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "19px", margin: 0 }}>In Progress</h2>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: "12px" }}>
-            {[
-              { icon: "⚖️", name: "Law Academy", desc: "Constitutional · Corporate · Cyber Law" },
-              { icon: "🌾", name: "Agriculture", desc: "Agri-science · Rural development" },
-            ].map(b => (
-              <div key={b.name} style={{ padding: "18px 20px", borderRadius: "10px", border: "1px dashed var(--border)", background: "var(--bg)", opacity: 0.65, display: "flex", alignItems: "center", gap: "12px" }}>
-                <span style={{ fontSize: "24px" }}>{b.icon}</span>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: "14px", color: "var(--text-2)" }}>{b.name}</div>
-                  <div style={{ color: "var(--text-4)", fontSize: "12px" }}>{b.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
     </div>
   );

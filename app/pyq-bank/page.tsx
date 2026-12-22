@@ -40,7 +40,7 @@ export default async function PyqBankPage({ searchParams }: Props) {
       </p>
 
       {collections.length === 0 ? (
-        <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No PYQ collections available for this subject yet — check back soon.</p>
+        <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No PYQ collections for this subject. <Link href="/pyq-bank" prefetch={false} style={{ color: "var(--accent)" }}>See all subjects</Link> or <Link href="/academies" style={{ color: "var(--accent)" }}>browse the academies</Link>.</p>
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
           {collections.map((c) => (

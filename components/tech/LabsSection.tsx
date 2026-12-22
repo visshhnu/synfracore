@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import LabEnvironment from "./LabEnvironment";
 import QuizEnvironment from "./QuizEnvironment";
 import { type Lab } from "@/lib/data/labs";
@@ -75,17 +76,20 @@ export default function LabsSection({ academy, technology, techName, accentColor
   }
 
   const emptyIcon = useQuiz ? "❓" : "🧪";
-  const emptyTitle = useQuiz ? "Practice Sets Coming Soon" : "Labs Coming Soon";
+  // TRUST2: the labs tab is only linked when labs exist, so this empty
+  // state is a fallback (e.g. a failed load) — a neutral pointer, no promise.
+  const emptyTitle = useQuiz ? "No practice sets here" : "No labs here";
   const emptyDesc = useQuiz
-    ? `MCQ quizzes and flashcards for ${techName} are being prepared. Check back soon.`
-    : `Hands-on labs for ${techName} are being developed. Check back soon for guided real-world scenarios.`;
+    ? `There are no practice sets for ${techName} on this tab. The lessons for ${techName} are listed on its main page.`
+    : `There are no hands-on labs for ${techName} on this tab. The lessons for ${techName} are listed on its main page.`;
 
   if ((useQuiz && quizSets.length === 0) || (!useQuiz && labs.length === 0)) {
     return (
       <div style={{ padding: "48px 32px", textAlign: "center", background: "var(--bg-1)", border: "1px solid var(--border)", borderRadius: "16px" }}>
         <div style={{ fontSize: "48px", marginBottom: "16px" }}>{emptyIcon}</div>
         <h3 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 700, fontSize: "20px", marginBottom: "8px" }}>{emptyTitle}</h3>
-        <p style={{ color: "var(--text-4)", fontSize: "14px", maxWidth: "400px", margin: "0 auto" }}>{emptyDesc}</p>
+        <p style={{ color: "var(--text-4)", fontSize: "14px", maxWidth: "400px", margin: "0 auto 16px" }}>{emptyDesc}</p>
+        <Link href={`/academies/${academy}/${technology}`} style={{ color: "var(--accent)", fontWeight: 600, fontSize: "14px" }}>{techName} lessons →</Link>
       </div>
     );
   }

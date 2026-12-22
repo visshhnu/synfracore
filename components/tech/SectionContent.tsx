@@ -327,7 +327,7 @@ export default function SectionContent({ academy, technology, section, techName,
       });
       const data = await res.json();
       if (res.status === 401) { setError("Sign in to generate AI content."); return; }
-      if (data.status === "coming_soon") { setError(data.message || "SynfraCore AI Assistant launching soon."); return; }
+      if (data.status === "coming_soon") { setError(data.message || "The SynfraCore AI Assistant is switched off right now."); return; }
       if (data.status === "quota_exceeded") { setError(data.message || "Daily free usage cap reached — try again tomorrow."); return; }
       const text = data.response || "";
       if (!text) throw new Error("Empty response");
@@ -434,7 +434,7 @@ export default function SectionContent({ academy, technology, section, techName,
         {sectionLabel} for {techName}
       </h3>
       <p style={{ color: "var(--text-4)", fontSize: "14px", marginBottom: "28px", maxWidth: "400px", margin: "0 auto 28px" }}>
-        Pre-written content coming soon. Generate AI content instantly.
+        There is no written lesson for this section. You can generate an AI draft below.
       </p>
       <button onClick={() => generateAI()} style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "linear-gradient(135deg, #2563EB, #7C3AED)", color: "#fff", padding: "12px 28px", borderRadius: "10px", cursor: "pointer", fontSize: "14px", fontWeight: 600, border: "none", boxShadow: "0 4px 20px rgba(37,99,235,0.3)" }}>
         <Sparkles size={16} /> Generate AI Content

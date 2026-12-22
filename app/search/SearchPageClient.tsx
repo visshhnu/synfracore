@@ -84,6 +84,14 @@ export default function SearchPageClient() {
   const [results, setResults] = useState<Result[]>([]);
   const [activeCategory, setActiveCategory] = useState("All");
 
+  // TRUST2: the 404 page's plain GET form lands here as /search?q=…. Read it
+  // from window.location once on mount (not useSearchParams, which would
+  // need a Suspense boundary around this statically rendered page).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setQuery(q.slice(0, 200));
+  }, []);
+
   // Derived from the actual generated index rather than a hand-picked
   // subset — stays correct as academies are added/renamed instead of
   // silently missing new categories.

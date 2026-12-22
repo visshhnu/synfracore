@@ -437,8 +437,8 @@ export default async function CertificationDetailPage({ params }: Props) {
       ) : (
         <div style={{ textAlign: "center", padding: "60px 20px", color: "var(--text-4)" }}>
           <div style={{ fontSize: "48px", marginBottom: "16px" }}>📋</div>
-          <div style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px" }}>Detailed study guide coming soon</div>
-          <div style={{ fontSize: "13px" }}>Start with the study modules for {cert.name}</div>
+          <div style={{ fontSize: "16px", fontWeight: 600, marginBottom: "8px" }}>Study for {cert.name}</div>
+          <div style={{ fontSize: "13px" }}>Start with the study modules in the academies.</div>
           <Link href="/academies" style={{ display: "inline-block", marginTop: "16px", padding: "8px 20px", background: color + "15", color, borderRadius: "8px", textDecoration: "none", fontWeight: 600, fontSize: "13px" }}>
             Browse Academies →
           </Link>

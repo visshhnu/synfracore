@@ -108,7 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 5. Every real technology hub page + every section that actually has
   // registered content (checked via hasContent(), the same registry the
   // page itself uses) — this deliberately excludes sections that would only
-  // show the "coming soon / generate AI content" placeholder, since
+  // show the empty "generate AI content" placeholder, since
   // submitting thin/duplicate-shaped placeholder pages to search engines is
   // worse for SEO than not listing them at all.
   const seenTechPages = new Set<string>();

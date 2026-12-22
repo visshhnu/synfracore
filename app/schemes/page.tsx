@@ -40,7 +40,7 @@ export default async function SchemesPage() {
       </p>
 
       {schemes.length === 0 ? (
-        <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No schemes available yet — check back soon.</p>
+        <p style={{ color: "var(--text-4)", fontSize: "13px" }}>No schemes to show right now. You can <Link href="/academies" style={{ color: "var(--accent)" }}>browse the academies</Link>.</p>
       ) : (
         <SchemeNavigator schemes={schemes} />
       )}

@@ -5,6 +5,12 @@ import { Play, RotateCcw, Copy, Check, Terminal, Code2, Database, Globe, BookOpe
 /** Shown on every simulated console and sample output (Phase 9 owner decision). */
 export const SIMULATED_LABEL = "Simulated output — run it yourself to see real results";
 
+/** TRUST2 (owner wording, 2026-12-22): shown above the run record of every
+ * lab that was really run. test:labs checks every run record is dated
+ * LAB_TESTED_ON, so this line can't drift from the records it sums up. */
+export const LAB_TESTED_ON = "2026-12-20";
+export const LAB_TESTED_LINE = "Tested by the SynfraCore team on Ubuntu 24.04 · Docker 29.2.1 (20 Dec 2026) — run it on your machine with the same steps.";
+
 // ─────────────────────────────────────────────────────────
 // Types
 // ─────────────────────────────────────────────────────────
@@ -412,6 +418,7 @@ function LabCard({ lab, accentColor }: { lab: Lab; accentColor: string }) {
           {/* Run record and official sources (LAB1) */}
           {(lab.run || lab.sources) && (
             <div data-testid="lab-checked" style={{ fontSize: "12px", lineHeight: 1.7, color: "var(--text-3)", borderTop: "1px solid var(--border)", paddingTop: "14px" }}>
+              {lab.run && <div data-testid="lab-tested" style={{ fontWeight: 600, color: "var(--text-2)" }}>{LAB_TESTED_LINE}</div>}
               {lab.run && <div>{lab.run}</div>}
               {lab.sources && (
                 <div>Sources checked {lab.checkedOn}: {lab.sources.map((x, i) => (

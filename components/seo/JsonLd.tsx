@@ -7,6 +7,7 @@
 // FAQPage markup for page understanding, and other consumers (Bing, AI
 // answer engines that crawl schema.org data) do still use it. Don't assume
 // this drives a visible rich result — it doesn't, currently.
+import { socialLinks } from "@/lib/data/socialLinks";
 
 interface CourseJsonLdProps {
   name: string;
@@ -134,6 +135,10 @@ export function FAQJsonLd({ items }: FAQJsonLdProps) {
   );
 }
 
+// TRUST2 (2026-12-22): team/method description, founder = the name shown
+// on /about, sameAs = every official profile in lib/data/socialLinks.tsx
+// (the footer/top-bar list) except the WhatsApp chat link, which is a phone
+// number, not a profile.
 export function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
@@ -141,13 +146,10 @@ export function OrganizationJsonLd() {
     "name": "SynfraCore",
     "url": "https://synfracore.com",
     "logo": "https://synfracore.com/android-chrome-512x512.png",
-    "description": "Practitioner-built learning platform for DevOps, Cloud, AI, Security, and career readiness. Expert content, hands-on labs, interview prep, and certification guides.",
+    "description": "Free, practical learning for tech, exams and job skills. Prepared by the SynfraCore team from hands-on work; AI tools help align, simplify and check the language; people review it.",
+    "founder": { "@type": "Person", "name": "Vishnu B", "jobTitle": "Founder" },
     "knowsAbout": ["DevOps", "Kubernetes", "Cloud Computing", "AWS", "Azure", "Terraform", "Ansible", "Platform Engineering", "AI Engineering"],
-    "sameAs": [
-      "https://www.linkedin.com/company/synfracore",
-      "https://t.me/synfracore",
-      "https://github.com/synfracore",
-    ],
+    "sameAs": socialLinks.map((l) => l.href).filter((h) => !h.startsWith("https://wa.me/")),
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "synfracore@gmail.com",

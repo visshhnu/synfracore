@@ -124,7 +124,7 @@ export default async function QuestionBankPage({ searchParams }: Props) {
       </div>
 
       {visiblePapers.length === 0 ? (
-        <p style={{ color: "var(--text-3)", fontSize: "13px" }}>No practice papers are available yet — check back soon.</p>
+        <p style={{ color: "var(--text-3)", fontSize: "13px" }}>No practice papers match this view. <Link href="/question-bank" prefetch={false} style={{ color: "var(--accent)" }}>See all papers</Link> or try the free <Link href="/practice" style={{ color: "var(--accent)" }}>practice questions</Link>.</p>
       ) : isFiltered ? (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "16px" }}>
           {visiblePapers.map((paper) => (
