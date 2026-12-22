@@ -52,7 +52,7 @@ Conventions:
 | 0002 | `0002_slug_aliases.sql` — creates `slug_aliases` (drift report F3) so CLAUDE.md's slug-rename step 2 works; SELECT only for anon/authenticated/service_role; seeds infrastructure → devops | **applied 2026-12-16** |
 | 0003 | `0003_revoke_anon_authenticated_ddl_privileges.sql` — revokes TRUNCATE, TRIGGER, REFERENCES and (PostgreSQL 17+) MAINTAIN from anon/authenticated on every public table and in the postgres default privileges (drift report F7/F8); everything else unchanged | **applied 2026-12-16** |
 | 0004 | `0004_relink_user_id_exact_body.sql` — re-creates `relink_user_id()` with 0001's exact body (production stored it without the comments and with CRLF via the SQL Editor); EXECUTE service_role only, checked. Rollback restores production's CRLF body (stored `-text`) | **applied 2026-12-16** (`psql -f`) |
-| 0005 | `0005_fix_loki_quiz_questions.sql` — data only: corrects the 6 Promtail-era devops/loki rows in `quiz_questions` (seed lines 35, 37, 39, 42, 47, 48) in place, same ids; full rows saved to `synfra_migrations.quiz_0005_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup, then drops it. Check: `verify/0005_fix_loki_quiz_questions.sql` | proposed |
+| 0005 | `0005_fix_loki_quiz_questions.sql` — data only: corrects the 6 Promtail-era devops/loki rows in `quiz_questions` (seed lines 35, 37, 39, 42, 47, 48) in place, same ids; full rows saved to `synfra_migrations.quiz_0005_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup, then drops it. Check: `verify/0005_fix_loki_quiz_questions.sql` | **applied 2026-12-22** (`psql -f`) |
 
 How to apply a proposed migration (owner): full backup first
 (`npm run backup:full`), `check:db-drift` PASS on a fresh dump, run the
@@ -96,3 +96,12 @@ Apply log:
 - **Dump after 0001-0004:** `../schema/prod-schema-2026-12-16c.sql`.
   `check:db-drift` against it (no `--with-proposed`): **PASS**, 719/719
   objects, 0 differences, byte-identical. Production = repo.
+- **0005, 2026-12-22 (owner, from main c4b4501):** run with `psql -f`.
+  `verify/0005` before: 6 rows, state old, no backup table. Output ends
+  COMMIT with NOTICE "0005: 6 rows backed up and updated". `verify/0005`
+  after: the same 6 ids, state new, backup table present.
+- **Dump after 0001-0005:** `../schema/prod-schema-2026-12-22.sql`.
+  `check:db-drift` against it, with and without `--with-proposed`:
+  **PASS**, 719/719 objects, 0 differences, byte-identical (0005 is data
+  only; the public schema is the same as the 2026-12-16c dump apart from
+  pg_dump's per-run `\restrict` lines).

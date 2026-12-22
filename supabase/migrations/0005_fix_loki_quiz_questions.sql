@@ -1,8 +1,16 @@
 -- =====================================================================
 -- Migration 0005 — correct the 6 Promtail-era Loki quiz questions
--- status: proposed
+-- status: applied 2026-12-22
 -- =====================================================================
 -- (The line above is read by scripts/db/scratch-lib.sh.)
+--
+-- APPLIED on production 2026-12-22 by the owner (from main c4b4501), with
+-- psql -f (docs/OPERATIONAL-GUIDE.md §4). verify/0005 before: 6 rows,
+-- state old, no backup table. Output: COMMIT, NOTICE "0005: 6 rows backed
+-- up and updated". verify/0005 after: the same 6 ids, state new, backup
+-- table present. Schema dump after: supabase/schema/prod-schema-2026-12-22.sql;
+-- check:db-drift PASS (719/719 objects, byte-identical). Never edit this
+-- file.
 --
 -- Data-only migration (no schema change in public). Rollback:
 -- supabase/migrations/rollback/0005_fix_loki_quiz_questions.sql.

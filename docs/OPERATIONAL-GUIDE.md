@@ -2419,8 +2419,10 @@ writeup.
   - `alloy validate` (v1.23.0) passes all 15 ```alloy blocks in the lessons
     (3 negative controls fail). 138 LogQL queries parse on Loki 3.7.11
     (the other rejects are prose like `rate()` and one PromQL query).
-- **Open — owner to apply (2026-12-22, DB1) — Loki quiz questions in the
-  production database.** `quiz_questions` rows for devops/loki seeded from
+- **Fixed (2026-12-22, DB1; applied by the owner 2026-12-22 from main
+  c4b4501, `psql -f`; verify/0005 after: same 6 ids, state new;
+  `check:db-drift` PASS on `supabase/schema/prod-schema-2026-12-22.sql`) —
+  Loki quiz questions in the production database.** `quiz_questions` rows for devops/loki seeded from
   `docs/quiz-questions-datadog-loki-splunk.sql` (lines 35, 37, 39, 42, 47,
   48) still teach Promtail's role, "P in PLG = Promtail", `absent(rate(…))`,
   the Ruler as an Alertmanager pairing, `max_streams_per_user` as the
