@@ -95,7 +95,7 @@ groups:
 limits_config:
   retention_period: 30d
   ingestion_rate_mb: 10
-  max_streams_per_user: 10000
+  max_global_streams_per_user: 10000   # per tenant, cluster-wide (default 5000)
 
 compactor:
   working_directory: /loki/compactor
@@ -105,14 +105,14 @@ compactor:
 
 ### Interview points
 - `retention_period` without `compactor.retention_enabled: true` is a real, common misconfiguration that silently retains everything forever — being able to name this specific gotcha demonstrates hands-on depth, not just documentation-reading
-- `max_streams_per_user` as a cardinality safety net — explaining what happens when a tenant hits the cap (new streams rejected with an explicit error, not a silent Ingester OOM) shows understanding of the failure mode it's actually protecting against
+- `max_global_streams_per_user` as a cardinality safety net — explaining what happens when a tenant hits the cap (new streams rejected with an explicit error, not a silent Ingester OOM) shows understanding of the failure mode it's actually protecting against
 - Being able to explain chunk vs. index storage in your own words — what's actually stored where, and why label cardinality specifically (not log volume alone) is what drives index size
 
 ### Steps
 1. Deploy Loki with an intentionally incomplete retention config first (`retention_period` only)
 2. Confirm and document that data isn't actually being deleted
 3. Fix the configuration with `compactor.retention_enabled: true` and confirm deletion now happens
-4. Deliberately create a high-cardinality label scenario and observe `max_streams_per_user` rejecting new streams
+4. Deliberately create a high-cardinality label scenario and observe `max_global_streams_per_user` rejecting new streams
 5. Write up the chunk-vs-index storage model in your own words in the README, using this project's own observed behavior as the concrete example
 
 ---

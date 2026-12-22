@@ -79,6 +79,7 @@ const RULES = [
   { re: /grafana\/(loki-stack|promtail)\b/, unless: /deprecated/i, why: "grafana/loki-stack and grafana/promtail charts are deprecated (use grafana-community/loki and grafana/alloy)" },
   { re: /\babsent\(\s*(rate|count_over_time)\s*\(\s*\{/, why: "LogQL has no absent(); use absent_over_time({...}[5m])" },
   { re: /\|\s*unwrap\s+\w+\s*\|/, why: "LogQL unwrap must end the pipeline inside a range function, e.g. quantile_over_time(0.99, {...} | unwrap x [5m])" },
+  { re: /max_streams_per_user/, unless: /per[ -]ingester|max_global_streams_per_user/i, why: "Loki max_streams_per_user is per ingester (default 0, off); the per-tenant cluster-wide cap is max_global_streams_per_user" },
   { re: /maxUnavailable\s*[=:]\s*1\s*,\s*maxSurge\s*[=:]\s*1|default[^.\n]{0,60}max(Unavailable|Surge)\W{1,4}1\b/i, why: "rolling-update default is 25% / 25%" },
 ];
 
@@ -109,7 +110,7 @@ function selfTest() {
     "docker --version   # Docker version 25.x.x", fence("helm upgrade x ./c --atomic"),
     fence("helm install x ./c --dry-run --debug"), "the default is maxUnavailable=1, maxSurge=1",
     "  -v /var/run/docker.sock:/var/run/docker.sock \\", "      - /var/run/docker.sock:/var/run/docker.sock",
-    fence("  shared_store: filesystem"), "helm install loki grafana/loki-stack", "helm install promtail grafana/promtail",
+    fence("  shared_store: filesystem"), "  max_streams_per_user: 10000  # tenant cap", "helm install loki grafana/loki-stack", "helm install promtail grafana/promtail",
     '  absent(rate({app="x"}[5m]))', '{app="api"} | json | unwrap duration | rate([5m])',
   ];
   const good = [
@@ -121,7 +122,7 @@ function selfTest() {
     fence("helm install x ./c --dry-run=client --debug"), "## Is `helm install --dry-run` sufficient?",
     "      maxSurge: 1", "kubectl apply --dry-run=server -f -", "version: 2.1.0  # chart version",
     "  -v /var/run/docker.sock:/var/run/docker.sock:ro \\", "      - /var/run/docker.sock:/var/run/docker.sock:ro",
-    "  delete_request_store: filesystem", "the old `shared_store` setting is gone", "`grafana/loki-stack` chart is deprecated",
+    "  delete_request_store: filesystem", "  max_global_streams_per_user: 10000", "# (max_streams_per_user is the per-ingester version)", "the old `shared_store` setting is gone", "`grafana/loki-stack` chart is deprecated",
     '  absent_over_time({app="x"}[5m])', 'quantile_over_time(0.99, {app="api"} | json | unwrap duration [5m]) by (endpoint)',
   ];
   const fails = [];

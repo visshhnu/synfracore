@@ -62,7 +62,7 @@ Retention needs two pieces configured together, not just one — a common early 
 limits_config:
   retention_period: 30d        # delete logs older than 30 days
   ingestion_rate_mb: 10        # max sustained ingestion rate per tenant
-  max_streams_per_user: 10000  # hard cap on distinct label combinations — a cardinality safety net
+  max_global_streams_per_user: 10000  # cap on active streams per tenant, across the cluster (default 5000)
 
 compactor:
   working_directory: /loki/compactor
@@ -70,7 +70,7 @@ compactor:
   delete_request_store: filesystem   # required with retention (Loki 3.0+); match your store: s3, gcs, azure
 ```
 
-`max_streams_per_user` is worth calling out specifically — it's a blunt but effective safety net against a label-cardinality mistake turning into a full Ingester OOM: once a tenant hits the cap, new streams are rejected rather than silently accepted, which surfaces a cardinality problem as an explicit error instead of a slow-building memory crisis.
+`max_global_streams_per_user` is worth calling out specifically — it's a blunt but effective safety net against a label-cardinality mistake turning into a full Ingester OOM: once a tenant hits the cap, pushes that would create a new stream are rejected with HTTP 429 ("maximum active stream limit exceeded") rather than silently accepted, which surfaces a cardinality problem as an explicit error instead of a slow-building memory crisis. It is on by default (5000 streams). Don't confuse it with `max_streams_per_user`, the same limit counted **per ingester** (default 0, off); with the global limit set, Loki gives each ingester its share automatically, based on the replication factor and the number of healthy ingesters. Source: [Loki configuration reference, `limits_config`](https://grafana.com/docs/loki/latest/configure/) (checked 2026-12-22); the 429 rejection was reproduced on Loki 3.7.11 by the SynfraCore team on 2026-12-22.
 
 ## Alerting directly from log content
 

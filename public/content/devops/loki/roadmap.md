@@ -24,7 +24,7 @@
 
 - Chunk vs. index storage model — what each actually stores and why the distinction matters for cost and query performance
 - Retention configuration — `retention_period` + `compactor.retention_enabled` together, not either alone
-- Cardinality safety nets — `max_streams_per_user` and what happens when it's hit
+- Cardinality safety nets — `max_global_streams_per_user` and what happens when it's hit
 
 ### Phase 4: Scaling and Advanced Operations (1 week)
 

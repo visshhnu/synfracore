@@ -47,7 +47,8 @@ helm install alloy grafana/alloy -n logging -f alloy-values.yaml
 limits_config:
   retention_period: 30d        # Delete logs older than 30 days
   ingestion_rate_mb: 10        # Max 10MB/s per tenant
-  max_streams_per_user: 10000  # Max distinct label combinations
+  max_global_streams_per_user: 10000  # Max active streams per tenant, cluster-wide (default 5000)
+  # (max_streams_per_user is the per-ingester version, default 0 = off)
 
 compactor:
   working_directory: /loki/compactor

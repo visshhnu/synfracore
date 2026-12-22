@@ -1016,7 +1016,11 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       pipeline inside a range function). Sources, checked 2026-12-22: Loki
       Promtail page, Alloy "Migrate from Promtail", Loki 3.0 upgrade guide,
       Loki schema and retention docs, loki-stack and promtail chart READMEs,
-      LogQL docs. 22 rules, 77 in-memory self-tests. Against origin/main
+      LogQL docs. Review fix: `max_streams_per_user` is per ingester (default
+      0, off); a line naming it must say so or name
+      `max_global_streams_per_user`, the per-tenant cluster-wide cap (default
+      5000; Loki configuration reference, `limits_config`). 23 rules, 80
+      in-memory self-tests. Against origin/main
       before LESSON3 it reports 119 problems (99 Promtail without the note).
 
 **Not in `predeploy`, run separately as standalone reports**:
@@ -2421,10 +2425,18 @@ writeup.
   still teach Promtail's role, "P in PLG = Promtail", `absent(rate(…))` and
   `loki-stack`; lines 42 and 47 name Promtail only in a wrong option. Needs
   a reviewed migration that the owner runs (CC does not change production).
-- **Open (2026-12-22, LESSON3) — `max_streams_per_user` wording.** The Loki
-  lessons call it the tenant's stream cap; in Loki it is a per-ingester
-  limit (default 0, off) beside `max_global_streams_per_user` (needs
-  verification against the current `limits_config` reference).
+- **Fixed (2026-12-22, LESSON3 review) — `max_streams_per_user` wording.**
+  Loki configuration reference (`limits_config`, checked 2026-12-22) and
+  `loki -help` (3.7.11) agree: `max_streams_per_user` = active streams per
+  tenant **per ingester**, default 0 (off); `max_global_streams_per_user` =
+  per tenant **across the cluster**, default 5000, and when set each
+  ingester gets a dynamic share from the replication factor and healthy
+  ingester count. The tenant-cap lessons (devops/loki faq, intermediate,
+  notes, projects, pyq, real-world-scenarios, roadmap; infrastructure/loki
+  intermediate) now name `max_global_streams_per_user`. Run by the
+  SynfraCore team on 2026-12-22: Loki 3.7.11 with
+  `max_global_streams_per_user: 3` accepted 3 new streams and rejected the
+  4th and 5th with HTTP 429 "maximum active stream limit exceeded".
 - **Fixed (2026-12-22, LESSON1) — `lib/data/labs.ts` stale copy deleted.**
   Its only importer was a type-only import in
   `components/tech/LabsSection.tsx`, now `import type { Lab } from

@@ -36,7 +36,7 @@ quantile_over_time(0.99, {app="api"} | json | unwrap duration [5m]) by (endpoint
 
 ---
 
-### 5. (Domain: Cardinality) What does `max_streams_per_user` actually protect against, and what happens when a tenant hits the limit?
+### 5. (Domain: Cardinality) What does `max_global_streams_per_user` actually protect against, and what happens when a tenant hits the limit?
 
 **Answer:** It protects against a label-cardinality mistake (an unbounded label like a raw request ID or user ID applied to a log stream) silently building toward an Ingester out-of-memory crisis. Once a tenant hits the cap, new streams are explicitly rejected with an error — this surfaces the problem immediately and loudly, rather than allowing it to degrade performance slowly and invisibly until a crash.
 
@@ -56,7 +56,7 @@ quantile_over_time(0.99, {app="api"} | json | unwrap duration [5m]) by (endpoint
 
 ### 8. (Domain: Storage Internals) What specifically drives Loki's index size and cost — log volume, or something else?
 
-**Answer:** Label cardinality, not raw log volume. Since Loki only indexes labels (not full log content), a high-volume but low-label-cardinality log stream stays cheap to index, while a low-volume stream with many distinct label combinations can bloat the index disproportionately. This is the direct consequence of Loki's core design choice (index labels, not content) and is why the `max_streams_per_user` cardinality safety net exists specifically, rather than a raw ingestion-volume cap alone being sufficient.
+**Answer:** Label cardinality, not raw log volume. Since Loki only indexes labels (not full log content), a high-volume but low-label-cardinality log stream stays cheap to index, while a low-volume stream with many distinct label combinations can bloat the index disproportionately. This is the direct consequence of Loki's core design choice (index labels, not content) and is why the `max_global_streams_per_user` cardinality safety net exists specifically, rather than a raw ingestion-volume cap alone being sufficient.
 
 ---
 

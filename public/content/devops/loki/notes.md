@@ -50,8 +50,10 @@ compactor:
 
 ## Cardinality Safety Net
 
+`max_global_streams_per_user` caps a tenant's active streams across the cluster; `max_streams_per_user` is the per-ingester version (default 0, off). Hitting the cap returns HTTP 429 "maximum active stream limit exceeded". Source: [Loki configuration reference, `limits_config`](https://grafana.com/docs/loki/latest/configure/) (checked 2026-12-22); the 429 rejection was reproduced on Loki 3.7.11 by the SynfraCore team on 2026-12-22.
+
 ```
-max_streams_per_user: 10000
+max_global_streams_per_user: 10000   (default 5000; per tenant, cluster-wide)
 — once a tenant hits this cap, NEW streams are REJECTED with an
   explicit error, rather than silently accepted into a slow-building
   Ingester memory crisis. A blunt but effective guard against a

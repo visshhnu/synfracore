@@ -20,7 +20,7 @@ Not generally, no — it's a genuinely useful escape hatch for getting a real, u
 
 ## Why does my new label addition suddenly cause stream-creation errors?
 
-This is almost certainly `max_streams_per_user` doing exactly what it's designed to do — a newly-added high-cardinality label (a raw request ID, a user ID) can multiply the number of distinct streams dramatically, and once a tenant's cardinality cap is hit, new streams are rejected outright rather than silently accepted into a slow-building memory problem. The fix is removing the unbounded label from the stream's label set (move that detail into the log line content instead, filterable via `| json`), not raising the cap to accommodate it.
+This is almost certainly `max_global_streams_per_user` doing exactly what it's designed to do — a newly-added high-cardinality label (a raw request ID, a user ID) can multiply the number of distinct streams dramatically, and once a tenant's cardinality cap is hit, new streams are rejected outright rather than silently accepted into a slow-building memory problem. The fix is removing the unbounded label from the stream's label set (move that detail into the log line content instead, filterable via `| json`), not raising the cap to accommodate it.
 
 ## When should I move from single-binary Loki to a scalable installation mode?
 
