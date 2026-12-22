@@ -40,7 +40,7 @@ Conventions:
   2026-12-16b dump exactly.
 - Data migrations: a schema dump can't show that rows came back, so add
   `NNNN.rollback-check.sql` (run right after the rollback; RAISE = fail)
-  and seed the rows the migration expects in `NNNN.pre.sql`. 0005 does.
+  and seed the rows the migration expects in `NNNN.pre.sql`. 0005 and 0006 do.
 - `verify/NNNN_short_name.sql`: an optional read-only check for the owner
   (`BEGIN READ ONLY; … ROLLBACK;`), run with the same `psql -f` command
   before and after applying.
@@ -53,6 +53,7 @@ Conventions:
 | 0003 | `0003_revoke_anon_authenticated_ddl_privileges.sql` — revokes TRUNCATE, TRIGGER, REFERENCES and (PostgreSQL 17+) MAINTAIN from anon/authenticated on every public table and in the postgres default privileges (drift report F7/F8); everything else unchanged | **applied 2026-12-16** |
 | 0004 | `0004_relink_user_id_exact_body.sql` — re-creates `relink_user_id()` with 0001's exact body (production stored it without the comments and with CRLF via the SQL Editor); EXECUTE service_role only, checked. Rollback restores production's CRLF body (stored `-text`) | **applied 2026-12-16** (`psql -f`) |
 | 0005 | `0005_fix_loki_quiz_questions.sql` — data only: corrects the 6 Promtail-era devops/loki rows in `quiz_questions` (seed lines 35, 37, 39, 42, 47, 48) in place, same ids; full rows saved to `synfra_migrations.quiz_0005_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup, then drops it. Check: `verify/0005_fix_loki_quiz_questions.sql` | **applied 2026-12-22** (`psql -f`) |
+| 0006 | `0006_fix_k8s_openshift_quiz_questions.sql` — data only: corrects 6 devops quiz rows flagged by the LESSON4 scan (openshift-python-shell lines 47, 48, 68, 76; docker-kubernetes line 43; terraform-ansible-helm line 83) in place, same ids; full rows saved to `synfra_migrations.quiz_0006_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup (refusing a row edited since), then drops it. Check: `verify/0006_fix_k8s_openshift_quiz_questions.sql` | proposed |
 
 How to apply a proposed migration (owner): full backup first
 (`npm run backup:full`), `check:db-drift` PASS on a fresh dump, run the

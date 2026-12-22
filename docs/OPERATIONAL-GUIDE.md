@@ -2541,9 +2541,11 @@ writeup.
   dedicated ServiceAccount, "control plane nodes" wording. Every changed
   manifest and command checked with `kubectl apply --dry-run=server` or run
   on kind (Kubernetes v1.37.0) by the SynfraCore team on 2026-12-22.
-- **Open — report only (2026-12-22, LESSON4 scan) — Kubernetes/OpenShift
-  quiz rows in the production database.** Not changed (a migration like
-  0005 later): `docs/quiz-questions-openshift-python-shell.sql` line 68
+- **Proposed fix (2026-12-23, DB2: migration 0006, status proposed, not
+  applied) — Kubernetes/OpenShift quiz rows in the production database.**
+  `supabase/migrations/0006_fix_k8s_openshift_quiz_questions.sql` corrects
+  the six rows below in place (same pattern as 0005; seed files updated;
+  owner check `verify/0006_…`). Flagged by the LESSON4 scan: `docs/quiz-questions-openshift-python-shell.sql` line 68
   (EUS explanation says EUS "permits skipping the odd version"; the OCP 4.22
   "Control Plane Only update" doc: the control plane still goes 4.y →
   4.y+1 → 4.y+2, only worker pools pause), line 76 (a strict SCC ranking
