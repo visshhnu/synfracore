@@ -16,7 +16,15 @@
 // annotations or "ingressClassName: nginx", must carry the retirement note
 // (it starts with INGRESS_NOTE). Lines about F5's separate NGINX Ingress
 // Controller or NGINX Gateway Fabric don't count, nor does a line that
-// itself says the controller was retired in March 2026. Each rule is checked line by line; `code: true` rules
+// itself says the controller was retired in March 2026.
+//
+// Promtail (LESSON3, 2026-12-22): Promtail reached end of life on 2 March
+// 2026. Any lesson, lab or workbook file (same scope as the ingress check)
+// that names Promtail must carry the end-of-life note (it starts with
+// PROMTAIL_NOTE). There is no line-level escape: a file that mentions
+// Promtail at all needs the note.
+//
+// Each rule is checked line by line; `code: true` rules
 // apply only inside ``` fences (prose may name an old flag to explain it).
 // A rule's `unless` lets a line that explains the old form pass.
 //
@@ -33,6 +41,14 @@ const DIRS = ROOTS.flatMap((r) => TECHS.map((t) => join(r, t)));
 const INGRESS_NOTE = "**Ingress NGINX retired (March 2026).**";
 const INGRESS_RE = /ingress[ _-]?nginx|nginx[ -]ingress|nginx\.ingress\.kubernetes\.io|ingressClassName:\s*["']?nginx\b|kubernetes\.io\/ingress\.class["']?:\s*["']?nginx\b|addons enable ingress\b/i;
 const INGRESS_UNLESS = /\bF5\b|Gateway Fabric|kubernetes-ingress\b|retired (in )?March 2026/;
+const PROMTAIL_NOTE = "**Promtail end of life (2 March 2026).**";
+/** Lines naming Promtail in a text that lacks the end-of-life note. */
+function promtailScan(text) {
+  if (text.includes(PROMTAIL_NOTE)) return [];
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { if (/promtail/i.test(l)) out.push({ line: i + 1, why: "Promtail (end of life 2 March 2026) without the end-of-life note" }); });
+  return out;
+}
 /** Lines naming ingress-nginx in a text that lacks the retirement note. */
 function ingressScan(text) {
   if (text.includes(INGRESS_NOTE)) return [];
@@ -59,6 +75,10 @@ const RULES = [
   { re: /Docker version 2[0-8]\.|Compose version v[1-4]\./, why: "old Docker/Compose version in sample output" },
   { re: /--atomic\b/, code: true, unless: /Helm 3/, why: "Helm 4 renamed --atomic to --rollback-on-failure" },
   { re: /\bhelm\b[^#\n]*--dry-run(?![=\w-])/, code: true, why: "Helm 4: say --dry-run=client or --dry-run=server" },
+  { re: /^\s*shared_store:/, code: true, why: "Loki 3.0 removed compactor shared_store (it uses schema_config object_store; set delete_request_store)" },
+  { re: /grafana\/(loki-stack|promtail)\b/, unless: /deprecated/i, why: "grafana/loki-stack and grafana/promtail charts are deprecated (use grafana-community/loki and grafana/alloy)" },
+  { re: /\babsent\(\s*(rate|count_over_time)\s*\(\s*\{/, why: "LogQL has no absent(); use absent_over_time({...}[5m])" },
+  { re: /\|\s*unwrap\s+\w+\s*\|/, why: "LogQL unwrap must end the pipeline inside a range function, e.g. quantile_over_time(0.99, {...} | unwrap x [5m])" },
   { re: /maxUnavailable\s*[=:]\s*1\s*,\s*maxSurge\s*[=:]\s*1|default[^.\n]{0,60}max(Unavailable|Surge)\W{1,4}1\b/i, why: "rolling-update default is 25% / 25%" },
 ];
 
@@ -89,6 +109,8 @@ function selfTest() {
     "docker --version   # Docker version 25.x.x", fence("helm upgrade x ./c --atomic"),
     fence("helm install x ./c --dry-run --debug"), "the default is maxUnavailable=1, maxSurge=1",
     "  -v /var/run/docker.sock:/var/run/docker.sock \\", "      - /var/run/docker.sock:/var/run/docker.sock",
+    fence("  shared_store: filesystem"), "helm install loki grafana/loki-stack", "helm install promtail grafana/promtail",
+    '  absent(rate({app="x"}[5m]))', '{app="api"} | json | unwrap duration | rate([5m])',
   ];
   const good = [
     "services:", "compose.yaml — (older name: docker-compose.yml)", "FROM node:24-alpine", "FROM node:24.24-alpine3.25",
@@ -99,6 +121,8 @@ function selfTest() {
     fence("helm install x ./c --dry-run=client --debug"), "## Is `helm install --dry-run` sufficient?",
     "      maxSurge: 1", "kubectl apply --dry-run=server -f -", "version: 2.1.0  # chart version",
     "  -v /var/run/docker.sock:/var/run/docker.sock:ro \\", "      - /var/run/docker.sock:/var/run/docker.sock:ro",
+    "  delete_request_store: filesystem", "the old `shared_store` setting is gone", "`grafana/loki-stack` chart is deprecated",
+    '  absent_over_time({app="x"}[5m])', 'quantile_over_time(0.99, {app="api"} | json | unwrap duration [5m]) by (endpoint)',
   ];
   const fails = [];
   for (const s of bad) if (scan(s).length === 0) fails.push(`self-test: not caught: ${s}`);
@@ -107,7 +131,11 @@ function selfTest() {
   const ingGood = ["F5's NGINX Ingress Controller is maintained", "NGINX Gateway Fabric (Gateway API)", "the ingress-nginx controller was retired in March 2026", "  ingressClassName: traefik", `> ${INGRESS_NOTE} …\nhelm install x ingress-nginx/ingress-nginx`];
   for (const s of ingBad) if (ingressScan(s).length === 0) fails.push(`self-test: ingress not caught: ${s}`);
   for (const s of ingGood) if (ingressScan(s).length) fails.push(`self-test: ingress false alarm: ${s}`);
-  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length };
+  const ptBad = ["Promtail ships logs", "  promtail:", "helm install promtail grafana/promtail"];
+  const ptGood = ["Grafana Alloy ships logs", "Fluent Bit and Fluentd", `> ${PROMTAIL_NOTE} …\nPromtail ships logs`];
+  for (const s of ptBad) if (promtailScan(s).length === 0) fails.push(`self-test: promtail not caught: ${s}`);
+  for (const s of ptGood) if (promtailScan(s).length) fails.push(`self-test: promtail false alarm: ${s}`);
+  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length };
 }
 
 function walk(dir) {
@@ -123,11 +151,14 @@ function walk(dir) {
   for (const f of files) for (const p of scan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   const walkAll = (dir, ext) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walkAll(join(dir, d.name), ext) : ext.test(d.name) ? [join(dir, d.name)] : []);
   const ingressFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...walkAll(join(ROOT, "lib/data/labs"), /\.ts$/), ...walkAll(join(ROOT, "lib/data/prep"), /\.ts$/)];
-  for (const f of ingressFiles) for (const p of ingressScan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  for (const f of ingressFiles) {
+    const text = readFileSync(f, "utf8");
+    for (const p of [...ingressScan(text), ...promtailScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  }
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx note check on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx and Promtail note checks on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
 }

@@ -5,8 +5,9 @@
 Beyond basic label selection and text filtering, LogQL's real power for operational work is turning log content into numeric aggregates without a separate metrics pipeline. `unwrap` is the key mechanism — it extracts a numeric field from a parsed log line and treats it as a value to aggregate, rather than just counting matching lines:
 
 ```logql
-# Unwrap a numeric field from parsed JSON, then compute its rate
-{service="api"} | json | unwrap duration | rate([5m])
+# Unwrap a numeric field from parsed JSON, then compute its per-second rate
+# (unwrap always sits inside a range function such as rate, sum_over_time, quantile_over_time)
+rate({service="api"} | json | unwrap duration [5m])
 
 # Filter on a parsed field, then reformat the output line for readability
 {service="api"} | json | method="POST" | status >= 400
@@ -29,24 +30,28 @@ The practical value here: a service that never explicitly emitted a `request_dur
 
 ## Running Loki in Kubernetes
 
-The `loki-stack` Helm chart bundles Loki, Promtail, and Grafana together — the fastest path to a working setup for evaluation or a smaller deployment:
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
 
-```yaml
+Three Helm charts give a working setup: Loki (single-binary mode for evaluation), Grafana Alloy as the log collector, and Grafana. The **Installation** tab has the tested values files; the commands are:
+
+```bash
+helm repo add grafana-community https://grafana-community.github.io/helm-charts
 helm repo add grafana https://grafana.github.io/helm-charts
-helm install loki grafana/loki-stack \
-  --set grafana.enabled=true \
-  --set promtail.enabled=true \
-  --set loki.persistence.enabled=true \
-  --set loki.persistence.size=10Gi
+helm repo update
+helm install loki grafana-community/loki -n logging --create-namespace -f loki-values.yaml
+helm install alloy grafana/alloy -n logging -f alloy-values.yaml
+helm install grafana grafana-community/grafana -n logging -f grafana-values.yaml
 ```
 
-Kubernetes pod logs are picked up automatically once Promtail is running, with pod metadata already attached as labels without any additional configuration:
+(The older all-in-one `grafana/loki-stack` chart, which bundled Promtail, is deprecated and still ships Loki 2.9.)
+
+Once Alloy runs as a DaemonSet with the `discovery.relabel` rules from the Installation tab, every pod's logs arrive with its Kubernetes metadata as labels — no per-workload configuration:
 
 ```
 {namespace="production", pod="api-7d8f9b-abc", container="api"}
 ```
 
-For production deployments at real scale, the distributed/microservices installation mode (covered in Advanced) is the better fit than this bundled single-chart approach — `loki-stack` is deliberately optimized for getting something running quickly, not for independently scaling ingestion versus query load.
+For production deployments at real scale, the simple-scalable or microservices mode (covered in Advanced) is the better fit than single-binary mode — single-binary is built for getting something running quickly, not for independently scaling ingestion versus query load.
 
 ## Log retention and storage configuration
 
@@ -60,9 +65,9 @@ limits_config:
   max_streams_per_user: 10000  # hard cap on distinct label combinations — a cardinality safety net
 
 compactor:
-  working_directory: /tmp/loki/compactor
-  shared_store: filesystem
+  working_directory: /loki/compactor
   retention_enabled: true      # actually enables deletion — retention_period alone does nothing without this
+  delete_request_store: filesystem   # required with retention (Loki 3.0+); match your store: s3, gcs, azure
 ```
 
 `max_streams_per_user` is worth calling out specifically — it's a blunt but effective safety net against a label-cardinality mistake turning into a full Ingester OOM: once a tenant hits the cap, new streams are rejected rather than silently accepted, which surfaces a cardinality problem as an explicit error instead of a slow-building memory crisis.

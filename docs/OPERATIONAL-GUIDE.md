@@ -1003,6 +1003,21 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       separate, maintained F5 NGINX Ingress Controller named). Lines about
       F5's controller or NGINX Gateway Fabric, and lines that themselves say
       "retired in March 2026", pass. 61 in-memory self-tests in all.
+    - LESSON3 (2026-12-22), Promtail: Promtail reached end of life on
+      2 March 2026 (Grafana Loki docs, "Promtail agent"). Any lesson, lab or
+      workbook file (same scope as the ingress check) that names Promtail
+      must carry the end-of-life note ("**Promtail end of life (2 March
+      2026).**", with sources and the `alloy convert` command). No
+      line-level escape. Four Loki rules join the per-line set: compactor
+      `shared_store:` in code (removed in Loki 3.0), the deprecated
+      `grafana/loki-stack` and `grafana/promtail` charts (allowed on a line
+      that says "deprecated"), LogQL `absent(rate(…))` (use
+      `absent_over_time`), and `| unwrap x |` (unwrap must close the
+      pipeline inside a range function). Sources, checked 2026-12-22: Loki
+      Promtail page, Alloy "Migrate from Promtail", Loki 3.0 upgrade guide,
+      Loki schema and retention docs, loki-stack and promtail chart READMEs,
+      LogQL docs. 22 rules, 77 in-memory self-tests. Against origin/main
+      before LESSON3 it reports 119 problems (99 Promtail without the note).
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2361,11 +2376,55 @@ writeup.
   NGINX lessons (examples checked with `kubectl apply --dry-run=server`,
   Kubernetes v1.37.4 + Gateway API v1.7.1 CRDs). No labs or workbooks
   used it.
-- **Open (2026-12-22, LESSON2) — Promtail reached end of life on
-  2026-03-02** (Grafana Loki docs, "Promtail agent": no future support or
-  updates; feature work moves to Grafana Alloy). The Loki lessons use
-  Promtail throughout (about 70 mentions across `devops/loki` and
-  `infrastructure/loki`). Needs its own rewrite to Grafana Alloy.
+- **Fixed (2026-12-22, LESSON3) — Promtail end of life (2026-03-02).**
+  The Loki lessons (`devops/loki` 16 files, `infrastructure/loki` 7) now
+  teach Grafana Alloy: install, Alloy syntax, Docker and Kubernetes
+  examples, and a "Migrating from Promtail" section with `alloy convert`.
+  Every file that still names Promtail carries the end-of-life note; so do
+  `infrastructure/grafana/{intermediate,projects}.md`, the only other
+  lessons that named it (no labs or workbooks did). Also corrected while
+  there: deprecated `loki-stack`/`promtail`/`grafana/loki` charts →
+  `grafana-community/loki` 22.6.0, `grafana/alloy` 1.17.0,
+  `grafana-community/grafana` 15.5.2; compactor `shared_store` →
+  `delete_request_store` (Loki 3.0); schema v12 → v13; the OTel Collector
+  `loki` exporter (removed in contrib v0.131.0) → `otlphttp` to `/otlp`;
+  invalid LogQL (`absent(rate())`, `| unwrap x | p99`, `| unwrap x |
+  rate([5m])`, `| limit 100`, a selector with only `!=` matchers,
+  `approx_topk` with unwrap, `\d` in a double-quoted regexp), including a
+  wrong "CORRECTED" example in `infrastructure/grafana/notes.md`; the
+  Ruler described as Alertmanager's equivalent; `trace_id` promoted to a
+  label (now structured metadata). Run by the SynfraCore team on
+  2026-12-22 (Docker Engine 29.2.1, Windows 11):
+  - Docker: `compose.yaml` + `config.alloy` from the Installation tab with
+    Loki 3.7.11, Alloy v1.23.0, busybox demo app, Grafana `:latest`
+    (13.4.1). Demo logs arrived as `{service, container, level}`, the file
+    as `{job="app-files"}`; `/health` lines dropped; Alloy 0 errors;
+    Grafana data source "successfully connected".
+  - `alloy convert --source-format=promtail` on a Promtail file job → exit
+    0; output (with `legacy_positions_file`) is in the Installation tab.
+  - Kubernetes (k3s v1.37.4): `helm template` of the three charts with the
+    lesson values → `kubectl apply --dry-run=server` OK (except Grafana's
+    optional `helm test` pod, whose service account is created in the same
+    apply); then installed for real — a demo pod's logs reached Loki with
+    `app`, `namespace`, `pod`, `container`; Grafana's Loki data source
+    healthy. The production S3 values file: rendered and 33 resources passed
+    `--dry-run=server`; not installed (needs S3).
+  - Loki config: `loki -verify-config` (3.7.11) passes the new retention and
+    S3/v13 blocks; the old `shared_store` block and retention without
+    `delete_request_store` both fail.
+  - `alloy validate` (v1.23.0) passes all 15 ```alloy blocks in the lessons
+    (3 negative controls fail). 138 LogQL queries parse on Loki 3.7.11
+    (the other rejects are prose like `rate()` and one PromQL query).
+- **Open (2026-12-22, LESSON3) — Loki quiz questions in the production
+  database.** `quiz_questions` rows for devops/loki seeded from
+  `docs/quiz-questions-datadog-loki-splunk.sql` (lines 35, 37, 39, 48)
+  still teach Promtail's role, "P in PLG = Promtail", `absent(rate(…))` and
+  `loki-stack`; lines 42 and 47 name Promtail only in a wrong option. Needs
+  a reviewed migration that the owner runs (CC does not change production).
+- **Open (2026-12-22, LESSON3) — `max_streams_per_user` wording.** The Loki
+  lessons call it the tenant's stream cap; in Loki it is a per-ingester
+  limit (default 0, off) beside `max_global_streams_per_user` (needs
+  verification against the current `limits_config` reference).
 - **Fixed (2026-12-22, LESSON1) — `lib/data/labs.ts` stale copy deleted.**
   Its only importer was a type-only import in
   `components/tech/LabsSection.tsx`, now `import type { Lab } from

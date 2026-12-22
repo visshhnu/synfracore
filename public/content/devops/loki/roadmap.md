@@ -4,12 +4,14 @@
 
 ## Learning Phases
 
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
+
 ### Phase 1: Loki Fundamentals (1-2 days)
 
 - Loki vs ELK architecture — why label-only indexing is cheaper
 - Labels and streams — the same mental model as Prometheus label sets
 - LogQL basics — stream selectors, line filters, `| json`/`| logfmt` parsing
-- Promtail deployment and automatic Kubernetes pod-label attachment
+- Grafana Alloy deployment (Promtail's replacement) and Kubernetes pod-label attachment
 
 ### Phase 2: LogQL and Alerting (2-3 days)
 
@@ -26,7 +28,7 @@
 
 ### Phase 4: Scaling and Advanced Operations (1 week)
 
-- Distributed/microservices installation mode vs. the `loki-stack` bundled chart
+- Single-binary vs. simple-scalable vs. microservices installation modes
 - Independently scaling ingestion vs. query load
 - Multi-tenancy configuration
 - Alerting rules via the Ruler at scale

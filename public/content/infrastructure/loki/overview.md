@@ -10,16 +10,18 @@ Grafana Loki is a horizontally scalable, highly available log aggregation system
 | **Storage cost** | Very low | High (10× more) | High (pay per GB) |
 | **Query speed** | Fast for label queries | Fast (indexed) | Fast |
 | **Setup complexity** | Simple | Complex | SaaS (zero setup) |
-| **Kubernetes native** | Yes (Promtail DaemonSet) | Yes but more work | DaemonSet agent |
+| **Kubernetes native** | Yes (Grafana Alloy DaemonSet) | Yes but more work | DaemonSet agent |
 | **Integration** | Grafana | Kibana | Datadog UI |
 | **Best for** | K8s, cost-conscious | Full text search, SIEM | Already using Datadog |
+
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
 
 ## Architecture
 
 ```
 Kubernetes Pods generate logs
          │
-    [Promtail]              ← DaemonSet on every node
+    [Grafana Alloy]         ← DaemonSet on every node
     Reads container logs     Attaches Kubernetes labels
     from /var/log/           (namespace, pod, app, etc.)
          │
@@ -36,47 +38,68 @@ Kubernetes Pods generate logs
 ## Installation
 
 ```bash
-# Install Loki stack with Helm
+# Add the chart repositories (the open-source Loki chart now lives in grafana-community;
+# grafana/loki is marked deprecated, grafana/loki-stack and grafana/promtail are deprecated)
+helm repo add grafana-community https://grafana-community.github.io/helm-charts
 helm repo add grafana https://grafana.github.io/helm-charts
 helm repo update
 
-# Simple single-binary mode (dev/small deployments)
-helm install loki grafana/loki \
-  --namespace monitoring \
-  --create-namespace \
-  --set loki.auth_enabled=false \
-  --set loki.commonConfig.replication_factor=1 \
-  --set loki.storage.type=filesystem
+# Simple single-binary mode (dev/small deployments) — values file in devops/loki Installation
+helm install loki grafana-community/loki --version 22.6.0 \
+  --namespace monitoring --create-namespace \
+  -f loki-values.yaml
 
-# Production: distributed mode with S3
-helm install loki grafana/loki \
-  --namespace monitoring \
-  --values loki-values.yaml
+# Production: simple-scalable mode with S3
+helm install loki grafana-community/loki --version 22.6.0 \
+  --namespace monitoring --create-namespace \
+  -f loki-values.yaml
 ```
 
 ```yaml
-# loki-values.yaml — production config
+# loki-values.yaml — production: simple-scalable mode with S3
+deploymentMode: SimpleScalable
 loki:
   auth_enabled: false
   commonConfig:
     replication_factor: 3
+  schemaConfig:
+    configs:
+      - from: "2024-04-01"
+        store: tsdb
+        object_store: s3
+        schema: v13
+        index:
+          prefix: loki_index_
+          period: 24h
   storage:
     type: s3
+    bucketNames:
+      chunks: my-loki-chunks
+      ruler: my-loki-ruler
+      admin: my-loki-admin
     s3:
       region: us-east-1
-      bucketnames: my-loki-logs
-      insecure: false
-
-# Retention
   limits_config:
     retention_period: 30d     # Keep logs 30 days
     ingestion_rate_mb: 16
     ingestion_burst_size_mb: 32
+  compactor:
+    retention_enabled: true
+    delete_request_store: s3
+write:
+  replicas: 3
+read:
+  replicas: 3
+backend:
+  replicas: 3
+```
 
-# Install Promtail to ship logs
-helm install promtail grafana/promtail \
-  --namespace monitoring \
-  --set config.lokiAddress=http://loki:3100/loki/api/v1/push
+The chart needs a `schemaConfig`: the older `--set loki.storage.type=filesystem`-only install no longer renders. Run by the SynfraCore team on 2026-12-22: this values file rendered with `helm template` (chart 22.6.0) and all 33 resources passed `kubectl apply --dry-run=server` on k3s v1.37.4; it was not installed (it needs real S3 buckets and credentials).
+
+```bash
+# Install Grafana Alloy to ship logs (alloy-values.yaml: see devops/loki Installation)
+helm install alloy grafana/alloy --version 1.17.0 \
+  --namespace monitoring -f alloy-values.yaml
 ```
 
 ## LogQL — Loki Query Language
@@ -90,7 +113,7 @@ LogQL has two query types: **Log queries** (return log lines) and **Metric queri
 {namespace="production"}                              # All logs from namespace
 {namespace="production", app="myapp"}                # Specific app
 {namespace=~"prod.*"}                                # Regex match
-{namespace!="kube-system"}                           # Exclude namespace
+{namespace=~".+", namespace!="kube-system"}         # Exclude namespace (needs one positive matcher)
 
 # Filter operators
 {app="myapp"} |= "error"                            # Contains "error"
@@ -137,51 +160,85 @@ sum by (method) (
 )
 ```
 
-## Promtail Configuration
+## Grafana Alloy Configuration
 
-```yaml
-# promtail-config.yaml
-server:
-  http_listen_port: 9080
+```alloy
+// Grafana Alloy — Kubernetes pod logs, with parsing, timestamp and drop stages
+discovery.kubernetes "pods" {
+  role = "pod"
+}
 
-clients:
-  - url: http://loki:3100/loki/api/v1/push
+discovery.relabel "pods" {
+  targets = discovery.kubernetes.pods.targets
 
-scrape_configs:
-  # Kubernetes pod logs
-  - job_name: kubernetes-pods
-    kubernetes_sd_configs:
-      - role: pod
-    pipeline_stages:
-      # Parse JSON logs
-      - json:
-          expressions:
-            level: level
-            message: message
-            timestamp: time
-      # Set timestamp from log
-      - timestamp:
-          source: timestamp
-          format: RFC3339
-      # Add log level as label
-      - labels:
-          level:
-      # Drop debug logs in production (save cost)
-      - match:
-          selector: '{namespace="production"}'
-          stages:
-          - drop:
-              expression: ".*level=debug.*"
-    relabel_configs:
-      # Use Kubernetes pod labels
-      - source_labels: [__meta_kubernetes_pod_label_app]
-        target_label: app
-      - source_labels: [__meta_kubernetes_namespace]
-        target_label: namespace
-      - source_labels: [__meta_kubernetes_pod_name]
-        target_label: pod
-      - source_labels: [__meta_kubernetes_pod_container_name]
-        target_label: container
+  // Use Kubernetes pod labels
+  rule {
+    source_labels = ["__meta_kubernetes_pod_label_app"]
+    target_label  = "app"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    target_label  = "namespace"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_name"]
+    target_label  = "pod"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_container_name"]
+    target_label  = "container"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_uid", "__meta_kubernetes_pod_container_name"]
+    separator     = "/"
+    replacement   = "/var/log/pods/*$1/*.log"
+    target_label  = "__path__"
+  }
+}
+
+loki.source.file "pods" {
+  targets    = discovery.relabel.pods.output
+  file_match {
+    enabled = true
+  }
+  forward_to = [loki.process.pods.receiver]
+}
+
+loki.process "pods" {
+  stage.cri {}
+
+  // Parse JSON logs
+  stage.json {
+    expressions = { level = "level", message = "message", timestamp = "time" }
+  }
+
+  // Set timestamp from log
+  stage.timestamp {
+    source = "timestamp"
+    format = "RFC3339"
+  }
+
+  // Add log level as label
+  stage.labels {
+    values = { level = "" }
+  }
+
+  // Drop debug logs in production (save cost)
+  stage.match {
+    selector = "{namespace=\"production\"}"
+    stage.drop {
+      expression = ".*level=debug.*"
+    }
+  }
+
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
 ```
 
 ## Grafana Dashboards with Loki
@@ -233,7 +290,7 @@ groups:
 
     - alert: NoPodLogs
       expr: |
-        absent(rate({namespace="production", app="payment-api"}[5m]))
+        absent_over_time({namespace="production", app="payment-api"}[5m])
       for: 5m
       labels:
         severity: critical
@@ -247,4 +304,4 @@ groups:
 Loki only indexes labels (namespace, pod, app) rather than the full text of log content. This means Loki uses dramatically less storage and compute for indexing — typically 10× cheaper than ELK for similar log volume. The trade-off: full-text search on log content requires scanning matching streams, which is slower than an indexed full-text search. For Kubernetes environments where you primarily filter by pod/namespace/service (all labels), Loki performs excellently and at a fraction of the cost.
 
 **How does Loki handle high log volume in production?**
-Loki uses horizontal scaling: separate read, write, and backend components (microservices mode). Writes go to Distributors → Ingesters (in-memory buffer) → long-term storage (S3/GCS). Reads go through Query Frontend (caching and splitting) → Queriers → storage. Rate limiting via `ingestion_rate_mb` prevents any single tenant from overwhelming the system. For very high volume, drop unnecessary logs at the Promtail pipeline stage (debug logs in prod) before they reach Loki.
+Loki uses horizontal scaling: separate read, write, and backend components (microservices mode). Writes go to Distributors → Ingesters (in-memory buffer) → long-term storage (S3/GCS). Reads go through Query Frontend (caching and splitting) → Queriers → storage. Rate limiting via `ingestion_rate_mb` prevents any single tenant from overwhelming the system. For very high volume, drop unnecessary logs in the Alloy pipeline (`stage.drop` for debug logs in prod) before they reach Loki.

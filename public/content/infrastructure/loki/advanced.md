@@ -7,17 +7,25 @@
 auth_enabled: true
 
 # Each request needs X-Scope-OrgID header
-# Promtail config per tenant:
-clients:
-  - url: http://loki:3100/loki/api/v1/push
-    tenant_id: team-platform
+```
+
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
+
+```alloy
+// Grafana Alloy — one loki.write per tenant
+loki.write "platform" {
+  endpoint {
+    url       = "http://loki:3100/loki/api/v1/push"
+    tenant_id = "team-platform"     // sent as the X-Scope-OrgID header
+  }
+}
 ```
 
 ## Loki Distributed Mode
 
 ```
 Single binary (dev): all components in one process
-Scalable monolith:   still single binary but horizontally scalable
+Simple scalable:     write / read / backend targets, scaled separately
 Microservices:       each component runs separately
 
 Components:
@@ -35,14 +43,17 @@ Components:
 # Production: use S3/GCS instead of local filesystem
 schema_config:
   configs:
-    - from: 2024-01-01
+    - from: 2024-04-01
       store: tsdb
       object_store: s3
-      schema: v12
+      schema: v13              # current recommended schema
+      index:
+        prefix: index_
+        period: 24h            # TSDB requires 24h
 
 storage_config:
   aws:
-    s3: s3://my-loki-bucket/
+    bucketnames: my-loki-bucket
     region: ap-south-1
   tsdb_shipper:
     active_index_directory: /data/tsdb-index

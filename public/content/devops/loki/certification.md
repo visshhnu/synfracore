@@ -18,13 +18,14 @@ Understanding the write path and read path separately is what the certification 
 
 ```
 Log Sources (Apps, K8s pods, servers)
-    ↓ (via Promtail / Grafana Alloy / Fluentd / Logstash)
+    ↓ (via Grafana Alloy / OpenTelemetry Collector / Fluent Bit / Fluentd — Promtail until its March 2026 end of life)
 Distributor → validates incoming streams, fans out
     ↓
 Ingester → writes to memory (with a write-ahead log for durability) then flushes to object storage
     ↓
 Object Storage (S3/GCS/Azure Blob) — holds the compressed chunks
-Index Storage (DynamoDB/BoltDB/filesystem, or TSDB) — holds the label index only
+Index Storage (TSDB index files, kept in the same object store) — holds the label index only
+(DynamoDB, BoltDB and similar were older index stores; TSDB is the only recommended one today)
 
 Query path:
 Query Frontend → Querier → reads from the Ingester for recent data + Object Storage for historical data
@@ -41,7 +42,7 @@ LogQL is the single largest portion of any Loki-focused assessment. The four bui
 {app="nginx"}                              # All nginx logs
 {app="nginx", namespace="production"}      # Multiple labels, AND'd together
 {app=~"nginx|apache"}                      # Regex OR
-{app!="debug"}                             # Not equal
+{namespace="production", app!="debug"}  # Not equal (needs at least one positive matcher)
 {app=~".+"}                                # Matches all streams — avoid in production, scans everything
 
 # ─── LOG FILTER EXPRESSIONS (applied after the selector) ──────────────
@@ -78,39 +79,65 @@ quantile_over_time(0.99, {app="api"} | json | unwrap latency_ms [5m])  # p99 lat
 
 The `unwrap` keyword is the one piece people consistently forget — it's required whenever you're computing a numeric aggregate (percentile, sum, average) from a field's *value*, as opposed to just counting matching log lines.
 
-## Promtail configuration reference
+## Grafana Alloy configuration reference
 
-```yaml
-# /etc/promtail/config.yaml
-server:
-  http_listen_port: 9080
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
 
-positions:
-  filename: /tmp/positions.yaml   # Tracks read offset per file so restarts don't re-ship old logs
+```alloy
+// /etc/alloy/config.alloy
+discovery.kubernetes "pods" {
+  role = "pod"
+}
 
-clients:
-  - url: http://loki:3100/loki/api/v1/push
-    tenant_id: my-team            # Required if the target Loki has auth_enabled: true
+discovery.relabel "pods" {
+  targets = discovery.kubernetes.pods.targets
 
-scrape_configs:
-  - job_name: kubernetes-pods
-    kubernetes_sd_configs:
-      - role: pod
-    relabel_configs:
-      - source_labels: [__meta_kubernetes_pod_label_app]
-        target_label: app
-      - source_labels: [__meta_kubernetes_namespace]
-        target_label: namespace
-    pipeline_stages:
-      - json:
-          expressions:
-            level: level
-            msg: message
-      - labels:
-          level:                     # Promote the parsed JSON field to a queryable label
-      - drop:
-          expression: '.*health.*'   # Drop healthcheck noise before it's ever shipped
-          source: msg
+  rule {
+    source_labels = ["__meta_kubernetes_pod_label_app"]
+    target_label  = "app"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    target_label  = "namespace"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_uid", "__meta_kubernetes_pod_container_name"]
+    separator     = "/"
+    replacement   = "/var/log/pods/*$1/*.log"
+    target_label  = "__path__"
+  }
+}
+
+loki.source.file "pods" {
+  targets    = discovery.relabel.pods.output
+  file_match {
+    enabled = true
+  }
+  forward_to = [loki.process.pods.receiver]
+  // read offsets are saved under --storage.path, so restarts don't re-ship old logs
+}
+
+loki.process "pods" {
+  stage.cri {}
+  stage.json {
+    expressions = { level = "level", msg = "message" }
+  }
+  stage.labels {
+    values = { level = "" }           // promote the parsed JSON field to a queryable label
+  }
+  stage.drop {
+    source     = "msg"
+    expression = ".*health.*"         // drop healthcheck noise before it's ever shipped
+  }
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url       = "http://loki:3100/loki/api/v1/push"
+    tenant_id = "my-team"             // required if the target Loki has auth_enabled: true
+  }
+}
 ```
 
 ## Critical label design rules
@@ -150,7 +177,9 @@ LABEL CARDINALITY: the #1 operational failure mode.
 RETENTION: configured in limits_config, enforced by the Compactor.
   (Older deployments may reference a Table Manager — Compactor is the current mechanism.)
 
-MULTI-TENANCY: X-Scope-OrgID header, or tenant_id in the Promtail client config.
+MULTI-TENANCY: X-Scope-OrgID header, or tenant_id in Alloy's loki.write endpoint.
+
+COLLECTOR: Grafana Alloy. Promtail reached end of life on 2 March 2026.
 
 GRAFANA: add Loki as a data source → Explore tab → browse labels or write LogQL directly.
 ```

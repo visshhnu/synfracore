@@ -116,41 +116,61 @@ curl -X POST https://grafana.example.com/api/dashboards/import \
 
 ## Loki + Grafana (Log Aggregation)
 
-```yaml
-# Promtail — ship logs to Loki
-# Like Filebeat but for Loki
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
 
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: promtail-config
-data:
-  promtail.yaml: |
-    server:
-      http_listen_port: 3101
+```alloy
+// Grafana Alloy — ship Kubernetes pod logs to Loki (like Filebeat, but for Loki)
+// Full tested Helm setup: the Loki technology's Installation tab.
+discovery.kubernetes "pods" {
+  role = "pod"
+}
 
-    clients:
-      - url: http://loki:3100/loki/api/v1/push
+discovery.relabel "pods" {
+  targets = discovery.kubernetes.pods.targets
 
-    scrape_configs:
-      - job_name: kubernetes-pods
-        kubernetes_sd_configs:
-          - role: pod
-        pipeline_stages:
-          - docker: {}          # Parse Docker JSON log format
-          - json:               # Extract fields from JSON logs
-              expressions:
-                level: level
-                msg: message
-                trace_id: trace_id
-          - labels:             # Promote extracted fields to Loki labels
-              level:
-              trace_id:
-        relabel_configs:
-          - source_labels: [__meta_kubernetes_pod_name]
-            target_label: pod
-          - source_labels: [__meta_kubernetes_namespace]
-            target_label: namespace
+  rule {
+    source_labels = ["__meta_kubernetes_pod_name"]
+    target_label  = "pod"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    target_label  = "namespace"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_uid", "__meta_kubernetes_pod_container_name"]
+    separator     = "/"
+    replacement   = "/var/log/pods/*$1/*.log"
+    target_label  = "__path__"
+  }
+}
+
+loki.source.file "pods" {
+  targets    = discovery.relabel.pods.output
+  file_match {
+    enabled = true
+  }
+  forward_to = [loki.process.pods.receiver]
+}
+
+loki.process "pods" {
+  stage.cri {}                 // unwrap the container runtime's log format
+  stage.json {                 // extract fields from JSON logs
+    expressions = { level = "level", msg = "message", trace_id = "trace_id" }
+  }
+  stage.labels {               // promote ONLY low-cardinality fields to labels
+    values = { level = "" }
+  }
+  stage.structured_metadata {  // trace_id is unique per request: keep it as
+    values = { trace_id = "" } // structured metadata, never as a label
+  }
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
 ```
 
 ```logql
@@ -166,8 +186,8 @@ data:
 sum(rate({namespace="production"} |= "ERROR" [5m])) by (pod)
 
 # P99 latency from logs (if duration is in log)
-{app="api"} | json | unwrap duration_ms | p99 by (endpoint)
+quantile_over_time(0.99, {app="api"} | json | unwrap duration_ms [5m]) by (endpoint)
 
 # Find logs by trace ID (distributed tracing correlation)
-{namespace="production"} | json | trace_id="abc123"
+{namespace="production"} | trace_id="abc123"    # structured metadata: filter without | json
 ```

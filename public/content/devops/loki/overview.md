@@ -11,7 +11,9 @@
 
 ## What is Loki + OpenTelemetry?
 
-Loki indexes only labels (like Prometheus), not log content. This makes it much cheaper than ELK for high-volume logs. Loki is the native log backend for Grafana — no extra UI needed. LogQL is similar to PromQL. Promtail is the log collection agent (like Filebeat for ELK). Choose Loki when you already use Prometheus+Grafana and want to keep your stack consistent.
+Loki indexes only labels (like Prometheus), not log content. This makes it much cheaper than ELK for high-volume logs. Loki is the native log backend for Grafana — no extra UI needed. LogQL is similar to PromQL. Grafana Alloy is the log collection agent (like Filebeat for ELK); it replaced Promtail, which reached end of life on 2 March 2026. Choose Loki when you already use Prometheus+Grafana and want to keep your stack consistent.
+
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
 
 ## Why Loki + OpenTelemetry?
 
@@ -34,7 +36,7 @@ Metrics answer "what is happening now" — CPU at 90%, error rate 2%. Logs answe
 ### Module 01 — Grafana Loki
 *Label-indexed logs, LogQL*
 
-Loki indexes only labels (like Prometheus), not log content. This makes it much cheaper than ELK for high-volume logs. Loki is the native log backend for Grafana — no extra UI needed. LogQL is similar to PromQL. Promtail is the log collection agent (like Filebeat for ELK). Choose Loki when you already use Prometheus+Grafana and want to keep your stack consistent.
+Loki indexes only labels (like Prometheus), not log content. This makes it much cheaper than ELK for high-volume logs. Loki is the native log backend for Grafana — no extra UI needed. LogQL is similar to PromQL. Grafana Alloy is the log collection agent (like Filebeat for ELK); it replaced Promtail, which reached end of life on 2 March 2026. Choose Loki when you already use Prometheus+Grafana and want to keep your stack consistent.
 
 **Topics covered:**
 
@@ -42,7 +44,7 @@ Loki indexes only labels (like Prometheus), not log content. This makes it much 
 - Labels and streams — 🟡 Intermediate
 - LogQL query language — 🟡 Intermediate
 - Log pipeline stages — 🔴 Advanced
-- Promtail agent — 🟡 Intermediate
+- Grafana Alloy log collector (Promtail's replacement) — 🟡 Intermediate
 
 ```bash
 # LogQL — Loki query language
@@ -65,26 +67,60 @@ sum by (status) (
     | logfmt
     | status =~ "5.." [5m])
 )
+```
 
-# Promtail config — ship K8s pod logs to Loki
-server:
-  http_listen_port: 9080
+The agent that ships those logs is Grafana Alloy. Its config is written in Alloy syntax: named blocks (components) wired together, each one passing logs to the next through `forward_to`:
 
-clients:
-  - url: http://loki:3100/loki/api/v1/push
+```alloy
+// Grafana Alloy — ship Kubernetes pod logs to Loki
+// (the Installation tab has the full, tested DaemonSet version with its per-node filter)
+discovery.kubernetes "pods" {
+  role = "pod"
+}
 
-scrape_configs:
-  - job_name: kubernetes-pods
-    kubernetes_sd_configs:
-      - role: pod
-    pipeline_stages:
-      - docker: {}      # Parse Docker log format
-      - json:
-          expressions:
-            level: level
-            message: msg
-      - labels:
-          level:
+discovery.relabel "pods" {
+  targets = discovery.kubernetes.pods.targets
+
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    target_label  = "namespace"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_label_app"]
+    target_label  = "app"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_uid", "__meta_kubernetes_pod_container_name"]
+    separator     = "/"
+    replacement   = "/var/log/pods/*$1/*.log"
+    target_label  = "__path__"
+  }
+}
+
+loki.source.file "pods" {
+  targets    = discovery.relabel.pods.output
+  file_match {
+    enabled = true
+  }
+  forward_to = [loki.process.pods.receiver]
+}
+
+loki.process "pods" {
+  stage.cri {}                         // unwrap the container runtime's log format
+  stage.json {
+    expressions = { level = "level", message = "msg" }
+  }
+  stage.labels {
+    values = { level = "" }            // promote the parsed level to a label
+  }
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
 ```
 
 **Alerting on logs directly.** Loki's Ruler evaluates LogQL metric queries on a schedule, the same way Prometheus evaluates PromQL — this catches problems that were never emitted as a metric in the first place, straight from the raw log stream:
@@ -114,7 +150,7 @@ groups:
 
     - alert: NoPodLogs
       expr: |
-        absent(rate({namespace="production", app="payment-api"}[5m]))
+        absent_over_time({namespace="production", app="payment-api"}[5m])
       for: 5m
       labels:
         severity: critical
@@ -122,7 +158,7 @@ groups:
         summary: "No logs from payment-api — may be down"
 ```
 
-`NoPodLogs` is the alert teams forget to write — it fires on the *absence* of logs, which catches a service that's silently stopped emitting anything at all (crash-looped past its restart alerts, network-partitioned, or just dead) rather than only alerting on bad content within logs that are still arriving.
+`NoPodLogs` is the alert teams forget to write. LogQL's `absent_over_time()` returns 1 only when the selector matched no log lines in the window, so it fires on the *absence* of logs, which catches a service that's silently stopped emitting anything at all (crash-looped past its restart alerts, network-partitioned, or just dead) rather than only alerting on bad content within logs that are still arriving.
 
 **Building Grafana panels on top of LogQL** turns the same queries into dashboards, not just ad-hoc Explore searches:
 
@@ -165,7 +201,7 @@ Metrics answer "what is happening now" — CPU at 90%, error rate 2%. Logs answe
 
 # 2. Jump to logs at same timestamp (Derived Fields in Grafana)
 #    From Prometheus: click spike → "View logs"
-#    Loki: {app="payment"} |= "ERROR" | timestamp > 14:20
+#    Loki: {app="payment"} |= "ERROR"   (time picker set to 14:20–14:30)
 
 # 3. From log line, click trace ID → jump to Tempo trace
 #    See full call chain: API → Service → DB
@@ -187,6 +223,8 @@ Metrics answer "what is happening now" — CPU at 90%, error rate 2%. Logs answe
 *Unified instrumentation standard*
 
 OpenTelemetry (OTel) is the CNCF standard for instrumentation. Instead of separate Prometheus client, Jaeger SDK, and log library in each service — one OTel SDK emits all three signals. The OTel Collector receives signals and routes them to any backend (Prometheus, Loki, Tempo, Datadog, Jaeger). Vendor-neutral: switch monitoring backends without changing application code.
+
+**Sending logs from the OTel Collector to Loki:** use the standard `otlphttp` exporter pointed at Loki's `/otlp` endpoint. The old `loki` exporter was deprecated in July 2024 and removed in collector-contrib v0.131.0. Sources: [Loki — Ingesting logs with OpenTelemetry](https://grafana.com/docs/loki/latest/send-data/otel/), [collector-contrib issue #33916](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/33916) (checked 2026-12-22).
 
 **Topics covered:**
 
@@ -224,8 +262,8 @@ processors:
 exporters:
   prometheus:                 # Metrics → Prometheus
     endpoint: "0.0.0.0:8889"
-  loki:                       # Logs → Loki
-    endpoint: http://loki:3100/loki/api/v1/push
+  otlphttp/loki:              # Logs → Loki's native OTLP endpoint (Loki 3.x)
+    endpoint: http://loki:3100/otlp
   otlp/tempo:                 # Traces → Tempo
     endpoint: http://tempo:4317
   datadog:                    # OR: everything → Datadog
@@ -241,7 +279,7 @@ service:
     logs:
       receivers: [otlp]
       processors: [batch]
-      exporters: [loki]
+      exporters: [otlphttp/loki]
     traces:
       receivers: [otlp]
       processors: [batch]
@@ -296,7 +334,7 @@ service:
 
 **A:** **Problem:** A Kubernetes-native team already running Prometheus + Grafana needed log aggregation, but ELK's full-text indexing was operationally heavy (JVM tuning, shard management, a whole second UI in Kibana) for a team that mostly filters logs by namespace/pod/app rather than searching arbitrary text.
 
-**Solution:** Adopted Loki because it indexes only labels, not log content — logs land as compressed chunks in cheap object storage instead of an expensive full-text index. Promtail ships logs as a DaemonSet, and Grafana becomes the single UI for both metrics and logs.
+**Solution:** Adopted Loki because it indexes only labels, not log content — logs land as compressed chunks in cheap object storage instead of an expensive full-text index. Grafana Alloy ships logs as a DaemonSet (Promtail did this job until its 2 March 2026 end of life), and Grafana becomes the single UI for both metrics and logs.
 
 **Result:** Log storage cost dropped substantially versus a comparable ELK footprint, and the team stayed inside one tool (Grafana) instead of context-switching to Kibana — at the cost of weaker arbitrary full-text search, which was an acceptable tradeoff given the team's actual query patterns.
 
@@ -306,7 +344,7 @@ service:
 
 **A:** **Problem:** Needed to explain why Loki is cheap in a way that's more convincing than "it's Prometheus for logs."
 
-**Solution:** Walked through the pipeline: Promtail discovers pods via the Kubernetes API, attaches labels (namespace, pod, app, container), and pushes log lines to Loki's Distributor. The Distributor hands off to Ingesters, which buffer and flush compressed chunks to object storage (S3/GCS). Only the label-to-chunk-ID mapping is indexed — never the log text itself — so the index stays tiny (label cardinality) while raw log volume can be arbitrarily large in cheap storage.
+**Solution:** Walked through the pipeline: Grafana Alloy (the collection agent) discovers pods via the Kubernetes API, attaches labels (namespace, pod, app, container), and pushes log lines to Loki's Distributor. The Distributor hands off to Ingesters, which buffer and flush compressed chunks to object storage (S3/GCS). Only the label-to-chunk-ID mapping is indexed — never the log text itself — so the index stays tiny (label cardinality) while raw log volume can be arbitrarily large in cheap storage.
 
 **Result:** Making the labels-vs-content indexing distinction concrete — with the actual component names, not just "it's like Prometheus" — is what separates a real understanding from a marketing-page answer.
 
@@ -316,17 +354,17 @@ service:
 
 **A:** **Problem:** Needed a clean mental model to reason about where a slow query or a missing log was actually failing.
 
-**Solution:** Four pieces: Promtail (collection agent, runs per-node), Distributor + Ingester (write path, label indexing and chunk buffering), object storage (S3/GCS — where compressed chunks actually live), and Querier + Query Frontend (read path, fetches the index then decompresses matching chunks). The Ruler sits alongside as the alerting component, evaluating LogQL rules on a schedule like Prometheus's rule evaluator.
+**Solution:** Four pieces: the collection agent (Grafana Alloy, runs per-node; Promtail before its 2026 end of life), Distributor + Ingester (write path, label indexing and chunk buffering), object storage (S3/GCS — where compressed chunks actually live), and Querier + Query Frontend (read path, fetches the index then decompresses matching chunks). The Ruler sits alongside as the alerting component, evaluating LogQL rules on a schedule like Prometheus's rule evaluator.
 
-**Result:** This mental model makes debugging directional — a missing log points at Promtail or the write path, a slow query points at the read path or an over-broad label-less query scanning too many chunks.
+**Result:** This mental model makes debugging directional — a missing log points at the agent or the write path, a slow query points at the read path or an over-broad label-less query scanning too many chunks.
 
 ---
 
 **Q4. How do you handle failures in Loki?**
 
-**A:** **Problem:** A Promtail DaemonSet pod crash-looped silently on a handful of nodes after a config change, and logs from those nodes just stopped appearing — nobody noticed for hours because the absence of logs doesn't look like an alert-worthy event by default.
+**A:** **Problem:** An Alloy DaemonSet pod crash-looped silently on a handful of nodes after a config change, and logs from those nodes just stopped appearing — nobody noticed for hours because the absence of logs doesn't look like an alert-worthy event by default.
 
-**Solution:** Added a `NoPodLogs`-style Ruler alert — `absent(rate({namespace="production", app="payment-api"}[5m]))` — that fires specifically on the absence of expected log volume, not just on bad content within logs that do arrive. Paired it with a Promtail DaemonSet readiness check in the cluster's standard health dashboard.
+**Solution:** Added a `NoPodLogs`-style Ruler alert — `absent_over_time({namespace="production", app="payment-api"}[5m])` — that fires specifically on the absence of expected log volume, not just on bad content within logs that do arrive. Paired it with an Alloy DaemonSet readiness check in the cluster's standard health dashboard.
 
 **Result:** Silent log gaps are now caught within minutes instead of being discovered days later during an unrelated incident review — the same blind spot metrics-only alerting has, closed on the logging side.
 
@@ -334,9 +372,9 @@ service:
 
 **Q5. What is your production experience with Loki?**
 
-**A:** **Problem:** Needed to show real operational depth, not just "we point Promtail at Loki."
+**A:** **Problem:** Needed to show real operational depth, not just "we point an agent at Loki."
 
-**Solution:** Described tuning label design after an early cardinality incident — a well-meaning engineer added `request_id` as a label, which created millions of unique streams and pushed Loki toward OOM — and rolling back to low-cardinality labels only (app, env, namespace, level), plus writing the drop-stage Promtail pipeline to filter noisy health-check logs before they're shipped at all.
+**Solution:** Described tuning label design after an early cardinality incident — a well-meaning engineer added `request_id` as a label, which created millions of unique streams and pushed Loki toward OOM — and rolling back to low-cardinality labels only (app, env, namespace, level), plus adding a `stage.drop` step to the Alloy pipeline (`loki.process`) to filter noisy health-check logs before they're shipped at all.
 
 **Result:** A concrete cardinality incident and the specific fix (drop `request_id` as a label, keep it queryable via `| json` parsing instead) is the kind of detail that proves hands-on time versus a documentation-level answer.
 
@@ -356,7 +394,7 @@ service:
 
 **A:** **Problem:** Logs frequently contain sensitive data (tokens, PII in request bodies) and Loki's object storage backend needs the same access controls as any other data store holding that content.
 
-**Solution:** Scrubbed sensitive fields at the Promtail pipeline stage before shipment, restricted the S3/GCS bucket to least-privilege IAM roles, and used per-tenant retention overrides (shorter retention for lower-sensitivity environments like dev) via `limits_config`.
+**Solution:** Scrubbed sensitive fields in the Alloy pipeline (`loki.process` with `stage.replace`) before shipment, restricted the S3/GCS bucket to least-privilege IAM roles, and used per-tenant retention overrides (shorter retention for lower-sensitivity environments like dev) via `limits_config`.
 
 **Result:** Sensitive data never reaches long-term storage in the first place, which is a stronger guarantee than relying on retention deletion after the fact.
 
@@ -376,7 +414,7 @@ service:
 
 **A:** **Problem:** A slow query needed root-causing, and the team's mental model conflated "the index" with "the logs," which led to debugging the wrong layer.
 
-**Solution:** Clarified the two-part storage model precisely: the index maps label sets to chunk IDs (stored in object storage or DynamoDB, and it stays small because it never touches log content) while chunks are the actual compressed log data, stored separately in object storage. A query first hits the index to find relevant chunk IDs, then fetches and decompresses only those chunks — so a query with weak label selectivity (matching too many chunk IDs) is slow at the chunk-fetch stage, not the index-lookup stage.
+**Solution:** Clarified the two-part storage model precisely: the index maps label sets to chunk IDs (today a TSDB index stored in object storage; DynamoDB and BoltDB were older index stores; it stays small because it never touches log content) while chunks are the actual compressed log data, stored separately in object storage. A query first hits the index to find relevant chunk IDs, then fetches and decompresses only those chunks — so a query with weak label selectivity (matching too many chunk IDs) is slow at the chunk-fetch stage, not the index-lookup stage.
 
 **Result:** Once the team understood that a slow query is almost always an under-selective label filter forcing too many chunk fetches — not an index problem — the fix (tighten the label selector before adding text filters) became obvious instead of guesswork.
 

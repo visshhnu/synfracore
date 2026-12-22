@@ -2,6 +2,8 @@
 
 A note on framing: all three scenarios below are illustrative/composite — common, well-documented patterns from production Loki usage industry-wide, not one specific traceable company's incident.
 
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
+
 ---
 
 ## Scenario 1 (illustrative/composite): The retention config that silently kept everything forever
@@ -30,13 +32,13 @@ A note on framing: all three scenarios below are illustrative/composite — comm
 
 ---
 
-## Scenario 3 (illustrative/composite): The `loki-stack` deployment that hit a wall at real production scale
+## Scenario 3 (illustrative/composite): The single-binary deployment that hit a wall at real production scale
 
-**The pattern:** A team adopts Loki using the bundled `loki-stack` Helm chart for initial evaluation, finds it works well, and continues running it as their production logging backend without revisiting the deployment mode as traffic grows. Eventually, during a high-traffic period, dashboard queries begin timing out — not because of a query-language mistake, but because ingestion load and query load are contending for the same, non-independently-scaled component resources within the bundled chart.
+**The pattern:** A team adopts Loki in single-binary mode (for years, often via the bundled `loki-stack` chart — now deprecated, with Promtail at end of life since 2 March 2026) for initial evaluation, finds it works well, and continues running it as their production logging backend without revisiting the deployment mode as traffic grows. Eventually, during a high-traffic period, dashboard queries begin timing out — not because of a query-language mistake, but because ingestion load and query load are contending for the same, non-independently-scaled component resources within the single process.
 
-**Why this is an easy transition to miss, not an obvious mistake:** `loki-stack` genuinely works well during evaluation and even moderate production use — nothing about its early behavior signals an approaching architectural limit, since the failure mode (ingestion and query load contending for shared resources) only manifests once both are simultaneously high. The chart's own name and documentation don't loudly flag "not intended for this scale," making the transition point easy to miss until performance degradation forces the issue.
+**Why this is an easy transition to miss, not an obvious mistake:** Single-binary Loki genuinely works well during evaluation and even moderate production use — nothing about its early behavior signals an approaching architectural limit, since the failure mode (ingestion and query load contending for shared resources) only manifests once both are simultaneously high. Nothing in the running system loudly flags "not intended for this scale," making the transition point easy to miss until performance degradation forces the issue.
 
 **What actually addresses this:**
-- **Treat the move from `loki-stack` to the distributed/microservices installation mode as an expected, planned milestone**, not a reactive fix — tied to a concrete metric (sustained ingestion rate, query latency under load) rather than waiting for a production incident to trigger it.
+- **Treat the move from single-binary to the simple-scalable or microservices installation mode as an expected, planned milestone**, not a reactive fix — tied to a concrete metric (sustained ingestion rate, query latency under load) rather than waiting for a production incident to trigger it.
 - **Monitor ingestion rate and query latency as separate, explicit signals** — since the distributed mode's entire value proposition is scaling these independently, having them visible separately (rather than one aggregate "Loki health" signal) is what actually informs the right time to migrate.
-- **Plan the migration path in advance, before it's urgent** — moving from a bundled chart to distributed components involves real operational changes (separate ingester/querier/distributor scaling), and doing this calmly ahead of a capacity wall is meaningfully easier than doing it reactively during a live performance incident.
+- **Plan the migration path in advance, before it's urgent** — moving from one process to separately scaled components involves real operational changes (separate ingester/querier/distributor scaling), and doing this calmly ahead of a capacity wall is meaningfully easier than doing it reactively during a live performance incident.

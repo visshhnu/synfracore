@@ -71,10 +71,9 @@ Apdex (clever cumulative-bucket trick, verified correct):
 sum(rate({namespace="prod"} |= "ERROR" [5m])) by (pod)   # metric from logs
 
 CORRECTED: computing a percentile from an unwrapped numeric field requires
-quantile_over_time — a bare "p99 by (...)" is NOT valid LogQL syntax
-(found as an error in one source file; the correct form was already used
-correctly elsewhere in the same content, inconsistent with itself):
-  {app="api"} | json | unwrap duration_ms | quantile_over_time(0.99, [5m]) by (endpoint)
+quantile_over_time, with the whole pipeline (ending in unwrap and the range)
+inside it — a bare "p99 by (...)" is NOT valid LogQL syntax:
+  quantile_over_time(0.99, {app="api"} | json | unwrap duration_ms [5m]) by (endpoint)
 ```
 
 ## Variables (Template Variables)

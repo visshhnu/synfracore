@@ -9,11 +9,14 @@ Running one Loki cluster for multiple teams — rather than a separate cluster p
 auth_enabled: true
 ```
 
-```yaml
-# Promtail config — tag this agent's logs with a specific tenant
-clients:
-  - url: http://loki:3100/loki/api/v1/push
-    tenant_id: team-platform
+```alloy
+// Grafana Alloy — tag this agent's logs with a specific tenant
+loki.write "platform" {
+  endpoint {
+    url       = "http://loki:3100/loki/api/v1/push"
+    tenant_id = "team-platform"     // sent as the X-Scope-OrgID header
+  }
+}
 ```
 
 With `auth_enabled: true`, Loki rejects any request missing the header, and the write and read paths both scope strictly to the tenant ID present — a query from `team-platform` physically cannot return `team-payments`' log streams, because the tenant ID is part of how chunks are indexed and retrieved, not an application-level filter that could be bypassed.
@@ -31,7 +34,7 @@ Compactor        Merges and deduplicates chunks in object storage over time, man
 Ruler            Evaluates alerting and recording rules on a schedule
 ```
 
-There's also a middle option — **scalable monolith** — which keeps the single-binary deployment model but runs multiple replicas of it behind a load balancer, horizontally scaling without the full operational complexity of running six separately-managed microservices. The right choice depends on scale: single-binary for dev/small deployments, scalable monolith as a reasonable production default, full microservices mode once ingestion or query load is high enough that independently scaling Ingesters versus Queriers actually matters.
+There's also a middle option — **simple scalable** — which groups the components into three targets (`write`, `read`, `backend`), each scaled on its own, without the full operational complexity of running every component as a separately-managed service. The right choice depends on scale: single-binary (monolithic) for dev/small deployments, simple scalable as a reasonable production default, full microservices mode once ingestion or query load is high enough that independently scaling Ingesters versus Queriers actually matters.
 
 ## Object storage backend: what production storage config looks like
 
@@ -40,21 +43,24 @@ Local filesystem storage works for development but isn't viable in production �
 ```yaml
 schema_config:
   configs:
-    - from: 2024-01-01
+    - from: 2024-04-01
       store: tsdb
       object_store: s3
-      schema: v12
+      schema: v13                # the current, recommended schema
+      index:
+        prefix: index_
+        period: 24h              # TSDB requires a 24h index period
 
 storage_config:
   aws:
-    s3: s3://my-loki-bucket/
+    bucketnames: my-loki-bucket
     region: ap-south-1
   tsdb_shipper:
     active_index_directory: /data/tsdb-index
     cache_location: /data/tsdb-cache
 ```
 
-The `tsdb_shipper` config matters here — TSDB is the current recommended index format (superseding the older BoltDB-shipper), and it needs a local directory for actively-written index files plus a cache location, even though the durable copy lives in S3. Getting this pairing wrong (durable chunks in S3, but no working local index cache) is a common source of degraded query performance in an otherwise-correct S3 setup.
+The `tsdb_shipper` config matters here — TSDB is the current and only recommended index store (it superseded BoltDB-shipper), and `v13` is the recommended schema (source: [Loki schema docs](https://grafana.com/docs/loki/latest/operations/storage/schema/), checked 2026-12-22; this block passed `loki -verify-config` on Loki 3.7.11, run by the SynfraCore team on 2026-12-22) — it needs a local directory for actively-written index files plus a cache location, even though the durable copy lives in S3. Getting this pairing wrong (durable chunks in S3, but no working local index cache) is a common source of degraded query performance in an otherwise-correct S3 setup.
 
 ## Performance tuning: why the same query can be fast or slow
 

@@ -2,20 +2,25 @@
 
 Build these 3 projects to prove Loki mastery. Each includes code, architecture, and interview talking points.
 
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
+
 ---
 
 ## Project 1: Kubernetes Log Pipeline with Grafana Dashboards
 
 **Level:** Beginner | **Time:** 1 day | **GitHub:** `loki-k8s-log-pipeline`
 
-**What you build:** A Kubernetes cluster with the `loki-stack` chart deployed, Promtail auto-labeling pod logs, and a Grafana dashboard built entirely from LogQL queries.
+**What you build:** A Kubernetes cluster with Loki, Grafana Alloy and Grafana installed from their Helm charts, Alloy labeling pod logs, and a Grafana dashboard built entirely from LogQL queries.
 
 ### Install
 ```bash
-helm install loki grafana/loki-stack \
-  --namespace logging --create-namespace \
-  --set grafana.enabled=true --set promtail.enabled=true \
-  --set loki.persistence.enabled=true --set loki.persistence.size=10Gi
+# values files: see the Installation tab (tested 2026-12-22)
+helm repo add grafana-community https://grafana-community.github.io/helm-charts
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+helm install loki grafana-community/loki -n logging --create-namespace -f loki-values.yaml
+helm install alloy grafana/alloy -n logging -f alloy-values.yaml
+helm install grafana grafana-community/grafana -n logging -f grafana-values.yaml
 ```
 
 ### Dashboard panels to build (all LogQL-driven, no metrics backend needed)
@@ -26,12 +31,12 @@ sum by (status) (rate({app="nginx"} | logfmt | status =~ "5.." [5m]))  # Status 
 ```
 
 ### Interview points
-- Kubernetes pod metadata (namespace, pod, container) is attached as labels automatically by Promtail, with zero manual configuration
+- Kubernetes pod metadata (namespace, pod, container) becomes labels through one set of Alloy `discovery.relabel` rules — written once per cluster, not per workload
 - Deriving an error-rate panel directly from raw logs, without a separate metrics pipeline, is Loki's core value proposition over needing both a metrics system and a logging system instrumented separately for the same signal
 - `| json` vs `| logfmt` — picking the right parser stage depends on the actual log format, not a fixed choice
 
 ### Steps
-1. Deploy the `loki-stack` chart to a local or cloud cluster
+1. Deploy Loki, Alloy and Grafana to a local (kind/k3s/minikube) or cloud cluster
 2. Deploy 2-3 sample workloads with varied log formats (JSON, logfmt, plain text)
 3. Build the three dashboard panels above
 4. Add one Grafana alert rule based on the error-rate LogQL query
@@ -93,9 +98,9 @@ limits_config:
   max_streams_per_user: 10000
 
 compactor:
-  working_directory: /tmp/loki/compactor
-  shared_store: filesystem
+  working_directory: /loki/compactor
   retention_enabled: true   # required — retention_period alone does nothing without this
+  delete_request_store: filesystem   # required with retention (Loki 3.0+); match your store: s3, gcs, azure
 ```
 
 ### Interview points

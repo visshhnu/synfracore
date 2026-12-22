@@ -62,9 +62,11 @@ Instrument a small multi-service app (e.g. a Node.js API + worker), scrape it wi
 
 Stand up the open-source LGTM stack — Loki (logs), Grafana (UI), Tempo (traces), and Prometheus/Mimir (metrics) — for a small instrumented app, and wire them together so a single click moves from a metric spike to the matching trace to the matching log lines.
 
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
+
 ### Steps
 
-1. Instrument the app with OpenTelemetry (traces) and a Prometheus client library (metrics); ship logs to Loki via Promtail
+1. Instrument the app with OpenTelemetry (traces) and a Prometheus client library (metrics); ship logs to Loki via Grafana Alloy (not Promtail — see the note above)
 2. Deploy Prometheus, Loki, Tempo, and Grafana together (Docker Compose or Helm) with Grafana as the shared query UI
 3. Configure Grafana's Tempo data source with `tracesToLogs`/`tracesToMetrics` so a trace span links directly to its Loki log lines and Prometheus metrics
 4. Build one dashboard combining a metrics panel, a Loki log panel, and a Tempo trace-search panel for the same service

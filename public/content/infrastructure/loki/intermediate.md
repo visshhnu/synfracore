@@ -3,8 +3,8 @@
 ## Advanced LogQL
 
 ```logql
-# Unwrap numeric values for metrics
-{service="api"} | json | unwrap duration | rate([5m])
+# Unwrap numeric values for metrics (unwrap goes inside a range function)
+rate({service="api"} | json | unwrap duration [5m])
 
 # Label filter after parsing
 {service="api"} | json | method="POST" | status >= 400
@@ -25,16 +25,18 @@ quantile_over_time(0.99,
 
 ## Loki in Kubernetes
 
-```yaml
-# Install via Helm (recommended for K8s)
-helm repo add grafana https://grafana.github.io/helm-charts
-helm install loki grafana/loki-stack \
-  --set grafana.enabled=true \
-  --set promtail.enabled=true \
-  --set loki.persistence.enabled=true \
-  --set loki.persistence.size=10Gi
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
 
-# Kubernetes logs auto-collected with pod labels as Loki labels
+```bash
+# Install via Helm — values files in the Installation tab
+# (grafana/loki-stack, which bundled Promtail, is deprecated)
+helm repo add grafana-community https://grafana-community.github.io/helm-charts
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+helm install loki grafana-community/loki -n logging --create-namespace -f loki-values.yaml
+helm install alloy grafana/alloy -n logging -f alloy-values.yaml
+
+# Alloy's discovery.relabel rules turn pod metadata into Loki labels
 # {namespace="production", pod="api-7d8f9b-abc", container="api"}
 ```
 
@@ -48,9 +50,9 @@ limits_config:
   max_streams_per_user: 10000  # Max distinct label combinations
 
 compactor:
-  working_directory: /tmp/loki/compactor
-  shared_store: filesystem
+  working_directory: /loki/compactor
   retention_enabled: true      # Enable log deletion
+  delete_request_store: filesystem  # required with retention (Loki 3.0+)
 ```
 
 ## Alerting from Loki

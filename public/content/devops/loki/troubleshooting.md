@@ -1,29 +1,44 @@
 # Loki — Troubleshooting
 
-## Promtail is running but logs never arrive in Loki
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
 
-**Symptom:** the Promtail DaemonSet shows every pod running, but querying Loki for a namespace/app that should have logs returns nothing.
+## Alloy is running but logs never arrive in Loki
 
-**Root cause:** two common causes beyond an outright crash. First, Promtail's `positions.yaml` file (which tracks read offset per log file) can get into a state where it believes it's already read past the current content, particularly after a log-rotation event it didn't handle cleanly — it then ships nothing new even though new logs are being written. Second, a `drop` pipeline stage intended to filter noisy logs (health checks, debug lines) can be written broadly enough to accidentally match and drop everything from a given source.
+**Symptom:** the Alloy DaemonSet shows every pod running, but querying Loki for a namespace/app that should have logs returns nothing.
 
-**Fix:** confirm Promtail is actually tailing the expected files and check the pipeline stages for over-broad matches before assuming a deeper problem:
+**Root cause:** two common causes beyond an outright crash. First, Alloy's positions file (which tracks the read offset per log file) can believe it has already read past the current content, typically after a log rotation it didn't handle cleanly, so it ships nothing new even though new lines are being written. Second, a `stage.drop` meant to filter noisy logs (health checks, debug lines) can be written broadly enough to drop everything from a source.
+
+**Fix:** confirm Alloy is tailing the expected files and check the pipeline for over-broad drops before assuming a deeper problem:
 
 ```bash
-kubectl logs -n monitoring -l app=promtail --tail=50
-kubectl exec -n monitoring <promtail-pod> -- cat /run/promtail/positions.yaml
+kubectl logs -n logging ds/alloy -c alloy --tail=50 | grep -i -E "error|warn"
+# Each loki.source.file component keeps its offsets under Alloy's --storage.path:
+kubectl exec -n logging <alloy-pod> -c alloy -- \
+  cat /tmp/alloy/loki.source.file.pods/positions.yml
 ```
 
-```yaml
-pipeline_stages:
-  - match:
-      selector: '{app="payment-api"}'
-      stages:
-        - drop:
-            expression: ".*GET /health.*"   # confirm this regex isn't broader than intended —
-            # a mistyped pattern here can silently drop far more than just health checks
+(`/tmp/alloy` is the `grafana/alloy` Helm chart's storage path; the Docker example in Installation uses `/var/lib/alloy/data`. The Alloy UI on port 12345 shows the same component state without exec.)
+
+```alloy
+loki.process "app" {
+  stage.match {
+    selector = "{app=\"payment-api\"}"
+    stage.drop {
+      expression = ".*GET /health.*"   // confirm this regex isn't broader than intended:
+                                       // a mistyped pattern can silently drop far more than health checks
+    }
+  }
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
 ```
 
-If `positions.yaml` looks stuck at an old offset for a specific file, deleting that entry (or the whole file, if Promtail can rebuild it from `clients:` config) forces a fresh read — but investigate why the offset got stuck first, since it usually indicates a log-rotation handling issue that will recur.
+If the positions file looks stuck at an old offset for one file, deleting that entry (or the file, with Alloy stopped) forces a fresh read — but find out why the offset got stuck first, since it usually points at a log-rotation issue that will recur.
 
 ## Query returns a timeout instead of results
 
@@ -45,7 +60,7 @@ Also narrow the time range explicitly rather than relying on a dashboard's defau
 
 ## Writes fail with `429 Too Many Requests` / "per-stream rate limit exceeded"
 
-**Symptom:** Promtail (or another log shipper) logs write failures against Loki with a 429-style rate-limit error, and some logs are dropped rather than ingested.
+**Symptom:** Alloy (or another log shipper) logs write failures against Loki with a 429-style rate-limit error, and some logs are dropped rather than ingested.
 
 **Root cause:** Loki enforces per-tenant ingestion rate limits (`ingestion_rate_mb`) and per-stream limits — a sudden burst in log volume (a service that started logging much more verbosely, or an incident causing a flood of error/retry logs) can exceed the configured limit, and Loki drops the excess rather than buffering indefinitely, by design, to protect the cluster's own stability.
 
@@ -57,7 +72,7 @@ limits_config:
   ingestion_burst_size_mb: 32
 ```
 
-For a misconfiguration (unexpectedly verbose logging), the fix is reducing the log volume at the source or adding a Promtail `drop` stage for the specific noisy pattern — raising the rate limit to accommodate genuinely unnecessary log volume just delays the same problem at a higher ingestion cost.
+For a misconfiguration (unexpectedly verbose logging), the fix is reducing the log volume at the source or adding a `stage.drop` to Alloy's `loki.process` for the specific noisy pattern — raising the rate limit to accommodate genuinely unnecessary log volume just delays the same problem at a higher ingestion cost.
 
 ## Ingester pods are OOMKilled under normal-looking load
 
@@ -68,33 +83,46 @@ For a misconfiguration (unexpectedly verbose logging), the fix is reducing the l
 **Fix:** check active stream count, not just log volume, before assuming this needs more memory rather than a labeling fix:
 
 ```bash
-# Series/stream count is the diagnostic signal here, not throughput
-curl "http://localhost:3100/loki/api/v1/label/__name__/values"   # sanity check on label cardinality per label
+# Stream count per label is the diagnostic signal here, not throughput
+logcli --addr=http://localhost:3100 series --analyze-labels '{namespace="production"}'
+# Prints "Total Streams", then each label with its number of unique values —
+# a label with thousands of values is the culprit
 ```
 
-Audit the Promtail pipeline configs feeding this Loki instance for any `labels:` stage promoting a high-cardinality field — the fix is almost always removing that field from labels and querying it via `| json` content-parsing instead, not raising Ingester memory limits, since the memory problem will recur and grow as that field's cardinality grows further.
+Audit the Alloy pipelines feeding this Loki instance for any `stage.labels` promoting a high-cardinality field — the fix is almost always removing that field from labels and querying it via `| json` content-parsing instead, not raising Ingester memory limits, since the memory problem will recur and grow as that field's cardinality grows further.
 
 ## Logs arrive in Loki but with missing or wrong labels
 
 **Symptom:** log lines are present when queried broadly, but expected labels (like `app` or `namespace`) are missing or incorrect on the affected streams, making them hard to filter.
 
-**Root cause:** Promtail's `relabel_configs` — which map Kubernetes pod metadata into Loki labels — either doesn't include the expected `source_labels`/`target_label` mapping, or the source metadata itself (a pod missing the expected Kubernetes label in the first place) doesn't have anything to map from.
+**Root cause:** the `discovery.relabel` rules in Alloy — which map Kubernetes pod metadata into Loki labels — either don't include the expected `source_labels`/`target_label` mapping, or the pod itself has no such Kubernetes label to map from.
 
-**Fix:** confirm both halves — that Promtail's relabel config actually targets the right source, and that the pod itself carries the metadata being mapped:
+**Fix:** confirm both halves — that the relabel rule targets the right source, and that the pod carries the metadata being mapped:
 
-```yaml
-relabel_configs:
-  - source_labels: [__meta_kubernetes_pod_label_app]   # this K8s label must exist on the pod itself
-    target_label: app                                    # or this mapping produces nothing
-  - source_labels: [__meta_kubernetes_namespace]
-    target_label: namespace
+```alloy
+discovery.kubernetes "pods" {
+  role = "pod"
+}
+
+discovery.relabel "pods" {
+  targets = discovery.kubernetes.pods.targets
+
+  rule {
+    source_labels = ["__meta_kubernetes_pod_label_app"]   // this K8s label must exist on the pod
+    target_label  = "app"                                  // or this rule produces nothing
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    target_label  = "namespace"
+  }
+}
 ```
 
 ```bash
 kubectl get pod <pod-name> --show-labels   # confirm the pod actually has the K8s label being mapped from
 ```
 
-A pod deployed without the expected `app` Kubernetes label (a deployment manifest that skipped it) is a common, simple root cause — Promtail's relabel config being correct doesn't help if the source metadata was never present to map from.
+A pod deployed without the expected `app` Kubernetes label (a deployment manifest that skipped it) is a common, simple root cause — a correct relabel rule doesn't help if the source metadata was never there to map from.
 
 ## Ruler alerts never fire even though the underlying condition is clearly true
 
@@ -129,16 +157,16 @@ limits_config:
   retention_period: 30d
 
 compactor:
-  working_directory: /tmp/loki/compactor
-  shared_store: filesystem       # or s3/gcs — must match the actual storage backend in use
-  retention_enabled: true        # without this explicit flag, retention_period alone deletes nothing
+  working_directory: /loki/compactor
+  retention_enabled: true            # without this flag, retention_period alone deletes nothing
+  delete_request_store: filesystem   # required when retention is on (Loki 3.0+); use s3/gcs/azure to match your store
 ```
 
 ```bash
 kubectl get pods -l app=loki | grep -i compactor    # confirm the Compactor is actually deployed and running
 ```
 
-A `shared_store`/storage-backend mismatch between the Compactor's config and where chunks are actually stored is a specific, easy-to-miss variant of this same symptom — the Compactor can be running and enabled but looking in the wrong place for what to delete.
+Since Loki 3.0 the Compactor applies retention to every object store named in `schema_config` (`object_store`), so the old `shared_store` setting is gone — a Loki 2.x config that still has it fails to start ("field shared_store not found"). Loki 3.x also refuses to start with retention on and no `delete_request_store`. Source: [Loki upgrade guide, 3.0](https://grafana.com/docs/loki/latest/setup/upgrade/) (checked 2026-12-22); both errors reproduced on Loki 3.7.11 by the SynfraCore team on 2026-12-22.
 
 ---
 
@@ -146,6 +174,7 @@ A `shared_store`/storage-backend mismatch between the Compactor's config and whe
 
 - [Loki Documentation](https://grafana.com/docs/loki/latest/)
 - [Loki Operations Guide](https://grafana.com/docs/loki/latest/operations/)
-- [Promtail Documentation](https://grafana.com/docs/loki/latest/send-data/promtail/)
+- [Grafana Alloy Documentation](https://grafana.com/docs/alloy/latest/)
+- [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/)
 
 ---

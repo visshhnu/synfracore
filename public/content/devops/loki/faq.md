@@ -1,5 +1,7 @@
 # Loki + OpenTelemetry — FAQ
 
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
+
 ## Do I need to already know Prometheus to learn Loki?
 
 Strongly recommended, though not strictly impossible without it. LogQL is deliberately structured to mirror PromQL — labels, stream selectors, `rate()`/`sum()` aggregation patterns — and this guide's own Prerequisites section names Prometheus fluency as the fastest on-ramp specifically because the Learning Modules build directly on that mental model rather than re-teaching it from zero.
@@ -20,9 +22,9 @@ Not generally, no — it's a genuinely useful escape hatch for getting a real, u
 
 This is almost certainly `max_streams_per_user` doing exactly what it's designed to do — a newly-added high-cardinality label (a raw request ID, a user ID) can multiply the number of distinct streams dramatically, and once a tenant's cardinality cap is hit, new streams are rejected outright rather than silently accepted into a slow-building memory problem. The fix is removing the unbounded label from the stream's label set (move that detail into the log line content instead, filterable via `| json`), not raising the cap to accommodate it.
 
-## When should I move off the `loki-stack` bundled Helm chart to the distributed installation mode?
+## When should I move from single-binary Loki to a scalable installation mode?
 
-When ingestion load and query load are both meaningfully high and start contending for the same shared resources — `loki-stack` bundles Loki, Promtail, and Grafana together for fast evaluation setup, but can't independently scale ingestion versus query components the way the distributed/microservices mode can. Watch for query latency degrading specifically during high-ingestion periods as the concrete signal that it's time to migrate, rather than waiting for it to become a production incident.
+When ingestion load and query load are both meaningfully high and start contending for the same shared resources — single-binary mode runs every component in one process for fast evaluation, but can't independently scale ingestion versus query components the way the simple-scalable or microservices mode can. (If you are still on the old `loki-stack` chart, move now regardless of load: it is deprecated and ships Loki 2.9 with Promtail, which reached end of life on 2 March 2026.) Watch for query latency degrading specifically during high-ingestion periods as the concrete signal that it's time to migrate, rather than waiting for it to become a production incident.
 
 ## What's the actual difference between Loki's Ruler-based alerting and just building a Grafana alert on a dashboard panel?
 

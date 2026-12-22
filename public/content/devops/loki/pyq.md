@@ -2,6 +2,8 @@
 
 **Framing note:** Loki (via Grafana Labs) doesn't administer a proctored public certification with a leaked-question archive. What follows is built from this guide's own Overview/Intermediate/Advanced/Troubleshooting material, framed as practice questions grounded in real, documented Loki behavior rather than invented content.
 
+> **Promtail end of life (2 March 2026).** Grafana Labs ended Promtail on 2 March 2026: no more updates or support, and its Helm chart is deprecated. Collect logs for Loki with **Grafana Alloy** instead. To move an existing setup, run `alloy convert --source-format=promtail --output=config.alloy promtail.yaml` (the Installation tab shows the output). Sources: [Promtail docs (end-of-life notice)](https://grafana.com/docs/loki/latest/send-data/promtail/), [Migrate from Promtail to Alloy](https://grafana.com/docs/alloy/latest/set-up/migrate/from-promtail/) (checked 2026-12-22).
+
 ---
 
 ### 1. (Domain: Architecture) Why is Loki significantly cheaper than ELK at high log volume, and what's the tradeoff for that cost savings?
@@ -40,9 +42,9 @@ quantile_over_time(0.99, {app="api"} | json | unwrap duration [5m]) by (endpoint
 
 ---
 
-### 6. (Domain: Deployment) When is the `loki-stack` bundled Helm chart the right choice, and when should a team move to the distributed/microservices installation mode instead?
+### 6. (Domain: Deployment) When is single-binary Loki the right choice, and when should a team move to the simple-scalable or microservices installation mode instead?
 
-**Answer:** `loki-stack` (bundling Loki, Promtail, and Grafana together) is the right choice for evaluation or a smaller deployment — it's the fastest path to something working. At real production scale, the distributed mode is the better fit specifically because it allows independently scaling ingestion load and query load, which the single bundled chart can't do — a spike in log ingestion and a spike in dashboard query load are genuinely different scaling problems that a monolithic deployment can't address separately.
+**Answer:** Single-binary (every component in one process) is the right choice for evaluation or a smaller deployment — it's the fastest path to something working. At real production scale, a scalable mode is the better fit specifically because it allows independently scaling ingestion load and query load, which the single bundled chart can't do — a spike in log ingestion and a spike in dashboard query load are genuinely different scaling problems that a monolithic deployment can't address separately.
 
 ---
 
@@ -58,9 +60,9 @@ quantile_over_time(0.99, {app="api"} | json | unwrap duration [5m]) by (endpoint
 
 ---
 
-### 9. (Domain: Kubernetes Integration) When Promtail runs as a DaemonSet collecting Kubernetes pod logs, what labels are attached automatically, and what does this remove the need for?
+### 9. (Domain: Kubernetes Integration) When Grafana Alloy runs as a DaemonSet collecting Kubernetes pod logs, where do labels like namespace and pod come from, and what does this remove the need for?
 
-**Answer:** Pod metadata — namespace, pod name, container name — is attached as labels automatically by Promtail, with zero additional configuration needed. This removes the need for manual per-workload log-labeling configuration that other logging pipelines sometimes require, since the Kubernetes-awareness is built directly into Promtail's service discovery.
+**Answer:** `discovery.kubernetes` reads each pod's metadata from the Kubernetes API, and `discovery.relabel` rules map it to labels — namespace, pod name, container name, app. The rules are written once for the cluster, so no workload needs its own log-labeling configuration. (Promtail did the same through `kubernetes_sd_configs` until its end of life on 2 March 2026.)
 
 ---
 
