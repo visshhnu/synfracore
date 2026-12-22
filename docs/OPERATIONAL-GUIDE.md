@@ -1795,7 +1795,7 @@ function) and no longer matched the repo's SQL files. Full list:
     by `npm run check:migrations` (in predeploy via `test:backup`), with
     RLS required too. Scratch test before review:
     `bash scripts/db/test-migrations.sh` (apply twice, checks, byte-exact
-    rollback, re-apply). Current list and apply log:
+    rollback, `NNNN.rollback-check.sql` for data migrations, re-apply). Current list and apply log:
     `supabase/migrations/README.md` (0001, 0002 `slug_aliases` and 0003
     anon/authenticated TRUNCATE/TRIGGER/REFERENCES/MAINTAIN revoke: all
     applied 2026-12-16).
@@ -2419,12 +2419,24 @@ writeup.
   - `alloy validate` (v1.23.0) passes all 15 ```alloy blocks in the lessons
     (3 negative controls fail). 138 LogQL queries parse on Loki 3.7.11
     (the other rejects are prose like `rate()` and one PromQL query).
-- **Open (2026-12-22, LESSON3) — Loki quiz questions in the production
-  database.** `quiz_questions` rows for devops/loki seeded from
-  `docs/quiz-questions-datadog-loki-splunk.sql` (lines 35, 37, 39, 48)
-  still teach Promtail's role, "P in PLG = Promtail", `absent(rate(…))` and
-  `loki-stack`; lines 42 and 47 name Promtail only in a wrong option. Needs
-  a reviewed migration that the owner runs (CC does not change production).
+- **Open — owner to apply (2026-12-22, DB1) — Loki quiz questions in the
+  production database.** `quiz_questions` rows for devops/loki seeded from
+  `docs/quiz-questions-datadog-loki-splunk.sql` (lines 35, 37, 39, 42, 47,
+  48) still teach Promtail's role, "P in PLG = Promtail", `absent(rate(…))`,
+  the Ruler as an Alertmanager pairing, `max_streams_per_user` as the
+  tenant cap and `loki-stack`. Migration
+  `supabase/migrations/0005_fix_loki_quiz_questions.sql` (proposed) fixes
+  them in place (same ids, backup in `synfra_migrations.quiz_0005_backup`,
+  aborts unless all 6 rows are exactly the expected old text); the seed
+  file has the same new text. Scratch-tested 2026-12-22 (Postgres 17.12):
+  `test-migrations.sh 0005` ALL PASS (applied twice, rollback restores
+  every column, re-apply); on the full original 60-row seed exactly 6
+  rows change; an edited row, a deleted row, a mixed old/new state and a
+  non-empty backup each abort with nothing changed; rollback refuses to
+  overwrite a row edited after 0005. Owner check before and after:
+  `supabase/migrations/verify/0005_fix_loki_quiz_questions.sql` (read
+  only). `test-migrations.sh` gained an optional
+  `NNNN.rollback-check.sql` hook for data migrations.
 - **Fixed (2026-12-22, LESSON3 review) — `max_streams_per_user` wording.**
   Loki configuration reference (`limits_config`, checked 2026-12-22) and
   `loki -help` (3.7.11) agree: `max_streams_per_user` = active streams per

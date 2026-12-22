@@ -17,7 +17,10 @@
 #      public schema must equal the repo state of step 1 without the pre
 #      hook (baseline + migrations below NNNN), byte for byte;
 #   5. apply its rollback: the public-schema pg_dump must be byte-identical
-#      to the one taken before step 3 (and so to NNNN.before-dump);
+#      to the one taken before step 3 (and so to NNNN.before-dump); then
+#      run scripts/db/migration-checks/NNNN.rollback-check.sql if it exists
+#      (it RAISEs on any failure — for data migrations, where a schema dump
+#      can't show that the rows came back);
 #   6. apply the migration again (re-apply after rollback) + post checks.
 # Finally all migrations together: baseline + applied + proposed, in order.
 set -Eeuo pipefail
@@ -85,6 +88,14 @@ for n in "${nums[@]}"; do
   cmp -s "$WORK/$n.before.sql" "$WORK/$n.rolledback.sql" \
     || { diff -u "$WORK/$n.before.sql" "$WORK/$n.rolledback.sql" | head -40 || true; fail "$n" "rollback did not restore the schema byte for byte"; }
   echo "  PASS rollback: public schema byte-identical to before"
+  rbchk="$REPO/scripts/db/migration-checks/$n.rollback-check.sql"
+  if [[ -f "$rbchk" ]]; then
+    if scratch_q "$C" "$db" -v ON_ERROR_STOP=1 < "$rbchk" >/dev/null 2>"$WORK/$n.rbchk"; then
+      sed -n 's/^.*WARNING:  /  /p' "$WORK/$n.rbchk"
+    else
+      cat "$WORK/$n.rbchk"; fail "$n" "rollback checks"
+    fi
+  fi
   if [[ -f "$WORK/$n.ref.sql" ]]; then
     cmp -s "$WORK/$n.rolledback.sql" "$WORK/$n.ref.sql" || fail "$n" "rollback differs from $ref"
     echo "  PASS rollback: byte-identical to $ref"
