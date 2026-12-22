@@ -2320,6 +2320,21 @@ writeup.
 - **Fixed (2026-12-22, LESSON1) — the same outdated facts in lesson pages.**
   Docker, Jenkins, Helm, Terraform and ELK lessons corrected (52 files,
   served and shadowed copies); guard `check:lesson-facts` (59).
+  New snippets run by the SynfraCore team on 2026-12-22 (Docker Engine
+  29.2.1, Docker Desktop, Windows 11):
+  - Filebeat filestream config (`elk-stack/fundamentals.md`): `filebeat
+    test config` on `docker.elastic.co/beats/filebeat:9.6.0` → "Config OK".
+    `test config` also passes the old `log` input, so it was run for real
+    too, writing to the console: 3 events shipped, the 3-line stack trace
+    as one multiline event. The same file with `type: log` exits on start:
+    "Log input is deprecated. Use Filestream input instead."
+  - `alpine/k8s:1.37.4` (`jenkins/overview.md`): `kubectl version
+    --client` → v1.37.4; `/bin/sh`, `cat`, `sleep`, `bash`, `helm`
+    present; default command `/bin/sh`.
+  - EKS v21 module block (`terraform/projects.md`) with a stand-in VPC
+    module: `terraform init -backend=false && terraform validate` →
+    "Success! The configuration is valid." (Terraform v1.14.3; eks 21.30.2,
+    vpc 6.9.0, aws provider 6.75.0). No AWS credentials used.
 - **Open (2026-12-22, LESSON1) — the same patterns in other DevOps
   lessons.** 29 hits outside those five technologies (Grafana 5,
   Prometheus 4, GitLab CI 4, Datadog 3, Loki 2, Git 2, Kubernetes,
