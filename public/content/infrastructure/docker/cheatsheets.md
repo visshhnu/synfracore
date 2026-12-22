@@ -137,7 +137,6 @@ HEALTHCHECK --interval=30s CMD... # health check
 ## Docker Compose File Structure
 
 ```yaml
-version: "3.8"
 services:
   name:
     image: image:tag              # use existing image
@@ -200,14 +199,14 @@ HEALTHCHECK CMD curl -f http://localhost:5000/health || exit 1
 CMD ["python3", "app.py"]
 
 # Node.js App (multi-stage)
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:18-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules

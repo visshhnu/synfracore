@@ -21,10 +21,10 @@ kind: Pod
 spec:
   containers:
   - name: build
-    image: node:20-alpine
+    image: node:24-alpine
     command: [sleep, infinity]
   - name: docker
-    image: docker:24-dind
+    image: docker:29-dind
     securityContext:
       privileged: true
 '''

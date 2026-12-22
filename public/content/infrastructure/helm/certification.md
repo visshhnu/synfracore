@@ -18,27 +18,28 @@ There is no standalone official Helm certification, but Helm is tested in:
 CKAD tasks involving Helm:
 ```bash
 # Install a chart
-helm install myrelease bitnami/nginx
-helm install myrelease bitnami/nginx --values custom-values.yaml
-helm install myrelease bitnami/nginx --set service.type=ClusterIP,replicaCount=3
+CHART=oci://ghcr.io/stefanprodan/charts/podinfo   # a small demo chart
+helm install myrelease $CHART
+helm install myrelease $CHART --values custom-values.yaml
+helm install myrelease $CHART --set service.type=ClusterIP,replicaCount=3
 
 # Upgrade and rollback
-helm upgrade myrelease bitnami/nginx --set image.tag=1.25
+helm upgrade myrelease $CHART --reuse-values --set image.tag=6.11.2
 helm rollback myrelease 1                    # Roll back to revision 1
 helm history myrelease                       # View revision history
 
 # Inspect before install
-helm show values bitnami/nginx               # Default values
-helm template myrelease bitnami/nginx        # Render templates (dry run)
-helm install myrelease bitnami/nginx --dry-run --debug
+helm show values $CHART                      # Default values
+helm template myrelease $CHART               # Render templates locally
+helm install myrelease $CHART --dry-run=server   # Also checked by the cluster's API server
 
 # List and manage
 helm list -A                                 # All namespaces
 helm status myrelease
 helm uninstall myrelease
 
-# Repos
-helm repo add bitnami https://charts.bitnami.com/bitnami
+# Repos (charts in an OCI registry need no repo add)
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
 helm search repo nginx
 ```
@@ -130,9 +131,9 @@ spec:
 # Helmfile: manage multiple charts declaratively
 # helmfile.yaml
 releases:
-  - name: nginx
-    chart: bitnami/nginx
-    values: [./values/nginx.yaml]
+  - name: podinfo
+    chart: oci://ghcr.io/stefanprodan/charts/podinfo
+    values: [./values/podinfo.yaml]
   - name: prometheus
     chart: prometheus-community/prometheus
     namespace: monitoring

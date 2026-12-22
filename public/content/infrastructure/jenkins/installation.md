@@ -12,7 +12,7 @@ docker run -d \
   -p 8080:8080 \
   -p 50000:50000 \
   -v jenkins-data:/var/jenkins_home \
-  jenkins/jenkins:lts-jdk17
+  jenkins/jenkins:lts-jdk21
 
 # Get the initial admin password
 docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
@@ -30,14 +30,14 @@ Open http://localhost:8080 and paste the password.
 ## Option 2: Install on Ubuntu/Debian Server
 
 ```bash
-# Install Java (Jenkins requires Java 17 or 21)
+# Install Java (Jenkins requires Java 21 or 25; Java 17 support ended with 2.541.3)
 sudo apt update
-sudo apt install fontconfig openjdk-17-jre -y
-java -version   # openjdk version "17.x.x"
+sudo apt install fontconfig openjdk-21-jre -y
+java -version   # openjdk version "21.x.x"
 
 # Add Jenkins repository
 sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
-  https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
   https://pkg.jenkins.io/debian-stable binary/" | \
   sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null

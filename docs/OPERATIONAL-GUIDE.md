@@ -962,9 +962,33 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (`getWrittenSectionsForTechnology`, the same list the tab navigation and
     the section route's `generateStaticParams` use). With a build present,
     each must also be prerendered under `.next/server/app`; without one that
-    part is skipped and the output says so. 4 in-memory self-tests. The
-    sitemap leaves out tabs that only hold interactive labs (59 on
-    2026-12-22); that is allowed (a subset), not an error.
+    part is skipped and the output says so. LESSON1 (2026-12-22): the lists
+    must match exactly — every written tab must be in the sitemap too,
+    including the labs tabs that hold interactive labs only (59 on
+    2026-12-22; the sitemap now builds its tab list from
+    `getWrittenSectionsForTechnology`). 6 in-memory self-tests.
+59. **`check:lesson-facts`** (LESSON1, 2026-12-22) — the lesson pages for
+    Docker, Jenkins, Helm, Terraform and the ELK Stack (every `.md` under
+    `public/content/{devops,infrastructure}/<tech>/`, served and shadowed
+    copies) must not bring back the outdated facts LAB1 and LESSON1 fixed:
+    Compose `version:` line and `docker-compose` (allowed only in a line
+    that says "older"), Node 18/20/21/23/25 images, `dynamodb_table`, the
+    Helm `stable` repository, Bitnami charts/images, Elastic 5–8 images or
+    apt repositories, the Filebeat `log` input, Kibana "index patterns"
+    (allowed with "formerly"), `npm --production`, a mounted Docker socket,
+    Java 8/11/17 for Jenkins and `openjdk` images, the Helm 3 installer,
+    `docker:` images before 29, old Docker/Compose sample versions, Helm
+    `--atomic` and a bare `--dry-run` in code, and a wrong rolling-update
+    default. 47 in-memory self-tests. Sources, checked 2026-12-22: Docker
+    Compose file reference (version and name; application model), Docker
+    Engine 29 release notes, Node.js release schedule, Terraform S3 backend
+    and the v1.11 changelog, Helm chart-repository deprecation blog, Helm
+    overview (Helm 4 flag renames) and `helm install`, bitnami/containers
+    issue 83267, Elastic Filebeat log and filestream inputs, Kibana data
+    views and its data views API, Elastic Logstash geoip and ECS pages,
+    Jenkins Java support policy and Linux install page, Kubernetes
+    Deployments, Amazon EKS Kubernetes versions. Other DevOps technologies
+    are not covered yet (29 hits on 2026-12-22; see §9).
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2293,14 +2317,19 @@ writeup.
 
 ### Open items
 
-- **Backlog (2026-12-20, LAB1) — the same outdated facts in lesson pages.**
-  The DevOps labs are fixed (`docs/devops-labs-audit-2026-12-20.md`), but
-  some `public/content` pages (Docker, Jenkins, Helm, Terraform, ELK) still
-  show Node 20, the archived Helm `stable` repository, DynamoDB locking or
-  the Filebeat `log` input. Not changed in LAB1 (labs only).
-- **Backlog (2026-12-20, LAB1) — `lib/data/labs.ts` is a stale copy** of all
-  labs. Only its types are imported (`components/tech/LabsSection.tsx`); the
-  pages load `lib/data/labs/<group>.ts`. Do not edit labs there.
+- **Fixed (2026-12-22, LESSON1) — the same outdated facts in lesson pages.**
+  Docker, Jenkins, Helm, Terraform and ELK lessons corrected (52 files,
+  served and shadowed copies); guard `check:lesson-facts` (59).
+- **Open (2026-12-22, LESSON1) — the same patterns in other DevOps
+  lessons.** 29 hits outside those five technologies (Grafana 5,
+  Prometheus 4, GitLab CI 4, Datadog 3, Loki 2, Git 2, Kubernetes,
+  OpenShift, Shell Scripting, Tekton: Compose `version:` lines, Node 20
+  images and similar). Fix them, then widen `TECHS` in
+  `scripts/check-lesson-facts.mjs`.
+- **Fixed (2026-12-22, LESSON1) — `lib/data/labs.ts` stale copy deleted.**
+  Its only importer was a type-only import in
+  `components/tech/LabsSection.tsx`, now `import type { Lab } from
+  "@/lib/data/labs/devops"`.
 - **Fixed (2026-12-22, TRUST2 review) — navbar logo squeezed at 390 px
   before scrolling.** On ≤1024 px the compact mark sat at opacity 0,
   absolutely positioned in a 0-wide wrapper (16×26), until the first

@@ -2,7 +2,6 @@
 
 ```bash
 # ── REPOS ──────────────────────────────────────────────────
-helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo add cert-manager https://charts.jetstack.io
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
@@ -13,29 +12,30 @@ helm repo remove old-repo
 # ── SEARCH ─────────────────────────────────────────────────
 helm search repo nginx                         # Search added repos
 helm search hub postgresql                     # Search Artifact Hub
-helm show chart bitnami/postgresql             # Chart metadata
-helm show values bitnami/postgresql            # All configurable values
-helm show values bitnami/postgresql > vals.yaml  # Save to file for editing
+CHART=oci://ghcr.io/stefanprodan/charts/podinfo   # a small demo chart
+helm show chart $CHART                         # Chart metadata
+helm show values $CHART                        # All configurable values
+helm show values $CHART > vals.yaml            # Save to file for editing
 
 # ── INSTALL ────────────────────────────────────────────────
 helm install RELEASE CHART
-helm install my-app bitnami/nginx
-helm install my-app bitnami/nginx --values my-values.yaml
-helm install my-app bitnami/nginx --set service.type=LoadBalancer
-helm install my-app bitnami/nginx --set service.type=LB,replicas=3
-helm install my-app bitnami/nginx --version 15.0.0    # Pin version
-helm install my-app bitnami/nginx -n production --create-namespace
+helm install my-app $CHART
+helm install my-app $CHART --values my-values.yaml
+helm install my-app $CHART --set service.type=LoadBalancer
+helm install my-app $CHART --set service.type=LoadBalancer,replicaCount=3
+helm install my-app $CHART --version 6.11.2            # Pin version
+helm install my-app $CHART -n production --create-namespace
 helm install my-app ./local-chart                      # Local chart
 helm install my-app oci://ghcr.io/org/charts/my-app   # OCI registry
-helm upgrade --install my-app bitnami/nginx            # Install or upgrade
+helm upgrade --install my-app $CHART                    # Install or upgrade
 
 # ── UPGRADE ────────────────────────────────────────────────
-helm upgrade my-app bitnami/nginx --values my-values.yaml
-helm upgrade my-app bitnami/nginx --reuse-values        # Keep current values
-helm upgrade my-app bitnami/nginx --reset-values        # Back to chart defaults
-helm upgrade my-app bitnami/nginx --force               # Force pod restart
-helm upgrade my-app bitnami/nginx --atomic              # Rollback on failure
-helm upgrade my-app bitnami/nginx --timeout 10m         # Increase timeout
+helm upgrade my-app $CHART --values my-values.yaml
+helm upgrade my-app $CHART --reuse-values               # Keep current values
+helm upgrade my-app $CHART --reset-values               # Back to chart defaults
+helm upgrade my-app $CHART --force-replace              # Replace resources (Helm 3: --force)
+helm upgrade my-app $CHART --rollback-on-failure        # Roll back on failure (Helm 3: --atomic)
+helm upgrade my-app $CHART --timeout 10m                # Increase timeout
 
 # ── STATUS ─────────────────────────────────────────────────
 helm list                                      # All releases (current ns)
@@ -62,7 +62,7 @@ helm create my-chart                           # Scaffold new chart
 helm lint my-chart/                            # Check for errors
 helm template my-chart/ --values vals.yaml     # Render without installing
 helm template my-chart/ --debug                # Verbose rendering
-helm template my-chart/ | kubectl apply --dry-run=client -f -  # K8s validation
+helm template my-chart/ | kubectl apply --dry-run=server -f -  # Checked by the API server
 helm package my-chart/                         # Create .tgz for distribution
 helm dependency update my-chart/               # Download dependencies
 

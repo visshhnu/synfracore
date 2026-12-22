@@ -14,7 +14,7 @@ Check whether the value is also being set via `--set` on the command line (often
 
 ## Is `helm install --dry-run` sufficient to confirm a chart upgrade is safe before applying it in production?
 
-It confirms the rendered manifests are syntactically valid and will be accepted by the Kubernetes API — it doesn't simulate operational consequences like a StatefulSet field change forcing pod recreation, or other behavioral effects of the actual change. For anything touching stateful workloads or genuinely risky changes, `helm diff` (showing the actual field-by-field difference against the running release) provides more useful information than `--dry-run` alone.
+With `--dry-run=client` it only renders the templates; with `--dry-run=server` the Kubernetes API server also checks that it would accept the manifests. Either way it doesn't simulate operational consequences like a StatefulSet field change forcing pod recreation, or other behavioral effects of the actual change. For anything touching stateful workloads or genuinely risky changes, `helm diff` (showing the actual field-by-field difference against the running release) provides more useful information than `--dry-run` alone.
 
 ## Why does this guide emphasize using `_helpers.tpl` instead of just writing the same labels directly in every template file?
 

@@ -118,11 +118,12 @@ filter {
   # Parse JSON logs
   json { source => "message" }
 
-  # Add timestamp
-  date { match => ["timestamp", "ISO8601"] }
+  # Use the time from the log line (Apache/nginx format)
+  date { match => ["timestamp", "dd/MMM/yyyy:HH:mm:ss Z"] }
 
-  # Enrich with GeoIP
-  geoip { source => "client_ip" }
+  # Enrich with GeoIP. Since Logstash 8, grok uses ECS field names:
+  # the client IP is [source][address] (older guides: clientip)
+  geoip { source => "[source][address]" target => "[source]" }
 
   # Drop health check logs
   if [path] =~ "/health" { drop {} }

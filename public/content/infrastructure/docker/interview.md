@@ -31,7 +31,7 @@ ENV APP_ENV=production                     # Runtime environment variable
 WORKDIR /app                               # Sets working directory
 
 COPY package*.json ./                      # Copy files (uses cache well)
-RUN npm ci --only=production               # Execute command (creates layer)
+RUN npm ci --omit=dev                        # Execute command (creates layer)
 
 COPY . .                                   # Copy remaining source
 
@@ -56,7 +56,7 @@ CMD ["node", "server.js"]                  # Default command (overridable)
 1. **Multi-stage builds** — biggest impact:
 ```dockerfile
 # Build stage
-FROM node:18 AS builder
+FROM node:24 AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -64,7 +64,7 @@ COPY . .
 RUN npm run build
 
 # Production stage — only final artifacts
-FROM node:18-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules
@@ -73,7 +73,7 @@ CMD ["node", "dist/server.js"]
 # Result: 1.2GB → 120MB
 ```
 
-2. **Use slim/alpine base images**: `node:18-alpine` vs `node:18` saves ~800MB
+2. **Use slim/alpine base images**: `node:24-alpine` vs `node:24` saves ~800MB
 3. **Order layers by change frequency**: `COPY package.json` before `COPY .` — npm install layer cached unless package.json changes
 4. **`.dockerignore`**: Exclude `node_modules`, `.git`, `*.log`, `tests/`
 5. **Combine RUN commands**: `RUN apt-get update && apt-get install -y pkg1 pkg2 && rm -rf /var/lib/apt/lists/*`
@@ -83,10 +83,9 @@ CMD ["node", "dist/server.js"]
 
 **Q: What is Docker Compose? When would you use it vs Kubernetes?**
 
-Docker Compose defines and runs multi-container applications with a single `docker-compose.yml`:
+Docker Compose defines and runs multi-container applications with a single `compose.yaml` (older name: `docker-compose.yml`):
 
 ```yaml
-version: '3.8'
 services:
   app:
     build: .

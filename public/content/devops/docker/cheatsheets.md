@@ -31,7 +31,7 @@ docker image prune -a
 docker volume prune
 
 # Multi-stage Dockerfile example
-FROM node:20 AS builder
+FROM node:24 AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -42,7 +42,7 @@ COPY . .
 RUN npm run build
 RUN npm prune --omit=dev
 
-FROM node:20-slim AS runtime
+FROM node:24-slim AS runtime
 RUN useradd -r -u 1001 appuser
 WORKDIR /app
 COPY --from=builder /app/dist ./dist

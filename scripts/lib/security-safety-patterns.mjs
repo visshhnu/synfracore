@@ -226,7 +226,7 @@ export function scanText(text, { allowlisted = false } = {}) {
   return out;
 }
 
-// SEC1b follow-up: lab data files (lib/data/labs.ts, lib/data/labs/*.ts).
+// SEC1b follow-up: lab data files (lib/data/labs/*.ts).
 // Lab steps are TypeScript objects: commands sit either at the start of a
 // line inside a template literal (`code: \`...\``) or inside a one-line
 // "..." / '...' / `...` string. Level 1 is tested on every raw line AND on

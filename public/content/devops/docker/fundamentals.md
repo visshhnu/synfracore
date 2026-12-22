@@ -14,7 +14,7 @@ docker run nginx       # running this again creates a SECOND, independent contai
 ## Writing a Dockerfile — the instructions that actually matter
 
 ```dockerfile
-FROM node:20-slim
+FROM node:24-slim
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev

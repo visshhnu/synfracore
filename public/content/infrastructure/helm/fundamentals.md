@@ -33,26 +33,26 @@ Chart structure:
 ## Install and Manage
 
 ```bash
-# Add repository
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm repo add stable https://charts.helm.sh/stable
+# Add a repository (charts in an OCI registry need no repo add)
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update                             # Refresh repo indexes
+CHART=oci://ghcr.io/stefanprodan/charts/podinfo   # a small demo chart
 
 # Search
 helm search repo nginx                       # Search repos
 helm search hub prometheus                   # Search Artifact Hub
-helm show values bitnami/nginx              # Show all configurable values
+helm show values $CHART                      # Show all configurable values
 
 # Install
-helm install my-nginx bitnami/nginx         # Install with default values
-helm install my-nginx bitnami/nginx --values my-values.yaml
-helm install my-nginx bitnami/nginx --set service.type=LoadBalancer
-helm install my-nginx bitnami/nginx --namespace web --create-namespace
-helm install my-nginx bitnami/nginx --version 15.0.0  # Pin version
+helm install my-app $CHART                   # Install with default values
+helm install my-app $CHART --values my-values.yaml
+helm install my-app $CHART --set service.type=LoadBalancer
+helm install my-app $CHART --namespace web --create-namespace
+helm install my-app $CHART --version 6.11.2  # Pin version
 
 # Upgrade
-helm upgrade my-nginx bitnami/nginx --values my-values.yaml
-helm upgrade --install my-nginx bitnami/nginx  # Install if not exists, else upgrade
+helm upgrade my-app $CHART --values my-values.yaml
+helm upgrade --install my-app $CHART         # Install if not exists, else upgrade
 
 # Status and inspection
 helm list                                    # All releases

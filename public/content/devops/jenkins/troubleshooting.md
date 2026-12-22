@@ -28,7 +28,7 @@ kind: Pod
 spec:
   containers:
   - name: docker
-    image: docker:26
+    image: docker:29
     command: ['sleep', 'infinity']
 '''
     }

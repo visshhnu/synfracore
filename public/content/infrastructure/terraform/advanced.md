@@ -57,7 +57,7 @@ module "vpc" {
   source  = "../../modules/vpc"   # Local module
   # OR
   source  = "terraform-aws-modules/vpc/aws"  # Registry module
-  version = "~> 5.0"
+  version = "~> 6.0"
 
   name = "prod-vpc"
   cidr = "10.0.0.0/16"
@@ -108,7 +108,7 @@ resource "aws_instance" "web" {
 ## Remote State & State Locking
 
 ```hcl
-# Backend configuration — S3 with DynamoDB locking
+# Backend configuration — S3 with S3-native locking
 terraform {
   backend "s3" {
     bucket         = "mycompany-terraform-state"
@@ -117,12 +117,13 @@ terraform {
     encrypt        = true
     kms_key_id     = "arn:aws:kms:us-east-1:123456789:key/..."
 
-    # State locking — prevents concurrent applies
-    dynamodb_table = "terraform-state-locks"
+    # State locking — prevents concurrent applies (Terraform 1.11+;
+    # replaces the deprecated dynamodb_table argument)
+    use_lockfile   = true
   }
 }
 
-# Create the S3 bucket and DynamoDB table (bootstrap)
+# Create the S3 bucket (bootstrap) — no DynamoDB table needed
 resource "aws_s3_bucket" "terraform_state" {
   bucket = "mycompany-terraform-state"
 }
@@ -134,15 +135,6 @@ resource "aws_s3_bucket_versioning" "terraform_state" {
   }
 }
 
-resource "aws_dynamodb_table" "terraform_locks" {
-  name         = "terraform-state-locks"
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "LockID"
-  attribute {
-    name = "LockID"
-    type = "S"
-  }
-}
 ```
 
 ## Dynamic Blocks & For Expressions

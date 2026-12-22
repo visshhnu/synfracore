@@ -9,17 +9,18 @@ name: my-app
 version: 1.2.0
 appVersion: "2.5.1"
 dependencies:
+  # registry.example.com stands for your organisation's chart registry
   - name: postgresql
-    version: "14.x.x"
-    repository: https://charts.bitnami.com/bitnami
+    version: "16.x.x"
+    repository: oci://registry.example.com/charts
     condition: postgresql.enabled    # Optional: only install if value is true
   - name: redis
-    version: "18.x.x"
-    repository: https://charts.bitnami.com/bitnami
+    version: "21.x.x"
+    repository: oci://registry.example.com/charts
     alias: cache                     # Reference as 'cache' in values.yaml
-  - name: common
-    version: "2.x.x"
-    repository: https://charts.bitnami.com/bitnami
+  - name: podinfo                    # a real public chart you can try
+    version: "6.x.x"
+    repository: oci://ghcr.io/stefanprodan/charts
 ```
 
 ```bash

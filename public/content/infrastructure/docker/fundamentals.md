@@ -60,7 +60,7 @@ docker top mynginx             # Processes in container
 # Example: Node.js application
 
 # Base image - always use specific versions in production
-FROM node:20-alpine
+FROM node:24-alpine
 
 # Set working directory inside container
 WORKDIR /app
@@ -69,7 +69,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Copy application code
 COPY . .
@@ -109,7 +109,7 @@ docker run -d -v dbdata:/var/lib/mysql mysql:8
 
 # Bind mounts (host path, best for development)
 docker run -d -v /host/path:/container/path nginx
-docker run -d -v $(pwd):/app node:20 npm run dev
+docker run -d -v $(pwd):/app node:24 npm run dev
 
 # tmpfs (in-memory, for sensitive data)
 docker run -d --tmpfs /tmp:noexec,size=100m myapp

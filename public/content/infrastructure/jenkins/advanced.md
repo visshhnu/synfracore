@@ -17,7 +17,7 @@ def call(Map config) {
                   --namespace ${namespace} \
                   --set image.tag=${imageTag} \
                   --values ${helmChart}/values-${environment}.yaml \
-                  --wait --timeout 10m --atomic
+                  --wait --timeout 10m --rollback-on-failure
             """
         }
     }
@@ -339,11 +339,11 @@ pipeline {
 spec:
   containers:
   - name: build
-    image: node:20-alpine
+    image: node:24-alpine
     command: ['cat']
     tty: true
   - name: docker
-    image: docker:24-dind
+    image: docker:29-dind
     securityContext:
       privileged: true
   - name: helm

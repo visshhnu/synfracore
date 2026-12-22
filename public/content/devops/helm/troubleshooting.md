@@ -120,8 +120,8 @@ kubectl create secret docker-registry regcred     --docker-server=registry.examp
 ```
 
 **Prevention:**
-- Use `--atomic` flag: rolls back automatically on failure
+- Use `--rollback-on-failure` (Helm 3: `--atomic`): rolls back automatically on failure
 - Use `--wait`: waits for pods to be ready before marking success
 ```bash
-helm upgrade --install myapp ./chart --atomic --wait --timeout=5m
+helm upgrade --install myapp ./chart --rollback-on-failure --wait --timeout=5m
 ```

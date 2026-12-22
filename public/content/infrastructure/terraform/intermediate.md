@@ -177,7 +177,7 @@ resource "aws_s3_bucket" "logs" {
 ## Remote State and State Locking
 
 ```hcl
-# backend.tf — store state in S3, lock with DynamoDB
+# backend.tf — store state in S3, lock with S3-native locking
 terraform {
   backend "s3" {
     bucket         = "my-terraform-state"
@@ -185,7 +185,7 @@ terraform {
     region         = "us-east-1"
     encrypt        = true
     kms_key_id     = "arn:aws:kms:us-east-1:123456789:key/mrk-..."
-    dynamodb_table = "terraform-state-lock"
+    use_lockfile   = true   # Terraform 1.11+; dynamodb_table is deprecated
   }
 }
 

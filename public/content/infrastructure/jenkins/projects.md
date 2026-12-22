@@ -10,7 +10,7 @@ Pipeline that enforces 80% code coverage -- fails the build if coverage drops be
 
 ```groovy
 pipeline {
-    agent { docker { image "node:20-alpine" } }
+    agent { docker { image "node:24-alpine" } }
     environment {
         DOCKER_CREDS = credentials("dockerhub-creds")
         IMAGE        = "yourdockerhub/nodeapp"

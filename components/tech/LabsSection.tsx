@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import LabEnvironment from "./LabEnvironment";
 import QuizEnvironment from "./QuizEnvironment";
-import { type Lab } from "@/lib/data/labs";
+import type { Lab } from "@/lib/data/labs/devops";
 import { type QuizSet } from "@/lib/data/quizzes";
 
 // Map academy to the correct lab group file for code-splitting

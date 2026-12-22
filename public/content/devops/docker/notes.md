@@ -33,7 +33,7 @@ Non-root USER — default, not optional — limits blast radius of a
 ## Compose — Local Multi-Container Dev
 
 ```
-docker-compose.yml — declarative multi-service definition
+compose.yaml — declarative multi-service definition (older name: docker-compose.yml)
 .env files — local secrets/config, NOT hardcoded into compose file
 depends_on: condition: service_healthy — prevents startup race
   conditions (a common real bug without this)

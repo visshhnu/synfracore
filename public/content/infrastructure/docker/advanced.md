@@ -71,7 +71,6 @@ docker run -v $(pwd)/config.yml:/app/config.yml myapp
 ### Volume in Docker Compose
 
 ```yaml
-version: "3.8"
 services:
   db:
     image: postgres:15
@@ -137,9 +136,7 @@ docker network rm mynetwork
 ## Docker Compose — Production Patterns
 
 ```yaml
-# docker-compose.yml
-version: "3.8"
-
+# compose.yaml
 services:
   nginx:
     image: nginx:alpine

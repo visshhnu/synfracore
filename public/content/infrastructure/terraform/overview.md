@@ -97,12 +97,12 @@ terraform state rm aws_instance.old     # remove from state (NOT from cloud)
 ```hcl
 # terraform/providers.tf
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = ">= 1.11.0"   # use_lockfile below needs 1.11+
   
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
   }
   
@@ -111,7 +111,7 @@ terraform {
     bucket         = "my-company-terraform-state"
     key            = "prod/us-east-1/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "terraform-state-lock"  # prevents concurrent applies
+    use_lockfile   = true                    # prevents concurrent applies
     encrypt        = true
   }
 }

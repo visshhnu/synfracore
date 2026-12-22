@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+// check:lesson-facts (LESSON1, 2026-12-22). LAB1 corrected outdated facts in
+// the DevOps labs (lib/data/labs/devops.ts, guarded by test:labs). LESSON1
+// made the same corrections in the lesson pages for Docker, Jenkins, Helm,
+// Terraform and the ELK Stack. This guard keeps them from coming back.
+//
+// Scope: every .md file under public/content/{devops,infrastructure}/
+// {docker,jenkins,helm,terraform,elk-stack}/, both the files the content
+// registry serves today and the shadowed copies it could serve after a
+// registry change. Each rule is checked line by line; `code: true` rules
+// apply only inside ``` fences (prose may name an old flag to explain it).
+// A rule's `unless` lets a line that explains the old form pass.
+//
+// Sources (checked 2026-12-22) are in docs/OPERATIONAL-GUIDE.md, guard 59.
+// To change a rule, update the version or source there too.
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const ROOT = process.cwd();
+const TECHS = ["docker", "jenkins", "helm", "terraform", "elk-stack"];
+const DIRS = ["devops", "infrastructure"].flatMap((r) => TECHS.map((t) => join(ROOT, "public/content", r, t)));
+
+const RULES = [
+  { re: /^\s*version:\s*['"]?[23](\.\d+)?['"]?\s*$/, why: "Compose `version:` line is obsolete (Compose spec)" },
+  { re: /docker-compose/, unless: /\bolder\b/i, why: "use `docker compose` and compose.yaml (old name only with \"older\")" },
+  { re: /\bnode:(1\d|20|2[135])\b/, why: "Node.js version past its end of life (use node:24)" },
+  { re: /\bdynamodb_table\s*=/, why: "DynamoDB state locking is deprecated (use_lockfile = true, Terraform 1.11+)" },
+  { re: /charts\.helm\.sh\/stable|helm repo add stable\b/, why: "Helm stable repository is a read-only archive since 2020" },
+  { re: /charts\.bitnami\.com|\bbitnami\//, why: "Bitnami images moved to bitnamilegacy in Aug 2025; use another chart" },
+  { re: /docker\.elastic\.co\/[\w/-]+:[5-8]\.|artifacts\.elastic\.co\/packages\/[5-8]\.x|elastic-[5-8]\.x\.list/, why: "Elastic Stack before 9.x (current 9.6.0)" },
+  { re: /^\s*-\s*type:\s*log\s*$/, why: "Filebeat log input was removed in 9.0 (use filestream with an id)" },
+  { re: /api\/index_patterns|\bindex patterns?\b/i, unless: /formerly/i, why: "Kibana index patterns are now data views" },
+  { re: /npm (ci|install) [^`\n]*--(only=)?production\b/, why: "npm --production is deprecated (use --omit=dev)" },
+  { re: /docker\.sock:\//, why: "mounting the host Docker socket gives the container control of the host" },
+  { re: /lts-jdk(8|11|17)\b|openjdk-(8|11|17)-jre|\bopenjdk:\d/, why: "Jenkins no longer supports Java 17 (use 21 or 25); openjdk images are deprecated" },
+  { re: /get-helm-3|helm-v3\.\d/, why: "Helm 3 installer; current is Helm 4" },
+  { re: /\bdocker:(1\d|2[0-8])(-dind)?\b/, why: "old Docker image (current Engine is 29.x)" },
+  { re: /Docker version 2[0-8]\.|Compose version v[1-4]\./, why: "old Docker/Compose version in sample output" },
+  { re: /--atomic\b/, code: true, unless: /Helm 3/, why: "Helm 4 renamed --atomic to --rollback-on-failure" },
+  { re: /\bhelm\b[^#\n]*--dry-run(?![=\w-])/, code: true, why: "Helm 4: say --dry-run=client or --dry-run=server" },
+  { re: /maxUnavailable\s*[=:]\s*1\s*,\s*maxSurge\s*[=:]\s*1|default[^.\n]{0,60}max(Unavailable|Surge)\W{1,4}1\b/i, why: "rolling-update default is 25% / 25%" },
+];
+
+function scan(text) {
+  const out = [];
+  let inCode = false;
+  text.split(/\r?\n/).forEach((line, i) => {
+    if (/^\s*```/.test(line)) { inCode = !inCode; return; }
+    for (const r of RULES) {
+      if (r.code && !inCode) continue;
+      if (r.re.test(line) && !(r.unless && r.unless.test(line))) out.push({ line: i + 1, why: r.why });
+    }
+  });
+  return out;
+}
+
+function selfTest() {
+  const fence = (s) => "```\n" + s + "\n```";
+  const bad = [
+    'version: "3.8"', "version: '3'", "docker-compose up -d", "cat > docker-compose.yml << 'EOF'",
+    "FROM node:20-alpine", "FROM node:18", "image: node:20.11-alpine3.19", '    dynamodb_table = "locks"',
+    "helm repo add stable https://charts.helm.sh/stable", "helm install x bitnami/nginx",
+    "repository: https://charts.bitnami.com/bitnami", "image: docker.elastic.co/kibana/kibana:8.12.0",
+    "https://artifacts.elastic.co/packages/8.x/apt stable main", "  - type: log",
+    "# List index patterns", "curl kibana:5601/api/index_patterns/_find", "RUN npm ci --only=production",
+    "args '-v /var/run/docker.sock:/var/run/docker.sock'", "jenkins/jenkins:lts-jdk17", "FROM openjdk:17-jre-slim",
+    "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash", "image: docker:24-dind",
+    "docker --version   # Docker version 25.x.x", fence("helm upgrade x ./c --atomic"),
+    fence("helm install x ./c --dry-run --debug"), "the default is maxUnavailable=1, maxSurge=1",
+  ];
+  const good = [
+    "services:", "compose.yaml — (older name: docker-compose.yml)", "FROM node:24-alpine", "FROM node:24.24-alpine3.25",
+    "    use_lockfile   = true", "CHART=oci://ghcr.io/stefanprodan/charts/podinfo", "image: docker.elastic.co/kibana/kibana:9.6.0",
+    "  - type: filestream", '# List data views (formerly "index patterns")', '"index_patterns": ["logs-*"],',
+    "RUN npm ci --omit=dev", "// No docker.sock mount: sharing the host's socket", "jenkins/jenkins:lts-jdk21",
+    "image: docker:29-dind", "Helm 3 called this flag `--atomic`", fence("helm x --rollback-on-failure  # (Helm 3: --atomic)"),
+    fence("helm install x ./c --dry-run=client --debug"), "## Is `helm install --dry-run` sufficient?",
+    "      maxSurge: 1", "kubectl apply --dry-run=server -f -", "version: 2.1.0  # chart version",
+  ];
+  const fails = [];
+  for (const s of bad) if (scan(s).length === 0) fails.push(`self-test: not caught: ${s}`);
+  for (const s of good) if (scan(s).length) fails.push(`self-test: false alarm (${scan(s)[0].why}): ${s}`);
+  return { fails, n: bad.length + good.length };
+}
+
+function walk(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walk(join(dir, d.name)) : d.name.endsWith(".md") ? [join(dir, d.name)] : []);
+}
+
+{
+  const { fails, n } = selfTest();
+  const files = DIRS.flatMap(walk);
+  const problems = [...fails];
+  for (const f of files) for (const p of scan(readFileSync(f, "utf8"))) problems.push(`${relative(ROOT, f).replace(/\\/g, "/")}:${p.line}: ${p.why}`);
+  if (problems.length) {
+    console.error(`check:lesson-facts — ${problems.length} problem(s):`);
+    for (const p of problems) console.error("  " + p);
+    process.exit(1);
+  }
+  console.log(`check:lesson-facts — ${files.length} lesson files, ${RULES.length} rules, ${n} self-tests: OK`);
+}

@@ -30,14 +30,14 @@ terraform {
     bucket         = "mycompany-terraform-state"
     key            = "webapp/production/terraform.tfstate"
     region         = "ap-south-1"
-    dynamodb_table = "terraform-locks"
+    use_lockfile   = true
     encrypt        = true
   }
 }
 ```
 
 ### Steps
-1. Create S3 bucket + DynamoDB table for remote state first
+1. Create the S3 bucket for remote state first (with versioning on)
 2. Write VPC module: subnets, IGW, NAT, route tables
 3. Write EC2 module: Launch Template + ASG + ALB
 4. Write RDS module in private subnet
@@ -57,12 +57,12 @@ terraform {
 ```hcl
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
-  version = "~> 20.0"
+  version = "~> 21.0"
 
-  cluster_name    = "prod-cluster"
-  cluster_version = "1.30"
-  vpc_id          = module.vpc.vpc_id
-  subnet_ids      = module.vpc.private_subnets
+  name               = "prod-cluster"     # v21 renamed cluster_name
+  kubernetes_version = "1.37"             # v21 renamed cluster_version; check EKS supported versions
+  vpc_id             = module.vpc.vpc_id
+  subnet_ids         = module.vpc.private_subnets
 
   eks_managed_node_groups = {
     workers = {
@@ -139,7 +139,7 @@ module "security_baseline" {
 ---
 
 ## Portfolio Checklist
-- [ ] Remote state in S3 with DynamoDB locking (never local tfstate)
+- [ ] Remote state in S3 with `use_lockfile` locking (never local tfstate)
 - [ ] No hardcoded credentials anywhere
 - [ ] `terraform plan` shows zero changes after clean apply (idempotent)
 - [ ] Pre-commit hooks: terraform fmt, validate, tflint

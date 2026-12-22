@@ -75,11 +75,11 @@ Order Dockerfile instructions from least to most frequently changing, to maximiz
 ### Module 03 — Docker Compose
 *Multi-container local development*
 
-Docker Compose defines multi-container applications declaratively — perfect for local development environments that need several services running together (an app, a database, a cache). Define services, their images, environment variables, volumes, and network connections in one `docker-compose.yml`; `.env` files hold local secrets/config without hardcoding them into the compose file itself.
+Docker Compose defines multi-container applications declaratively — perfect for local development environments that need several services running together (an app, a database, a cache). Define services, their images, environment variables, volumes, and network connections in one `compose.yaml` (the preferred name; Compose still reads `docker-compose.yml` in older projects) and run it with `docker compose` (with a space; older guides use the separate `docker-compose` program); `.env` files hold local secrets/config without hardcoding them into the compose file itself.
 
 **Topics covered:**
 
-- docker-compose.yml structure — 🟢 Beginner
+- compose.yaml structure — 🟢 Beginner
 - Services, networks, volumes — 🟡 Intermediate
 - Environment variables and secrets — 🟡 Intermediate
 
@@ -102,9 +102,9 @@ docker run --rm myapp:latest du -sh /app 2>/dev/null
 # build fix, not an application code fix
 
 # Step 3: Rebuild as multi-stage, minimal runtime base
-# FROM node:20 AS builder          <- full toolchain here
+# FROM node:24 AS builder          <- full toolchain here
 # ... build steps ...
-# FROM node:20-slim                <- runtime stage, nothing extra
+# FROM node:24-slim                <- runtime stage, nothing extra
 # COPY --from=builder /app/dist ./dist
 
 # Step 4: Verify the fix actually worked

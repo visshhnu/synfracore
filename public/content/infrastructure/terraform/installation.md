@@ -6,7 +6,7 @@
 ```bash
 brew tap hashicorp/tap
 brew install hashicorp/tap/terraform
-terraform --version   # Terraform v1.7.x
+terraform --version   # Terraform v1.17.x
 ```
 
 ### Ubuntu / Debian
@@ -68,7 +68,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
   }
 }

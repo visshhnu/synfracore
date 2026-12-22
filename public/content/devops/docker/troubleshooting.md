@@ -64,7 +64,7 @@ docker build --progress=plain .       # verbose output
 **Fix patterns:**
 ```dockerfile
 # Pin base image digest to avoid floating tags
-FROM node:20@sha256:abc123...
+FROM node:24@sha256:abc123...
 
 # Pin dependency versions
 COPY package-lock.json ./
@@ -141,7 +141,7 @@ docker system prune -f --volumes
 ## Prevention Tips
 - Always use `.dockerignore` to exclude `node_modules`, `.git`, build artifacts
 - Use multi-stage builds to keep final image small
-- Pin base image versions: `FROM node:20.11-alpine3.19` not `FROM node:latest`
+- Pin base image versions: `FROM node:24.24-alpine3.25` not `FROM node:latest`
 - Set resource limits: `docker run --memory=512m --cpus=0.5`
 - Use `--restart=unless-stopped` for production containers
 - Regularly run `docker system prune` in CI to prevent disk accumulation

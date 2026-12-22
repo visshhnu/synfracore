@@ -145,8 +145,8 @@ curl -X POST "kibana:5601/api/saved_objects/_import" \
   -H "kbn-xsrf: true" \
   --form file=@export.ndjson
 
-# List index patterns
-curl kibana:5601/api/index_patterns/_find
+# List data views (formerly "index patterns")
+curl kibana:5601/api/data_views
 
 # ── LOGSTASH ──────────────────────────────────────────────
 systemctl status logstash

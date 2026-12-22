@@ -61,8 +61,6 @@ helm template my-app ./chart \
 # Helmfile — manage multiple Helm releases declaratively
 # helmfile.yaml
 repositories:
-  - name: bitnami
-    url: https://charts.bitnami.com/bitnami
   - name: ingress-nginx
     url: https://kubernetes.github.io/ingress-nginx
 

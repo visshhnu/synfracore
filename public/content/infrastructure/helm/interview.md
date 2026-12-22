@@ -45,8 +45,8 @@ version: 1.2.0        # Chart version
 appVersion: "2.5.1"   # Application version
 dependencies:
   - name: postgresql
-    version: "12.1.0"
-    repository: "https://charts.bitnami.com/bitnami"
+    version: "16.1.0"
+    repository: "oci://registry.example.com/charts"   # your chart registry
 ```
 
 ---
@@ -106,17 +106,19 @@ helm install release-name ./chart --namespace dev
 helm upgrade release-name ./chart --set image.tag=v2.0
 
 # Install if not exists, upgrade if exists (most common in CI/CD)
-# --atomic rolls back automatically if the upgrade fails
+# --rollback-on-failure rolls back automatically if the upgrade fails
+# (Helm 3 called it --atomic; Helm 4 still accepts that with a warning)
 helm upgrade --install release-name ./chart \
   --namespace prod \
   --create-namespace \
   --values values-prod.yaml \
   --set image.tag=$IMAGE_TAG \
-  --atomic \
+  --rollback-on-failure \
   --timeout 5m
 
 # Dry run (see what would be deployed without applying)
-helm upgrade --install release-name ./chart --dry-run --debug
+# client = render only; server = also checked by the API server
+helm upgrade --install release-name ./chart --dry-run=server --debug
 ```
 
 ---
@@ -200,13 +202,14 @@ Use cases: DB migrations before upgrade, send notification after install, cleanu
 ```yaml
 # Chart.yaml
 dependencies:
+  # registry.example.com stands for your organisation's chart registry
   - name: postgresql
-    version: "12.x.x"
-    repository: "https://charts.bitnami.com/bitnami"
+    version: "16.x.x"
+    repository: "oci://registry.example.com/charts"
     condition: postgresql.enabled   # Only install if values.postgresql.enabled=true
   - name: redis
-    version: "17.x.x"
-    repository: "https://charts.bitnami.com/bitnami"
+    version: "21.x.x"
+    repository: "oci://registry.example.com/charts"
 ```
 
 ```bash
@@ -236,7 +239,7 @@ helm lint ./mychart
 helm template release-name ./mychart --values values-test.yaml
 
 # Dry run against cluster (validates against K8s API)
-helm install test-release ./mychart --dry-run --debug
+helm install test-release ./mychart --dry-run=client --debug
 
 # Run Helm tests (pods that verify installation)
 helm test release-name
@@ -268,7 +271,7 @@ Helm keeps release history (configurable with `--history-max`).
 helm history release-name          # Show all revisions
 helm rollback release-name 2       # Rollback to revision 2
 helm rollback release-name         # Rollback to previous revision
-helm upgrade --atomic ./chart      # Auto-rollback if upgrade fails
+helm upgrade --rollback-on-failure release-name ./chart   # Auto-rollback if upgrade fails
 ```
 
 Helm stores release history as Secrets in Kubernetes. Each revision = one Secret.
@@ -283,7 +286,7 @@ Repository: chart store
 COMMANDS:
 install: first deploy | upgrade: update | rollback: revert
 upgrade --install: idempotent (CI/CD standard)
---dry-run: preview | --atomic: rollback on fail | lint: validate
+--dry-run=client|server: preview | --rollback-on-failure (Helm 3: --atomic): rollback on fail | lint: validate
 
 TEMPLATES:
 {{ .Values.key }}: access values

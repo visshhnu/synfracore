@@ -149,7 +149,7 @@ spec:
       serviceAccountName: filebeat
       containers:
       - name: filebeat
-        image: docker.elastic.co/beats/filebeat:8.12.0
+        image: docker.elastic.co/beats/filebeat:9.6.0
         args: ["-c", "/etc/filebeat.yml", "-e"]
         env:
         - name: NODE_NAME

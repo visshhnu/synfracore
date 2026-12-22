@@ -34,7 +34,7 @@ Jenkins builds YOUR application. If you don't understand how to build it manuall
 Modern Jenkins uses Docker agents — each pipeline stage runs in a fresh Docker container. You should understand:
 - What a Docker image is
 - `docker build`, `docker run`, `docker push`
-- `docker-compose` basics
+- Docker Compose (`docker compose`) basics
 
 ## Nice to Have
 

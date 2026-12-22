@@ -44,14 +44,12 @@ Kubernetes Cluster
 
 ```bash
 # Install Helm
-curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
 
 # Verify
 helm version
 
 # Add popular repositories
-helm repo add stable https://charts.helm.sh/stable
-helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 
@@ -307,7 +305,7 @@ helm upgrade --install myapp ./helm/myapp \
       --set image.tag=${{ github.sha }} \
       --values helm/values-${{ env.ENVIRONMENT }}.yaml \
       --wait --timeout 10m \
-      --atomic        # Rollback automatically if deploy fails
+      --rollback-on-failure   # Roll back automatically if deploy fails
 ```
 
 ## Interview Questions
@@ -315,8 +313,8 @@ helm upgrade --install myapp ./helm/myapp \
 **What is the difference between `helm install` and `helm upgrade --install`?**
 `helm install` fails if the release already exists. `helm upgrade --install` is idempotent — it installs on first run and upgrades on subsequent runs. Always use `helm upgrade --install` in CI/CD pipelines so they work regardless of whether it's the first deployment or the hundredth.
 
-**What does `--atomic` do in Helm?**
-If the deployment fails (pods don't become ready within the timeout), Helm automatically rolls back to the previous successful release. Without `--atomic`, a failed upgrade leaves the release in a failed state. Always use `--atomic` in production CI/CD to prevent partial deployments.
+**What does `--rollback-on-failure` do in Helm?**
+If the deployment fails (pods don't become ready within the timeout), Helm automatically rolls back to the previous successful release. Without it, a failed upgrade leaves the release in a failed state. Use it in production CI/CD to prevent partial deployments. Helm 3 called this flag `--atomic`; Helm 4 still accepts the old name but prints a deprecation warning.
 
 **How do you manage secrets with Helm?**
 Never put real secrets in values.yaml — it gets committed to Git. Options: pass secrets via `--set` from CI secrets at deploy time, use Helm Secrets plugin (encrypts values.yaml with SOPS), use External Secrets Operator (fetches from AWS Secrets Manager/Vault at runtime) — best for production, or use sealed-secrets (encrypt in Git, decrypt in cluster).

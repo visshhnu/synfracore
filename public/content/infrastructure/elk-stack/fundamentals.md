@@ -157,22 +157,28 @@ output {
 ```yaml
 # /etc/filebeat/filebeat.yml
 filebeat.inputs:
-  - type: log
+  # filestream replaces the log input (deprecated in 7.16, removed in 9.0).
+  # Each filestream input needs its own unique id.
+  - type: filestream
+    id: nginx-access
     paths:
       - /var/log/nginx/access.log
     fields:
       type: nginx
       service: web
 
-  - type: log
+  - type: filestream
+    id: myapp
     paths:
       - /var/log/app/*.log
     fields:
       service: myapp
-    multiline:            # Handle stack traces
-      pattern: '^\d{4}-\d{2}-\d{2}'
-      negate: true
-      match: after
+    parsers:
+      - multiline:        # Handle stack traces
+          type: pattern
+          pattern: '^\d{4}-\d{2}-\d{2}'
+          negate: true
+          match: after
 
 output.logstash:
   hosts: ["logstash:5044"]

@@ -11,8 +11,8 @@
 
 ```bash
 # Verify installation
-docker --version          # Docker version 25.x.x
-docker compose version    # Docker Compose version v2.x.x
+docker --version          # Docker version 29.x.x
+docker compose version    # Docker Compose version v5.x.x
 docker run hello-world    # Pulls and runs a test container
 ```
 
@@ -70,7 +70,7 @@ docker stop test && docker rm test
 
 # 3. Check compose works
 mkdir test-compose && cd test-compose
-cat > docker-compose.yml << 'EOF'
+cat > compose.yaml << 'EOF'
 services:
   web:
     image: nginx

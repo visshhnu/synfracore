@@ -237,14 +237,14 @@ Build in one stage, copy only the artifact to a smaller final image:
 
 ```dockerfile
 # Stage 1: Build (large image with build tools)
-FROM maven:3.8-openjdk-17 AS builder
+FROM maven:3.9-eclipse-temurin-21 AS builder
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Stage 2: Run (small image, only runtime)
-FROM openjdk:17-jre-slim
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=builder /app/target/myapp-1.0.jar app.jar
 EXPOSE 8080
@@ -338,7 +338,7 @@ RUN apt-get update && apt-get install -y \
 
 # 3. Order instructions from least to most frequently changing
 # (maximizes layer cache hits)
-FROM node:18-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY package.json .          # changes rarely
 RUN npm install              # cached if package.json unchanged

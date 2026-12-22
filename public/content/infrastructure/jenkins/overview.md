@@ -70,11 +70,11 @@ kind: Pod
 spec:
   containers:
   - name: docker
-    image: docker:24-dind
+    image: docker:29-dind
     securityContext:
       privileged: true
   - name: kubectl
-    image: bitnami/kubectl:1.29
+    image: alpine/k8s:1.37.4   # community toolbox image with kubectl and a shell
     command: ['cat']
     tty: true
 """
@@ -328,7 +328,7 @@ az ad sp credential reset --name jenkins-sp
 
 If you have Docker available, you can see the Controller/Agent split live in under 2 minutes:
 
-1. `docker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts-jdk17`
+1. `docker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts-jdk21`
 2. Open `http://localhost:8080` — the initial setup screen asks for an admin password, printed directly in the container's terminal output (`docker logs` if you missed it). This is the Controller starting up — no build work has happened yet, it's purely the coordination layer coming online.
 3. After setup, create a simple Freestyle project with one build step: `echo "hello from an agent"`. Click **Build Now**, then open the build's **Console Output**. That single line of output is the Controller having dispatched the job to an agent (in this minimal setup, the Controller's own built-in agent) and reporting back the result — the same coordination pattern the Architecture diagram above shows at production scale, just with one agent instead of three.
 

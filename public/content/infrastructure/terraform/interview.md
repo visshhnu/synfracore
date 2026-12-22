@@ -33,12 +33,12 @@ terraform {
     bucket         = "my-terraform-state"
     key            = "prod/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "terraform-locks"  # For state locking
+    use_lockfile   = true               # For state locking (1.11+)
     encrypt        = true
   }
 }
 ```
-S3 stores state, DynamoDB provides locking (prevents simultaneous applies).
+S3 stores state and also holds the lock file (`use_lockfile`, Terraform 1.11+), which prevents simultaneous applies. Older setups lock with a DynamoDB table (`dynamodb_table`), which is now deprecated.
 Alternatives: Terraform Cloud, GCS (GCP), Azure Blob Storage.
 
 ---
@@ -51,7 +51,7 @@ Modules are reusable, encapsulated sets of Terraform configurations. Every Terra
 # Calling a module
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.0"
+  version = "~> 6.0"
 
   name = "my-vpc"
   cidr = "10.0.0.0/16"
@@ -264,7 +264,7 @@ Only use `depends_on` when implicit dependencies can't capture the relationship.
 ## Revision Notes
 ```
 WORKFLOW: init → plan → apply → destroy
-STATE: maps config to real resources. Remote state in S3+DynamoDB.
+STATE: maps config to real resources. Remote state in S3 with use_lockfile.
 
 MODULES: reusable configs. source + version + inputs.
 WORKSPACES: multiple states, same config. Good for dev/prod. Prefer separate dirs for strict isolation.

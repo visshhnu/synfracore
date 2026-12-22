@@ -28,7 +28,7 @@
 
 ---
 
-### 5. (Domain: Compose) A multi-service `docker-compose.yml` has a web service that depends on a database, but the web service fails intermittently on startup with connection errors. What's the likely missing configuration?
+### 5. (Domain: Compose) A multi-service `compose.yaml` has a web service that depends on a database, but the web service fails intermittently on startup with connection errors. What's the likely missing configuration?
 
 **Answer:** `depends_on` with `condition: service_healthy` — a plain `depends_on` without a health condition only guarantees the database *container* has started, not that the database is actually ready to accept connections yet. Without the health-check condition, the web service can start and attempt to connect before the database has finished its own startup process, causing exactly this intermittent race condition.
 

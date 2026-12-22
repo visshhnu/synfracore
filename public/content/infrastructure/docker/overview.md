@@ -14,7 +14,7 @@ On a single host, the Docker Engine sits between the hardware and any number of 
 {
   "layout": "stack",
   "steps": [
-    { "label": "Containers (isolated from each other)", "sublabel": "Container A: Node.js App on node:20-alpine, port 3000 · Container B: Python API on python:3.12-slim, port 8000 · Container C: PostgreSQL on postgres:16-alpine, port 5432", "color": "blue" },
+    { "label": "Containers (isolated from each other)", "sublabel": "Container A: Node.js App on node:24-alpine, port 3000 · Container B: Python API on python:3.12-slim, port 8000 · Container C: PostgreSQL on postgres:16-alpine, port 5432", "color": "blue" },
     { "label": "Docker Engine (containerd + runc)", "color": "green" },
     { "label": "Hardware", "sublabel": "CPU · RAM · Disk · Network", "color": "slate" }
   ]
@@ -24,7 +24,7 @@ On a single host, the Docker Engine sits between the hardware and any number of 
 ```conceptgrid
 {
   "boxes": [
-    { "title": "Container A", "description": "Node.js App — node:20-alpine — port 3000", "color": "blue" },
+    { "title": "Container A", "description": "Node.js App — node:24-alpine — port 3000", "color": "blue" },
     { "title": "Container B", "description": "Python API — python:3.12-slim — port 8000", "color": "purple" },
     { "title": "Container C", "description": "PostgreSQL — postgres:16-alpine — port 5432", "color": "green" }
   ]
@@ -59,14 +59,14 @@ On a single host, the Docker Engine sits between the hardware and any number of 
 
 ```dockerfile
 # Start from official Node.js image
-FROM node:20-alpine
+FROM node:24-alpine
 
 # Set working directory inside container
 WORKDIR /app
 
 # Copy dependency files first (better layer caching)
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Copy source code
 COPY . .

@@ -8,14 +8,14 @@ A bad Dockerfile creates large, slow, insecure images. A good one creates small,
 
 ```dockerfile
 # BAD — code copied before dependencies, cache invalidated on every commit
-FROM node:20-slim
+FROM node:24-slim
 WORKDIR /app
 COPY . .
 RUN npm install
 CMD ["node", "server.js"]
 
 # GOOD — dependencies cached separately from code
-FROM node:20-slim
+FROM node:24-slim
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
@@ -142,7 +142,7 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH myapp:1.0
 ## Docker Compose — Local Multi-Container Development
 
 ```yaml
-# docker-compose.yml
+# compose.yaml
 services:
   web:
     build: .

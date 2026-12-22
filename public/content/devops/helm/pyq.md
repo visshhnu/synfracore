@@ -42,7 +42,7 @@
 
 ### 7. (Domain: Debugging Templates) Before running `helm install`, how can you inspect exactly what Kubernetes YAML a chart will actually generate, without applying anything to the cluster?
 
-**Answer:** `helm template` renders the chart's templates with the given values and outputs the resulting YAML directly, without installing anything — this is the direct way to inspect and debug what a chart actually produces, catching templating errors or unexpected output before committing to a real install. This is distinct from `helm install --dry-run`, which also validates against the actual cluster API but similarly makes no real changes.
+**Answer:** `helm template` renders the chart's templates with the given values and outputs the resulting YAML directly, without installing anything — this is the direct way to inspect and debug what a chart actually produces, catching templating errors or unexpected output before committing to a real install. This is distinct from `helm install --dry-run=server`, which also has the cluster's API server check the manifests but similarly makes no real changes (`--dry-run=client` renders only, like `helm template`).
 
 ---
 

@@ -54,7 +54,6 @@ const ALLOW = [
   { file: "lib/data/blogPosts.ts", contains: "What to Build to Get Hired", why: "heading in a career-advice blog post about portfolio projects, not a promise by SynfraCore" },
   { file: "lib/data/academies.ts", contains: "The world's leading cloud platform", why: "describes AWS's market position, not SynfraCore" },
   { file: "lib/data/academies.ts", contains: "World's most popular open-source relational database", why: "describes MySQL, not SynfraCore" },
-  { file: "lib/data/labs.ts", contains: "Trivy is the most comprehensive scanner", why: "compares a security scanner, not SynfraCore" },
   { file: "lib/data/labs/security.ts", contains: "Trivy is the most comprehensive scanner", why: "compares a security scanner, not SynfraCore" },
   { file: "lib/data/roadmapDetails.ts", contains: "JavaScript remains the #1 most-used language", why: "language-usage ranking, not SynfraCore" },
   { file: "lib/data/practice/sets/ai-at-work-practice.ts", contains: "trusted by over 10,000 businesses", why: "practice question about spotting an unverified claim" },

@@ -36,7 +36,7 @@ curl -u admin:token http://jenkins:8080/job/my-job/42/consoleText
 pipeline {
     // WHERE to run
     agent { label 'linux' }
-    agent { docker { image 'node:20' } }
+    agent { docker { image 'node:24' } }
     agent none  // Define per-stage
 
     // ENVIRONMENT VARIABLES

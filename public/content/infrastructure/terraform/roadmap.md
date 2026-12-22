@@ -20,7 +20,7 @@
 
 ### Phase 3: State Management (1 week)
 
-- Remote state: S3 + DynamoDB locking
+- Remote state: S3 with S3-native locking (`use_lockfile`)
 - State manipulation: mv, rm, import
 - Workspaces for environments
 - terraform_remote_state data source

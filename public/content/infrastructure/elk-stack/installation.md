@@ -7,11 +7,10 @@ ELK = Elasticsearch + Logstash + Kibana. For most use cases, you'll also add Fil
 ```bash
 mkdir elk-stack && cd elk-stack
 
-cat > docker-compose.yml << 'EOF'
-version: "3.8"
+cat > compose.yaml << 'EOF'
 services:
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
     environment:
       - discovery.type=single-node
       - ES_JAVA_OPTS=-Xms512m -Xmx512m
@@ -21,14 +20,14 @@ services:
       - es-data:/usr/share/elasticsearch/data
 
   kibana:
-    image: docker.elastic.co/kibana/kibana:8.12.0
+    image: docker.elastic.co/kibana/kibana:9.6.0
     ports: ["5601:5601"]
     environment:
       ELASTICSEARCH_HOSTS: http://elasticsearch:9200
     depends_on: [elasticsearch]
 
   logstash:
-    image: docker.elastic.co/logstash/logstash:8.12.0
+    image: docker.elastic.co/logstash/logstash:9.6.0
     ports: ["5044:5044", "5000:5000/tcp", "5000:5000/udp", "9600:9600"]
     volumes:
       - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf
@@ -78,8 +77,8 @@ wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | \
   sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
 
 echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] \
-  https://artifacts.elastic.co/packages/8.x/apt stable main" | \
-  sudo tee /etc/apt/sources.list.d/elastic-8.x.list
+  https://artifacts.elastic.co/packages/9.x/apt stable main" | \
+  sudo tee /etc/apt/sources.list.d/elastic-9.x.list
 
 sudo apt update
 sudo apt install elasticsearch kibana logstash -y

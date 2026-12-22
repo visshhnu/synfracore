@@ -21,22 +21,22 @@ Docker-specific knowledge is *also* tested within Kubernetes and cloud certifica
 
 ```dockerfile
 # Dockerfile best practices (tested in CKAD and AWS certs)
-FROM node:20-alpine              # Use specific version + minimal base
+FROM node:24-alpine              # Use specific version + minimal base
 WORKDIR /app
 COPY package*.json ./            # Copy dependency files first (cache layer)
-RUN npm ci --only=production     # Install dependencies
+RUN npm ci --omit=dev            # Install production dependencies
 COPY . .                         # Copy source (after deps — cache-friendly)
 USER node                        # Non-root user (security!)
 EXPOSE 3000
 CMD ["node", "server.js"]
 
 # Multi-stage build (reduce image size)
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY . .
 RUN npm ci && npm run build
 
-FROM node:20-alpine AS production
+FROM node:24-alpine AS production
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules

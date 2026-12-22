@@ -42,7 +42,7 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "app:app"]
 2. Write multi-stage Dockerfile (single-stage first, then optimize)
 3. Add `.dockerignore` (exclude `__pycache__`, `.git`, `*.pyc`)
 4. Build and compare sizes: `docker image ls`
-5. Add `docker-compose.yml` with Flask + PostgreSQL + Redis
+5. Add `compose.yaml` with Flask + PostgreSQL + Redis
 6. Add GitHub Actions to build and push to Docker Hub
 7. Document image size before/after in README
 
@@ -68,9 +68,8 @@ nginx (port 80) -- API Gateway
            |-- postgres-products
 ```
 
-### docker-compose.yml key patterns
+### compose.yaml key patterns
 ```yaml
-version: "3.8"
 services:
   nginx:
     image: nginx:alpine
@@ -118,7 +117,7 @@ networks:
 ### Steps
 1. Design the architecture diagram first
 2. Build each service independently before composing
-3. Write docker-compose.yml incrementally (2 services first)
+3. Write compose.yaml incrementally (2 services first)
 4. Test: `docker compose down -v && docker compose up` should work cleanly
 5. Add `docker compose up --scale product-service=3` for load balancing demo
 6. Test failure: kill auth-service, verify nginx returns appropriate error

@@ -92,7 +92,7 @@ terraform {
     bucket         = "my-tfstate"
     key            = "prod/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "terraform-lock"      # State locking
+    use_lockfile   = true                  # State locking (1.11+)
     encrypt        = true
   }
 }
@@ -121,7 +121,7 @@ terraform workspace delete staging
 # Calling a module
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"    # Registry module
-  version = "~> 5.0"                           # Version constraint
+  version = "~> 6.0"                           # Version constraint
 
   name            = "my-vpc"
   cidr            = "10.0.0.0/16"
@@ -132,8 +132,8 @@ module "vpc" {
 # Version constraints syntax
 version = "= 5.0"      # Exact
 version = ">= 5.0"     # Minimum
-version = "~> 5.0"     # Pessimistic: 5.x (not 6.x)
-version = "~> 5.0.0"   # Patch only: 5.0.x
+version = "~> 6.0"     # Pessimistic: 6.x (not 7.x)
+version = "~> 6.0.0"   # Patch only: 6.0.x
 ```
 
 ---

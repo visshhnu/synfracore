@@ -169,8 +169,9 @@ pipeline {
 pipeline {
   agent {
     docker {
-      image 'node:18-alpine'
-      args '-v /var/run/docker.sock:/var/run/docker.sock'
+      image 'node:24-alpine'
+      // No docker.sock mount: sharing the host's socket gives the build
+      // full control of the host's Docker
     }
   }
   // All stages run inside Node.js container

@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 import { academies, getAllTechnologies } from "@/lib/data/academies";
-import { roadmaps, certifications, techSections, nonTechSections, nonTechAcademyIds } from "@/lib/data/navigation";
+import { roadmaps, certifications, nonTechAcademyIds, getWrittenSectionsForTechnology } from "@/lib/data/navigation";
 import { hasContent, getContentFilePath } from "@/lib/content";
 import { getLastUpdated } from "@/lib/content/last-updated";
 import { getSourceDate } from "@/lib/content/source-dates";
@@ -105,12 +105,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: `${BASE}/academies/${a.slug}`, lastModified: src("lib/data/academies.ts"), changeFrequency: "weekly", priority: 0.8 });
   });
 
-  // 5. Every real technology hub page + every section that actually has
-  // registered content (checked via hasContent(), the same registry the
-  // page itself uses) — this deliberately excludes sections that would only
-  // show the empty "generate AI content" placeholder, since
-  // submitting thin/duplicate-shaped placeholder pages to search engines is
-  // worse for SEO than not listing them at all.
+  // 5. Every real technology hub page + every WRITTEN tab: exactly the
+  // tabs getWrittenSectionsForTechnology() lists, which is what the tab
+  // navigation shows and what the section route prerenders. That includes
+  // a labs tab with interactive labs only (no labs.md; dated by its
+  // lib/data/labs file). Unwritten tabs redirect, so they are never listed.
+  // check:sitemap-tabs requires the two lists to match exactly.
   const seenTechPages = new Set<string>();
   getAllTechnologies().forEach((t) => {
     const techKey = `${t.academy}/${t.slug}`;
@@ -119,16 +119,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push({ url: `${BASE}/academies/${t.academy}/${t.slug}`, lastModified: src("lib/data/academies.ts"), changeFrequency: "weekly", priority: 0.75 });
     }
 
-    const sections = nonTechAcademyIds.includes(t.academy) ? nonTechSections : techSections;
-    sections.forEach((s) => {
-      if (hasContent(t.academy, t.slug, s.slug)) {
-        entries.push({
-          url: `${BASE}/academies/${t.academy}/${t.slug}/${s.slug}`,
-          lastModified: contentDate(t.academy, t.slug, s.slug),
-          changeFrequency: "monthly",
-          priority: 0.65,
-        });
-      }
+    getWrittenSectionsForTechnology(t, nonTechAcademyIds.includes(t.academy), t.academy, t.slug).forEach((s) => {
+      entries.push({
+        url: `${BASE}/academies/${t.academy}/${t.slug}/${s.slug}`,
+        lastModified: contentDate(t.academy, t.slug, s.slug) ?? (s.slug === "labs" ? src(`lib/data/labs/${t.academy}.ts`) : undefined),
+        changeFrequency: "monthly",
+        priority: 0.65,
+      });
     });
   });
 

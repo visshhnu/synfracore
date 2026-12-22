@@ -15,11 +15,11 @@ output block     →  what to hand back once it exists
 
 # Configure the required provider
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = ">= 1.11.0"   # use_lockfile below needs 1.11+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
   }
   
@@ -28,7 +28,7 @@ terraform {
     bucket         = "my-terraform-state"
     key            = "prod/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "terraform-locks"
+    use_lockfile   = true            # S3-native state locking
     encrypt        = true
   }
 }
