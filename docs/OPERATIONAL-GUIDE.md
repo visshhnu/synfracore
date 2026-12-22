@@ -957,6 +957,14 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       (`getWrittenSectionsForTechnology` in `lib/data/navigation.ts`) and
       their URLs redirect to the technology page.
     - Never add team-member names, a team size or a department list.
+58. **`check:sitemap-tabs`** (TRUST2 review, 2026-12-22) — every academy
+    tab URL in `app/sitemap.ts` must be a written tab
+    (`getWrittenSectionsForTechnology`, the same list the tab navigation and
+    the section route's `generateStaticParams` use). With a build present,
+    each must also be prerendered under `.next/server/app`; without one that
+    part is skipped and the output says so. 4 in-memory self-tests. The
+    sitemap leaves out tabs that only hold interactive labs (59 on
+    2026-12-22); that is allowed (a subset), not an error.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2293,12 +2301,12 @@ writeup.
 - **Backlog (2026-12-20, LAB1) — `lib/data/labs.ts` is a stale copy** of all
   labs. Only its types are imported (`components/tech/LabsSection.tsx`); the
   pages load `lib/data/labs/<group>.ts`. Do not edit labs there.
-- **Backlog (2026-12-22, found in TRUST2 QA; not fixed) — navbar logo
-  squeezed at 390 px before scrolling.** At the top of every page (seen on
-  `/`, `/about`, `/prep`) the mobile navbar logo measures 16×26 px (a thin
-  pill); after scrolling it is 26×26. `components/layout/Navbar.tsx` was
-  not touched by TRUST2, so this predates it. Fix in a separate Navbar
-  change and re-check with `test:navbar-menus`.
+- **Fixed (2026-12-22, TRUST2 review) — navbar logo squeezed at 390 px
+  before scrolling.** On ≤1024 px the compact mark sat at opacity 0,
+  absolutely positioned in a 0-wide wrapper (16×26), until the first
+  scroll. The ≤1024 px rule in `components/layout/Navbar.tsx` now keeps it
+  visible and in flow: 26×26 from first paint; desktop crossfade unchanged;
+  page weight +~0.1 KB HTML, RSC unchanged.
 - **Budget raised (2026-12-22, TRUST2) — `/prep` page weight** in
   `scripts/perf/page-weight-budget.json`: 78,359 / 31,174 / 27,756 →
   87,810 / 35,655 / 31,597 B (HTML / inline RSC / .rsc). The old figure

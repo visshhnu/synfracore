@@ -751,6 +751,11 @@ export default function Navbar() {
         </>)}
       </div>
 
+      {/* ≤1024px: only the compact mark shows (the full lockup is
+          display:none), so nothing crossfades — the mark is kept visible
+          and in flow from the first paint. Before (TRUST2 review fix,
+          2026-12-22) it sat at opacity 0, absolutely positioned in a 0-wide
+          wrapper (16x26) until the first scroll added .is-visible. */}
       <style>{`
         .desktop-nav { display: flex; align-items: center; gap: 1px; }
         .mobile-only { display: none; }
@@ -773,7 +778,7 @@ export default function Navbar() {
           .desktop-nav { display: none !important; }
           .mobile-only { display: flex !important; }
           .logo-pill { display: none !important; }
-          .logo-mark { display: flex !important; }
+          .logo-mark { display: flex !important; opacity: 1 !important; position: static !important; transform: none !important; pointer-events: auto !important; }
           .mega-dropdown { display: none !important; }
         }
       `}</style>
