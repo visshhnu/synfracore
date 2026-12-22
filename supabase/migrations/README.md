@@ -53,7 +53,7 @@ Conventions:
 | 0003 | `0003_revoke_anon_authenticated_ddl_privileges.sql` — revokes TRUNCATE, TRIGGER, REFERENCES and (PostgreSQL 17+) MAINTAIN from anon/authenticated on every public table and in the postgres default privileges (drift report F7/F8); everything else unchanged | **applied 2026-12-16** |
 | 0004 | `0004_relink_user_id_exact_body.sql` — re-creates `relink_user_id()` with 0001's exact body (production stored it without the comments and with CRLF via the SQL Editor); EXECUTE service_role only, checked. Rollback restores production's CRLF body (stored `-text`) | **applied 2026-12-16** (`psql -f`) |
 | 0005 | `0005_fix_loki_quiz_questions.sql` — data only: corrects the 6 Promtail-era devops/loki rows in `quiz_questions` (seed lines 35, 37, 39, 42, 47, 48) in place, same ids; full rows saved to `synfra_migrations.quiz_0005_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup, then drops it. Check: `verify/0005_fix_loki_quiz_questions.sql` | **applied 2026-12-22** (`psql -f`) |
-| 0006 | `0006_fix_k8s_openshift_quiz_questions.sql` — data only: corrects 6 devops quiz rows flagged by the LESSON4 scan (openshift-python-shell lines 47, 48, 68, 76; docker-kubernetes line 43; terraform-ansible-helm line 83) in place, same ids; full rows saved to `synfra_migrations.quiz_0006_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup (refusing a row edited since), then drops it. Check: `verify/0006_fix_k8s_openshift_quiz_questions.sql` | proposed |
+| 0006 | `0006_fix_k8s_openshift_quiz_questions.sql` — data only: corrects 6 devops quiz rows flagged by the LESSON4 scan (openshift-python-shell lines 47, 48, 68, 76; docker-kubernetes line 43; terraform-ansible-helm line 83) in place, same ids; full rows saved to `synfra_migrations.quiz_0006_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup (refusing a row edited since), then drops it. Check: `verify/0006_fix_k8s_openshift_quiz_questions.sql` | **applied 2026-12-23** (`psql -f`) |
 
 How to apply a proposed migration (owner): full backup first
 (`npm run backup:full`), `check:db-drift` PASS on a fresh dump, run the
@@ -106,3 +106,12 @@ Apply log:
   **PASS**, 719/719 objects, 0 differences, byte-identical (0005 is data
   only; the public schema is the same as the 2026-12-16c dump apart from
   pg_dump's per-run `\restrict` lines).
+- **0006, 2026-12-23 (owner, from main c05af02):** run with `psql -f`.
+  `verify/0006` before: 6 rows, state old, no backup table. Output ends
+  COMMIT with NOTICE "0006: 6 rows backed up and updated". `verify/0006`
+  after: the same 6 ids, state new, backup table present.
+- **Dump after 0001-0006:** `../schema/prod-schema-2026-12-23.sql`.
+  `check:db-drift` against it, with and without `--with-proposed`:
+  **PASS**, 719/719 objects, 0 differences (0006 is data only; the file
+  differs from the 2026-12-22 dump only in pg_dump's per-run `\restrict`
+  lines).

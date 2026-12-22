@@ -2541,8 +2541,10 @@ writeup.
   dedicated ServiceAccount, "control plane nodes" wording. Every changed
   manifest and command checked with `kubectl apply --dry-run=server` or run
   on kind (Kubernetes v1.37.0) by the SynfraCore team on 2026-12-22.
-- **Proposed fix (2026-12-23, DB2: migration 0006, status proposed, not
-  applied) — Kubernetes/OpenShift quiz rows in the production database.**
+- **Fixed (2026-12-23, DB2; applied by the owner 2026-12-23 from main
+  c05af02, `psql -f`; verify/0006 after: same 6 ids, state new;
+  `check:db-drift` PASS on `supabase/schema/prod-schema-2026-12-23.sql`) —
+  Kubernetes/OpenShift quiz rows in the production database.**
   `supabase/migrations/0006_fix_k8s_openshift_quiz_questions.sql` corrects
   the six rows below in place (same pattern as 0005; seed files updated;
   owner check `verify/0006_…`). Flagged by the LESSON4 scan: `docs/quiz-questions-openshift-python-shell.sql` line 68

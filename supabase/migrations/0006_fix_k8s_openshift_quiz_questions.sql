@@ -1,8 +1,16 @@
 -- =====================================================================
 -- Migration 0006 — correct 6 Kubernetes/OpenShift/Helm quiz questions
--- status: proposed
+-- status: applied 2026-12-23
 -- =====================================================================
 -- (The line above is read by scripts/db/scratch-lib.sh.)
+--
+-- APPLIED on production 2026-12-23 by the owner (from main c05af02), with
+-- psql -f (docs/OPERATIONAL-GUIDE.md §4). verify/0006 before: 6 rows,
+-- state old, no backup table. Output: COMMIT, NOTICE "0006: 6 rows backed
+-- up and updated". verify/0006 after: the same 6 ids, state new, backup
+-- table present. Schema dump after: supabase/schema/prod-schema-2026-12-23.sql;
+-- check:db-drift PASS (719/719 objects, 0 differences). Never edit this
+-- file.
 --
 -- Data-only migration (no schema change in public). Rollback:
 -- supabase/migrations/rollback/0006_fix_k8s_openshift_quiz_questions.sql.
