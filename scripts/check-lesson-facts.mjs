@@ -58,7 +58,8 @@
 // below the current major (aws 6, azurerm 5, google 8), Karpenter v1alpha5/v1beta1 or a 0.x chart, old AWS exam codes
 // (SOA/SCS/SAP/DVA-C02), retired AZ-500/AZ-204 and retiring AZ-400 without a
 // date, the old "750 hours t2.micro" free tier, and the nonexistent
-// `az aks upgrade --node-image-upgrade-only`. kubenetScan: a file naming
+// `az aks upgrade --node-image-upgrade-only`, and the old 15-minute AWS
+// Lambda timeout (1,800 seconds now; quotas page checked 2026-12-23). kubenetScan: a file naming
 // kubenet must carry KUBENET_NOTE (kubenet retires 31 March 2028).
 //
 // Each rule is checked line by line; `code: true` rules
@@ -183,6 +184,7 @@ const CLOUD_RULES = [
   { re: /750 hours[^\n]*t2\.micro|t2\.micro[^\n]*free tier/i, unless: /before the change|before July 2025/i, why: "AWS Free Tier changed in July 2025 (credits and a 6-month Free plan; t3.micro/t4g.micro are free-plan eligible)" },
   { re: /apiVersion:\s*["']?karpenter\.(sh|k8s\.aws)\/v1(alpha|beta)\d|karpenter[^\n]*--version\s+["']?v?0\.\d/, why: "Karpenter v1 (karpenter.sh/v1, karpenter.k8s.aws/v1) replaced v1alpha5/v1beta1 in Karpenter 1.0 (latest 1.15.5 on 2026-12-23)" },
   { re: /--node-image-upgrade-only/, why: "az aks upgrade has no --node-image-upgrade-only (the flag is --node-image-only)" },
+  { re: /(lambda|faas)[^\n]*\b15[- ]?min|\b15[- ]?min[^\n]*\b(lambda|faas)|max(imum)? (execution time|timeout)[^\n]*\b15 ?min|\|\s*(max )?timeout\s*\|[^\n]*\b15 ?min|\bTimeout: 900\b[^\n]*\bmax\b|max 15[- ]?min/i, unless: /1,?800|30[- ]min|before|token|IAM auth/i, why: "the AWS Lambda maximum timeout is 1,800 seconds (30 minutes), not 15 minutes" },
 ];
 /** CLOUD_RULES hits, line by line. */
 function cloudScan(text) {
@@ -314,7 +316,7 @@ function selfTest() {
     "--node-vm-size Standard_DS2_v2", "| F | F8s_v2 |", "--size Standard_B1s", "\"m4.large\"", "MySQL 5.7, 8.0", "PostgreSQL 11-16", "MySQL          → 5.7, 8.0", "PostgreSQL     → 13, 14, 15, 16",
     '    aws = { source = "hashicorp/aws", version = "~> 5.0" }', '    azurerm = { source = "hashicorp/azurerm", version = "~> 3.0" }', '    google = { source = "hashicorp/google", version = "~> 5.0" }',
     "AWS SysOps Administrator Associate (SOA-C02)", "- AZ-500 Azure Security", "**AZ-400 Designing", "**Free Tier:** 750 hours/month of t2.micro EC2",
-    "az aks upgrade --name x --node-image-upgrade-only", "apiVersion: karpenter.sh/v1beta1", "apiVersion: karpenter.k8s.aws/v1beta1", "helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter --version v0.33.0", "--master --cluster-version 1.29", "  cluster_version = \"1.30\"",
+    "| Max timeout | 15 minutes |", "LAMBDA: serverless, event-driven, max 15min timeout", "      Timeout: 900            # 15 minutes max", "- Avoid long-running tasks: max 15 min — use Step Functions", "az aks upgrade --name x --node-image-upgrade-only", "apiVersion: karpenter.sh/v1beta1", "apiVersion: karpenter.k8s.aws/v1beta1", "helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter --version v0.33.0", "--master --cluster-version 1.29", "  cluster_version = \"1.30\"",
   ];
   const cloudGood = [
     "Microsoft Entra ID (formerly Azure AD)", "IAM (IAM/Microsoft Entra ID/IAM)", "--assignee $AAD_GROUP_OBJECT_ID", "--enable-aad \\", "  --kubernetes-version 1.36 \\", '  version: "1.37"', "--version 2.1.0",
@@ -324,7 +326,7 @@ function selfTest() {
     "--node-vm-size Standard_NC4as_T4_v3", "--size Standard_D4s_v5", "| F | Fsv2 retires 15 Nov 2028 |", "--size Standard_B2s_v2", "\"m6i.large\"", "MySQL 8.4, 9.7 on standard support (5.7, 8.0: paid Extended Support only)",
     '    aws = { source = "hashicorp/aws", version = "~> 6.0" }', '    azurerm = { source = "hashicorp/azurerm", version = "~> 5.0" }', '    google = { source = "hashicorp/google", version = "~> 8.0" }',
     "AWS Certified CloudOps Engineer – Associate (SOA-C03; formerly SysOps Administrator)", "AZ-500 (retired 31 August 2026)", "AZ-400 (retires 1 February 2027)", "AZ-104 Azure Administrator",
-    "The old \"750 hours of t2.micro for 12 months\" offer applies only to accounts created before the change.", "az aks upgrade --name x --node-image-only", "apiVersion: karpenter.sh/v1", "apiVersion: karpenter.k8s.aws/v1", "helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version 1.10.1 \\", "Nitro Sandboxes requires version 1.36",
+    "The old \"750 hours of t2.micro for 12 months\" offer applies only to accounts created before the change.", "| Max timeout | 30 minutes (1,800 seconds; 15 minutes before) |", "Generate IAM auth token (valid for 15 minutes, cache it).", "      Timeout: 900            # 15 minutes (the maximum is 1800)", "az aks upgrade --name x --node-image-only", "apiVersion: karpenter.sh/v1", "apiVersion: karpenter.k8s.aws/v1", "helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version 1.10.1 \\", "Nitro Sandboxes requires version 1.36",
   ];
   for (const s of cloudBad) if (cloudScan(s).length === 0) fails.push(`self-test: cloud not caught: ${s}`);
   for (const s of cloudGood) if (cloudScan(s).length) fails.push(`self-test: cloud false alarm (${cloudScan(s)[0].why}): ${s}`);

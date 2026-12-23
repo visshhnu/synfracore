@@ -1099,7 +1099,7 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       found one more instance, in `devops/ebpf/intermediate.md`, and fixed
       it. 44 checks in all, 159 in-memory self-tests. Run records:
       `scripts/labs/runs/2026-12-23/lesson7-*.txt`.
-    - LESSON8 (2026-12-23) adds the cloud scope: 26 `CLOUD_RULES` plus
+    - LESSON8 (2026-12-23) adds the cloud scope: 27 `CLOUD_RULES` plus
       `kubenetScan`, run on every `public/content/cloud/**/*.md` file and
       every workbook file (`lib/data/prep`). Each fact was read on
       2026-12-23: Azure AD is Microsoft Entra ID (learn.microsoft.com
@@ -2763,6 +2763,14 @@ writeup.
   and `app/certifications/[id]/page.tsx` SAP-C03, AZ-400's retirement
   date, AZ-204 retired, OpsWorks (end of life) and Blueprints removed from
   exam topic lists. 307 sourced `data/fact-corrections.json` entries.
+- **Fixed (2026-12-23, LESSON8 follow-up) — AWS Lambda timeout.** Found
+  while sourcing the cloud workbook (PREP11): the Lambda quotas page
+  (`lambda/latest/dg/gettingstarted-limits`, read 2026-12-23) gives a
+  function timeout of 1,800 seconds (30 minutes); 11 lines in 7 cloud
+  lesson files still said 15 minutes. Fixed, with 35 sourced
+  fact-corrections entries and a 27th `CLOUD_RULES` check (a Lambda/FaaS
+  line or a timeout table row with a 15-minute maximum fails unless it says
+  1,800 / 30 minutes or "before"; RDS IAM auth tokens stay 15 minutes).
 - **Open — flagged (2026-12-23, LESSON8).** (1)
   `app/certifications/[id]/page.tsx` exam formats, prices, passing scores
   and domain weights are unchecked hard-coded values (no

@@ -36,7 +36,7 @@ aws logs tail /aws/lambda/my-fn --follow
 - Execution environment reuse: initialize outside handler for connection pooling
 - /tmp is 512MB-10GB — use for temporary files during execution
 - Lambda Powertools (Python/Java/TypeScript): structured logging, tracing, metrics
-- Avoid long-running tasks: max 15 min — use Step Functions for orchestration
+- Avoid long-running tasks: the maximum timeout is 30 minutes (1,800 seconds; it was 15 minutes before) — use Step Functions for orchestration
 
 ## Study Plan
 

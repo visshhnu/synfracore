@@ -26,6 +26,6 @@ These two numbers drive real, different architectural decisions: a low RTO (minu
 - **IaaS** (raw VMs): full control, full operational burden — team manages OS patches, load balancer config, scaling. Significant ongoing ops overhead for a workload that doesn't need this much control.
 - **PaaS** (managed runtime): simpler, but less customization latitude — can be limiting for a workload with specific runtime requirements.
 - **CaaS** (managed Kubernetes): team deploys containers; the provider manages the control plane. The right choice for a genuinely multi-service microservices system needing real Kubernetes capabilities, without taking on control-plane operations.
-- **FaaS** (serverless functions): works well for simple, stateless, short-duration APIs — but most execution environments impose a hard duration limit (commonly in the 15-minute range for AWS Lambda, for instance) that rules FaaS out for workloads with long-running or genuinely stateful requirements.
+- **FaaS** (serverless functions): works well for simple, stateless, short-duration APIs — but most execution environments impose a hard duration limit (30 minutes for AWS Lambda, for instance, checked 2026-12-23) that rules FaaS out for workloads with long-running or genuinely stateful requirements.
 
 The right answer depends on the workload's actual shape (stateless vs. stateful, duration, complexity), not a generic "more managed is always better" default.

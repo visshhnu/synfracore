@@ -25342,5 +25342,285 @@
     "source": "Terraform Registry API, latest provider versions: hashicorp/aws 6.75.0 (2026-12-03), hashicorp/azurerm 5.16.0 (2026-12-03), hashicorp/google 8.12.0 (2026-11-17): https://registry.terraform.io/v1/providers/hashicorp/aws , https://registry.terraform.io/v1/providers/hashicorp/azurerm , https://registry.terraform.io/v1/providers/hashicorp/google ; Standard_B2s_v2: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bsv2-series ; Microsoft Entra ID is the new name for Azure AD; Azure AD Connect is now Microsoft Entra Connect: https://learn.microsoft.com/en-us/entra/fundamentals/new-name , https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-azure-ad-connect ; Microsoft Entra join: https://learn.microsoft.com/en-us/entra/identity/devices/concept-directory-join ; all checked 2026-12-23.",
     "date": "2026-12-23",
     "note": "LESSON8: cloud lesson deprecation scan (2026-12-23): Azure AD → Microsoft Entra ID, kubenet/NPM/pod-managed identity/Basic SKU/OMS agent/Blueprints retirements, EKS/AKS/GKE versions, retired VM sizes and previous-generation EC2 types, RDS versions on Extended Support, Terraform provider majors, AWS -C03 and retired Microsoft exam codes, the July 2025 AWS Free Tier, launch configurations and the aws-auth ConfigMap; guarded by check:lesson-facts (LESSON8 rules)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/certification.md",
+    "new": "30",
+    "context": "- Avoid long-running tasks: the maximum timeout is 30 minutes (1,800 seconds; it was 15 minutes before) — use Step Functions for orchestration",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/certification.md",
+    "new": "1,800",
+    "context": "- Avoid long-running tasks: the maximum timeout is 30 minutes (1,800 seconds; it was 15 minutes before) — use Step Functions for orchestration",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/cheatsheets.md",
+    "old": "15",
+    "context": "| Timeout | 3 sec | 15 min |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/cheatsheets.md",
+    "new": "1,800",
+    "context": "| Timeout | 3 sec | 30 min (1,800 s) |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/interview.md",
+    "old": "```\nLAMBDA: serverless, event-driven, max 15min timeout, 10GB memory\nCOLD START: ~100ms-1s. Mitigate: Provisioned Concurrency, small packages, warm code outside handler.\n\nCONCURRENCY:\nReserved: caps maximum (throttles beyond)\nProvisioned: pre-warmed (no cold start, costs money)\nDefault limit: 1,000 concurrent (can raise)\n\nINVOCATION TYPES:\nSync: API GW, ALB → wait for result\nAsync: S3, SNS → queued, retries 2x\nEvent Source Mapping: SQS, Kinesis → Lambda polls\n\nLAYERS: shared code (max 5). Container: large deps/ML models.\nVPC: pre-2019 added real cold-start time via ENI creation; largely fixed by Hyperplane ENIs since. Still use VPC Endpoints for AWS services to skip NAT Gateway.\n```",
+    "context": "```\nLAMBDA: serverless, event-driven, max 15min timeout, 10GB memory\nCOLD START: ~100ms-1s. Mitigate: Provisioned Concurrency, small packages, warm code outside handler.\n\nCONCURRENCY:\nReserved: caps maximum (throttles beyond)\nProvisioned: pre-warmed (no cold start, costs money)\nDefault limit: 1,000 concurrent (can raise)\n\nINVOCATION TYPES:\nSync: API GW, ALB → wait for result\nAsync: S3, SNS → queued, retries 2x\nEvent Source Mapping: SQS, Kinesis → Lambda polls\n\nLAYERS: shared code (max 5). Container: large deps/ML models.\nVPC: pre-2019 added real cold-start time via ENI creation; largely fixed by Hyperplane ENIs since. Still use VPC Endpoints for AWS services to skip NAT Gateway.\n```",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/interview.md",
+    "new": "```\nLAMBDA: serverless, event-driven, max 30-minute timeout, 10GB memory\nCOLD START: ~100ms-1s. Mitigate: Provisioned Concurrency, small packages, warm code outside handler.\n\nCONCURRENCY:\nReserved: caps maximum (throttles beyond)\nProvisioned: pre-warmed (no cold start, costs money)\nDefault limit: 1,000 concurrent (can raise)\n\nINVOCATION TYPES:\nSync: API GW, ALB → wait for result\nAsync: S3, SNS → queued, retries 2x\nEvent Source Mapping: SQS, Kinesis → Lambda polls\n\nLAYERS: shared code (max 5). Container: large deps/ML models.\nVPC: pre-2019 added real cold-start time via ENI creation; largely fixed by Hyperplane ENIs since. Still use VPC Endpoints for AWS services to skip NAT Gateway.\n```",
+    "context": "```\nLAMBDA: serverless, event-driven, max 30-minute timeout, 10GB memory\nCOLD START: ~100ms-1s. Mitigate: Provisioned Concurrency, small packages, warm code outside handler.\n\nCONCURRENCY:\nReserved: caps maximum (throttles beyond)\nProvisioned: pre-warmed (no cold start, costs money)\nDefault limit: 1,000 concurrent (can raise)\n\nINVOCATION TYPES:\nSync: API GW, ALB → wait for result\nAsync: S3, SNS → queued, retries 2x\nEvent Source Mapping: SQS, Kinesis → Lambda polls\n\nLAYERS: shared code (max 5). Container: large deps/ML models.\nVPC: pre-2019 added real cold-start time via ENI creation; largely fixed by Hyperplane ENIs since. Still use VPC Endpoints for AWS services to skip NAT Gateway.\n```",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/interview.md",
+    "new": "30",
+    "context": "| Max timeout | 30 minutes (1,800 seconds; 15 minutes before) |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/interview.md",
+    "new": "1,800",
+    "context": "| Max timeout | 30 minutes (1,800 seconds; 15 minutes before) |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "old": "```yaml\n# template.yaml\nAWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\n\nGlobals:\n  Function:\n    Runtime: python3.12\n    Timeout: 30\n    MemorySize: 256\n    Environment:\n      Variables:\n        TABLE_NAME: !Ref UsersTable\n        LOG_LEVEL: INFO\n\nResources:\n  # API endpoint\n  GetUserFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/get_user.handler\n      Policies:\n        - DynamoDBReadPolicy:\n            TableName: !Ref UsersTable\n      Events:\n        GetUser:\n          Type: Api\n          Properties:\n            Path: /users/{userId}\n            Method: GET\n\n  # S3 trigger\n  ProcessImageFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/process_image.handler\n      MemorySize: 1024        # More memory = more CPU for image processing\n      Timeout: 300\n      Policies:\n        - S3ReadPolicy:\n            BucketName: !Ref ImagesBucket\n        - RekognitionDetectOnlyPolicy: {}\n      Events:\n        ImageUpload:\n          Type: S3\n          Properties:\n            Bucket: !Ref ImagesBucket\n            Events: s3:ObjectCreated:*\n            Filter:\n              S3Key:\n                Rules:\n                  - Name: suffix\n                    Value: .jpg\n\n  # Scheduled job\n  DailyReportFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/daily_report.handler\n      Timeout: 900            # 15 minutes max\n      Events:\n        DailySchedule:\n          Type: Schedule\n          Properties:\n            Schedule: cron(0 8 * * ? *)   # 8am UTC daily\n            Name: daily-report-trigger\n\n  UsersTable:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      BillingMode: PAY_PER_REQUEST\n      AttributeDefinitions:\n        - AttributeName: userId\n          AttributeType: S\n      KeySchema:\n        - AttributeName: userId\n          KeyType: HASH\n\n  ImagesBucket:\n    Type: AWS::S3::Bucket\n\nOutputs:\n  ApiUrl:\n    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'\n```",
+    "context": "```yaml\n# template.yaml\nAWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\n\nGlobals:\n  Function:\n    Runtime: python3.12\n    Timeout: 30\n    MemorySize: 256\n    Environment:\n      Variables:\n        TABLE_NAME: !Ref UsersTable\n        LOG_LEVEL: INFO\n\nResources:\n  # API endpoint\n  GetUserFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/get_user.handler\n      Policies:\n        - DynamoDBReadPolicy:\n            TableName: !Ref UsersTable\n      Events:\n        GetUser:\n          Type: Api\n          Properties:\n            Path: /users/{userId}\n            Method: GET\n\n  # S3 trigger\n  ProcessImageFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/process_image.handler\n      MemorySize: 1024        # More memory = more CPU for image processing\n      Timeout: 300\n      Policies:\n        - S3ReadPolicy:\n            BucketName: !Ref ImagesBucket\n        - RekognitionDetectOnlyPolicy: {}\n      Events:\n        ImageUpload:\n          Type: S3\n          Properties:\n            Bucket: !Ref ImagesBucket\n            Events: s3:ObjectCreated:*\n            Filter:\n              S3Key:\n                Rules:\n                  - Name: suffix\n                    Value: .jpg\n\n  # Scheduled job\n  DailyReportFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/daily_report.handler\n      Timeout: 900            # 15 minutes max\n      Events:\n        DailySchedule:\n          Type: Schedule\n          Properties:\n            Schedule: cron(0 8 * * ? *)   # 8am UTC daily\n            Name: daily-report-trigger\n\n  UsersTable:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      BillingMode: PAY_PER_REQUEST\n      AttributeDefinitions:\n        - AttributeName: userId\n          AttributeType: S\n      KeySchema:\n        - AttributeName: userId\n          KeyType: HASH\n\n  ImagesBucket:\n    Type: AWS::S3::Bucket\n\nOutputs:\n  ApiUrl:\n    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'\n```",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "new": "```yaml\n# template.yaml\nAWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\n\nGlobals:\n  Function:\n    Runtime: python3.12\n    Timeout: 30\n    MemorySize: 256\n    Environment:\n      Variables:\n        TABLE_NAME: !Ref UsersTable\n        LOG_LEVEL: INFO\n\nResources:\n  # API endpoint\n  GetUserFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/get_user.handler\n      Policies:\n        - DynamoDBReadPolicy:\n            TableName: !Ref UsersTable\n      Events:\n        GetUser:\n          Type: Api\n          Properties:\n            Path: /users/{userId}\n            Method: GET\n\n  # S3 trigger\n  ProcessImageFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/process_image.handler\n      MemorySize: 1024        # More memory = more CPU for image processing\n      Timeout: 300\n      Policies:\n        - S3ReadPolicy:\n            BucketName: !Ref ImagesBucket\n        - RekognitionDetectOnlyPolicy: {}\n      Events:\n        ImageUpload:\n          Type: S3\n          Properties:\n            Bucket: !Ref ImagesBucket\n            Events: s3:ObjectCreated:*\n            Filter:\n              S3Key:\n                Rules:\n                  - Name: suffix\n                    Value: .jpg\n\n  # Scheduled job\n  DailyReportFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/daily_report.handler\n      Timeout: 900            # 15 minutes (the maximum is 1800)\n      Events:\n        DailySchedule:\n          Type: Schedule\n          Properties:\n            Schedule: cron(0 8 * * ? *)   # 8am UTC daily\n            Name: daily-report-trigger\n\n  UsersTable:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      BillingMode: PAY_PER_REQUEST\n      AttributeDefinitions:\n        - AttributeName: userId\n          AttributeType: S\n      KeySchema:\n        - AttributeName: userId\n          KeyType: HASH\n\n  ImagesBucket:\n    Type: AWS::S3::Bucket\n\nOutputs:\n  ApiUrl:\n    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'\n```",
+    "context": "```yaml\n# template.yaml\nAWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\n\nGlobals:\n  Function:\n    Runtime: python3.12\n    Timeout: 30\n    MemorySize: 256\n    Environment:\n      Variables:\n        TABLE_NAME: !Ref UsersTable\n        LOG_LEVEL: INFO\n\nResources:\n  # API endpoint\n  GetUserFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/get_user.handler\n      Policies:\n        - DynamoDBReadPolicy:\n            TableName: !Ref UsersTable\n      Events:\n        GetUser:\n          Type: Api\n          Properties:\n            Path: /users/{userId}\n            Method: GET\n\n  # S3 trigger\n  ProcessImageFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/process_image.handler\n      MemorySize: 1024        # More memory = more CPU for image processing\n      Timeout: 300\n      Policies:\n        - S3ReadPolicy:\n            BucketName: !Ref ImagesBucket\n        - RekognitionDetectOnlyPolicy: {}\n      Events:\n        ImageUpload:\n          Type: S3\n          Properties:\n            Bucket: !Ref ImagesBucket\n            Events: s3:ObjectCreated:*\n            Filter:\n              S3Key:\n                Rules:\n                  - Name: suffix\n                    Value: .jpg\n\n  # Scheduled job\n  DailyReportFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      Handler: src/handlers/daily_report.handler\n      Timeout: 900            # 15 minutes (the maximum is 1800)\n      Events:\n        DailySchedule:\n          Type: Schedule\n          Properties:\n            Schedule: cron(0 8 * * ? *)   # 8am UTC daily\n            Name: daily-report-trigger\n\n  UsersTable:\n    Type: AWS::DynamoDB::Table\n    Properties:\n      BillingMode: PAY_PER_REQUEST\n      AttributeDefinitions:\n        - AttributeName: userId\n          AttributeType: S\n      KeySchema:\n        - AttributeName: userId\n          KeyType: HASH\n\n  ImagesBucket:\n    Type: AWS::S3::Bucket\n\nOutputs:\n  ApiUrl:\n    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'\n```",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "new": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html),",
+    "context": "- Max execution time: **30 minutes** (1,800 seconds). Older material says 15 minutes (900 seconds): that was the limit before ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23).",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "new": "1,800",
+    "context": "- Max execution time: **30 minutes** (1,800 seconds). Older material says 15 minutes (900 seconds): that was the limit before ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23).",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "new": "2026",
+    "context": "- Max execution time: **30 minutes** (1,800 seconds). Older material says 15 minutes (900 seconds): that was the limit before ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23).",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "new": "12",
+    "context": "  \"Version\": \"2012-10-17\",",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "new": "23",
+    "context": "- Max execution time: **30 minutes** (1,800 seconds). Older material says 15 minutes (900 seconds): that was the limit before ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23).",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/overview.md",
+    "new": "1800",
+    "context": "      Timeout: 900            # 15 minutes (the maximum is 1800)",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/roadmap.md",
+    "old": "15",
+    "context": "- Execution limits that actually matter day-to-day: max 15-minute timeout, 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/roadmap.md",
+    "new": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html),",
+    "context": "- Execution limits that actually matter day-to-day: max 30-minute (1,800-second) timeout ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23), 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/roadmap.md",
+    "new": "30",
+    "context": "- Execution limits that actually matter day-to-day: max 30-minute (1,800-second) timeout ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23), 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/roadmap.md",
+    "new": "1,800",
+    "context": "- Execution limits that actually matter day-to-day: max 30-minute (1,800-second) timeout ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23), 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/roadmap.md",
+    "new": "2026",
+    "context": "- Execution limits that actually matter day-to-day: max 30-minute (1,800-second) timeout ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23), 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/roadmap.md",
+    "new": "12",
+    "context": "- Execution limits that actually matter day-to-day: max 30-minute (1,800-second) timeout ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23), 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws-lambda/roadmap.md",
+    "new": "23",
+    "context": "- Execution limits that actually matter day-to-day: max 30-minute (1,800-second) timeout ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23), 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws/fundamentals.md",
+    "old": "15",
+    "context": "| Execution environment | Isolated container, configurable memory, up to 15 minutes runtime, ephemeral `/tmp` storage *(needs verification — exact memory min/max against current AWS Lambda docs)* |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws/fundamentals.md",
+    "new": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html),",
+    "context": "| Execution environment | Isolated container, 128 MB to 10,240 MB of memory, up to 30 minutes runtime, ephemeral `/tmp` storage of 512 MB to 10,240 MB ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23) |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws/fundamentals.md",
+    "new": "128",
+    "context": "| Execution environment | Isolated container, 128 MB to 10,240 MB of memory, up to 30 minutes runtime, ephemeral `/tmp` storage of 512 MB to 10,240 MB ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23) |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws/fundamentals.md",
+    "new": "10,240",
+    "context": "| Execution environment | Isolated container, 128 MB to 10,240 MB of memory, up to 30 minutes runtime, ephemeral `/tmp` storage of 512 MB to 10,240 MB ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23) |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws/fundamentals.md",
+    "new": "512",
+    "context": "| Execution environment | Isolated container, 128 MB to 10,240 MB of memory, up to 30 minutes runtime, ephemeral `/tmp` storage of 512 MB to 10,240 MB ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23) |",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws/fundamentals.md",
+    "new": "12",
+    "context": "  \"Version\": \"2012-10-17\",",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/aws/fundamentals.md",
+    "new": "23",
+    "context": "  --attach-policy-arn arn:aws:iam::123456789:policy/PaymentServicePolicy \\",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/cloud-fundamentals/intermediate.md",
+    "old": "15",
+    "context": "- **FaaS** (serverless functions): works well for simple, stateless, short-duration APIs — but most execution environments impose a hard duration limit (commonly in the 15-minute range for AWS Lambda, for instance) that rules FaaS out for workloads with long-running or genuinely stateful requirements.",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/cloud-fundamentals/intermediate.md",
+    "new": "30",
+    "context": "- **FaaS** (serverless functions): works well for simple, stateless, short-duration APIs — but most execution environments impose a hard duration limit (30 minutes for AWS Lambda, for instance, checked 2026-12-23) that rules FaaS out for workloads with long-running or genuinely stateful requirements.",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/cloud-fundamentals/intermediate.md",
+    "new": "2026",
+    "context": "- **FaaS** (serverless functions): works well for simple, stateless, short-duration APIs — but most execution environments impose a hard duration limit (30 minutes for AWS Lambda, for instance, checked 2026-12-23) that rules FaaS out for workloads with long-running or genuinely stateful requirements.",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/cloud-fundamentals/intermediate.md",
+    "new": "12",
+    "context": "- **FaaS** (serverless functions): works well for simple, stateless, short-duration APIs — but most execution environments impose a hard duration limit (30 minutes for AWS Lambda, for instance, checked 2026-12-23) that rules FaaS out for workloads with long-running or genuinely stateful requirements.",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
+  },
+  {
+    "file": "public/content/cloud/cloud-fundamentals/intermediate.md",
+    "new": "23",
+    "context": "- **FaaS** (serverless functions): works well for simple, stateless, short-duration APIs — but most execution environments impose a hard duration limit (30 minutes for AWS Lambda, for instance, checked 2026-12-23) that rules FaaS out for workloads with long-running or genuinely stateful requirements.",
+    "source": "AWS Lambda Developer Guide, Lambda quotas (\"Code can run for up to 30 minutes in a single invocation\"; function timeout 1,800 seconds (30 minutes); memory 128 MB to 10,240 MB; /tmp storage between 512 MB and 10,240 MB): https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html ; checked 2026-12-23.",
+    "date": "2026-12-23",
+    "note": "LESSON8 follow-up (2026-12-23): the AWS Lambda maximum timeout is now 1,800 seconds (30 minutes), not 15 minutes; guarded by check:lesson-facts (LESSON8 Lambda timeout rule)."
   }
 ]

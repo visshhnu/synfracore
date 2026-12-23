@@ -51,7 +51,7 @@ aws iam attach-role-policy --role-name my-function-role \
 Everything beyond basic logging — reading the `UsersTable` in the handler above, calling Rekognition in the S3-trigger example — needs its own permission added to this role. The SAM template further down (`Policies: - DynamoDBReadPolicy`, `- RekognitionDetectOnlyPolicy`) is SAM's shorthand for generating and attaching exactly this kind of role automatically, rather than hand-writing the IAM policy JSON yourself.
 
 **Key facts:**
-- Max execution time: **15 minutes** (900 seconds)
+- Max execution time: **30 minutes** (1,800 seconds). Older material says 15 minutes (900 seconds): that was the limit before ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23).
 - Memory: **128MB to 10,240MB** (CPU scales proportionally)
 - Concurrent executions: **1,000 per region** (default, can increase) *(needs verification — this default quota has changed before and varies by account/region history, check current AWS Lambda quotas page)*
 - Cold start: First invocation starts a container (~100ms–1s latency)
@@ -223,7 +223,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       Handler: src/handlers/daily_report.handler
-      Timeout: 900            # 15 minutes max
+      Timeout: 900            # 15 minutes (the maximum is 1800)
       Events:
         DailySchedule:
           Type: Schedule
@@ -353,7 +353,7 @@ A cold start occurs when Lambda needs to create a new container for your functio
 Lambda charges on two dimensions: number of requests (*needs verification — confirm current per-million-request rate on the AWS Lambda pricing page, this has historically been quoted around $0.20 per million*) and duration (GB-seconds — memory allocated × execution time). A 256MB function running for 500ms = 0.256 × 0.5 = 0.128 GB-seconds. Free tier: 1M requests and 400,000 GB-seconds/month *(needs verification — confirm against current pricing page)*. For cost optimization: reduce memory to minimum needed (but remember CPU scales with memory), minimize execution time, avoid long idle waits in handler code.
 
 **When should you NOT use Lambda?**
-Lambda is not ideal for: long-running workloads (>15 min limit), workloads needing persistent connections (Lambda is stateless), high-throughput streaming requiring sub-millisecond latency, applications needing GPU, or when you need fine-grained control over the execution environment. For these, use ECS Fargate, EC2, or EKS.
+Lambda is not ideal for: long-running workloads (>30 min limit), workloads needing persistent connections (Lambda is stateless), high-throughput streaming requiring sub-millisecond latency, applications needing GPU, or when you need fine-grained control over the execution environment. For these, use ECS Fargate, EC2, or EKS.
 
 ## Try It (2 Minutes)
 

@@ -34,7 +34,7 @@ Cold start latency: ~100ms-1s (Java worst, Python/Node.js better, SnapStart for 
 | Limit | Value |
 |---|---|
 | Max memory | 10,240 MB |
-| Max timeout | 15 minutes |
+| Max timeout | 30 minutes (1,800 seconds; 15 minutes before) |
 | Deployment package | 50MB zipped, 250MB unzipped |
 | Container image | Up to 10GB |
 | Concurrent executions | 1,000 (soft limit, can increase) |
@@ -97,7 +97,7 @@ VpcConfig:
 
 ## Revision Notes
 ```
-LAMBDA: serverless, event-driven, max 15min timeout, 10GB memory
+LAMBDA: serverless, event-driven, max 30-minute timeout, 10GB memory
 COLD START: ~100ms-1s. Mitigate: Provisioned Concurrency, small packages, warm code outside handler.
 
 CONCURRENCY:

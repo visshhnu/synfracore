@@ -7,7 +7,7 @@
 
 - Core execution model: handler function signature, event/context objects, and the request-response lifecycle for a synchronous invocation
 - Event sources and how each shapes the event payload differently: API Gateway, S3, SQS, DynamoDB Streams, EventBridge
-- Execution limits that actually matter day-to-day: max 15-minute timeout, 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits
+- Execution limits that actually matter day-to-day: max 30-minute (1,800-second) timeout ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23), 128MB-10,240MB memory (with CPU scaling proportionally), and deployment package size limits
 - IAM execution roles — the permissions a function actually runs with, distinct from the permissions used to deploy it
 
 **Checkpoint:** can you explain why a Lambda function reading from S3 needs an IAM execution role with `s3:GetObject` permission, even though the S3 bucket itself might also have a permissive bucket policy?
@@ -42,7 +42,7 @@
 - **Writing a non-idempotent handler for an at-least-once event source** — SQS and some S3 event configurations can redeliver the same event, and a handler that isn't safe to run twice on the same input will produce real bugs
 - **Assuming more memory always costs more** — since CPU scales with memory, a function that's CPU-bound can sometimes run faster (and cheaper overall) at a higher memory setting because it finishes in less time
 - **Bundling unnecessary dependencies into the deployment package** — a bloated package increases cold start time; Lambda Layers and trimming unused dependencies both help
-- **Using Lambda for a genuinely long-running or steady-throughput workload** — the 15-minute timeout and per-invocation pricing model make Lambda a poor fit for workloads better served by a long-running container or EC2 instance
+- **Using Lambda for a genuinely long-running or steady-throughput workload** — the 30-minute timeout and per-invocation pricing model make Lambda a poor fit for workloads better served by a long-running container or EC2 instance
 
 ## Getting Your First Lambda-Heavy Role
 
