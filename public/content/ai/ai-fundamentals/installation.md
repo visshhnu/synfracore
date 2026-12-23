@@ -2,7 +2,7 @@
 
 ## What You Need to Get Started
 
-AI engineering doesn't require installing a local model. You use API access to cloud models (Claude, GPT-4, etc.) and Python libraries. Here's everything to set up.
+AI engineering doesn't require installing a local model. You use API access to cloud models (Claude, OpenAI GPT, etc.) and Python libraries. Here's everything to set up.
 
 ## Step 1: Python Setup
 
@@ -56,7 +56,7 @@ print(msg.content[0].text)
 # Anthropic SDK (Claude)
 pip install anthropic
 
-# OpenAI SDK (GPT-4, also used with many other providers)
+# OpenAI SDK (GPT models, also used with many other providers)
 pip install openai
 
 # LangChain (chain LLM calls, build RAG systems)
@@ -95,30 +95,35 @@ print("All imports successful!")
 client = anthropic.Anthropic()
 response = client.messages.create(
     model=MODEL,
-    max_tokens=50,
+    max_tokens=1024,  # leave room: current Claude models can think before answering
     messages=[{"role": "user", "content": "What is 2+2?"}]
 )
-print(f"Claude says: {response.content[0].text}")
+# Read the text blocks by type: a thinking block can come first
+answer = "".join(b.text for b in response.content if b.type == "text")
+print(f"Claude says: {answer}")
 print(f"Tokens used: {response.usage.input_tokens} in, {response.usage.output_tokens} out")
-print(f"Cost: ~${(response.usage.input_tokens * 0.00025 + response.usage.output_tokens * 0.00125) / 1000:.5f}")
+# Cost at claude-haiku-5-5 prices: from $0.10 per 1M input, from $0.50 per 1M output tokens
+print(f"Cost: ~${(response.usage.input_tokens * 0.10 + response.usage.output_tokens * 0.50) / 1_000_000:.5f}")
 ```
 
 ```bash
 python3 test_setup.py
 # Claude says: 2+2 equals 4.
 # Tokens used: 14 in, 12 out
-# Cost: ~$0.00002
+# Cost: ~$0.00001
 ```
 
 ## API Costs — What to Expect
 
 | Model | Input (per 1M tokens) | Output (per 1M tokens) | Good for |
 |---|---|---|---|
-| claude-haiku-4-5 | $0.25 | $1.25 | Q&A, classification, summaries |
-| claude-sonnet-4-6 | $3.00 | $15.00 | Complex tasks, code, analysis |
-| claude-opus | $15.00 | $75.00 | Most complex reasoning |
+| claude-haiku-5-5 | from $0.10 | from $0.50 | Q&A, classification, summaries |
+| claude-sonnet-5-6 | $2.00 | $10.00 | Complex tasks, code, analysis |
+| claude-opus-5-6 | $4.00 | $20.00 | Long-running agentic coding and knowledge work |
 
-**Rule:** Start with Haiku. Use Sonnet for tasks Haiku struggles with. 1000 Haiku API calls costs roughly ₹20-50. Very affordable for learning.
+Prices from the Claude models overview, platform.claude.com, read 2026-12-23. Prices change often — check platform.claude.com/docs/en/about-claude/pricing for current rates.
+
+**Rule:** Start with Haiku. Use Sonnet for tasks Haiku struggles with. At Haiku 5.5 prices, 1,000 short calls of about 200 input and 200 output tokens each cost roughly $0.12 (1,000 × (200 × $0.10 + 200 × $0.50) ÷ 1,000,000). Very affordable for learning.
 
 ## Optional: Run Models Locally (Free, No API Cost)
 

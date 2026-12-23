@@ -11,7 +11,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model=OPENAI_MODEL,    # gpt-4o (best) | gpt-4o-mini (33x cheaper) | o1 (reasoning)
+    model=OPENAI_MODEL,    # e.g. gpt-6.3-astra (flagship) | gpt-6.2-sol (everyday) | gpt-6-luna (cheapest)
     messages=[
         {"role": "system", "content": "You are a DevOps expert."},
         {"role": "user", "content": "Explain Kubernetes pods"}

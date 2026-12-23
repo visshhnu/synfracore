@@ -12,7 +12,9 @@ Large Language Model = Neural network trained to predict the next token
 Token: Roughly a word fragment (~4 characters on average)
   "DevOps" = 1 token
   "Kubernetes" = 2-3 tokens
-  GPT-4: 100 trillion parameters, trained on ~13 trillion tokens
+  GPT-3 (2020): 175 billion parameters, trained on ~300 billion tokens
+  (Brown et al., 2020). OpenAI has not published the size of GPT-4 or
+  later models: the often-repeated "100 trillion" figure is a rumour
 
 Training: Show the model billions of documents
   → Model learns statistical patterns of language
@@ -44,7 +46,7 @@ Layer norm:       A rescaling step that keeps the numbers flowing
                   as they pass through many layers
 Stack N layers:   Repeat this whole attention → feed-forward block
                   N times, each layer building a richer understanding
-                  on top of the last. GPT-4 has ~96 layers
+                  on top of the last. GPT-3 has 96 layers
 
 Key insight: "Attention is all you need" (2017 paper)
   Before Transformers: RNNs processed tokens sequentially
@@ -56,9 +58,10 @@ Key insight: "Attention is all you need" (2017 paper)
 ```
 Context window = max tokens the model can process at once
 
-GPT-4:          128,000 tokens (~96,000 words)
-Claude 3.5:     200,000 tokens (~150,000 words)
-Gemini 1.5 Pro: 1,000,000 tokens (~750,000 words)
+Current Claude models: 1,000,000 tokens (~555,000 words)
+gpt-6-luna:            1,050,000 tokens
+(Claude models overview, platform.claude.com, read 2026-12-23; OpenAI model page, read 2026-12-23.
+ These numbers change with every model generation: check the provider's docs.)
 
 What fits in context:
   100K tokens ≈ 75,000 words ≈ a full novel ≈ 5,000 lines of code
@@ -96,17 +99,17 @@ Mitigation:
 
 ```
 Language Models (LLM):     Text → Text
-  GPT-4, Claude 3, Gemini, Llama 3, Mistral
+  OpenAI GPT, Anthropic Claude, Google Gemini, Meta Llama, Mistral
 
 Embedding Models:          Text → Vector (numbers)
   text-embedding-3, embed-english-v3
   Use for: semantic search, similarity, RAG retrieval
 
 Image Generation:          Text → Image
-  DALL-E 3, Midjourney, Stable Diffusion
+  OpenAI gpt-image, Midjourney, Stable Diffusion
 
 Multimodal:               Text+Image → Text
-  GPT-4V, Claude 3 (vision), Gemini
+  OpenAI GPT, Claude (every current Claude model accepts images), Gemini
 
 Audio:                    Audio → Text, Text → Audio
   Whisper (transcription), ElevenLabs (TTS)

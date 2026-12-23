@@ -4,11 +4,12 @@
 
 | Cert | Provider | Level | Cost | Format |
 |------|----------|-------|------|--------|
-| **AWS AI Practitioner (AIF-C01)** | AWS | Beginner | $150 | MCQ, 90 min |
-| **Microsoft AI-900** | Microsoft | Beginner | $165 | MCQ, 60 min |
-| **Google Cloud Digital Leader** | Google | Beginner | $99 | MCQ, 90 min |
-| **DeepLearning.AI ML Specialization** | Coursera | Intermediate | ~$300 | Project-based |
-| **TensorFlow Developer Certificate** | Google | Intermediate | $100 | Coding exam, 5 hrs |
+| **AWS Certified AI Practitioner (AIF-C01)** | AWS | Beginner | 100 USD | 65 questions (50 scored), 90 min, 700/1000 to pass |
+| **Microsoft Azure AI Fundamentals (AI-901)** | Microsoft | Beginner | Priced by country/region | 700 to pass |
+| **Google Cloud Digital Leader** | Google | Beginner | See cloud.google.com/learn/certification | MCQ |
+| **DeepLearning.AI ML Specialization** | Coursera | Intermediate | Coursera pricing — check coursera.org | Project-based |
+
+_Checked 2026-12-23 against the official pages: AIF-C01 (aws.amazon.com and the AWS AIF-C01 exam guide) and AI-901 (learn.microsoft.com). **AI-900 was retired on June 30, 2026 and replaced by AI-901.** The **TensorFlow Developer Certificate** exam is closed (tensorflow.org/certificate), so it is no longer listed._
 
 ---
 
@@ -57,7 +58,7 @@ TRANSFORMER AND LLM FUNDAMENTALS:
 
 ---
 
-## AWS AI Practitioner (AIF-C01) Key Services
+## AWS Certified AI Practitioner (AIF-C01) Key Services
 
 ```
 Amazon SageMaker:     build, train, deploy ML models (managed platform)
@@ -70,28 +71,32 @@ Amazon Translate:     machine translation | Amazon Kendra: intelligent search
 Amazon Personalize:   recommendation engine (like Netflix recommendations)
 Amazon Forecast:      time-series forecasting
 
-Exam domains (AIF-C01):
-  AI/ML Fundamentals (20%) | Generative AI Fundamentals (24%)
-  Foundation Model Applications (28%) | Responsible AI (14%)
-  Security and Governance (14%)
+Exam domains (AIF-C01, % of scored content — AWS exam guide, read 2026-12-23):
+  Fundamentals of AI and ML (20%) | Fundamentals of GenAI (24%)
+  Applications of Foundation Models (28%) | Guidelines for Responsible AI (14%)
+  Security, Compliance, and Governance for AI Solutions (14%)
 ```
 
 ---
 
-## Microsoft AI-900 Key Services
+## Microsoft AI-901 Key Services
 
 ```
-Azure OpenAI Service:     GPT-4, DALL-E, Whisper deployed on Azure infrastructure
+Microsoft Foundry:        build and deploy generative-AI apps on hosted models
 Azure AI Vision:          image analysis, OCR, face detection, spatial analysis
 Azure AI Language:        sentiment, NER, translation, summarisation, QnA
 Azure AI Search:          semantic search with vector support (RAG foundation)
 Azure AI Speech:          text-to-speech, speech-to-text, speaker recognition
 Azure Machine Learning:   end-to-end ML platform (train, register, deploy, monitor)
+
+Exam domains (AI-901 — learn.microsoft.com, read 2026-12-23):
+  Identify AI concepts and capabilities (40-45%)
+  Implement AI solutions by using Microsoft Foundry (55-60%)
 ```
 
 ## Study Resources
 
-- **Microsoft Learn** — free AI-900 modules with sandbox (8-10 hours total)
+- **Microsoft Learn** — free AI-901 study guide and practice assessment
 - **AWS Skill Builder** — free AIF-C01 learning plan with digital labs
 - **Andrew Ng ML Specialization** — Coursera, audit free, 3 courses (gold standard)
 - **Fast.ai** (fast.ai) — free, top-down practical deep learning
@@ -99,8 +104,8 @@ Azure Machine Learning:   end-to-end ML platform (train, register, deploy, monit
 
 ## Revision Notes
 ```
-AI-900: non-technical, 60 min, 700/1000 — good first cert for anyone
-AIF-C01: newer (2024), GenAI-focused, AWS services — for AWS practitioners
+AI-901 (replaced AI-900 on June 30, 2026): 700 to pass; expects basic Python and Azure familiarity
+AIF-C01: 100 USD, 65 questions, 90 min, 700/1000 — GenAI-focused, for people who use (not build) AI on AWS
 
 SUPERVISED vs UNSUPERVISED vs REINFORCEMENT — know the difference cold
 METRICS: Precision (quality) | Recall (coverage) | F1 (balance)

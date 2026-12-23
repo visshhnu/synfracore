@@ -90,7 +90,8 @@ def rag_pipeline(question: str) -> str:
 ```bash
 # Install and serve Llama 3.1 8B with vLLM
 pip install vllm
-python -m vllm.entrypoints.openai.api_server   --model meta-llama/Meta-Llama-3.1-8B-Instruct   --port 8000   --max-model-len 8192   --tensor-parallel-size 1
+# The vLLM docs start the OpenAI-compatible server with "vllm serve" (needs a GPU)
+vllm serve meta-llama/Meta-Llama-3.1-8B-Instruct --port 8000 --max-model-len 8192 --tensor-parallel-size 1
 
 # Now call it like OpenAI
 client = OpenAI(base_url="http://localhost:8000/v1", api_key="any")

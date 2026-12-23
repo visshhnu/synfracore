@@ -197,6 +197,29 @@ const LAMBDA_RULES = [
   { re: /(lambda|faas)[^\n]*\b15[- ]?min|\b15[- ]?min[^\n]*\b(lambda|faas)|max(imum)? (execution time|timeout)[^\n]*\b15 ?min|\|\s*(max )?timeout\s*\|[^\n]*\b15 ?min|\bTimeout: 900\b[^\n]*\bmax\b|max 15[- ]?min|(lambda|faas)[^\n]*\b900 ?s(ec|\b)/i, unless: new RegExp(LAMBDA_FULL.source + "|token|IAM auth", "i"), why: "bare \"15 minutes max\" for AWS Lambda: say \"" + LAMBDA_TIMEOUT_TEXT + "\"" },
   { re: /(lambda|faas)[^\n]*(\b30[- ]?min|\b1,?800\b)|(\b30[- ]?min|\b1,?800\b)[^\n]*\b(lambda|faas)|\|\s*(max )?timeout\s*\|[^\n]*(\b30 ?min|\b1,?800\b)/i, unless: LAMBDA_FULL, why: "Lambda timeout line without the full wording: say \"" + LAMBDA_TIMEOUT_TEXT + "\"" },
 ];
+/** LESSON9 (2026-12-23): AI model ids that are shut down and AI certifications
+ * that are retired. Sources, read 2026-12-23: OpenAI deprecations page
+ * (developers.openai.com/api/docs/deprecations: gpt-4o/gpt-4o-mini shut down
+ * Jan 14, 2027; o1, o3-mini, o4-mini, gpt-4, gpt-4-turbo, gpt-3.5-turbo Oct 23,
+ * 2026; o3 Dec 11, 2026; dall-e-2/3 May 12, 2026), Claude model deprecations
+ * (platform.claude.com: Claude 1/2/Instant/3/3.5/3.7, Sonnet 4/4.5, Opus 4/4.1
+ * retired), AWS (MLS-C01 last exam March 31, 2026), Microsoft Learn (AI-102
+ * retired; AI-900 retired June 30, 2026, replaced by AI-901), tensorflow.org
+ * (TensorFlow Developer Certificate exam closed), vLLM docs ("vllm serve").
+ * A line passes when it says the item is shut down, retired or replaced. */
+const AI_GONE = /shut(s)? ?down|shutdown|retir|deprecat|replac|closed|archived|last (day|exam)/i;
+const AI_RULES = [
+  { re: /\b(gpt-4o(-mini)?|gpt-3\.5-turbo|gpt-4-turbo|o3-mini|o4-mini|dall-e-[23])\b|["'`](o1|o3|gpt-4)["'`]|model\s*[=:]\s*["']?(o1|o3|gpt-4)\b(?![.\w-])/i, unless: AI_GONE, why: "shut-down OpenAI model id: use a current model from developers.openai.com/api/docs/models (gpt-4o/gpt-4o-mini → gpt-6-luna; see the deprecations page)" },
+  { re: /\bclaude-(instant|2|3)\b|\bclaude-3-[57]-|\bclaude-(sonnet|opus)-4-(20250514|1|5)\b|\bclaude-instant-/i, unless: AI_GONE, why: "retired Claude model id: use a current id from platform.claude.com/docs/en/about-claude/models/overview" },
+  { re: /\bMLS-C01\b|\bML Specialty\b|Machine Learning\s*[–-]\s*Specialty|\bAI-102\b|\bAI-900\b|TensorFlow Developer Certificate/i, unless: AI_GONE, why: "retired AI certification (MLS-C01 last exam Mar 31, 2026; AI-102 retired; AI-900 → AI-901; TensorFlow Developer Certificate closed): say it is retired, or name the current one" },
+  { re: /vllm\.entrypoints\.openai\.api_server/, unless: /legacy|older form/i, why: "vLLM's docs start the OpenAI-compatible server with \"vllm serve <model>\"" },
+];
+/** AI_RULES hits, line by line. */
+function aiScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of AI_RULES) if (r.re.test(l) && !r.unless.test(l)) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
 /** LAMBDA_RULES hits, line by line. */
 function lambdaScan(text) {
   const out = [];
@@ -353,11 +376,18 @@ function selfTest() {
     `- Lambda: ${LAMBDA_TIMEOUT_TEXT}.`, "| Max timeout | 30 min for on-demand Event Functions (since Nov 2026); Web Functions 15 min; Managed Instances async/ESM 90 min |", "Lambda Step Functions workflow (30 steps)"];
   for (const s of lamBad) if (lambdaScan(s).length === 0) fails.push(`self-test: lambda not caught: ${s}`);
   for (const s of lamGood) if (lambdaScan(s).length) fails.push(`self-test: lambda false alarm (${lambdaScan(s)[0].why}): ${s}`);
+  const aiBad = ['    model="gpt-4o-mini",', "# Models: gpt-4o ($2.50/$10), o1 ($15/$60)", "  gpt-3.5-turbo       — legacy, cheapest", 'r = client.chat.completions.create(model="o1", messages=m)', "model: 'gpt-4'", "    model=\"dall-e-3\",",
+    'client.messages.create(model="claude-3-5-sonnet-20241022")', "model='claude-sonnet-4-5'", "claude-3-haiku-20240307 is the cheapest", "| **AWS Certified ML Specialty** | AWS | $300 |", "| **Microsoft AI-900** | Microsoft | $165 |", "Azure AI Engineer (AI-102) covers Azure OpenAI", "TensorFlow Developer Certificate: coding exam",
+    "python -m vllm.entrypoints.openai.api_server --model m"];
+  const aiGood = ["  gpt-4o, gpt-4o-mini — shut down Jan 14, 2027 (gpt-6-luna)", 'model="gpt-6-luna",  # replaces gpt-4o-mini, which shuts down Jan 14, 2027', "o1 = 0o123     # = 83", "model=OPENAI_MODEL", 'model="gpt-6.3-astra"', 'model="claude-sonnet-5-6"', 'model="claude-haiku-4-5"', "claude-sonnet-4-6",
+    "AWS Certified Machine Learning – Specialty (MLS-C01) is retired", "AI-901 (replaced AI-900 on June 30, 2026)", "The TensorFlow Developer Certificate exam is closed", "vllm serve meta-llama/Meta-Llama-3-8B-Instruct", "o3 is a letter-digit pair in prose", "GPT-4 tokenizer"];
+  for (const s of aiBad) if (aiScan(s).length === 0) fails.push(`self-test: ai not caught: ${s}`);
+  for (const s of aiGood) if (aiScan(s).length) fails.push(`self-test: ai false alarm (${aiScan(s)[0].why}): ${s}`);
   const kbBad = ["Kubenet: overlay, limited scale", "az aks create ... --network-plugin kubenet"];
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
+  return { fails, n: aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
 }
 
 function walk(dir) {
@@ -383,11 +413,11 @@ function walk(dir) {
     for (const p of [...cloudScan(text), ...kubenetScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
   const lambdaFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...["lib/data/labs", "lib/data/prep", "lib/data/practice/sets", "lib/data/interview-bank"].flatMap((d) => walkAll(join(ROOT, d), /\.ts$/)), join(ROOT, "lib/data/blogPosts.ts")].filter((f) => existsSync(f));
-  for (const f of lambdaFiles) for (const p of lambdaScan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  for (const f of lambdaFiles) for (const p of [...lambdaScan(readFileSync(f, "utf8")), ...aiScan(readFileSync(f, "utf8"))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout and ${AI_RULES.length} AI model/cert checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${n} self-tests: OK`);
 }

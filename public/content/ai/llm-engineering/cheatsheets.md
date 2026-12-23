@@ -11,7 +11,7 @@ client = OpenAI()
 
 # Chat
 resp = client.chat.completions.create(
-    model=OPENAI_MODEL,           # gpt-4o-mini for cheap, o1 for reasoning
+    model=OPENAI_MODEL,           # e.g. gpt-6-luna for cheap, gpt-6.3-astra for hard reasoning
     messages=[{"role": "system", "content": "..."}, {"role": "user", "content": "..."}],
     temperature=0.3, max_tokens=1000
 )

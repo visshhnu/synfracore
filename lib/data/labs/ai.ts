@@ -28,7 +28,7 @@ export type TechLabs = {
 export const labs_ai: TechLabs = {
 "openai": [
   { id: "openai-lab-1", title: "OpenAI API: Chat, Functions, and Vision", difficulty: "Intermediate", duration: "30 min",
-    tools: ["python", "openai"], objective: "Call GPT-4o-mini, use function calling for structured output, analyze images",
+    tools: ["python", "openai"], objective: "Call gpt-6-luna, use function calling for structured output, analyze images",
     interface: "code-editor",
     steps: [
       { id: "ai1", title: "Basic chat completion", type: "code",
@@ -38,20 +38,20 @@ export const labs_ai: TechLabs = {
 client = OpenAI()  # Uses OPENAI_API_KEY env var
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",  # replaces gpt-4o-mini, which shuts down Jan 14, 2027
     messages=[
         {"role": "system", "content": "You are a helpful DevOps expert. Be concise and practical."},
         {"role": "user", "content": "What is a Kubernetes Pod? Give a 3-bullet summary."}
     ],
-    max_tokens=200,
-    temperature=0.7
+    reasoning_effort="low"  # gpt-6-luna is a reasoning model: none | low | medium (default) | high | xhigh | max
 )
 
 print("Answer:", response.choices[0].message.content)
 print(f"Tokens: " + str(response.usage.prompt_tokens) + " in + " + str(response.usage.completion_tokens) + " out")
-cost = (response.usage.prompt_tokens * 0.00015 + response.usage.completion_tokens * 0.0006) / 1000
+# gpt-6-luna list price: $0.10 per 1M input tokens, $0.50 per 1M output tokens
+cost = (response.usage.prompt_tokens * 0.10 + response.usage.completion_tokens * 0.50) / 1_000_000
 print(f"Cost: {cost:.6f}")`,
-        explanation: "gpt-4o-mini: cheapest ($0.15/1M input). temperature=0: deterministic. temperature=1: creative. Track token usage — costs scale with volume." },
+        explanation: "gpt-6-luna is OpenAI's most efficient current model ($0.10 input / $0.50 output per 1M tokens, OpenAI model page, read 2026-12-23). It replaces gpt-4o-mini, which shuts down on Jan 14, 2027 (OpenAI deprecations page, read 2026-12-23). It is a reasoning model, so you steer it with reasoning_effort; its model page does not list temperature, so this lab leaves it out. Track token usage — costs scale with volume." },
       { id: "ai2", title: "Function calling for structured output", type: "code",
         description: "Force GPT to return JSON matching your exact schema — more reliable than asking in the prompt.",
         language: "python",
@@ -77,15 +77,16 @@ tools = [{"type": "function", "function": {
 incident = "At 14:30, payment service returned 500 errors. DB connections exhausted. ~2000 users affected. Fixed by increasing pool size."
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     messages=[{"role":"user","content":f"Extract info from: {incident}"}],
     tools=tools,
-    tool_choice={"type":"function","name":"extract_incident_info"}
+    tool_choice={"type":"function","function":{"name":"extract_incident_info"}},
+    reasoning_effort="none"  # gpt-6-luna allows function calling in Chat Completions only at "none"
 )
 
 result = json.loads(response.choices[0].message.tool_calls[0].function.arguments)
 print(json.dumps(result, indent=2))`,
-        explanation: "tool_choice forces a specific function call, guaranteeing structured output. Better than asking 'respond in JSON' which the model may not follow consistently." },
+        explanation: "tool_choice forces a specific function call, guaranteeing structured output. Better than asking 'respond in JSON' which the model may not follow consistently. In Chat Completions the forced form nests the name: {\"type\": \"function\", \"function\": {\"name\": ...}}. With gpt-6-luna, Chat Completions supports function calling only with reasoning_effort set to \"none\" (OpenAI model page, read 2026-12-23)." },
     ],
   },
 ],
@@ -104,16 +105,17 @@ print(json.dumps(result, indent=2))`,
 client = anthropic.Anthropic()
 
 def ask(prompt):
-    r = client.messages.create(model="claude-haiku-4-5-20251001", max_tokens=200,
+    r = client.messages.create(model="claude-haiku-5-5", max_tokens=1024,
         messages=[{"role":"user","content":prompt}])
-    return r.content[0].text
+    # Current Claude models can return a thinking block before the text: read the text blocks only
+    return "".join(b.text for b in r.content if b.type == "text")
 
 review = "Product is great but delivery was slow and packaging was damaged"
 
 print("ZERO-SHOT (just ask):")
 print(ask(f"What is the sentiment of this review? {review}"))
 
-print("\nFEW-SHOT (with examples):")
+print("\\nFEW-SHOT (with examples):")
 print(ask(f"""Classify review as POSITIVE, NEGATIVE, or MIXED.
 
 "Amazing product, fast shipping!" → POSITIVE
@@ -122,7 +124,7 @@ print(ask(f"""Classify review as POSITIVE, NEGATIVE, or MIXED.
 
 "{review}" →"""))
 
-print("\nCHAIN-OF-THOUGHT:")
+print("\\nCHAIN-OF-THOUGHT:")
 print(ask(f"""Analyze this review step-by-step:
 1. What does the customer like?
 2. What are their complaints?
@@ -166,7 +168,7 @@ vectorstore = Chroma.from_documents(chunks, OpenAIEmbeddings(model="text-embeddi
 
 # 4. Create RAG chain
 qa = RetrievalQA.from_chain_type(
-    llm=ChatOpenAI(model="gpt-4o-mini"),
+    llm=ChatOpenAI(model="gpt-6-luna"),
     retriever=vectorstore.as_retriever(search_kwargs={"k": 3}),
     return_source_documents=True
 )
@@ -261,12 +263,12 @@ def execute(name, inputs):
 def agent(task: str, max_steps=10):
     messages = [{"role": "user", "content": task}]
     for _ in range(max_steps):
-        r = client.messages.create(model="claude-sonnet-4-6", max_tokens=2048,
+        r = client.messages.create(model="claude-sonnet-5-6", max_tokens=2048,
             tools=tools, messages=messages,
             system="You are a DevOps expert. Use tools to investigate issues. Think step by step.")
         messages.append({"role": "assistant", "content": r.content})
         if r.stop_reason == "end_turn":
-            return next(b.text for b in r.content if hasattr(b,"text"))
+            return next(b.text for b in r.content if b.type == "text")
         results = [{"type":"tool_result","tool_use_id":b.id,"content":execute(b.name,b.input)}
                    for b in r.content if b.type=="tool_use"]
         messages.append({"role":"user","content":results})
@@ -292,31 +294,33 @@ client = anthropic.Anthropic()
 
 # 1. Basic call
 r = client.messages.create(
-    model="claude-haiku-4-5-20251001",
-    max_tokens=500,
+    model="claude-haiku-5-5",
+    max_tokens=1024,
     system="You are a helpful DevOps expert.",
     messages=[{"role":"user","content":"What is Docker in one paragraph?"}]
 )
-print("Answer:", r.content[0].text)
-print(f"Cost: ~\${(r.usage.input_tokens*0.00025 + r.usage.output_tokens*0.00125)/1000:.6f}")
+# Current Claude models can return a thinking block first: join the text blocks
+print("Answer:", "".join(b.text for b in r.content if b.type == "text"))
+# claude-haiku-5-5: from $0.10 per 1M input tokens, from $0.50 per 1M output tokens
+print(f"Cost: ~\${(r.usage.input_tokens*0.10 + r.usage.output_tokens*0.50)/1_000_000:.6f}")
 
 # 2. Multi-turn conversation
 messages = []
 for question in ["What is Kubernetes?", "How does it differ from Docker Swarm?"]:
     messages.append({"role":"user","content":question})
-    r = client.messages.create(model="claude-haiku-4-5-20251001", max_tokens=200, messages=messages)
-    reply = r.content[0].text
+    r = client.messages.create(model="claude-haiku-5-5", max_tokens=1024, messages=messages)
+    reply = "".join(b.text for b in r.content if b.type == "text")
     messages.append({"role":"assistant","content":reply})
-    print(f"Q: {question}\nA: {reply[:100]}...\n")
+    print(f"Q: {question}\\nA: {reply[:100]}...\\n")
 
 # 3. Streaming (don't wait for full response)
 with client.messages.stream(
-    model="claude-haiku-4-5-20251001", max_tokens=200,
+    model="claude-haiku-5-5", max_tokens=1024,
     messages=[{"role":"user","content":"List 5 Linux commands for DevOps"}]
 ) as stream:
     for chunk in stream.text_stream:
         print(chunk, end="", flush=True)`,
-        explanation: "Use haiku for development (cheapest). Upgrade to sonnet for production quality. Always stream long responses for better UX. Track costs from usage.input_tokens and usage.output_tokens." },
+        explanation: "Use Haiku (claude-haiku-5-5, from $0.10 / $0.50 per 1M input/output tokens, Claude models overview, read 2026-12-23) for development. Move to Sonnet (claude-sonnet-5-6) when a task needs more capability. Current Claude models may think before answering, so read text blocks by type instead of content[0], and leave max_tokens room for the thinking. Always stream long responses for better UX. Track costs from usage.input_tokens and usage.output_tokens." },
     ],
   },
 ],
@@ -343,16 +347,17 @@ class EvalCase:
     must_contain: list[str]
     must_not_contain: list[str] = None
 
-def run_evals(system_prompt: str, cases: list[EvalCase], model="claude-haiku-4-5-20251001"):
+def run_evals(system_prompt: str, cases: list[EvalCase], model="claude-haiku-5-5"):
     results = []
     total_cost = 0.0
     
     for case in cases:
-        r = client.messages.create(model=model, max_tokens=500,
+        r = client.messages.create(model=model, max_tokens=1024,
             system=system_prompt, messages=[{"role":"user","content":case.input}])
         
-        output = r.content[0].text
-        total_cost += (r.usage.input_tokens * 0.00025 + r.usage.output_tokens * 0.00125) / 1000
+        output = "".join(b.text for b in r.content if b.type == "text")
+        # claude-haiku-5-5 prices per 1M tokens: from $0.10 input, from $0.50 output
+        total_cost += (r.usage.input_tokens * 0.10 + r.usage.output_tokens * 0.50) / 1_000_000
         
         keyword_pass = all(kw.lower() in output.lower() for kw in case.must_contain)
         ban_pass = not any(w.lower() in output.lower() for w in (case.must_not_contain or []))
@@ -362,7 +367,7 @@ def run_evals(system_prompt: str, cases: list[EvalCase], model="claude-haiku-4-5
         print(f"{'✅' if passed else '❌'} {case.name}")
     
     pass_rate = sum(r['passed'] for r in results) / len(results) * 100
-    print(f"\nPass rate: {pass_rate:.0f}% | Cost: \${total_cost:.4f}")
+    print(f"\\nPass rate: {pass_rate:.0f}% | Cost: \${total_cost:.4f}")
     return results
 
 SYSTEM = "You are a helpful DevOps expert. Be accurate, concise, and include code examples."

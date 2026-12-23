@@ -7,7 +7,7 @@
 | **LangChain Academy** | Free course + certificate | Free | academy.langchain.com |
 | **DeepLearning.AI LangChain Dev** | Course certificate | Free | learn.deeplearning.ai |
 | **DeepLearning.AI LangGraph** | Course certificate | Free | learn.deeplearning.ai |
-| **AWS ML Specialty** | Formal cert covering RAG/agents | $300 | AWS |
+| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | Formal cert, ML workloads on AWS (the ML – Specialty it replaces retired Mar 31, 2026) | 150 USD | AWS |
 
 ---
 

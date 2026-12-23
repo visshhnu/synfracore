@@ -76,18 +76,17 @@ r = client.chat.completions.create(
     ]}]
 )
 
-# ── DALL-E IMAGE GENERATION ───────────────────────────────
+# ── IMAGE GENERATION (gpt-image; dall-e-2/3 shut down May 12, 2026) ──
+import base64
 r = client.images.generate(
-    model="dall-e-3",
+    model="gpt-image-2.5-sunburst",
     prompt="A kubernetes cluster architecture diagram",
-    size="1024x1024",
-    quality="standard",  # standard or hd
-    n=1
 )
-image_url = r.data[0].url
+with open("diagram.png", "wb") as f:
+    f.write(base64.b64decode(r.data[0].b64_json))  # gpt-image returns base64, not a URL
 
-# ── WHISPER (SPEECH TO TEXT) ──────────────────────────────
+# ── SPEECH TO TEXT (gpt-transcribe; whisper-1 shuts down Feb 26, 2027) ──
 with open("audio.mp3", "rb") as f:
-    transcript = client.audio.transcriptions.create(model="whisper-1", file=f)
+    transcript = client.audio.transcriptions.create(model="gpt-transcribe", file=f)
 print(transcript.text)
 ```

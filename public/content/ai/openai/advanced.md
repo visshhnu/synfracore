@@ -5,7 +5,8 @@
 ```python
 import os
 OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
-# Fine-tune GPT-3.5 or GPT-4o-mini on your data
+# Fine-tune a model that OpenAI lists as fine-tunable (check the fine-tuning guide:
+# the old defaults gpt-3.5-turbo and gpt-4o-mini shut down Oct 23, 2026 and Jan 14, 2027)
 # Use when: consistent style/format, specialized domain, Claude/GPT differences
 
 # 1. Prepare training data (JSONL format)
@@ -68,10 +69,12 @@ response = client.chat.completions.create(
 # presence_penalty: -2 to 2, encourage new topics
 
 # ── KEY INTERVIEW QUESTIONS ───────────────────────────────
-# What is the difference between GPT-4 and o1?
-# GPT-4: Standard transformer, generates tokens sequentially
-# o1: Uses "chain of thought" internally before responding — much better
-#     at multi-step reasoning, math, coding problems but much slower/expensive
+# What is the difference between a standard chat model and a reasoning model?
+# Standard model: generates the answer tokens directly
+# Reasoning model: spends hidden reasoning tokens before answering — much better
+#     at multi-step reasoning, math, coding problems but slower and costlier.
+#     OpenAI's current GPT-6 models are all reasoning models: you set the depth
+#     with reasoning effort (gpt-6-luna and gpt-6.1-terra also offer "none")
 
 # When would you fine-tune vs use RAG?
 # RAG: Dynamic data that changes, need source attribution, privacy concerns

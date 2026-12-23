@@ -55,7 +55,7 @@ This is why LLMs "hallucinate": there's no database lookup happening — every w
 
 | Layer | Tools | What it's for |
 |-------|-------|---|
-| Foundation Models | GPT-4o, Claude, Gemini, Llama, Mistral | The underlying model doing the generation |
+| Foundation Models | OpenAI GPT, Claude, Gemini, Llama, Mistral | The underlying model doing the generation |
 | Model APIs | Anthropic API, OpenAI API, Bedrock, Vertex AI | Pay-per-token access, no infra to manage |
 | Orchestration | LangChain, LlamaIndex, DSPy | Chains, agents, RAG pipelines, tool use |
 | Vector DBs | Pinecone, Qdrant, Weaviate, ChromaDB | Store embeddings for semantic search / RAG retrieval |

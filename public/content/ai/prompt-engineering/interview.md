@@ -92,7 +92,7 @@ Defence: Treat user-provided data as untrusted, validate actions before executio
 - Task-specific metrics: F1 for extraction, RAGAS for RAG
 
 **Qualitative:**
-- LLM-as-judge: Use GPT-4 to score outputs (helpfulness, accuracy, safety) — scalable
+- LLM-as-judge: Use a strong model to score outputs (helpfulness, accuracy, safety) — scalable
 - Human evaluation: Gold standard, expensive
 - A/B testing: Compare prompt variants on real traffic
 

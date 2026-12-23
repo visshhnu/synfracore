@@ -1130,6 +1130,20 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       --node-image-upgrade-only` (the flag is `--node-image-only`). 243
       in-memory self-tests. Run record:
       `scripts/labs/runs/2026-12-23/lesson8-karpenter.txt`.
+    - LESSON9 (2026-12-23) adds 4 `AI_RULES` on the same scope as
+      `LAMBDA_RULES`, each read on 2026-12-23: (1) shut-down OpenAI model ids
+      (developers.openai.com `api/docs/deprecations`: gpt-4o and gpt-4o-mini
+      shut down 14 January 2027, replacement gpt-6-luna; o1, o3-mini, o4-mini,
+      gpt-4, gpt-4-turbo and gpt-3.5-turbo 23 October 2026; o3 11 December
+      2026; dall-e-2/3 12 May 2026); bare `o1`/`o3`/`gpt-4` only as a quoted
+      or `model=` id, so prose and Python names pass; (2) retired Claude ids
+      (platform.claude.com `model-deprecations`: Claude 1/2/Instant/3/3.5/3.7,
+      Sonnet 4 and 4.5, Opus 4 and 4.1); (3) retired AI certifications: AWS
+      MLS-C01 (last exam 31 March 2026), Microsoft AI-102 (retired), AI-900
+      (retired 30 June 2026, replaced by AI-901), TensorFlow Developer
+      Certificate (exam closed); (4) `vllm.entrypoints.openai.api_server`
+      (the vLLM docs use `vllm serve`). A line passes when it says the item
+      is shut down, retired or replaced. 285 in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -2835,6 +2849,46 @@ writeup.
   `docs/aws_saa_seed_paper_4.sql` line 132 (question-bank explanation,
   "maximum 15-minute execution limit"); the question-bank tables are
   off-limits.
+- **Fixed (2026-12-23, LESSON9) — AI model ids and AI certifications.**
+  Shut-down OpenAI ids (gpt-4o, gpt-4o-mini, o1, o3, o3-mini, gpt-3.5-turbo,
+  dall-e-3, plus whisper-1/tts-1 on their way out) replaced in
+  `lib/data/labs/ai.ts`, `lib/data/blogPosts.ts` and the AI lessons;
+  example Claude ids moved to claude-sonnet-5-6 / claude-haiku-5-5, with
+  wrong Claude and OpenAI prices corrected. The OpenAI lab's forced
+  `tool_choice` used the Responses-API shape in a Chat Completions call:
+  fixed. Retired certifications fixed on 7 certification pages (MLS-C01,
+  AI-102, AI-900 → AI-901, TensorFlow Developer Certificate; AIF-C01 is
+  100 USD); `llmops/certification.md` rewritten in the beginner format;
+  vLLM commands use `vllm serve`; TGI noted as maintenance mode
+  (repository archived 21 March 2026); the "GPT-4: 100 trillion parameters"
+  rumour in `ai-fundamentals/fundamentals.md` replaced with GPT-3's
+  published figures. 236 fact-corrections entries; `AI_RULES` (guard 59).
+  Code changed but not executed (no API keys, no GPU): reviewed against the
+  provider docs. Every Python step in `lib/data/labs/ai.ts` now compiles
+  (`py_compile`); 3 did not before, because a `\n` inside a TS template
+  literal became a real newline and split the Python string (4 lines fixed
+  with `\\n`).
+- **Open — flagged (2026-12-23, LESSON9).** (1) About 40 lesson code
+  blocks read `response.content[0].text`. Current Claude models think by
+  default, and a thinking block can come first, so these should read text
+  blocks by type (the pattern used in the lab and in the lines LESSON9
+  touched). (2) About 28 lesson blocks pass `temperature`/`max_tokens`
+  with `OPENAI_MODEL`; the gpt-6-luna model page does not list either
+  parameter, so whether they are accepted needs verification. Likewise the
+  Claude API removed temperature/top_p/top_k in API version 2026-10-21,
+  and DSPy/LangChain wrappers may still send them. (3)
+  `app/ai-assistant/AIAssistantClient.tsx` sends
+  `model: "claude-haiku-4-5-20251001"` to `/api/ai`, which runs on
+  Workers AI and does not use that field: a dead field, app code, not
+  changed. (4) The AWS MLA-C01 page gives two last-day dates (28 September
+  2026 English, 13 January 2027 all languages); marked needs verification.
+  (5) The image and speech model ids come from OpenAI's models page and
+  guides (read 2026-12-23) and are marked needs verification, because they
+  change often. (6) The same TS-template `\n` defect is in
+  `lib/data/labs/data.ts` (6 Python `print` lines, which do not compile)
+  and `lib/data/labs/devops.ts` (41 lines with a `\n` to review; several
+  devops labs have run records, so check each against its record). A
+  `py_compile` pass over Python lab steps would catch it.
 - **Open — flagged (2026-12-23, LESSON8).** (1)
   `app/certifications/[id]/page.tsx` exam formats, prices, passing scores
   and domain weights are unchecked hard-coded values (no

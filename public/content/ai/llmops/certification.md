@@ -1,160 +1,205 @@
 # LLMOps Certification Guide
 
-## Certifications Available
+_Last checked: 23 Dec 2026 against the official pages named below. Exam details and prices change; recheck them before you book anything._
 
-| Cert / Course | Provider | Cost | Level |
-|---------------|----------|------|-------|
-| **DeepLearning.AI LLMOps** | Coursera | Free | Intermediate |
-| **Weights & Biases MLOps Course** | W&B | Free | Intermediate |
-| **DataTalks.Club MLOps Zoomcamp** | DataTalks | Free | Intermediate |
-| **Google Professional ML Engineer** | Google | $200 | Advanced |
-| **AWS Certified ML Specialty** | AWS | $300 | Advanced |
+## Why This Exists (The Hook)
 
----
+**LLMOps** (large-language-model operations) is the work of running language models in production: choosing a model, serving it, testing its answers, releasing changes safely, watching it in production, and keeping its cost under control. It grew out of **MLOps**, the same discipline for classic machine-learning models.
 
-## LLMOps Core — Key Components
+There is no single, widely recognised "LLMOps certificate". When we checked on 23 Dec 2026 we found none. What exists is:
+
+- cloud **machine-learning certifications**, which cover parts of the job: serving, pipelines and monitoring on one vendor's platform;
+- free **courses**, which teach the LLM-specific parts: evaluation, prompt versioning and tracing.
+
+This page shows which credential covers which part, and the skills that interviews test either way.
+
+**Analogy** — A driving licence proves you know the rules and can control a car. It does not prove you can run a delivery fleet: routes, maintenance schedules, fuel budgets, and what to do when a van breaks down at night. A cloud ML certification is the licence. LLMOps is running the fleet.
+
+## The LLMOps Loop
+
+Every LLMOps task on this page fits into one loop. A change (a new model, a new prompt, new documents for retrieval) goes all the way round before it reaches users, and production data feeds the next change.
+
+```flow
+{
+  "layout": "flow",
+  "steps": [
+    { "label": "Choose", "sublabel": "Model + prompt, priced per token", "color": "slate" },
+    { "label": "Serve", "sublabel": "Managed API or self-hosted (vLLM)", "color": "blue" },
+    { "label": "Evaluate", "sublabel": "Golden dataset, LLM-as-judge", "color": "purple" },
+    { "label": "Release", "sublabel": "Gate on eval scores, canary a small share", "color": "amber" },
+    { "label": "Monitor", "sublabel": "Latency, cost, quality, user feedback", "color": "green" }
+  ]
+}
+```
+
+Three terms from the diagram:
+- **Golden dataset:** a fixed set of real questions with known good answers. Every change is scored against it.
+- **LLM-as-judge:** a strong model grades answers against a rubric, for open-ended answers where exact matching can't work.
+- **Canary:** a release that sends a small share of live traffic to the new version first and compares its metrics with the old one.
+
+## Certifications and Courses
+
+| Credential | Provider | Cost | What it covers |
+|---|---|---|---|
+| **Professional Machine Learning Engineer** | Google Cloud | $200 plus tax | Serving and scaling models, ML pipelines, monitoring and generative AI on Vertex AI. 2 hours, 50–60 questions |
+| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | 150 USD | Deploying, running and monitoring ML workloads on SageMaker AI. 65 questions, 130 minutes |
+| **DeepLearning.AI short courses (LLMOps, evaluation)** | DeepLearning.AI | Check deeplearning.ai for current terms | LLM pipelines and evaluation, hands-on notebooks |
+| **MLOps Zoomcamp** | DataTalks.Club | Check datatalks.club for current terms | Classic MLOps end to end: tracking, orchestration, deployment, monitoring |
+
+Sources, read 2026-12-23:
+- **Google Professional Machine Learning Engineer:** cloud.google.com.
+- **AWS MLA-C01:** aws.amazon.com.
+  - MLA-C01 is being updated to **ME1-C02** (beta, 75 USD, English only).
+  - AWS's page gives two different last days for MLA-C01: September 28, 2026 for English and January 13, 2027 for all languages. Check the AWS page before booking.
+- **AWS Certified Machine Learning – Specialty (MLS-C01):** retired. The last day to take it was March 31, 2026, and AWS recommends the Machine Learning Engineer – Associate instead. Older guides still list it at $300.
+
+## Annotated Example: Serve an Open Model and Call It
+
+Self-hosting is the part of LLMOps that the managed APIs hide. **vLLM** is an open-source server that runs a model on your own GPU. It exposes the same HTTP interface as OpenAI's API, so existing client code works unchanged. The commands below follow the vLLM docs (read 2026-12-23). They need an NVIDIA GPU, so they were reviewed against the docs, not executed by the SynfraCore team.
+
+```bash
+pip install vllm
+vllm serve mistralai/Mistral-7B-Instruct-v0.3 --port 8000 --api-key token-abc123
+#  │      │                                   │           └─ clients must send this key on /v1/... requests
+#  │      │                                   └─ port the HTTP server listens on
+#  │      └─ Hugging Face model name (downloaded on first run)
+#  └─ "vllm serve" starts the OpenAI-compatible server
+```
 
 ```python
-# HIGH-THROUGHPUT SERVING WITH vLLM
-# vLLM uses PagedAttention for efficient memory management
-# docker run --gpus all -p 8000:8000 vllm/vllm-openai \
-#   --model mistralai/Mistral-7B-Instruct-v0.3
-
 from openai import OpenAI
-client = OpenAI(base_url="http://localhost:8000/v1", api_key="token")
-response = client.chat.completions.create(
-    model="mistralai/Mistral-7B-Instruct-v0.3",
-    messages=[{"role": "user", "content": "Hello"}]
-)
-# vLLM: 24x higher throughput than HuggingFace naive serving
 
-# FINE-TUNING WITH LORA (Low-Rank Adaptation)
+# Same OpenAI client library, pointed at your own server instead of OpenAI's
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="token-abc123")
+
+response = client.chat.completions.create(
+    model="mistralai/Mistral-7B-Instruct-v0.3",   # must match the served model name
+    messages=[{"role": "user", "content": "Explain a Kubernetes Pod in one sentence."}],
+)
+print(response.choices[0].message.content)
+print(response.usage)   # token counts: the numbers your cost dashboard is built on
+```
+
+What this teaches: swapping between a managed API and a self-hosted model can be a one-line change (`base_url`). That is why teams can test a self-hosted model against a managed one before committing to either.
+
+**Fine-tuning with LoRA**, annotated. **LoRA** (Low-Rank Adaptation) trains two small matrices next to a frozen weight matrix instead of changing the whole matrix:
+
+```python
 from peft import LoraConfig, get_peft_model, TaskType
 
 lora_config = LoraConfig(
-    task_type=TaskType.CAUSAL_LM,
-    r=16,              # rank: 8-64 typical (lower = fewer params)
-    lora_alpha=32,     # scaling: usually 2x rank
-    target_modules=["q_proj", "v_proj"],  # which layers to adapt
+    task_type=TaskType.CAUSAL_LM,          # next-token prediction (chat/completion models)
+    r=16,                                  # rank: size of the small matrices (8–64 is common)
+    lora_alpha=32,                         # scaling factor, often 2 × r
+    target_modules=["q_proj", "v_proj"],   # which weight matrices get adapters
     lora_dropout=0.05,
 )
 peft_model = get_peft_model(base_model, lora_config)
-peft_model.print_trainable_parameters()
-# trainable: 4,194,304 || all: 7B (0.06% trained, 94% frozen)
-
-# RAGAS EVALUATION
-from ragas import evaluate
-from ragas.metrics import faithfulness, answer_relevancy, context_recall
-from datasets import Dataset
-
-eval_data = Dataset.from_dict({
-    "question": ["What is LangChain?"],
-    "answer": ["LangChain is a framework for LLM applications"],
-    "contexts": [["LangChain helps build LLM-powered apps using chains"]],
-    "ground_truth": ["LangChain is a framework for building LLM applications"],
-})
-scores = evaluate(eval_data, metrics=[faithfulness, answer_relevancy, context_recall])
-# faithfulness: 0-1, measures hallucination (higher = less hallucination)
-# context_recall: 0-1, were the right chunks retrieved?
-
-# LANGSMITH TRACING
-import os
-os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_API_KEY"] = "ls__xxxx"
-# All LangChain chain/agent calls now traced automatically in LangSmith
+peft_model.print_trainable_parameters()    # prints trainable vs total parameters
 ```
 
----
+- **Trainable numbers per adapted matrix:** r × (d_in + d_out).
+- **Example:** r = 16 on a 4096 × 4096 projection trains 16 × 8,192 = 131,072 numbers. The full matrix has 16,777,216, so LoRA trains under 1% of it.
+
+**Try it (2 minutes)** — Do this on paper, no code. A support bot handles 50,000 requests a day. Each request is about 800 input tokens and 200 output tokens. Prices per 1M tokens are from the Claude models overview (platform.claude.com, read 2026-12-23):
+- Claude Haiku 5.5: from $0.10 input, $0.50 output.
+- Claude Sonnet 5.6: $2 input, $10 output.
+
+Work out the daily cost on each model. Then answer: what would you need to see from an evaluation before you moved the bot to the cheaper model?
+
+<details>
+<summary>Answer</summary>
+
+- **Haiku 5.5:** 50,000 × (800 × $0.10 + 200 × $0.50) ÷ 1,000,000 = 50,000 × $0.00018 = **$9 a day**.
+- **Sonnet 5.6:** 50,000 × (800 × $2 + 200 × $10) ÷ 1,000,000 = 50,000 × $0.0036 = **$180 a day**.
+
+The saving is about $171 a day. It only counts if quality holds. Run both models on the same golden dataset of real support questions with known good answers. Compare the scores, then send a small share of live traffic to the cheaper model before switching fully. That is the Evaluate → Release part of the loop.
+
+</details>
 
 ## LLMOps vs Traditional MLOps
 
 ```
 TRADITIONAL MLOPS          LLMOPS ADDITIONS
 ─────────────────────────────────────────────────────────────────
-Model versioning (MLflow)  + Prompt versioning (LangSmith)
+Model versioning (MLflow)  + Prompt versioning (LangSmith, Langfuse)
 Training pipeline          + Fine-tuning pipeline (LoRA/PEFT)
 Model registry             + Foundation model selection & eval
-Serving (Triton/TorchServe)+ LLM serving (vLLM, TGI, Ollama)
+Serving (Triton/TorchServe)+ LLM serving (vLLM, SGLang, Ollama)
 Monitoring (accuracy)      + Hallucination rate, token cost, latency
 A/B testing                + Prompt A/B testing
 Feature store              + Vector store / RAG knowledge base
 Data versioning (DVC)      + RAG document versioning
 ```
 
----
-
 ## LLMOps Stack Reference
 
 ```
 SERVING:
-  vLLM:         GPU-based, PagedAttention, OpenAI-compatible API
-  TGI:          HuggingFace Text Generation Inference, production-grade
-  Ollama:       local/edge, runs 7B-70B quantised models on CPU/GPU
-  OpenAI/Anthropic: managed API (no infra, pay per token)
+  vLLM:         GPU server, PagedAttention, OpenAI-compatible API ("vllm serve")
+  SGLang:       another high-throughput open-source server
+  Ollama:       local/edge, runs quantised models on CPU or GPU
+  Managed APIs: OpenAI, Anthropic, Bedrock, Vertex AI (no infra, pay per token)
+  (Hugging Face TGI is in maintenance mode, its repository archived on
+   Mar 21, 2026; its README recommends vLLM or SGLang instead)
 
 FINE-TUNING:
-  LoRA:         train 0.1% of params, near full-model quality
-  QLoRA:        4-bit quantised base + LoRA = fits in consumer GPU
-  PEFT library: Hugging Face library for all parameter-efficient methods
-  TRL/SFTTrainer: supervised fine-tuning + DPO/RLHF tooling
+  LoRA:         train small adapter matrices, keep the base model frozen
+  QLoRA:        4-bit quantised base + LoRA = fits on a single consumer GPU
+  PEFT library: Hugging Face library for parameter-efficient methods
+  TRL:          supervised fine-tuning + preference tuning (DPO) tooling
 
 EVALUATION:
   RAGAS:        RAG-specific: faithfulness, context recall, answer relevancy
-  LLM-as-judge: use strong LLM to score open-ended responses
-  Braintrust:   evaluation + tracing platform
-  Promptfoo:    CLI-based LLM evaluation framework
+  LLM-as-judge: a strong model scores open-ended answers against a rubric
+  Promptfoo:    CLI-based LLM evaluation
 
-MONITORING:
-  LangSmith:    tracing + datasets + playground + evaluations
-  Langfuse:     open source alternative to LangSmith
-  Arize:        ML + LLM observability platform
-  Datadog:      LLM Observability (traces, cost, quality metrics)
+MONITORING / TRACING:
+  LangSmith, Langfuse (open source), Arize, Datadog LLM Observability
 
 EXPERIMENTS:
-  MLflow:       model versioning, experiment tracking (classic MLOps)
-  W&B:          experiment tracking + model registry + sweeps
-  Comet:        ML experiment management
+  MLflow, Weights & Biases, Comet
 ```
-
----
 
 ## Production Deployment Checklist
 
 ```
 SERVING:
-  Define SLA: latency (p50/p95/p99) + availability (99.9%)
+  Define SLA: latency (p50/p95/p99) + availability (e.g. 99.9%)
   Rate limiting per user/tenant
   Token budget enforcement (prevent runaway costs)
-  Fallback to smaller model on primary failure
+  Fallback to another model when the primary fails
 
 QUALITY GATES:
-  Automated eval on golden dataset before every deployment
-  Regression test: new prompt/model must not degrade on existing test set
-  A/B test: route 5% traffic to new version, compare metrics
+  Automated eval on a golden dataset before every deployment
+  Regression test: a new prompt/model must not score worse on the existing set
+  Canary: route a small share of traffic to the new version, compare metrics
 
 MONITORING METRICS:
-  TTFT (time to first token) | TBT (time between tokens)
-  Cost per 1K tokens per endpoint
-  Hallucination rate (track with RAGAS/LLM-judge pipeline)
-  User satisfaction (thumbs up/down, follow-up questions)
+  TTFT (time to first token) | time between tokens
+  Cost per request and per endpoint
+  Quality: eval scores, hallucination rate (RAGAS / LLM-judge pipeline)
+  User signals: thumbs up/down, follow-up questions
 ```
 
 ## Revision Notes
 ```
-LLMOPS ADDS TO MLOPS:
-  Prompt management | RAG pipelines | Token cost tracking | Hallucination monitoring
-  Foundation model selection | LoRA fine-tuning | LLM-as-judge evaluation
+LLMOPS = MLOPS + prompt management, RAG pipelines, token cost tracking,
+         hallucination monitoring, LLM-as-judge evaluation
 
-FINE-TUNING DECISION:
-  Use RAG when: knowledge changes frequently, need citations
-  Use fine-tuning when: consistent style/format/persona, domain-specific vocabulary
-  Use both: fine-tuned base + RAG for knowledge (most powerful)
+THE LOOP: Choose → Serve → Evaluate → Release → Monitor → (next change)
 
-LORA: rank decomposition — inject small trainable matrices, freeze 99.9% of model
-VLLM: PagedAttention = efficient KV cache management = 24x throughput vs naive
+RAG vs FINE-TUNING:
+  RAG when: knowledge changes often, answers need citations
+  Fine-tune when: consistent style/format, domain vocabulary
+  Both: fine-tuned model + RAG for fresh knowledge
 
-KEY METRICS:
-  Faithfulness: answers grounded in context (no hallucination)
-  TTFT: time to first token (user experience for streaming)
-  Cost/request: crucial for unit economics
+LORA: trains r × (d_in + d_out) numbers per adapted matrix, base frozen
+VLLM: "vllm serve <model>" → OpenAI-compatible API; swap clients via base_url
+      PagedAttention = efficient KV-cache memory → higher throughput
+      (check vLLM's current benchmarks for numbers; they change by release)
+
+CERTS (checked 2026-12-23): no LLMOps-specific cert found;
+  Google PMLE $200 | AWS MLA-C01 150 USD (ME1-C02 beta 75 USD)
+  AWS ML – Specialty (MLS-C01): retired, last exam Mar 31, 2026
 ```

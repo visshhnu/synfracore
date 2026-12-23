@@ -4,9 +4,13 @@
 
 | Cert / Course | Provider | Cost | Format |
 |---------------|----------|------|--------|
-| **Azure AI Engineer (AI-102)** | Microsoft | $165 | MCQ — covers Azure OpenAI |
 | **DeepLearning.AI Prompt Engineering** | DL.AI/OpenAI | Free | Practical notebooks |
-| **AWS Certified ML Specialty** | AWS | $300 | MCQ — covers SageMaker + Bedrock |
+| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | 150 USD | 65 questions, 130 min — SageMaker AI + ML workloads |
+
+_Checked 2026-12-23 against the official pages:_
+- _**Azure AI Engineer Associate (AI-102) is retired.** Microsoft's page says "This certification and the renewal assessment are retired" and names no replacement (learn.microsoft.com)._
+- _**AWS Certified Machine Learning – Specialty (MLS-C01) is retired**: the last day to take it was March 31, 2026, and AWS recommends the Machine Learning Engineer – Associate instead (aws.amazon.com)._
+- _MLA-C01 is being updated to **ME1-C02** (beta, 75 USD, English only). AWS's page gives two different last days for MLA-C01: September 28, 2026 (English) and January 13, 2027 (all languages); check the AWS page before booking._
 
 ---
 
@@ -104,7 +108,7 @@ Model names, capabilities, and pricing all change over time — check your provi
 
 ---
 
-## Azure OpenAI (AI-102 focus)
+## Azure OpenAI
 
 ```python
 import os
@@ -114,7 +118,7 @@ from openai import AzureOpenAI
 client = AzureOpenAI(
     azure_endpoint="https://myresource.openai.azure.com/",
     api_key="...",
-    api_version="2024-02-01"
+    api_version="2024-02-01"  # check Azure's docs for the current api_version
 )
 response = client.chat.completions.create(
     model=OPENAI_MODEL,          # your deployment name in Azure
@@ -128,7 +132,7 @@ response = client.chat.completions.create(
 - **OpenAI Cookbook** (cookbook.openai.com) — practical examples, free
 - **DeepLearning.AI short courses** — prompt engineering, function calling (free)
 - **OpenAI API docs** (platform.openai.com/docs) — always current
-- **Microsoft Learn** — AI-102 learning path (free labs + sandbox)
+- **Microsoft Learn** — free Azure OpenAI and Microsoft Foundry modules (the AI-102 exam itself is retired)
 
 ## Revision Notes
 ```

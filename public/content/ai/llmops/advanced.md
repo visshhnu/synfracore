@@ -167,7 +167,7 @@ A: Prompt caching for repeated context, smaller models for simple tasks,
 
 Q: What is LLM-as-judge?
 A: Using a powerful LLM to evaluate another LLM's output quality.
-   Example: GPT-4 rates Claude's responses 1-5. More scalable than
+   Example: one strong model rates another model's responses 1-5. More scalable than
    human eval, correlates well with human judgments when done carefully.
    Risk: evaluator model has its own biases and errors.
 ```

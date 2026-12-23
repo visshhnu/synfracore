@@ -10,7 +10,7 @@ RAG is a technique, not a certification track — no vendor currently issues a s
 |---------------|----------|------|-------|
 | **DeepLearning.AI RAG courses** | DL.AI | Free | Build RAG systems |
 | **LangChain Academy** | LangChain | Free | RAG + LangGraph |
-| **AWS Certified ML Specialty** | AWS | $300 | Bedrock Knowledge Bases |
+| **AWS Certified AI Practitioner (AIF-C01)** | AWS | 100 USD | Amazon Bedrock and foundation-model applications |
 | **Google Professional ML Engineer** | Google | $200 | Vertex AI Search |
 | **Qdrant Vector Search course** | Qdrant | Free | Vector store deep dive |
 

@@ -10,7 +10,7 @@ An LLM is a neural network trained on massive text datasets to predict the next 
 Key components:
 - **Tokenizer**: Converts text to token IDs (GPT-4 uses ~100K vocab tokens)
 - **Embeddings**: Map token IDs to dense vectors
-- **Transformer blocks**: Self-attention + feed-forward layers stacked (GPT-4: ~96 layers)
+- **Transformer blocks**: Self-attention + feed-forward layers stacked (GPT-3: 96 layers)
 - **Output head**: Predicts probability distribution over next token
 
 **Inference:** Input tokens → forward pass → softmax → sample or argmax next token → repeat (autoregressive generation).
@@ -158,7 +158,7 @@ LLM outputs are hard to evaluate automatically. Key metrics:
 - **Safety**: Does it avoid harmful content?
 
 **Evaluation approaches:**
-1. **LLM-as-judge**: Use GPT-4 to evaluate another model's output (cheap, scalable)
+1. **LLM-as-judge**: Use a strong model to evaluate another model's output (cheap, scalable)
 2. **Human evaluation**: Gold standard but expensive (use for key benchmarks)
 3. **Automated metrics**: BLEU, ROUGE, BERTScore (useful for structured tasks)
 
@@ -190,7 +190,7 @@ LLM outputs are hard to evaluate automatically. Key metrics:
 
 **Small scale / internal:**
 - Ollama: Run open-source models locally (Llama 3, Mistral, Qwen)
-- vLLM: Efficient inference server with PagedAttention (2-4x throughput vs naive)
+- vLLM: Efficient inference server with PagedAttention (higher throughput than naive serving — check vLLM's current benchmarks for numbers)
 
 **Medium scale:**
 - AWS Bedrock / Azure OpenAI: Managed API, no infra management
@@ -198,7 +198,7 @@ LLM outputs are hard to evaluate automatically. Key metrics:
 
 **Large scale / custom:**
 - vLLM on GPU cluster with Kubernetes
-- TGI (Text Generation Inference) — HuggingFace's inference server
+- SGLang — another high-throughput open-source server (Hugging Face's TGI is in maintenance mode, its repository archived on Mar 21, 2026, and it recommends vLLM or SGLang)
 - Ray Serve for distributed inference
 
 **Production considerations:**

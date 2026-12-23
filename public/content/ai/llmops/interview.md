@@ -24,8 +24,7 @@ result = evaluate(dataset, metrics=[faithfulness, answer_relevancy, context_reca
 
 ```bash
 # vLLM — open-source models, production grade
-python -m vllm.entrypoints.openai.api_server \
-  --model meta-llama/Meta-Llama-3-8B-Instruct \
+vllm serve meta-llama/Meta-Llama-3-8B-Instruct \
   --tensor-parallel-size 2
 # PagedAttention improves throughput over naive serving — check vLLM's
 # current benchmarks for actual numbers, since they shift across releases

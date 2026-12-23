@@ -25,7 +25,7 @@ Each token creates Query (Q), Key (K), Value (V) vectors. Attention score = Q*K^
 **Top-p (0-1):** Only consider tokens comprising top p% of probability mass.
 - 0.9 = more focused | 0.95 = more diverse
 
-**Context window:** Max tokens (input + output). GPT-4o = 128K (~95K words). Claude 3 = 200K.
+**Context window:** Max tokens (input + output). Current Claude models = 1M tokens; gpt-6-luna = 1,050,000 (Claude models overview, platform.claude.com, read 2026-12-23; OpenAI model page, read 2026-12-23). Earlier generations had 128K–200K.
 
 ---
 
@@ -61,7 +61,7 @@ Captures context: same word, different meaning based on surrounding tokens
 PARAMETERS:
 Temperature: 0=deterministic, 1=balanced, 2=creative
 Top-p: nucleus sampling (consider top p% probability tokens)
-Context window: total tokens in/out (GPT-4o=128K)
+Context window: total tokens in/out (current Claude models: 1M)
 
 RAG: vector DB retrieval + LLM generation
 Solves: cutoff, hallucination, private data

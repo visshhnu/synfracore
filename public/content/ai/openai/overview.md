@@ -4,11 +4,11 @@
 
 ## What is the OpenAI API?
 
-The OpenAI API provides programmatic access to OpenAI's models including GPT-4o, GPT-4 Turbo, o1, o3, DALL-E, Whisper, and text-embedding models. It is the most widely used LLM API in production applications.
+The OpenAI API provides programmatic access to OpenAI's models including the GPT-6 family (gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna), the gpt-image models, transcription and realtime voice models, and text-embedding models. It is the most widely used LLM API in production applications.
 
 ## Why This Exists (The Hook)
 
-Training a model like GPT-4o from scratch costs many millions of dollars and requires infrastructure almost no company has. The OpenAI API is what makes that model useful to everyone else: instead of training your own, you send a request over HTTPS with your prompt, and OpenAI runs the model on their infrastructure and sends back the result — you pay only for the tokens you actually use, with zero training cost or GPU management on your end.
+Training a frontier model like OpenAI's GPT-6 family from scratch costs many millions of dollars and requires infrastructure almost no company has. The OpenAI API is what makes that model useful to everyone else: instead of training your own, you send a request over HTTPS with your prompt, and OpenAI runs the model on their infrastructure and sends back the result — you pay only for the tokens you actually use, with zero training cost or GPU management on your end.
 
 **Analogy** — Think of the OpenAI API like an electricity grid instead of owning a power plant. Building and running a power plant (training a foundation model) is enormous, specialized infrastructure that almost nobody needs to own directly. Instead, you plug into the grid (call the API) and pay for exactly what you consume (tokens), and the utility company (OpenAI) handles generation, maintenance, and keeping the lights on at massive scale.
 
@@ -19,39 +19,49 @@ Training a model like GPT-4o from scratch costs many millions of dollars and req
 ```conceptgrid
 {
   "boxes": [
-    { "title": "Chat / Text", "description": "gpt-4o, gpt-4o-mini, o1, o3-mini -- generation and reasoning", "color": "blue" },
+    { "title": "Chat / Text", "description": "gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna -- generation and reasoning", "color": "blue" },
     { "title": "Embeddings", "description": "text-embedding-3-small/large -- text to vectors, for search/RAG", "color": "purple" },
-    { "title": "Image Generation", "description": "dall-e-3, dall-e-2", "color": "amber" },
-    { "title": "Speech", "description": "whisper-1 (transcription), tts-1/tts-1-hd (text-to-speech)", "color": "green" }
+    { "title": "Image Generation", "description": "gpt-image-2.5-sunburst, gpt-image-2.5-flare", "color": "amber" },
+    { "title": "Speech", "description": "gpt-transcribe (speech to text), gpt-realtime-2.1 (voice)", "color": "green" }
   ]
 }
 ```
 
 ```
-CHAT / TEXT GENERATION:
-  gpt-4o              — flagship multimodal, fastest GPT-4 class
-  gpt-4o-mini         — affordable, fast, good for simple tasks
-  o1                  — advanced reasoning (science, math, coding)
-  o3-mini             — fast reasoning model
-  gpt-3.5-turbo       — legacy, cheapest (mostly replaced by 4o-mini)
+CHAT / TEXT GENERATION (all are reasoning models; you set the effort):
+  gpt-6.3-astra       — flagship, complex reasoning and coding
+  gpt-6.2-sol         — balances intelligence and cost: everyday work, agents
+  gpt-6.1-terra       — fast and efficient: visual reasoning, computer use, writing
+  gpt-6-luna          — most efficient: high-volume, focused tasks
 
 EMBEDDINGS:
   text-embedding-3-small  — 1536 dims, cheapest, good quality
   text-embedding-3-large  — 3072 dims, higher-dimensional
-  text-embedding-ada-002  — legacy (still widely used)
+  text-embedding-ada-002  — older generation, still listed in the embeddings guide
 
 IMAGE GENERATION:
-  dall-e-3             — high quality, 1024x1024 to 1792x1024
-  dall-e-2             — lower quality, cheaper
+  gpt-image-2.5-sunburst — most capable image generation and editing
+  gpt-image-2.5-flare    — fast, everyday image generation
 
 SPEECH:
-  whisper-1            — transcription and translation (audio → text)
-  tts-1                — text-to-speech (fast)
-  tts-1-hd             — text-to-speech (high quality)
+  gpt-transcribe       — transcription of recorded audio (audio → text)
+  gpt-live-transcribe  — low-latency realtime transcription
+  gpt-realtime-2.1     — realtime voice model with tool use
+
+SHUT DOWN OR SHUTTING DOWN (replacement in brackets):
+  gpt-4o, gpt-4o-mini            — shut down Jan 14, 2027 (gpt-6-luna)
+  o1, o3-mini, gpt-4, gpt-4-turbo — shut down Oct 23, 2026 (gpt-5.6-sol)
+  gpt-3.5-turbo, o4-mini         — shut down Oct 23, 2026 (gpt-5.6-terra)
+  o3                             — shut down Dec 11, 2026 (gpt-6.2-sol)
+  dall-e-2, dall-e-3             — shut down May 12, 2026
+  tts-1, tts-1-hd                — shut down Jan 6, 2027 (gpt-realtime-2.1-mini)
+  whisper-1                      — shuts down Feb 26, 2027 (gpt-transcribe)
 
 MODERATION:
   omni-moderation-latest — check content for policy violations (free)
 ```
+
+Model names and dates above are from OpenAI's models and deprecations pages (developers.openai.com, read 2026-12-23). OpenAI renames and retires models often — check developers.openai.com/api/docs/models for the current list.
 
 ## Core API Usage
 

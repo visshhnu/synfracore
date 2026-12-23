@@ -10,7 +10,7 @@
 import dspy
 
 # Configure language model
-lm = dspy.LM(model="anthropic/claude-sonnet-4-6")
+lm = dspy.LM(model="anthropic/claude-sonnet-5-6")
 dspy.configure(lm=lm)
 
 # Define your task as a signature

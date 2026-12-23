@@ -8,10 +8,11 @@ OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your pr
 import anthropic
 client = anthropic.Anthropic()  # ANTHROPIC_API_KEY env var
 
-# Models (2025)
-# claude-opus-4-6:        $15/$75 per 1M tokens  — most capable
-# claude-sonnet-4-6:      $3/$15 per 1M tokens   — recommended default
-# claude-haiku-4-5-20251001: $0.25/$1.25          — fastest/cheapest
+# Models — price per 1M input/output tokens (Claude models overview, platform.claude.com, read 2026-12-23)
+# claude-fable-5-2:   $8/$40            — most capable, long-horizon agentic work
+# claude-opus-5-6:    $4/$20            — the docs' default starting point
+# claude-sonnet-5-6:  $2/$10            — speed + intelligence
+# claude-haiku-5-5:   from $0.10/$0.50  — fastest/cheapest
 
 # Basic call
 r = client.messages.create(
@@ -20,7 +21,7 @@ r = client.messages.create(
     system="You are a helpful assistant.",
     messages=[{"role": "user", "content": "Hello"}]
 )
-text = r.content[0].text
+text = "".join(b.text for b in r.content if b.type == "text")  # current models can put a thinking block first
 print(f"In: {r.usage.input_tokens}, Out: {r.usage.output_tokens}")
 
 # Multi-turn conversation
@@ -60,7 +61,9 @@ r = client.messages.create(model=MODEL, max_tokens=1024, tools=tools,
 from openai import OpenAI
 client = OpenAI()  # OPENAI_API_KEY env var
 
-# Models: gpt-4o ($2.50/$10), gpt-4o-mini ($0.15/$0.60), o1 ($15/$60)
+# Models (OpenAI models and deprecations pages, developers.openai.com, read 2026-12-23):
+#   gpt-6.3-astra (flagship) | gpt-6.2-sol | gpt-6.1-terra | gpt-6-luna ($0.10/$0.50 per 1M, most efficient)
+#   gpt-4o and gpt-4o-mini shut down Jan 14, 2027; o1 and o3-mini shut down Oct 23, 2026
 r = client.chat.completions.create(
     model=OPENAI_MODEL,
     messages=[{"role": "user", "content": "Hello"}],
@@ -85,7 +88,9 @@ embedding = r.data[0].embedding  # list of 1536 floats
 # ── KEY CONCEPTS ──────────────────────────────────────────
 # Token ≈ 4 chars ≈ 0.75 words
 # Temperature: 0=deterministic, 0.7=balanced, 1=creative
-# Context window: max tokens in+out (Claude: 200K, GPT-4o: 128K)
+#   (the Claude API removed temperature/top_p/top_k in API version 2026-10-21:
+#    steer Claude with the prompt and the effort setting instead)
+# Context window: max tokens in+out (current Claude models: 1M; gpt-6-luna: 1,050,000)
 # Hallucination: model generates plausible but wrong information
 # RAG: inject retrieved context to ground responses in facts
 # Fine-tuning: update model weights on your data (expensive)
@@ -94,7 +99,7 @@ embedding = r.data[0].embedding  # list of 1536 floats
 
 # ── COST ESTIMATION ───────────────────────────────────────
 # 1000-word essay = ~1333 tokens
-# Claude Sonnet: 1333 tokens × $3/1M = $0.004 to generate
-# GPT-4o-mini: 1333 tokens × $0.60/1M = $0.0008 to generate
+# Claude Sonnet 5.6: 1333 output tokens × $10/1M ≈ $0.013 to generate
+# gpt-6-luna:        1333 output tokens × $0.50/1M ≈ $0.0007 to generate
 # Cost optimization: cache repeated context, use smaller models for simple tasks
 ```

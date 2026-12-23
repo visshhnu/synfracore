@@ -90,7 +90,7 @@ WHAT TO AVOID:
 COST REDUCTION:
   Shorter prompts = fewer tokens = lower cost
   Caching: identical system prompts cached by OpenAI/Anthropic
-  Model routing: simple tasks to gpt-4o-mini/claude-haiku
+  Model routing: simple tasks to small models (e.g. gpt-6-luna / claude-haiku-5-5)
 
 QUALITY IMPROVEMENT:
   Temperature=0 for deterministic structured output

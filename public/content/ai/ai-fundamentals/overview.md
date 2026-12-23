@@ -54,7 +54,7 @@ Inside the model, a **parameter** is a single adjustable number — think of it 
     { "label": "Vector Databases", "sublabel": "Pinecone, Chroma, Weaviate, pgvector", "detail": "Store embeddings · Semantic search · RAG retrieval", "color": "purple" },
     { "label": "AI Frameworks", "sublabel": "LangChain, LlamaIndex, CrewAI, AutoGen", "detail": "Chains · Agents · RAG pipelines · Tool use · Memory", "color": "blue" },
     { "label": "Model APIs", "sublabel": "Anthropic API, OpenAI API, Bedrock, Vertex AI", "detail": "Pay per token · No infrastructure management · Easy to start", "color": "green" },
-    { "label": "Foundation Models", "sublabel": "GPT-4, Claude 3, Gemini, Llama 3, Mistral", "color": "slate" }
+    { "label": "Foundation Models", "sublabel": "GPT, Claude, Gemini, Llama, Mistral", "color": "slate" }
   ]
 }
 ```

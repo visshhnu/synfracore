@@ -84,8 +84,9 @@ A traditional ML model, once trained and deployed, behaves predictably — the s
 ORCHESTRATION:     LangChain, LlamaIndex, Haystack, CrewAI
 TRACING:           LangSmith, Langfuse, Helicone, W&B Weave
 VECTOR STORES:     Qdrant, Pinecone, Weaviate, Chroma, pgvector
-MODELS:            OpenAI GPT-4o, Anthropic Claude, Gemini, Llama3 (self-hosted)
-INFERENCE:         vLLM, TGI (Hugging Face), Ollama (local), Bedrock, Vertex AI
+MODELS:            OpenAI GPT, Anthropic Claude, Gemini, Llama (self-hosted)
+INFERENCE:         vLLM, SGLang, Ollama (local), Bedrock, Vertex AI
+                   (Hugging Face TGI: maintenance mode, repo archived Mar 21, 2026)
 EVALUATION:        RAGAS, DeepEval, Promptfoo, LangSmith evals
 EXPERIMENT TRACK:  MLflow, Weights & Biases, CometML
 DEPLOYMENT:        FastAPI + Docker + Kubernetes (or Cloud Run, Lambda)
