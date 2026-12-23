@@ -2,7 +2,7 @@
 
 ## Primary Certification
 
-**AWS Certified Security Specialty (SCS-C02)**
+**AWS Certified Security – Specialty (SCS-C03)**
 
 *Format*: check current question count, time limit, passing score, and price on the official AWS Certification page before relying on these *(needs verification — exam format and price change periodically; previously stated here as 65 questions, 170 minutes, 750/1000, $300 USD)*
 
@@ -55,7 +55,7 @@ aws accessanalyzer list-findings --analyzer-name my-analyzer
 
 ## Revision Notes
 ```
-PRIMARY EXAM: AWS Certified Security Specialty (SCS-C02)
+PRIMARY EXAM: AWS Certified Security – Specialty (SCS-C03)
 
 TOP TOPICS:
   Policy evaluation: default deny, explicit Deny anywhere always wins, SCPs/boundaries set a ceiling (don't grant), cross-account needs both identity and resource policy to allow

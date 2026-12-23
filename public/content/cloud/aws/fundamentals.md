@@ -145,7 +145,7 @@ aws ce get-cost-and-usage --time-period Start=2026-06-01,End=2026-07-01 \
 |  | AWS EKS | Azure AKS |
 |---|---|---|
 | Control plane cost | Charged per cluster-hour *(needs verification — exact rate)* | Historically no separate charge *(needs verification — confirm current pricing)* |
-| Node identity | IAM Roles for Service Accounts (IRSA) | Workload Identity (Azure AD federation) |
+| Node identity | IAM Roles for Service Accounts (IRSA) | Microsoft Entra Workload ID (federated with Microsoft Entra ID) |
 | Node types | Managed Node Groups, Self-managed, Fargate | Node Pools (system + user) |
 | Networking | VPC CNI — pods get VPC IPs | Azure CNI — pods get VNet IPs |
 | Load Balancer | AWS Load Balancer Controller creates ALB/NLB | AGIC creates Application Gateway |

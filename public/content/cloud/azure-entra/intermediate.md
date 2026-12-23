@@ -1,4 +1,4 @@
-# Azure Entra ID — Intermediate
+# Microsoft Entra ID — Intermediate
 
 ## Service Principals and App Registrations
 

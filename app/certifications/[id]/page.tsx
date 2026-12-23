@@ -46,13 +46,13 @@ const certDetail: Record<string, {
       { label: "AWS IAM", href: "/academies/cloud/aws-iam/overview" },
     ],
     tips: ["Scenario questions — eliminate wrong answers, don't just find 'a correct' one", "Know S3 vs EFS vs EBS vs FSx trade-offs cold", "VPC: subnets, route tables, NAT Gateway, peering — always tested"],
-    afterCert: "AWS SAP-C02 (Professional) or AWS DevOps Engineer Professional (DOP-C02)",
+    afterCert: "AWS SAP-C03 (Professional) or AWS DevOps Engineer Professional (DOP-C02)",
   },
   "aws-dop": {
     duration: "180 minutes", questions: "75 (scenario-based)", passingScore: "750/1000", validity: "3 years", cost: "$300 USD",
     domains: [
       { name: "SDLC Automation", weight: "22%", topics: "CodePipeline, CodeBuild, CodeDeploy, deployment strategies" },
-      { name: "Configuration Management & IaC", weight: "17%", topics: "CloudFormation, CDK, OpsWorks, Systems Manager" },
+      { name: "Configuration Management & IaC", weight: "17%", topics: "CloudFormation, CDK, Systems Manager" },
       { name: "Resilient Cloud Solutions", weight: "15%", topics: "Multi-region, disaster recovery, RTO/RPO" },
       { name: "Monitoring & Logging", weight: "15%", topics: "CloudWatch, X-Ray, CloudTrail, EventBridge" },
       { name: "Incident & Event Response", weight: "18%", topics: "Auto recovery, runbooks, incident management" },
@@ -64,14 +64,14 @@ const certDetail: Record<string, {
       { label: "ArgoCD", href: "/academies/devops/argocd/overview" },
     ],
     tips: ["Requires SAA-C03 first — this is Professional level", "Deep knowledge of CodePipeline end-to-end is essential", "Focus on blue/green and canary deployment scenarios"],
-    afterCert: "AWS Solutions Architect Professional (SAP-C02)",
+    afterCert: "AWS Solutions Architect Professional (SAP-C03)",
   },
   "az-900": {
     duration: "60 minutes", questions: "40–60 (MCQ, drag & drop)", passingScore: "700/1000", validity: "No expiry", cost: "$165 USD",
     domains: [
       { name: "Cloud Concepts", weight: "25–30%", topics: "IaaS vs PaaS vs SaaS, CapEx vs OpEx, consumption-based model" },
       { name: "Azure Architecture & Services", weight: "35–40%", topics: "Compute, storage, networking, databases, AI/ML services overview" },
-      { name: "Azure Management & Governance", weight: "30–35%", topics: "Cost Management, Azure Policy, RBAC, Blueprints, Compliance" },
+      { name: "Azure Management & Governance", weight: "30–35%", topics: "Cost Management, Azure Policy, RBAC, Compliance" },
     ],
     studyModules: [
       { label: "Azure VMs", href: "/academies/cloud/azure-vms/overview" },
@@ -271,7 +271,7 @@ const certDetail: Record<string, {
       { label: "Jenkins CI/CD", href: "/academies/devops/jenkins/overview" },
       { label: "ArgoCD", href: "/academies/devops/argocd/overview" },
     ],
-    tips: ["Requires AZ-104 or AZ-204 as prerequisite", "YAML pipeline syntax is essential — practice writing from scratch", "Annual renewal required — short online assessment"],
+    tips: ["Microsoft retires this certification and exam on 1 February 2027 (Microsoft Learn, checked 2026-12-23) — check its page before you book", "Requires AZ-104 or AZ-204 as prerequisite (AZ-204 can no longer be earned)", "YAML pipeline syntax is essential — practice writing from scratch", "Annual renewal required — short online assessment"],
     afterCert: "AZ-305 (Solutions Architect Expert) or move into SRE/platform engineering roles",
   },
 };

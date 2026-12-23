@@ -91,7 +91,7 @@ aws eks update-nodegroup-config --cluster-name prod-cluster \
 # 1. Update control plane
 aws eks update-cluster-version \
     --name prod-cluster \
-    --kubernetes-version 1.30
+    --kubernetes-version 1.37
 aws eks wait cluster-active --name prod-cluster
 
 # 2. Update add-ons

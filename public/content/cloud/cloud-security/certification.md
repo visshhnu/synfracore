@@ -2,14 +2,14 @@
 
 ## Primary Certification
 
-**AWS Certified Security Specialty (SCS-C02)**
+**AWS Certified Security – Specialty (SCS-C03)**
 
-*Format*: Varies by vendor | *(needs verification — exact price and format for AWS SCS-C02/AZ-500/CCSP change periodically and vary by vendor; previously stated here as a flat $300-$400 USD for specialties — check the current official certification page before relying on this)*
+*Format*: Varies by vendor | *(needs verification — exact price and format for AWS SCS-C03/CCSP change periodically and vary by vendor; previously stated here as a flat $300-$400 USD for specialties — check the current official certification page before relying on this)*
 
 ## Related Certifications
 
 - Google Professional Cloud Security Engineer
-- AZ-500 Azure Security
+- AZ-500 Azure Security (retired 31 August 2026; no longer earnable)
 - CCSP (Cloud Security Professional)
 
 ## Key Exam Topics
@@ -55,7 +55,7 @@ aws wafv2 list-web-acls --scope REGIONAL --region us-east-1
 
 ## Revision Notes
 ```
-PRIMARY EXAM: AWS Certified Security Specialty (SCS-C02)
+PRIMARY EXAM: AWS Certified Security – Specialty (SCS-C03)
 
 TOP TOPICS:
   Shared responsibility model: vendor secures OF the cloud; customer secures IN the cloud

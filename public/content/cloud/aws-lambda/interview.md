@@ -7,7 +7,7 @@
 Lambda is serverless compute — you provide code, AWS runs it on demand. No servers to manage.
 
 **Execution model:**
-1. Event triggers Lambda (API Gateway, S3, SQS, CloudWatch Events, etc.)
+1. Event triggers Lambda (API Gateway, S3, SQS, Amazon EventBridge — formerly CloudWatch Events — etc.)
 2. AWS finds/creates execution environment (container)
 3. Runs your handler function
 4. Returns response or writes to output
@@ -52,7 +52,7 @@ Cold start latency: ~100ms-1s (Java worst, Python/Node.js better, SnapStart for 
 Triggers: API Gateway, ALB, Lambda (SDK call), Cognito
 
 **Asynchronous**: Lambda queues event, returns immediately (202). Retries 2x on failure.
-Triggers: S3, SNS, CloudWatch Events
+Triggers: S3, SNS, EventBridge (formerly CloudWatch Events)
 
 **Event Source Mapping** (stream/queue): Lambda polls source.
 Triggers: SQS, Kinesis, DynamoDB Streams, Kafka

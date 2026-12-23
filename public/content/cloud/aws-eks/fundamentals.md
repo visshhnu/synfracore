@@ -14,7 +14,7 @@ module "eks" {
   version = "~> 20.0"
 
   cluster_name    = "prod-cluster"
-  cluster_version = "1.30"
+  cluster_version = "1.36"
 
   cluster_endpoint_public_access = true
 
@@ -43,7 +43,7 @@ module "eks" {
     }
     
     spot = {
-      instance_types = ["m5.large", "m5.xlarge", "m4.large"]
+      instance_types = ["m5.large", "m5.xlarge", "m6i.large"]
       capacity_type  = "SPOT"
       min_size       = 0
       max_size       = 20
@@ -136,7 +136,7 @@ spec:
       serviceAccountName: cluster-autoscaler
       containers:
       - name: cluster-autoscaler
-        image: registry.k8s.io/autoscaling/cluster-autoscaler:v1.30.0
+        image: registry.k8s.io/autoscaling/cluster-autoscaler:v1.36.2
         command:
         - ./cluster-autoscaler
         - --v=4

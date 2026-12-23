@@ -2,9 +2,9 @@
 
 ## Primary Certification
 
-**AWS Solutions Architect Professional (SAP-C02)**
+**AWS Certified Solutions Architect – Professional (SAP-C03)**
 
-*Format*: 75 questions | 180 minutes | 750/1000 | $300 USD (AWS SAP)
+*Format*: check current question count, time limit, passing score, and price on the official AWS Certification page *(needs verification — the exam moved from SAP-C02 to SAP-C03; the old figures were for SAP-C02)*
 
 ## Related Certifications
 
@@ -18,7 +18,7 @@
 - Account vending: automate account creation with pre-configured baselines (Control Tower)
 - Network architecture: hub-spoke with Transit Gateway, centralized egress, Direct Connect hub
 - Security baseline: GuardDuty + Security Hub + Config + CloudTrail in all accounts/regions
-- Identity: AWS SSO/IAM Identity Center for centralized access to multiple accounts
+- Identity: IAM Identity Center (formerly AWS SSO) for centralized access to multiple accounts
 - Guardrails: preventive (SCPs block actions) vs detective (Config Rules detect violations)
 
 ## Must-Know CLI Commands
@@ -54,7 +54,7 @@ aws controltower list-landing-zones  # If using Control Tower
 
 ## Revision Notes
 ```
-PRIMARY EXAM: AWS Solutions Architect Professional (SAP-C02)
+PRIMARY EXAM: AWS Certified Solutions Architect – Professional (SAP-C03)
 
 TOP TOPICS:
   Landing zone: secure, scalable multi-account AWS/Azure/GCP foundation

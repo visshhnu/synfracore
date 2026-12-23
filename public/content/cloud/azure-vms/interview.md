@@ -6,12 +6,12 @@
 
 | Series | Use Case | Examples |
 |---|---|---|
-| B (Burstable) | Dev/test, low steady-state CPU | B2s, B4ms |
+| B (Burstable) | Dev/test, low steady-state CPU | B2s_v2, B4s_v2 (B-series v1 retires 15 Nov 2028) |
 | D (General Purpose) | Most workloads, balanced CPU/RAM | D4s_v5, D8s_v5 |
 | E (Memory Optimised) | Databases, in-memory analytics | E8s_v5, E32s_v5 |
-| F (Compute Optimised) | CPU-heavy batch, gaming | F8s_v2 |
+| F (Compute Optimised) | CPU-heavy batch, gaming | Fsv2 retires 15 Nov 2028; pick a current F series |
 | L (Storage Optimised) | High disk throughput, Cassandra | L8s_v3 |
-| N (GPU) | ML training, graphics rendering | NC6s_v3, ND96asr |
+| N (GPU) | ML training, graphics rendering | NC4as_T4_v3, ND96asr (NCv3 retired 30 Sep 2025) |
 | H (HPC) | MPI workloads, simulations | HB120rs_v3 |
 
 **Naming convention:** D4s_v5 = D series, 4 vCPUs, s=premium SSD capable, v5=version 5.

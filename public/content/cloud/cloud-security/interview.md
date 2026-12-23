@@ -36,7 +36,7 @@ CSPM continuously monitors cloud resources for security misconfigurations.
 - IAM users with admin permissions
 - VPC without flow logs
 
-**Tools:** AWS Security Hub, Azure Defender for Cloud, GCP Security Command Center, Prisma Cloud, Wiz, Orca Security.
+**Tools:** AWS Security Hub, Microsoft Defender for Cloud, GCP Security Command Center, Prisma Cloud, Wiz, Orca Security.
 
 ```bash
 # AWS Security Hub: aggregates findings from GuardDuty, Inspector, Config, Macie

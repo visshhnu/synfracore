@@ -4,7 +4,7 @@
 ```bash
 # Cluster management
 aws eks create-cluster --name myCluster --region us-east-1 \
-  --kubernetes-version 1.29 \
+  --kubernetes-version 1.36 \
   --role-arn arn:aws:iam::123456789:role/EKSRole \
   --resources-vpc-config subnetIds=subnet-xxx,securityGroupIds=sg-xxx
 
@@ -55,8 +55,14 @@ eksctl create iamserviceaccount \
   --attach-policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess \
   --approve
 
-# View aws-auth ConfigMap
-kubectl -n kube-system get configmap aws-auth -o yaml
+# Who can use the cluster: EKS access entries (the aws-auth ConfigMap is deprecated)
+aws eks list-access-entries --cluster-name myCluster
+aws eks create-access-entry --cluster-name myCluster \
+  --principal-arn arn:aws:iam::123456789:role/DevRole
+aws eks associate-access-policy --cluster-name myCluster \
+  --principal-arn arn:aws:iam::123456789:role/DevRole \
+  --policy-arn arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy \
+  --access-scope type=cluster
 ```
 
 ## eksctl Quick Reference

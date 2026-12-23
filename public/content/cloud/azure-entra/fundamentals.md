@@ -1,4 +1,4 @@
-# Azure Entra ID (formerly Azure AD) — Identity Platform
+# Microsoft Entra ID (formerly Azure AD) — Identity Platform
 
 ## The hook: the credential that isn't there
 
@@ -8,9 +8,9 @@ The most common real mistake Azure beginners make is putting a Key Vault connect
 
 A stored service-principal password is like a spare house key hidden under the doormat — convenient, but anyone who finds the doormat has it too, and it doesn't expire or know who used it. A Managed Identity is like a smart lock tied to a specific person's phone: it's issued automatically, it only works for that one person, it can be revoked the instant the resource is deleted, and there's no physical key ever sitting somewhere it could be copied or found.
 
-## What is Azure Entra ID
+## What is Microsoft Entra ID
 
-Azure Entra ID is Microsoft's cloud identity platform — the equivalent of AWS IAM + AWS Organizations + AWS SSO, combined. It manages users, groups, app registrations, and conditional access for all Microsoft and Azure services.
+Microsoft Entra ID is Microsoft's cloud identity platform — the equivalent of AWS IAM + AWS Organizations + IAM Identity Center (formerly AWS SSO), combined. It manages users, groups, app registrations, and conditional access for all Microsoft and Azure services.
 
 ## Core Concepts
 

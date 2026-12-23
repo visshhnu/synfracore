@@ -8,7 +8,7 @@
 - What AWS actually manages: the control plane (API server, etcd, scheduler) runs across multiple AZs, patched and upgraded by AWS on a schedule you approve — you're billed a per-cluster control-plane fee plus worker node costs
 - Creating a cluster and connecting via `kubectl` — the same client tooling as any Kubernetes cluster, since EKS doesn't change the client-facing API
 - EC2 managed node groups vs. Fargate profiles — the real tradeoff between managing worker node infrastructure yourself and running pods with no node management at all
-- `aws-auth` ConfigMap (or the newer EKS access entries) for mapping IAM identities to Kubernetes RBAC — the bridge between AWS identity and in-cluster authorization
+- EKS access entries (the older `aws-auth` ConfigMap is deprecated) for mapping IAM identities to Kubernetes RBAC — the bridge between AWS identity and in-cluster authorization
 
 **Checkpoint:** can you explain what AWS actually operates for you in EKS versus what you're still responsible for — where exactly does "managed" stop?
 

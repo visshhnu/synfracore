@@ -52,15 +52,15 @@ aws rds delete-db-instance --db-instance-identifier mydb --skip-final-snapshot
 
 ## Supported Engines
 ```
-MySQL          → 5.7, 8.0
-PostgreSQL     → 13, 14, 15, 16
+MySQL          → 8.4, 9.7 (5.7, 8.0: Extended Support only)
+PostgreSQL     → 14, 15, 16, 17, 18 (11-13: Extended Support only)
 MariaDB        → 10.6, 10.11
 Oracle         → SE2, EE (BYOL or LI)
 SQL Server     → Express, Web, Standard, Enterprise
-Aurora MySQL   → MySQL 5.7/8.0 compatible (serverless v2 option)
-Aurora PostgreSQL → PG 13/14/15 compatible (serverless v2 option)
+Aurora MySQL   → MySQL 8.0 (v3) / 8.4 compatible (serverless v2 option); v2 (5.7) is Extended Support only
+Aurora PostgreSQL → PG 14-18 compatible (serverless v2 option); 11-13 are Extended Support only
 ```
-*(needs verification — exact supported engine/version numbers shift over time as AWS adds and deprecates versions; check the current RDS/Aurora "supported versions" docs before relying on this list.)*
+MySQL, PostgreSQL and Aurora lines checked on 2026-12-23 against the RDS and Aurora release calendars; MariaDB *(needs verification — its calendar page did not load on the check date)*. Versions shift as AWS adds and retires them: run `aws rds describe-db-engine-versions --engine <engine>` for the live list.
 
 ## RDS Proxy
 ```bash

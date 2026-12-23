@@ -10,6 +10,8 @@ Think of `kubectl` as calling a company's reception desk (the API server) instea
 
 ## Create AKS Cluster
 
+> **kubenet retires 31 March 2028.** Microsoft ends AKS support for kubenet networking on 31 March 2028 and asks clusters to move to Azure CNI Overlay, which also gives pods IPs from a private range outside the VNet but without kubenet's route tables (up to 5,000 nodes, against kubenet's 400). Learn kubenet only to read and migrate older clusters. ([Microsoft Learn: Azure CNI Overlay](https://learn.microsoft.com/en-us/azure/aks/concepts-network-azure-cni-overlay), checked 2026-12-23)
+
 ```bash
 # Azure CLI
 # --enable-managed-identity: cluster's own identity for managing Azure resources (LBs, disks)
@@ -123,7 +125,7 @@ az aks update --name prod-aks --resource-group prod-rg \
 
 # Upgrade cluster (rolling node-by-node)
 az aks upgrade --name prod-aks --resource-group prod-rg \
-    --kubernetes-version 1.30.0
+    --kubernetes-version 1.37
 
 # Scale node pool
 az aks nodepool scale \

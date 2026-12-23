@@ -13,8 +13,10 @@ RDS = Managed relational database service
 AWS handles: Hardware, OS, patching, backups, replication, failover
 
 Supported engines:
-  PostgreSQL 11-16
-  MySQL 5.7, 8.0
+  PostgreSQL 14-18 on standard support (11-13: paid Extended Support only)
+  MySQL 8.4, 9.7 on standard support (5.7, 8.0: paid Extended Support only)
+  (checked 2026-12-23 in the RDS release calendars; run
+   aws rds describe-db-engine-versions for the live list)
   MariaDB 10.5-10.11
   Oracle (bring your own license)
   SQL Server (Standard/Enterprise)

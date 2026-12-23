@@ -34,11 +34,11 @@ az aks update --resource-group prod-rg --name prod-aks \
 az aks update --resource-group prod-rg --name prod-aks \
   --api-server-authorized-ip-ranges "$(curl -s ifconfig.me)/32,10.0.0.0/8"
 
-# Enable Azure AD RBAC (replace Kubernetes RBAC)
+# Enable Azure RBAC for Kubernetes authorization (Microsoft Entra ID identities)
 az aks update --resource-group prod-rg --name prod-aks \
   --enable-azure-rbac
 
-# Assign Kubernetes RBAC role to Azure AD group
+# Assign an Azure role to a Microsoft Entra group
 az role assignment create \
   --role "Azure Kubernetes Service Cluster User Role" \
   --assignee $AAD_GROUP_OBJECT_ID \
@@ -52,7 +52,7 @@ az role assignment create \
 az aks nodepool add \
   --resource-group prod-rg --cluster-name prod-aks \
   --name gpupool \
-  --node-count 2 --node-vm-size Standard_NC6s_v3 \
+  --node-count 2 --node-vm-size Standard_NC4as_T4_v3 \
   --node-taints "sku=gpu:NoSchedule" \
   --labels workload=ml
 
@@ -69,5 +69,5 @@ az aks nodepool add \
 # Upgrade node pool
 az aks nodepool upgrade \
   --resource-group prod-rg --cluster-name prod-aks \
-  --name workers --kubernetes-version 1.31
+  --name workers --kubernetes-version 1.37
 ```

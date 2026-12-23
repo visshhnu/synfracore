@@ -1,0 +1,93 @@
+# Run record — LESSON8
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 and Helm v4.3.3 (alpine/k8s:1.37.4), Docker 29.2.1, karpenter-crd chart 1.15.5
+# what: cloud/aws-eks/intermediate.md Karpenter NodePool + EC2NodeClass block (karpenter.sh/v1, karpenter.k8s.aws/v1) server dry run with strict field validation against the Karpenter 1.15.5 CRDs; the old v1beta1 kind is not served
+# exit: 0
+# ---- script (lesson block embedded byte for byte) ----
+set -u
+cd /tmp
+echo "## versions"; kubectl version 2>&1 | sed -n 1,2p; helm version --short
+echo "## Karpenter 1.15.5 CRDs (karpenter-crd chart from public.ecr.aws)"
+helm install karpenter-crd oci://public.ecr.aws/karpenter/karpenter-crd --version 1.15.5 --namespace kube-system 2>&1 | grep -E "^(NAME|STATUS|REVISION)"
+kubectl get crd nodepools.karpenter.sh ec2nodeclasses.karpenter.k8s.aws -o custom-columns=NAME:.metadata.name,SERVED:.spec.versions[*].name
+echo "## aws-eks/intermediate.md NodePool + EC2NodeClass block: server dry run, strict field validation"
+cat > karpenter.yaml <<'SYNFRA_BLOCK_END'
+# NodePool — what kind of nodes Karpenter may create (karpenter.sh/v1,
+# the API since Karpenter 1.0; v1alpha5 and v1beta1 are the old ones)
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: default
+spec:
+  template:
+    spec:
+      nodeClassRef:          # v1 needs group, kind and name
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      expireAfter: 720h      # Recycle nodes every 30 days (moved here in v1)
+      requirements:
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: ["spot", "on-demand"]
+        - key: kubernetes.io/arch
+          operator: In
+          values: ["amd64", "arm64"]  # Graviton support
+        - key: node.kubernetes.io/instance-type
+          operator: In
+          values: ["m5.large","m5.xlarge","m5.2xlarge","m6g.large","m6g.xlarge"]
+
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized  # v1 name (was WhenUnderutilized)
+    consolidateAfter: 30s
+
+  limits:
+    cpu: 1000           # Max CPUs in this pool
+    memory: 4000Gi
+
+---
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: default
+spec:
+  amiSelectorTerms:     # v1 picks the AMI by alias (amiFamily alone is not enough)
+    - alias: al2023@latest   # Amazon Linux 2023
+  role: KarpenterNodeRole
+  subnetSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: my-cluster
+  securityGroupSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: my-cluster
+  blockDeviceMappings:
+    - deviceName: /dev/xvda
+      ebs:
+        volumeSize: 50Gi
+        volumeType: gp3
+        encrypted: true
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server --validate=strict -f karpenter.yaml
+echo "## the old v1beta1 NodePool the lesson used to show"
+printf "apiVersion: karpenter.sh/v1beta1\nkind: NodePool\nmetadata:\n  name: old\nspec: {}\n" | kubectl apply --dry-run=server -f - 2>&1 | sed "s/^/  /"
+echo "## done"
+# ---- output ----
+## versions
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+v4.3.3+gcd79a89
+## Karpenter 1.15.5 CRDs (karpenter-crd chart from public.ecr.aws)
+NAME: karpenter-crd
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+NAME                               SERVED
+nodepools.karpenter.sh             v1
+ec2nodeclasses.karpenter.k8s.aws   v1
+## aws-eks/intermediate.md NodePool + EC2NodeClass block: server dry run, strict field validation
+nodepool.karpenter.sh/default created (server dry run)
+ec2nodeclass.karpenter.k8s.aws/default created (server dry run)
+## the old v1beta1 NodePool the lesson used to show
+  error: resource mapping not found for name: "old" namespace: "" from "STDIN": no matches for kind "NodePool" in version "karpenter.sh/v1beta1"
+  ensure CRDs are installed first
+## done

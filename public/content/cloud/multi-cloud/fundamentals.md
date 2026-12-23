@@ -56,9 +56,9 @@ Most organizations that end up multi-cloud got there *by accident* — different
 # providers.tf — configure multiple clouds in one codebase
 terraform {
   required_providers {
-    aws     = { source = "hashicorp/aws",     version = "~> 5.0" }
-    azurerm = { source = "hashicorp/azurerm", version = "~> 3.0" }
-    google  = { source = "hashicorp/google",  version = "~> 5.0" }
+    aws     = { source = "hashicorp/aws",     version = "~> 6.0" }
+    azurerm = { source = "hashicorp/azurerm", version = "~> 5.0" }
+    google  = { source = "hashicorp/google",  version = "~> 8.0" }
   }
 }
 
@@ -88,7 +88,7 @@ resource "azurerm_linux_virtual_machine" "dr" {
   name                = "dr-standby-vm"
   resource_group_name = azurerm_resource_group.dr.name
   location            = "eastus"
-  size                = "Standard_B2s"
+  size                = "Standard_B2s_v2"
   tags                = { Role = "dr-standby" }
 }
 ```
@@ -131,7 +131,7 @@ spec:
 |---|---|---|
 | Primary + DR | All production traffic on one cloud; warm/cold standby on a second cloud purely for disaster recovery | Lower complexity, still meaningfully improves availability against a whole-provider failure |
 | Active-active | Full deployment on two clouds, a global load balancer (or DNS-based routing) distributes live traffic between them | Requires near-zero downtime tolerance and the budget for genuinely running two full production deployments |
-| Best-of-breed | Each cloud used for what it does best, integrated via APIs — e.g., GCP BigQuery + Azure Entra ID + AWS EKS in the same overall platform | The most common deliberate multi-cloud pattern in practice |
+| Best-of-breed | Each cloud used for what it does best, integrated via APIs — e.g., GCP BigQuery + Microsoft Entra ID + AWS EKS in the same overall platform | The most common deliberate multi-cloud pattern in practice |
 | Cloud bursting | Primary workload on one cloud, burst additional capacity to a second cloud only during demand peaks | Seasonal or highly variable load, where the second cloud is idle most of the time |
 | Shadow IT consolidation | Different business units independently chose different clouds; a governance effort unifies policy without necessarily unifying infrastructure | Post-merger, or a large enterprise discovering it's already accidentally multi-cloud |
 

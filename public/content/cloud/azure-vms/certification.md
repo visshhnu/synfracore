@@ -23,11 +23,11 @@
 ## Must-Know CLI Commands
 
 ```bash
-az vm create --resource-group myRG --name myVM --image Ubuntu2204 --size Standard_D4s_v3 --admin-username azureuser --generate-ssh-keys
+az vm create --resource-group myRG --name myVM --image Ubuntu2204 --size Standard_D4s_v5 --admin-username azureuser --generate-ssh-keys
 az vm start --name myVM --resource-group myRG
 az vm stop --name myVM --resource-group myRG
 az vm deallocate --name myVM --resource-group myRG  # Stop billing for compute
-az vm resize --resource-group myRG --name myVM --size Standard_D8s_v3
+az vm resize --resource-group myRG --name myVM --size Standard_D8s_v5
 ```
 
 ## Exam Tips
@@ -35,7 +35,7 @@ az vm resize --resource-group myRG --name myVM --size Standard_D8s_v3
 - Deallocate vs Stop: Stop keeps VM running (still charged!); Deallocate frees compute billing
 - Availability Zones vs Sets: Zones = datacenter-level isolation; Sets = rack-level within datacenter
 - Azure Bastion: connect via browser without public IP or NSG port 22/3389
-- VM Extensions: run scripts post-deployment (Custom Script Extension, DSC, OMS Agent)
+- VM Extensions: run scripts post-deployment (Custom Script Extension, Azure Monitor Agent; the Log Analytics/OMS agent was retired on 31 August 2024)
 
 ## Study Plan
 

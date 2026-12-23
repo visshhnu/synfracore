@@ -8,7 +8,7 @@ az ppg create --resource-group prod-rg --name latency-ppg --type Standard
 
 az vm create --resource-group prod-rg --name db-vm \
   --ppg latency-ppg \
-  --image Ubuntu2204 --size Standard_D16s_v3
+  --image Ubuntu2204 --size Standard_D16s_v5
 
 # Ultra Disk — sub-millisecond latency for databases
 az disk create --resource-group prod-rg --name ultra-data \
@@ -28,7 +28,7 @@ az vm disk attach --resource-group prod-rg --vm-name db-vm \
 #   (--max-price -1 means "never evict on price, only on capacity")
 az vm create --resource-group prod-rg \
   --name spot-worker \
-  --image Ubuntu2204 --size Standard_D8s_v3 \
+  --image Ubuntu2204 --size Standard_D8s_v5 \
   --priority Spot \
   --eviction-policy Deallocate \
   --max-price 0.1

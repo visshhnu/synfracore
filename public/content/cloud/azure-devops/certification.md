@@ -2,14 +2,14 @@
 
 ## Primary Certification
 
-**AZ-400 Designing and Implementing Microsoft DevOps Solutions**
+**AZ-400 Designing and Implementing Microsoft DevOps Solutions** (retires 1 February 2027)
 
 *Format*: check current question count, time limit, passing score, and price on the official Microsoft Certification page before relying on these *(needs verification — exam format and price change periodically; previously stated here as 40-60 MCQ, 3 hours, 700/1000, $165 USD)*
 
 ## Related Certifications
 
 - GitHub Actions Certification
-- AZ-204 Azure Developer Associate
+- AZ-204 Azure Developer Associate (retired; no longer earnable)
 
 ## Key Exam Topics
 
@@ -54,7 +54,7 @@ az artifacts universal download --feed myfeed --name mypackage --version 1.0.0 -
 
 ## Revision Notes
 ```
-PRIMARY EXAM: AZ-400 Designing and Implementing Microsoft DevOps Solutions
+PRIMARY EXAM: AZ-400 Designing and Implementing Microsoft DevOps Solutions (retires 1 February 2027)
 
 TOP TOPICS:
   Azure Pipelines: YAML pipeline structure (trigger, pool, stages, jobs, steps)

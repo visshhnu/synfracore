@@ -1,4 +1,4 @@
-# Azure Entra ID Cheatsheet
+# Microsoft Entra ID Cheatsheet
 
 ## Core CLI Commands
 ```bash
@@ -51,7 +51,7 @@ az role definition create --role-definition '{
 ## Key Concepts Quick Reference
 | Concept | Description |
 |---------|-------------|
-| Tenant | Azure AD organisation (e.g., contoso.onmicrosoft.com) |
+| Tenant | A Microsoft Entra organisation (e.g., contoso.onmicrosoft.com) |
 | User Principal Name | user@domain.com format |
 | Object ID | GUID uniquely identifying any object in Entra |
 | App Registration | Identity definition for an app |

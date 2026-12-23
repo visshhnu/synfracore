@@ -8,7 +8,7 @@
 
 ## Related Certifications
 
-- AWS SysOps Administrator Associate (SOA-C02)
+- AWS Certified CloudOps Engineer – Associate (SOA-C03; formerly SysOps Administrator)
 - AWS DevOps Engineer Professional (DOP-C02)
 
 ## Key Exam Topics

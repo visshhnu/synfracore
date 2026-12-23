@@ -85,6 +85,8 @@ Covered above: Entra ID as the identity platform, and Managed Identity over serv
 - Conditional Access — 🔴 Advanced
 
 ### Module 03 — AKS
+
+> **kubenet retires 31 March 2028.** Microsoft ends AKS support for kubenet networking on 31 March 2028 and asks clusters to move to Azure CNI Overlay, which also gives pods IPs from a private range outside the VNet but without kubenet's route tables (up to 5,000 nodes, against kubenet's 400). Learn kubenet only to read and migrate older clusters. ([Microsoft Learn: Azure CNI Overlay](https://learn.microsoft.com/en-us/azure/aks/concepts-network-azure-cni-overlay), checked 2026-12-23)
 *Managed Kubernetes on Azure*
 
 AKS is managed Kubernetes with deep Azure integration. System node pool runs cluster components. User node pools for workloads. Azure CNI gives pods real VNet IPs (better for enterprise networking). Always use Managed Identity, never service principal passwords.

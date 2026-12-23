@@ -55,7 +55,7 @@ response = ec2.request_spot_fleet(
         'LaunchSpecifications': [
             {'InstanceType': 'm5.large', 'SpotPrice': '0.05', 'ImageId': ami_id},
             {'InstanceType': 'm5.xlarge', 'SpotPrice': '0.10', 'ImageId': ami_id},
-            {'InstanceType': 'm4.large', 'SpotPrice': '0.04', 'ImageId': ami_id},
+            {'InstanceType': 'm6i.large', 'SpotPrice': '0.05', 'ImageId': ami_id},
         ],
         'TerminateInstancesWithExpiration': True,
     }

@@ -6,31 +6,35 @@
 # Karpenter — faster, smarter node scaling than Cluster Autoscaler
 # Provisions nodes in seconds, right-sizes them for actual pod requests
 
-# Install Karpenter
+# Install Karpenter (v1.15.5 was the latest release on 2026-12-23; the
+# Karpenter docs install it in kube-system and name the interruption
+# queue after the cluster)
+export KARPENTER_VERSION="1.15.5"
 helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter \
-    --version v0.33.0 \
-    --namespace karp-system --create-namespace \
-    --set settings.clusterName=$CLUSTER_NAME \
-    --set settings.interruptionQueue=$QUEUE_NAME \
+    --version "${KARPENTER_VERSION}" \
+    --namespace kube-system --create-namespace \
+    --set "settings.clusterName=${CLUSTER_NAME}" \
+    --set "settings.interruptionQueue=${CLUSTER_NAME}" \
     --set controller.resources.requests.cpu=1 \
-    --set controller.resources.requests.memory=1Gi
+    --set controller.resources.requests.memory=1Gi \
+    --wait
 ```
 
 ```yaml
-# NodePool — define what kind of nodes Karpenter can provision
-# apiVersion below is version-specific and HAS changed across Karpenter
-# releases (v1alpha5 -> v1beta1 -> v1 as of Karpenter 1.0) —
-# *(needs verification — check the Karpenter version you're installing
-# and use its matching CRD apiVersion, not necessarily v1beta1)*
-apiVersion: karpenter.sh/v1beta1
+# NodePool — what kind of nodes Karpenter may create (karpenter.sh/v1,
+# the API since Karpenter 1.0; v1alpha5 and v1beta1 are the old ones)
+apiVersion: karpenter.sh/v1
 kind: NodePool
 metadata:
   name: default
 spec:
   template:
     spec:
-      nodeClassRef:
+      nodeClassRef:          # v1 needs group, kind and name
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
         name: default
+      expireAfter: 720h      # Recycle nodes every 30 days (moved here in v1)
       requirements:
         - key: karpenter.sh/capacity-type
           operator: In
@@ -43,28 +47,28 @@ spec:
           values: ["m5.large","m5.xlarge","m5.2xlarge","m6g.large","m6g.xlarge"]
 
   disruption:
-    consolidationPolicy: WhenUnderutilized  # Remove idle nodes
+    consolidationPolicy: WhenEmptyOrUnderutilized  # v1 name (was WhenUnderutilized)
     consolidateAfter: 30s
-    expireAfter: 720h   # Recycle nodes every 30 days
 
   limits:
     cpu: 1000           # Max CPUs in this pool
     memory: 4000Gi
 
 ---
-apiVersion: karpenter.k8s.aws/v1beta1  # same version caveat as NodePool above
+apiVersion: karpenter.k8s.aws/v1
 kind: EC2NodeClass
 metadata:
   name: default
 spec:
-  amiFamily: AL2023     # Amazon Linux 2023
+  amiSelectorTerms:     # v1 picks the AMI by alias (amiFamily alone is not enough)
+    - alias: al2023@latest   # Amazon Linux 2023
   role: KarpenterNodeRole
   subnetSelectorTerms:
     - tags:
-        karpenter.sh/discovery: $CLUSTER_NAME
+        karpenter.sh/discovery: my-cluster
   securityGroupSelectorTerms:
     - tags:
-        karpenter.sh/discovery: $CLUSTER_NAME
+        karpenter.sh/discovery: my-cluster
   blockDeviceMappings:
     - deviceName: /dev/xvda
       ebs:

@@ -1099,6 +1099,35 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       found one more instance, in `devops/ebpf/intermediate.md`, and fixed
       it. 44 checks in all, 159 in-memory self-tests. Run records:
       `scripts/labs/runs/2026-12-23/lesson7-*.txt`.
+    - LESSON8 (2026-12-23) adds the cloud scope: 26 `CLOUD_RULES` plus
+      `kubenetScan`, run on every `public/content/cloud/**/*.md` file and
+      every workbook file (`lib/data/prep`). Each fact was read on
+      2026-12-23: Azure AD is Microsoft Entra ID (learn.microsoft.com
+      `entra/fundamentals/new-name`; "formerly Azure AD" passes); EKS
+      standard support 1.35–1.37 (`eks/latest/userguide/kubernetes-versions`)
+      and AKS GA 1.35–1.37 (`aks/supported-kubernetes-versions`), so a
+      Kubernetes version below 1.35 fails; kubenet retires 31 March 2028
+      (a file naming kubenet must carry the note); Azure NPM on Linux ends
+      30 September 2028; AKS pod-managed identity add-on supported through
+      September 2025; Basic SKU public IPs and Basic Load Balancer retired
+      30 September 2025; Log Analytics agent retired 31 August 2024; Azure
+      Blueprints retires 31 January 2027; Application Gateway v1 retired
+      28 April 2026; the aws-auth ConfigMap is deprecated (access entries);
+      accounts created on or after 1 October 2024 cannot create launch
+      configurations; CloudWatch Events is EventBridge; AWS SSO is IAM
+      Identity Center (26 July 2022); retired/retiring VM sizes (NCv3
+      retired 2025-09-30; Dv2/DSv2 2028-05-01; Fsv2 and B-series v1
+      2028-11-15; Dv3/Dsv3/Ev3 2029-11-15) and previous-generation EC2
+      types (M4, C4, R4 …); RDS MySQL 5.7 and PostgreSQL 11–13 only on
+      Extended Support; Terraform provider pins below aws 6 / azurerm 5 /
+      google 8 (registry: 6.75.0, 5.16.0, 8.12.0); Karpenter v1alpha5/
+      v1beta1 or a 0.x chart (latest 1.15.5); AWS SOA/SCS/SAP/DVA-C02 (now
+      -C03); AZ-500 (retired 31 August 2026), AZ-204 (retired) and AZ-400
+      (retires 1 February 2027) without saying so; the pre-July-2025
+      "750 hours of t2.micro" free tier; `az aks upgrade
+      --node-image-upgrade-only` (the flag is `--node-image-only`). 243
+      in-memory self-tests. Run record:
+      `scripts/labs/runs/2026-12-23/lesson8-karpenter.txt`.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -2713,6 +2742,40 @@ writeup.
   `finance/ca-intermediate` (ICAI's 6-paper new scheme, not 8 papers;
   articleship after Intermediate), `finance/sebi-nism` and
   `agriculture/crop-science`, each of which was cut off mid-word.
+- **Fixed (2026-12-23, LESSON8) — cloud lesson deprecation scan.** 56
+  cloud lesson files: Azure AD / AAD / "Azure Entra ID" → Microsoft Entra
+  ID (and Microsoft Entra Connect, Microsoft Entra join, Workload ID); EKS
+  and AKS examples moved from 1.29–1.31 to 1.36/1.37, GKE to 1.36,
+  cluster-autoscaler to v1.36.2; kubenet retirement note on 9 files and
+  `--network-plugin kubenet` → Azure CNI Overlay; `--network-policy
+  azure` → Cilium; retired NCv3/NC v1 GPU sizes → Standard_NC4as_T4_v3;
+  Dv3/DSv2/B v1 example sizes → v5/Bsv2; the OMS agent and Basic SKU
+  marked retired; aws-auth ConfigMap → EKS access entries; m4 → m6i;
+  RDS/Aurora engine lists updated (MySQL 8.4/9.7; PostgreSQL 14–18);
+  CloudWatch Events → EventBridge; AWS SSO → IAM Identity Center; the
+  AWS Free Tier since July 2025 (and a hard-coded AMI → the SSM
+  parameter); launch configurations; Blueprints and the archived CAF
+  enterprise-scale Terraform module; Terraform provider pins aws 6 /
+  azurerm 5 / google 8; AWS exam codes -C03 and the retired Microsoft
+  exams; Karpenter v0.33/`v1beta1` → 1.15.5/`v1` (LESSON7 flag 4; the
+  new block passed a strict server dry run on kind against the 1.15.5
+  CRDs). Outside the lessons: `lib/data/navigation.ts` SAP-C02 → SAP-C03,
+  and `app/certifications/[id]/page.tsx` SAP-C03, AZ-400's retirement
+  date, AZ-204 retired, OpsWorks (end of life) and Blueprints removed from
+  exam topic lists. 307 sourced `data/fact-corrections.json` entries.
+- **Open — flagged (2026-12-23, LESSON8).** (1)
+  `app/certifications/[id]/page.tsx` exam formats, prices, passing scores
+  and domain weights are unchecked hard-coded values (no
+  `lib/data/certFacts.ts` entries for the cloud exams); they need a
+  separate cert-data pass against the official exam guides. (2) MariaDB
+  versions in `aws-rds/cheatsheets.md`/`fundamentals.md` are marked needs
+  verification (the RDS MariaDB release-calendar page returned 404 on the
+  check date). (3) `aws-eks/fundamentals.md` pins the
+  terraform-aws-modules/eks module at `~> 20.0` (latest 21.31.0; v21
+  renames several inputs); left as is, consistent with v20. (4) GCP
+  lessons use `gcr.io` image paths: these still work (Artifact Registry
+  serves every gcr.io URL), so no change; `REGION-docker.pkg.dev` is the
+  current default path.
 - **Open — flagged (2026-12-23, LESSON7).** (1) The generic academy
   template ("Learning Path / Who This Is For / How to Study / Key Features
   / Getting Started / Assessment Strategy") is still appended to 8
@@ -2725,7 +2788,7 @@ writeup.
   rates are a dated snapshot (23 Dec 2026), and NSFR was not added (RBI's
   100% minimum was not read in an RBI document). (4) Carried from LESSON6:
   `cloud/aws-eks/intermediate.md` pins Karpenter v0.33.0 / `v1beta1`
-  (marked needs verification in the page).
+  (marked needs verification in the page). Fixed in LESSON8.
 - **Superseded by LESSON6 (above) — flagged (2026-12-23, LESSON5).**
   (1) `public/content/devops/ebpf/fundamentals.md` and
   `public/content/devops/fluxcd/fundamentals.md` have the same flattened

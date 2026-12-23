@@ -1,26 +1,26 @@
-# Azure Entra ID (Azure Active Directory) Interview Questions
+# Microsoft Entra ID (formerly Azure Active Directory) Interview Questions
 
 ## Core Concepts
 
-**Q: What is Azure Entra ID? How does it differ from on-premise AD?**
+**Q: What is Microsoft Entra ID? How does it differ from on-premise AD?**
 
-Azure Entra ID (formerly Azure Active Directory) is Microsoft's cloud-based identity and access management service. It provides authentication and authorisation for Azure, Microsoft 365, and thousands of SaaS apps.
+Microsoft Entra ID (formerly Azure Active Directory) is Microsoft's cloud-based identity and access management service. It provides authentication and authorisation for Azure, Microsoft 365, and thousands of SaaS apps.
 
-**Azure Entra ID vs Windows Server Active Directory:**
+**Microsoft Entra ID vs Windows Server Active Directory:**
 
-| | Azure Entra ID | Windows Server AD |
+| | Microsoft Entra ID | Windows Server AD |
 |---|---|---|
 | Protocol | OAuth 2.0, OIDC, SAML | Kerberos, NTLM, LDAP |
 | Structure | Flat (no OUs, no GPOs) | Hierarchical (OUs, GPOs, domains) |
 | Location | Cloud (SaaS) | On-premise (domain controllers) |
-| Join type | Azure AD Join, Hybrid Join | Domain Join |
+| Join type | Microsoft Entra join, Microsoft Entra hybrid join | Domain Join |
 | Use case | Cloud/SaaS apps, mobile | On-premise Windows, legacy apps |
 
-**Hybrid identity**: Sync on-premise AD to Azure Entra ID using Azure AD Connect.
+**Hybrid identity**: Sync on-premise AD to Microsoft Entra ID using Microsoft Entra Connect (formerly Azure AD Connect) or the cloud-managed Microsoft Entra Cloud Sync.
 
 ---
 
-**Q: Authentication methods in Azure Entra ID.**
+**Q: Authentication methods in Microsoft Entra ID.**
 
 **Password Hash Sync (PHS)**: Hash of hash of user's on-prem password synced to cloud. Simplest. Enables cloud auth even if on-prem is down.
 
@@ -44,7 +44,7 @@ Controls: Allow, Block, Require MFA, Require compliant device, Require Entra ID 
 
 ---
 
-**Q: Azure Entra ID App Registrations and Service Principals.**
+**Q: Microsoft Entra ID App Registrations and Service Principals.**
 
 **App Registration**: Defines an application's identity in Entra ID. One per application.
 **Service Principal**: The instance of an App Registration in a specific tenant. Multiple tenants = multiple SPs.
@@ -101,8 +101,8 @@ Scope (Management Group → Subscription → Resource Group → Resource)
 
 ## Revision Notes
 ```
-AZURE ENTRA ID: Cloud IAM. OAuth2/OIDC/SAML (not Kerberos/LDAP like on-prem AD).
-HYBRID: Azure AD Connect syncs on-prem AD to cloud.
+MICROSOFT ENTRA ID: Cloud IAM. OAuth2/OIDC/SAML (not Kerberos/LDAP like on-prem AD).
+HYBRID: Microsoft Entra Connect (formerly Azure AD Connect) or Cloud Sync syncs on-prem AD to cloud.
 
 AUTH METHODS:
 PHS: sync password hash (simplest, cloud auth works if on-prem down)

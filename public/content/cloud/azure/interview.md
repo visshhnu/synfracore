@@ -4,7 +4,7 @@
 Choose based on: existing vendor relationships, team expertise, compliance requirements, pricing for your specific workload mix, and regional availability.
 
 **Q: What are the core shared services across clouds?**
-Compute (EC2/VM/GCE), Object Storage (S3/Blob/GCS), Managed K8s (EKS/AKS/GKE), IAM (IAM/AAD/IAM), Serverless (Lambda/Functions/Cloud Functions), Database (RDS/Azure SQL/Cloud SQL).
+Compute (EC2/VM/GCE), Object Storage (S3/Blob/GCS), Managed K8s (EKS/AKS/GKE), IAM (IAM/Microsoft Entra ID/IAM), Serverless (Lambda/Functions/Cloud Functions), Database (RDS/Azure SQL/Cloud SQL).
 
 **Q: How do you manage costs in this cloud?**
 Use reserved/committed use for baseline workloads (40-60% savings). Spot/preemptible for batch/fault-tolerant. Right-size instances (use monitoring data). Storage tiering. Auto-scaling to match actual demand.
@@ -12,7 +12,7 @@ Use reserved/committed use for baseline workloads (40-60% savings). Spot/preempt
 **Q: What is the Azure Resource Manager (ARM)?**
 Azure's deployment and management service. All Azure resources are deployed through ARM. ARM templates (JSON) or Bicep (DSL) define infrastructure as code. ARM provides: RBAC, tagging, resource groups, deployment history, what-if (like terraform plan). REST API is the foundation; Portal/CLI/SDK all call ARM.
 
-**Q: Explain Azure AD (now Entra ID) vs Azure RBAC.**
+**Q: Explain Microsoft Entra ID (formerly Azure AD) vs Azure RBAC.**
 Entra ID: identity provider — manages users, groups, service principals, managed identities, OAuth/OIDC tokens. Azure RBAC: authorization — controls who can do what to Azure resources (Reader, Contributor, Owner). They work together: Entra ID authenticates, RBAC authorizes. Similar to AWS IAM (users + policies combined in one service).
 
 **Q: What is a Managed Identity and why use it?**

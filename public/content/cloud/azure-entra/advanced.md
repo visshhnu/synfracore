@@ -1,4 +1,4 @@
-# Azure Entra ID Advanced Topics
+# Microsoft Entra ID Advanced Topics
 
 ## Conditional Access Advanced
 

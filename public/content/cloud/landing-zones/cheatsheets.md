@@ -63,9 +63,11 @@ az policy assignment create \
   --policy "/providers/Microsoft.Authorization/policyDefinitions/xxx" \
   --scope "/providers/Microsoft.Management/managementGroups/Landing-Zones"
 
-# Assign Blueprint or deploy via Bicep/Terraform
+# Deploy via Bicep/Terraform. Azure Blueprints is retiring (phased from
+# 31 July 2026, retired 31 January 2027): use deployment stacks and template specs.
 # ALZ Bicep: github.com/Azure/ALZ-Bicep
-# Terraform: github.com/Azure/terraform-azurerm-caf-enterprise-scale
+# Terraform: Azure Verified Modules for platform landing zones (aka.ms/alz/tf);
+#   the old caf-enterprise-scale module is deprecated and archived
 ```
 
 ## Key Guardrails Quick Reference

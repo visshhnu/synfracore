@@ -105,7 +105,7 @@ Health Checks: EC2 status checks + ELB health checks
 Lifecycle Hooks: Run scripts on launch/terminate (warm up, drain connections)
 ```
 
-**Launch Template** (preferred over Launch Configuration): Defines instance configuration for ASG. Supports multiple versions, Spot+On-Demand mix.
+**Launch Template** (use this; launch configurations are legacy): Defines instance configuration for ASG. Supports multiple versions, Spot+On-Demand mix. Accounts created on or after 1 October 2024 cannot create launch configurations at all ([EC2 Auto Scaling: launch configurations](https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-configurations.html), checked 2026-12-23).
 
 ---
 

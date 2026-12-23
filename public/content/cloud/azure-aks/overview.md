@@ -67,8 +67,10 @@ az group create --name $RG --location $REGION
 
 # Create AKS cluster
 # --network-plugin azure = Azure CNI (recommended for production)
-# --enable-aad = Azure AD integration; --enable-azure-rbac = Azure RBAC for K8s
-# --enable-workload-identity = pod-level Azure AD identity
+# --network-dataplane cilium + --network-policy cilium = Azure CNI Powered by Cilium
+#   (Microsoft's recommendation; Azure NPM on Linux nodes ends 30 September 2028)
+# --enable-aad = Microsoft Entra ID integration (the flag kept its old name); --enable-azure-rbac = Azure RBAC for K8s
+# --enable-workload-identity = pod-level Microsoft Entra identity
 # --attach-acr = allow pulling from ACR; --enable-addons monitoring = Azure Monitor
 # --zones 1 2 3 = spread nodes across availability zones
 az aks create \
@@ -81,7 +83,8 @@ az aks create \
   --min-count 2 \
   --max-count 20 \
   --network-plugin azure \
-  --network-policy azure \
+  --network-dataplane cilium \
+  --network-policy cilium \
   --enable-aad \
   --enable-azure-rbac \
   --enable-workload-identity \
@@ -129,14 +132,15 @@ az aks nodepool add \
 
 # Add GPU node pool for AI/ML workloads
 # --node-count 0 starts at zero and scales up only when a GPU workload is scheduled
-# --node-vm-size Standard_NC6s_v3 is a GPU-enabled VM size
+# --node-vm-size Standard_NC4as_T4_v3 is the smallest GPU size AKS docs recommend
+#   (the NCv3 series was retired on 30 September 2025)
 # --node-taints ensures only pods that explicitly tolerate sku=gpu land here
 az aks nodepool add \
   --resource-group $RG \
   --cluster-name $CLUSTER \
   --name gpupool \
   --node-count 0 \
-  --node-vm-size Standard_NC6s_v3 \
+  --node-vm-size Standard_NC4as_T4_v3 \
   --enable-cluster-autoscaler \
   --min-count 0 \
   --max-count 5 \
@@ -226,10 +230,13 @@ secret = client.get_secret("database-password")
 
 ## Azure CNI vs Kubenet
 
+> **kubenet retires 31 March 2028.** Microsoft ends AKS support for kubenet networking on 31 March 2028 and asks clusters to move to Azure CNI Overlay, which also gives pods IPs from a private range outside the VNet but without kubenet's route tables (up to 5,000 nodes, against kubenet's 400). Learn kubenet only to read and migrate older clusters. ([Microsoft Learn: Azure CNI Overlay](https://learn.microsoft.com/en-us/azure/aks/concepts-network-azure-cni-overlay), checked 2026-12-23)
+
 | | Kubenet | Azure CNI |
 |--|--|--|
 | **Pod IPs** | From overlay (different subnet) | From VNet directly |
-| **Max pods/node** | 110 | Limited by VNet subnet |
+| **Max nodes/cluster** | 400 | 5,000 (Overlay) |
+| **Max pods/node** | 250 | 250 |
 | **Network Policy** | Calico only | Azure or Calico |
 | **Performance** | Slight overhead (NAT) | Native VNet performance |
 | **Use for** | Dev/test, small clusters | Production, direct VNet access needed |
@@ -238,21 +245,22 @@ secret = client.get_secret("database-password")
 # Azure CNI — pods get VNet IPs
 az aks create ... --network-plugin azure
 
-# Kubenet — simpler networking
-az aks create ... --network-plugin kubenet
+# Azure CNI Overlay — pod IPs from a private range (replaces kubenet)
+az aks create ... --network-plugin azure --network-plugin-mode overlay
 ```
 
 ## Upgrade Strategy
 
 ```bash
-# Check available upgrades
+# Check available upgrades (AKS supports 1.35–1.37 on 2026-12-23:
+# https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)
 az aks get-upgrades --resource-group $RG --name $CLUSTER
 
 # Upgrade control plane first
 az aks upgrade \
   --resource-group $RG \
   --name $CLUSTER \
-  --kubernetes-version 1.29.0 \
+  --kubernetes-version 1.37 \
   --control-plane-only           # Upgrade CP only first
 
 # Then upgrade node pools one at a time
@@ -260,7 +268,7 @@ az aks nodepool upgrade \
   --resource-group $RG \
   --cluster-name $CLUSTER \
   --name apppool \
-  --kubernetes-version 1.29.0 \
+  --kubernetes-version 1.37 \
   --max-surge 1                  # One extra node during upgrade
 ```
 
@@ -270,4 +278,4 @@ az aks nodepool upgrade \
 System node pools run critical Kubernetes system pods (CoreDNS, kube-proxy, metrics-server, CSI drivers). They must always be running and are tainted with `CriticalAddonsOnly=true:NoSchedule` to prevent application pods from scheduling there. User node pools run your application workloads. This separation ensures system stability — if your application pods have resource issues, they can't evict critical system components.
 
 **What is AKS Workload Identity and why is it better than service principal secrets?**
-Workload Identity federates Kubernetes ServiceAccounts with Azure AD managed identities. A pod presents a signed Kubernetes token to Azure AD, which verifies it via the cluster's OIDC endpoint and issues short-lived Azure AD tokens. No secrets are stored anywhere — no Azure credentials in Kubernetes secrets, no rotation needed, no risk of credential leakage. The old approach (service principal + secret in K8s Secret) required manual rotation and was vulnerable to secret exposure.
+Workload Identity federates Kubernetes ServiceAccounts with Microsoft Entra managed identities. A pod presents a signed Kubernetes token to Microsoft Entra ID, which verifies it via the cluster's OIDC endpoint and issues short-lived Microsoft Entra tokens. No secrets are stored anywhere — no Azure credentials in Kubernetes secrets, no rotation needed, no risk of credential leakage. The old approach (service principal + secret in K8s Secret) required manual rotation and was vulnerable to secret exposure.

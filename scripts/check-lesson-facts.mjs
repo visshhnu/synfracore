@@ -44,6 +44,23 @@
 // only v1alpha3 and ProxyConfig only v1beta1), istioctl's nonexistent
 // "production" profile, and bpftrace kprobes that read named `args`.
 //
+// LESSON8 (2026-12-23): cloud lessons (public/content/cloud) and workbooks
+// (lib/data/prep). CLOUD_RULES, line by line: Azure AD / AAD / "Azure Entra
+// ID" names (Microsoft Entra ID since 2023) unless the line says "formerly";
+// EKS/AKS Kubernetes versions older than 1.35; the deprecated aws-auth
+// ConfigMap and pod-managed identity, Basic SKU public IPs/load balancers,
+// the Log Analytics (OMS/MMA) agent, Azure Blueprints, Application Gateway v1,
+// Azure NPM (`--network-policy azure`), launch configurations, CloudWatch
+// Events, "AWS SSO", Azure Security Center / Azure Defender / Azure Sentinel,
+// each unless the line says so; retired or retiring VM sizes (NCv1/NCv3,
+// Dv2/DSv2, Dv3/Dsv3/Ev3, Fsv2, B-series v1), previous-generation EC2 types,
+// RDS majors on Extended Support listed as current, Terraform provider pins
+// below the current major (aws 6, azurerm 5, google 8), Karpenter v1alpha5/v1beta1 or a 0.x chart, old AWS exam codes
+// (SOA/SCS/SAP/DVA-C02), retired AZ-500/AZ-204 and retiring AZ-400 without a
+// date, the old "750 hours t2.micro" free tier, and the nonexistent
+// `az aks upgrade --node-image-upgrade-only`. kubenetScan: a file naming
+// kubenet must carry KUBENET_NOTE (kubenet retires 31 March 2028).
+//
 // Each rule is checked line by line; `code: true` rules
 // apply only inside ``` fences (prose may name an old flag to explain it).
 // A rule's `unless` lets a line that explains the old form pass.
@@ -67,6 +84,14 @@ function promtailScan(text) {
   if (text.includes(PROMTAIL_NOTE)) return [];
   const out = [];
   text.split(/\r?\n/).forEach((l, i) => { if (/promtail/i.test(l)) out.push({ line: i + 1, why: "Promtail (end of life 2 March 2026) without the end-of-life note" }); });
+  return out;
+}
+const KUBENET_NOTE = "**kubenet retires 31 March 2028.**";
+/** Lines naming kubenet in a text that lacks the retirement note. */
+function kubenetScan(text) {
+  if (text.includes(KUBENET_NOTE)) return [];
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { if (/kubenet/i.test(l) && !/retire/i.test(l)) out.push({ line: i + 1, why: "kubenet (AKS support ends 31 March 2028) without the retirement note" }); });
   return out;
 }
 /** Lines naming ingress-nginx in a text that lacks the retirement note. */
@@ -128,6 +153,43 @@ const K8S_RULES = [
   { re: /\bkprobe:[^{]*\{[^}]*\bargs(->|\.)/, why: "bpftrace kprobes have no named args (read arg0, arg1… and cast; tracepoints have named args)" },
   { re: /^\s*(bases|patchesStrategicMerge|patchesJson6902):/, why: "Kustomize deprecated bases: (v2.1.0) and patchesStrategicMerge:/patchesJson6902: (v5.0.0); use resources: and patches:" },
 ];
+// LESSON8 (2026-12-23): cloud lessons and workbooks. Sources in
+// docs/OPERATIONAL-GUIDE.md, guard 59 (LESSON8).
+const FORMERLY = /formerly|renamed|was called|previously|old name|kept its old name/i;
+const CLOUD_RULES = [
+  { re: /\bAzure AD\b|Azure Active Directory|\bAAD\b/, unless: new RegExp(FORMERLY.source + "|Attack and Defense|B2C|AAD_GROUP|aad-|enable-aad", "i"), why: "Azure AD was renamed Microsoft Entra ID in 2023 (say \"Microsoft Entra ID\", or \"formerly Azure AD\")" },
+  { re: /Azure Entra ID|AZURE ENTRA/i, why: "the product is \"Microsoft Entra ID\", not \"Azure Entra ID\"" },
+  { re: /(--kubernetes-version|--cluster-version|cluster_version\s*=)\s*["']?1\.(1\d|2\d|3[0-4])\b|(--version\s+|\bversion:\s*["'])1\.(1\d|2\d|3[0-4])(?![.\d])/, why: "EKS/AKS Kubernetes version below 1.35 (EKS standard support 1.35–1.37, AKS 1.35–1.37 on 2026-12-23)" },
+  { re: /aws-auth/, unless: /deprecated/i, why: "the EKS aws-auth ConfigMap is deprecated (use EKS access entries)" },
+  { re: /pod[- ]managed identity|pod-identity\b|aad-pod-identity|enable-pod-identity|\bPod Identity\b(?! (agent|association))/, unless: /deprecated|retired|replac|EKS Pod Identity|IRSA|eks[- ]pod-identity|pod-identity-association|supported only through|older/i, why: "AKS pod-managed identity is deprecated (the add-on was supported through September 2025; use Microsoft Entra Workload ID)" },
+  { re: /basic sku|sku basic|--sku basic|basic load balancer|basic public ip/i, unless: /retired/i, why: "Basic SKU public IPs and Basic Load Balancer were retired on 30 September 2025" },
+  { re: /\bOMS agent\b|Microsoft Monitoring Agent|\bMMA\b|Log Analytics agent/i, unless: /retired|legacy|replace/i, why: "the Log Analytics agent (MMA/OMS) was retired on 31 August 2024 (use Azure Monitor Agent)" },
+  { re: /Azure Blueprints?|assign blueprint|az blueprint/i, unless: /retir/i, why: "Azure Blueprints retires on 31 January 2027 (use deployment stacks and template specs)" },
+  { re: /Application Gateway v1|\b(Standard|WAF)_(Small|Medium|Large)\b/, unless: /retired/i, why: "Application Gateway v1 was retired on 28 April 2026 (use v2)" },
+  { re: /--network-policy[ =]azure\b/, unless: /retire|2028/i, why: "Azure NPM on Linux nodes ends 30 September 2028 (use --network-dataplane cilium --network-policy cilium)" },
+  { re: /launch configuration/i, unless: /legacy|cannot create|October 2024/i, why: "launch configurations are legacy; accounts created on or after 1 October 2024 cannot create them (use launch templates)" },
+  { re: /CloudWatch Events/, unless: /EventBridge/, why: "CloudWatch Events is now Amazon EventBridge" },
+  { re: /\bAWS SSO\b|AWS Single Sign-On/, unless: FORMERLY, why: "AWS SSO was renamed IAM Identity Center on 26 July 2022" },
+  { re: /Azure Security Center|Azure Defender\b|Azure Sentinel/, unless: FORMERLY, why: "now Microsoft Defender for Cloud / Microsoft Sentinel" },
+  { re: /\bStandard_NC(6|12|24)(r)?\b|\b(Standard_)?NC\d+r?s_v3\b|\bStandard_D\d+_v2\b|\bStandard_DS\d+_v2\b|\b(Standard_)?[DE]\d+s?_v3\b|\b(Standard_)?F\d+s_v2\b|\bStandard_B\d+m?s\b/, unless: /retire|End of Life/i, why: "retired or retiring Azure VM size (NCv1 and NCv3 retired; Dv2/DSv2 retire 2028-05-01, Fsv2/B v1 2028-11-15, Dv3/Dsv3/Ev3 2029-11-15)" },
+  { re: /\b(m1|m2|m3|m4|t1|c1|c3|c4|r3|r4|i2|g3)\.(nano|micro|small|medium|large|\d*xlarge)\b/, unless: /previous generation/i, why: "previous-generation EC2 instance type (use a current generation)" },
+  { re: /MySQL 5\.7|MySQL\s+→\s*5\.7|PostgreSQL 1[0-3]\b|PostgreSQL 11-|PostgreSQL\s+→\s*1[0-3]\b/, unless: /Extended Support/i, why: "RDS MySQL 5.7 and PostgreSQL 11–13 are on paid Extended Support only (say so)" },
+  { re: /hashicorp\/aws"[^\n]*version\s*=\s*"[~>= ]*[1-5]\./, why: "hashicorp/aws provider pin below the current major (6.x)" },
+  { re: /hashicorp\/azurerm"[^\n]*version\s*=\s*"[~>= ]*[1-4]\./, why: "hashicorp/azurerm provider pin below the current major (5.x)" },
+  { re: /hashicorp\/google"[^\n]*version\s*=\s*"[~>= ]*[1-7]\./, why: "hashicorp/google provider pin below the current major (8.x)" },
+  { re: /\b(SOA|SCS|SAP|DVA)-C02\b/, unless: /formerly|moved from/i, why: "AWS exam code replaced by -C03 (SOA-C03, SCS-C03, SAP-C03, DVA-C03)" },
+  { re: /\bAZ-(500|204)\b/, unless: /retired/i, why: "AZ-500 (retired 31 August 2026) and AZ-204 are retired (say so)" },
+  { re: /\bAZ-400\b/, unless: /retire/i, why: "AZ-400 retires on 1 February 2027 (say so)" },
+  { re: /750 hours[^\n]*t2\.micro|t2\.micro[^\n]*free tier/i, unless: /before the change|before July 2025/i, why: "AWS Free Tier changed in July 2025 (credits and a 6-month Free plan; t3.micro/t4g.micro are free-plan eligible)" },
+  { re: /apiVersion:\s*["']?karpenter\.(sh|k8s\.aws)\/v1(alpha|beta)\d|karpenter[^\n]*--version\s+["']?v?0\.\d/, why: "Karpenter v1 (karpenter.sh/v1, karpenter.k8s.aws/v1) replaced v1alpha5/v1beta1 in Karpenter 1.0 (latest 1.15.5 on 2026-12-23)" },
+  { re: /--node-image-upgrade-only/, why: "az aks upgrade has no --node-image-upgrade-only (the flag is --node-image-only)" },
+];
+/** CLOUD_RULES hits, line by line. */
+function cloudScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of CLOUD_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
 // LESSON7: Istio API versions. Istio 1.32.2 (released 2026-12-17) serves v1
 // for these kinds and stores v1; v1alpha3/v1beta1 are still served but old
 // (istio.io "Istio's v1 APIs", 1.22; manifests/charts/base/files/crd-all.gen.yaml).
@@ -244,7 +306,33 @@ function selfTest() {
   for (const s of istioGood) if (istioScan(s).length) fails.push(`self-test: istio false alarm: ${s}`);
   for (const s of k8sBad) if (k8sScan(s).length === 0) fails.push(`self-test: k8s not caught: ${s}`);
   for (const s of k8sGood) if (k8sScan(s).length) fails.push(`self-test: k8s false alarm (${k8sScan(s)[0].why}): ${s}`);
-  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
+  const cloudBad = [
+    "Integrated: Azure AD, Azure Monitor", "IAM (IAM/AAD/IAM)", "# Azure Entra ID — Identity Platform", "  --kubernetes-version 1.29 \\", '  version: "1.29"', "--version 1.34",
+    "kubectl -n kube-system get configmap aws-auth -o yaml", "az aks pod-identity add --name x", "standard or basic SKU", "VM Extensions (OMS Agent)",
+    "# Assign Blueprint", "sku: WAF_Medium", "--network-plugin azure --network-policy azure", "**Launch Template** (preferred over Launch Configuration)",
+    "Triggers: S3, SNS, CloudWatch Events", "# Use AWS SSO for humans", "Azure Defender for Cloud", "--node-vm-size Standard_NC6s_v3", "--size Standard_D4s_v3",
+    "--node-vm-size Standard_DS2_v2", "| F | F8s_v2 |", "--size Standard_B1s", "\"m4.large\"", "MySQL 5.7, 8.0", "PostgreSQL 11-16", "MySQL          → 5.7, 8.0", "PostgreSQL     → 13, 14, 15, 16",
+    '    aws = { source = "hashicorp/aws", version = "~> 5.0" }', '    azurerm = { source = "hashicorp/azurerm", version = "~> 3.0" }', '    google = { source = "hashicorp/google", version = "~> 5.0" }',
+    "AWS SysOps Administrator Associate (SOA-C02)", "- AZ-500 Azure Security", "**AZ-400 Designing", "**Free Tier:** 750 hours/month of t2.micro EC2",
+    "az aks upgrade --name x --node-image-upgrade-only", "apiVersion: karpenter.sh/v1beta1", "apiVersion: karpenter.k8s.aws/v1beta1", "helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter --version v0.33.0", "--master --cluster-version 1.29", "  cluster_version = \"1.30\"",
+  ];
+  const cloudGood = [
+    "Microsoft Entra ID (formerly Azure AD)", "IAM (IAM/Microsoft Entra ID/IAM)", "--assignee $AAD_GROUP_OBJECT_ID", "--enable-aad \\", "  --kubernetes-version 1.36 \\", '  version: "1.37"', "--version 2.1.0",
+    "EKS access entries (the aws-auth ConfigMap is deprecated)", "EKS Pod Identity (newer): simpler IRSA alternative", "aws eks create-pod-identity-association", "Workload ID replaces pod-managed identity (deprecated 24 Oct 2022)",
+    "Standard SKU (Basic retired 30 Sep 2025)", "Azure Monitor Agent (replace legacy MMA)", "Azure Blueprints is retiring", "--network-dataplane cilium --network-policy cilium",
+    "launch configurations are legacy", "EventBridge (formerly CloudWatch Events)", "IAM Identity Center (formerly AWS SSO)", "aws sso login", "Microsoft Defender for Cloud",
+    "--node-vm-size Standard_NC4as_T4_v3", "--size Standard_D4s_v5", "| F | Fsv2 retires 15 Nov 2028 |", "--size Standard_B2s_v2", "\"m6i.large\"", "MySQL 8.4, 9.7 on standard support (5.7, 8.0: paid Extended Support only)",
+    '    aws = { source = "hashicorp/aws", version = "~> 6.0" }', '    azurerm = { source = "hashicorp/azurerm", version = "~> 5.0" }', '    google = { source = "hashicorp/google", version = "~> 8.0" }',
+    "AWS Certified CloudOps Engineer – Associate (SOA-C03; formerly SysOps Administrator)", "AZ-500 (retired 31 August 2026)", "AZ-400 (retires 1 February 2027)", "AZ-104 Azure Administrator",
+    "The old \"750 hours of t2.micro for 12 months\" offer applies only to accounts created before the change.", "az aks upgrade --name x --node-image-only", "apiVersion: karpenter.sh/v1", "apiVersion: karpenter.k8s.aws/v1", "helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version 1.10.1 \\", "Nitro Sandboxes requires version 1.36",
+  ];
+  for (const s of cloudBad) if (cloudScan(s).length === 0) fails.push(`self-test: cloud not caught: ${s}`);
+  for (const s of cloudGood) if (cloudScan(s).length) fails.push(`self-test: cloud false alarm (${cloudScan(s)[0].why}): ${s}`);
+  const kbBad = ["Kubenet: overlay, limited scale", "az aks create ... --network-plugin kubenet"];
+  const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
+  for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
+  for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
+  return { fails, n: cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
 }
 
 function walk(dir) {
@@ -264,10 +352,15 @@ function walk(dir) {
     const text = readFileSync(f, "utf8");
     for (const p of [...ingressScan(text), ...promtailScan(text), ...k8sScan(text), ...istioScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
+  const cloudFiles = [...walkAll(join(ROOT, "public/content/cloud"), /\.md$/), ...walkAll(join(ROOT, "lib/data/prep"), /\.ts$/)];
+  for (const f of cloudFiles) {
+    const text = readFileSync(f, "utf8");
+    for (const p of [...cloudScan(text), ...kubenetScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  }
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${n} self-tests: OK`);
 }

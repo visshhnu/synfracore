@@ -69,7 +69,7 @@ Use Savings Plans for your baseline production load. Use Spot for batch processi
 ## Storage Optimization
 
 ```
-gp2 → gp3 EBS:        20% cheaper, upgrade in place with zero downtime
+gp2 → gp3 EBS:        up to 20% lower price per GiB, upgrade in place with zero downtime
 S3 Intelligent Tiering: Automatically moves objects to cheaper tiers
 S3 Lifecycle Policies:  Transition to Glacier after 90 days (80% cheaper)
 Delete old snapshots:   EBS snapshots accumulate silently and cost significantly

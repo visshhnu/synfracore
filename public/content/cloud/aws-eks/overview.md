@@ -45,7 +45,7 @@ sudo mv /tmp/eksctl /usr/local/bin
 eksctl create cluster \
   --name prod-cluster \
   --region us-east-1 \
-  --version 1.29 \
+  --version 1.36 \
   --nodegroup-name standard-workers \
   --node-type m5.xlarge \
   --nodes 3 \
@@ -72,7 +72,7 @@ kind: ClusterConfig
 metadata:
   name: prod-cluster
   region: us-east-1
-  version: "1.29"
+  version: "1.36"
 
 # Availability zones
 availabilityZones: ["us-east-1a", "us-east-1b", "us-east-1c"]
@@ -133,7 +133,7 @@ managedNodeGroups:
 
   # Spot instance nodes (for batch/dev workloads)
   - name: spot-nodes
-    instanceTypes: ["m5.xlarge", "m5a.xlarge", "m4.xlarge"]  # Diverse for availability
+    instanceTypes: ["m5.xlarge", "m5a.xlarge", "m6i.xlarge"]  # Diverse for availability
     spot: true
     minSize: 0
     maxSize: 20
@@ -297,13 +297,15 @@ aws eks list-addons --cluster-name prod-cluster
 ```
 
 ```bash
-# 1. Check current version
+# 1. Check current version (EKS supports 1.35–1.37 on standard support and
+#    1.32–1.34 on paid extended support, checked 2026-12-23:
+#    https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)
 kubectl version
 
 # 2. Upgrade control plane
 aws eks update-cluster-version \
   --name prod-cluster \
-  --kubernetes-version 1.29
+  --kubernetes-version 1.37
 
 # Wait for upgrade
 aws eks wait cluster-active --name prod-cluster
@@ -317,7 +319,7 @@ aws eks update-addon --cluster-name prod-cluster --addon-name kube-proxy
 eksctl upgrade nodegroup \
   --name app-nodes \
   --cluster prod-cluster \
-  --kubernetes-version 1.29
+  --kubernetes-version 1.37
 
 # OR create new node group with new version, drain old nodes
 eksctl create nodegroup --config-file cluster.yaml --include app-nodes-v2

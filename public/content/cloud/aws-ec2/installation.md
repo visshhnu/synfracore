@@ -4,11 +4,11 @@
 
 1. Go to **aws.amazon.com** → Create an AWS Account
 2. Enter email, password, account name
-3. Add payment method (required but free tier won't charge you)
+3. Add payment method (required; choose the **Free** account plan if you only want to learn)
 4. Verify phone number
 5. Choose Support plan: **Basic (Free)**
 
-**Free Tier:** 750 hours/month of t2.micro EC2, 5GB S3, 25GB DynamoDB, and more for 12 months.
+**Free Tier (changed in July 2025):** new accounts choose a Free or a Paid account plan and get USD 100 in credits at sign-up, plus up to USD 100 more for completing activities. The Free plan ends after six months or when the credits run out, whichever comes first, and never charges you; some services are always free within monthly limits. The old "750 hours of t2.micro for 12 months" offer applies only to accounts created before the change. Free-plan-eligible instance types include t3.micro, t3.small, t4g.micro and t4g.small (the console marks them). Sources: [AWS Billing: Free Tier](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html), [EC2 free tier usage](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html), checked 2026-12-23.
 
 ## Install AWS CLI
 
@@ -67,11 +67,13 @@ aws ec2 describe-images \
 aws ec2 create-key-pair --key-name my-key --query 'KeyMaterial' --output text > my-key.pem
 chmod 400 my-key.pem
 
-# Launch EC2 (free tier: t2.micro)
+# Launch EC2 (free-plan eligible: t3.micro). The AMI id comes from the
+# public SSM parameter, so it is always the current Amazon Linux 2023 image
+# for your Region (hard-coded AMI ids differ per Region and go stale).
 aws ec2 run-instances \
-  --image-id ami-0f58b397bc5c1f2e8 \
+  --image-id $(aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 --query Parameter.Value --output text) \
   --count 1 \
-  --instance-type t2.micro \
+  --instance-type t3.micro \
   --key-name my-key \
   --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=my-first-ec2}]'
 

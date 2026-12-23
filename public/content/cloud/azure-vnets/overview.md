@@ -25,7 +25,7 @@ If you have an Azure sandbox available, run `az network vnet list --output table
   "boxes": [
     { "title": "VNet", "description": "Private IP address space, spans all AZs in a region, cannot span regions", "color": "blue" },
     { "title": "Subnets", "description": "Sub-divisions of the VNet -- NSGs and route tables apply at this level", "color": "purple" },
-    { "title": "IP Addressing", "description": "Private RFC 1918 ranges; public IPs static/dynamic, standard/basic SKU", "color": "amber" },
+    { "title": "IP Addressing", "description": "Private RFC 1918 ranges; public IPs static/dynamic, Standard SKU (Basic retired 30 Sep 2025)", "color": "amber" },
     { "title": "DNS", "description": "Azure-provided by default, or custom/on-prem DNS, or Private DNS Zones", "color": "slate" }
   ]
 }
@@ -47,7 +47,7 @@ SUBNETS:
 
 IP ADDRESSING:
   Private: 10.x.x.x/8, 172.16-31.x.x/12, 192.168.x.x/16
-  Public: static or dynamic; standard or basic SKU
+  Public: Standard SKU (Basic SKU public IPs were retired on 30 September 2025)
   Standard SKU: required for availability zones, zone-redundant
   Private IPs: assigned from subnet range; static or dynamic
 

@@ -1,4 +1,4 @@
-# Azure Entra ID — Learning Roadmap
+# Microsoft Entra ID — Learning Roadmap
 
 ## Estimated Time to Job-Ready
 **6-8 weeks** of consistent learning (2-3 hours/day) — Entra ID's basic user/group management is quick to learn; the real depth (and the real interview differentiator) is in Conditional Access design, Managed Identity patterns, and Privileged Identity Management.
@@ -47,6 +47,6 @@
 ## Getting Your First Entra ID-Heavy Role
 
 1. **Portfolio:** the 3 projects in this course's Projects section, each demonstrating a different core skill (keyless Managed Identity automation, staged Conditional Access rollout, PIM just-in-time access)
-2. **Resume:** be specific — "migrated 15 standing Global Administrator assignments to PIM-eligible roles requiring justified, time-boxed activation" is far stronger than "experience with Azure Entra ID"
+2. **Resume:** be specific — "migrated 15 standing Global Administrator assignments to PIM-eligible roles requiring justified, time-boxed activation" is far stronger than "experience with Microsoft Entra ID"
 3. **Know the report-only-first discipline cold:** this specific Conditional Access rollout practice is one of the most commonly probed real-world judgment questions in identity-focused interviews
 4. **Certifications, if pursuing one:** Entra ID is central to Azure Identity and Access Administrator and Security Engineer Associate — see this course's own Certification Guide for current format and pricing

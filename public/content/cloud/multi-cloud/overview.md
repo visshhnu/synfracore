@@ -115,9 +115,9 @@ Covered above: the tools that make multi-cloud manageable — Terraform, Kuberne
 # providers.tf
 terraform {
   required_providers {
-    aws   = { source = "hashicorp/aws",   version = "~> 5.0" }
-    azurerm = { source = "hashicorp/azurerm", version = "~> 3.0" }
-    google = { source = "hashicorp/google", version = "~> 5.0" }
+    aws   = { source = "hashicorp/aws",   version = "~> 6.0" }
+    azurerm = { source = "hashicorp/azurerm", version = "~> 5.0" }
+    google = { source = "hashicorp/google", version = "~> 8.0" }
   }
 }
 

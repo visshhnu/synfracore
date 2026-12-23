@@ -14,6 +14,8 @@
 
 ## Phase 2: Networking and Identity (Week 2-4)
 
+> **kubenet retires 31 March 2028.** Microsoft ends AKS support for kubenet networking on 31 March 2028 and asks clusters to move to Azure CNI Overlay, which also gives pods IPs from a private range outside the VNet but without kubenet's route tables (up to 5,000 nodes, against kubenet's 400). Learn kubenet only to read and migrate older clusters. ([Microsoft Learn: Azure CNI Overlay](https://learn.microsoft.com/en-us/azure/aks/concepts-network-azure-cni-overlay), checked 2026-12-23)
+
 - Network models: kubenet (simpler, NAT-based) vs. Azure CNI (pods get real VNet IPs) — and the real tradeoff each makes in IP address consumption vs. networking simplicity
 - Azure Container Registry (ACR) integration for pulling images without managing separate registry credentials
 - Workload Identity (the current recommended pattern) for letting pods authenticate to Azure services without embedded credentials, and why this replaced the older pod-identity approaches

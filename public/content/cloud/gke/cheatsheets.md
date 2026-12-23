@@ -24,7 +24,7 @@ gcloud container node-pools list --cluster my-cluster --region us-central1
 
 # Resize / upgrade
 gcloud container clusters resize my-cluster --num-nodes 5 --region us-central1
-gcloud container clusters upgrade my-cluster --master --cluster-version 1.29
+gcloud container clusters upgrade my-cluster --master --cluster-version 1.36
 gcloud container clusters upgrade my-cluster --node-pool default-pool
 
 # Get available versions

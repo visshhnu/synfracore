@@ -14,7 +14,7 @@ Think of IAM roles versus long-lived access keys like a hotel key card versus a 
 # Principle of Least Privilege
 # Never use root account except for initial setup
 # Use IAM roles for services, not long-term access keys for humans
-# Use AWS SSO / IAM Identity Center for human access
+# Use IAM Identity Center (formerly AWS SSO) for human access
 
 # Audit IAM regularly
 aws iam generate-credential-report

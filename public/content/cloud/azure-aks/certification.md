@@ -13,9 +13,11 @@
 
 ## Key Exam Topics
 
+> **kubenet retires 31 March 2028.** Microsoft ends AKS support for kubenet networking on 31 March 2028 and asks clusters to move to Azure CNI Overlay, which also gives pods IPs from a private range outside the VNet but without kubenet's route tables (up to 5,000 nodes, against kubenet's 400). Learn kubenet only to read and migrate older clusters. ([Microsoft Learn: Azure CNI Overlay](https://learn.microsoft.com/en-us/azure/aks/concepts-network-azure-cni-overlay), checked 2026-12-23)
+
 - AKS managed control plane: free; pay for worker nodes and other resources
 - Networking: Kubenet (overlay, node IPs) vs Azure CNI (pod IPs from VNet subnet)
-- Workload Identity: federation between K8s ServiceAccount and Azure AD managed identity
+- Workload Identity: federation between K8s ServiceAccount and a Microsoft Entra managed identity
 - Node pools: System (critical pods) + User (app workloads); spot node pools for cost
 - AKS autoscaler: cluster autoscaler (node scale) + KEDA (pod scale by event)
 - Container Insights: AKS monitoring via Azure Monitor Log Analytics workspace
@@ -26,15 +28,15 @@
 ```bash
 az aks create --name prod-aks --resource-group myRG --node-count 3 --enable-managed-identity --enable-workload-identity --enable-oidc-issuer
 az aks get-credentials --name prod-aks --resource-group myRG
-az aks nodepool add --cluster-name prod-aks --resource-group myRG --name spotpool --priority Spot --node-vm-size Standard_D4s_v3
-az aks upgrade --name prod-aks --resource-group myRG --kubernetes-version 1.29.0
+az aks nodepool add --cluster-name prod-aks --resource-group myRG --name spotpool --priority Spot --node-vm-size Standard_D4s_v5
+az aks upgrade --name prod-aks --resource-group myRG --kubernetes-version 1.37
 az aks check-acr --name prod-aks --resource-group myRG --acr myregistry
 ```
 
 ## Exam Tips
 
 - Azure CNI recommended: real VNet IPs per pod, better network policy support
-- Workload Identity: replaces Pod Identity (deprecated); simpler, more secure
+- Microsoft Entra Workload ID replaces pod-managed identity (deprecated 24 Oct 2022; the AKS add-on was supported only through September 2025); simpler, more secure
 - Upgrade strategy: Blue-green node pools or surge upgrades to minimize downtime
 - AKS + ACR: az aks update --attach-acr — grants AKS pull access to container registry
 
@@ -59,6 +61,6 @@ PRIMARY EXAM: AZ-104 Microsoft Azure Administrator
 TOP TOPICS:
   AKS managed control plane: free; pay for worker nodes and other resources
   Networking: Kubenet (overlay, node IPs) vs Azure CNI (pod IPs from VNet subnet)
-  Workload Identity: federation between K8s ServiceAccount and Azure AD managed identity
+  Workload Identity: federation between K8s ServiceAccount and a Microsoft Entra managed identity
   Node pools: System (critical pods) + User (app workloads); spot node pools for cost savings
 ```

@@ -19,7 +19,7 @@
 - IRSA (IAM Roles for Service Accounts): pod-level AWS permissions
 - EKS Add-ons: VPC CNI, CoreDNS, kube-proxy, EBS CSI, AWS LB Controller
 - EKS networking: VPC CNI assigns real VPC IPs to pods
-- EKS security: OIDC provider, aws-auth ConfigMap, EKS Pod Identity
+- EKS security: OIDC provider, EKS access entries (the aws-auth ConfigMap is deprecated), EKS Pod Identity
 
 ## Must-Know CLI Commands
 
@@ -36,7 +36,7 @@ aws eks list-addons --cluster-name prod
 - IRSA: annotate K8s ServiceAccount with role ARN → no static credentials in pods
 - EKS Pod Identity (newer): simpler IRSA alternative, no OIDC config needed
 - Fargate profile: select pods by namespace/labels → serverless (no node management)
-- aws-auth ConfigMap: maps IAM → K8s RBAC (or use EKS access entries)
+- EKS access entries map IAM principals to Kubernetes permissions; the older aws-auth ConfigMap is deprecated ([EKS docs](https://docs.aws.amazon.com/eks/latest/userguide/auth-configmap.html), checked 2026-12-23)
 
 ## Study Plan
 

@@ -9,7 +9,7 @@ az vmss create \
   --name web-vmss \
   --image Ubuntu2204 \
   --instance-count 2 \
-  --vm-sku Standard_D2s_v3 \
+  --vm-sku Standard_D2s_v5 \
   --upgrade-policy-mode Automatic \
   --admin-username azureuser \
   --generate-ssh-keys \

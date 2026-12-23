@@ -121,7 +121,7 @@ THE BOUNDARY SHIFTS BY SERVICE TYPE:
 ```
 
 ## Study Resources
-- **AWS Security Specialty (SCS-C02)** — deep AWS security certification
-- **AZ-500 (Azure Security Engineer)** — Azure security certification
+- **AWS Security – Specialty (SCS-C03)** — deep AWS security certification
+- **AZ-500 (Azure Security Engineer)** — retired on 31 August 2026; check Microsoft Learn for the current Azure security credential
 - **CCSP (Certified Cloud Security Professional)** — vendor-neutral cloud security
 - **CIS Benchmarks** (cisecurity.org) — free hardening guides for all major clouds

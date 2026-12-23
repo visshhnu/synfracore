@@ -53,13 +53,15 @@ az account set --subscription "My Subscription Name"
 # Create a resource group (like a folder for related resources)
 az group create --name my-rg --location southindia
 
-# Create a VM (Standard_B1s = 1 vCPU, 1GB RAM — historically free-tier eligible;
-# confirm current free-tier VM size against azure.microsoft.com/free before relying on it)
+# Create a VM. Standard_B2s_v2 is a current burstable size (2 vCPU, 8 GB). The old
+# free-account size, B1s, is B-series v1, which retires on 15 November 2028
+# (Microsoft Learn, retired sizes list). Check azure.microsoft.com/free for the
+# sizes your free account covers before you run this; other sizes are billed.
 az vm create \
   --resource-group my-rg \
   --name my-first-vm \
   --image Ubuntu2204 \
-  --size Standard_B1s \
+  --size Standard_B2s_v2 \
   --admin-username azureuser \
   --generate-ssh-keys
 

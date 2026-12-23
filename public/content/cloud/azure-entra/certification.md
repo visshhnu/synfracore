@@ -1,4 +1,4 @@
-# Azure Entra ID (formerly Azure AD) Certification Guide
+# Microsoft Entra ID (formerly Azure AD) Certification Guide
 
 ## Primary Certification
 
@@ -8,7 +8,7 @@
 
 ## Related Certifications
 
-- AZ-500 Azure Security Technologies
+- AZ-500 Azure Security Technologies (retired 31 August 2026; no longer earnable)
 - AZ-104 Azure Administrator
 
 ## Key Exam Topics

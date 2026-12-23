@@ -2,9 +2,9 @@
 
 ## Primary Certification
 
-**AWS Certified Developer Associate (DVA-C02)**
+**AWS Certified Developer – Associate (DVA-C03)**
 
-*Format*: 65 questions | 130 minutes | 720/1000 | $150 USD *(needs verification — exam format/pricing changes over time, check the current AWS Certification page before relying on these numbers)*
+*Format*: check current question count, time limit, passing score, and price on the official AWS Certification page *(needs verification — the exam moved from DVA-C02 to DVA-C03; the old figures were for DVA-C02)*
 
 ## Related Certifications
 
@@ -54,7 +54,7 @@ aws logs tail /aws/lambda/my-fn --follow
 
 ## Revision Notes
 ```
-PRIMARY EXAM: AWS Certified Developer Associate (DVA-C02)
+PRIMARY EXAM: AWS Certified Developer – Associate (DVA-C03)
 
 TOP TOPICS:
   Lambda execution model: invocation types (sync/async/event source mapping)
