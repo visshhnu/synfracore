@@ -103,7 +103,7 @@ the way `VirtualService` is.
 # Without this, every Envoy sidecar in the mesh holds config for EVERY
 # service in the mesh, even ones it never talks to -- fine for small
 # meshes, a real memory/CPU cost at hundreds of services.
-apiVersion: networking.istio.io/v1beta1
+apiVersion: networking.istio.io/v1
 kind: Sidecar
 metadata: { name: payment-api-sidecar, namespace: production }
 spec:

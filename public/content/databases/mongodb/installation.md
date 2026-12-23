@@ -29,9 +29,9 @@ The easiest way to get a production-grade MongoDB:
 4. Add your IP to the allowlist
 5. Create a database user
 6. Get the connection string:
-   ```
-   mongodb+srv://username:password@cluster.mongodb.net/myapp
-   ```
+```
+mongodb+srv://username:password@cluster.mongodb.net/myapp
+```
 
 ```bash
 # Connect from CLI

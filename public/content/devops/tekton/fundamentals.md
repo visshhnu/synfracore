@@ -1,15 +1,10 @@
 # Tekton
 
-CI/CD & GitOps › Tekton
-⚙️**Tekton**
-BeginnerEngineerArchitectKubernetes-native CI/CD — Tasks, Pipelines, Workspaces, Triggers, OpenShift Pipelines
-[What is Tekton](#sec-what)[Tasks & Pipelines](#sec-core)[Triggers](#sec-triggers)[OpenShift Pipelines](#sec-openshift)[Q&A](#sec-interview)
+Kubernetes-native CI/CD: Tasks, Pipelines, Workspaces, Triggers and OpenShift Pipelines.
 
 
 ## ⚙️ What is Tekton?
 
-
-#### What is Tekton?
 
 Tekton is a **Kubernetes-native CI/CD framework**. Every pipeline, task, and run is a Kubernetes Custom Resource — you create them with `kubectl apply`, inspect them with `kubectl get`, and they run as Kubernetes Pods inside your cluster.
 

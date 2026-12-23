@@ -219,11 +219,11 @@ on:
 ## Try It (2 Minutes)
 
 1. In any empty directory, run:
-   ```bash
-   git init
-   echo "hello" > file.txt
-   git add file.txt
-   git commit -m "first commit"
-   ```
+```bash
+git init
+echo "hello" > file.txt
+git add file.txt
+git commit -m "first commit"
+```
 2. Now edit `file.txt` (change "hello" to "hello world") and run `git status` — notice it shows the file as modified, but `git diff --staged` shows nothing yet, because the new edit hasn't been staged.
 3. Run `git add file.txt` again, then `git diff --staged` — now it shows the change. This is the exact "why didn't my commit include that change" trap covered in the Fundamentals tab: staging is a snapshot taken *at the moment you run `git add`*, not a live link to the file.

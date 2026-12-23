@@ -97,16 +97,16 @@ Each strategy below answers the same question differently: how do you replace th
 You don't need real infrastructure to see a pipeline's fail-fast behavior firsthand:
 
 1. Fork or create any small GitHub repo (even an empty one with a single file), and add `.github/workflows/demo.yml`:
-   ```yaml
-   name: Demo Pipeline
-   on: push
-   jobs:
-     build:
-       runs-on: ubuntu-latest
-       steps:
-         - run: echo "Build stage running..."
-         - run: echo "Now testing..." && exit 1   # simulate a failing test
-         - run: echo "Deploying to production..."  # this line never runs
-   ```
+```yaml
+name: Demo Pipeline
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Build stage running..."
+      - run: echo "Now testing..." && exit 1   # simulate a failing test
+      - run: echo "Deploying to production..."  # this line never runs
+```
 2. Push a commit and open the **Actions** tab on GitHub.
 3. Watch the job stop at the failing "Now testing..." step — the "Deploying to production..." step is skipped entirely, shown grayed out, not just failed. That's the exact fail-fast behavior from the Pipeline Stages diagram above: a real deploy step never executes once an earlier stage fails, with zero manual intervention needed to stop it.

@@ -1,0 +1,681 @@
+# Run record — LESSON7
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 (alpine/k8s:1.37.4), Docker 29.2.1, istioctl 1.32.2 (sha256-checked), Istio 1.32.2 installed with the default profile
+# what: infrastructure/networking/advanced.md install block run as written (istioctl's proceed prompt answered y by the harness); every lesson YAML block holding an istio.io object (devops/istio/* and networking/advanced.md, 15 blocks) server dry run through istiod's validating webhook; the networking block on the old v1alpha3 for comparison; installed CRD served/storage versions; the old openssl mTLS check vs the new istio/overview.md verify block against a STRICT PeerAuthentication (fixtures: nginx:alpine 'web' with a sidecar and 'orders-service')
+# exit: 0
+# ---- script (lesson blocks embedded byte for byte) ----
+set -u
+cd /tmp
+echo "## versions"; kubectl version 2>&1 | sed -n 1,3p
+echo "## istioctl 1.32.2 (checksum-verified)"
+curl -sSLO https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-linux-amd64.tar.gz
+curl -sSL https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-linux-amd64.tar.gz.sha256 | sha256sum -c -
+tar -xzf istioctl-1.32.2-linux-amd64.tar.gz && mv istioctl /usr/local/bin/ && istioctl version --remote=false
+echo "## namespaces the blocks name (test setup)"
+for ns in production; do kubectl create namespace $ns; done
+echo "## infrastructure/networking/advanced.md install block, as written (istioctl asks to proceed: the harness answers y)"
+mkdir -p "$(dirname net-install.sh)"
+cat > net-install.sh <<'SYNFRA_BLOCK_END'
+# Istio adds mTLS, observability, traffic management without code changes
+
+# Install
+istioctl install --set profile=default   # Istio has no "production" profile; "default" is the one istio.io recommends for production
+
+# Enable sidecar injection for namespace
+kubectl label namespace production istio-injection=enabled
+SYNFRA_BLOCK_END
+
+echo y | bash net-install.sh; echo "exit=$?"
+kubectl get deploy -n istio-system
+kubectl get validatingwebhookconfiguration -o name | grep -i istio
+echo "## istio/overview.md mTLS check: does the istio-proxy container have openssl? (sidecar-injected nginx in production)"
+kubectl create deployment web --image=nginx:alpine -n production
+kubectl wait -n production --for=condition=Available deploy/web --timeout=300s
+kubectl get pod -n production -l app=web -o jsonpath='{.items[0].spec.containers[*].name}'; echo
+kubectl exec -n production deploy/web -c istio-proxy -- sh -c "command -v openssl || echo no openssl in istio-proxy"; echo "exit=$?"
+echo "## istio/overview.md before LESSON7: the old openssl check, run against a STRICT-mTLS service (fixture: orders-service = nginx; PeerAuthentication from the lesson; -it dropped, no TTY)"
+kubectl create deployment orders-service --image=nginx:alpine -n production
+kubectl expose deployment orders-service -n production --port=8080 --target-port=80
+kubectl wait -n production --for=condition=Available deploy/orders-service --timeout=300s
+mkdir -p "$(dirname pa.yaml)"
+cat > pa.yaml <<'SYNFRA_BLOCK_END'
+# Enable STRICT mTLS for entire namespace
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: production
+spec:
+  mtls:
+    mode: STRICT    # Reject any non-mTLS traffic
+SYNFRA_BLOCK_END
+kubectl apply -f pa.yaml
+sleep 10
+kubectl exec -n production deploy/web -c istio-proxy -- sh -c "openssl s_client -connect orders-service:8080 </dev/null 2>&1 | grep -E 'Verify return code|alert|errno|CONNECTED' | head -4"; echo "exit=$?"
+echo "## istio/overview.md verify block, as written (PeerAuthentication STRICT still applied)"
+mkdir -p "$(dirname verify.sh)"
+cat > verify.sh <<'SYNFRA_BLOCK_END'
+# Verify STRICT mTLS: a client WITHOUT a sidecar must now be refused
+# (the check Istio's own "Mutual TLS Migration" task uses)
+kubectl create namespace legacy            # no istio-injection label, so no sidecar
+kubectl run curl -n legacy --image=curlimages/curl --command -- sleep 3600
+kubectl wait -n legacy --for=condition=Ready pod/curl
+kubectl exec -n legacy curl -- curl -s -o /dev/null -w "%{http_code}\n" http://orders-service.production:8080/
+# Prints 000 and "command terminated with exit code 56": plain-text traffic is rejected.
+# The same curl from a pod WITH a sidecar still gets 200 (its sidecar does the mTLS).
+
+# Check peer authentication policies
+kubectl get peerauthentication -A
+SYNFRA_BLOCK_END
+bash verify.sh; echo "exit=$?"
+echo "## the same call from a pod WITH a sidecar (web, nginx:alpine, busybox wget)"
+kubectl exec -n production deploy/web -c nginx -- wget -q -S -O /dev/null http://orders-service.production:8080/ 2>&1 | head -1; echo "exit=$?"
+kubectl delete -f pa.yaml
+echo "## every lesson YAML block with an istio.io object: server dry run (goes through istiod's validating webhook)"
+echo "### public/content/devops/istio/advanced.md:119"
+mkdir -p "$(dirname istio-01.yaml)"
+cat > istio-01.yaml <<'SYNFRA_BLOCK_END'
+# JWT-based end-user authentication, layered ON TOP of service-to-service
+# mTLS -- mTLS proves "this call came from the order-service," a
+# RequestAuthentication additionally proves "this call is on behalf of
+# a specific logged-in user," which mTLS alone cannot express
+apiVersion: security.istio.io/v1
+kind: RequestAuthentication
+metadata: { name: jwt-auth, namespace: production }
+spec:
+  selector: { matchLabels: { app: payment-api } }
+  jwtRules:
+    - issuer: "https://auth.example.com"
+      jwksUri: "https://auth.example.com/.well-known/jwks.json"
+---
+# Require the JWT to actually be present and valid -- RequestAuthentication
+# alone only VALIDATES a JWT if one is provided, it doesn't require one
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: { name: require-jwt, namespace: production }
+spec:
+  selector: { matchLabels: { app: payment-api } }
+  action: DENY
+  rules:
+    - from:
+        - source: { notRequestPrincipals: ["*"] }
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-01.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/certification.md:59"
+mkdir -p "$(dirname istio-02.yaml)"
+cat > istio-02.yaml <<'SYNFRA_BLOCK_END'
+# A typical exam-style task: "route 20% of traffic for `reviews` to v2,
+# with a 3-retry policy on 5xx errors" -- this is exactly the
+# VirtualService/DestinationRule pairing from the Fundamentals tab,
+# which is why Traffic Management is worth practicing hands-on, not
+# just reading about
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: { name: reviews }
+spec:
+  hosts: [reviews]
+  http:
+    - route:
+        - destination: { host: reviews, subset: v1 }
+          weight: 80
+        - destination: { host: reviews, subset: v2 }
+          weight: 20
+      retries: { attempts: 3, perTryTimeout: 2s, retryOn: 5xx }
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: { name: reviews }
+spec:
+  host: reviews
+  subsets:
+    - { name: v1, labels: { version: v1 } }
+    - { name: v2, labels: { version: v2 } }
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-02.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/cheatsheets.md:3 (the kubectl apply heredoc inside the bash block)"
+mkdir -p "$(dirname istio-03.yaml)"
+cat > istio-03.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: myapp
+spec:
+  hosts: [myapp]
+  http:
+  - match:
+    - headers: {x-canary: {exact: "true"}}
+    route:
+    - destination: {host: myapp, subset: v2}
+  - route:
+    - destination: {host: myapp, subset: v1}
+      weight: 90
+    - destination: {host: myapp, subset: v2}
+      weight: 10
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-03.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/fundamentals.md:30"
+mkdir -p "$(dirname istio-04.yaml)"
+cat > istio-04.yaml <<'SYNFRA_BLOCK_END'
+# VirtualService — 90/10 canary split, plus retries and a beta-user override
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: { name: payment-api }
+spec:
+  hosts: [payment-api]
+  http:
+    - match:
+        - headers: { x-canary-user: { exact: "true" } }
+      route: [{ destination: { host: payment-api, subset: v2 } }]
+    - route:
+        - destination: { host: payment-api, subset: v1 }
+          weight: 90
+        - destination: { host: payment-api, subset: v2 }
+          weight: 10
+      retries: { attempts: 3, perTryTimeout: 5s, retryOn: 5xx,reset,connect-failure }
+      timeout: 30s
+      fault:
+        delay: { percentage: { value: 1.0 }, fixedDelay: 2s }  # chaos-test 1% of traffic
+---
+# DestinationRule — subsets plus a circuit breaker
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: { name: payment-api }
+spec:
+  host: payment-api
+  trafficPolicy:
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 30s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50
+  subsets:
+    - name: v1
+      labels: { version: v1 }
+    - name: v2
+      labels: { version: v2 }
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-04.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/fundamentals.md:72"
+mkdir -p "$(dirname istio-05.yaml)"
+cat > istio-05.yaml <<'SYNFRA_BLOCK_END'
+# Enforce strict mTLS mesh-wide
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: { name: default, namespace: istio-system }
+spec:
+  mtls: { mode: STRICT }
+---
+# Only allow the order-service to call payment-api on this specific path
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: { name: payment-api-authz, namespace: production }
+spec:
+  selector: { matchLabels: { app: payment-api } }
+  action: ALLOW
+  rules:
+    - from:
+        - source: { principals: ["cluster.local/ns/production/sa/order-service"] }
+      to:
+        - operation: { paths: ["/api/v1/charge"], methods: ["POST"] }
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-05.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/installation.md:48"
+mkdir -p "$(dirname istio-06.yaml)"
+cat > istio-06.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: { name: default, namespace: production }
+spec:
+  mtls: { mode: STRICT }
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-06.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/intermediate.md:65"
+mkdir -p "$(dirname istio-07.yaml)"
+cat > istio-07.yaml <<'SYNFRA_BLOCK_END'
+# EnvoyFilter — add a custom Lua script to modify request headers,
+# for a case VirtualService's built-in fields don't cover
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata: { name: add-request-id, namespace: production }
+spec:
+  workloadSelector:
+    labels: { app: payment-api }
+  configPatches:
+    - applyTo: HTTP_FILTER
+      match:
+        context: SIDECAR_INBOUND
+        listener:
+          filterChain:
+            filter: { name: envoy.filters.network.http_connection_manager }
+      patch:
+        operation: INSERT_BEFORE
+        value:
+          name: envoy.filters.http.lua
+          typed_config:
+            "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+            inlineCode: |
+              function envoy_on_request(request_handle)
+                request_handle:headers():add("x-request-id", "generated-here")
+              end
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-07.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/intermediate.md:102"
+mkdir -p "$(dirname istio-08.yaml)"
+cat > istio-08.yaml <<'SYNFRA_BLOCK_END'
+# Without this, every Envoy sidecar in the mesh holds config for EVERY
+# service in the mesh, even ones it never talks to -- fine for small
+# meshes, a real memory/CPU cost at hundreds of services.
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata: { name: payment-api-sidecar, namespace: production }
+spec:
+  workloadSelector:
+    labels: { app: payment-api }
+  egress:
+    - hosts:
+        - "production/inventory-api.production.svc.cluster.local"
+        - "production/user-api.production.svc.cluster.local"
+        - "istio-system/*"   # always needed: talks to istiod
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-08.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/overview.md:99"
+mkdir -p "$(dirname istio-09.yaml)"
+cat > istio-09.yaml <<'SYNFRA_BLOCK_END'
+# Enable STRICT mTLS for entire namespace
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: production
+spec:
+  mtls:
+    mode: STRICT    # Reject any non-mTLS traffic
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-09.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/overview.md:125"
+mkdir -p "$(dirname istio-10.yaml)"
+cat > istio-10.yaml <<'SYNFRA_BLOCK_END'
+# AuthorizationPolicy — which service can call which
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: payment-authz
+  namespace: production
+spec:
+  selector:
+    matchLabels:
+      app: payment
+  rules:
+  - from:
+    - source:
+        principals:
+        - "cluster.local/ns/production/sa/orders-sa"
+    # Only the orders service account can call payment
+    to:
+    - operation:
+        methods: ["POST"]
+        paths: ["/api/payment/process"]
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-10.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/overview.md:162"
+mkdir -p "$(dirname istio-11.yaml)"
+cat > istio-11.yaml <<'SYNFRA_BLOCK_END'
+# VirtualService + DestinationRule — canary deployment
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: payment
+spec:
+  hosts: [payment]
+  http:
+  # Canary: 10% of traffic to v2, 90% to v1
+  - route:
+    - destination:
+        host: payment
+        subset: v1
+      weight: 90
+    - destination:
+        host: payment
+        subset: v2
+      weight: 10
+    # Retry policy — automatic, no code change needed
+    retries:
+      attempts: 3
+      perTryTimeout: 2s
+      retryOn: "5xx,connect-failure"
+    timeout: 10s
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: payment
+spec:
+  host: payment
+  subsets:
+  - name: v1
+    labels: {version: v1}
+  - name: v2
+    labels: {version: v2}
+  trafficPolicy:
+    # Circuit breaker — open if 5 errors in 30 seconds
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 30s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50  # Eject max 50% of endpoints
+---
+# Fault injection — test how your service handles failures
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: payment-fault-test
+spec:
+  hosts: [payment]
+  http:
+  - fault:
+      delay:
+        percentage: {value: 10}   # Inject 500ms delay for 10% of requests
+        fixedDelay: 500ms
+      abort:
+        percentage: {value: 5}    # Return 500 for 5% of requests
+        httpStatus: 500
+    route:
+    - destination:
+        host: payment
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-11.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/projects.md:14"
+mkdir -p "$(dirname istio-12.yaml)"
+cat > istio-12.yaml <<'SYNFRA_BLOCK_END'
+# Step 1: PERMISSIVE — accepts both plaintext and mTLS,
+# safe to apply without breaking existing traffic
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: { name: default, namespace: production }
+spec: { mtls: { mode: PERMISSIVE } }
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-12.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/projects.md:49"
+mkdir -p "$(dirname istio-13.yaml)"
+cat > istio-13.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: { name: payment-api }
+spec:
+  host: payment-api
+  subsets:
+    - { name: stable, labels: { version: v1 } }
+    - { name: canary, labels: { version: v2 } }
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: { name: payment-api }
+spec:
+  hosts: [payment-api]
+  http:
+    - route:
+        - { destination: { host: payment-api, subset: stable }, weight: 90 }
+        - { destination: { host: payment-api, subset: canary }, weight: 10 }
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-13.yaml; echo "exit=$?"
+echo "### public/content/devops/istio/projects.md:91"
+mkdir -p "$(dirname istio-14.yaml)"
+cat > istio-14.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: { name: payment-api }
+spec:
+  host: payment-api
+  trafficPolicy:
+    connectionPool:
+      http: { http1MaxPendingRequests: 10, maxRequestsPerConnection: 2 }
+    outlierDetection:
+      consecutive5xxErrors: 3
+      interval: 30s
+      baseEjectionTime: 60s
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-14.yaml; echo "exit=$?"
+echo "### public/content/infrastructure/networking/advanced.md:53"
+mkdir -p "$(dirname istio-15.yaml)"
+cat > istio-15.yaml <<'SYNFRA_BLOCK_END'
+# Traffic management — canary with weight
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: my-app
+spec:
+  hosts: [my-app]
+  http:
+  - match:
+    - headers:
+        x-canary:
+          exact: "true"
+    route:
+    - destination:
+        host: my-app
+        subset: v2
+  - route:
+    - destination:
+        host: my-app
+        subset: v1
+      weight: 90
+    - destination:
+        host: my-app
+        subset: v2
+      weight: 10
+
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: my-app
+spec:
+  host: my-app
+  subsets:
+  - name: v1
+    labels: {version: v1}
+  - name: v2
+    labels: {version: v2}
+  trafficPolicy:
+    connectionPool:
+      tcp: {maxConnections: 100}
+    outlierDetection:      # Circuit breaking
+      consecutive5xxErrors: 5
+      interval: 10s
+      baseEjectionTime: 30s
+SYNFRA_BLOCK_END
+kubectl apply --dry-run=server -f istio-15.yaml; echo "exit=$?"
+echo "## the networking/advanced.md block on the old v1alpha3 (before LESSON7): still served, but old"
+mkdir -p "$(dirname net-vs-old.yaml)"
+cat > net-vs-old.yaml <<'SYNFRA_BLOCK_END'
+# Traffic management — canary with weight
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: my-app
+spec:
+  hosts: [my-app]
+  http:
+  - match:
+    - headers:
+        x-canary:
+          exact: "true"
+    route:
+    - destination:
+        host: my-app
+        subset: v2
+  - route:
+    - destination:
+        host: my-app
+        subset: v1
+      weight: 90
+    - destination:
+        host: my-app
+        subset: v2
+      weight: 10
+
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: DestinationRule
+metadata:
+  name: my-app
+spec:
+  host: my-app
+  subsets:
+  - name: v1
+    labels: {version: v1}
+  - name: v2
+    labels: {version: v2}
+  trafficPolicy:
+    connectionPool:
+      tcp: {maxConnections: 100}
+    outlierDetection:      # Circuit breaking
+      consecutive5xxErrors: 5
+      interval: 10s
+      baseEjectionTime: 30s
+SYNFRA_BLOCK_END
+
+kubectl apply --dry-run=server -f net-vs-old.yaml; echo "exit=$?"
+echo "## served/storage versions in the installed CRDs"
+for c in virtualservices destinationrules peerauthentications authorizationpolicies requestauthentications sidecars envoyfilters; do
+  kubectl get crd $c.$(kubectl get crd -o name | grep "/$c\." | sed "s|.*/$c\.||") -o jsonpath='{.spec.names.kind}{": "}{range .spec.versions[*]}{.name}{"(served="}{.served}{",storage="}{.storage}{") "}{end}{"\n"}'
+done
+# ---- output ----
+## versions
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+## istioctl 1.32.2 (checksum-verified)
+istioctl-1.32.2-linux-amd64.tar.gz: OK
+client version: 1.32.2
+## namespaces the blocks name (test setup)
+namespace/production created
+## infrastructure/networking/advanced.md install block, as written (istioctl asks to proceed: the harness answers y)
+        |\          
+        | \         
+        |  \        
+        |   \       
+      /||    \      
+     / ||     \     
+    /  ||      \    
+   /   ||       \   
+  /    ||        \  
+ /     ||         \ 
+/______||__________\
+____________________
+  \__       _____/  
+     \_____/        
+
+This will install the Istio 1.32.2 profile "default" into the cluster. Proceed? (y/N) 
+- Processing resources for Istio core.
+✔ Istio core installed ⛵️
+- Processing resources for Istiod.
+- Processing resources for Istiod. Waiting for Deployment/istio-system/istiod
+✔ Istiod installed 🧠
+- Processing resources for Ingress gateways.
+- Processing resources for Ingress gateways. Waiting for Deployment/istio-system/istio-ingressgat...
+✔ Ingress gateways installed 🛬
+- Pruning removed resources
+✔ Installation completenamespace/production labeled
+exit=0
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+istio-ingressgateway   1/1     1            1           26s
+istiod                 1/1     1            1           58s
+validatingwebhookconfiguration.admissionregistration.k8s.io/istio-validator-istio-system
+validatingwebhookconfiguration.admissionregistration.k8s.io/istiod-default-validator
+## istio/overview.md mTLS check: does the istio-proxy container have openssl? (sidecar-injected nginx in production)
+deployment.apps/web created
+deployment.apps/web condition met
+nginx
+/usr/bin/openssl
+exit=0
+## istio/overview.md before LESSON7: the old openssl check, run against a STRICT-mTLS service (fixture: orders-service = nginx; PeerAuthentication from the lesson; -it dropped, no TTY)
+deployment.apps/orders-service created
+service/orders-service exposed
+deployment.apps/orders-service condition met
+peerauthentication.security.istio.io/default created
+CONNECTED(00000003)
+Verify return code: 19 (self-signed certificate in certificate chain)
+exit=0
+## istio/overview.md verify block, as written (PeerAuthentication STRICT still applied)
+namespace/legacy created
+pod/curl created
+pod/curl condition met
+000
+command terminated with exit code 56
+NAMESPACE    NAME      MODE     AGE
+production   default   STRICT   20s
+exit=0
+## the same call from a pod WITH a sidecar (web, nginx:alpine, busybox wget)
+  HTTP/1.1 200 OK
+exit=0
+peerauthentication.security.istio.io "default" deleted from production namespace
+## every lesson YAML block with an istio.io object: server dry run (goes through istiod's validating webhook)
+### public/content/devops/istio/advanced.md:119
+requestauthentication.security.istio.io/jwt-auth created (server dry run)
+Warning: configured AuthorizationPolicy will deny all traffic to TCP ports under its scope due to the use of only HTTP attributes in a DENY rule; it is recommended to explicitly specify the port
+authorizationpolicy.security.istio.io/require-jwt created (server dry run)
+exit=0
+### public/content/devops/istio/certification.md:59
+virtualservice.networking.istio.io/reviews created (server dry run)
+destinationrule.networking.istio.io/reviews created (server dry run)
+exit=0
+### public/content/devops/istio/cheatsheets.md:3 (the kubectl apply heredoc inside the bash block)
+virtualservice.networking.istio.io/myapp created (server dry run)
+exit=0
+### public/content/devops/istio/fundamentals.md:30
+virtualservice.networking.istio.io/payment-api created (server dry run)
+destinationrule.networking.istio.io/payment-api created (server dry run)
+exit=0
+### public/content/devops/istio/fundamentals.md:72
+peerauthentication.security.istio.io/default created (server dry run)
+authorizationpolicy.security.istio.io/payment-api-authz created (server dry run)
+exit=0
+### public/content/devops/istio/installation.md:48
+peerauthentication.security.istio.io/default created (server dry run)
+exit=0
+### public/content/devops/istio/intermediate.md:65
+envoyfilter.networking.istio.io/add-request-id created (server dry run)
+Warning: EnvoyFilter exposes internal implementation details that may change at any time. Prefer other APIs if possible, and exercise extreme caution, especially around upgrades.
+exit=0
+### public/content/devops/istio/intermediate.md:102
+sidecar.networking.istio.io/payment-api-sidecar created (server dry run)
+exit=0
+### public/content/devops/istio/overview.md:99
+peerauthentication.security.istio.io/default created (server dry run)
+exit=0
+### public/content/devops/istio/overview.md:125
+authorizationpolicy.security.istio.io/payment-authz created (server dry run)
+exit=0
+### public/content/devops/istio/overview.md:162
+virtualservice.networking.istio.io/payment created (server dry run)
+destinationrule.networking.istio.io/payment created (server dry run)
+virtualservice.networking.istio.io/payment-fault-test created (server dry run)
+exit=0
+### public/content/devops/istio/projects.md:14
+peerauthentication.security.istio.io/default created (server dry run)
+exit=0
+### public/content/devops/istio/projects.md:49
+destinationrule.networking.istio.io/payment-api created (server dry run)
+virtualservice.networking.istio.io/payment-api created (server dry run)
+exit=0
+### public/content/devops/istio/projects.md:91
+destinationrule.networking.istio.io/payment-api created (server dry run)
+exit=0
+### public/content/infrastructure/networking/advanced.md:53
+virtualservice.networking.istio.io/my-app created (server dry run)
+destinationrule.networking.istio.io/my-app created (server dry run)
+exit=0
+## the networking/advanced.md block on the old v1alpha3 (before LESSON7): still served, but old
+virtualservice.networking.istio.io/my-app created (server dry run)
+destinationrule.networking.istio.io/my-app created (server dry run)
+exit=0
+## served/storage versions in the installed CRDs
+VirtualService: v1(served=true,storage=true) v1alpha3(served=true,storage=false) v1beta1(served=true,storage=false) 
+DestinationRule: v1(served=true,storage=true) v1alpha3(served=true,storage=false) v1beta1(served=true,storage=false) 
+PeerAuthentication: v1(served=true,storage=true) v1beta1(served=true,storage=false) 
+AuthorizationPolicy: v1(served=true,storage=true) v1beta1(served=true,storage=false) 
+RequestAuthentication: v1(served=true,storage=true) v1beta1(served=true,storage=false) 
+Sidecar: v1(served=true,storage=true) v1alpha3(served=true,storage=false) v1beta1(served=true,storage=false) 
+EnvoyFilter: v1alpha3(served=true,storage=true) 
+exit=0

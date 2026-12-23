@@ -96,9 +96,9 @@ Covered above: what mTLS provides and the STRICT/PERMISSIVE distinction. This mo
 - PeerAuthentication policy — 🟡 Intermediate
 - Verify mTLS is working — 🟡 Intermediate
 
-```bash
+```yaml
 # Enable STRICT mTLS for entire namespace
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
   name: default
@@ -106,18 +106,25 @@ metadata:
 spec:
   mtls:
     mode: STRICT    # Reject any non-mTLS traffic
+```
 
-# Verify mTLS is working between services
-kubectl exec -it payment-pod -c istio-proxy -- \
-  openssl s_client -connect orders-service:8080 2>/dev/null \
-  | grep "Verify return code"
-# Should show: Verify return code: 0 (ok)
+```bash
+# Verify STRICT mTLS: a client WITHOUT a sidecar must now be refused
+# (the check Istio's own "Mutual TLS Migration" task uses)
+kubectl create namespace legacy            # no istio-injection label, so no sidecar
+kubectl run curl -n legacy --image=curlimages/curl --command -- sleep 3600
+kubectl wait -n legacy --for=condition=Ready pod/curl
+kubectl exec -n legacy curl -- curl -s -o /dev/null -w "%{http_code}\n" http://orders-service.production:8080/
+# Prints 000 and "command terminated with exit code 56": plain-text traffic is rejected.
+# The same curl from a pod WITH a sidecar still gets 200 (its sidecar does the mTLS).
 
 # Check peer authentication policies
 kubectl get peerauthentication -A
+```
 
+```yaml
 # AuthorizationPolicy — which service can call which
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
   name: payment-authz
@@ -152,9 +159,9 @@ Traffic management in Istio is done through two CRDs (Custom Resource Definition
 - Retry and timeout policies — 🟡 Intermediate
 - Fault injection for testing — 🔴 Advanced
 
-```bash
+```yaml
 # VirtualService + DestinationRule — canary deployment
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: payment
@@ -178,7 +185,7 @@ spec:
       retryOn: "5xx,connect-failure"
     timeout: 10s
 ---
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:
   name: payment
@@ -196,9 +203,9 @@ spec:
       interval: 30s
       baseEjectionTime: 30s
       maxEjectionPercent: 50  # Eject max 50% of endpoints
-
+---
 # Fault injection — test how your service handles failures
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: payment-fault-test
@@ -233,7 +240,7 @@ If you have a Kubernetes cluster available (even a local `kind`/`minikube` one):
 # Istio Installation and Verification
 
 # Install Istio (production profile)
-istioctl install --set profile=production -y
+istioctl install --set profile=default -y   # Istio has no "production" profile; "default" is the one istio.io recommends for production
 
 # Verify installation
 kubectl get pods -n istio-system

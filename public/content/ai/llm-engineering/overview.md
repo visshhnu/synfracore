@@ -21,16 +21,6 @@ A working LLM demo takes an afternoon: call an API, print the response, done. A 
 - Monitor production LLMs: latency, cost per request, hallucination rate, user satisfaction
 - Implement guardrails, safety filters, and output validation
 
-## The LLM Engineering Stack
-| Layer | Tools |
-|-------|-------|
-| Models | OpenAI GPT-4o, Anthropic Claude, Gemini, Mistral, Llama |
-| Orchestration | LangChain, LlamaIndex, DSPy |
-| Vector DB | Pinecone, Qdrant, Weaviate, ChromaDB |
-| Evaluation | RAGAS, DeepEval, LangSmith |
-| Serving | vLLM, TGI, Ollama, Modal |
-| Monitoring | LangSmith, Arize, Weights & Biases |
-
 ## Why LLM Engineering Matters
 LLMs are powerful but unpredictable. The gap between a demo and a production system is enormous. LLM engineers bridge that gap — ensuring the system is reliable, cost-efficient, safe, and measurable. Every AI product company is hiring for this role.
 
@@ -69,16 +59,9 @@ This is why LLMs "hallucinate": there's no database lookup happening — every w
 | Model APIs | Anthropic API, OpenAI API, Bedrock, Vertex AI | Pay-per-token access, no infra to manage |
 | Orchestration | LangChain, LlamaIndex, DSPy | Chains, agents, RAG pipelines, tool use |
 | Vector DBs | Pinecone, Qdrant, Weaviate, ChromaDB | Store embeddings for semantic search / RAG retrieval |
+| Self-hosted serving | vLLM, Ollama | Run open-weight models on your own hardware |
 | Evaluation | RAGAS, DeepEval, LangSmith | Measure output quality, catch regressions |
 | LLMOps | LangSmith, Arize, Weights & Biases | Tracing, cost tracking, A/B testing, monitoring |
-
-## Core Responsibilities
-- Design and implement RAG (Retrieval Augmented Generation) pipelines
-- Manage context windows, token budgets, and chunking strategies
-- Evaluate model output quality using automated and human feedback
-- Build prompt templates, chains, and agents using LangChain, LlamaIndex, or custom code
-- Monitor production LLMs: latency, cost per request, hallucination rate, user satisfaction
-- Implement guardrails, safety filters, and output validation
 
 ## Calling a Model API Directly
 

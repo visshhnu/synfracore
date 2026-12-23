@@ -44,14 +44,17 @@ RESERVE BANK OF INDIA (Central Bank)
 - Targets: CPI inflation 4% (±2% band)
 - Key rates:
 
-| Rate | Description | Current trend |
+| Rate | Description | On 23 Dec 2026 (rbi.org.in) |
 |------|-------------|---------------|
-| Repo rate | Rate at which RBI lends to banks (overnight) | RBI's primary tool |
-| Reverse repo | Rate at which RBI borrows from banks | = Repo - 25 bps typically |
-| SLR | Statutory Liquidity Ratio — % of NDTL in liquid assets | ~18% |
-| CRR | Cash Reserve Ratio — % of NDTL as cash with RBI | ~4% |
-| MSF | Marginal Standing Facility — emergency overnight | = Repo + 25 bps |
-| Bank Rate | Rate for rediscounting bills — long term | = MSF rate |
+| Repo rate | Rate at which RBI lends to banks (overnight) — RBI's primary policy tool | 6.00% |
+| SDF (Standing Deposit Facility) | Rate RBI pays banks that park surplus funds with it, without collateral — the floor of the corridor since April 2022 | 5.75% (= Repo − 25 bps) |
+| Fixed reverse repo | Rate at which RBI borrows from banks against securities — no longer the corridor floor since SDF replaced it | 3.35% |
+| MSF | Marginal Standing Facility — emergency overnight borrowing; the ceiling of the corridor | 6.25% (= Repo + 25 bps) |
+| Bank Rate | Rate for rediscounting bills — long term | 6.25% (= MSF rate) |
+| CRR | Cash Reserve Ratio — % of NDTL as cash with RBI | 3.00% |
+| SLR | Statutory Liquidity Ratio — % of NDTL in liquid assets | 18.00% |
+
+Rates change at MPC meetings — check rbi.org.in ("Current Rates") before an exam. (needs verification — recheck against current source)
 
 **Transmission mechanism:** RBI ↓ Repo rate → Banks ↓ MCLR → Banks ↓ Lending rates → Corporates/consumers borrow more → Investment and consumption ↑ → GDP ↑
 
@@ -60,8 +63,11 @@ RESERVE BANK OF INDIA (Central Bank)
 ## Banking Regulation — Key Provisions
 
 ### Capital Adequacy — Basel III (RBI guidelines)
-- **CAR (Capital Adequacy Ratio):** Minimum 10.5% (Total Capital/Risk-Weighted Assets)
-  - Tier 1 (Core): Equity + retained earnings ≥ 8%
-  - Tier 2 (Supplementary): Subordinated debt, provisions ≤ 2%
-- **CCB (Capital Conservation Buffer):** 2.5% (all equity) — must be maintained above minimum CAR
-- **LCR (Liquidity Coverag
+RBI sets stricter minimums than the Basel Committee's global 8% (RBI Master Circular, Basel III Capital Regulations):
+- **CRAR / CAR (Capital to Risk-weighted Assets Ratio):** Minimum **9%** (Total Capital ÷ Risk-Weighted Assets)
+  - **CET1 (Common Equity Tier 1):** at least 5.5% — equity shares, reserves, retained earnings
+  - **Tier 1** (CET1 + Additional Tier 1): at least 7% — so AT1 (e.g. perpetual bonds) counts for at most 1.5%
+  - **Tier 2** (subordinated debt, some provisions): counts for at most 2% within the 9%
+- **CCB (Capital Conservation Buffer):** 2.5%, held as CET1, on top of the minimum — so CET1 + CCB = 8%, and total capital + CCB = **11.5%**. A bank whose capital dips into the buffer can keep operating but faces limits on dividends and bonuses.
+- **LCR (Liquidity Coverage Ratio):** High-Quality Liquid Assets ÷ net cash outflows over the next 30 days under stress must be at least **100%** (required from 1 January 2019; RBI circular RBI/2019-20/217). It makes sure a bank can survive a 30-day liquidity shock with assets it can sell quickly, like government securities.
+

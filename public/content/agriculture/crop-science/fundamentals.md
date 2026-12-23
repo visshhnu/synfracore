@@ -74,4 +74,33 @@ Agronomy is the science of managing field crops for food, feed, fibre, and fuel 
 All three must be favourable for disease to occur.
 
 **Types of pathogens:**
-1. **Fungi:** Larges
+1. **Fungi:** Largest group of plant pathogens. Spread by spores (wind, water, seed, soil). Examples from the crops above: rice blast (*Magnaporthe oryzae*), wheat rusts (*Puccinia* spp.), sugarcane red rot (*Colletotrichum falcatum*). Managed with resistant varieties, seed treatment and fungicides.
+2. **Bacteria:** Single-celled; enter through wounds and natural openings, spread by rain splash and irrigation water. Example: bacterial leaf blight of rice (*Xanthomonas oryzae* pv. *oryzae*). No curative spray works well, so resistant varieties and clean seed matter most.
+3. **Viruses:** Multiply only inside living cells, and most are carried by insect vectors. Example: rice tungro, spread by the green leafhopper. Control the vector and remove infected plants; there is no chemical cure for the virus itself.
+4. **Phytoplasmas:** Wall-less bacteria living in the phloem, spread by leafhoppers. Examples: little leaf of brinjal, sesame phyllody.
+5. **Nematodes:** Microscopic roundworms in the soil that feed on roots. Example: root-knot nematode (*Meloidogyne* spp.), which forms galls on roots. Managed by crop rotation, summer ploughing and resistant varieties.
+
+---
+
+## Entomology — Insect Pests
+
+**Mouthparts decide the damage:**
+- **Chewing** (caterpillars, beetles, grasshoppers): eat leaves, bore into stems, fruits or bolls. Examples: yellow stem borer of rice, cotton bollworms.
+- **Piercing-sucking** (bugs, hoppers, aphids, whitefly): suck sap, so leaves yellow and plants wilt, and many of them spread viruses. Examples: brown plant hopper (causes "hopper burn" in rice), whitefly and jassids in cotton.
+
+**Major pest orders:**
+| Order | Common name | Example pests |
+|---|---|---|
+| Lepidoptera | Moths, butterflies (larvae do the damage) | Stem borers, bollworms, leaf folder |
+| Hemiptera | True bugs, hoppers, aphids, whiteflies | Brown plant hopper, aphids, whitefly, jassids |
+| Coleoptera | Beetles, weevils | Rice weevil (stored grain), red palm weevil |
+| Orthoptera | Grasshoppers, locusts | Desert locust |
+| Thysanoptera | Thrips | Thrips on chilli and cotton |
+
+**Economic Threshold Level (ETL):** the pest population at which control should start, so that the pest never reaches the **Economic Injury Level (EIL)** — the level where the loss in yield costs more than control would. Spraying below ETL wastes money and kills natural enemies.
+
+**Integrated Pest Management (IPM):** combine methods instead of relying on pesticides alone:
+1. **Cultural:** resistant varieties, crop rotation, timely sowing, clean cultivation
+2. **Mechanical:** light traps, pheromone traps, hand-picking egg masses
+3. **Biological:** natural enemies — *Trichogramma* egg parasitoids, ladybird beetles, *Bt* sprays
+4. **Chemical:** pesticides only when the pest crosses ETL, chosen to spare natural enemies

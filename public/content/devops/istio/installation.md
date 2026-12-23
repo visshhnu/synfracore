@@ -26,7 +26,7 @@ kubectl get pods -n istio-system
 For anything beyond local learning, the `production` profile applies more conservative, production-appropriate defaults:
 
 ```bash
-istioctl install --set profile=production -y
+istioctl install --set profile=default -y   # Istio has no "production" profile; "default" is the one istio.io recommends for production
 ```
 
 ## Enable Sidecar Injection for a Namespace
@@ -46,7 +46,7 @@ kubectl rollout restart deployment -n production
 The production-appropriate mTLS mode — rejecting any non-mTLS traffic, per Overview's STRICT/PERMISSIVE distinction:
 
 ```yaml
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata: { name: default, namespace: production }
 spec:

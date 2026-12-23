@@ -325,11 +325,11 @@ echo "Cleaned archives older than $RETENTION_DAYS days"
 ## Try It (2 Minutes)
 
 1. Open a terminal (Linux, macOS, or WSL2 on Windows) and create a file called `check.sh` with just these three lines:
-   ```bash
-   #!/usr/bin/env bash
-   set -euo pipefail
-   echo "It's $(date +%H:%M), and this script hasn't crashed yet."
-   ```
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+echo "It's $(date +%H:%M), and this script hasn't crashed yet."
+```
 2. Run `chmod +x check.sh && ./check.sh` — it should print the current time.
 3. Now break it on purpose: add a line above the `echo` that references a variable you never set, like `echo "$UNDEFINED_VAR"`, and run it again. Because of `set -u`, the script exits immediately with an "unbound variable" error instead of printing an empty line and continuing — that's the exact failure `set -euo pipefail` is designed to surface loudly instead of hiding.
 

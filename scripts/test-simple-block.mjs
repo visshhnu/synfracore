@@ -118,6 +118,11 @@ check("content before the box still renders", html.includes("Core Concept"));
 check("content after the box still renders", html.includes("More ordinary prose after the box"));
 check("the literal ::: fence markers are not leaked into output", !html.includes(":::"));
 
+// LESSON7: "#### " headings render as <h4>, not as a paragraph showing the hashes.
+const h4html = renderToStaticMarkup(React.createElement(React.Fragment, null, renderMarkdown("#### What is eBPF?\n\nText.")));
+check("#### renders as an <h4>", /<h4[^>]*>What is eBPF\?<\/h4>/.test(h4html), h4html.slice(0, 200));
+check("no literal #### is left in the output", !h4html.includes("####"));
+
 if (failures > 0) {
   console.error(`\n${failures} failure(s).`);
   process.exit(1);

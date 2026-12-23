@@ -121,7 +121,7 @@ and latency metrics instead of a fixed time delay.
 # mTLS -- mTLS proves "this call came from the order-service," a
 # RequestAuthentication additionally proves "this call is on behalf of
 # a specific logged-in user," which mTLS alone cannot express
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: RequestAuthentication
 metadata: { name: jwt-auth, namespace: production }
 spec:
@@ -132,7 +132,7 @@ spec:
 ---
 # Require the JWT to actually be present and valid -- RequestAuthentication
 # alone only VALIDATES a JWT if one is provided, it doesn't require one
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata: { name: require-jwt, namespace: production }
 spec:

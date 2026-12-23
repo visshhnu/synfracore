@@ -14,7 +14,7 @@ Build these 3 projects to prove Istio mastery. Each includes code, architecture,
 ```yaml
 # Step 1: PERMISSIVE — accepts both plaintext and mTLS,
 # safe to apply without breaking existing traffic
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata: { name: default, namespace: production }
 spec: { mtls: { mode: PERMISSIVE } }
@@ -47,7 +47,7 @@ spec: { mtls: { mode: STRICT } }
 
 ### Traffic split configuration
 ```yaml
-apiVersion: networking.istio.io/v1beta1
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata: { name: payment-api }
 spec:
@@ -56,7 +56,7 @@ spec:
     - { name: stable, labels: { version: v1 } }
     - { name: canary, labels: { version: v2 } }
 ---
-apiVersion: networking.istio.io/v1beta1
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata: { name: payment-api }
 spec:
@@ -89,7 +89,7 @@ spec:
 
 ### Circuit breaker and retry policy
 ```yaml
-apiVersion: networking.istio.io/v1beta1
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata: { name: payment-api }
 spec:

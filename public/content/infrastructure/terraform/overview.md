@@ -156,17 +156,17 @@ IAM FOR TERRAFORM:
 No cloud account needed — Terraform can manage a fake "local" resource just to show you the plan/apply cycle itself:
 
 1. Create a file `main.tf`:
-   ```hcl
-   terraform {
-     required_providers {
-       local = { source = "hashicorp/local" }
-     }
-   }
-   resource "local_file" "demo" {
-     filename = "hello.txt"
-     content  = "hello from terraform"
-   }
-   ```
+```hcl
+terraform {
+  required_providers {
+    local = { source = "hashicorp/local" }
+  }
+}
+resource "local_file" "demo" {
+  filename = "hello.txt"
+  content  = "hello from terraform"
+}
+```
 2. Run `terraform init` (downloads the `local` provider), then `terraform plan` — notice it tells you exactly what it's *about* to do (`+ create` a file) without doing it yet.
 3. Run `terraform apply` (type `yes` to confirm) — now `hello.txt` exists. Run `terraform plan` again — it reports "no changes," because the real world already matches the blueprint. Delete `hello.txt` manually with `rm hello.txt`, then run `terraform plan` once more — it detects the drift and offers to recreate the file, exactly like the architect's blueprint being used to rebuild something that was torn down.
 

@@ -21,7 +21,7 @@
 // reader sees "YAML FRAGMENT" / "YAML TEMPLATE" too.
 //
 // On origin/main 58b4594 (before LESSON6) 50 of 562 lesson blocks (40 files)
-// and 2 of 29 lab/workbook blocks failed.
+// and 2 of 12 lab/workbook blocks failed.
 //
 // Run with: npm run check:yaml-blocks   (self-tests run first, in memory)
 

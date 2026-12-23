@@ -39,6 +39,10 @@
 // line says so, Cilium kubeProxyReplacement strict/partial/disabled (removed
 // in Cilium 1.15), Kustomize's deprecated bases:/patchesStrategicMerge:/patchesJson6902:
 // and the nonexistent `tkn pipelinerun rerun`.
+// LESSON7 (2026-12-23): Istio objects on v1alpha3/v1beta1 when Istio serves v1
+// (istioScan reads the kind: under each apiVersion, because EnvoyFilter is
+// only v1alpha3 and ProxyConfig only v1beta1), istioctl's nonexistent
+// "production" profile, and bpftrace kprobes that read named `args`.
 //
 // Each rule is checked line by line; `code: true` rules
 // apply only inside ``` fences (prose may name an old flag to explain it).
@@ -120,8 +124,32 @@ const K8S_RULES = [
   { re: /\btkn (pipelinerun|taskrun) rerun\b/, why: "tkn has no rerun command (use tkn pipeline start <name> --use-pipelinerun <run>, or --last)" },
   { re: /kaniko/i, unless: /archived/i, why: "Kaniko was archived upstream on 2025-06-03 (build images with Buildah, as OpenShift Pipelines does)" },
   { re: /kubeProxyReplacement[=:]\s*["']?(strict|partial|disabled)\b/i, why: "Cilium removed kubeProxyReplacement strict/partial/disabled in v1.15 (use true or false)" },
+  { re: /istioctl install\b.*profile=production\b/, why: "Istio has no \"production\" install profile (istio.io recommends \"default\" for production; 1.32.2 ships ambient, default, demo, empty, minimal, openshift, openshift-ambient, preview, remote, stable)" },
+  { re: /\bkprobe:[^{]*\{[^}]*\bargs(->|\.)/, why: "bpftrace kprobes have no named args (read arg0, arg1… and cast; tracepoints have named args)" },
   { re: /^\s*(bases|patchesStrategicMerge|patchesJson6902):/, why: "Kustomize deprecated bases: (v2.1.0) and patchesStrategicMerge:/patchesJson6902: (v5.0.0); use resources: and patches:" },
 ];
+// LESSON7: Istio API versions. Istio 1.32.2 (released 2026-12-17) serves v1
+// for these kinds and stores v1; v1alpha3/v1beta1 are still served but old
+// (istio.io "Istio's v1 APIs", 1.22; manifests/charts/base/files/crd-all.gen.yaml).
+const ISTIO_V1 = {
+  "networking.istio.io": ["DestinationRule", "Gateway", "ServiceEntry", "Sidecar", "VirtualService", "WorkloadEntry", "WorkloadGroup"],
+  "security.istio.io": ["AuthorizationPolicy", "PeerAuthentication", "RequestAuthentication"],
+  "telemetry.istio.io": ["Telemetry"],
+};
+/** Old Istio apiVersion where the kind: just below it has v1. */
+function istioScan(text) {
+  const out = [];
+  const L = text.split(/\r?\n/);
+  L.forEach((l, i) => {
+    const m = l.match(/apiVersion:\s*["']?(networking|security|telemetry)\.istio\.io\/(v1alpha[0-9]|v1beta1)\b/);
+    if (!m) return;
+    const kindLine = L.slice(i + 1, i + 4).find((x) => /^\s*kind:/.test(x)) || "";
+    const kind = kindLine.replace(/^\s*kind:\s*["']?/, "").replace(/["']?\s*(#.*)?$/, "");
+    if ((ISTIO_V1[`${m[1]}.istio.io`] || []).includes(kind)) out.push({ line: i + 1, why: `Istio serves ${m[1]}.istio.io/v1 for ${kind} since 1.22 (use v1; ${m[2]} is the old version)` });
+  });
+  return out;
+}
+
 /** K8S_RULES hits, line by line (no code-fence logic). */
 function k8sScan(text) {
   const out = [];
@@ -195,6 +223,7 @@ function selfTest() {
     "kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml",
     "    image: gcr.io/kaniko-project/executor:latest", "      taskRef: { name: kaniko }", "--set kubeProxyReplacement=strict", "  kubeProxyReplacement: \"partial\"",
     "bases:", "patchesStrategicMerge:", "  patchesJson6902:", "tkn pipelinerun rerun build-deploy-xyz",
+    "istioctl install --set profile=production -y", "bpftrace -e 'kprobe:tcp_connect { printf(\"%s\\n\", ntop(args->daddr)); }'",
   ];
   const k8sGood = [
     "apiVersion: apps/v1", "apiVersion: networking.k8s.io/v1", "apiVersion: policy/v1", "apiVersion: autoscaling/v2", "apiVersion: discovery.k8s.io/v1",
@@ -206,10 +235,16 @@ function selfTest() {
     "ClusterTask was removed in Tekton Pipelines v1.0.0", "Artifact Hub (Tekton Hub, hub.tekton.dev, shut down on 2026-01-08)",
     "kubectl apply -f https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml", "    taskRef:\n      resolver: cluster",
     "Kaniko was archived upstream on 2025-06-03", "      taskRef: { name: buildah }", "--set kubeProxyReplacement=true", "resources:", "patches:", "Kustomize's bases field", "tkn pipeline start build-deploy --use-pipelinerun build-deploy-xyz",
+    "istioctl install --set profile=default -y", "bpftrace -e 'kprobe:tcp_connect { $sk = (struct sock *)arg0; printf(\"%s\\n\", comm); }'",
+    "bpftrace -e 'tracepoint:syscalls:sys_enter_openat { printf(\"%s\\n\", str(args.filename)); }'",
   ];
+  const istioBad = ["apiVersion: networking.istio.io/v1alpha3\nkind: VirtualService", "apiVersion: networking.istio.io/v1beta1\nkind: DestinationRule", "apiVersion: security.istio.io/v1beta1\nkind: AuthorizationPolicy", "apiVersion: telemetry.istio.io/v1alpha1\nkind: Telemetry"];
+  const istioGood = ["apiVersion: networking.istio.io/v1\nkind: VirtualService", "apiVersion: networking.istio.io/v1alpha3\nkind: EnvoyFilter", "apiVersion: networking.istio.io/v1beta1\nkind: ProxyConfig", "apiVersion: security.istio.io/v1\nkind: PeerAuthentication"];
+  for (const s of istioBad) if (istioScan(s).length === 0) fails.push(`self-test: istio not caught: ${s}`);
+  for (const s of istioGood) if (istioScan(s).length) fails.push(`self-test: istio false alarm: ${s}`);
   for (const s of k8sBad) if (k8sScan(s).length === 0) fails.push(`self-test: k8s not caught: ${s}`);
   for (const s of k8sGood) if (k8sScan(s).length) fails.push(`self-test: k8s false alarm (${k8sScan(s)[0].why}): ${s}`);
-  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length };
+  return { fails, n: bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
 }
 
 function walk(dir) {
@@ -227,12 +262,12 @@ function walk(dir) {
   const ingressFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...walkAll(join(ROOT, "lib/data/labs"), /\.ts$/), ...walkAll(join(ROOT, "lib/data/prep"), /\.ts$/)];
   for (const f of ingressFiles) {
     const text = readFileSync(f, "utf8");
-    for (const p of [...ingressScan(text), ...promtailScan(text), ...k8sScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+    for (const p of [...ingressScan(text), ...promtailScan(text), ...k8sScan(text), ...istioScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${n} self-tests: OK`);
 }

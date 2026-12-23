@@ -29,7 +29,7 @@ kubectl label namespace production istio-injection=enabled
 
 ```yaml
 # VirtualService — 90/10 canary split, plus retries and a beta-user override
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata: { name: payment-api }
 spec:
@@ -49,7 +49,7 @@ spec:
         delay: { percentage: { value: 1.0 }, fixedDelay: 2s }  # chaos-test 1% of traffic
 ---
 # DestinationRule — subsets plus a circuit breaker
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata: { name: payment-api }
 spec:
@@ -71,14 +71,14 @@ spec:
 
 ```yaml
 # Enforce strict mTLS mesh-wide
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata: { name: default, namespace: istio-system }
 spec:
   mtls: { mode: STRICT }
 ---
 # Only allow the order-service to call payment-api on this specific path
-apiVersion: security.istio.io/v1beta1
+apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata: { name: payment-api-authz, namespace: production }
 spec:

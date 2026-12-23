@@ -44,7 +44,7 @@ hubble observe --pod api-server-xxx --follow
 # Istio adds mTLS, observability, traffic management without code changes
 
 # Install
-istioctl install --set profile=production
+istioctl install --set profile=default   # Istio has no "production" profile; "default" is the one istio.io recommends for production
 
 # Enable sidecar injection for namespace
 kubectl label namespace production istio-injection=enabled
@@ -52,7 +52,7 @@ kubectl label namespace production istio-injection=enabled
 
 ```yaml
 # Traffic management — canary with weight
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: my-app
@@ -78,7 +78,7 @@ spec:
       weight: 10
 
 ---
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:
   name: my-app

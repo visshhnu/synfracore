@@ -2,12 +2,12 @@
 
 ```bash
 # Install
-istioctl install --set profile=production
+istioctl install --set profile=default   # Istio has no "production" profile; "default" is the one istio.io recommends for production
 kubectl label namespace production istio-injection=enabled
 
 # Traffic management
 kubectl apply -f - <<EOF
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: myapp

@@ -1081,6 +1081,24 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       no such command; use `tkn pipeline start --use-pipelinerun`). None had
       a hit outside the lines LESSON6 fixed. 41 rules in all, 146 in-memory
       self-tests. Run records: `scripts/labs/runs/2026-12-23/lesson6-*.txt`.
+    - LESSON7 (2026-12-23) adds three checks, run on lessons, labs and
+      workbooks. (1) `istioScan`: a `networking`/`security`/
+      `telemetry.istio.io` `v1alpha*`/`v1beta1` apiVersion whose `kind:`
+      (read from the next lines) has a v1 version. Istio 1.32.2 (released
+      2026-12-17) serves and stores v1 for DestinationRule, Gateway,
+      ServiceEntry, Sidecar, VirtualService, WorkloadEntry, WorkloadGroup,
+      AuthorizationPolicy, PeerAuthentication, RequestAuthentication and
+      Telemetry (`manifests/charts/base/files/crd-all.gen.yaml`; istio.io
+      "Istio's v1 APIs", 1.22). EnvoyFilter (v1alpha3 only) and ProxyConfig
+      (v1beta1 only) pass. (2) `istioctl install … profile=production`:
+      there is no such profile (1.32.2 ships ambient, default, demo, empty,
+      minimal, openshift, openshift-ambient, preview, remote, stable;
+      istio.io recommends `default` for production). (3) A bpftrace
+      `kprobe:` program that reads named `args` (kprobes only have
+      `arg0`, `arg1`…; bpftrace's `tcpconnect.bt` casts `arg0`). Rule (3)
+      found one more instance, in `devops/ebpf/intermediate.md`, and fixed
+      it. 44 checks in all, 159 in-memory self-tests. Run records:
+      `scripts/labs/runs/2026-12-23/lesson7-*.txt`.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -1135,6 +1153,42 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - Writing a new block: if it is a whole file, it must parse; split shell
       commands into a ```bash block; mark it `fragment` only when it really
       is a set of pieces.
+62. **`check:content-debris`** (LESSON7, 2026-12-23) — no page-import
+    debris in `public/content/**/*.md`. Some lessons were imported from an
+    older HTML site, and the import left the page header behind
+    (breadcrumb "A › B", level badges run together as "BeginnerEngineer…",
+    `#sec-…` links to anchors that don't exist here, "⚡**Title**"), "…Copy"
+    captions over code blocks whose code was lost, filter buttons, icon
+    cards flattened into lone emoji lines, and pages cut off mid-word. Other
+    pages had a stub pasted above the real page. Checked outside code
+    blocks, with fences and headings found the way `SectionContent.tsx`
+    finds them: `empty-code`, `breadcrumb` (a bare "A › B" line or "›" in
+    a heading; bold cross-references such as "See **Ethical Hacking ›
+    Intermediate › …**" are fine), `level-run-on`, `sec-anchor`,
+    `copy-caption`, `emoji-title`, `emoji-only`, `filter-list`,
+    `multiple-h1`, `dup-heading` (the same heading twice in a row),
+    `dup-section` (a heading repeated with the same first three lines),
+    `indented-fence` (a ``` with spaces before it renders as text, the code
+    as loose paragraphs), `deep-heading` (`#####`+; the renderer draws #
+    to ####), `cut-off-end` (the last line is a table row with no closing
+    "|", or ends in a word used nowhere else in the lessons that starts a
+    word used at least 5 times: "witho" → without) and `stray-char`
+    (U+FFFD or a zero-width character outside `inline code`). 27 in-memory
+    self-tests. On origin/main 0576779 it found 67 problems in 20 files: 32
+    indented fences (16 blocks in 9 files), 6 cut-off pages (eBPF, FluxCD,
+    crop-science, banking-rbi, ca-intermediate, sebi-nism), 6 emoji-only
+    lines, the ebpf/fluxcd/tekton header debris (3 breadcrumbs, 3 emoji
+    titles, 3 run-on level lines, 3 `#sec-` link rows, 3 repeated
+    headings), 2 "…Copy" captions over 2 empty code blocks, 1 filter list,
+    2 second H1s and 1 pasted duplicate section. LESSON7 fixed all 67. Not
+    counted by the guard but fixed in the same pass: the second duplicate
+    in `ai/llm-engineering/overview.md`, the generic template appended to
+    `exams/gate-ece/overview.md`, and `#### ` headings, which the renderer
+    showed as a paragraph starting "#### " (69 in 17 files, live on
+    production 2026-12-23); `SectionContent.tsx` now draws them as <h4>
+    (checked in `test:simple-block`).
+    - The `cut-off-end` check only sees a cut in the file's last word. A
+      page that stops after a whole word needs a reader to notice.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2632,15 +2686,46 @@ writeup.
   --use-pipelinerun`, and a v1 step's `resources:` → `computeResources:`
   (v1 refuses `resources:`). Records:
   `scripts/labs/runs/2026-12-23/lesson6-*.txt`; guards 59 and 61.
-- **Open — flagged (2026-12-23, LESSON6), outside its scope.** (1)
-  `devops/ebpf/fundamentals.md` and `devops/fluxcd/fundamentals.md` still
-  carry import debris: empty code blocks under "…Copy" captions, a run-on
-  level line ("BeginnerEngineerArchitect…"), an interview filter list and
-  sentences cut mid-word ("witho", "Kubernete"); needs a rewrite of those
-  sections. (2) `infrastructure/networking/advanced.md` uses Istio
-  `networking.istio.io/v1alpha3` (current Istio serves `v1`): needs
-  verification. (3) `cloud/aws-eks/intermediate.md` pins Karpenter
-  v0.33.0 / `v1beta1` (already marked needs verification in the page).
+- **Fixed (2026-12-23, LESSON7) — LESSON6 flags (1) and (2).** (1) The
+  eBPF and FluxCD pages are rewritten from the official docs: the header
+  debris, the empty "…Copy" code blocks and the filter list are gone; eBPF
+  gained Hubble/Tetragon and bpftrace/BCC sections, a Try-it block and a
+  complete Q&A, and its wrong facts were fixed: bpftrace `args->` on a
+  kprobe, Falco's shell rule grepped as "Warning" (it is NOTICE), Pixie's
+  `-start_time` (it is `-- --start_time=-5m`), "Pixie (New Relic)" (a CNCF
+  sandbox project), "Used by AWS EKS" (GKE Dataplane V2 is the sourced
+  example), and "kernel modules need recompiles and reboots". FluxCD's
+  page, cut off at "Templates wit", gained its HelmRelease, image
+  automation and Q&A sections, plus a corrected Flux/Argo CD table (image
+  automation is optional, not built in; Argo CD is not a single server).
+  Correction to the LESSON6 flag: "Kubernete" does not occur in any lesson.
+  That part of the flag was wrong; only "witho" was real. (2) Istio: all
+  22 old apiVersions (8 `devops/istio` files and
+  `networking/advanced.md`) are now v1, EnvoyFilter stays v1alpha3, the
+  nonexistent `profile=production` became `default` in 4 files, and
+  `istio/overview.md`'s mTLS check (openssl from the sidecar, which really
+  prints "Verify return code: 19") is replaced by Istio's documented check
+  (a client without a sidecar gets 000 / exit code 56). All run on kind
+  with Istio 1.32.2 and Flux v2.10.2, and on Docker with bpftrace v0.27.1
+  and Tetragon v1.8.0. Records: `scripts/labs/runs/2026-12-23/lesson7-*.txt`;
+  guards 59 and 62. Also fixed by the debris scan: `finance/banking-rbi`
+  (RBI's 9% + 2.5% CCB, not 10.5%; CRR 3.00%; the SDF floor; LCR),
+  `finance/ca-intermediate` (ICAI's 6-paper new scheme, not 8 papers;
+  articleship after Intermediate), `finance/sebi-nism` and
+  `agriculture/crop-science`, each of which was cut off mid-word.
+- **Open — flagged (2026-12-23, LESSON7).** (1) The generic academy
+  template ("Learning Path / Who This Is For / How to Study / Key Features
+  / Getting Started / Assessment Strategy") is still appended to 8
+  `education/*/overview.md` pages (career, defence, finance, gate, jee,
+  neet, school, upsc). It is generic filler, not wrong, but it is spliced
+  boilerplate. (2) `finance/ca-intermediate`: the per-paper topic lists
+  are marked needs verification against ICAI's current syllabus.
+  `finance/sebi-nism`: the mutual fund expense-ratio caps and ELSS/80C
+  are marked needs verification. (3) `finance/banking-rbi`: the policy
+  rates are a dated snapshot (23 Dec 2026), and NSFR was not added (RBI's
+  100% minimum was not read in an RBI document). (4) Carried from LESSON6:
+  `cloud/aws-eks/intermediate.md` pins Karpenter v0.33.0 / `v1beta1`
+  (marked needs verification in the page).
 - **Superseded by LESSON6 (above) — flagged (2026-12-23, LESSON5).**
   (1) `public/content/devops/ebpf/fundamentals.md` and
   `public/content/devops/fluxcd/fundamentals.md` have the same flattened

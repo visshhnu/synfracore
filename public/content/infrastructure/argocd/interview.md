@@ -207,24 +207,24 @@ spec:
 ArgoCD does NOT store secrets — it should never see secret values. Approaches:
 
 1. **Sealed Secrets** (Bitnami): Encrypt secrets before committing to Git.
-   ```bash
-   kubeseal --cert=cert.pem < secret.yaml > sealed-secret.yaml
-   # Commit sealed-secret.yaml to Git safely
-   ```
+```bash
+kubeseal --cert=cert.pem < secret.yaml > sealed-secret.yaml
+# Commit sealed-secret.yaml to Git safely
+```
 
 2. **External Secrets Operator**: ArgoCD deploys ExternalSecret CRDs; operator pulls from Vault/AWS Secrets Manager at runtime.
-   ```yaml
-   apiVersion: external-secrets.io/v1
-   kind: ExternalSecret
-   spec:
-     secretStoreRef:
-       name: vault-backend
-     data:
-       - secretKey: password
-         remoteRef:
-           key: myapp/db
-           property: password
-   ```
+```yaml
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+spec:
+  secretStoreRef:
+    name: vault-backend
+  data:
+    - secretKey: password
+      remoteRef:
+        key: myapp/db
+        property: password
+```
 
 3. **Vault Agent Injection**: HashiCorp Vault sidecar injects secrets into pods.
 

@@ -7,8 +7,6 @@ Sleep 7-9 hours consistently. Daily movement (150 min moderate exercise/week min
 Target 3-6 months of expenses. Start with ₹1,000 automatic transfer on salary day. Keep in high-interest savings (not current account). Do not invest emergency fund in markets — must be liquid.
 
 
-# Life Skills — Practice Q&A
-
 **Q: What is the 50-30-20 budgeting rule?**
 50% of income to needs (rent, food, utilities, EMIs), 30% to wants (entertainment, dining out, hobbies), 20% to savings and investments. Flexible guideline — adjust ratios based on income level and goals. High-cost-of-living cities may need 60% for needs.
 

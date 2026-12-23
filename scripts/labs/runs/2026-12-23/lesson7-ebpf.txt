@@ -1,0 +1,102 @@
+# Run record — LESSON7
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: Docker 29.2.1 (Docker Desktop, kernel 6.6.87.2-microsoft-standard-WSL2 with BTF), alpine:3 + bpftrace v0.27.1 (apk), Tetragon v1.8.0 (quay.io/cilium/tetragon:v1.8.0, the documented Docker container); run on the host with Git Bash
+# what: ebpf/fundamentals.md 'Try it (2 minutes)' block run as written; the three bpftrace one-liners and ebpf/intermediate.md's tcp_connect one-liner, each for a few seconds with a wget for TCP traffic (output counted with sort | uniq -c by the harness); the TracingPolicy loaded into Tetragon with --tracing-policy and a wget to ebpf.io captured with tetra getevents. BCC tools were not run: they need kernel headers this kernel doesn't ship (see the lesson).
+# exit: 0
+# ---- script (lesson blocks embedded byte for byte) ----
+set -u
+export MSYS_NO_PATHCONV=1
+W="$PWD/w3"; rm -rf "$W"; mkdir -p "$W"
+echo "## host"; docker version --format 'docker {{.Server.Version}}'; docker run --rm alpine:3 uname -r
+echo "## ebpf/fundamentals.md 'Try it (2 minutes)' block, as written"
+mkdir -p "$(dirname $W/tryit.sh)"
+cat > $W/tryit.sh <<'SYNFRA_BLOCK_END'
+docker run --rm --privileged --pid=host alpine:3 sh -c '
+  mount -t tracefs tracefs /sys/kernel/tracing
+  apk add -q bpftrace
+  timeout -s INT 3 bpftrace -e "tracepoint:syscalls:sys_enter_openat { printf(\"%s %s\n\", comm, str(args.filename)); }"'
+SYNFRA_BLOCK_END
+
+bash "$W/tryit.sh" > "$W/tryit.out" 2>&1; echo "exit=$?"; head -6 "$W/tryit.out"; echo "($(wc -l < "$W/tryit.out") lines in all)"
+echo "## ebpf/fundamentals.md bpftrace one-liners, each run for a few seconds (a wget makes TCP traffic for the second)"
+run_bt() { SORT="${2:-sort | uniq -c | sort -rn}"; docker run --rm --privileged --pid=host alpine:3 sh -c "mount -t tracefs tracefs /sys/kernel/tracing; apk add -q bpftrace >/dev/null; bpftrace --version; (sleep 3; wget -q -O /dev/null http://1.1.1.1/ 2>/dev/null) & timeout -s INT 7 $1 2>&1 | grep -v '^\$' | $SORT | head -6"; }
+echo "### 1 (openat)";       run_bt 'bpftrace -e '"'"'tracepoint:syscalls:sys_enter_openat { printf("%s %s\n", comm, str(args.filename)); }'"'"''
+echo "### 2 (tcp_connect)";  run_bt 'bpftrace -e '"'"'kprobe:tcp_connect { $sk = (struct sock *)arg0; printf("%s -> %s\n", comm, ntop($sk->__sk_common.skc_daddr)); }'"'"''
+echo "### 3 (syscall count, highest first)"; run_bt 'bpftrace -e '"'"'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); }'"'"'' "sort -t: -k2 -rn"
+echo "### ebpf/intermediate.md tcp_connect one-liner";  run_bt 'bpftrace -e '"'"'kprobe:tcp_connect { $sk = (struct sock *)arg0; printf("%s -> %s\n", comm, ntop($sk->__sk_common.skc_daddr)); }'"'"''
+echo "## ebpf/fundamentals.md TracingPolicy with Tetragon v1.8.0 as the documented Docker container"
+mkdir -p "$(dirname $W/connect.yaml)"
+cat > $W/connect.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: connect
+spec:
+  kprobes:
+  - call: tcp_connect      # kernel function called for every outgoing TCP connection
+    syscall: false
+    args:
+    - index: 0
+      type: sock           # Tetragon decodes the socket into addresses and ports
+  - call: tcp_close
+    syscall: false
+    args:
+    - index: 0
+      type: sock
+SYNFRA_BLOCK_END
+
+docker run --name l7-tetragon --rm -d --pid=host --cgroupns=host --privileged -v /sys/kernel/btf/vmlinux:/var/lib/tetragon/btf -v "$(cygpath -w "$W/connect.yaml")":/policy/connect.yaml:ro quay.io/cilium/tetragon:v1.8.0 /usr/bin/tetragon --tracing-policy /policy/connect.yaml >/dev/null
+for i in $(seq 60); do docker logs l7-tetragon 2>&1 | grep -q "Listening for events" && break; sleep 2; done
+docker logs l7-tetragon 2>&1 | grep -E "Added TracingPolicy|Listening for events|level=(warn|error).*connect" | sed 's/^time="[^"]*" //'
+(sleep 5; docker run --rm alpine:3 wget -q -O /dev/null https://ebpf.io/; echo "wget exit=$?") &
+docker exec l7-tetragon timeout 20 tetra getevents -o compact > "$W/events.txt" 2>&1; wait
+echo "events captured: $(wc -l < "$W/events.txt")"
+grep -E "wget|ssl_client" "$W/events.txt" | head -3
+grep -E "connect .* -> [0-9.]+:443$" "$W/events.txt" | head -3
+docker stop l7-tetragon >/dev/null; echo "tetragon stopped"
+# ---- output ----
+## host
+docker 29.2.1
+6.6.87.2-microsoft-standard-WSL2
+## ebpf/fundamentals.md 'Try it (2 minutes)' block, as written
+exit=0
+Attached 1 probe
+initd /proc/stat
+initd /sys/fs/cgroup/docker/cpuset.cpus
+
+
+(5 lines in all)
+## ebpf/fundamentals.md bpftrace one-liners, each run for a few seconds (a wget makes TCP traffic for the second)
+### 1 (openat)
+bpftrace v0.27.1
+     14 containerd /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/79b6b3cd0b5066918eaaf79efcf3106edf97f6a7232a144bc7366afed979515f
+     14 containerd /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1
+      8 containerd /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/fdee30361cdd856a419307bf058cc6e78b9e1b0ba5ff885daee203e79e787ada
+      8 containerd /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/fd33ecf315b53009d07e137904c9179778d9ca8507179a14ce6286d3b08766da
+      8 containerd /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/fce2b71d84902b403d4049ba71a7d04131a6f22e9d3229bca6bbd9e9bb367b3e
+      8 containerd /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/ecd2dc7dc31beccc54e40b7a3180f4a7c1f5feb27c901c26fb83af80bd38504f
+### 2 (tcp_connect)
+bpftrace v0.27.1
+      2 wget -> 1.1.1.1
+      1 wget -> 1.0.0.1
+      1 Attached 1 probe
+### 3 (syscall count, highest first)
+bpftrace v0.27.1
+@[containerd]: 4232
+@[initd]: 4133
+@[dockerd]: 3629
+@[ssl_client]: 1953
+@[Relay(12)]: 1362
+@[containerd-shim]: 673
+### ebpf/intermediate.md tcp_connect one-liner
+bpftrace v0.27.1
+      2 wget -> 1.1.1.1
+      1 wget -> 1.0.0.1
+      1 Attached 1 probe
+## ebpf/fundamentals.md TracingPolicy with Tetragon v1.8.0 as the documented Docker container
+level=info msg="Added TracingPolicy with success" TracingPolicy=/policy/connect.yaml metadata.namespace="" metadata.name=connect
+level=info msg="Listening for events..."
+wget exit=0
+events captured: 65
+🔌 connect 50506c637417  tcp 172.17.0.3:35184 -> 172.67.152.215:443
+tetragon stopped

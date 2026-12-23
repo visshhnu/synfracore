@@ -33,27 +33,27 @@ kubectl describe pod <pod-name>   # Look at Events
 **Root Causes:**
 
 1. **Insufficient resources** — "0/3 nodes are available: insufficient memory"
-   ```bash
-   kubectl describe nodes | grep -A 5 "Allocated resources"
-   kubectl get pods -A --field-selector=status.phase=Running | awk '{print $1, $2}' | head -20
-   ```
+```bash
+kubectl describe nodes | grep -A 5 "Allocated resources"
+kubectl get pods -A --field-selector=status.phase=Running | awk '{print $1, $2}' | head -20
+```
    Fix: Add more nodes, reduce resource requests, or delete unused pods
 
 2. **NodeSelector/Affinity mismatch** — Pod requires labels that no node has
-   ```bash
-   kubectl get nodes --show-labels
-   ```
+```bash
+kubectl get nodes --show-labels
+```
 
 3. **Taint/Toleration mismatch** — Node is tainted, pod doesn't tolerate it
-   ```bash
-   kubectl describe nodes | grep Taints
-   ```
+```bash
+kubectl describe nodes | grep Taints
+```
 
 4. **PVC not bound** — Pod needs storage that doesn't exist
-   ```bash
-   kubectl get pvc -n <namespace>
-   kubectl describe pvc <pvc-name>
-   ```
+```bash
+kubectl get pvc -n <namespace>
+kubectl describe pvc <pvc-name>
+```
 
 ---
 
@@ -66,15 +66,15 @@ kubectl describe pod <pod-name>   # Shows exact error
 **Root Causes:**
 1. **Wrong image name/tag** — Typo in image name
 2. **Private registry, missing imagePullSecret**
-   ```bash
-   kubectl create secret docker-registry regcred \
-     --docker-server=registry.io \
-     --docker-username=user \
-     --docker-password=pass
-   # Add to pod spec:
-   # imagePullSecrets:
-   # - name: regcred
-   ```
+```bash
+kubectl create secret docker-registry regcred \
+  --docker-server=registry.io \
+  --docker-username=user \
+  --docker-password=pass
+# Add to pod spec:
+# imagePullSecrets:
+# - name: regcred
+```
 3. **Registry unreachable** — Network policy blocking egress
 
 ---

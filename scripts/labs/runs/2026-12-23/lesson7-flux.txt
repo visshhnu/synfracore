@@ -1,0 +1,202 @@
+# Run record — LESSON7
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 (alpine/k8s:1.37.4), Docker 29.2.1, flux CLI v2.10.2 (sha256-checked)
+# what: flux install with --components-extra=image-reflector-controller,image-automation-controller; fluxcd/fundamentals.md HelmRepository + HelmRelease applied for real (podinfo chart from stefanprodan.github.io) and the lesson's flux bash block run as written; ImageRepository + ImagePolicy applied for real (scan of ghcr.io/stefanprodan/podinfo); the whole image block incl. ImageUpdateAutomation server dry run with strict field validation (no Git repository to push to)
+# exit: 0
+# ---- script (lesson blocks embedded byte for byte) ----
+set -u
+cd /tmp
+echo "## versions"; kubectl version 2>&1 | sed -n 1,3p
+echo "## flux CLI v2.10.2 (checksum-verified)"
+curl -sSLO https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_linux_amd64.tar.gz
+curl -sSL https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_checksums.txt | grep " flux_2.10.2_linux_amd64.tar.gz$" | sha256sum -c -
+tar -xzf flux_2.10.2_linux_amd64.tar.gz flux && mv flux /usr/local/bin/ && flux version --client
+echo "## flux install with the optional image controllers (the lesson's --components-extra)"
+flux install --components-extra=image-reflector-controller,image-automation-controller 2>&1 | tail -3
+kubectl get deploy -n flux-system -o custom-columns=NAME:.metadata.name,IMAGE:.spec.template.spec.containers[0].image
+echo "## fluxcd/fundamentals.md HelmRepository + HelmRelease, applied for real"
+mkdir -p "$(dirname helm.yaml)"
+cat > helm.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 1h                 # how often to re-read the chart index
+  url: https://stefanprodan.github.io/podinfo
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 10m                # re-check for drift and new chart versions
+  targetNamespace: production
+  install:
+    createNamespace: true
+  chart:
+    spec:
+      chart: podinfo
+      version: "6.x"           # any 6.x chart; Flux upgrades within this range
+      sourceRef:
+        kind: HelmRepository
+        name: podinfo
+  values:                      # same as helm install --set / -f values.yaml
+    replicaCount: 2
+SYNFRA_BLOCK_END
+
+kubectl apply -f helm.yaml; echo "exit=$?"
+kubectl wait -n flux-system --for=condition=Ready helmrelease/podinfo --timeout=600s; echo "wait exit=$?"
+echo "## the lesson's bash block, as written"
+mkdir -p "$(dirname helm-cmds.sh)"
+cat > helm-cmds.sh <<'SYNFRA_BLOCK_END'
+flux get helmreleases -A          # READY True + "Helm install succeeded"
+flux reconcile helmrelease podinfo -n flux-system --with-source   # don't wait for the interval
+SYNFRA_BLOCK_END
+
+bash helm-cmds.sh; echo "exit=$?"
+kubectl get deploy -n production -o custom-columns=NAME:.metadata.name,READY:.status.readyReplicas,IMAGE:.spec.template.spec.containers[0].image
+kubectl get helmrelease podinfo -n flux-system -o jsonpath='{.status.history[0].chartName}{" "}{.status.history[0].chartVersion}{"\n"}'
+echo "## fluxcd/fundamentals.md ImageRepository + ImagePolicy, applied for real (scans ghcr.io)"
+mkdir -p "$(dirname image.yaml)"
+cat > image.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  image: ghcr.io/stefanprodan/podinfo
+  interval: 5m
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: podinfo
+  policy:
+    semver:
+      range: ">=6.0.0 <7.0.0"   # newest 6.x release
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: flux-system
+  namespace: flux-system
+spec:
+  interval: 30m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        name: fluxcdbot
+        email: fluxcdbot@users.noreply.github.com
+      messageTemplate: "chore: update images"
+    push:
+      branch: main
+  update:
+    path: ./clusters/production
+    strategy: Setters           # only lines carrying a $imagepolicy marker change
+SYNFRA_BLOCK_END
+
+mkdir -p "$(dirname ir-ip.yaml)"
+cat > ir-ip.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  image: ghcr.io/stefanprodan/podinfo
+  interval: 5m
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: podinfo
+  policy:
+    semver:
+      range: ">=6.0.0 <7.0.0"   # newest 6.x release
+SYNFRA_BLOCK_END
+
+kubectl apply -f ir-ip.yaml; echo "exit=$?"
+kubectl wait -n flux-system --for=condition=Ready imagerepository/podinfo --timeout=300s; echo "wait exit=$?"
+kubectl wait -n flux-system --for=condition=Ready imagepolicy/podinfo --timeout=300s; echo "wait exit=$?"
+kubectl get imagerepository podinfo -n flux-system -o jsonpath='{.status.lastScanResult.tagCount}{" tags scanned\n"}'
+kubectl get imagepolicy podinfo -n flux-system -o jsonpath='{"latestRef: "}{.status.latestRef.name}{":"}{.status.latestRef.tag}{"\n"}'
+echo "## the whole image block (ImageUpdateAutomation included): server dry run, strict field validation"
+kubectl apply --dry-run=server --validate=strict -f image.yaml; echo "exit=$?"
+# ---- output ----
+## versions
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+## flux CLI v2.10.2 (checksum-verified)
+flux_2.10.2_linux_amd64.tar.gz: OK
+flux: v2.10.2
+## flux install with the optional image controllers (the lesson's --components-extra)
+✔ notification-controller: deployment ready
+✔ source-controller: deployment ready
+✔ install finished
+NAME                          IMAGE
+helm-controller               ghcr.io/fluxcd/helm-controller:v1.7.3
+image-automation-controller   ghcr.io/fluxcd/image-automation-controller:v1.3.1
+image-reflector-controller    ghcr.io/fluxcd/image-reflector-controller:v1.3.1
+kustomize-controller          ghcr.io/fluxcd/kustomize-controller:v1.10.3
+notification-controller       ghcr.io/fluxcd/notification-controller:v1.10.2
+source-controller             ghcr.io/fluxcd/source-controller:v1.10.3
+## fluxcd/fundamentals.md HelmRepository + HelmRelease, applied for real
+helmrepository.source.toolkit.fluxcd.io/podinfo created
+helmrelease.helm.toolkit.fluxcd.io/podinfo created
+exit=0
+helmrelease.helm.toolkit.fluxcd.io/podinfo condition met
+wait exit=0
+## the lesson's bash block, as written
+NAMESPACE  	NAME   	REVISION	SUSPENDED	READY	MESSAGE                                                                                       
+flux-system	podinfo	6.17.0  	False    	True 	Helm install succeeded for release production/production-podinfo.v1 with chart podinfo@6.17.0	
+► annotating HelmRepository podinfo in flux-system namespace
+✔ HelmRepository annotated
+◎ waiting for HelmRepository reconciliation
+✔ fetched revision sha256:c8f8181ef0eafc6f5deaa22a7974ff7ebca1b06769605dd02b0fcb128c78b9d0
+► annotating HelmChart flux-system-podinfo in flux-system namespace
+✔ HelmChart annotated
+◎ waiting for HelmChart reconciliation
+✔ fetched revision 6.17.0
+► annotating HelmRelease podinfo in flux-system namespace
+✔ HelmRelease annotated
+◎ waiting for HelmRelease reconciliation
+✔ applied revision 6.17.0
+exit=0
+NAME                 READY   IMAGE
+production-podinfo   2       ghcr.io/stefanprodan/podinfo:6.17.0
+podinfo 6.17.0
+## fluxcd/fundamentals.md ImageRepository + ImagePolicy, applied for real (scans ghcr.io)
+imagerepository.image.toolkit.fluxcd.io/podinfo created
+imagepolicy.image.toolkit.fluxcd.io/podinfo created
+exit=0
+imagerepository.image.toolkit.fluxcd.io/podinfo condition met
+wait exit=0
+imagepolicy.image.toolkit.fluxcd.io/podinfo condition met
+wait exit=0
+109 tags scanned
+latestRef: ghcr.io/stefanprodan/podinfo:6.17.0
+## the whole image block (ImageUpdateAutomation included): server dry run, strict field validation
+imagerepository.image.toolkit.fluxcd.io/podinfo unchanged (server dry run)
+imagepolicy.image.toolkit.fluxcd.io/podinfo unchanged (server dry run)
+imageupdateautomation.image.toolkit.fluxcd.io/flux-system created (server dry run)
+exit=0
+exit=0

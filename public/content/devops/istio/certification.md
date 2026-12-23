@@ -62,7 +62,7 @@ istioctl kube-inject -f deploy.yaml | kubectl apply -f -
 # VirtualService/DestinationRule pairing from the Fundamentals tab,
 # which is why Traffic Management is worth practicing hands-on, not
 # just reading about
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata: { name: reviews }
 spec:
@@ -75,7 +75,7 @@ spec:
           weight: 20
       retries: { attempts: 3, perTryTimeout: 2s, retryOn: 5xx }
 ---
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata: { name: reviews }
 spec:

@@ -32,7 +32,8 @@ For a one-off production investigation — "which process is opening this specif
 
 ```bash
 # Trace every TCP connection attempt in real time, printing process name and destination
-bpftrace -e 'kprobe:tcp_connect { printf("%s -> %s\n", comm, ntop(args->daddr)); }'
+# (a kprobe has no named args: cast arg0, the struct sock *, to read the address)
+bpftrace -e 'kprobe:tcp_connect { $sk = (struct sock *)arg0; printf("%s -> %s\n", comm, ntop($sk->__sk_common.skc_daddr)); }'
 
 # Count syscalls by process name over a fixed window — useful for spotting
 # an unexpectedly syscall-heavy process during a performance investigation

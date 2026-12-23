@@ -237,13 +237,13 @@ uniq -c sorted.txt                 # count consecutive duplicates
 ## Try It (2 Minutes)
 
 1. In a terminal, create `greet.sh`:
-   ```bash
-   #!/bin/bash
-   name="${1:-World}"
-   if [[ "$name" == "World" ]]; then
-       echo "No name given — greeting the whole world instead."
-   fi
-   echo "Hello, $name!"
-   ```
+```bash
+#!/bin/bash
+name="${1:-World}"
+if [[ "$name" == "World" ]]; then
+    echo "No name given — greeting the whole world instead."
+fi
+echo "Hello, $name!"
+```
 2. Run `bash greet.sh` (no argument) — notice it falls back to `"World"` and prints the extra line, because `${1:-World}` means "use argument 1, or default to World if it wasn't given."
 3. Run `bash greet.sh Alice` — now `$name` is `"Alice"`, the `if` branch is false, and only the greeting prints. That one `${1:-default}` pattern is exactly what `check_dependency` and the other functions above use to make a script safe to call with or without optional input.

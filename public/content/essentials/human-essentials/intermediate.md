@@ -18,23 +18,12 @@
 Desk workers, developers, office professionals — you are performing one of the most physically damaging lifestyles humans have ever lived. Not dramatically dangerous, but slowly and steadily: back problems, cardiovascular risk, metabolic syndrome, mental health decline. The good news: even small consistent movement reverses almost all of it.
 
 
-🚶
-30 min daily walk
-
-🧘
-Morning yoga/stretch
-
-💪
-Bodyweight strength
-
-🚴
-Cycling or swimming
-
-🧗
-Weekend activity
-
-🤸
-Office desk exercises
+- 🚶 30 min daily walk
+- 🧘 Morning yoga/stretch
+- 💪 Bodyweight strength
+- 🚴 Cycling or swimming
+- 🧗 Weekend activity
+- 🤸 Office desk exercises
 
 #### The minimum effective dose
 

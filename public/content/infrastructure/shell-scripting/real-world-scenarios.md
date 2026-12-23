@@ -13,42 +13,42 @@ A note on framing: Scenario 1 below is a real, publicly documented incident (Git
 **Shell-scripting-relevant lessons — and what to actually write:**
 
 - **Make the destructive command harder to run by accident.** A one-line safety wrapper goes a long way:
-  ```bash
-  confirm_destructive() {
-      local target="$1"
-      read -rp "About to run a destructive operation against: $target
+```bash
+confirm_destructive() {
+    local target="$1"
+    read -rp "About to run a destructive operation against: $target
 Type the hostname to confirm: " confirmed
-      [[ "$confirmed" == "$target" ]] || { echo "Aborted — confirmation did not match."; exit 1; }
-  }
-  confirm_destructive "$(hostname)"
-  rm -rf "${DATA_DIR:?DATA_DIR must be set}"
-  ```
+    [[ "$confirmed" == "$target" ]] || { echo "Aborted — confirmation did not match."; exit 1; }
+}
+confirm_destructive "$(hostname)"
+rm -rf "${DATA_DIR:?DATA_DIR must be set}"
+```
   Note the `${DATA_DIR:?...}` guard — if `DATA_DIR` is ever unset, this fails loudly instead of expanding to an empty string and running `rm -rf` on the wrong path.
 
 - **Make environments visually distinguishable at the shell level.** One of GitLab's own follow-up actions was color-coding the prompt (`PS1`) by environment, and showing the fully-qualified hostname instead of a short name that two servers might share:
-  ```bash
-  # In /etc/profile.d/ or ~/.bashrc on production hosts
-  if [[ "$(hostname -f)" == *prod* ]]; then
-      PS1='\[\033[1;31m\]\u@\H (PRODUCTION)\[\033[0m\]:\w\$ '
-  else
-      PS1='\[\033[1;33m\]\u@\H (staging)\[\033[0m\]:\w\$ '
-  fi
-  ```
+```bash
+# In /etc/profile.d/ or ~/.bashrc on production hosts
+if [[ "$(hostname -f)" == *prod* ]]; then
+    PS1='\[\033[1;31m\]\u@\H (PRODUCTION)\[\033[0m\]:\w\$ '
+else
+    PS1='\[\033[1;33m\]\u@\H (staging)\[\033[0m\]:\w\$ '
+fi
+```
 
 - **A backup you haven't restored from is a hypothesis, not a backup.** A scheduled script that actually attempts a restore (to a scratch environment) and alerts on failure catches silent breakage before you need the backup for real:
-  ```bash
-  #!/usr/bin/env bash
-  set -euo pipefail
-  # Nightly: restore last backup to a throwaway DB and verify row counts look sane
-  LATEST=$(aws s3 ls s3://backups/postgres/ | sort | tail -n1 | awk '{print $4}')
-  pg_restore -d restore_test_db "/tmp/${LATEST}" || {
-      curl -X POST "$SLACK_WEBHOOK" -d "{\"text\":\"🔴 Backup restore test FAILED for ${LATEST}\"}"
-      exit 1
-  }
-  ROWS=$(psql -d restore_test_db -tAc "SELECT count(*) FROM projects;")
-  [[ "$ROWS" -gt 0 ]] || { curl -X POST "$SLACK_WEBHOOK" -d "{\"text\":\"🔴 Restored backup has 0 rows — investigate\"}"; exit 1; }
-  echo "Backup restore test passed: $ROWS rows in projects table"
-  ```
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+# Nightly: restore last backup to a throwaway DB and verify row counts look sane
+LATEST=$(aws s3 ls s3://backups/postgres/ | sort | tail -n1 | awk '{print $4}')
+pg_restore -d restore_test_db "/tmp/${LATEST}" || {
+    curl -X POST "$SLACK_WEBHOOK" -d "{\"text\":\"🔴 Backup restore test FAILED for ${LATEST}\"}"
+    exit 1
+}
+ROWS=$(psql -d restore_test_db -tAc "SELECT count(*) FROM projects;")
+[[ "$ROWS" -gt 0 ]] || { curl -X POST "$SLACK_WEBHOOK" -d "{\"text\":\"🔴 Restored backup has 0 rows — investigate\"}"; exit 1; }
+echo "Backup restore test passed: $ROWS rows in projects table"
+```
 
 ---
 
