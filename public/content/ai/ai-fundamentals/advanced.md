@@ -27,10 +27,10 @@ def run_evals(test_cases: list[EvalCase], model: str = MODEL):
     for case in test_cases:
         response = client.messages.create(
             model=model,
-            max_tokens=500,
+            max_tokens=1024,
             messages=[{"role": "user", "content": case.input}]
         )
-        output = response.content[0].text
+        output = "".join(b.text for b in response.content if b.type == "text")
 
         # Check keyword presence
         keyword_score = sum(
@@ -101,7 +101,7 @@ def call_claude_with_retry(messages: list, model: str = MODEL) -> str:
         max_tokens=1024,
         messages=messages
     )
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 
 # Model fallback chain
 def call_with_fallback(messages: list) -> str:
@@ -154,7 +154,7 @@ r = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}]
 )
-text = r.content[0].text
+text = "".join(b.text for b in r.content if b.type == "text")
 tokens_used = r.usage.input_tokens + r.usage.output_tokens
 
 # Streaming

@@ -45,7 +45,7 @@ def rag_query(question: str, k: int = 5) -> str:
             f"Context:\n{context}\n\nQuestion: {question}\n\n"
             "Answer based only on the context above."}]
     )
-    return r.content[0].text
+    return "".join(b.text for b in r.content if b.type == "text")
 
 # ── CHUNKING QUICK REFERENCE ──────────────────────────────
 # Fixed size:     chunk_size=500, overlap=50  (simple, good enough)

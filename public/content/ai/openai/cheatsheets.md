@@ -20,11 +20,8 @@ r = client.chat.completions.create(
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user",   "content": "What is Docker?"}
     ],
-    temperature=0.7,     # 0=deterministic, 1=creative
-    max_tokens=500,
-    top_p=1.0,
-    frequency_penalty=0, # Reduce repetition (0.5 is good)
-    presence_penalty=0   # Encourage new topics
+    reasoning_effort="low",  # GPT-6 models are reasoning models: set effort, not temperature/top_p
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 text = r.choices[0].message.content
 tokens = r.usage.total_tokens

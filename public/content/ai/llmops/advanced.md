@@ -67,7 +67,7 @@ def safe_complete(user_input: str, system: str = "") -> str:
         system=system,
         messages=[{"role": "user", "content": user_input}]
     )
-    output = response.content[0].text
+    output = "".join(b.text for b in response.content if b.type == "text")
     
     is_safe, reason = guardrails.check_output(output)
     if not is_safe:

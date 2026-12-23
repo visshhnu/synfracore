@@ -85,7 +85,7 @@ def generate_with_critique(task: str, iterations: int = 2) -> str:
             model=MODEL, max_tokens=2000,
             messages=messages
         )
-        output = response.content[0].text
+        output = "".join(b.text for b in response.content if b.type == "text")
         messages.append({"role": "assistant", "content": output})
 
         if i < iterations - 1:

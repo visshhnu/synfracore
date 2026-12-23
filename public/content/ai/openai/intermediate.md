@@ -68,7 +68,7 @@ response = client.chat.completions.create(
             }
         ]
     }],
-    max_tokens=1000
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 print(response.choices[0].message.content)
 

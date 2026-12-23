@@ -32,7 +32,7 @@ def chat(messages: list) -> str:
         system=SYSTEM_PROMPT,
         messages=messages
     )
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 
 st.title("DevOps Assistant")
 
@@ -102,13 +102,13 @@ class DocumentQA:
 
         response = client.messages.create(
             model=MODEL,
-            max_tokens=800,
+            max_tokens=1024,
             system="Answer questions based ONLY on the provided context. Say you do not have that information if it is not in the context.",
             messages=[{"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}]
         )
 
         return {
-            "answer": response.content[0].text,
+            "answer": "".join(b.text for b in response.content if b.type == "text"),
             "sources": [d.metadata.get("source", "Document") for d in relevant_docs]
         }
 ```

@@ -77,8 +77,8 @@ response = client.chat.completions.create(
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Explain PDGM home health coding in 3 bullet points."}
     ],
-    temperature=0.3,
-    max_tokens=500,
+    reasoning_effort="low",  # GPT-6 models are reasoning models: set effort, not temperature/top_p
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 answer = response.choices[0].message.content
 # Track token counts, not a hard-coded price — rates change by model and

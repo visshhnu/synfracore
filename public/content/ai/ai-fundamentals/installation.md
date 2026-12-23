@@ -38,14 +38,14 @@ echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' >> ~/.bashrc
 # Test the key
 pip install anthropic
 python3 -c "
-import anthropic
+import os, anthropic
 client = anthropic.Anthropic()
 msg = client.messages.create(
-    model=MODEL,
-    max_tokens=100,
+    model=os.environ['LLM_MODEL'],
+    max_tokens=1024,
     messages=[{'role': 'user', 'content': 'Say hello!'}]
 )
-print(msg.content[0].text)
+print(''.join(b.text for b in msg.content if b.type == 'text'))
 "
 # Should print a greeting
 ```

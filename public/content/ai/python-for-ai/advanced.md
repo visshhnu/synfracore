@@ -14,10 +14,10 @@ client = AsyncAnthropic(api_key="...")
 
 async def call_one(prompt: str) -> str:
     response = await client.messages.create(
-        model=MODEL, max_tokens=500,
+        model=MODEL, max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 
 async def call_many(prompts: list[str]) -> list[str]:
     return await asyncio.gather(*[call_one(p) for p in prompts])
@@ -40,7 +40,7 @@ def run_agent(user_message: str, tools: dict, max_iterations: int = 10) -> str:
             messages=messages, tools=list(tools.values()),
         )
         if response.stop_reason != "tool_use":
-            return response.content[0].text  # model gave a final answer
+            return "".join(b.text for b in response.content if b.type == "text")  # model gave a final answer
 
         tool_call = next(b for b in response.content if b.type == "tool_use")
         result = tools[tool_call.name]["fn"](**tool_call.input)

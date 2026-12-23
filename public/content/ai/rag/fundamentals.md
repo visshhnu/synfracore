@@ -157,7 +157,7 @@ Always cite which source document you used.""",
             "content": f"Context:\n{context}\n\nQuestion: {question}"
         }]
     )
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 ```
 
 **Common mistake + fix:** Forgetting the `dist < 0.8` similarity-threshold filter and feeding the model whatever came back, even when nothing retrieved was actually relevant. Fix: always have a "nothing relevant found" path — an LLM handed irrelevant context will often still try to answer from it, which looks like a wrong answer, not a missing one. The `0.8` cutoff itself isn't portable: it has to be re-tuned any time the distance metric or embedding model changes, since cosine distance, Euclidean distance, and different embedding models all produce numbers on different scales.

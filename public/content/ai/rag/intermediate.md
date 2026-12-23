@@ -148,7 +148,7 @@ Always quote the relevant part of the source.""",
     )
 
     return {
-        "answer": response.content[0].text,
+        "answer": "".join(b.text for b in response.content if b.type == "text"),
         "sources": list(set(c.metadata.get("source") for c in retrieve_and_rerank(question))),
         "tokens_used": response.usage.input_tokens + response.usage.output_tokens
     }

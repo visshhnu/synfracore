@@ -21,10 +21,10 @@ client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 response = client.messages.create(
     model=MODEL,
-    max_tokens=500,
+    max_tokens=1024,
     messages=[{"role": "user", "content": "Your prompt here"}],
 )
-print(response.content[0].text)
+print("".join(b.text for b in response.content if b.type == "text"))
 ```
 
 ## Streaming

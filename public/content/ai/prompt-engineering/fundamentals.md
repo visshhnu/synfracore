@@ -34,7 +34,7 @@ response = client.messages.create(
 # Few-shot — provide examples (much more reliable)
 response = client.messages.create(
     model=MODEL,
-    max_tokens=100,
+    max_tokens=1024,
     messages=[{
         "role": "user",
         "content": """Classify sentiment as POSITIVE, NEGATIVE, or NEUTRAL.
@@ -101,7 +101,7 @@ Return format: {"title": "", "company": "", "location": "", "remote_type": "", "
 )
 
 import json
-data = json.loads(response.content[0].text)
+data = json.loads("".join(b.text for b in response.content if b.type == "text"))
 ```
 
 ## Chain of Thought (CoT)

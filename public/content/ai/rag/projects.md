@@ -58,7 +58,7 @@ If the answer is not in the context, say so clearly.""",
         )
 
         return {
-            "answer": response.content[0].text,
+            "answer": "".join(b.text for b in response.content if b.type == "text"),
             "sources": [doc.metadata.get("source") for doc, _ in relevant],
             "cost": f"${(response.usage.input_tokens * 0.00025 + response.usage.output_tokens * 0.00125) / 1000:.4f}",
         }

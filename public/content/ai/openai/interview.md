@@ -16,8 +16,8 @@ response = client.chat.completions.create(
         {"role": "system", "content": "You are a DevOps expert."},
         {"role": "user", "content": "Explain Kubernetes pods"}
     ],
-    temperature=0.7,        # 0=deterministic, 2=creative
-    max_tokens=1000,
+    reasoning_effort="low",  # GPT-6 models are reasoning models: set effort, not temperature/top_p
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 print(response.choices[0].message.content)
 print(response.usage)  # prompt_tokens, completion_tokens, total_tokens

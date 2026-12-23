@@ -76,7 +76,7 @@ message = client.messages.create(
         {"role": "user", "content": "Explain Docker in 3 sentences."}
     ]
 )
-print(message.content[0].text)
+print("".join(b.text for b in message.content if b.type == "text"))
 ```
 
 :::tip Cost Estimation

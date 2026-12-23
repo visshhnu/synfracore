@@ -79,7 +79,7 @@ message = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Explain Docker in 3 sentences."}]
 )
-print(message.content[0].text)
+print("".join(b.text for b in message.content if b.type == "text"))
 ```
 
 :::info SynfraAI vs. the raw provider APIs

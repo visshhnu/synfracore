@@ -206,12 +206,15 @@ const LAMBDA_RULES = [
  * retired), AWS (MLS-C01 last exam March 31, 2026), Microsoft Learn (AI-102
  * retired; AI-900 retired June 30, 2026, replaced by AI-901), tensorflow.org
  * (TensorFlow Developer Certificate exam closed), vLLM docs ("vllm serve").
- * A line passes when it says the item is shut down, retired or replaced. */
+ * A line passes when it says the item is shut down, retired or replaced.
+ * LESSON9b: a Claude reply must not be read as content[0].text (thinking
+ * blocks can come first; platform.claude.com thinking docs, 2026-12-23). */
 const AI_GONE = /shut(s)? ?down|shutdown|retir|deprecat|replac|closed|archived|last (day|exam)/i;
 const AI_RULES = [
   { re: /\b(gpt-4o(-mini)?|gpt-3\.5-turbo|gpt-4-turbo|o3-mini|o4-mini|dall-e-[23])\b|["'`](o1|o3|gpt-4)["'`]|model\s*[=:]\s*["']?(o1|o3|gpt-4)\b(?![.\w-])/i, unless: AI_GONE, why: "shut-down OpenAI model id: use a current model from developers.openai.com/api/docs/models (gpt-4o/gpt-4o-mini → gpt-6-luna; see the deprecations page)" },
   { re: /\bclaude-(instant|2|3)\b|\bclaude-3-[57]-|\bclaude-(sonnet|opus)-4-(20250514|1|5)\b|\bclaude-instant-/i, unless: AI_GONE, why: "retired Claude model id: use a current id from platform.claude.com/docs/en/about-claude/models/overview" },
   { re: /\bMLS-C01\b|\bML Specialty\b|Machine Learning\s*[–-]\s*Specialty|\bAI-102\b|\bAI-900\b|TensorFlow Developer Certificate/i, unless: AI_GONE, why: "retired AI certification (MLS-C01 last exam Mar 31, 2026; AI-102 retired; AI-900 → AI-901; TensorFlow Developer Certificate closed): say it is retired, or name the current one" },
+  { re: /\.content\[0\](\.text\b|\[["']text["']\])/, unless: /instead of|do not|don't/i, why: "Claude reply read as content[0].text: current Claude models can return a thinking block first — join the text blocks by type (platform.claude.com thinking docs, read 2026-12-23)" },
   { re: /vllm\.entrypoints\.openai\.api_server/, unless: /legacy|older form/i, why: "vLLM's docs start the OpenAI-compatible server with \"vllm serve <model>\"" },
 ];
 /** AI_RULES hits, line by line. */
@@ -378,9 +381,9 @@ function selfTest() {
   for (const s of lamGood) if (lambdaScan(s).length) fails.push(`self-test: lambda false alarm (${lambdaScan(s)[0].why}): ${s}`);
   const aiBad = ['    model="gpt-4o-mini",', "# Models: gpt-4o ($2.50/$10), o1 ($15/$60)", "  gpt-3.5-turbo       — legacy, cheapest", 'r = client.chat.completions.create(model="o1", messages=m)', "model: 'gpt-4'", "    model=\"dall-e-3\",",
     'client.messages.create(model="claude-3-5-sonnet-20241022")', "model='claude-sonnet-4-5'", "claude-3-haiku-20240307 is the cheapest", "| **AWS Certified ML Specialty** | AWS | $300 |", "| **Microsoft AI-900** | Microsoft | $165 |", "Azure AI Engineer (AI-102) covers Azure OpenAI", "TensorFlow Developer Certificate: coding exam",
-    "python -m vllm.entrypoints.openai.api_server --model m"];
+    "python -m vllm.entrypoints.openai.api_server --model m", "    return response.content[0].text", "print(msg.content[0]['text'])"];
   const aiGood = ["  gpt-4o, gpt-4o-mini — shut down Jan 14, 2027 (gpt-6-luna)", 'model="gpt-6-luna",  # replaces gpt-4o-mini, which shuts down Jan 14, 2027', "o1 = 0o123     # = 83", "model=OPENAI_MODEL", 'model="gpt-6.3-astra"', 'model="claude-sonnet-5-6"', 'model="claude-haiku-4-5"', "claude-sonnet-4-6",
-    "AWS Certified Machine Learning – Specialty (MLS-C01) is retired", "AI-901 (replaced AI-900 on June 30, 2026)", "The TensorFlow Developer Certificate exam is closed", "vllm serve meta-llama/Meta-Llama-3-8B-Instruct", "o3 is a letter-digit pair in prose", "GPT-4 tokenizer"];
+    "AWS Certified Machine Learning – Specialty (MLS-C01) is retired", "AI-901 (replaced AI-900 on June 30, 2026)", "The TensorFlow Developer Certificate exam is closed", "vllm serve meta-llama/Meta-Llama-3-8B-Instruct", "o3 is a letter-digit pair in prose", "GPT-4 tokenizer", '    return "".join(b.text for b in response.content if b.type == "text")', "read text blocks by type instead of content[0], and leave max_tokens room"];
   for (const s of aiBad) if (aiScan(s).length === 0) fails.push(`self-test: ai not caught: ${s}`);
   for (const s of aiGood) if (aiScan(s).length) fails.push(`self-test: ai false alarm (${aiScan(s)[0].why}): ${s}`);
   const kbBad = ["Kubenet: overlay, limited scale", "az aks create ... --network-plugin kubenet"];

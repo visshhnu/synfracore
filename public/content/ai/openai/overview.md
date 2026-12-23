@@ -78,11 +78,8 @@ response = client.chat.completions.create(
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Explain quantum entanglement simply."}
     ],
-    temperature=0.7,        # 0=deterministic, 2=very random
-    max_tokens=500,
-    top_p=1.0,
-    frequency_penalty=0.0,  # reduce word repetition
-    presence_penalty=0.0,   # encourage new topics
+    reasoning_effort="low",  # GPT-6 models are reasoning models: set effort, not temperature/top_p
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 print(response.choices[0].message.content)
 print(f"Tokens used: {response.usage.total_tokens}")

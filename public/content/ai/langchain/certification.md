@@ -22,7 +22,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
 # BASIC CHAIN (LCEL pipe syntax)
-llm = ChatOpenAI(model=OPENAI_MODEL, temperature=0)
+llm = ChatOpenAI(model=OPENAI_MODEL)  # temperature left unset: LangChain then omits it, and its ChatOpenAI guard drops a custom value only for o1/gpt-5, not GPT-6 (langchain_openai source, read 2026-12-23)
 prompt = ChatPromptTemplate.from_template("Translate to French: {text}")
 chain = prompt | llm | StrOutputParser()
 result = chain.invoke({"text": "Hello world"})

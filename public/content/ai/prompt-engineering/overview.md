@@ -192,13 +192,13 @@ def reliable_answer(question: str, n: int = 5) -> str:
     for _ in range(n):
         response = client.messages.create(
             model=MODEL,
-            max_tokens=100,
+            max_tokens=1024,
             messages=[{
                 "role": "user",
                 "content": f"{question}\n\nAnswer with just: YES or NO"
             }]
         )
-        answers.append(response.content[0].text.strip())
+        answers.append("".join(b.text for b in response.content if b.type == "text").strip())
 
     # Return majority answer
     return max(set(answers), key=answers.count)
@@ -345,11 +345,11 @@ def evaluate_prompt(prompt_template, test_cases, model=MODEL):
     for case in test_cases:
         response = client.messages.create(
             model=model,
-            max_tokens=500,
+            max_tokens=1024,
             system=prompt_template,
             messages=[{"role": "user", "content": case["input"]}]
         )
-        text = response.content[0].text
+        text = "".join(b.text for b in response.content if b.type == "text")
 
         score = 0
         # Check required keywords

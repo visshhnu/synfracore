@@ -29,8 +29,8 @@ response = client.chat.completions.create(
         {"role": "system", "content": "You are a helpful coding assistant."},
         {"role": "user", "content": "Write a Python function to reverse a string"},
     ],
-    temperature=0.3,     # 0=deterministic, 1=balanced, 2=creative
-    max_tokens=500,
+    reasoning_effort="low",  # GPT-6 models are reasoning models: set effort, not temperature/top_p
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 print(response.choices[0].message.content)
 print(f"Tokens: {response.usage.total_tokens}")
@@ -137,7 +137,9 @@ response = client.chat.completions.create(
 ## Revision Notes
 ```
 CHAT COMPLETIONS: messages array → system/user/assistant roles
-temperature: 0=deterministic (structured tasks) | 1=balanced | 2=creative
+reasoning_effort: none | low | medium (default) | high | xhigh | max (GPT-6 reasoning models)
+max_completion_tokens: output limit incl. reasoning tokens (max_tokens is deprecated)
+temperature/top_p: omit on GPT-6 at default effort — a custom value can be rejected
 
 FUNCTION CALLING:
   Define JSON schema → model returns {name, arguments} → execute → feed back

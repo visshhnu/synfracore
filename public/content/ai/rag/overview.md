@@ -174,7 +174,7 @@ MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's d
 class RAGPipeline:
     def __init__(self, persist_dir: str = "./vectorstore"):
         self.embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-        self.llm = ChatOpenAI(model=MODEL, temperature=0)
+        self.llm = ChatOpenAI(model=MODEL)  # temperature left unset: LangChain then omits it, and its ChatOpenAI guard drops a custom value only for o1/gpt-5, not GPT-6 (langchain_openai source, read 2026-12-23)
         self.persist_dir = persist_dir
         self.vectorstore = None
 

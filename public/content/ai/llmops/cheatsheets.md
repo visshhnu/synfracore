@@ -37,7 +37,7 @@ def call_with_retry(messages: list, model=MODEL) -> str:
     r = anthropic.Anthropic().messages.create(
         model=model, max_tokens=1024, messages=messages
     )
-    return r.content[0].text
+    return "".join(b.text for b in r.content if b.type == "text")
 
 # ── CACHING ───────────────────────────────────────────────
 import hashlib, json

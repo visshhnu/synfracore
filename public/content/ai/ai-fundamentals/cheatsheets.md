@@ -67,8 +67,8 @@ client = OpenAI()  # OPENAI_API_KEY env var
 r = client.chat.completions.create(
     model=OPENAI_MODEL,
     messages=[{"role": "user", "content": "Hello"}],
-    temperature=0.7,
-    max_tokens=500
+    reasoning_effort="low",  # GPT-6 models are reasoning models: set effort, not temperature/top_p
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 text = r.choices[0].message.content
 

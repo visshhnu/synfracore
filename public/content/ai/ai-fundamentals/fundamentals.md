@@ -133,7 +133,7 @@ message = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Explain transformer attention"}]
 )
-print(message.content[0].text)
+print("".join(b.text for b in message.content if b.type == "text"))
 
 # Cost estimation
 # Claude Opus 4.6: $15 per 1M input tokens, $75 per 1M output tokens

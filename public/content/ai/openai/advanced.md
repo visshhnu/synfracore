@@ -62,11 +62,14 @@ response = client.chat.completions.create(
 # and which model is "recommended default" all change over time.
 
 # ── API PATTERNS ──────────────────────────────────────────
-# Temperature: 0=deterministic, 0.7=balanced, 1=creative
-# max_tokens:  Hard limit on output length
-# top_p:       0.9=nucleus sampling (use temperature OR top_p, not both)
-# frequency_penalty: -2 to 2, reduce repetition (0.5 is good)
-# presence_penalty: -2 to 2, encourage new topics
+# reasoning_effort: none | low | medium (default) | high | xhigh | max — how long
+#                   a GPT-6 model thinks (gpt-6.3-astra has no "none")
+# max_completion_tokens: hard limit on output, reasoning tokens included
+#                   (max_tokens is deprecated; some reasoning models reject it)
+# temperature / top_p: sampling controls from non-reasoning models; with GPT-6
+#                   at its default effort, omit them (a custom value can be rejected)
+# Sources: developers.openai.com Chat Completions reference + reasoning guide,
+#          read 2026-12-23
 
 # ── KEY INTERVIEW QUESTIONS ───────────────────────────────
 # What is the difference between a standard chat model and a reasoning model?

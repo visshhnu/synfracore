@@ -86,7 +86,7 @@ def run_agent(user_question: str, max_turns: int = 10):
             messages=messages
         )
 
-        assistant_text = response.content[0].text
+        assistant_text = "".join(b.text for b in response.content if b.type == "text")
         messages.append({"role": "assistant", "content": assistant_text})
 
         # Check if agent wants to use a tool
@@ -229,7 +229,7 @@ class DevOpsAgent:
             system=self.system_prompt,
             messages=[{"role": "user", "content": task}]
         )
-        return response.content[0].text
+        return "".join(b.text for b in response.content if b.type == "text")
 
 # Specialist agents
 kubernetes_agent = DevOpsAgent(
@@ -261,13 +261,13 @@ class OrchestratorAgent:
         # Use LLM to decide which specialist to call
         routing_response = client.messages.create(
             model=MODEL,
-            max_tokens=100,
+            max_tokens=1024,
             system=f"""Route this request to the right specialist.
             Available: {list(self.specialists.keys())}
             Return ONLY the specialty name.""",
             messages=[{"role": "user", "content": user_request}]
         )
-        specialty = routing_response.content[0].text.strip().lower()
+        specialty = "".join(b.text for b in routing_response.content if b.type == "text").strip().lower()
 
         if specialty in self.specialists:
             return self.specialists[specialty].run(user_request)
@@ -321,13 +321,13 @@ class AgentMemory:
         to_summarize = self.conversation[:-10]  # Keep last 10
         summary_response = client.messages.create(
             model=MODEL,
-            max_tokens=300,
+            max_tokens=1024,
             messages=[{
                 "role": "user",
                 "content": f"Summarize this conversation concisely:\n{json.dumps(to_summarize)}"
             }]
         )
-        summary = summary_response.content[0].text
+        summary = "".join(b.text for b in summary_response.content if b.type == "text")
         self.conversation = [
             {"role": "system", "content": f"Previous conversation summary: {summary}"}
         ] + self.conversation[-10:]
@@ -354,7 +354,7 @@ def agent_with_retry(task: str, max_attempts: int = 3) -> str:
         # Reflect on failure
         reflection = client.messages.create(
             model=MODEL,
-            max_tokens=200,
+            max_tokens=1024,
             messages=[{
                 "role": "user",
                 "content": f"""This answer was invalid: {result}
@@ -363,7 +363,7 @@ def agent_with_retry(task: str, max_attempts: int = 3) -> str:
                 What went wrong and how should I improve?"""
             }]
         )
-        attempts.append({"attempt": result, "reflection": reflection.content[0].text})
+        attempts.append({"attempt": result, "reflection": "".join(b.text for b in reflection.content if b.type == "text")})
 
     return f"Failed after {max_attempts} attempts"
 

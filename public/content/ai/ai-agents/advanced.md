@@ -102,7 +102,7 @@ class MultiAgentSystem:
                 "content": f"{context}\n\nTask: {task}" if context else task
             }]
         )
-        return response.content[0].text
+        return "".join(b.text for b in response.content if b.type == "text")
     
     def _build_orchestrator(self):
         return {

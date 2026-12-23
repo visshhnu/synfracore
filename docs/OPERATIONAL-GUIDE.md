@@ -1144,6 +1144,14 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       Certificate (exam closed); (4) `vllm.entrypoints.openai.api_server`
       (the vLLM docs use `vllm serve`). A line passes when it says the item
       is shut down, retired or replaced. 285 in-memory self-tests.
+    - LESSON9b (2026-12-23) adds a 5th `AI_RULES` entry: a Claude reply read
+      as `.content[0].text` (or `.content[0]["text"]`) fails. Current Claude
+      models think by default and a thinking block can come first
+      (platform.claude.com thinking configuration page, read 2026-12-23), so
+      code joins the text blocks by type:
+      `"".join(b.text for b in response.content if b.type == "text")`. A
+      line that says "instead of" / "do not" passes, so prose that names the
+      old pattern can explain it. 289 in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -1270,6 +1278,19 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - **moto does not enforce permissions boundaries** (checked by running
       it, 2026-12-23: a delete the boundary should block succeeded), so id06
       is reviewed, not run.
+64. **`check:lab-python`** (LESSON9b, 2026-12-23) — every Python lab step
+    in `lib/data/labs/*.ts` compiles. The script loads each lab file with
+    esbuild, takes every step with `language: "python"` plus any
+    `cat > x.py << 'EOF'` heredoc inside a shell step, and runs Python's
+    `compile()` on it (source fed as UTF-8 on stdin). Why: a `\n` inside a
+    TS template literal becomes a real newline and splits a Python string
+    across two lines, which does not compile (LESSON9 fixed 4 such lines in
+    `ai.ts`, LESSON9b 6 in `data.ts`). Unlike `check:python-blocks`, it
+    FAILS when no Python 3 is found (tries python3, python, py), because
+    skipping would hide exactly this defect. 6 in-memory self-tests (3 bad,
+    3 good). 15 Python sources at LESSON9b. `devops.ts` has 41 `\n` but
+    all in ordinary double-quoted JS strings, where `\n` is the intended
+    line break: reviewed, no change.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2868,7 +2889,35 @@ writeup.
   (`py_compile`); 3 did not before, because a `\n` inside a TS template
   literal became a real newline and split the Python string (4 lines fixed
   with `\\n`).
-- **Open — flagged (2026-12-23, LESSON9).** (1) About 40 lesson code
+- **Fixed (2026-12-23, LESSON9b) — LESSON9 open items (1), (2), (6).**
+  (1) 30 lesson blocks now join Claude text blocks by type instead of
+  `content[0].text`; Claude calls with `max_tokens` under 1000 raised to
+  1024 (lessons, and the two `blogPosts.ts` calls, which already joined by
+  type), because `max_tokens` covers thinking and text together
+  (platform.claude.com thinking configuration page, read 2026-12-23).
+  `ai-fundamentals/installation.md`'s one-liner also used an undefined
+  `MODEL`: fixed. Guard: `AI_RULES` (guard 59). (2) The LESSON9 count
+  "about 28" was wrong: the real count was 11 OpenAI calls passing
+  sampling parameters or `max_tokens`, plus 2 `ChatOpenAI(temperature=0)`.
+  The Chat Completions reference (read 2026-12-23) says `max_tokens` is
+  deprecated and rejected by reasoning models (use
+  `max_completion_tokens`, which includes reasoning tokens), and to omit
+  `temperature`/`top_p` where the model and reasoning effort need the
+  default; the reasoning guide suggests reserving 25,000 tokens. The 11
+  calls now send `reasoning_effort="low"` and
+  `max_completion_tokens=25000`; `openai/advanced.md`'s API patterns and
+  `openai/certification.md`'s revision notes teach the same. The two
+  `ChatOpenAI` calls drop `temperature=0`: langchain_openai's source
+  (master, read 2026-12-23) omits `temperature` when it is None, and its
+  guard strips a custom value only for o1/gpt-5, not GPT-6. No Claude
+  example passes `temperature`/`top_p`/`top_k` (checked), and the DSPy
+  example passes none (`dspy.LM` defaults to None, dspy.ai, read
+  2026-12-23). (6) `data.ts`: 6 `print` lines fixed with `\\n`
+  (pd-lab-1 steps pd1/pd2; no run records). `devops.ts`: all 41 reviewed,
+  every one in a plain JS string, so no change and no record to refresh.
+  Guard: `check:lab-python` (guard 64). Code changed but not executed (no
+  API keys).
+- **Open — flagged (2026-12-23, LESSON9; (1), (2), (6) fixed in LESSON9b).** (1) About 40 lesson code
   blocks read `response.content[0].text`. Current Claude models think by
   default, and a thinking block can come first, so these should read text
   blocks by type (the pattern used in the lab and in the lines LESSON9

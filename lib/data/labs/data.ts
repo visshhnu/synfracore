@@ -52,10 +52,10 @@ df = pd.DataFrame({
 df.loc[np.random.choice(1000, 50), 'quantity'] = np.nan
 
 print("Shape:", df.shape)
-print("\nDtypes:\n", df.dtypes)
-print("\nMissing values:\n", df.isnull().sum())
-print("\nSample:\n", df.head())
-print("\nStats:\n", df.describe())`,
+print("\\nDtypes:\\n", df.dtypes)
+print("\\nMissing values:\\n", df.isnull().sum())
+print("\\nSample:\\n", df.head())
+print("\\nStats:\\n", df.describe())`,
         explanation: "Profile first: shape (rows/cols), dtypes (number vs string), missing values, and basic stats. This tells you data quality issues before wasting time on bad analysis." },
       { id: "pd2", title: "Clean and analyze", type: "code",
         description: "Handle missing data and generate business insights with groupby.",
@@ -78,10 +78,10 @@ by_product = df.groupby('product').agg(
 ).sort_values('revenue', ascending=False)
 print(by_product.round(2))
 
-print("\n=== PEAK HOURS ===")
+print("\\n=== PEAK HOURS ===")
 print(df.groupby('hour')['revenue'].mean().nlargest(5))
 
-print("\n=== REGIONAL PERFORMANCE ===")
+print("\\n=== REGIONAL PERFORMANCE ===")
 print(df.pivot_table(values='revenue', index='region', columns='category', aggfunc='sum').round(0))`,
         explanation: "fillna with group median is smarter than overall median. agg() with named aggregations is readable. pivot_table creates cross-tabulations. nlargest() is faster than sort_values().head()." },
     ],

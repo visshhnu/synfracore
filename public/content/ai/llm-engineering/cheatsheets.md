@@ -13,7 +13,8 @@ client = OpenAI()
 resp = client.chat.completions.create(
     model=OPENAI_MODEL,           # e.g. gpt-6-luna for cheap, gpt-6.3-astra for hard reasoning
     messages=[{"role": "system", "content": "..."}, {"role": "user", "content": "..."}],
-    temperature=0.3, max_tokens=1000
+    reasoning_effort="low",  # GPT-6 models are reasoning models: set effort, not temperature/top_p
+    max_completion_tokens=25000,  # limit includes reasoning tokens; OpenAI's reasoning guide suggests reserving 25,000
 )
 text = resp.choices[0].message.content
 tokens = resp.usage.total_tokens
@@ -34,7 +35,7 @@ msg = client.messages.create(
     model=MODEL, max_tokens=1024,
     system="...", messages=[{"role": "user", "content": "..."}]
 )
-print(msg.content[0].text)
+print("".join(b.text for b in msg.content if b.type == "text"))
 ```
 
 ## Model Selection

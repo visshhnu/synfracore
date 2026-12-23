@@ -29,7 +29,7 @@ def call_claude(prompt: str) -> str:
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}]
     )
-    return response.content[0].text
+    return "".join(b.text for b in response.content if b.type == "text")
 
 @traceable(run_type="retriever", name="vector-search")  
 def retrieve_docs(query: str) -> list:

@@ -82,7 +82,7 @@ class ConversationManager:
             messages=self.messages
         )
 
-        assistant_message = response.content[0].text
+        assistant_message = "".join(b.text for b in response.content if b.type == "text")
         self.messages.append({"role": "assistant", "content": assistant_message})
         return assistant_message
 
