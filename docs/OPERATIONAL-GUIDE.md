@@ -2827,7 +2827,8 @@ writeup.
   (`lib/data/labs/cloud.ts`) and a blog post fixed; 42 fact-corrections
   entries. **Quiz row: migration 0007 proposed (DB3, 2026-12-23)** for
   `docs/quiz-questions-cloud-strategy-foundations-security.sql` line 34
-  (its correct option said "around 15 minutes for AWS Lambda"); the seed
+  (its correct option said "around 15 minutes for AWS Lambda"; 0007 fixes
+  that option and rewords the question stem to agree with it); the seed
   file already carries the new text. **Not changed, by owner decision:**
   `docs/aws_saa_seed_paper_4.sql` line 132 (question-bank explanation,
   "maximum 15-minute execution limit"); the question-bank tables are

@@ -5,8 +5,9 @@
 -- difficulty, slugs, created_at) of the row from
 -- synfra_migrations.quiz_0007_backup, by id, then drops the backup.
 -- One transaction. Aborts (nothing changes) unless the backup holds 1 row
--- and that id still carries the full 0007 text — a row edited since 0007
--- is not overwritten. No backup table: nothing to roll back (notice).
+-- and that id still carries the full 0007 text (new question and new
+-- options) — a row edited since 0007 is not overwritten. No backup table:
+-- nothing to roll back (notice).
 -- =====================================================================
 
 BEGIN;
@@ -14,6 +15,7 @@ SET LOCAL lock_timeout = '5s';
 
 DO $$
 DECLARE b record; rc integer;
+  new_question text := 'FaaS suits simple, stateless, short-duration APIs. What commonly rules FaaS/serverless out for other workloads?';
   new_options jsonb := '["FaaS cannot be used for APIs at all", "Most FaaS execution environments impose a hard duration limit (on AWS Lambda: up to 30 minutes for on-demand Event Functions (since Nov 2026); Web Functions stay at 15 minutes; Lambda Managed Instances async/ESM up to 90 minutes), which rules FaaS out for long-running or genuinely stateful requirements", "FaaS is always more expensive than IaaS for any workload", "FaaS requires managing the underlying OS, unlike IaaS"]'::jsonb;
 BEGIN
   IF to_regclass('synfra_migrations.quiz_0007_backup') IS NULL THEN
@@ -28,7 +30,7 @@ BEGIN
      SET academy_slug = b.academy_slug, technology_slug = b.technology_slug, section_slug = b.section_slug,
          question = b.question, options = b.options, correct_index = b.correct_index,
          explanation = b.explanation, difficulty = b.difficulty, created_at = b.created_at
-   WHERE q.id = b.id AND q.question = b.question AND q.options = new_options
+   WHERE q.id = b.id AND q.question = new_question AND q.options = new_options
      AND q.correct_index = b.correct_index AND q.explanation IS NOT DISTINCT FROM b.explanation
      AND q.difficulty = b.difficulty;
   GET DIAGNOSTICS rc = ROW_COUNT;
