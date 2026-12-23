@@ -2825,11 +2825,13 @@ writeup.
   30-minute / 1,800-second maximum must name Event Functions, Web Functions
   and the 90-minute Managed Instances limit. 11 lesson lines, the cloud lab
   (`lib/data/labs/cloud.ts`) and a blog post fixed; 42 fact-corrections
-  entries. **Open (needs a reviewed migration, report only):**
-  `docs/aws_saa_seed_paper_4.sql` line 132 (question-bank explanation:
-  "maximum 15-minute execution limit") and
+  entries. **Quiz row: migration 0007 proposed (DB3, 2026-12-23)** for
   `docs/quiz-questions-cloud-strategy-foundations-security.sql` line 34
-  (quiz correct answer: "around 15 minutes for AWS Lambda").
+  (its correct option said "around 15 minutes for AWS Lambda"); the seed
+  file already carries the new text. **Not changed, by owner decision:**
+  `docs/aws_saa_seed_paper_4.sql` line 132 (question-bank explanation,
+  "maximum 15-minute execution limit"); the question-bank tables are
+  off-limits.
 - **Open — flagged (2026-12-23, LESSON8).** (1)
   `app/certifications/[id]/page.tsx` exam formats, prices, passing scores
   and domain weights are unchecked hard-coded values (no
