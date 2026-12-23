@@ -2825,7 +2825,9 @@ writeup.
   30-minute / 1,800-second maximum must name Event Functions, Web Functions
   and the 90-minute Managed Instances limit. 11 lesson lines, the cloud lab
   (`lib/data/labs/cloud.ts`) and a blog post fixed; 42 fact-corrections
-  entries. **Quiz row: migration 0007 proposed (DB3, 2026-12-23)** for
+  entries. **Quiz row: migration 0007 applied by the owner 2026-12-23 (DB3;
+  from main d795c23, `psql -f`; verify/0007 after: same id, state new;
+  `check:db-drift` PASS on `supabase/schema/prod-schema-2026-12-24.sql`)** for
   `docs/quiz-questions-cloud-strategy-foundations-security.sql` line 34
   (its correct option said "around 15 minutes for AWS Lambda"; 0007 fixes
   that option and rewords the question stem to agree with it); the seed

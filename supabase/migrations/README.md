@@ -54,7 +54,7 @@ Conventions:
 | 0004 | `0004_relink_user_id_exact_body.sql` — re-creates `relink_user_id()` with 0001's exact body (production stored it without the comments and with CRLF via the SQL Editor); EXECUTE service_role only, checked. Rollback restores production's CRLF body (stored `-text`) | **applied 2026-12-16** (`psql -f`) |
 | 0005 | `0005_fix_loki_quiz_questions.sql` — data only: corrects the 6 Promtail-era devops/loki rows in `quiz_questions` (seed lines 35, 37, 39, 42, 47, 48) in place, same ids; full rows saved to `synfra_migrations.quiz_0005_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup, then drops it. Check: `verify/0005_fix_loki_quiz_questions.sql` | **applied 2026-12-22** (`psql -f`) |
 | 0006 | `0006_fix_k8s_openshift_quiz_questions.sql` — data only: corrects 6 devops quiz rows flagged by the LESSON4 scan (openshift-python-shell lines 47, 48, 68, 76; docker-kubernetes line 43; terraform-ansible-helm line 83) in place, same ids; full rows saved to `synfra_migrations.quiz_0006_backup` first; aborts unless all 6 are exactly the old text (or all already the new text). Rollback restores every column from the backup (refusing a row edited since), then drops it. Check: `verify/0006_fix_k8s_openshift_quiz_questions.sql` | **applied 2026-12-23** (`psql -f`) |
-| 0007 | `0007_fix_cloud_lambda_quiz_question.sql` — data only: corrects 1 cloud quiz row (cloud-strategy-foundations-security line 34, whose correct option said Lambda stops "around 15 minutes") in place, same id; `question` and `options` change (the stem is reworded so it agrees with the corrected answer; owner Lambda wording, LESSON8 follow-up 2); aborts if another row already holds the new question (UNIQUE key); full row saved to `synfra_migrations.quiz_0007_backup` first; aborts unless the row is exactly the old text (or already the new text). No question-bank table is touched. Rollback restores every column from the backup (refusing a row edited since), then drops it. Check: `verify/0007_fix_cloud_lambda_quiz_question.sql` | proposed |
+| 0007 | `0007_fix_cloud_lambda_quiz_question.sql` — data only: corrects 1 cloud quiz row (cloud-strategy-foundations-security line 34, whose correct option said Lambda stops "around 15 minutes") in place, same id; `question` and `options` change (the stem is reworded so it agrees with the corrected answer; owner Lambda wording, LESSON8 follow-up 2); aborts if another row already holds the new question (UNIQUE key); full row saved to `synfra_migrations.quiz_0007_backup` first; aborts unless the row is exactly the old text (or already the new text). No question-bank table is touched. Rollback restores every column from the backup (refusing a row edited since), then drops it. Check: `verify/0007_fix_cloud_lambda_quiz_question.sql` | **applied 2026-12-23** (`psql -f`) |
 
 How to apply a proposed migration (owner): full backup first
 (`npm run backup:full`), `check:db-drift` PASS on a fresh dump, run the
@@ -115,4 +115,13 @@ Apply log:
   `check:db-drift` against it, with and without `--with-proposed`:
   **PASS**, 719/719 objects, 0 differences (0006 is data only; the file
   differs from the 2026-12-22 dump only in pg_dump's per-run `\restrict`
+  lines).
+- **0007, 2026-12-23 (owner, from main d795c23):** run with `psql -f`.
+  `verify/0007` before: 1 row, state old, no backup table. Output ends
+  COMMIT with NOTICE "0007: 1 row backed up and updated". `verify/0007`
+  after: the same id, state new, backup table present.
+- **Dump after 0001-0007:** `../schema/prod-schema-2026-12-24.sql`.
+  `check:db-drift` against it, with and without `--with-proposed`:
+  **PASS**, 719/719 objects, 0 differences (0007 is data only; the file
+  differs from the 2026-12-23 dump only in pg_dump's per-run `\restrict`
   lines).

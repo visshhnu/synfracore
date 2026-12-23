@@ -1,8 +1,16 @@
 -- =====================================================================
 -- Migration 0007 — correct 1 cloud quiz question (Lambda timeout + stem)
--- status: proposed
+-- status: applied 2026-12-23
 -- =====================================================================
 -- (The line above is read by scripts/db/scratch-lib.sh.)
+--
+-- APPLIED on production 2026-12-23 by the owner (from main d795c23), with
+-- psql -f (docs/OPERATIONAL-GUIDE.md §4). verify/0007 before: 1 row,
+-- state old, no backup table. Output: COMMIT, NOTICE "0007: 1 row backed
+-- up and updated". verify/0007 after: the same id, state new, backup
+-- table present. Schema dump after: supabase/schema/prod-schema-2026-12-24.sql;
+-- check:db-drift PASS (719/719 objects, 0 differences). Never edit this
+-- file.
 --
 -- Data-only migration (no schema change in public). Rollback:
 -- supabase/migrations/rollback/0007_fix_cloud_lambda_quiz_question.sql.
