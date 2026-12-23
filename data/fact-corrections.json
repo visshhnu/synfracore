@@ -28990,5 +28990,37 @@
     "source": "Claude thinking configuration https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration (max_tokens covers thinking and text together; current models think by default, so code must handle responses with and without thinking blocks) and API version 2026-10-21 migration https://platform.claude.com/docs/en/api/migration-2026-10-21 (temperature/top_p/top_k return 400); read 2026-12-23. OpenAI Chat Completions create reference https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create (max_tokens deprecated, reasoning models reject it, use max_completion_tokens which includes reasoning tokens; omit temperature/top_p where the model and reasoning effort require the default) and reasoning guide https://developers.openai.com/api/docs/guides/reasoning (reserve at least 25,000 tokens for reasoning and outputs); gpt-6-luna page https://developers.openai.com/api/docs/models/gpt-6-luna (reasoning.effort none/low/medium/high/xhigh/max); all read 2026-12-23.",
     "date": "2026-12-23",
     "note": "LESSON9b (2026-12-23): Claude replies read text blocks by type (thinking blocks can come first), Claude max_tokens raised to 1024 where thinking shares the limit; OpenAI GPT-6 calls use reasoning_effort + max_completion_tokens instead of temperature/top_p/max_tokens; ChatOpenAI temperature=0 dropped; guarded by check:lesson-facts AI_RULES (content[0].text) and check:lab-python."
+  },
+  {
+    "file": "public/content/ai/llmops/certification.md",
+    "new": "January 13, 2027",
+    "context": "  - AWS's page (read 2026-12-23) says MLA-C01 stays available in all languages, English included, until January 13, 2027 (its last day). A key-dates list for the beta on the same page still shows September 28, 2026 for English, but the page's notice and exam text both give January 13, 2027. Check the AWS page before booking.",
+    "source": "AWS Certified Machine Learning Engineer - Associate page https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/ read 2026-12-23 (raw HTML): \"The last day to take the current exam (MLA-C01) in all languages is January 13, 2027.\" and \"MLA-C01 is available through January 13, 2027 until the general availability of MLA-C02.\"; the page's beta key-dates list still shows \"September 28, 2026: Last day to take MLA-C01 in English\", superseded by the notice and exam text.",
+    "date": "2026-12-23",
+    "note": "PREP12 / LESSON9 open item (4), 2026-12-23: the two MLA-C01 dates settled from the official AWS page; January 13, 2027 is the last day in all languages. On the monthly fast-moving AI facts list in docs/OPERATIONAL-GUIDE.md §5."
+  },
+  {
+    "file": "public/content/ai/openai/certification.md",
+    "new": "January 13, 2027",
+    "context": "- _MLA-C01 is being updated to **ME1-C02** (beta, 75 USD, English only). AWS's page (read 2026-12-23) says MLA-C01 stays available in all languages, English included, until January 13, 2027; an older beta key-dates line on the same page says September 28, 2026 for English, but the notice and exam text give January 13, 2027. Check the AWS page before booking._",
+    "source": "AWS Certified Machine Learning Engineer - Associate page https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/ read 2026-12-23 (raw HTML): \"The last day to take the current exam (MLA-C01) in all languages is January 13, 2027.\" and \"MLA-C01 is available through January 13, 2027 until the general availability of MLA-C02.\"; the page's beta key-dates list still shows \"September 28, 2026: Last day to take MLA-C01 in English\", superseded by the notice and exam text.",
+    "date": "2026-12-23",
+    "note": "PREP12 / LESSON9 open item (4), 2026-12-23: the two MLA-C01 dates settled from the official AWS page; January 13, 2027 is the last day in all languages. On the monthly fast-moving AI facts list in docs/OPERATIONAL-GUIDE.md §5."
+  },
+  {
+    "file": "lib/data/prep/ai-devops/sources.ts",
+    "new": "granite4.2:3b",
+    "context": "export const GRANITE = \"granite4.2:3b\";",
+    "source": "Ollama library https://ollama.com/library/granite4.2 (tag 3b, 2.2GB, \"Released under Apache 2.0 license.\") and Hugging Face model card https://huggingface.co/ibm-granite/granite-4.2-3b (revision 4e9c275e232f10211ec88644d106a1f6a1b60e06, lastModified 2026-10-20, license apache-2.0, 3B parameters, released Aug 25 2026); read 2026-12-23. Pulled and run with Ollama 0.40.25 on 2026-12-23 (runs/ollama-records.json sm01: granite4.2:3b, 3.7B, Q4_K_M, Apache License).",
+    "date": "2026-12-23",
+    "note": "PREP12 (2026-12-23): pinned local models for the AI-DevOps workbook (owner rule: IBM Granite, Apache-2.0 as its model card says; fallback a small Apache-2.0 Qwen model). On the monthly fast-moving AI facts list in docs/OPERATIONAL-GUIDE.md §5."
+  },
+  {
+    "file": "lib/data/prep/ai-devops/sources.ts",
+    "new": "qwen3.5:0.8b",
+    "context": "export const QWEN = \"qwen3.5:0.8b\";",
+    "source": "Ollama library https://ollama.com/library/qwen3.5 (tag 0.8b, about 1.3GB) and Hugging Face model card https://huggingface.co/Qwen/Qwen3.5-0.8B (revision 2fc06364715b967f1860aea9cf38778875588b17, license apache-2.0); read 2026-12-23. The newer qwen4 generation lists only 35B tags, too large for the CPU fallback. Run with Ollama 0.40.25 on 2026-12-23 (runs/ollama-records.json sm05, 752.39M parameters).",
+    "date": "2026-12-23",
+    "note": "PREP12 (2026-12-23): pinned local models for the AI-DevOps workbook (owner rule: IBM Granite, Apache-2.0 as its model card says; fallback a small Apache-2.0 Qwen model). On the monthly fast-moving AI facts list in docs/OPERATIONAL-GUIDE.md §5."
   }
 ]

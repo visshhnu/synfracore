@@ -19,6 +19,7 @@ Live today:
 | DevOps Engineer | `devops` | 15 | 192 | 40 MCQ | no | 2 files | 6 |
 | Kubernetes & OpenShift Engineer | `k8s-openshift` | 16 | 182 | 40 MCQ | no | 4 files | 7 |
 | Cloud Engineer (AWS + Azure) | `cloud` | 16 | 180 | 40 MCQ | no | none | 6 |
+| AI for DevOps (AIOps, MLOps & LLMOps) | `ai-devops` | 17 | 192 | 40 MCQ | no | 9 files | 6 |
 
 The DevOps workbook (Phase 9) has no founder guide: its source is this
 site's own DevOps content, selected and rewritten, with changing facts read
@@ -26,7 +27,10 @@ in the official docs. The Kubernetes & OpenShift workbook (Phase 10) is
 built the same way, with one stricter rule for its runs (§4, rule 5). The
 Cloud Engineer workbook (PREP11) follows the same rule; its AWS runs are on
 emulators (LocalStack, moto) and its Terraform/Bicep files are validated,
-not deployed (status `validated`, §3).
+not deployed (status `validated`, §3). The AI for DevOps workbook (PREP12)
+follows the same rule; its model tasks run on a small local model on CPU
+(Ollama with the pinned `granite4.2:3b`, Apache-2.0 per its model card,
+fallback `qwen3.5:0.8b`), never a paid API.
 
 ---
 
@@ -242,6 +246,13 @@ Rules:
    - Items about a product with no cluster to run on (OpenShift) say
      "Reviewed against Red Hat docs (OCP 4.22 / OpenShift 5.0 source,
      <date>), not executed", and name the doc module.
+   - AI for DevOps (PREP12): Python tasks on the practice files are re-run
+     on every build (like snapshot tasks). Model runs are "Run by the
+     SynfraCore team on <engine> (<date>)" from a record, and their
+     after-notes treat the real answers, wrong ones included, as data.
+     GPU-only and paid-API items say "Reviewed against docs, not executed:
+     <pages>, read <date>". A written script with no record yet is shown as
+     reviewed, not executed, with its code.
 
 ## 5. Healthcare review gate
 

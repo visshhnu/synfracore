@@ -118,6 +118,34 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "Cloud Engineer mock test", set: "prep-cloud-mock" },
     ],
   },
+  // PREP12 (2026-12-23): AI for DevOps. Start after the DevOps or Kubernetes path.
+  {
+    slug: "ai-devops-mlops-engineer",
+    role: "AI for DevOps: AIOps & MLOps Engineer",
+    summary: "For engineers who already know DevOps or Kubernetes: AI and LLM lessons, evals, agents, observability and AI security, then the AI-DevOps workbook, with tasks run on a local model, and its mock test.",
+    color: "#7C3AED",
+    roadmap: "ai-engineer",
+    steps: [
+      { kind: "lessons", title: "AI fundamentals", academy: "ai", technology: "ai-fundamentals", sections: ["overview", "fundamentals"] },
+      { kind: "lessons", title: "Machine learning", academy: "ai", technology: "machine-learning", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Python for AI", academy: "ai", technology: "python-for-ai", sections: ["fundamentals"] },
+      { kind: "lessons", title: "LLM engineering", academy: "ai", technology: "llm-engineering", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "LLMOps", academy: "ai", technology: "llmops", sections: ["fundamentals", "intermediate", "advanced"] },
+      { kind: "lessons", title: "AI evals", academy: "ai", technology: "ai-evals", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "AI agents", academy: "ai", technology: "ai-agents", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "MCP", academy: "ai", technology: "mcp", sections: ["fundamentals"] },
+      { kind: "lessons", title: "OpenTelemetry", academy: "devops", technology: "opentelemetry", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Prometheus", academy: "devops", technology: "prometheus", sections: ["fundamentals"] },
+      { kind: "lessons", title: "AI security", academy: "security", technology: "ai-security", sections: ["fundamentals", "intermediate"] },
+      { kind: "prep", title: "Workbook: plan, doubts, foundations and serving", workbook: "ai-devops", part: "foundations" },
+      { kind: "prep", title: "Workbook: GPUs and pipelines", workbook: "ai-devops", part: "gpu-pipelines" },
+      { kind: "prep", title: "Workbook: LLMOps and observability", workbook: "ai-devops", part: "llmops" },
+      { kind: "prep", title: "Workbook: AIOps, agents, security and cost", workbook: "ai-devops", part: "aiops-security" },
+      { kind: "prep", title: "Workbook: troubleshooting and architecture", workbook: "ai-devops", part: "operate" },
+      { kind: "prep", title: "Workbook: interview questions, HR round and study plan", workbook: "ai-devops", part: "interview" },
+      { kind: "mock", title: "AI for DevOps mock test", set: "prep-ai-devops-mock" },
+    ],
+  },
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

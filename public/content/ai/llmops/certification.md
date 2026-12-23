@@ -50,7 +50,7 @@ Sources, read 2026-12-23:
 - **Google Professional Machine Learning Engineer:** cloud.google.com.
 - **AWS MLA-C01:** aws.amazon.com.
   - MLA-C01 is being updated to **ME1-C02** (beta, 75 USD, English only).
-  - AWS's page gives two different last days for MLA-C01: September 28, 2026 for English and January 13, 2027 for all languages. Check the AWS page before booking.
+  - AWS's page (read 2026-12-23) says MLA-C01 stays available in all languages, English included, until January 13, 2027 (its last day). A key-dates list for the beta on the same page still shows September 28, 2026 for English, but the page's notice and exam text both give January 13, 2027. Check the AWS page before booking.
 - **AWS Certified Machine Learning – Specialty (MLS-C01):** retired. The last day to take it was March 31, 2026, and AWS recommends the Machine Learning Engineer – Associate instead. Older guides still list it at $300.
 
 ## Annotated Example: Serve an Open Model and Call It

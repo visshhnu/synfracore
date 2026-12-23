@@ -1,0 +1,240 @@
+2026-12-01T10:00:00Z WARN  gateway upstream 429 rate limited tenant=t1 retry_after=9s
+2026-12-01T10:00:15Z ERROR llm-serve request 992618 timed out after 33403ms
+2026-12-01T10:00:30Z WARN  gateway cache miss key=prompt:2c3a8e9
+2026-12-01T10:00:45Z INFO  api GET /api/orders/5276 200 105ms
+2026-12-01T10:01:00Z INFO  gateway cache hit key=prompt:2247ba3
+2026-12-01T10:01:15Z INFO  api GET /api/orders/4840 200 46ms
+2026-12-01T10:01:30Z WARN  gateway upstream 429 rate limited tenant=t3 retry_after=18s
+2026-12-01T10:01:45Z INFO  api GET /api/orders/8941 200 102ms
+2026-12-01T10:02:00Z INFO  gateway cache hit key=prompt:45b44e8
+2026-12-01T10:02:15Z INFO  api GET /api/orders/8434 200 89ms
+2026-12-01T10:02:30Z INFO  api GET /api/orders/7474 200 115ms
+2026-12-01T10:02:45Z ERROR llm-serve request 889631 timed out after 30110ms
+2026-12-01T10:03:00Z INFO  api GET /api/orders/6507 200 63ms
+2026-12-01T10:03:15Z WARN  gateway cache miss key=prompt:2307966
+2026-12-01T10:03:30Z WARN  gateway cache miss key=prompt:2061478
+2026-12-01T10:03:45Z INFO  api GET /api/orders/4102 200 97ms
+2026-12-01T10:04:00Z ERROR kubelet pod llm-serve-24i0 OOMKilled (limit 4Gi)
+2026-12-01T10:04:15Z INFO  api GET /api/orders/3643 200 63ms
+2026-12-01T10:04:30Z INFO  api GET /api/orders/7587 200 112ms
+2026-12-01T10:04:45Z INFO  api GET /api/orders/1330 200 66ms
+2026-12-01T10:05:00Z WARN  gateway upstream 429 rate limited tenant=t7 retry_after=14s
+2026-12-01T10:05:15Z WARN  gateway upstream 429 rate limited tenant=t7 retry_after=14s
+2026-12-01T10:05:30Z WARN  gateway cache miss key=prompt:141ee57
+2026-12-01T10:05:45Z INFO  gateway cache hit key=prompt:1827cb6
+2026-12-01T10:06:00Z INFO  api GET /api/orders/5160 200 77ms
+2026-12-01T10:06:15Z INFO  api GET /api/orders/6972 200 44ms
+2026-12-01T10:06:30Z INFO  api GET /api/orders/3730 200 109ms
+2026-12-01T10:06:45Z ERROR kubelet pod llm-serve-1ajh OOMKilled (limit 4Gi)
+2026-12-01T10:07:00Z ERROR llm-serve request 281904 timed out after 33272ms
+2026-12-01T10:07:15Z WARN  gateway cache miss key=prompt:22e11a9
+2026-12-01T10:07:30Z INFO  api GET /api/orders/5395 200 73ms
+2026-12-01T10:07:45Z INFO  gateway cache hit key=prompt:1689c7c
+2026-12-01T10:08:00Z INFO  api GET /api/orders/4372 200 55ms
+2026-12-01T10:08:15Z INFO  api GET /api/orders/8670 200 94ms
+2026-12-01T10:08:30Z INFO  gateway cache hit key=prompt:40f5eb3
+2026-12-01T10:08:45Z INFO  gateway cache hit key=prompt:49dee8e
+2026-12-01T10:09:00Z WARN  gateway upstream 429 rate limited tenant=t7 retry_after=13s
+2026-12-01T10:09:15Z INFO  api GET /api/orders/8295 200 75ms
+2026-12-01T10:09:30Z WARN  gateway cache miss key=prompt:210ebc1
+2026-12-01T10:09:45Z INFO  gateway cache hit key=prompt:56ef663
+2026-12-01T10:10:00Z INFO  api GET /api/orders/2676 200 67ms
+2026-12-01T10:10:15Z WARN  gateway upstream 429 rate limited tenant=t1 retry_after=16s
+2026-12-01T10:10:30Z INFO  api GET /api/orders/1769 200 81ms
+2026-12-01T10:10:45Z ERROR llm-serve request 169174 timed out after 30461ms
+2026-12-01T10:11:00Z INFO  api GET /api/orders/7060 200 99ms
+2026-12-01T10:11:15Z INFO  api GET /api/orders/6685 200 101ms
+2026-12-01T10:11:30Z INFO  api GET /api/orders/3050 200 112ms
+2026-12-01T10:11:45Z WARN  gateway upstream 429 rate limited tenant=t4 retry_after=16s
+2026-12-01T10:12:00Z WARN  gateway cache miss key=prompt:25131f3
+2026-12-01T10:12:15Z INFO  api GET /api/orders/2884 200 87ms
+2026-12-01T10:12:30Z INFO  api GET /api/orders/4025 200 81ms
+2026-12-01T10:12:45Z INFO  api GET /api/orders/7922 200 54ms
+2026-12-01T10:13:00Z INFO  api GET /api/orders/3486 200 88ms
+2026-12-01T10:13:15Z WARN  gateway cache miss key=prompt:1bbf602
+2026-12-01T10:13:30Z WARN  gateway cache miss key=prompt:4c4e64f
+2026-12-01T10:13:45Z ERROR llm-serve request 246734 timed out after 33684ms
+2026-12-01T10:14:00Z WARN  gateway upstream 429 rate limited tenant=t1 retry_after=18s
+2026-12-01T10:14:15Z INFO  api GET /api/orders/7682 200 76ms
+2026-12-01T10:14:30Z INFO  gateway cache hit key=prompt:dc1f25
+2026-12-01T10:14:45Z ERROR llm-serve request 877174 timed out after 33375ms
+2026-12-01T10:15:00Z INFO  gateway cache hit key=prompt:21cf117
+2026-12-01T10:15:15Z WARN  gateway cache miss key=prompt:557a17c
+2026-12-01T10:15:30Z WARN  gateway upstream 429 rate limited tenant=t5 retry_after=13s
+2026-12-01T10:15:45Z INFO  gateway cache hit key=prompt:179bd66
+2026-12-01T10:16:00Z INFO  api GET /api/orders/5174 200 115ms
+2026-12-01T10:16:15Z WARN  gateway upstream 429 rate limited tenant=t1 retry_after=12s
+2026-12-01T10:16:30Z INFO  gateway cache hit key=prompt:5c142ae
+2026-12-01T10:16:45Z INFO  api GET /api/orders/7049 200 117ms
+2026-12-01T10:17:00Z INFO  api GET /api/orders/2940 200 113ms
+2026-12-01T10:17:15Z INFO  api GET /api/orders/2332 200 58ms
+2026-12-01T10:17:30Z WARN  gateway cache miss key=prompt:125fdb
+2026-12-01T10:17:45Z ERROR llm-serve request 880557 timed out after 30381ms
+2026-12-01T10:18:00Z INFO  api GET /api/orders/4252 200 113ms
+2026-12-01T10:18:15Z ERROR kubelet pod llm-serve-1lkq OOMKilled (limit 4Gi)
+2026-12-01T10:18:30Z WARN  gateway upstream 429 rate limited tenant=t5 retry_after=1s
+2026-12-01T10:18:45Z WARN  gateway cache miss key=prompt:ccf084
+2026-12-01T10:19:00Z WARN  gateway upstream 429 rate limited tenant=t5 retry_after=5s
+2026-12-01T10:19:15Z INFO  gateway cache hit key=prompt:4f6492
+2026-12-01T10:19:30Z INFO  gateway cache hit key=prompt:8ee4e1
+2026-12-01T10:19:45Z INFO  api GET /api/orders/5620 200 72ms
+2026-12-01T10:20:00Z INFO  gateway cache hit key=prompt:46a5dfa
+2026-12-01T10:20:15Z WARN  gateway cache miss key=prompt:beaff
+2026-12-01T10:20:30Z ERROR kubelet pod llm-serve-ppg OOMKilled (limit 4Gi)
+2026-12-01T10:20:45Z WARN  gateway upstream 429 rate limited tenant=t6 retry_after=15s
+2026-12-01T10:21:00Z INFO  api GET /api/orders/1035 200 42ms
+2026-12-01T10:21:15Z ERROR llm-serve request 154037 timed out after 32313ms
+2026-12-01T10:21:30Z WARN  gateway cache miss key=prompt:4a64444
+2026-12-01T10:21:45Z ERROR llm-serve request 900884 timed out after 32424ms
+2026-12-01T10:22:00Z INFO  api GET /api/orders/2100 200 54ms
+2026-12-01T10:22:15Z WARN  gateway cache miss key=prompt:277ac16
+2026-12-01T10:22:30Z INFO  gateway cache hit key=prompt:3a301bf
+2026-12-01T10:22:45Z INFO  gateway cache hit key=prompt:4887d8a
+2026-12-01T10:23:00Z INFO  api GET /api/orders/4934 200 55ms
+2026-12-01T10:23:15Z ERROR llm-serve request 530455 timed out after 33283ms
+2026-12-01T10:23:30Z INFO  api GET /api/orders/5747 200 103ms
+2026-12-01T10:23:45Z INFO  api GET /api/orders/6530 200 86ms
+2026-12-01T10:24:00Z INFO  api GET /api/orders/2553 200 97ms
+2026-12-01T10:24:15Z INFO  api GET /api/orders/8504 200 83ms
+2026-12-01T10:24:30Z INFO  api GET /api/orders/6459 200 112ms
+2026-12-01T10:24:45Z INFO  api GET /api/orders/8245 200 78ms
+2026-12-01T10:25:00Z WARN  gateway upstream 429 rate limited tenant=t4 retry_after=8s
+2026-12-01T10:25:15Z ERROR llm-serve request 741011 timed out after 30939ms
+2026-12-01T10:25:30Z INFO  api GET /api/orders/6318 200 44ms
+2026-12-01T10:25:45Z WARN  gateway cache miss key=prompt:1c0d63
+2026-12-01T10:26:00Z INFO  api GET /api/orders/2966 200 60ms
+2026-12-01T10:26:15Z INFO  gateway cache hit key=prompt:2026f25
+2026-12-01T10:26:30Z INFO  gateway cache hit key=prompt:42f6ea
+2026-12-01T10:26:45Z INFO  api GET /api/orders/5304 200 88ms
+2026-12-01T10:27:00Z WARN  gateway cache miss key=prompt:3a73847
+2026-12-01T10:27:15Z WARN  gateway cache miss key=prompt:114ede7
+2026-12-01T10:27:30Z INFO  gateway cache hit key=prompt:3ef4cd4
+2026-12-01T10:27:45Z INFO  gateway cache hit key=prompt:585ed6c
+2026-12-01T10:28:00Z WARN  gateway cache miss key=prompt:726103
+2026-12-01T10:28:15Z INFO  api GET /api/orders/9900 200 84ms
+2026-12-01T10:28:30Z INFO  gateway cache hit key=prompt:3199490
+2026-12-01T10:28:45Z ERROR llm-serve request 138706 timed out after 33859ms
+2026-12-01T10:29:00Z WARN  gateway upstream 429 rate limited tenant=t6 retry_after=4s
+2026-12-01T10:29:15Z ERROR kubelet pod llm-serve-l1t OOMKilled (limit 4Gi)
+2026-12-01T10:29:30Z INFO  api GET /api/orders/4355 200 105ms
+2026-12-01T10:29:45Z INFO  gateway cache hit key=prompt:44bbe28
+2026-12-01T10:30:00Z INFO  gateway cache hit key=prompt:43a767b
+2026-12-01T10:30:15Z INFO  api GET /api/orders/1349 200 85ms
+2026-12-01T10:30:30Z WARN  gateway upstream 429 rate limited tenant=t8 retry_after=19s
+2026-12-01T10:30:45Z INFO  gateway cache hit key=prompt:33e38af
+2026-12-01T10:31:00Z INFO  gateway cache hit key=prompt:5b8af30
+2026-12-01T10:31:15Z INFO  api GET /api/orders/2748 200 111ms
+2026-12-01T10:31:30Z WARN  gateway cache miss key=prompt:526b0af
+2026-12-01T10:31:45Z INFO  gateway cache hit key=prompt:495a2ec
+2026-12-01T10:32:00Z WARN  gateway cache miss key=prompt:6cecf0
+2026-12-01T10:32:15Z WARN  gateway cache miss key=prompt:140a5ab
+2026-12-01T10:32:30Z INFO  gateway cache hit key=prompt:319c70f
+2026-12-01T10:32:45Z INFO  api GET /api/orders/3114 200 90ms
+2026-12-01T10:33:00Z INFO  gateway cache hit key=prompt:249fb76
+2026-12-01T10:33:15Z INFO  api GET /api/orders/1192 200 97ms
+2026-12-01T10:33:30Z WARN  gateway upstream 429 rate limited tenant=t2 retry_after=14s
+2026-12-01T10:33:45Z INFO  api GET /api/orders/4231 200 76ms
+2026-12-01T10:34:00Z INFO  api GET /api/orders/1996 200 66ms
+2026-12-01T10:34:15Z INFO  api GET /api/orders/1171 200 75ms
+2026-12-01T10:34:30Z INFO  api GET /api/orders/7287 200 87ms
+2026-12-01T10:34:45Z ERROR llm-serve request 588644 timed out after 34860ms
+2026-12-01T10:35:00Z ERROR llm-serve request 88984 timed out after 32293ms
+2026-12-01T10:35:15Z INFO  gateway cache hit key=prompt:2e87bd8
+2026-12-01T10:35:30Z WARN  gateway cache miss key=prompt:391abaf
+2026-12-01T10:35:45Z INFO  gateway cache hit key=prompt:29716f9
+2026-12-01T10:36:00Z INFO  api GET /api/orders/5224 200 60ms
+2026-12-01T10:36:15Z WARN  gateway upstream 429 rate limited tenant=t2 retry_after=13s
+2026-12-01T10:36:30Z INFO  api GET /api/orders/1519 200 110ms
+2026-12-01T10:36:45Z INFO  gateway cache hit key=prompt:af3936
+2026-12-01T10:37:00Z INFO  api GET /api/orders/3646 200 116ms
+2026-12-01T10:37:15Z INFO  api GET /api/orders/1845 200 86ms
+2026-12-01T10:37:30Z WARN  gateway upstream 429 rate limited tenant=t4 retry_after=6s
+2026-12-01T10:37:45Z INFO  gateway cache hit key=prompt:7f943
+2026-12-01T10:38:00Z WARN  gateway upstream 429 rate limited tenant=t8 retry_after=12s
+2026-12-01T10:38:15Z WARN  gateway cache miss key=prompt:4654bb2
+2026-12-01T10:38:30Z ERROR llm-serve request 940475 timed out after 30360ms
+2026-12-01T10:38:45Z WARN  gateway cache miss key=prompt:1b5cd7d
+2026-12-01T10:39:00Z INFO  api GET /api/orders/9625 200 50ms
+2026-12-01T10:39:15Z WARN  gateway upstream 429 rate limited tenant=t8 retry_after=7s
+2026-12-01T10:39:30Z WARN  gateway upstream 429 rate limited tenant=t4 retry_after=11s
+2026-12-01T10:39:45Z INFO  api GET /api/orders/1544 200 113ms
+2026-12-01T10:40:00Z INFO  api GET /api/orders/2090 200 65ms
+2026-12-01T10:40:15Z WARN  gateway cache miss key=prompt:2888dcf
+2026-12-01T10:40:30Z WARN  gateway upstream 429 rate limited tenant=t4 retry_after=15s
+2026-12-01T10:40:45Z INFO  api GET /api/orders/7187 200 100ms
+2026-12-01T10:41:00Z INFO  api GET /api/orders/4756 200 106ms
+2026-12-01T10:41:15Z INFO  api GET /api/orders/8813 200 45ms
+2026-12-01T10:41:30Z INFO  api GET /api/orders/8927 200 66ms
+2026-12-01T10:41:45Z INFO  api GET /api/orders/5506 200 89ms
+2026-12-01T10:42:00Z INFO  gateway cache hit key=prompt:4295f3b
+2026-12-01T10:42:15Z INFO  gateway cache hit key=prompt:57f734e
+2026-12-01T10:42:30Z WARN  gateway cache miss key=prompt:55fafb2
+2026-12-01T10:42:45Z WARN  gateway cache miss key=prompt:2de4bd4
+2026-12-01T10:43:00Z INFO  api GET /api/orders/4675 200 117ms
+2026-12-01T10:43:15Z INFO  api GET /api/orders/9191 200 60ms
+2026-12-01T10:43:30Z INFO  gateway cache hit key=prompt:31cb38e
+2026-12-01T10:43:45Z INFO  gateway cache hit key=prompt:360a69c
+2026-12-01T10:44:00Z INFO  gateway cache hit key=prompt:50d1e58
+2026-12-01T10:44:15Z INFO  gateway cache hit key=prompt:bde054
+2026-12-01T10:44:30Z WARN  gateway cache miss key=prompt:13126f1
+2026-12-01T10:44:45Z INFO  api GET /api/orders/3902 200 62ms
+2026-12-01T10:45:00Z INFO  api GET /api/orders/5905 200 118ms
+2026-12-01T10:45:15Z WARN  gateway cache miss key=prompt:45b3354
+2026-12-01T10:45:30Z INFO  api GET /api/orders/7959 200 114ms
+2026-12-01T10:45:45Z WARN  gateway upstream 429 rate limited tenant=t8 retry_after=20s
+2026-12-01T10:46:00Z INFO  api GET /api/orders/1594 200 88ms
+2026-12-01T10:46:15Z INFO  gateway cache hit key=prompt:4d8aa15
+2026-12-01T10:46:30Z INFO  api GET /api/orders/7780 200 56ms
+2026-12-01T10:46:45Z INFO  gateway cache hit key=prompt:4707248
+2026-12-01T10:47:00Z WARN  gateway upstream 429 rate limited tenant=t3 retry_after=12s
+2026-12-01T10:47:15Z INFO  gateway cache hit key=prompt:f0621f
+2026-12-01T10:47:30Z INFO  api GET /api/orders/7991 200 50ms
+2026-12-01T10:47:45Z WARN  gateway upstream 429 rate limited tenant=t9 retry_after=10s
+2026-12-01T10:48:00Z WARN  gateway upstream 429 rate limited tenant=t6 retry_after=18s
+2026-12-01T10:48:15Z WARN  gateway cache miss key=prompt:3b5e71f
+2026-12-01T10:48:30Z WARN  gateway cache miss key=prompt:5ab9e7a
+2026-12-01T10:48:45Z INFO  gateway cache hit key=prompt:4839e86
+2026-12-01T10:49:00Z INFO  api GET /api/orders/1418 200 101ms
+2026-12-01T10:49:15Z INFO  api GET /api/orders/8996 200 119ms
+2026-12-01T10:49:30Z INFO  api GET /api/orders/7460 200 112ms
+2026-12-01T10:49:45Z INFO  gateway cache hit key=prompt:34e589a
+2026-12-01T10:50:00Z INFO  api GET /api/orders/1370 200 98ms
+2026-12-01T10:50:15Z INFO  api GET /api/orders/3474 200 58ms
+2026-12-01T10:50:30Z INFO  api GET /api/orders/7895 200 105ms
+2026-12-01T10:50:45Z INFO  gateway cache hit key=prompt:101e5e6
+2026-12-01T10:51:00Z INFO  api GET /api/orders/6104 200 61ms
+2026-12-01T10:51:15Z INFO  gateway cache hit key=prompt:42cf9a3
+2026-12-01T10:51:30Z INFO  api GET /api/orders/3896 200 70ms
+2026-12-01T10:51:45Z WARN  gateway upstream 429 rate limited tenant=t6 retry_after=6s
+2026-12-01T10:52:00Z WARN  gateway cache miss key=prompt:5320d41
+2026-12-01T10:52:15Z INFO  api GET /api/orders/6046 200 76ms
+2026-12-01T10:52:30Z INFO  gateway cache hit key=prompt:1d66a33
+2026-12-01T10:52:45Z INFO  gateway cache hit key=prompt:15ee511
+2026-12-01T10:53:00Z INFO  api GET /api/orders/7435 200 80ms
+2026-12-01T10:53:15Z WARN  gateway cache miss key=prompt:4bf4215
+2026-12-01T10:53:30Z INFO  api GET /api/orders/1031 200 86ms
+2026-12-01T10:53:45Z INFO  api GET /api/orders/6795 200 114ms
+2026-12-01T10:54:00Z INFO  api GET /api/orders/1264 200 78ms
+2026-12-01T10:54:15Z WARN  gateway cache miss key=prompt:18da8ea
+2026-12-01T10:54:30Z INFO  gateway cache hit key=prompt:3862c5d
+2026-12-01T10:54:45Z ERROR kubelet pod llm-serve-21fl OOMKilled (limit 4Gi)
+2026-12-01T10:55:00Z INFO  api GET /api/orders/5938 200 66ms
+2026-12-01T10:55:15Z INFO  api GET /api/orders/7913 200 94ms
+2026-12-01T10:55:30Z INFO  gateway cache hit key=prompt:3b0cd0b
+2026-12-01T10:55:45Z WARN  gateway cache miss key=prompt:4d5079d
+2026-12-01T10:56:00Z INFO  gateway cache hit key=prompt:42e35ae
+2026-12-01T10:56:15Z INFO  api GET /api/orders/4851 200 114ms
+2026-12-01T10:56:30Z ERROR llm-serve request 308664 timed out after 33759ms
+2026-12-01T10:56:45Z INFO  api GET /api/orders/3764 200 71ms
+2026-12-01T10:57:00Z ERROR kubelet pod llm-serve-t5x OOMKilled (limit 4Gi)
+2026-12-01T10:57:15Z WARN  gateway upstream 429 rate limited tenant=t1 retry_after=11s
+2026-12-01T10:57:30Z INFO  api GET /api/orders/8583 200 68ms
+2026-12-01T10:57:45Z WARN  gateway cache miss key=prompt:2b18914
+2026-12-01T10:58:00Z INFO  gateway cache hit key=prompt:4a80c15
+2026-12-01T10:58:15Z INFO  api GET /api/orders/7015 200 56ms
+2026-12-01T10:58:30Z WARN  gateway cache miss key=prompt:35b4e6e
+2026-12-01T10:58:45Z WARN  gateway cache miss key=prompt:44f0103
+2026-12-01T10:59:00Z INFO  api GET /api/orders/5340 200 118ms
+2026-12-01T10:59:15Z INFO  api GET /api/orders/7903 200 79ms
+2026-12-01T10:59:30Z WARN  gateway cache miss key=prompt:5a550d5
+2026-12-01T10:59:45Z ERROR kubelet pod llm-serve-1pxz OOMKilled (limit 4Gi)

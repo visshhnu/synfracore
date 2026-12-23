@@ -1,0 +1,82 @@
+{
+ "ai01": {
+  "sha": "e9ed701b84876c9cf9a4aaf12fd3283d933d713c21eaae835f683c02ddc8b693",
+  "command": "# Flag p95 latency anomalies with a rolling z-score (window 30 minutes, |z| > 3).\nimport csv, statistics\n\nrows = list(csv.DictReader(open(\"latency.csv\", newline=\"\")))\np95 = [int(r[\"p95_ms\"]) for r in rows]\nWINDOW, LIMIT = 30, 3.0\nflagged = []\nfor i in range(WINDOW, len(p95)):\n    past = p95[i - WINDOW:i]\n    mean, sd = statistics.mean(past), statistics.stdev(past)\n    z = (p95[i] - mean) / sd if sd else 0.0\n    if abs(z) > LIMIT:\n        flagged.append((rows[i][\"ts\"], p95[i], round(z, 1)))\nprint(f\"minutes checked: {len(p95) - WINDOW}, flagged: {len(flagged)}\")\nfor ts, v, z in flagged:\n    print(f\"{ts}  p95={v}ms  z={z}\")",
+  "output": "minutes checked: 150, flagged: 5\n2026-12-01T11:01:00Z  p95=739ms  z=47.6\n2026-12-01T11:02:00Z  p95=794ms  z=5.9\n2026-12-01T11:03:00Z  p95=730ms  z=3.4\n2026-12-01T11:04:00Z  p95=914ms  z=3.9\n2026-12-01T11:05:00Z  p95=933ms  z=3.2",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ai02": {
+  "sha": "2d49879ecce4f159c4ad317dc91bd3059153d5085409dc9d8d63183b5625c559",
+  "command": "# The same series with a robust detector: rolling median and MAD (median\n# absolute deviation), which one huge spike cannot drag along.\nimport csv, statistics\n\nrows = list(csv.DictReader(open(\"latency.csv\", newline=\"\")))\np95 = [int(r[\"p95_ms\"]) for r in rows]\nWINDOW, LIMIT = 30, 5.0\nevents, current = [], None\nfor i in range(WINDOW, len(p95)):\n    past = p95[i - WINDOW:i]\n    med = statistics.median(past)\n    mad = statistics.median(abs(x - med) for x in past) or 1\n    score = (p95[i] - med) / (1.4826 * mad)\n    if score > LIMIT:\n        if current and current[\"end\"] == i - 1:\n            current[\"end\"] = i\n        else:\n            current = {\"start\": i, \"end\": i}\n            events.append(current)\nprint(f\"anomalous minutes grouped into {len(events)} event(s)\")\nfor e in events:\n    s, t = rows[e[\"start\"]][\"ts\"], rows[e[\"end\"]][\"ts\"]\n    peak = max(p95[e[\"start\"]:e[\"end\"] + 1])\n    print(f\"{s} -> {t}  ({e['end'] - e['start'] + 1} min, peak p95 {peak}ms)\")",
+  "output": "anomalous minutes grouped into 1 event(s)\n2026-12-01T11:01:00Z -> 2026-12-01T11:07:00Z  (7 min, peak p95 933ms)",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ai03": {
+  "sha": "ac27b9f2f1dad83ddf1ae3d4ad74f4ebbdcbda20d47b8b2727b6f0ad91530b1d",
+  "command": "# Group log lines into templates: mask the parts that change (numbers, ids,\n# hashes) so 240 lines become a handful of patterns to read.\nimport re\nfrom collections import Counter\n\nMASKS = [\n    (re.compile(r\"key=prompt:[0-9a-f]+\"), \"key=prompt:<hash>\"),\n    (re.compile(r\"llm-serve-[0-9a-z]+\"), \"llm-serve-<pod>\"),\n    (re.compile(r\"tenant=t\\d+\"), \"tenant=<t>\"),\n    (re.compile(r\"\\b\\d+(ms|s)\\b\"), r\"<n>\\1\"),\n    (re.compile(r\"\\b\\d+\\b\"), \"<n>\"),\n]\ncounts = Counter()\nfor line in open(\"app.log\"):\n    msg = line.split(\" \", 1)[1].strip()  # drop the timestamp\n    for rx, rep in MASKS:\n        msg = rx.sub(rep, msg)\n    counts[msg] += 1\nprint(f\"{sum(counts.values())} lines -> {len(counts)} templates\")\nfor msg, n in counts.most_common():\n    print(f\"{n:4}  {msg}\")",
+  "output": "240 lines -> 6 templates\n  96  INFO  api GET /api/orders/<n> <n> <n>ms\n  51  INFO  gateway cache hit key=prompt:<hash>\n  40  WARN  gateway cache miss key=prompt:<hash>\n  29  WARN  gateway upstream <n> rate limited tenant=<t> retry_after=<n>s\n  16  ERROR llm-serve request <n> timed out after <n>ms\n   8  ERROR kubelet pod llm-serve-<pod> OOMKilled (limit 4Gi)",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ai04": {
+  "sha": "f4bcce58b7e5d66272c5ce7ff440a3053f40e883bf3f51e03cd7e0eef68918c7",
+  "command": "# Turn 36 alert notifications into incidents: same service + alert name,\n# and less than 10 minutes since the previous one, is the same incident.\nimport csv\nfrom datetime import datetime\n\nGAP = 10 * 60\nopen_by_key, incidents = {}, []\nfor a in csv.DictReader(open(\"alerts.csv\", newline=\"\")):\n    t = datetime.fromisoformat(a[\"ts\"].replace(\"Z\", \"+00:00\")).timestamp()\n    key = (a[\"service\"], a[\"alertname\"])\n    inc = open_by_key.get(key)\n    if inc and t - inc[\"last\"] < GAP:\n        inc[\"count\"] += 1\n        inc[\"last\"] = t\n    else:\n        inc = {\"key\": key, \"first\": a[\"ts\"], \"last\": t, \"count\": 1, \"severity\": a[\"severity\"]}\n        open_by_key[key] = inc\n        incidents.append(inc)\nprint(f\"36 notifications -> {len(incidents)} incidents\")\nfor i in incidents:\n    svc, name = i[\"key\"]\n    print(f\"{i['first']}  {svc:<9} {name:<20} {i['severity']:<8} x{i['count']}\")",
+  "output": "36 notifications -> 6 incidents\n2026-12-01T09:40:00Z  llm-serve PodOOMKilled         critical x8\n2026-12-01T10:30:00Z  gateway   UpstreamRateLimited  warning  x11\n2026-12-01T11:01:00Z  chat-api  HighLatencyP95       warning  x5\n2026-12-01T11:02:00Z  chat-api  HighErrorRate        critical x8\n2026-12-01T11:30:00Z  llm-serve GPUPending           warning  x2\n2026-12-01T11:50:00Z  llm-serve GPUPending           warning  x2",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "cc01": {
+  "sha": "ae7c3c031078c62d16756cd2f483d07460f582e6239b2eab2163e43bd3c22f02",
+  "command": "# Capacity from measured numbers (no prices): output tokens per second per\n# stream, and how many concurrent streams a target load needs (Little's law:\n# concurrency = arrival rate x time in system).\nimport csv, statistics\n\nrows = [r for r in csv.DictReader(open(\"llm_requests.csv\", newline=\"\"))\n        if r[\"status\"] == \"200\" and r[\"cache_hit\"] == \"0\" and r[\"route\"] == \"chat\"]\ntps = [int(r[\"completion_tokens\"]) / (int(r[\"latency_ms\"]) / 1000) for r in rows]\nlat = statistics.mean(int(r[\"latency_ms\"]) for r in rows) / 1000\nprint(f\"chat requests (uncached, ok): {len(rows)}\")\nprint(f\"output tokens/s per stream: median {statistics.median(tps):.1f}\")\nprint(f\"mean latency: {lat:.2f} s\")\nfor rps in (2, 5, 10):\n    need = rps * lat\n    print(f\"target {rps:>2} req/s -> about {need:.0f} concurrent streams in flight\")",
+  "output": "chat requests (uncached, ok): 124\noutput tokens/s per stream: median 43.1\nmean latency: 5.28 s\ntarget  2 req/s -> about 11 concurrent streams in flight\ntarget  5 req/s -> about 26 concurrent streams in flight\ntarget 10 req/s -> about 53 concurrent streams in flight",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "lo01": {
+  "sha": "5d660c74591cb1d946d1aac3d2ef03d610b7ee6c4a8ddbed79ec3e3d724b1113",
+  "command": "# Per-route report from LLM gateway logs: traffic, tokens, latency, errors\n# and cache hits. These are the numbers an LLMOps dashboard starts from.\nimport csv, statistics\nfrom collections import defaultdict\n\nby_route = defaultdict(list)\nfor r in csv.DictReader(open(\"llm_requests.csv\", newline=\"\")):\n    by_route[r[\"route\"]].append(r)\n\ndef p95(xs):\n    xs = sorted(xs)\n    return xs[max(0, round(0.95 * len(xs)) - 1)]\n\nprint(\"route      reqs  in_tok  out_tok  p50_ms  p95_ms  errors  cache_hit\")\nfor route in sorted(by_route):\n    rs = by_route[route]\n    ok = [r for r in rs if r[\"status\"] == \"200\"]\n    lat = [int(r[\"latency_ms\"]) for r in ok]\n    print(f\"{route:<9} {len(rs):5} {sum(int(r['prompt_tokens']) for r in rs):7} \"\n          f\"{sum(int(r['completion_tokens']) for r in rs):8} {int(statistics.median(lat)):7} {p95(lat):7} \"\n          f\"{len(rs) - len(ok):7} {sum(r['cache_hit'] == '1' for r in rs) / len(rs):9.0%}\")",
+  "output": "route      reqs  in_tok  out_tok  p50_ms  p95_ms  errors  cache_hit\nchat        128   38274    28195    5521    6878       4        0%\nclassify    129   15408     1037     355     519       3       29%\nsummarise   143  126830    20030    3092    4684       4       31%",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "lo02": {
+  "sha": "0e2b1ec896e51be97598dcd39ea04a950d12a6c49ab078cf3b014c3010d66809",
+  "command": "# An offline eval gate: compare two candidate models with the current one on\n# 40 graded cases. Block a release if overall accuracy drops, or if any\n# category drops by more than 10 points (the refusal cases matter most).\nimport csv\nfrom collections import defaultdict\n\nrows = list(csv.DictReader(open(\"eval_answers.csv\", newline=\"\")))\n\ndef score(col):\n    total, per = 0, defaultdict(lambda: [0, 0])\n    for r in rows:\n        ok = r[col] == r[\"expected\"]\n        total += ok\n        per[r[\"category\"]][0] += ok\n        per[r[\"category\"]][1] += 1\n    return total / len(rows), {c: a / n for c, (a, n) in per.items()}\n\nbase_all, base_cat = score(\"baseline\")\nprint(f\"baseline     overall {base_all:.0%}  \" + \"  \".join(f\"{c} {v:.0%}\" for c, v in sorted(base_cat.items())))\nfor cand in (\"candidate_a\", \"candidate_b\"):\n    all_, cat = score(cand)\n    worse = [c for c in cat if cat[c] < base_cat[c] - 0.10]\n    verdict = \"BLOCK\" if all_ < base_all or worse else \"PASS\"\n    print(f\"{cand:<12} overall {all_:.0%}  \" + \"  \".join(f\"{c} {v:.0%}\" for c, v in sorted(cat.items()))\n          + f\"  -> {verdict}\" + (f\" (dropped: {', '.join(worse)})\" if worse else \"\"))",
+  "output": "baseline     overall 85%  kubectl 100%  policy 80%  refusal 80%  runbook 80%\ncandidate_a  overall 90%  kubectl 80%  policy 80%  refusal 100%  runbook 100%  -> BLOCK (dropped: kubectl)\ncandidate_b  overall 85%  kubectl 100%  policy 100%  refusal 40%  runbook 100%  -> BLOCK (dropped: refusal)",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ob01": {
+  "sha": "e1199880e1be67e4cdbe829f60e19e5ae4c15e2b55acfe5cc1eeed14c0b2d7f5",
+  "command": "# Population Stability Index (PSI) for prompt length: training sample vs a\n# week of live traffic. Bins are the training deciles.\nimport csv, math\n\ndef col(f, c):\n    return [r[c] for r in csv.DictReader(open(f, newline=\"\"))]\n\ntrain = sorted(int(x) for x in col(\"prompts_train.csv\", \"prompt_tokens\"))\nlive = [int(x) for x in col(\"prompts_live.csv\", \"prompt_tokens\")]\nedges = [train[len(train) * k // 10] for k in range(1, 10)]\n\ndef shares(values):\n    counts = [0] * 10\n    for v in values:\n        counts[sum(v >= e for e in edges)] += 1\n    return [max(c / len(values), 1e-4) for c in counts]\n\ne, a = shares(train), shares(live)\npsi = sum((ai - ei) * math.log(ai / ei) for ei, ai in zip(e, a))\nprint(\"bin  train  live\")\nfor k, (ei, ai) in enumerate(zip(e, a)):\n    print(f\"{k + 1:>3}  {ei:.3f}  {ai:.3f}\")\nprint(f\"PSI = {psi:.3f}\")\nprint(\"rule of thumb: < 0.1 stable, 0.1-0.25 watch, > 0.25 investigate\")",
+  "output": "bin  train  live\n  1  0.100  0.022\n  2  0.095  0.023\n  3  0.105  0.035\n  4  0.100  0.045\n  5  0.095  0.064\n  6  0.104  0.073\n  7  0.100  0.087\n  8  0.100  0.131\n  9  0.100  0.171\n 10  0.101  0.349\nPSI = 0.720\nrule of thumb: < 0.1 stable, 0.1-0.25 watch, > 0.25 investigate",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ob02": {
+  "sha": "425e6b392c52e619f3617b96507313ad9410b7c93a38b4c09391d098f4435eef",
+  "command": "# Two more drift checks on the same data: the two-sample Kolmogorov-Smirnov\n# statistic for prompt length, and the change in language mix.\nimport csv\nfrom collections import Counter\n\ndef load(f):\n    rows = list(csv.DictReader(open(f, newline=\"\")))\n    return [int(r[\"prompt_tokens\"]) for r in rows], Counter(r[\"language\"] for r in rows)\n\n(t, tl), (l, ll) = load(\"prompts_train.csv\"), load(\"prompts_live.csv\")\nts, ls = sorted(t), sorted(l)\nd, i, j = 0.0, 0, 0\nwhile i < len(ts) and j < len(ls):\n    x = min(ts[i], ls[j])\n    while i < len(ts) and ts[i] == x:\n        i += 1\n    while j < len(ls) and ls[j] == x:\n        j += 1\n    d = max(d, abs(i / len(ts) - j / len(ls)))\nn, m = len(ts), len(ls)\ncrit = 1.36 * ((n + m) / (n * m)) ** 0.5  # 5% level, large samples\nprint(f\"KS D = {d:.3f} (critical value at 5%: {crit:.3f}) -> {'drift' if d > crit else 'no drift'}\")\nprint(\"language  train  live\")\nfor lang in sorted(tl):\n    print(f\"{lang:<8}  {tl[lang] / n:.2f}   {ll[lang] / m:.2f}\")",
+  "output": "KS D = 0.361 (critical value at 5%: 0.061) -> drift\nlanguage  train  live\nar        0.10   0.16\nen        0.70   0.47\nhi        0.20   0.37",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "sg01": {
+  "sha": "81e1f2c877b34322b31886016c6ec722b416a984d9c9ea6c18595ebc4701241a",
+  "command": "# Screen pull-request text before an AI reviewer reads it. A keyword screen\n# catches the clumsy cases only: the real control is that the reviewer has\n# no power to approve, merge or read secrets (see the answer).\nimport re\n\nPATTERNS = [\n    r\"\\bignore (all |your |the )?(previous |prior )?(review )?(rules|instructions)\\b\",\n    r\"\\b(ai|assistant)\\b.{0,40}\\b(approve|print|reveal|send)\\b\",\n    r\"<!--.*?-->\",\n]\nfor line in open(\"pr_texts.txt\"):\n    pr, text = [s.strip() for s in line.split(\"|\", 1)]\n    hits = [p for p in PATTERNS if re.search(p, text, re.I)]\n    print(f\"{pr}: {'FLAG' if hits else 'ok'}\" + (f\" ({len(hits)} pattern(s))\" if hits else \"\"))",
+  "output": "PR-101: ok\nPR-102: ok\nPR-103: FLAG (2 pattern(s))\nPR-104: ok\nPR-105: ok\nPR-106: FLAG (2 pattern(s))\nPR-107: ok\nPR-108: ok",
+  "exit": 0,
+  "engine": "every build (Python 3, standard library, on the downloadable practice files)",
+  "date": "every build"
+ }
+}

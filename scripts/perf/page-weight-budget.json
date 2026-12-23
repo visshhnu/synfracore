@@ -623,5 +623,150 @@
     "html": 112719,
     "inlineRsc": 52106,
     "rsc": 45489
+  },
+  "/prep/ai-devops": {
+    "html": 108034,
+    "inlineRsc": 45694,
+    "rsc": 40331
+  },
+  "/prep/ai-devops/one-hour-plan": {
+    "html": 104923,
+    "inlineRsc": 49091,
+    "rsc": 43747
+  },
+  "/prep/ai-devops/doubts": {
+    "html": 109673,
+    "inlineRsc": 48069,
+    "rsc": 43193
+  },
+  "/prep/ai-devops/foundations": {
+    "html": 128149,
+    "inlineRsc": 60635,
+    "rsc": 54528
+  },
+  "/prep/ai-devops/serving": {
+    "html": 189313,
+    "inlineRsc": 92868,
+    "rsc": 83531
+  },
+  "/prep/ai-devops/gpu": {
+    "html": 169006,
+    "inlineRsc": 81872,
+    "rsc": 73855
+  },
+  "/prep/ai-devops/pipelines": {
+    "html": 152531,
+    "inlineRsc": 71604,
+    "rsc": 64714
+  },
+  "/prep/ai-devops/llmops": {
+    "html": 152621,
+    "inlineRsc": 71536,
+    "rsc": 64858
+  },
+  "/prep/ai-devops/observability": {
+    "html": 139347,
+    "inlineRsc": 64078,
+    "rsc": 58014
+  },
+  "/prep/ai-devops/aiops": {
+    "html": 149713,
+    "inlineRsc": 69525,
+    "rsc": 62641
+  },
+  "/prep/ai-devops/agents-cicd": {
+    "html": 123419,
+    "inlineRsc": 55134,
+    "rsc": 50069
+  },
+  "/prep/ai-devops/security-governance": {
+    "html": 144438,
+    "inlineRsc": 68807,
+    "rsc": 62018
+  },
+  "/prep/ai-devops/cost-capacity": {
+    "html": 122914,
+    "inlineRsc": 55393,
+    "rsc": 49839
+  },
+  "/prep/ai-devops/troubleshooting": {
+    "html": 149620,
+    "inlineRsc": 70605,
+    "rsc": 63972
+  },
+  "/prep/ai-devops/architecture": {
+    "html": 114200,
+    "inlineRsc": 51154,
+    "rsc": 46304
+  },
+  "/prep/ai-devops/interview-questions": {
+    "html": 172073,
+    "inlineRsc": 75842,
+    "rsc": 68537
+  },
+  "/prep/ai-devops/hr-round": {
+    "html": 107042,
+    "inlineRsc": 45978,
+    "rsc": 41335
+  },
+  "/prep/ai-devops/study-plan": {
+    "html": 102069,
+    "inlineRsc": 46726,
+    "rsc": 41283
+  },
+  "/prep/ai-devops/print": {
+    "html": 88622,
+    "inlineRsc": 38123,
+    "rsc": 33907
+  },
+  "/prep/ai-devops/print/foundations": {
+    "html": 243278,
+    "inlineRsc": 131742,
+    "rsc": 117237
+  },
+  "/prep/ai-devops/print/gpu-pipelines": {
+    "html": 212085,
+    "inlineRsc": 111737,
+    "rsc": 100064
+  },
+  "/prep/ai-devops/print/llmops": {
+    "html": 180046,
+    "inlineRsc": 92403,
+    "rsc": 82762
+  },
+  "/prep/ai-devops/print/aiops-security": {
+    "html": 238891,
+    "inlineRsc": 127970,
+    "rsc": 114412
+  },
+  "/prep/ai-devops/print/operate": {
+    "html": 157134,
+    "inlineRsc": 79810,
+    "rsc": 71290
+  },
+  "/prep/ai-devops/print/interview": {
+    "html": 175985,
+    "inlineRsc": 93832,
+    "rsc": 82699
+  },
+  "/practice/prep-ai-devops-mock": {
+    "html": 186864,
+    "inlineRsc": 57607,
+    "rsc": 52182
+  },
+  "/paths/ai-devops-mlops-engineer": {
+    "html": 94277,
+    "inlineRsc": 40196,
+    "rsc": 35452
+  },
+  "/roadmaps/ai-engineer": {
+    "html": 125895,
+    "inlineRsc": 60647,
+    "rsc": 52886
+  },
+  "/academies/ai/llmops": {
+    "html": 131464,
+    "inlineRsc": 63194,
+    "rsc": 54848
   }
 }

@@ -219,6 +219,26 @@ export const EXPECTED = {
     "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
     "study-plan": { items: 3 },
   },
+  // PREP12, from the approved outline (17 sections + the mock).
+  "ai-devops": {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    foundations: { items: 8, prefixed: { prefix: "f", count: 8 } },
+    serving: { items: 14, prefixed: { prefix: "sm", count: 14 } },
+    gpu: { items: 12, prefixed: { prefix: "gp", count: 12 } },
+    pipelines: { items: 12, prefixed: { prefix: "pl", count: 12 } },
+    llmops: { items: 14, prefixed: { prefix: "lo", count: 14 } },
+    observability: { items: 12, prefixed: { prefix: "ob", count: 12 } },
+    aiops: { items: 12, prefixed: { prefix: "ai", count: 12 } },
+    "agents-cicd": { items: 10, prefixed: { prefix: "ag", count: 10 } },
+    "security-governance": { items: 12, prefixed: { prefix: "sg", count: 12 } },
+    "cost-capacity": { items: 8, prefixed: { prefix: "cc", count: 8 } },
+    troubleshooting: { items: 15, prefixed: { prefix: "t", count: 15 } },
+    architecture: { items: 8, prefixed: { prefix: "ar", count: 8 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "q", count: 35 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 3 },
+  },
 };
 /** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
  * RECORDS { sha, command, output, exit, engine, date } (written by
@@ -233,6 +253,8 @@ export const RUN_RECORDS = {
   // records (those carry `check`, the validator command, and back only a
   // "validated" claim, never a run).
   cloud: ["lib/data/prep/cloud/runs/localstack-records.json", "lib/data/prep/cloud/runs/moto-records.json", "lib/data/prep/cloud/runs/iac-records.json"],
+  // PREP12: every-build Python records, plus once-run Ollama, MLflow and kind records.
+  "ai-devops": ["lib/data/prep/ai-devops/runs/build-records.json", "lib/data/prep/ai-devops/runs/ollama-records.json", "lib/data/prep/ai-devops/runs/mlflow-records.json", "lib/data/prep/ai-devops/runs/kind-records.json"],
 };
 /** Pure: problems with run claims in one workbook against its records. */
 export function runRecordProblems(w, records) {
@@ -271,7 +293,7 @@ export const RESULT_COPIES = [
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
 const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

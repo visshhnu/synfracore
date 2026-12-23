@@ -1291,6 +1291,36 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     3 good). 15 Python sources at LESSON9b. `devops.ts` has 41 `\n` but
     all in ordinary double-quoted JS strings, where `\n` is the intended
     line break: reviewed, no change.
+65. **`test:prep-ai-devops`** (Prep workbooks PREP12, 2026-12-23) — the AI
+    for DevOps (AIOps, MLOps & LLMOps) workbook's honesty gate, same owner
+    rule as guard 60. Records live in `lib/data/prep/ai-devops/runs/`,
+    written by `scripts/prep/ai-devops-runs.mjs`:
+    - `build-records.json`: the 10 Python tasks in `runs/build/*.py`
+      (standard library only, on the downloadable practice files in
+      `public/downloads/prep/ai-devops/`). This gate **re-runs every one on
+      every predeploy** in a fresh temp folder and fails when the output is
+      not byte-for-byte the stored one, or when no Python 3 is found
+      (python3, python, `py -3`). Refresh: `--build`.
+    - `ollama-records.json`, `mlflow-records.json`, `kind-records.json`:
+      scripts in `runs/ollama`, `runs/mlflow`, `runs/kind` run once on a
+      local engine (Ollama 0.40.25 in Docker on CPU with the pinned
+      `granite4.2:3b` / `qwen3.5:0.8b`; MLflow 3.19.0; a kind cluster).
+      A record must have exit 0, non-empty output, an engine, an ISO date
+      and the SHA-256 and text of the script on disk; error text fails. A
+      script with no record is allowed, but the page must then show it as
+      `code-reviewed` with its code, from `runs/scripts.json` (refresh
+      with `--scripts`; the gate fails when it and the scripts disagree).
+    - `bash -n` on every script, and the page shows exactly the tasks with
+      usable records as `run-verified`. 23 in-memory self-tests.
+      `check:prep` adds the page side (`RUN_RECORDS["ai-devops"]`).
+    - Changed a once-run task: `node scripts/prep/ai-devops-runs.mjs
+      --ollama <id>` (or `--mlflow <id>`, `--kind <id> --kubeconfig
+      <file>`). Needs Docker, the network `synfra-ai` with the `ollama`
+      (and `mlflow`) containers, or the kind network. Model answers and
+      timings change from run to run: read the JSON diff and the item's
+      after-note, which quotes them. Never part of a build.
+    - GPU-only and paid-API items (`docTask`) are labelled "Reviewed
+      against docs, not executed" and never get a record.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2295,7 +2325,8 @@ data centre this site is served from, not the Worker.
   Health's four `print/<part>` pages, and for Excel & VBA
   `/prep/excel-vba`, `excel-tasks`, both lab sections, its four
   `print/<part>` pages and `/practice/prep-excel-vba-mock`, and since
-  2026-12-22 every `/prep/k8s-openshift` page (hub, 16 sections, print
+  2026-12-22 every `/prep/k8s-openshift` page, since 2026-12-23 every
+  `/prep/cloud` and `/prep/ai-devops` page with their mocks and paths, (hub, 16 sections, print
   index, seven print parts), `/practice/prep-k8s-openshift-mock` and
   `/paths/kubernetes-openshift-engineer` — a print part grows with every new
   section in it, so raise its budget in the same reviewed change; every
@@ -2359,6 +2390,19 @@ data centre this site is served from, not the Worker.
   Rule: no SQL Editor changes to production except running a reviewed
   migration file from `supabase/migrations/`.
 - **Monthly**: review Search Console.
+- **Monthly: fast-moving AI facts** (LESSON9 open item (5), added PREP12
+  2026-12-23). Read each against its official page and fix the lessons,
+  labs and fact-corrections entry when it moved:
+  - OpenAI image and speech model ids used in `public/content/ai/**` and
+    `lib/data/labs/ai.ts`: gpt-image, gpt-transcribe, gpt-realtime-2.1,
+    and the tts-1 / tts-1-hd (6 January 2027) and whisper-1 (26 February
+    2027) shutdowns (developers.openai.com `api/docs/models`,
+    `api/docs/deprecations`, and the image-generation and speech-to-text
+    guides).
+  - The AWS MLA-C01 last day (13 January 2027) and the ME1-C02 / MLA-C02
+    general-availability date (TBD on 2026-12-23).
+  - The AI-DevOps workbook's pinned local models (`granite4.2:3b`,
+    `qwen3.5:0.8b`) and engine versions: `lib/data/prep/ai-devops/sources.ts`.
 - **Monthly: check premium demand** (P1). Run this read-only query in the
   Supabase SQL editor. It counts attempts started in the last 30 days on
   premium vs free papers. BCHHC is left out by `exam_type`; it returns
@@ -2930,7 +2974,8 @@ writeup.
   `model: "claude-haiku-4-5-20251001"` to `/api/ai`, which runs on
   Workers AI and does not use that field: a dead field, app code, not
   changed. (4) The AWS MLA-C01 page gives two last-day dates (28 September
-  2026 English, 13 January 2027 all languages); marked needs verification.
+  2026 English, 13 January 2027 all languages); marked needs verification
+  (closed in PREP12: 13 January 2027, see the item above).
   (5) The image and speech model ids come from OpenAI's models page and
   guides (read 2026-12-23) and are marked needs verification, because they
   change often. (6) The same TS-template `\n` defect is in
@@ -3133,6 +3178,27 @@ writeup.
   on those pages and on `/emr-practice/case-01`. No production build was
   run (that task said not to build). After the next deploy, load `/` with
   the console open and confirm #418 is gone; then delete this item.
+- **Open (2026-12-23, PREP12) — AI for DevOps workbook.** Branch
+  `feat/prep12-ai-devops` (not merged): 17 sections, 192 items, a
+  40-question mock (`/practice/prep-ai-devops-mock`) and the path
+  `/paths/ai-devops-mlops-engineer` (roadmap `ai-engineer`). 21 tasks
+  have run records (10 Python re-run every build, 8 Ollama, 3 MLflow); 10
+  GPU-only/paid items are reviewed against docs only; the 5 kind tasks
+  (sm06, t01, gp01, gp03, gp04) are written and pass `bash -n` but were
+  NOT run (Docker Desktop stopped responding during the session), so they
+  show as reviewed, not executed, until their records exist. ob05 (the
+  OpenTelemetry GenAI attribute list) and sg10 stay needs-verification.
+  The local models' answers in sm02 and sm05 are wrong (both say a
+  failing readiness probe restarts the container); the after-notes use
+  that to teach output checking.
+- **LESSON9 open items, closed 2026-12-23 (PREP12 branch).** (4) MLA-C01:
+  settled from the AWS page's raw HTML read 2026-12-23: January 13, 2027
+  is the last day in all languages; the beta key-dates line "September 28,
+  2026 … English" is older text on the same page. Both certification
+  pages fixed, fact-corrections entries added. (5) The image and speech
+  model ids moved to the monthly fast-moving AI facts list (§5); no other
+  change. (3) `AIAssistantClient.tsx`'s unused `model` field: left as
+  is, the owner sends it as a separate app-code task.
 - **Open (2026-12-23, PREP11) — Cloud workbook.** Branch
   `feat/prep-cloud-phase11` (not merged): 16 sections, 180 items, a 40-question
   mock (`/practice/prep-cloud-mock`) and the path

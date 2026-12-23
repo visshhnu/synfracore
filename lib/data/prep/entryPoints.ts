@@ -52,6 +52,15 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/cloud/cost-optimization": "cloud",
   "/academies/cloud/architecture-patterns": "cloud",
   "/academies/cloud/multi-cloud": "cloud",
+  // PREP12 (2026-12-23): the AI-DevOps workbook, on the AI operations lessons and the AI engineer roadmap.
+  "/roadmaps/ai-engineer": "ai-devops",
+  "/academies/ai/llmops": "ai-devops",
+  "/academies/ai/llm-engineering": "ai-devops",
+  "/academies/ai/ai-evals": "ai-devops",
+  "/academies/ai/ai-agents": "ai-devops",
+  "/academies/ai/mcp": "ai-devops",
+  "/academies/devops/opentelemetry": "ai-devops",
+  "/academies/security/ai-security": "ai-devops",
 };
 
 export type PrepCard = { slug: string; title: string; tagline: string; items: number; color: string };
@@ -71,7 +80,7 @@ export function prepCardsForPath(path: string): PrepCard[] {
 /** Phase 7: the workbooks /interview shows first, most relevant first
  * (owner-curated). check:prep fails on an unknown slug. The strip is
  * topped up from the registry order when this lists fewer than asked. */
-export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "home-health", "excel-vba"];
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "home-health", "excel-vba"];
 
 export function featuredPrepCards(n = 3): PrepCard[] {
   const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];

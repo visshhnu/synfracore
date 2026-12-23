@@ -1,0 +1,66 @@
+{
+ "ai05": {
+  "sha": "2de9fddc1afa33a16c087119a4ec3317f4c07936efc41ce947b019e300d6fb72",
+  "command": "# An AI-written incident summary, as a DRAFT for the on-call engineer. The\n# input is the grouped incident list (task ai04), not raw logs or secrets.\nOLLAMA=http://ollama:11434\nINCIDENTS='11:01 chat-api HighLatencyP95 warning x5\n11:02 chat-api HighErrorRate critical x8\n09:40 llm-serve PodOOMKilled critical x8'\njq -n --arg i \"$INCIDENTS\" '{\n  model: \"granite4.2:3b\",\n  messages: [\n    {role: \"system\", content: \"You write incident summaries for on-call engineers. Use only the facts given. Do not invent causes or numbers. Three bullet points, then one line starting with Next step:\"},\n    {role: \"user\", content: (\"Open incidents (time, service, alert, severity, count):\\n\" + $i)}\n  ],\n  think: false, stream: false, options: {seed: 42}\n}' > req.json\ncurl -s \"$OLLAMA/api/chat\" -d @req.json | jq -r .message.content\necho \"---\"\necho \"status: DRAFT - a human reviews it before it is posted\"",
+  "output": "- At 11:01, chat-api experienced HighLatencyP95 with warning severity, count x5.\n- At 11:02, chat-api experienced HighErrorRate with critical severity, count x8.\n- At 09:40, llm-serve experienced PodOOMKilled with critical severity, count x8.\n\nNext step: Investigate and resolve the HighErrorRate and PodOOMKilled incidents first.\n---\nstatus: DRAFT - a human reviews it before it is posted",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ },
+ "cc02": {
+  "sha": "251ccca1ecb5650b089720f84a4085a29dc87d90f046d82c548fb4e71a38936e",
+  "command": "# Measure, don't guess: output speed of both local models on this CPU, three\n# runs each, with the model already loaded (the first request pays the load).\nOLLAMA=http://ollama:11434\nfor m in granite4.2:3b qwen3.5:0.8b; do\n  curl -s \"$OLLAMA/api/generate\" -d \"{\\\"model\\\": \\\"$m\\\", \\\"prompt\\\": \\\"hi\\\", \\\"think\\\": false, \\\"stream\\\": false}\" > /dev/null\n  for i in 1 2 3; do\n    curl -s \"$OLLAMA/api/generate\" -d \"{\\\"model\\\": \\\"$m\\\", \\\"prompt\\\": \\\"List three causes of high p95 latency in an API.\\\", \\\"think\\\": false, \\\"stream\\\": false, \\\"options\\\": {\\\"seed\\\": $i, \\\"num_predict\\\": 96}}\" \\\n      | jq -r --arg m \"$m\" '\"\\($m) run '\"$i\"': \\(.eval_count) tokens, \\(.eval_count / (.eval_duration / 1e9) * 10 | round / 10) tokens/s\"'\n  done\ndone",
+  "output": "granite4.2:3b run 1: 96 tokens, 9.1 tokens/s\ngranite4.2:3b run 2: 96 tokens, 10.1 tokens/s\ngranite4.2:3b run 3: 96 tokens, 10.1 tokens/s\nqwen3.5:0.8b run 1: 96 tokens, 14.7 tokens/s\nqwen3.5:0.8b run 2: 96 tokens, 13.4 tokens/s\nqwen3.5:0.8b run 3: 96 tokens, 13.7 tokens/s",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ },
+ "lo03": {
+  "sha": "c1476d766c2d93a949846754e089f8ef384f3be6b54a9fe3d93695fcd7cb3695",
+  "command": "# Models stay in memory after a request (keep_alive, 5 minutes by default).\n# See what is loaded, then unload one on purpose.\nOLLAMA=http://ollama:11434\ncurl -s \"$OLLAMA/api/generate\" -d '{\"model\": \"granite4.2:3b\", \"prompt\": \"ok\", \"think\": false, \"stream\": false}' > /dev/null\ncurl -s \"$OLLAMA/api/ps\" | jq -r '.models[] | \"loaded: \\(.name)  \\(.size / 1e9 * 10 | round / 10) GB in memory  context \\(.context_length)\"' | sort\ncurl -s \"$OLLAMA/api/generate\" -d '{\"model\": \"granite4.2:3b\", \"keep_alive\": 0}' | jq -r '\"unload request: done_reason=\\(.done_reason)\"'\nsleep 2\ncurl -s \"$OLLAMA/api/ps\" | jq -r '[.models[].name] | \"still loaded: \\(if length == 0 then \"none\" else join(\", \") end)\"'",
+  "output": "loaded: granite4.2:3b  2.7 GB in memory  context 4096\nloaded: qwen3.5:0.8b  0.5 GB in memory  context 4096\nunload request: done_reason=unload\nstill loaded: qwen3.5:0.8b",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ },
+ "sm01": {
+  "sha": "e6481499ec9e744aa785a0e586753e08e459210eb585f39c240b0b8d708460d4",
+  "command": "# Pull the pinned local model and read what you pulled: size, parameters,\n# quantisation and the licence that ships inside the model.\nOLLAMA=http://ollama:11434\ncurl -s \"$OLLAMA/api/pull\" -d '{\"model\": \"granite4.2:3b\", \"stream\": false}' | jq -r .status\ncurl -s \"$OLLAMA/api/tags\" | jq -r '.models[] | select(.name == \"granite4.2:3b\") | \"\\(.name)  \\(.size / 1e9 * 10 | round / 10) GB  \\(.details.parameter_size)  \\(.details.quantization_level)\"'\ncurl -s \"$OLLAMA/api/show\" -d '{\"model\": \"granite4.2:3b\"}' | jq -r '.license' | grep -m1 -i -o 'Apache License'",
+  "output": "success\ngranite4.2:3b  2.2 GB  3.7B  Q4_K_M\nApache License",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ },
+ "sm02": {
+  "sha": "8d66b7e069370a3c888862235ee2ed86cff4fd39b052125fb3601b341238a009",
+  "command": "# One request to the native API, then the timing fields every LLMOps\n# dashboard is built on. Durations are in nanoseconds.\nOLLAMA=http://ollama:11434\ncurl -s \"$OLLAMA/api/generate\" -d '{\n  \"model\": \"granite4.2:3b\",\n  \"prompt\": \"In one sentence: what does a Kubernetes readiness probe do?\",\n  \"think\": false,\n  \"stream\": false,\n  \"options\": {\"seed\": 42}\n}' > r.json\njq -r .response r.json\njq -r '\"prompt tokens: \\(.prompt_eval_count)\\noutput tokens: \\(.eval_count)\\nload: \\(.load_duration / 1e9 * 100 | round / 100) s\\ntotal: \\(.total_duration / 1e9 * 100 | round / 100) s\\noutput speed: \\(.eval_count / (.eval_duration / 1e9) * 10 | round / 10) tokens/s\"' r.json",
+  "output": "A Kubernetes readiness probe checks if a container is ready to serve traffic by performing health checks, and restarts the container if it fails.\nprompt tokens: 27\noutput tokens: 28\nload: 15.96 s\ntotal: 19.79 s\noutput speed: 9.4 tokens/s",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ },
+ "sm03": {
+  "sha": "067df5f6453669a8edd64c2b9ff65a86b27d35cb891ecd650f66e534952895ad",
+  "command": "# The same server through its OpenAI-compatible endpoint: any client or\n# gateway that speaks the Chat Completions format can use it unchanged.\nOLLAMA=http://ollama:11434\ncurl -s \"$OLLAMA/v1/chat/completions\" -H \"Content-Type: application/json\" -d '{\n  \"model\": \"granite4.2:3b\",\n  \"messages\": [\n    {\"role\": \"system\", \"content\": \"You are an SRE assistant. Answer in at most two sentences.\"},\n    {\"role\": \"user\", \"content\": \"A pod is in CrashLoopBackOff. What are the first two commands you run?\"}\n  ],\n  \"reasoning_effort\": \"none\",\n  \"seed\": 42\n}' > r.json\njq -r '.choices[0].message.content' r.json\njq -r '\"model: \\(.model)  finish_reason: \\(.choices[0].finish_reason)  usage: \\(.usage.prompt_tokens) in / \\(.usage.completion_tokens) out\"' r.json",
+  "output": "kubectl get pod <pod-name> -o json | jq '.spec.containers[].image'\nkubectl logs <pod-name> --tail=100 -f\nmodel: granite4.2:3b  finish_reason: stop  usage: 47 in / 36 out",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ },
+ "sm04": {
+  "sha": "6aae12fcf86b69a4f0a7c0434c03b40ce6c5b62948a81b7cc4f1798b77839e0b",
+  "command": "# Structured output: give the model a JSON schema so a pipeline can parse\n# the answer, then validate it instead of trusting it.\nOLLAMA=http://ollama:11434\ncurl -s \"$OLLAMA/api/chat\" -d '{\n  \"model\": \"granite4.2:3b\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Classify this alert. Alert: llm-serve pod OOMKilled 8 times in 10 minutes, memory limit 4Gi.\"}],\n  \"format\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"severity\": {\"type\": \"string\", \"enum\": [\"low\", \"medium\", \"high\", \"critical\"]},\n      \"component\": {\"type\": \"string\"},\n      \"likely_cause\": {\"type\": \"string\"}\n    },\n    \"required\": [\"severity\", \"component\", \"likely_cause\"]\n  },\n  \"think\": false,\n  \"stream\": false,\n  \"options\": {\"seed\": 42}\n}' | jq -r .message.content > answer.json\ncat answer.json\njq -e '(.severity | IN(\"low\", \"medium\", \"high\", \"critical\")) and (.component | type == \"string\") and (.likely_cause | type == \"string\")' answer.json > /dev/null \\\n  && echo \"valid: matches the schema\" || echo \"INVALID: reject and retry\"",
+  "output": "{\n  \"component\": \"llm-serve\",\n  \"likely_cause\": \"Memory constraints\",\n  \"severity\": \"medium\"\n}\nvalid: matches the schema",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ },
+ "sm05": {
+  "sha": "d4f8aba6dafbe33970124363c2a2552d187c73ea6da7d488eee9dc09ae89765f",
+  "command": "# The fallback model: a smaller Apache-2.0 Qwen model for laptops that\n# can't hold the 3B model. Same API, same prompt.\nOLLAMA=http://ollama:11434\ncurl -s \"$OLLAMA/api/pull\" -d '{\"model\": \"qwen3.5:0.8b\", \"stream\": false}' | jq -r .status\ncurl -s \"$OLLAMA/api/generate\" -d '{\n  \"model\": \"qwen3.5:0.8b\",\n  \"prompt\": \"In one sentence: what does a Kubernetes readiness probe do?\",\n  \"think\": false,\n  \"stream\": false,\n  \"options\": {\"seed\": 42}\n}' | jq -r '.response, \"output tokens: \\(.eval_count), output speed: \\(.eval_count / (.eval_duration / 1e9) * 10 | round / 10) tokens/s\"'\ncurl -s \"$OLLAMA/api/tags\" | jq -r '.models[] | select(.name == \"qwen3.5:0.8b\" or .name == \"granite4.2:3b\") | \"\\(.name)  \\(.size / 1e9 * 10 | round / 10) GB  \\(.details.parameter_size)\"' | sort",
+  "output": "success\nA Kubernetes readiness probe checks whether pods are currently healthy and can access the external resources required to run the application, triggering restarts when they detect unavailability.\noutput tokens: 32, output speed: 12.7 tokens/s\ngranite4.2:3b  2.2 GB  3.7B\nqwen3.5:0.8b  1.3 GB  752.39M",
+  "exit": 0,
+  "engine": "Ollama 0.40.25 in Docker, CPU only (12 CPUs, 15 GiB, no GPU)",
+  "date": "2026-12-23"
+ }
+}

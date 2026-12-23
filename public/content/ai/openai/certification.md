@@ -10,7 +10,7 @@
 _Checked 2026-12-23 against the official pages:_
 - _**Azure AI Engineer Associate (AI-102) is retired.** Microsoft's page says "This certification and the renewal assessment are retired" and names no replacement (learn.microsoft.com)._
 - _**AWS Certified Machine Learning – Specialty (MLS-C01) is retired**: the last day to take it was March 31, 2026, and AWS recommends the Machine Learning Engineer – Associate instead (aws.amazon.com)._
-- _MLA-C01 is being updated to **ME1-C02** (beta, 75 USD, English only). AWS's page gives two different last days for MLA-C01: September 28, 2026 (English) and January 13, 2027 (all languages); check the AWS page before booking._
+- _MLA-C01 is being updated to **ME1-C02** (beta, 75 USD, English only). AWS's page (read 2026-12-23) says MLA-C01 stays available in all languages, English included, until January 13, 2027; an older beta key-dates line on the same page says September 28, 2026 for English, but the notice and exam text give January 13, 2027. Check the AWS page before booking._
 
 ---
 
