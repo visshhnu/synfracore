@@ -147,6 +147,7 @@ export const S = {
   azSqlServerless: ms("Azure SQL Database serverless", "azure/azure-sql/database/serverless-tier-overview?view=azuresql"),
   // Serverless and containers
   lambdaLimits: aws("Lambda quotas", "lambda/latest/dg/gettingstarted-limits.html"),
+  lambdaTimeout: aws("configure Lambda Event Function timeout", "lambda/latest/dg/configuration-timeout.html"),
   lambdaConc: aws("Lambda concurrency", "lambda/latest/dg/lambda-concurrency.html"),
   lambdaRuntimes: aws("Lambda runtimes", "lambda/latest/dg/lambda-runtimes.html"),
   lambdaVpc: aws("internet access for VPC-connected Lambda functions", "lambda/latest/dg/configuration-vpc-internet.html"),
