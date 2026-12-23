@@ -27,6 +27,31 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/devops/terraform": "devops",
   "/academies/devops/argocd": "devops",
   "/academies/devops/prometheus": "devops",
+  // PREP11 (2026-12-23): the cloud workbook, on the cloud academy pages and the cloud roadmap.
+  "/roadmaps/cloud-architect": "cloud",
+  "/academies/cloud/cloud-fundamentals": "cloud",
+  "/academies/cloud/aws": "cloud",
+  "/academies/cloud/aws-ec2": "cloud",
+  "/academies/cloud/aws-iam": "cloud",
+  "/academies/cloud/aws-vpc": "cloud",
+  "/academies/cloud/aws-s3": "cloud",
+  "/academies/cloud/aws-rds": "cloud",
+  "/academies/cloud/aws-lambda": "cloud",
+  "/academies/cloud/aws-eks": ["cloud", "k8s-openshift"],
+  "/academies/cloud/route53": "cloud",
+  "/academies/cloud/cloudformation": "cloud",
+  "/academies/cloud/azure": "cloud",
+  "/academies/cloud/azure-vms": "cloud",
+  "/academies/cloud/azure-vnets": "cloud",
+  "/academies/cloud/azure-entra": "cloud",
+  "/academies/cloud/azure-aks": ["cloud", "k8s-openshift"],
+  "/academies/cloud/azure-devops": "cloud",
+  "/academies/cloud/cloud-security": "cloud",
+  "/academies/cloud/networking-security": "cloud",
+  "/academies/cloud/landing-zones": "cloud",
+  "/academies/cloud/cost-optimization": "cloud",
+  "/academies/cloud/architecture-patterns": "cloud",
+  "/academies/cloud/multi-cloud": "cloud",
 };
 
 export type PrepCard = { slug: string; title: string; tagline: string; items: number; color: string };
@@ -46,7 +71,7 @@ export function prepCardsForPath(path: string): PrepCard[] {
 /** Phase 7: the workbooks /interview shows first, most relevant first
  * (owner-curated). check:prep fails on an unknown slug. The strip is
  * topped up from the registry order when this lists fewer than asked. */
-export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "k8s-openshift", "home-health", "excel-vba"];
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "home-health", "excel-vba"];
 
 export function featuredPrepCards(n = 3): PrepCard[] {
   const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];

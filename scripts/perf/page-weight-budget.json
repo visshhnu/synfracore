@@ -478,5 +478,150 @@
     "html": 90853,
     "inlineRsc": 38708,
     "rsc": 34076
+  },
+  "/prep/cloud": {
+    "html": 99559,
+    "inlineRsc": 41014,
+    "rsc": 36197
+  },
+  "/prep/cloud/one-hour-plan": {
+    "html": 105418,
+    "inlineRsc": 49486,
+    "rsc": 44132
+  },
+  "/prep/cloud/doubts": {
+    "html": 110246,
+    "inlineRsc": 48403,
+    "rsc": 43517
+  },
+  "/prep/cloud/fundamentals": {
+    "html": 127598,
+    "inlineRsc": 59745,
+    "rsc": 53857
+  },
+  "/prep/cloud/identity": {
+    "html": 189163,
+    "inlineRsc": 93526,
+    "rsc": 84372
+  },
+  "/prep/cloud/networking": {
+    "html": 208809,
+    "inlineRsc": 103673,
+    "rsc": 93898
+  },
+  "/prep/cloud/compute": {
+    "html": 162240,
+    "inlineRsc": 78908,
+    "rsc": 71180
+  },
+  "/prep/cloud/storage": {
+    "html": 175981,
+    "inlineRsc": 86232,
+    "rsc": 77822
+  },
+  "/prep/cloud/serverless": {
+    "html": 152944,
+    "inlineRsc": 72997,
+    "rsc": 65747
+  },
+  "/prep/cloud/iac": {
+    "html": 158183,
+    "inlineRsc": 76434,
+    "rsc": 68503
+  },
+  "/prep/cloud/security": {
+    "html": 166324,
+    "inlineRsc": 81427,
+    "rsc": 73540
+  },
+  "/prep/cloud/cost": {
+    "html": 130503,
+    "inlineRsc": 60724,
+    "rsc": 54678
+  },
+  "/prep/cloud/troubleshooting": {
+    "html": 175938,
+    "inlineRsc": 86093,
+    "rsc": 77867
+  },
+  "/prep/cloud/architecture": {
+    "html": 140948,
+    "inlineRsc": 68626,
+    "rsc": 62166
+  },
+  "/prep/cloud/interview-questions": {
+    "html": 200756,
+    "inlineRsc": 94067,
+    "rsc": 85031
+  },
+  "/prep/cloud/hr-round": {
+    "html": 107434,
+    "inlineRsc": 46206,
+    "rsc": 41460
+  },
+  "/prep/cloud/study-plan": {
+    "html": 100292,
+    "inlineRsc": 45563,
+    "rsc": 40139
+  },
+  "/prep/cloud/print": {
+    "html": 87639,
+    "inlineRsc": 37654,
+    "rsc": 33428
+  },
+  "/prep/cloud/print/foundations": {
+    "html": 243371,
+    "inlineRsc": 132052,
+    "rsc": 117832
+  },
+  "/prep/cloud/print/network": {
+    "html": 190863,
+    "inlineRsc": 98976,
+    "rsc": 88682
+  },
+  "/prep/cloud/print/compute-storage": {
+    "html": 280204,
+    "inlineRsc": 153709,
+    "rsc": 137583
+  },
+  "/prep/cloud/print/iac-security": {
+    "html": 249133,
+    "inlineRsc": 135607,
+    "rsc": 120948
+  },
+  "/prep/cloud/print/operate": {
+    "html": 206395,
+    "inlineRsc": 110579,
+    "rsc": 99025
+  },
+  "/prep/cloud/print/interview": {
+    "html": 203517,
+    "inlineRsc": 111664,
+    "rsc": 98761
+  },
+  "/practice/prep-cloud-mock": {
+    "html": 182413,
+    "inlineRsc": 55097,
+    "rsc": 49709
+  },
+  "/paths/cloud-engineer-aws-azure": {
+    "html": 92858,
+    "inlineRsc": 39586,
+    "rsc": 34892
+  },
+  "/roadmaps/cloud-architect": {
+    "html": 123103,
+    "inlineRsc": 59128,
+    "rsc": 51494
+  },
+  "/academies/cloud/aws": {
+    "html": 112659,
+    "inlineRsc": 52073,
+    "rsc": 45456
+  },
+  "/academies/cloud/azure": {
+    "html": 112719,
+    "inlineRsc": 52106,
+    "rsc": 45489
   }
 }

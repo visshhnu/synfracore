@@ -200,6 +200,25 @@ export const EXPECTED = {
     "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
     "study-plan": { items: 3 },
   },
+  // PREP11, from the task file (docs/tasks, 16 sections incl. the mock).
+  cloud: {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    fundamentals: { items: 8, prefixed: { prefix: "f", count: 8 } },
+    identity: { items: 14, prefixed: { prefix: "id", count: 14 } },
+    networking: { items: 16, prefixed: { prefix: "n", count: 16 } },
+    compute: { items: 12, prefixed: { prefix: "c", count: 12 } },
+    storage: { items: 12, prefixed: { prefix: "s", count: 12 } },
+    serverless: { items: 10, prefixed: { prefix: "sv", count: 10 } },
+    iac: { items: 10, prefixed: { prefix: "ic", count: 10 } },
+    security: { items: 12, prefixed: { prefix: "g", count: 12 } },
+    cost: { items: 8, prefixed: { prefix: "co", count: 8 } },
+    troubleshooting: { items: 15, prefixed: { prefix: "t", count: 15 } },
+    architecture: { items: 8, prefixed: { prefix: "ar", count: 8 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "q", count: 35 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 3 },
+  },
 };
 /** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
  * RECORDS { sha, command, output, exit, engine, date } (written by
@@ -210,22 +229,35 @@ export const EXPECTED = {
  * Q&A are never marked as run. */
 export const RUN_RECORDS = {
   "k8s-openshift": ["lib/data/prep/k8s-openshift/runs/kind-records.json", "lib/data/prep/k8s-openshift/runs/build-records.json"],
+  // PREP11: LocalStack + moto run records, and Terraform/Bicep validation
+  // records (those carry `check`, the validator command, and back only a
+  // "validated" claim, never a run).
+  cloud: ["lib/data/prep/cloud/runs/localstack-records.json", "lib/data/prep/cloud/runs/moto-records.json", "lib/data/prep/cloud/runs/iac-records.json"],
 };
 /** Pure: problems with run claims in one workbook against its records. */
 export function runRecordProblems(w, records) {
   const out = [];
   for (const s of w.sections) for (const item of s.items) {
     const I = `${w.slug}/${s.slug}#${item.id}`, v = item.verification ?? {};
-    const claims = v.status === "run-verified" || /\bRun by\b/.test(v.method ?? "");
-    if (!claims) continue;
-    if (item.type !== "task") { out.push(`${I}: a ${item.type} item claims a run; definitions, glossary items and concepts are never marked as run`); continue; }
+    const runClaim = v.status === "run-verified" || /\bRun by\b/.test(v.method ?? "");
+    const valClaim = v.status === "validated" || /\bValidated by\b/.test(v.method ?? "");
+    if (!runClaim && !valClaim) continue;
+    const what = valClaim && !runClaim ? "validation" : "run";
+    if (item.type !== "task") { out.push(`${I}: a ${item.type} item claims a ${what}; definitions, glossary items and concepts are never marked as run`); continue; }
     const r = records[item.id];
-    if (!r) { out.push(`${I}: claims a run with no stored run record`); continue; }
+    if (!r) { out.push(`${I}: claims a ${what} with no stored run record`); continue; }
     if (r.exit !== 0) out.push(`${I}: its run record exited ${r.exit}`);
-    if (v.status !== "run-verified") out.push(`${I}: says "Run by" but is "${v.status}"`);
+    if (runClaim && v.status !== "run-verified") out.push(`${I}: says "Run by" but is "${v.status}"`);
+    if (valClaim && v.status !== "validated") out.push(`${I}: says "Validated by" but is "${v.status}"`);
+    // PREP11: a validation record (it has `check`) never backs a run, and a run record never backs a validation.
+    if (runClaim && r.check) out.push(`${I}: claims a run but its record is a syntax/schema validation (nothing was executed)`);
+    if (valClaim && !runClaim && !r.check) out.push(`${I}: claims a validation but its record names no validator command`);
     if (sha256(item.solution?.[0]?.code ?? "") !== r.sha || item.solution?.[0]?.code !== r.command) out.push(`${I}: the code shown is not the code in its run record`);
     if (item.output?.text !== r.output) out.push(`${I}: the output shown is not the output in its run record`);
-    if (/\bRun by\b/.test(v.method ?? "") && !(v.method.includes(r.engine) && v.method.includes(`(${r.date})`))) out.push(`${I}: the "Run by" label does not name its record's engine and date`);
+    const dated = (m) => m.includes(r.engine) && (m.includes(`(${r.date})`) || m.includes(` on ${r.date}`));
+    if (/\bRun by\b/.test(v.method ?? "") && !dated(v.method)) out.push(`${I}: the "Run by" label does not name its record's engine and date`);
+    if (/\bValidated by\b/.test(v.method ?? "") && !(dated(v.method) && r.check && v.method.includes(r.check))) out.push(`${I}: the "Validated by" label does not name its record's engine, date and check`);
+    if (valClaim && !/\bValidated by\b/.test(v.method ?? "")) out.push(`${I}: is "validated" but its method does not say "Validated by …"`);
   }
   return out;
 }
@@ -239,7 +271,7 @@ export const RESULT_COPIES = [
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
 const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -813,6 +845,32 @@ function selfTest(workbooks, ctx, entryLinks) {
       hitWith("edited code", (wb) => { koItem(wb, id).solution[0].code += "\n# edited"; }, recs, "the code shown is not the code in its run record");
       hitWith("label with the wrong date", (wb) => { const v = koItem(wb, id).verification; v.method = v.method.replace(`(${recs[id].date})`, "(2026-01-01)"); }, recs, "does not name its record's engine and date");
       hitWith("Run by label on a reviewed task", (wb) => { koItem(wb, id).verification.status = "code-reviewed"; }, recs, `says "Run by" but is "code-reviewed"`);
+    }
+  }
+  // PREP11: "validated" claims need a validation record (with `check`), and
+  // the two kinds of record never stand in for each other. In memory only.
+  {
+    const cl = (wb) => wb.find((w) => w.slug === "cloud");
+    const clItem = (wb, id) => cl(wb).sections.flatMap((s) => s.items).find((i) => i.id === id);
+    const recs = ctx.runRecords.cloud;
+    const all = cl(workbooks).sections.flatMap((s) => s.items);
+    const val = all.find((i) => i.type === "task" && i.verification?.status === "validated" && recs[i.id]?.check);
+    const ran = all.find((i) => i.type === "task" && i.verification?.status === "run-verified" && recs[i.id] && !recs[i.id].check);
+    if (!val || !ran) { fail++; console.log("  FAIL: no validated + run-verified cloud tasks to mutate"); }
+    else {
+      const withRecords = (r) => ({ ...ctx, runRecords: { ...ctx.runRecords, cloud: r } });
+      const hitWith = (name, mutate, records, needle) => {
+        const wb = clone(); mutate(wb);
+        if (!checkWorkbooks(wb, withRecords(records)).some((x) => x.includes(needle))) { fail++; console.log(`  FAIL: ${name} — not caught`); }
+      };
+      const { check: _c, ...noCheck } = recs[val.id];
+      hitWith("validated with no stored record", () => {}, Object.fromEntries(Object.entries(recs).filter(([k]) => k !== val.id)), "with no stored run record");
+      hitWith("validation record without check", () => {}, { ...recs, [val.id]: noCheck }, "names no validator command");
+      hitWith("validated item claimed as run", (wb) => { clItem(wb, val.id).verification.status = "run-verified"; }, recs, "its record is a syntax/schema validation");
+      hitWith("run record backing a validation", (wb) => { const v = clItem(wb, ran.id).verification; v.status = "validated"; v.method = `Validated by the SynfraCore team with ${recs[ran.id].engine} on ${recs[ran.id].date}.`; }, recs, "names no validator command");
+      hitWith("validated without the label", (wb) => { const v = clItem(wb, val.id).verification; v.method = "Checked by the SynfraCore team."; }, recs, "does not say \"Validated by");
+      hitWith("Validated by label with the wrong check", (wb) => { const v = clItem(wb, val.id).verification; v.method = v.method.split(recs[val.id].check).join("terraform fmt"); }, recs, "does not name its record's engine, date and check");
+      hitWith("Validated by label on a reviewed task", (wb) => { clItem(wb, val.id).verification.status = "code-reviewed"; }, recs, 'says "Validated by" but is "code-reviewed"');
     }
   }
   // A planted fake token, hashed in memory only — never written to disk.

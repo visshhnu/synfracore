@@ -1,0 +1,210 @@
+{
+ "c03": {
+  "sha": "ecf9e1713ec3d21352685da308b796dbd28ed0203ec4e08a5a5a9e5d72a5189f",
+  "command": "set -euo pipefail\n# Never hard-code an AMI ID: read the current Amazon Linux 2023 image from the public SSM parameter.\nAMI=$(aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 --query Parameter.Value --output text)\necho \"$AMI\" | sed 's/ami-[0-9a-f]*/ami-<id>/'\n# A launch template that requires IMDSv2 (session tokens) for the instance metadata service.\naws ec2 create-launch-template --launch-template-name web \\\n  --launch-template-data '{\"ImageId\":\"'$AMI'\",\"InstanceType\":\"t3.micro\",\"MetadataOptions\":{\"HttpTokens\":\"required\",\"HttpEndpoint\":\"enabled\"}}' \\\n  --query LaunchTemplate.LatestVersionNumber --output text\naws ec2 describe-launch-template-versions --launch-template-name web \\\n  --query 'LaunchTemplateVersions[0].LaunchTemplateData.[InstanceType,MetadataOptions.HttpTokens]' --output text",
+  "output": "ami-<id>\n1\nt3.micro\trequired",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "c04": {
+  "sha": "69f1c3a965955ac0aa1d443f0d5ca06f02402aab4eece4a99e5c4b911e1426e6",
+  "command": "set -euo pipefail\nAMI=$(aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 --query Parameter.Value --output text)\naws ec2 create-launch-template --launch-template-name web --launch-template-data '{\"ImageId\":\"'$AMI'\",\"InstanceType\":\"t3.micro\"}' > /dev/null\nID=$(aws ec2 run-instances --launch-template LaunchTemplateName=web --count 1 \\\n  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=web-1},{Key=env,Value=dev}]' \\\n  --query 'Instances[0].InstanceId' --output text)\naws ec2 wait instance-running --instance-ids $ID\nshow() { aws ec2 describe-instances --filters Name=tag:env,Values=dev --query 'Reservations[].Instances[].[Tags[?Key==`Name`]|[0].Value,State.Name]' --output text; }\nshow\naws ec2 stop-instances --instance-ids $ID > /dev/null\naws ec2 wait instance-stopped --instance-ids $ID\nshow",
+  "output": "web-1\trunning\nweb-1\tstopped",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "g02": {
+  "sha": "f5012b69e24f36992b25d77e7f5e9724a9b156d2eb0dc8d2939e01c4cad9f274",
+  "command": "set -euo pipefail\nKEY=$(aws kms create-key --description \"orders data key\" --query KeyMetadata.KeyId --output text)\naws kms enable-key-rotation --key-id $KEY --rotation-period-in-days 180\naws kms get-key-rotation-status --key-id $KEY --query '[KeyRotationEnabled,RotationPeriodInDays]' --output text\n# Encrypt and decrypt a small value (KMS encrypt takes up to 4 KB; bigger data uses a data key).\nprintf 'card-token-demo' > token.txt\naws kms encrypt --key-id $KEY --plaintext fileb://token.txt --query CiphertextBlob --output text | base64 -d > token.enc\necho \"ciphertext bytes: $(wc -c < token.enc | tr -d ' ')\"\naws kms decrypt --ciphertext-blob fileb://token.enc --query Plaintext --output text | base64 -d; echo",
+  "output": "True\t180\nciphertext bytes: 84\ncard-token-demo",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "g03": {
+  "sha": "0bd2e098f5cee516ea4072deb0d0356b41408f08aee8f8c4199ed5347da84922",
+  "command": "set -euo pipefail\naws secretsmanager create-secret --name dev/orders/db --query Name --output text \\\n  --secret-string '{\"username\":\"orders_app\",\"password\":\"example-only-1\"}'\naws secretsmanager get-secret-value --secret-id dev/orders/db --query SecretString --output text | jq -r .username\n# A new value becomes AWSCURRENT; the old one is kept as AWSPREVIOUS.\naws secretsmanager put-secret-value --secret-id dev/orders/db \\\n  --secret-string '{\"username\":\"orders_app\",\"password\":\"example-only-2\"}' > /dev/null\naws secretsmanager list-secret-version-ids --secret-id dev/orders/db --query 'Versions[].VersionStages[]' --output text | tr '\\t' '\\n' | sort",
+  "output": "dev/orders/db\norders_app\nAWSCURRENT\nAWSPREVIOUS",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "g10": {
+  "sha": "b010b46274891f21fea19f3098d871d349bd044a465bfed86f2efec6a95e1a3a",
+  "command": "set -euo pipefail\nmk() { aws s3api create-bucket --bucket $1 --create-bucket-configuration LocationConstraint=ap-south-1 > /dev/null; }\nmk synfracore-demo-billing; mk synfracore-demo-scratch\naws s3api put-bucket-tagging --bucket synfracore-demo-billing --tagging 'TagSet=[{Key=cost-center,Value=CC-104},{Key=env,Value=prod}]'\nQ=$(aws sqs create-queue --queue-name billing-jobs --tags cost-center=CC-104,env=prod --query QueueUrl --output text)\necho \"billing bucket: $(aws s3api get-bucket-tagging --bucket synfracore-demo-billing --query 'TagSet[?Key==`cost-center`].Value' --output text)\"\necho \"billing queue:  $(aws sqs list-queue-tags --queue-url $Q --query 'Tags.\"cost-center\"' --output text)\"\necho \"buckets with no tags:\"\nfor b in $(aws s3api list-buckets --query 'Buckets[].Name' --output text); do\n  aws s3api get-bucket-tagging --bucket $b > /dev/null 2>&1 || echo \"  $b\"\ndone",
+  "output": "billing bucket: CC-104\nbilling queue:  CC-104\nbuckets with no tags:\n  synfracore-demo-scratch",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "ic03": {
+  "sha": "8f16c4e8564a65dfc1e3e39d80755eafb602d2bcf1ade1a16deb4a70a91d0e23",
+  "command": "set -euo pipefail\ncat > bucket.yaml <<'YAML'\nAWSTemplateFormatVersion: \"2010-09-09\"\nDescription: Reports bucket for one environment\nParameters:\n  Env:\n    Type: String\n    AllowedValues: [dev, prod]\n    Default: dev\nResources:\n  ReportsBucket:\n    Type: AWS::S3::Bucket\n    Properties:\n      BucketName: !Sub synfracore-reports-${Env}\n      VersioningConfiguration:\n        Status: Enabled\nOutputs:\n  BucketName:\n    Value: !Ref ReportsBucket\nYAML\naws cloudformation validate-template --template-body file://bucket.yaml --query 'Parameters[].ParameterKey' --output text\naws cloudformation deploy --stack-name reports-dev --template-file bucket.yaml --parameter-overrides Env=dev\naws cloudformation describe-stacks --stack-name reports-dev --query 'Stacks[0].[StackStatus,Outputs[0].OutputValue]' --output text\naws s3api get-bucket-versioning --bucket synfracore-reports-dev --query Status --output text",
+  "output": "Env\n\nWaiting for changeset to be created..\nWaiting for stack create/update to complete\nSuccessfully created/updated stack - reports-dev\nCREATE_COMPLETE\tsynfracore-reports-dev\nEnabled",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "id03": {
+  "sha": "2f385599e9f161615a2058a40cb747393ed7cc0cc50e95bf5c4d057cbc29c18d",
+  "command": "set -euo pipefail\n# Trust policy: WHO may assume the role (here: EC2 instances).\ncat > trust.json <<'JSON'\n{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}\nJSON\naws iam create-role --role-name app-reader --assume-role-policy-document file://trust.json --query Role.Arn --output text\n# Permissions policy: WHAT the role may do.\naws iam attach-role-policy --role-name app-reader --policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess\n# EC2 picks up a role through an instance profile.\naws iam create-instance-profile --instance-profile-name app-reader --query InstanceProfile.Arn --output text\naws iam add-role-to-instance-profile --instance-profile-name app-reader --role-name app-reader\naws iam list-attached-role-policies --role-name app-reader --query 'AttachedPolicies[].PolicyName' --output text\naws iam get-instance-profile --instance-profile-name app-reader --query 'InstanceProfile.Roles[].RoleName' --output text",
+  "output": "arn:aws:iam::000000000000:role/app-reader\narn:aws:iam::000000000000:instance-profile/app-reader\nAmazonS3ReadOnlyAccess\napp-reader",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "id04": {
+  "sha": "e419dc481916ba5648fa628a94b44e9770e3cab5a5d62fa461dc6901445ec200",
+  "command": "set -euo pipefail\n# A role that principals in this account may assume (000000000000 = the emulator's account).\ncat > trust.json <<'JSON'\n{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::000000000000:root\"},\"Action\":\"sts:AssumeRole\"}]}\nJSON\naws iam create-role --role-name deploy --assume-role-policy-document file://trust.json > /dev/null\necho \"before: $(aws sts get-caller-identity --query Arn --output text)\"\nread -r AK SK ST <<< \"$(aws sts assume-role --role-arn arn:aws:iam::000000000000:role/deploy \\\n  --role-session-name ci-run-42 --duration-seconds 900 \\\n  --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]' --output text)\"\n# Temporary credentials: key, secret AND session token, valid for 900 seconds.\nexport AWS_ACCESS_KEY_ID=$AK AWS_SECRET_ACCESS_KEY=$SK AWS_SESSION_TOKEN=$ST\necho \"after:  $(aws sts get-caller-identity --query Arn --output text)\"",
+  "output": "before: arn:aws:iam::000000000000:root\nafter:  arn:aws:sts::000000000000:assumed-role/deploy/ci-run-42",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "n03": {
+  "sha": "94f32a6ae13b9cc94d5f231e757146119d1dca5e7ad91097d69a3004d27d7001",
+  "command": "set -euo pipefail\nVPC=$(aws ec2 create-vpc --cidr-block 10.20.0.0/16 --query Vpc.VpcId --output text)\nsubnet() { aws ec2 create-subnet --vpc-id $VPC --cidr-block $1 --availability-zone $2 --query Subnet.SubnetId --output text; }\nPUB_A=$(subnet 10.20.0.0/24 ap-south-1a);  PUB_B=$(subnet 10.20.1.0/24 ap-south-1b)\nAPP_A=$(subnet 10.20.10.0/24 ap-south-1a); APP_B=$(subnet 10.20.11.0/24 ap-south-1b)\nIGW=$(aws ec2 create-internet-gateway --query InternetGateway.InternetGatewayId --output text)\naws ec2 attach-internet-gateway --internet-gateway-id $IGW --vpc-id $VPC\n# A subnet is \"public\" only because its route table sends 0.0.0.0/0 to the internet gateway.\nRT=$(aws ec2 create-route-table --vpc-id $VPC --query RouteTable.RouteTableId --output text)\naws ec2 create-route --route-table-id $RT --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW > /dev/null\nfor s in $PUB_A $PUB_B; do\n  aws ec2 associate-route-table --route-table-id $RT --subnet-id $s > /dev/null\n  aws ec2 modify-subnet-attribute --subnet-id $s --map-public-ip-on-launch\ndone\naws ec2 describe-subnets --filters Name=vpc-id,Values=$VPC \\\n  --query 'sort_by(Subnets,&CidrBlock)[].[CidrBlock,AvailabilityZone,MapPublicIpOnLaunch]' --output text\naws ec2 describe-route-tables --route-table-ids $RT --query 'RouteTables[0].Routes[].[DestinationCidrBlock,GatewayId]' --output text | sed \"s/$IGW/<the internet gateway>/\"",
+  "output": "10.20.0.0/24\tap-south-1a\tTrue\n10.20.1.0/24\tap-south-1b\tTrue\n10.20.10.0/24\tap-south-1a\tFalse\n10.20.11.0/24\tap-south-1b\tFalse\n10.20.0.0/16\tlocal\n0.0.0.0/0\t<the internet gateway>",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "n04": {
+  "sha": "84622c293859a677bb4d58256651ff1807686e0f53ffcb12fe8f6b200c9e2264",
+  "command": "set -euo pipefail\nVPC=$(aws ec2 create-vpc --cidr-block 10.20.0.0/16 --query Vpc.VpcId --output text)\nWEB=$(aws ec2 create-security-group --group-name web --description \"web tier\" --vpc-id $VPC --query GroupId --output text)\nAPP=$(aws ec2 create-security-group --group-name app --description \"app tier\" --vpc-id $VPC --query GroupId --output text)\naws ec2 authorize-security-group-ingress --group-id $WEB --protocol tcp --port 443 --cidr 0.0.0.0/0 > /dev/null\n# The app tier accepts 8080 only from members of the web group: a group reference, not an IP range.\naws ec2 authorize-security-group-ingress --group-id $APP --protocol tcp --port 8080 --source-group $WEB > /dev/null\necho \"app inbound:\"\naws ec2 describe-security-groups --group-ids $APP \\\n  --query 'SecurityGroups[0].IpPermissions[].[IpProtocol,FromPort,UserIdGroupPairs[0].GroupId]' --output text | sed \"s/$WEB/<the web group>/\"\necho \"app outbound (the default rule):\"\naws ec2 describe-security-groups --group-ids $APP \\\n  --query 'SecurityGroups[0].IpPermissionsEgress[].[IpProtocol,IpRanges[0].CidrIp]' --output text",
+  "output": "app inbound:\ntcp\t8080\t<the web group>\napp outbound (the default rule):\n-1\t0.0.0.0/0",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "n05": {
+  "sha": "ebf80ab43b8c49f6a53a22d600730fa82faab70035cfb13cebd1ca0b05fafe42",
+  "command": "set -euo pipefail\nVPC=$(aws ec2 create-vpc --cidr-block 10.20.0.0/16 --query Vpc.VpcId --output text)\nACL=$(aws ec2 create-network-acl --vpc-id $VPC --query NetworkAcl.NetworkAclId --output text)\nentry() { aws ec2 create-network-acl-entry --network-acl-id $ACL \"$@\"; }\n# Lowest rule number first: 90 (deny one range) is checked before 100 (allow everyone).\nentry --ingress --rule-number 90  --protocol tcp --port-range From=443,To=443 --cidr-block 203.0.113.0/24 --rule-action deny\nentry --ingress --rule-number 100 --protocol tcp --port-range From=443,To=443 --cidr-block 0.0.0.0/0 --rule-action allow\n# Stateless: replies leave on ephemeral ports, so outbound must allow them too.\nentry --egress  --rule-number 100 --protocol tcp --port-range From=1024,To=65535 --cidr-block 0.0.0.0/0 --rule-action allow\naws ec2 describe-network-acls --network-acl-ids $ACL \\\n  --query 'sort_by(NetworkAcls[0].Entries,&RuleNumber)[].[Egress,RuleNumber,RuleAction,CidrBlock,PortRange.From,PortRange.To]' --output text",
+  "output": "False\t90\tdeny\t203.0.113.0/24\t443\t443\nFalse\t100\tallow\t0.0.0.0/0\t443\t443\nTrue\t100\tallow\t0.0.0.0/0\t1024\t65535",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "n06": {
+  "sha": "d0b5101c856a3886ab8c2ef85cd77ddb40cbb1f2ee77de9ca49de3e8e3895051",
+  "command": "set -euo pipefail\nVPC=$(aws ec2 create-vpc --cidr-block 10.20.0.0/16 --query Vpc.VpcId --output text)\nRT=$(aws ec2 create-route-table --vpc-id $VPC --query RouteTable.RouteTableId --output text)\n# Gateway endpoint: S3 traffic from subnets using this route table stays on the AWS network, no NAT needed.\nEP=$(aws ec2 create-vpc-endpoint --vpc-id $VPC --vpc-endpoint-type Gateway \\\n  --service-name com.amazonaws.ap-south-1.s3 --route-table-ids $RT --query VpcEndpoint.VpcEndpointId --output text)\naws ec2 describe-vpc-endpoints --vpc-endpoint-ids $EP --query 'VpcEndpoints[0].[VpcEndpointType,ServiceName,State]' --output text\naws ec2 describe-vpc-endpoints --vpc-endpoint-ids $EP --query 'length(VpcEndpoints[0].RouteTableIds)' --output text",
+  "output": "Gateway\tcom.amazonaws.ap-south-1.s3\tavailable\n1",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "n07": {
+  "sha": "eee921d24f88f082367e2888456dd38ebbc95f5121ec6ac5f52d3692d83bffba",
+  "command": "set -euo pipefail\nvpc() { aws ec2 create-vpc --cidr-block $1 --query Vpc.VpcId --output text; }\nmain_rt() { aws ec2 describe-route-tables --filters Name=vpc-id,Values=$1 Name=association.main,Values=true --query 'RouteTables[0].RouteTableId' --output text; }\nA=$(vpc 10.20.0.0/16); B=$(vpc 10.30.0.0/16)   # CIDRs must not overlap\nPCX=$(aws ec2 create-vpc-peering-connection --vpc-id $A --peer-vpc-id $B --query VpcPeeringConnection.VpcPeeringConnectionId --output text)\naws ec2 accept-vpc-peering-connection --vpc-peering-connection-id $PCX --query VpcPeeringConnection.Status.Code --output text\n# Peering does nothing until BOTH sides route to the other's CIDR.\naws ec2 create-route --route-table-id $(main_rt $A) --destination-cidr-block 10.30.0.0/16 --vpc-peering-connection-id $PCX > /dev/null\naws ec2 create-route --route-table-id $(main_rt $B) --destination-cidr-block 10.20.0.0/16 --vpc-peering-connection-id $PCX > /dev/null\nfor v in $A $B; do\n  aws ec2 describe-route-tables --route-table-ids $(main_rt $v) --query 'RouteTables[0].Routes[].[DestinationCidrBlock,VpcPeeringConnectionId||GatewayId]' --output text | sed \"s/$PCX/<the peering>/\"\ndone",
+  "output": "active\n10.20.0.0/16\tlocal\n10.30.0.0/16\t<the peering>\n10.30.0.0/16\tlocal\n10.20.0.0/16\t<the peering>",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "n08": {
+  "sha": "684d9b6c8c2c4746101ba22f52b77c86a2aca172ed6cd944bc522715fdc863bb",
+  "command": "set -euo pipefail\nVPC=$(aws ec2 create-vpc --cidr-block 10.20.0.0/16 --query Vpc.VpcId --output text)\nPUB=$(aws ec2 create-subnet --vpc-id $VPC --cidr-block 10.20.0.0/24 --availability-zone ap-south-1a --query Subnet.SubnetId --output text)\nAPP=$(aws ec2 create-subnet --vpc-id $VPC --cidr-block 10.20.10.0/24 --availability-zone ap-south-1a --query Subnet.SubnetId --output text)\nIGW=$(aws ec2 create-internet-gateway --query InternetGateway.InternetGatewayId --output text)\naws ec2 attach-internet-gateway --internet-gateway-id $IGW --vpc-id $VPC\n# A public NAT gateway lives in a PUBLIC subnet and needs an Elastic IP.\nEIP=$(aws ec2 allocate-address --domain vpc --query AllocationId --output text)\nNAT=$(aws ec2 create-nat-gateway --subnet-id $PUB --allocation-id $EIP --query NatGateway.NatGatewayId --output text)\naws ec2 wait nat-gateway-available --nat-gateway-ids $NAT\n# The PRIVATE subnet's default route points at the NAT gateway.\nRT=$(aws ec2 create-route-table --vpc-id $VPC --query RouteTable.RouteTableId --output text)\naws ec2 create-route --route-table-id $RT --destination-cidr-block 0.0.0.0/0 --nat-gateway-id $NAT > /dev/null\naws ec2 associate-route-table --route-table-id $RT --subnet-id $APP > /dev/null\naws ec2 describe-nat-gateways --nat-gateway-ids $NAT --query 'NatGateways[0].State' --output text\naws ec2 describe-route-tables --route-table-ids $RT --query 'RouteTables[0].Routes[].[DestinationCidrBlock,NatGatewayId||GatewayId]' --output text | sed \"s/$NAT/<the NAT gateway>/\"",
+  "output": "available\n10.20.0.0/16\tlocal\n0.0.0.0/0\t<the NAT gateway>",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "n16": {
+  "sha": "adac68c0b1c8f0b11e5c59aa8821829be90985d32776b8f2382414a4961d766e",
+  "command": "set -euo pipefail\nVPC=$(aws ec2 create-vpc --cidr-block 10.20.0.0/16 --query Vpc.VpcId --output text)\n# A PRIVATE hosted zone answers only inside the VPCs associated with it.\nZ=$(aws route53 create-hosted-zone --name internal.synfracore.test --caller-reference run-1 \\\n  --vpc VPCRegion=ap-south-1,VPCId=$VPC --hosted-zone-config PrivateZone=true,Comment=internal-records --query HostedZone.Id --output text)\ncat > change.json <<'JSON'\n{\"Changes\":[{\"Action\":\"UPSERT\",\"ResourceRecordSet\":{\"Name\":\"orders-db.internal.synfracore.test\",\"Type\":\"A\",\"TTL\":60,\"ResourceRecords\":[{\"Value\":\"10.20.10.25\"}]}}]}\nJSON\naws route53 change-resource-record-sets --hosted-zone-id $Z --change-batch file://change.json --query ChangeInfo.Status --output text\naws route53 get-hosted-zone --id $Z --query 'HostedZone.Config.PrivateZone' --output text\naws route53 list-resource-record-sets --hosted-zone-id $Z --query 'ResourceRecordSets[].[Name,Type,TTL]' --output text",
+  "output": "INSYNC\nTrue\ninternal.synfracore.test.\tNS\t172800\ninternal.synfracore.test.\tSOA\t900\norders-db.internal.synfracore.test.\tA\t60",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "s03": {
+  "sha": "4e5fa2479b07cf2b8c822efe1ea7d482bad14bec03c6d4517b686cc17b7606a7",
+  "command": "set -euo pipefail\nB=synfracore-demo-reports\naws s3api create-bucket --bucket $B --create-bucket-configuration LocationConstraint=ap-south-1 > /dev/null\naws s3api put-bucket-versioning --bucket $B --versioning-configuration Status=Enabled\necho \"v1\" > report.csv; aws s3 cp report.csv s3://$B/report.csv --quiet\necho \"v2\" > report.csv; aws s3 cp report.csv s3://$B/report.csv --quiet\naws s3 rm s3://$B/report.csv --quiet          # \"deleted\" ...\necho \"objects listed after delete: $(aws s3 ls s3://$B/ | wc -l)\"\n# ... but with versioning on, the delete only added a delete marker on top of both versions.\necho \"versions kept: $(aws s3api list-object-versions --bucket $B --prefix report.csv --query 'length(Versions)')\"\necho \"delete markers: $(aws s3api list-object-versions --bucket $B --prefix report.csv --query 'length(DeleteMarkers)')\"\n# Undelete = delete the delete marker.\nM=$(aws s3api list-object-versions --bucket $B --prefix report.csv --query 'DeleteMarkers[0].VersionId' --output text)\naws s3api delete-object --bucket $B --key report.csv --version-id $M > /dev/null\naws s3 cp s3://$B/report.csv -",
+  "output": "objects listed after delete: 0\nversions kept: 2\ndelete markers: 1\nv2",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "s04": {
+  "sha": "39a586a2b5fc2cba0baf826b3c86f1e5a419fca26c000e5663e55117dcbd658e",
+  "command": "set -euo pipefail\nB=synfracore-demo-logs\naws s3api create-bucket --bucket $B --create-bucket-configuration LocationConstraint=ap-south-1 > /dev/null\ncat > lifecycle.json <<'JSON'\n{\"Rules\":[{\"ID\":\"app-logs\",\"Status\":\"Enabled\",\"Filter\":{\"Prefix\":\"app/\"},\n  \"Transitions\":[{\"Days\":30,\"StorageClass\":\"STANDARD_IA\"},{\"Days\":90,\"StorageClass\":\"GLACIER\"}],\n  \"Expiration\":{\"Days\":365},\n  \"NoncurrentVersionExpiration\":{\"NoncurrentDays\":30},\n  \"AbortIncompleteMultipartUpload\":{\"DaysAfterInitiation\":7}}]}\nJSON\naws s3api put-bucket-lifecycle-configuration --bucket $B --lifecycle-configuration file://lifecycle.json\naws s3api get-bucket-lifecycle-configuration --bucket $B \\\n  --query 'Rules[0].[ID,Filter.Prefix,Transitions[0].StorageClass,Transitions[1].StorageClass,Expiration.Days]' --output text",
+  "output": "{\n    \"TransitionDefaultMinimumObjectSize\": \"all_storage_classes_128K\"\n}\napp-logs\tapp/\tSTANDARD_IA\tGLACIER\t365",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "s05": {
+  "sha": "7a974466826d20cc6b14288614607ede2dbd16c9947609d9730963f37dd37ed4",
+  "command": "set -euo pipefail\nKEY=$(aws kms create-key --description \"reports bucket key\" --query KeyMetadata.KeyId --output text)\naws kms create-alias --alias-name alias/reports --target-key-id $KEY\nB=synfracore-demo-finance\naws s3api create-bucket --bucket $B --create-bucket-configuration LocationConstraint=ap-south-1 > /dev/null\n# Default encryption: every new object is encrypted with the KMS key, without the uploader asking.\naws s3api put-bucket-encryption --bucket $B --server-side-encryption-configuration \\\n  '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"alias/reports\"},\"BucketKeyEnabled\":true}]}'\necho \"q3 totals\" | aws s3 cp - s3://$B/q3.txt\naws s3api head-object --bucket $B --key q3.txt --query '[ServerSideEncryption,BucketKeyEnabled]' --output text\naws s3api get-bucket-encryption --bucket $B --query 'ServerSideEncryptionConfiguration.Rules[0].ApplyServerSideEncryptionByDefault.KMSMasterKeyID' --output text",
+  "output": "aws:kms\tTrue\nalias/reports",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "s06": {
+  "sha": "f3986ced4afa8691e6c64ea9fcee55b5f8c916441b897c7f96c4eda348f62ef2",
+  "command": "set -euo pipefail\nB=synfracore-demo-private\naws s3api create-bucket --bucket $B --create-bucket-configuration LocationConstraint=ap-south-1 > /dev/null\naws s3api put-public-access-block --bucket $B --public-access-block-configuration \\\n  BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true\naws s3api get-public-access-block --bucket $B --query 'PublicAccessBlockConfiguration' --output json",
+  "output": "{\n    \"BlockPublicAcls\": true,\n    \"IgnorePublicAcls\": true,\n    \"BlockPublicPolicy\": true,\n    \"RestrictPublicBuckets\": true\n}",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "s07": {
+  "sha": "cf68d19558302e0234c46f63c4ec5a8af457eb072c5b16c05f03f7e9f335e75d",
+  "command": "set -euo pipefail\nB=synfracore-demo-invoices\naws s3api create-bucket --bucket $B --create-bucket-configuration LocationConstraint=ap-south-1 > /dev/null\necho \"Invoice INV-1001: 2 items\" | aws s3 cp - s3://$B/INV-1001.txt\n# A pre-signed URL carries a signature and an expiry: anyone holding it can GET this one object.\nURL=$(aws s3 presign s3://$B/INV-1001.txt --expires-in 300)\necho \"$URL\" | grep -o 'X-Amz-Expires=[0-9]*'\nenv -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY curl -s \"$URL\"   # no AWS credentials needed",
+  "output": "X-Amz-Expires=300\nInvoice INV-1001: 2 items",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "s08": {
+  "sha": "4a249213efbb5faf286bc23c58c67a22672a17c3f76cca2185b8983ec1c8bc29",
+  "command": "set -euo pipefail\naws dynamodb create-table --table-name orders \\\n  --attribute-definitions AttributeName=orderId,AttributeType=S --key-schema AttributeName=orderId,KeyType=HASH \\\n  --billing-mode PAY_PER_REQUEST > /dev/null\naws dynamodb wait table-exists --table-name orders\nput() { aws dynamodb put-item --table-name orders --item '{\"orderId\":{\"S\":\"SO-1001\"},\"status\":{\"S\":\"NEW\"}}' --condition-expression 'attribute_not_exists(orderId)'; }\nput && echo \"first write: stored\"\nput || echo \"second write refused (exit $?)\"     # the same order twice: no silent overwrite\n# Only move NEW -> PAID; a retry after it is PAID fails instead of repeating the change.\naws dynamodb update-item --table-name orders --key '{\"orderId\":{\"S\":\"SO-1001\"}}' \\\n  --update-expression 'SET #s = :new' --condition-expression '#s = :old' \\\n  --expression-attribute-names '{\"#s\":\"status\"}' --expression-attribute-values '{\":new\":{\"S\":\"PAID\"},\":old\":{\"S\":\"NEW\"}}' \\\n  --return-values UPDATED_NEW --query 'Attributes.status.S' --output text",
+  "output": "first write: stored\n\naws: [ERROR]: An error occurred (ConditionalCheckFailedException) when calling the PutItem operation: The conditional request failed\nsecond write refused (exit 254)\nPAID",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "sv03": {
+  "sha": "86e71b01bd03f0ffd504fa757a9ea82efa3d7ac23ebc110eb95c96c073bd9606",
+  "command": "set -euo pipefail\ncat > app.py <<'PY'\nimport json, os\n\ndef handler(event, context):\n    return {\"statusCode\": 200, \"body\": json.dumps({\"order\": event.get(\"orderId\"), \"region\": os.environ[\"AWS_REGION\"]})}\nPY\npython3 -c \"import zipfile; zipfile.ZipFile('fn.zip', 'w').write('app.py')\"\ncat > trust.json <<'JSON'\n{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}\nJSON\nROLE=$(aws iam create-role --role-name orders-fn-role --assume-role-policy-document file://trust.json --query Role.Arn --output text)\naws iam attach-role-policy --role-name orders-fn-role --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole\naws lambda create-function --function-name orders-fn --runtime python3.13 --handler app.handler \\\n  --role \"$ROLE\" --zip-file fileb://fn.zip --timeout 10 --memory-size 256 --query '[Runtime,Timeout,MemorySize]' --output text\naws lambda wait function-active-v2 --function-name orders-fn\naws lambda invoke --function-name orders-fn --cli-binary-format raw-in-base64-out \\\n  --payload '{\"orderId\":\"SO-1001\"}' out.json --query StatusCode --output text\ncat out.json; echo",
+  "output": "python3.13\t10\t256\n200\n{\"statusCode\": 200, \"body\": \"{\\\"order\\\": \\\"SO-1001\\\", \\\"region\\\": \\\"ap-south-1\\\"}\"}",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "sv04": {
+  "sha": "75f577f278df8d30bf964ade56b2ed75fec9445274d8e0c09d4e783604adc4be",
+  "command": "set -euo pipefail\nDLQ=$(aws sqs create-queue --queue-name orders-dlq --query QueueUrl --output text)\nDLQ_ARN=$(aws sqs get-queue-attributes --queue-url $DLQ --attribute-names QueueArn --query Attributes.QueueArn --output text)\n# After 2 failed receives, the message moves to the dead-letter queue. (Visibility timeout 1 s, for the demo.)\nQ=$(aws sqs create-queue --queue-name orders --attributes \\\n  '{\"VisibilityTimeout\":\"1\",\"RedrivePolicy\":\"{\\\"deadLetterTargetArn\\\":\\\"'$DLQ_ARN'\\\",\\\"maxReceiveCount\\\":\\\"2\\\"}\"}' --query QueueUrl --output text)\naws sqs send-message --queue-url $Q --message-body '{\"orderId\":\"SO-1001\"}' > /dev/null\nfor i in 1 2 3; do\n  # The consumer \"fails\": it never calls delete-message, so the message comes back.\n  echo \"receive $i: $(aws sqs receive-message --queue-url $Q --attribute-names ApproximateReceiveCount \\\n    --query 'Messages[0].Attributes.ApproximateReceiveCount' --output text)\"\n  sleep 2\ndone\necho \"in the DLQ: $(aws sqs receive-message --queue-url $DLQ --query 'Messages[0].Body' --output text)\"",
+  "output": "receive 1: 1\nreceive 2: 2\nreceive 3: None\nin the DLQ: {\"orderId\":\"SO-1001\"}",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "sv05": {
+  "sha": "0e7651c5b2e3525c8ebb4a8471da1366b4184de006c9a0a32611daf016fea0f1",
+  "command": "set -euo pipefail\nQ=$(aws sqs create-queue --queue-name paid-orders --query QueueUrl --output text)\nARN=$(aws sqs get-queue-attributes --queue-url $Q --attribute-names QueueArn --query Attributes.QueueArn --output text)\nRULE=$(aws events put-rule --name order-paid --event-pattern '{\"source\":[\"synfracore.shop\"],\"detail-type\":[\"OrderPaid\"]}' --query RuleArn --output text)\n# The queue must let EventBridge (this rule only) send to it.\nPOLICY='{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"events.amazonaws.com\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"'$ARN'\",\"Condition\":{\"ArnEquals\":{\"aws:SourceArn\":\"'$RULE'\"}}}]}'\naws sqs set-queue-attributes --queue-url $Q --attributes \"$(jq -cn --arg p \"$POLICY\" '{Policy: $p}')\"\naws events put-targets --rule order-paid --targets \"Id=q,Arn=$ARN\" --query FailedEntryCount --output text\naws events put-events --query FailedEntryCount --output text --entries \\\n  '[{\"Source\":\"synfracore.shop\",\"DetailType\":\"OrderPaid\",\"Detail\":\"{\\\"orderId\\\":\\\"SO-1001\\\"}\"},\n    {\"Source\":\"synfracore.shop\",\"DetailType\":\"OrderCancelled\",\"Detail\":\"{\\\"orderId\\\":\\\"SO-1002\\\"}\"}]'\n# Only the event that matches the pattern reaches the queue.\naws sqs receive-message --queue-url $Q --max-number-of-messages 10 --wait-time-seconds 5 --query 'Messages[].Body' --output json \\\n  | jq -r '.[] | fromjson | .\"detail-type\" + \" \" + .detail.orderId'",
+  "output": "0\n0\nOrderPaid SO-1001",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "t05": {
+  "sha": "1ad8c2f505073bdb3ef23a6a2b684ae587f407df3bac836fcfad08b2839f06db",
+  "command": "set -euo pipefail\ncat > app.py <<'PY'\nimport time\n\ndef handler(event, context):\n    time.sleep(5)          # a slow call to another service\n    return \"done\"\nPY\npython3 -c \"import zipfile; zipfile.ZipFile('fn.zip', 'w').write('app.py')\"\necho '{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}' > trust.json\nROLE=$(aws iam create-role --role-name slow-fn-role --assume-role-policy-document file://trust.json --query Role.Arn --output text)\naws lambda create-function --function-name slow-fn --runtime python3.13 --handler app.handler \\\n  --role \"$ROLE\" --zip-file fileb://fn.zip --timeout 2 > /dev/null\naws lambda wait function-active-v2 --function-name slow-fn\n# invoke itself \"succeeds\" (exit 0, HTTP 200): the failure is in FunctionError and the payload.\naws lambda invoke --function-name slow-fn out.json --query '[StatusCode,FunctionError]' --output text\njq -r .errorMessage out.json",
+  "output": "200\tUnhandled\n2026-12-23T09:24:12Z 20dd5533-0f83-47cf-8cde-1da963efcd8b Task timed out after 2.00 seconds",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ },
+ "t06": {
+  "sha": "99dd6b589e569172a1c0cd311ea400bc786024cc44ad51388e35b8d3a4cacbba",
+  "command": "set -euo pipefail\naws sqs create-queue --queue-name payments --region ap-south-1 > /dev/null\n# The same name in another region is a different (here: missing) queue.\naws sqs get-queue-url --queue-name payments --region me-central-1 || echo \"me-central-1: exit $?\"\naws sqs get-queue-url --queue-name payments --region ap-south-1 --query QueueUrl --output text | sed 's#^.*/#.../#'",
+  "output": "aws: [ERROR]: An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.\nme-central-1: exit 254\n.../payments",
+  "exit": 0,
+  "engine": "LocalStack 4.14.0 (AWS emulator)",
+  "date": "2026-12-23"
+ }
+}

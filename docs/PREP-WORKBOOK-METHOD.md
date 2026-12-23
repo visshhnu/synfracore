@@ -18,11 +18,15 @@ Live today:
 | Excel & VBA | `excel-vba` | 9 | 89 | 30 MCQ | no | 6 files | 4 |
 | DevOps Engineer | `devops` | 15 | 192 | 40 MCQ | no | 2 files | 6 |
 | Kubernetes & OpenShift Engineer | `k8s-openshift` | 16 | 182 | 40 MCQ | no | 4 files | 7 |
+| Cloud Engineer (AWS + Azure) | `cloud` | 16 | 180 | 40 MCQ | no | none | 6 |
 
 The DevOps workbook (Phase 9) has no founder guide: its source is this
 site's own DevOps content, selected and rewritten, with changing facts read
 in the official docs. The Kubernetes & OpenShift workbook (Phase 10) is
-built the same way, with one stricter rule for its runs (§4, rule 5).
+built the same way, with one stricter rule for its runs (§4, rule 5). The
+Cloud Engineer workbook (PREP11) follows the same rule; its AWS runs are on
+emulators (LocalStack, moto) and its Terraform/Bicep files are validated,
+not deployed (status `validated`, §3).
 
 ---
 
@@ -151,13 +155,15 @@ Every item has exactly one status. The UI shows it in `VerificationNote`
 | `author-reviewed` | A plain definition with no facts that change | Author | No badge | `check:prep`: never on a `volatile` item |
 | `not-executed` | Code written from vendor docs that cannot run here (Power Query M, DAX) | Author, citing the docs | "Written from Microsoft docs, not executed." | `check:prep`: needs a cited source |
 | `data-checked` | Excel: the expected value is recomputed from the practice data on every build; the formula is not run in Excel | `test:prep-excel` | "Expected result re-checked against the practice data (<date>); formula not run in Excel." | `check:prep` (task with `expected`) + `test:prep-excel` |
+| `validated` | IaC (Terraform, Bicep) passed a syntax/schema validator on a stored record; nothing deployed | The SynfraCore team: `terraform fmt -check && terraform init -backend=false && terraform validate`, or `az bicep build` | "Validated (syntax/schema), not deployed." + "Validated by the SynfraCore team with <engine> on <date>: `<check>` …" | `check:prep` (record with `check`, label names engine, date and check) + `test:prep-cloud` |
 | `code-reviewed` | Code reviewed line by line, not executed: VBA, or code for an engine we don't have (Jenkins, a GitHub repository, Argo CD), named in `verification.engine` | Author | "Reviewed line by line, not executed in Excel." / "… not executed here (needs <engine>)." | `check:prep`: VBA code must be `code-reviewed` (or needs-verification); other code must name its engine, show the code, cite a source and store no output |
 | `needs-verification` | Not yet checked against a current source | n/a | "Needs verification — recheck against current source." | n/a: this is the honest default |
 
 Rules:
 
 - Only `source-checked`, `code-list-checked` and `run-verified`
-  (`VERIFIED_STATUSES`) show a "Checked" badge. Never upgrade a status
+  (`VERIFIED_STATUSES`) show a "Checked" badge. `validated` is not in
+  that list: it proves syntax and schema, not behaviour. Never upgrade a status
   without doing the check it names.
 - `volatile { lastChecked }` is required on any fact that changes: rules,
   versions, payment thresholds, product limits, regulator timelines. The
@@ -174,6 +180,7 @@ Rules:
   | `excel-vba` | 3 of 89 | – | 14 | 24 | – |
   | `devops` | 0 of 192 | – | – | 11 | 72 (28 on every build, 44 once) |
   | `k8s-openshift` | 3 of 182 | – | – | 11 (OpenShift tasks + Argo CD Application) | 53 (5 on every build, 48 once on kind) |
+  | `cloud` | 2 of 180 | – | – | 8 (4 AWS services LocalStack lacks, 4 Azure CLI) | 28 (26 LocalStack, 2 moto; once) + 8 `validated` (6 Terraform, 2 Bicep) |
 
 ## 4. Run-verified: who, what, when
 
@@ -189,6 +196,9 @@ A page never shows an output that was not produced by a real run.
 | 44 DevOps Linux, Docker, Kubernetes, Terraform and PromQL tasks | Claude Code | The engine named in each entry | once, 2026-12-20 | `lib/data/prep/devops/once-results.json` | Not re-run; `test:prep-devops` compares the SHA-256 of the code |
 | 48 Kubernetes/OpenShift-workbook kind tasks (+ 1 setup script) | The SynfraCore team (Claude Code) | Kubernetes v1.37.0 on kind v0.33.0 (3 nodes), kubectl 1.37.4, Helm v4.3.3, Envoy Gateway v1.10.1 / Gateway API v1.6.1 | once, 2026-12-22 | `lib/data/prep/k8s-openshift/runs/kind-records.json` (scripts in `runs/kind/`) | Not re-run; `test:prep-k8s-openshift` compares the SHA-256 of each script |
 | 5 Kubernetes/OpenShift-workbook snapshot tasks (t09–t13) | Claude Code | bash on the downloadable snapshot files | every predeploy | `lib/data/prep/k8s-openshift/runs/build-records.json` | `test:prep-k8s-openshift` runs them again, byte for byte |
+| 26 Cloud-workbook AWS CLI tasks | The SynfraCore team (Claude Code) | LocalStack 4.14.0 (AWS emulator; the last open-source image, newer ones need an auth token), AWS CLI 2.44.7, region ap-south-1, emulator restarted before each task | once, 2026-12-23 | `lib/data/prep/cloud/runs/localstack-records.json` (scripts in `runs/localstack/`) | Not re-run; `test:prep-cloud` compares the SHA-256 of each script |
+| 2 Cloud-workbook IAM-enforcement tasks (id05, t04) | Claude Code | moto 5.2.7 with `INITIAL_NO_AUTH_ACTION_COUNT` (IAM enforcement on after the admin setup calls) | once, 2026-12-23 | `lib/data/prep/cloud/runs/moto-records.json` | Same |
+| 8 Cloud-workbook IaC files (6 `.tf`, 2 `.bicep`) | Claude Code | Terraform 1.17.3 + hashicorp/aws 6.75.0 / azurerm 5.16.0; Bicep v0.50.24 (Azure CLI 2.94.1) | once, 2026-12-23 | `lib/data/prep/cloud/runs/iac-records.json` (records carry `check`) | SHA-256 of each file; status `validated`, never `run-verified` |
 | 25 YAML blocks in the same workbook | Claude Code | `kubectl apply --dry-run=server` on the same kind cluster | once, 2026-12-22 | `lib/data/prep/k8s-openshift/runs/dry-run-records.json` | SHA-256 of each block compared |
 
 Rules:
@@ -207,7 +217,7 @@ Rules:
    `data-checked` or `code-reviewed`, with the label the page shows.
 5. **Run records first (owner rule, Phase 10, 2026-12-22).** For a
    workbook listed in `RUN_RECORDS` (`check-prep.mjs`; today
-   `k8s-openshift`), every task is run **before** its page text is written,
+   `k8s-openshift` and `cloud`), every task is run **before** its page text is written,
    and the run is stored as a record `{ sha, command, output, exit, engine,
    date }`. The "Run by the SynfraCore team on <engine> (<date>)" label,
    the code and the output on the page are generated from that record
@@ -220,6 +230,15 @@ Rules:
    - `test:prep-k8s-openshift` checks the records against the scripts on
      disk (SHA-256), re-runs the snapshot tasks byte for byte, and requires
      a passing `kubectl apply --dry-run=server` record for every YAML block.
+   - Cloud (PREP11): a validation record carries `check` (the validator
+     command) and backs only a `validated` claim; a run record never backs a
+     validation, and a validation record never backs a run. LocalStack does
+     not enforce IAM, so IAM-deny tasks run on moto; moto does not enforce
+     permissions boundaries, so the boundary task (id06) is reviewed, not
+     run. Azure CLI tasks say "Reviewed against Microsoft Learn (<page>,
+     <date>), not executed"; AWS tasks for services LocalStack's open-source
+     image lacks (ELB, Auto Scaling, RDS, Budgets…) say "Reviewed against AWS
+     docs, not executed" and name why.
    - Items about a product with no cluster to run on (OpenShift) say
      "Reviewed against Red Hat docs (OCP 4.22 / OpenShift 5.0 source,
      <date>), not executed", and name the doc module.
@@ -291,6 +310,7 @@ Applies to a workbook with `healthcare: true` (today: `home-health`).
 | `npm run test:prep-excel` (+ self-test) | `answers.json` ≠ what the downloadable `.xlsx` files give; a data-checked task or lab states a different number; a lab's VBA procedure is not verbatim in `All_VBA_Macros.bas` (UserForm Lab 12 and events Lab 14 excepted) |
 | `npm run test:prep-devops` (+ self-test) | A bash or Git task's real output differs from the stored one; one-time-run code edited without a new run; YAML that does not parse; a broken Jenkinsfile structure; the "Simulated output" lab label is missing |
 | `npm run test:prep-k8s-openshift` (+ self-test) | A snapshot task's output differs from its record; a kind script edited without a new run (SHA-256), or its record missing, failed, empty, or showing unexpected error text; a YAML block that does not parse or has no passing `kubectl apply --dry-run=server` record; `bash -n` fails; a recorded task not shown as run, or a run shown without a script |
+| `npm run test:prep-cloud` (+ self-test) | A LocalStack/moto script edited without a new run (SHA-256), or its record missing, failed, empty, carrying a `check`, or showing unexpected error text; a Terraform/Bicep file edited without a new validation, or its record missing, failed or naming the wrong validator; `bash -n` fails; a recorded task not shown as `run-verified`/`validated`, or such a claim without a script/file |
 | `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
 | `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
 | `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |
@@ -517,7 +537,9 @@ deploy to the owner.
 ## 12. Open items
 
 - **Expert review record:** built in Phase 7 (§5.1). No record has been
-  added yet. The owner adds one when a reviewer has agreed, keeping the
+  added yet. The cloud workbook has an empty slot prepared in
+  `lib/data/prep/cloud/index.ts` (role founder, credential AZ-104, items
+  `AZURE_ITEMS`, 42 ids); the owner fills the date. The owner adds one when a reviewer has agreed, keeping the
   name and consent outside the repo.
 - **Not built yet:** the template folder (`docs/prep-workbook-template/`)
   and the candidate-domains list (both in the original Phase 6 spec).

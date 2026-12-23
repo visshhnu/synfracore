@@ -27,6 +27,7 @@ export const VERIFICATION_STATUSES = [
   "author-reviewed", // a plain definition with no changing facts; no badge either way
   "not-executed", // code written from vendor docs (Power Query M, DAX) that cannot run here
   "data-checked", // Excel: expected value recomputed from the practice data on every build; formula not run in Excel
+  "validated", // PREP11: Terraform/Bicep passed `terraform validate` / `az bicep build` (syntax and schema), from a stored record; never deployed
   "code-reviewed", // reviewed line by line, not executed: VBA (Excel), or code that needs the `engine` named in the record (Jenkins, Argo CD)
   "needs-verification", // not yet checked against a current source
 ] as const;

@@ -1,0 +1,74 @@
+{
+ "g11": {
+  "sha": "09f561aaa10fd355ecace0df57f1c40e2ba04c75e89db962a4e8eb37d400affb",
+  "command": "terraform {\n  required_version = \">= 1.10\"\n  required_providers {\n    azurerm = { source = \"hashicorp/azurerm\", version = \"~> 5.0\" }\n  }\n}\n\nvariable \"subscription_id\" {\n  type = string\n}\n\nprovider \"azurerm\" {\n  features {}\n  subscription_id = var.subscription_id\n}\n\nresource \"azurerm_resource_group\" \"app\" {\n  name     = \"rg-orders-prod-cin\"\n  location = \"centralindia\"\n}\n\n# Look the built-in definition up by name instead of pasting its GUID.\ndata \"azurerm_policy_definition\" \"allowed_locations\" {\n  display_name = \"Allowed locations\"\n}\n\nresource \"azurerm_resource_group_policy_assignment\" \"india_only\" {\n  name                 = \"allowed-locations-india\"\n  resource_group_id    = azurerm_resource_group.app.id\n  policy_definition_id = data.azurerm_policy_definition.allowed_locations.id\n  parameters = jsonencode({\n    listOfAllowedLocations = { value = [\"centralindia\", \"southindia\"] }\n  })\n}",
+  "output": "Success! The configuration is valid.",
+  "exit": 0,
+  "engine": "Terraform 1.17.3, hashicorp/azurerm 5.16.0",
+  "date": "2026-12-23",
+  "check": "terraform fmt -check && terraform init -backend=false -input=false -no-color > /dev/null && terraform validate -no-color"
+ },
+ "ic04": {
+  "sha": "09d455b77dec73d42b97b6710b083ee4bd2c8d2a6a654cb766160654d67adb66",
+  "command": "terraform {\n  required_version = \">= 1.10\"\n  required_providers {\n    aws = { source = \"hashicorp/aws\", version = \"~> 6.0\" }\n  }\n}\n\nprovider \"aws\" {\n  region = \"ap-south-1\"\n}\n\nvariable \"env\" {\n  type    = string\n  default = \"dev\"\n  validation {\n    condition     = contains([\"dev\", \"prod\"], var.env)\n    error_message = \"env must be dev or prod.\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"reports\" {\n  bucket = \"synfracore-reports-${var.env}\"\n  tags   = { env = var.env, cost-center = \"CC-104\" }\n}\n\nresource \"aws_s3_bucket_versioning\" \"reports\" {\n  bucket = aws_s3_bucket.reports.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"reports\" {\n  bucket = aws_s3_bucket.reports.id\n  rule {\n    apply_server_side_encryption_by_default {\n      sse_algorithm = \"aws:kms\"\n    }\n    bucket_key_enabled = true\n  }\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"reports\" {\n  bucket                  = aws_s3_bucket.reports.id\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n\noutput \"bucket_arn\" {\n  value = aws_s3_bucket.reports.arn\n}",
+  "output": "Success! The configuration is valid.",
+  "exit": 0,
+  "engine": "Terraform 1.17.3, hashicorp/aws 6.75.0",
+  "date": "2026-12-23",
+  "check": "terraform fmt -check && terraform init -backend=false -input=false -no-color > /dev/null && terraform validate -no-color"
+ },
+ "ic05": {
+  "sha": "8ebe23f70f7fef65ee83e1137c0d3a26d9fd631aedee7ed4b0d8e59d97e8c307",
+  "command": "terraform {\n  required_version = \">= 1.10\"\n  required_providers {\n    azurerm = { source = \"hashicorp/azurerm\", version = \"~> 5.0\" }\n  }\n}\n\nvariable \"subscription_id\" {\n  type = string\n}\n\nprovider \"azurerm\" {\n  features {}\n  subscription_id = var.subscription_id\n}\n\nresource \"azurerm_resource_group\" \"data\" {\n  name     = \"rg-reports-dev-cin\"\n  location = \"centralindia\"\n}\n\nresource \"azurerm_storage_account\" \"reports\" {\n  name                            = \"stsynfrareportsdev\"\n  resource_group_name             = azurerm_resource_group.data.name\n  location                        = azurerm_resource_group.data.location\n  account_tier                    = \"Standard\"\n  account_replication_type        = \"ZRS\"\n  min_tls_version                 = \"TLS1_2\"\n  allow_nested_items_to_be_public = false\n  tags                            = { env = \"dev\", cost-center = \"CC-104\" }\n}\n\nresource \"azurerm_storage_container\" \"exports\" {\n  name                  = \"exports\"\n  storage_account_id    = azurerm_storage_account.reports.id\n  container_access_type = \"private\"\n}",
+  "output": "Success! The configuration is valid.",
+  "exit": 0,
+  "engine": "Terraform 1.17.3, hashicorp/azurerm 5.16.0",
+  "date": "2026-12-23",
+  "check": "terraform fmt -check && terraform init -backend=false -input=false -no-color > /dev/null && terraform validate -no-color"
+ },
+ "ic06": {
+  "sha": "fce761a5c910fdb4a96d2759cc4f8e6c4ea0d4d89d6523d1b91a47fe285d7771",
+  "command": "@description('Environment name')\n@allowed([\n  'dev'\n  'prod'\n])\nparam env string = 'dev'\n\nparam location string = resourceGroup().location\n\nresource reports 'Microsoft.Storage/storageAccounts@2025-01-01' = {\n  name: 'stsynfrareports${env}'\n  location: location\n  sku: {\n    name: 'Standard_ZRS'\n  }\n  kind: 'StorageV2'\n  properties: {\n    minimumTlsVersion: 'TLS1_2'\n    allowBlobPublicAccess: false\n    supportsHttpsTrafficOnly: true\n  }\n  tags: {\n    env: env\n    'cost-center': 'CC-104'\n  }\n}\n\noutput storageAccountId string = reports.id",
+  "output": "main.json",
+  "exit": 0,
+  "engine": "Bicep v0.50.24 (Azure CLI 2.94.1)",
+  "date": "2026-12-23",
+  "check": "az bicep build --file main.bicep && ls main.json"
+ },
+ "ic07": {
+  "sha": "0bfe14617b1720223714c98d037870e469dbb8e4ca7e3a794faa2800227aa7d5",
+  "command": "terraform {\n  required_version = \">= 1.10\"\n  required_providers {\n    aws = { source = \"hashicorp/aws\", version = \"~> 6.0\" }\n  }\n  # Remote state in S3 with S3-native locking (a .tflock object next to the state).\n  backend \"s3\" {\n    bucket       = \"synfracore-tfstate\"\n    key          = \"network/dev/terraform.tfstate\"\n    region       = \"ap-south-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}\n\nprovider \"aws\" {\n  region = \"ap-south-1\"\n}\n\ndata \"aws_caller_identity\" \"me\" {}\n\noutput \"account_id\" {\n  value = data.aws_caller_identity.me.account_id\n}",
+  "output": "Success! The configuration is valid.",
+  "exit": 0,
+  "engine": "Terraform 1.17.3, hashicorp/aws 6.75.0",
+  "date": "2026-12-23",
+  "check": "terraform fmt -check && terraform init -backend=false -input=false -no-color > /dev/null && terraform validate -no-color"
+ },
+ "id10": {
+  "sha": "d50b37ddce73e2c4518280d259ae6dc7ec0d41275010ca6a44b22e524b54b1c8",
+  "command": "terraform {\n  required_version = \">= 1.10\"\n  required_providers {\n    azurerm = { source = \"hashicorp/azurerm\", version = \"~> 5.0\" }\n  }\n}\n\nvariable \"subscription_id\" {\n  type = string\n}\n\nprovider \"azurerm\" {\n  features {}\n  subscription_id = var.subscription_id\n}\n\nresource \"azurerm_resource_group\" \"app\" {\n  name     = \"rg-orders-dev-cin\"\n  location = \"centralindia\"\n}\n\n# A user-assigned identity: its own lifecycle, reusable by several apps.\nresource \"azurerm_user_assigned_identity\" \"orders\" {\n  name                = \"id-orders-dev\"\n  resource_group_name = azurerm_resource_group.app.name\n  location            = azurerm_resource_group.app.location\n}\n\n# Least privilege: Reader on ONE resource group, not the subscription.\nresource \"azurerm_role_assignment\" \"orders_reader\" {\n  scope                = azurerm_resource_group.app.id\n  role_definition_name = \"Reader\"\n  principal_id         = azurerm_user_assigned_identity.orders.principal_id\n  principal_type       = \"ServicePrincipal\"\n}",
+  "output": "Success! The configuration is valid.",
+  "exit": 0,
+  "engine": "Terraform 1.17.3, hashicorp/azurerm 5.16.0",
+  "date": "2026-12-23",
+  "check": "terraform fmt -check && terraform init -backend=false -input=false -no-color > /dev/null && terraform validate -no-color"
+ },
+ "n11": {
+  "sha": "998c1d601f915808b09919a92693f0d5862a2e42f6e9608ddd47b8af675c2d8b",
+  "command": "terraform {\n  required_version = \">= 1.10\"\n  required_providers {\n    aws = { source = \"hashicorp/aws\", version = \"~> 6.0\" }\n  }\n}\n\nprovider \"aws\" {\n  region = \"ap-south-1\"\n}\n\nlocals {\n  subnets = {\n    public-a = { cidr = \"10.20.0.0/24\", az = \"ap-south-1a\", public = true }\n    public-b = { cidr = \"10.20.1.0/24\", az = \"ap-south-1b\", public = true }\n    app-a    = { cidr = \"10.20.10.0/24\", az = \"ap-south-1a\", public = false }\n    app-b    = { cidr = \"10.20.11.0/24\", az = \"ap-south-1b\", public = false }\n  }\n}\n\nresource \"aws_vpc\" \"shop\" {\n  cidr_block           = \"10.20.0.0/16\"\n  enable_dns_hostnames = true\n  tags                 = { Name = \"shop-vpc\" }\n}\n\nresource \"aws_subnet\" \"this\" {\n  for_each                = local.subnets\n  vpc_id                  = aws_vpc.shop.id\n  cidr_block              = each.value.cidr\n  availability_zone       = each.value.az\n  map_public_ip_on_launch = each.value.public\n  tags                    = { Name = each.key }\n}\n\nresource \"aws_internet_gateway\" \"igw\" {\n  vpc_id = aws_vpc.shop.id\n}\n\nresource \"aws_route_table\" \"public\" {\n  vpc_id = aws_vpc.shop.id\n  route {\n    cidr_block = \"0.0.0.0/0\"\n    gateway_id = aws_internet_gateway.igw.id\n  }\n}\n\nresource \"aws_route_table_association\" \"public\" {\n  for_each       = { for k, s in local.subnets : k => s if s.public }\n  subnet_id      = aws_subnet.this[each.key].id\n  route_table_id = aws_route_table.public.id\n}\n\noutput \"subnet_ids\" {\n  value = { for k, s in aws_subnet.this : k => s.id }\n}",
+  "output": "Success! The configuration is valid.",
+  "exit": 0,
+  "engine": "Terraform 1.17.3, hashicorp/aws 6.75.0",
+  "date": "2026-12-23",
+  "check": "terraform fmt -check && terraform init -backend=false -input=false -no-color > /dev/null && terraform validate -no-color"
+ },
+ "n12": {
+  "sha": "fd3fabc40f36efd87b33e639fb40ceb40f31dcd71ebe08ca91cf54903f5256f8",
+  "command": "param location string = resourceGroup().location\n\nresource appNsg 'Microsoft.Network/networkSecurityGroups@2024-07-01' = {\n  name: 'nsg-app'\n  location: location\n  properties: {\n    securityRules: [\n      {\n        name: 'allow-https-from-web'\n        properties: {\n          priority: 100\n          direction: 'Inbound'\n          access: 'Allow'\n          protocol: 'Tcp'\n          sourceAddressPrefix: '10.40.0.0/24'\n          sourcePortRange: '*'\n          destinationAddressPrefix: '*'\n          destinationPortRange: '443'\n        }\n      }\n    ]\n  }\n}\n\nresource vnet 'Microsoft.Network/virtualNetworks@2024-07-01' = {\n  name: 'vnet-shop-cin'\n  location: location\n  properties: {\n    addressSpace: {\n      addressPrefixes: [\n        '10.40.0.0/16'\n      ]\n    }\n    subnets: [\n      {\n        name: 'snet-web'\n        properties: {\n          addressPrefix: '10.40.0.0/24'\n        }\n      }\n      {\n        name: 'snet-app'\n        properties: {\n          addressPrefix: '10.40.1.0/24'\n          networkSecurityGroup: {\n            id: appNsg.id\n          }\n        }\n      }\n    ]\n  }\n}\n\noutput appSubnetId string = vnet.properties.subnets[1].id",
+  "output": "main.json",
+  "exit": 0,
+  "engine": "Bicep v0.50.24 (Azure CLI 2.94.1)",
+  "date": "2026-12-23",
+  "check": "az bicep build --file main.bicep && ls main.json"
+ }
+}

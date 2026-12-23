@@ -1220,6 +1220,42 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (checked in `test:simple-block`).
     - The `cut-off-end` check only sees a cut in the file's last word. A
       page that stops after a whole word needs a reader to notice.
+63. **`test:prep-cloud`** (Prep workbooks PREP11, 2026-12-23) — the Cloud
+    Engineer (AWS + Azure) workbook's honesty gate, same owner rule as
+    guard 60. Records live in `lib/data/prep/cloud/runs/`:
+    `localstack-records.json` (one run of each `runs/localstack/<id>.sh`
+    with AWS CLI 2.44.7 against LocalStack 4.14.0, restarted before each
+    task), `moto-records.json` (`runs/moto/<id>.sh` against moto 5.2.7 with
+    IAM enforcement on) and `iac-records.json` (each `runs/iac/<id>.tf` or
+    `.bicep` through `terraform fmt -check && terraform init -backend=false
+    && terraform validate`, or `az bicep build`; these records carry
+    `check`). The gate checks every script/file against its record (exit 0,
+    SHA-256 and text, engine and ISO date, non-empty output), fails on AWS
+    error text unless the task exists to show it (id05, t04, t05, t06, s08),
+    refuses a `check` on a run record and a wrong validator on an IaC
+    record, runs `bash -n`, and checks that the page shows every run as
+    `run-verified`, every IaC file as `validated`, and nothing else as
+    either. 22 in-memory self-tests. `check:prep` adds the page side
+    (`RUN_RECORDS.cloud`): a `validated` item needs a record with `check`
+    and a "Validated by … with <engine> on <date>: `<check>`" method; a
+    run record never backs a validation and a validation record never
+    backs a run (7 more self-tests).
+    - Changed a task: `node scripts/prep/cloud-runs.mjs --localstack <id>`
+      (or `--moto <id>`, `--iac <id>`). Needs Docker and the network
+      `synfra-ls`; images `localstack/localstack:4.14.0`,
+      `motoserver/moto:5.2.7`, `amazon/aws-cli:2.44.7`,
+      `hashicorp/terraform:1.17.3`, `mcr.microsoft.com/azure-cli:2.94.1`.
+      Read the JSON diff. Remove the containers afterwards. Never part of a
+      build.
+    - **LocalStack is pinned to 4.14.0 on purpose**: it is the last
+      open-source image; newer `localstack/localstack` images need an auth
+      token. Its open-source image has no ELB v2, Auto Scaling, RDS, ECS,
+      EKS, Organizations or Budgets, and does not enforce IAM: those items
+      are "Reviewed against AWS docs, not executed", and IAM-deny tasks run
+      on moto instead.
+    - **moto does not enforce permissions boundaries** (checked by running
+      it, 2026-12-23: a delete the boundary should block succeeded), so id06
+      is reviewed, not run.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2989,6 +3025,17 @@ writeup.
   on those pages and on `/emr-practice/case-01`. No production build was
   run (that task said not to build). After the next deploy, load `/` with
   the console open and confirm #418 is gone; then delete this item.
+- **Open (2026-12-23, PREP11) — Cloud workbook.** Branch
+  `feat/prep-cloud-phase11` (not merged): 16 sections, 180 items, a 40-question
+  mock (`/practice/prep-cloud-mock`) and the path
+  `/paths/cloud-engineer-aws-azure`. 28 tasks run on emulators (26
+  LocalStack, 2 moto), 8 IaC files validated (not deployed), 8 tasks
+  reviewed only (4 Azure CLI, 4 AWS services LocalStack lacks). Open: the
+  AZ-104 expert-review slot for the 42 Azure items is empty (owner fills
+  the date); q14 and q16 stay needs-verification; the LESSON8 cloud-lesson
+  fixes (`fix/lesson8-cloud-deprecations`, also not merged) should merge
+  first so the workbook and lessons agree (the workbook already passes
+  LESSON8's 27 cloud rules).
 - **The Phase E items** — live jobs, backup, email, and payments, per the
   tech lead's 2026-12-07 verification. (The original Phase E scope in
   `docs/audit/07-roadmap-final.md` is broader — payments/entitlements,

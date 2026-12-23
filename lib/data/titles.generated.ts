@@ -21,6 +21,7 @@ export const PRACTICE_SET_TITLES: Record<string, string> = {
   "nodejs-practice": "Node.js Practice Questions",
   "oasis-poc-practice": "OASIS & Plan of Care Practice Questions",
   "paid-ads-analytics-practice": "Paid Ads & Marketing Analytics Practice",
+  "prep-cloud-mock": "Cloud Engineer (AWS + Azure) Interview Mock Test (Prep Workbook)",
   "prep-devops-mock": "DevOps Interview Mock Test (Prep Workbook)",
   "prep-excel-vba-mock": "Excel & VBA Interview Mock Test (Prep Workbook)",
   "prep-home-health-mock": "Home Health Coding Mock Test (Prep Workbook)",

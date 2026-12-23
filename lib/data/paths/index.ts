@@ -92,6 +92,32 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "Kubernetes & OpenShift mock test", set: "prep-k8s-openshift-mock" },
     ],
   },
+  // PREP11 (2026-12-23): AWS and Azure side by side, ending in the cloud workbook.
+  {
+    slug: "cloud-engineer-aws-azure",
+    role: "Cloud Engineer (AWS + Azure)",
+    summary: "From cloud fundamentals through AWS and Azure identity and networking lessons to the Cloud Engineer workbook, with AWS tasks run on LocalStack, and its mock test.",
+    color: "#FF9900",
+    roadmap: "cloud-architect",
+    steps: [
+      { kind: "lessons", title: "Cloud fundamentals", academy: "cloud", technology: "cloud-fundamentals", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "AWS", academy: "cloud", technology: "aws", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "AWS IAM", academy: "cloud", technology: "aws-iam", sections: ["fundamentals", "intermediate", "troubleshooting"] },
+      { kind: "lessons", title: "AWS VPC", academy: "cloud", technology: "aws-vpc", sections: ["fundamentals", "intermediate", "troubleshooting"] },
+      { kind: "lessons", title: "Azure", academy: "cloud", technology: "azure", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Microsoft Entra ID", academy: "cloud", technology: "azure-entra", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Azure VNets", academy: "cloud", technology: "azure-vnets", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Cloud security", academy: "cloud", technology: "cloud-security", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Cost optimisation", academy: "cloud", technology: "cost-optimization", sections: ["fundamentals", "intermediate"] },
+      { kind: "prep", title: "Workbook: plan, doubts, fundamentals and identity", workbook: "cloud", part: "foundations" },
+      { kind: "prep", title: "Workbook: networking", workbook: "cloud", part: "network" },
+      { kind: "prep", title: "Workbook: compute, storage and serverless", workbook: "cloud", part: "compute-storage" },
+      { kind: "prep", title: "Workbook: IaC, security and cost", workbook: "cloud", part: "iac-security" },
+      { kind: "prep", title: "Workbook: troubleshooting and architecture", workbook: "cloud", part: "operate" },
+      { kind: "prep", title: "Workbook: interview questions, HR round and study plan", workbook: "cloud", part: "interview" },
+      { kind: "mock", title: "Cloud Engineer mock test", set: "prep-cloud-mock" },
+    ],
+  },
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

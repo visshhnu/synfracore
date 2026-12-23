@@ -198,13 +198,15 @@ export function VerificationNote({ item, review }: { item: PrepItem; review?: Ex
   const notRun = v.status === "not-executed";
   const dataChecked = v.status === "data-checked";
   const reviewed = v.status === "code-reviewed";
-  if (!checked && !needs && !notRun && !dataChecked && !reviewed && !item.volatile && !review) return null;
+  const validated = v.status === "validated";
+  if (!checked && !needs && !notRun && !dataChecked && !reviewed && !validated && !item.volatile && !review) return null;
   return (
     <div className={needs ? "prep-meta prep-needs" : "prep-meta"}>
       {needs && <strong>Needs verification — recheck against current source. </strong>}
       {checked && <strong>Checked {v.checkedOn}. </strong>}
       {notRun && <strong>Written from Microsoft docs, not executed. </strong>}
       {dataChecked && <strong>Expected result re-checked against the practice data ({v.checkedOn}); formula not run in Excel. </strong>}
+      {validated && <strong>Validated (syntax/schema), not deployed. </strong>}
       {reviewed && <strong>Reviewed line by line, not executed {v.engine ? `here (needs ${v.engine})` : "in Excel"}. </strong>}
       {v.method}
       {item.volatile && <> Last checked: {item.volatile.lastChecked}.</>}
