@@ -137,7 +137,7 @@ Outputs:
 
 ## Intrinsic Functions
 
-```yaml
+```yaml fragment
 !Ref ResourceName          # Reference a resource or parameter
 !GetAtt Resource.Attribute # Get attribute of resource (e.g., ARN, DNS name)
 !Sub "String ${Variable}"  # String substitution

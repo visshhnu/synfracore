@@ -42,7 +42,7 @@ spec:
           selfHeal: true
 ```
 
-```yaml
+```yaml fragment
 # Git generator — discover apps from directory structure
 spec:
   generators:
@@ -204,7 +204,7 @@ data:
   trigger.on-sync-failed: |
     - when: app.status.operationState.phase in ['Error', 'Failed']
       send: [app-sync-failed]
-
+---
 # Annotate application to enable notifications
 apiVersion: argoproj.io/v1alpha1
 kind: Application

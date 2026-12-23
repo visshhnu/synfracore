@@ -83,7 +83,7 @@ services:
 
 ## Grafana Tempo (Distributed Tracing)
 
-```yaml
+```python
 # Tempo — distributed tracing backend (like Jaeger/Zipkin but Grafana native)
 # Traces connect: user request → microservice A → microservice B → database
 

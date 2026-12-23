@@ -248,10 +248,12 @@ gitops-root/
 
 ## Multi-Cluster Management
 
-```yaml
+```bash
 # Register external cluster
 argocd cluster add my-prod-cluster --name production-us-east
+```
 
+```yaml
 # Application targeting external cluster
 spec:
   destination:
@@ -314,7 +316,7 @@ metadata:
   name: postgres
   annotations:
     argocd.argoproj.io/sync-wave: "-2"
-
+---
 # 2. Run database migrations (wave -1)
 apiVersion: batch/v1
 kind: Job
@@ -322,14 +324,14 @@ metadata:
   name: db-migrate
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
-
+---
 # 3. Deploy application (wave 0, default)
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: myapp
   # no annotation needed
-
+---
 # 4. Deploy monitoring (wave 1)
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor

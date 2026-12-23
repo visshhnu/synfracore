@@ -107,7 +107,7 @@ metadata:
   namespace: default
   annotations:
     eks.amazonaws.com/role-arn: arn:aws:iam::ACCOUNT:role/EKS-S3-Reader
-
+---
 # 4. Use service account in deployment
 apiVersion: apps/v1
 kind: Deployment

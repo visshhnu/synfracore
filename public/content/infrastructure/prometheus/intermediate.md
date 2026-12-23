@@ -114,7 +114,7 @@ scrape_configs:
 
 ## Thanos — Long-Term Storage
 
-```yaml
+```bash
 # Prometheus stores data locally for ~15 days
 # Thanos adds: unlimited retention, global queries across clusters, dedup
 
@@ -125,18 +125,23 @@ thanos sidecar \
   --tsdb.path /prometheus \
   --prometheus.url http://localhost:9090 \
   --objstore.config-file /etc/thanos/bucket.yaml
+```
 
+```yaml
 # bucket.yaml
 type: S3
 config:
   bucket: my-prometheus-long-term
   region: us-east-1
   endpoint: s3.amazonaws.com
+```
 
+```bash
 # Thanos Query — federated querying across all Prometheus instances
+# --query.replica-label: dedup data from replicated Prometheus
 thanos query \
   --store dnssrv+_grpc._tcp.thanos-sidecar.monitoring.svc.cluster.local \
-  --query.replica-label replica \   # Dedup data from replicated Prometheus
+  --query.replica-label replica \
   --http-address 0.0.0.0:9090
 
 # Thanos Ruler — recording rules evaluated globally

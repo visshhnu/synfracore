@@ -136,7 +136,7 @@ HEALTHCHECK --interval=30s CMD... # health check
 
 ## Docker Compose File Structure
 
-```yaml
+```yaml fragment
 services:
   name:
     image: image:tag              # use existing image

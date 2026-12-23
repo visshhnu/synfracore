@@ -2,7 +2,7 @@
 
 ## Library Charts
 
-```yaml
+```yaml template
 # Library chart — shared templates, cannot be installed directly
 # Chart.yaml
 apiVersion: v2
@@ -37,7 +37,7 @@ spec:
 {{- end }}
 ```
 
-```yaml
+```yaml template
 # Consumer chart — uses library
 dependencies:
   - name: common-lib

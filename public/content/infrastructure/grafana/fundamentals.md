@@ -144,7 +144,7 @@ increase(kube_pod_container_status_restarts_total[1h])
 
 ## Alerting in Grafana
 
-```yaml
+```text
 # Grafana Unified Alerting (Grafana 8+)
 # Create alert rule in UI or via API
 

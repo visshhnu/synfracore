@@ -51,7 +51,8 @@ Rather than writing every `Task` from scratch, the Catalog provides pre-built, c
 
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
-kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/kaniko/0.6/kaniko.yaml
+kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/buildah/0.9/buildah.yaml
+# (buildah, not kaniko: Kaniko was archived upstream on 2025-06-03)
 
 # Confirm they're registered
 tkn task list
@@ -116,7 +117,7 @@ After a full installation:
 - **tekton-pipelines-controller** and **webhook** — the core reconciliation loop for `Task`/`Pipeline`/`TaskRun`/`PipelineRun`
 - **tekton-triggers-controller** (if installed) — webhook-driven pipeline invocation
 - **Tekton Dashboard** (if installed) — an optional read/write UI, not required for any core functionality
-- Catalog Tasks (if applied) — reusable `Task` definitions like `git-clone` and `kaniko`, registered as regular `Task` CRDs in the cluster
+- Catalog Tasks (if applied) — reusable `Task` definitions like `git-clone` and `buildah`, registered as regular `Task` CRDs in the cluster
 
 ## Next Steps
 

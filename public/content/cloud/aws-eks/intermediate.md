@@ -2,7 +2,7 @@
 
 ## Karpenter (Node Auto-Provisioning)
 
-```yaml
+```bash
 # Karpenter — faster, smarter node scaling than Cluster Autoscaler
 # Provisions nodes in seconds, right-sizes them for actual pod requests
 
@@ -14,7 +14,9 @@ helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter \
     --set settings.interruptionQueue=$QUEUE_NAME \
     --set controller.resources.requests.cpu=1 \
     --set controller.resources.requests.memory=1Gi
+```
 
+```yaml
 # NodePool — define what kind of nodes Karpenter can provision
 # apiVersion below is version-specific and HAS changed across Karpenter
 # releases (v1alpha5 -> v1beta1 -> v1 as of Karpenter 1.0) —

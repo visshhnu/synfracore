@@ -196,7 +196,7 @@ secrets:
   DB_PASSWORD: ""   # Set via --set or external secrets
 ```
 
-```yaml
+```yaml template
 # templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment

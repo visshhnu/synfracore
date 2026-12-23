@@ -52,7 +52,7 @@ spec:
 
 **Symptom:** a step in a Task terminates unexpectedly mid-run, with a generic pod failure rather than an error from the actual command being run.
 
-**Root cause:** the same OOMKill pattern as any other Kubernetes pod — Task steps run without explicit resource limits by default unless a `Task` or the cluster's `LimitRange` sets them, and a memory-hungry step (a large `npm install`, a Kaniko image build) can be killed by the kubelet before it ever produces its own error output.
+**Root cause:** the same OOMKill pattern as any other Kubernetes pod — Task steps run without explicit resource limits by default unless a `Task` or the cluster's `LimitRange` sets them, and a memory-hungry step (a large `npm install`, a Buildah image build) can be killed by the kubelet before it ever produces its own error output.
 
 **Fix:** check the pod's actual termination reason, not just the Tekton-level status:
 
@@ -66,15 +66,15 @@ Set explicit resource requests/limits on the Task's step if the default (or the 
 ```yaml
 steps:
 - name: build-and-push
-  image: gcr.io/kaniko-project/executor:latest
-  resources:
+  image: quay.io/buildah/stable:v1
+  computeResources:            # tekton.dev/v1 name; v1beta1 called it "resources"
     requests: { memory: "1Gi", cpu: "500m" }
     limits: { memory: "4Gi", cpu: "2" }     # raised after confirming OOMKill was the cause
 ```
 
 ## A shared Catalog Task starts behaving differently after no visible change
 
-**Symptom:** a pipeline that previously worked starts failing (or silently changes behavior) on a step using a shared Catalog Task like `git-clone` or `kaniko` (kept in one namespace and fetched with the cluster resolver), without any change to the pipeline's own YAML.
+**Symptom:** a pipeline that previously worked starts failing (or silently changes behavior) on a step using a shared Catalog Task like `git-clone` or `buildah` (kept in one namespace and fetched with the cluster resolver), without any change to the pipeline's own YAML.
 
 **Root cause:** referencing a Catalog Task without pinning its version — installing `git-clone` from the `main` branch of the catalog repo, or re-applying a Task manifest without checking its version, means a later re-install can silently pull in a newer version with different defaults or parameter names.
 

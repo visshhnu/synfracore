@@ -114,7 +114,7 @@ spec:
           httpGet: { path: /health, port: 8080 }
           initialDelaySeconds: 30
           periodSeconds: 10
-
+---
 # Service (ClusterIP)
 apiVersion: v1
 kind: Service
@@ -125,7 +125,7 @@ spec:
   ports:
   - port: 80
     targetPort: 8080
-
+---
 # Ingress (needs an Ingress controller; for new work see Gateway API HTTPRoute)
 apiVersion: networking.k8s.io/v1
 kind: Ingress

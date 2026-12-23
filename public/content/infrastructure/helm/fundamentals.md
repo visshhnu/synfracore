@@ -94,7 +94,7 @@ resources:
   limits:   { cpu: 500m, memory: 256Mi }
 ```
 
-```yaml
+```yaml template
 # templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment

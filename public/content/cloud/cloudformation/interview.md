@@ -43,7 +43,7 @@ Outputs:
 
 **Q: Key intrinsic functions.**
 
-```yaml
+```yaml fragment
 !Ref MyParam              # Reference parameter or resource
 !GetAtt Resource.Attr     # Get resource attribute (e.g., Arn, Endpoint)
 !Sub "string-${Var}"      # String substitution
@@ -72,7 +72,7 @@ Nested stacks: modular templates — parent references child via `AWS::CloudForm
 
 **Q: Deletion policies and rollback.**
 
-```yaml
+```yaml fragment
 DeletionPolicy: Retain     # Keep resource after stack delete
 DeletionPolicy: Snapshot   # Take snapshot before delete (RDS/EBS)
 UpdateReplacePolicy: Retain # Keep old resource when replacement needed

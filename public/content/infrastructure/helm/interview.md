@@ -55,7 +55,7 @@ dependencies:
 
 Templates use Go's `text/template` package with Helm-specific functions.
 
-```yaml
+```yaml template
 # templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -170,7 +170,7 @@ releases:
 
 Hooks run at specific points in the release lifecycle.
 
-```yaml
+```yaml template
 # templates/job-migrate.yaml
 apiVersion: batch/v1
 kind: Job

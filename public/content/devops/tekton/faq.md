@@ -62,7 +62,7 @@ The cluster resolver is on by default (`enable-cluster-resolver: "true"` in the 
 
 ## Do I need to write my own Tasks for common operations like cloning a repo or building an image?
 
-No — the Tekton Catalog provides community-maintained, reusable Tasks for common operations (`git-clone`, `kaniko` for image builds, and many others), applied to your cluster like any other Task (put shared ones in one namespace and fetch them with the cluster resolver, as above). Writing custom Tasks is for genuinely bespoke operations your specific pipeline needs that the Catalog doesn't already cover.
+No — the Tekton Catalog provides community-maintained, reusable Tasks for common operations (`git-clone`, `buildah` for image builds, and many others; Kaniko was archived upstream on 2025-06-03), applied to your cluster like any other Task (put shared ones in one namespace and fetch them with the cluster resolver, as above). Writing custom Tasks is for genuinely bespoke operations your specific pipeline needs that the Catalog doesn't already cover.
 
 ## What does a `finally:` task actually guarantee that a regular task at the end of the Pipeline doesn't?
 

@@ -97,7 +97,7 @@ Good metric to track: infrastructure cost as % of revenue (target <5% for SaaS).
 
 **Q: Auto-scaling for cost efficiency.**
 
-```yaml
+```yaml fragment
 # K8s HPA: scale pods based on metrics
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler

@@ -6,7 +6,7 @@ BeginnerEngineerArchitectGitOps pull model — GitRepository, Kustomize overlays
 [What is FluxCD](#sec-what)[Bootstrap](#sec-bootstrap)[Kustomize](#sec-kustomize)[Image Automation](#sec-image-auto)[Q&A](#sec-interview)
 
 
-## 🔄 What is FluxCD?›
+## 🔄 What is FluxCD?
 
 
 #### What is FluxCD?
@@ -33,7 +33,7 @@ Flux uses a **pull model** — agents running inside the cluster pull the desire
 Push model (old way): CI/CD pipeline runs `kubectl apply` from outside the cluster. The pipeline needs cluster credentials stored somewhere. Cluster API server must be reachable from the internet or CI system. Pull model (Flux): agents inside the cluster watch Git every minute. The cluster never exposes its API to external systems. Git credentials are stored as K8s secrets inside the cluster. Much smaller attack surface.
 
 
-## 🚀 Bootstrap and Core Resources›
+## 🚀 Bootstrap and Core Resources
 
 
 #### Bootstrap — install Flux and store its own config in Git
@@ -71,37 +71,37 @@ kubectl get pods -n flux-system
 | ImagePolicy | Selects which image tag to use (semver, regex, alphabetical). |
 | ImageUpdateAutomation | Commits the new image tag back to Git automatically. |
 
-```
+```yaml
 # GitRepository — watch a repo every 1 minute
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
-name: payment-service
-namespace: flux-system
+  name: payment-service
+  namespace: flux-system
 spec:
-interval: 1m
-url: https://github.com/company/payment-service
-ref:
-branch: main
+  interval: 1m
+  url: https://github.com/company/payment-service
+  ref:
+    branch: main
 ---
 # Kustomization — apply ./deploy folder from the GitRepository
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-name: payment-service
-namespace: flux-system
+  name: payment-service
+  namespace: flux-system
 spec:
-interval: 5m
-path: ./deploy
-prune: true          # delete resources removed from Git
-sourceRef:
-kind: GitRepository
-name: payment-service
-targetNamespace: production
+  interval: 5m
+  path: ./deploy
+  prune: true          # delete resources removed from Git
+  sourceRef:
+    kind: GitRepository
+    name: payment-service
+  targetNamespace: production
 ```
 
 
-## 🗂️ Kustomize — Environment Overlays›
+## 🗂️ Kustomize — Environment Overlays
 
 
 #### What is Kustomize?
@@ -111,50 +111,52 @@ Kustomize lets you customise Kubernetes YAML for different environments without 
 
 #### Base + overlay directory structure
 
-```
+```text
 deploy/
 ├── base/
 │   ├── kustomization.yaml     # lists base resources
 │   ├── deployment.yaml        # base: 2 replicas, image tag = latest
 │   └── service.yaml
 └── overlays/
-├── dev/
-│   └── kustomization.yaml # patch: 1 replica, dev namespace
-├── staging/
-│   └── kustomization.yaml # patch: 3 replicas, staging namespace
-└── production/
-├── kustomization.yaml # patch: 5 replicas, prod namespace
-└── resource-patch.yaml  # higher CPU/memory limits
+    ├── dev/
+    │   └── kustomization.yaml     # patch: 1 replica, dev namespace
+    ├── staging/
+    │   └── kustomization.yaml     # patch: 3 replicas, staging namespace
+    └── production/
+        ├── kustomization.yaml     # patch: 5 replicas, prod namespace
+        └── resource-patch.yaml    # higher CPU/memory limits
 ```
 
 
-```
+```yaml
 # overlays/production/kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: production
-bases:
+resources:            # "bases:" is deprecated; list bases here
 - ../../base
 images:
 - name: myapp
-newTag: v2.1.0        # override image tag for production
-patchesStrategicMerge:
-- resource-patch.yaml  # patch CPU/memory limits
+  newTag: v2.1.0      # override image tag for production
+patches:              # replaces the deprecated "patchesStrategicMerge:"
+- path: resource-patch.yaml   # patch replicas and CPU/memory limits
+```
 
+```yaml
 # overlays/production/resource-patch.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-name: payment-api
+  name: payment-api
 spec:
-replicas: 5
-template:
-spec:
-containers:
-- name: payment-api
-resources:
-requests: { cpu: "500m", memory: "512Mi" }
-limits:   { cpu: "2", memory: "2Gi" }
+  replicas: 5
+  template:
+    spec:
+      containers:
+      - name: payment-api
+        resources:
+          requests: { cpu: "500m", memory: "512Mi" }
+          limits:   { cpu: "2", memory: "2Gi" }
 ```
 
 

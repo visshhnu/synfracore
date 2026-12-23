@@ -9,7 +9,7 @@ Helm is the package manager for Kubernetes. Before Helm makes sense, you need Ku
 ### 1. Kubernetes — Core Resources Well Understood
 Helm generates Kubernetes YAML. If Kubernetes resources are unfamiliar, Helm just adds confusion. You must know:
 
-```yaml
+```text
 # These resources must feel familiar before touching Helm:
 Deployment     # Runs and scales your application
 Service        # Exposes your app (ClusterIP, NodePort, LoadBalancer)
@@ -34,7 +34,7 @@ kubectl exec -it my-pod -- sh
 ### 2. YAML — Fluent
 Helm templates are YAML with Go template syntax. If YAML indentation trips you up, practice first.
 
-```yaml
+```yaml template
 # Go template syntax you'll see in Helm charts:
 {{ .Values.replicaCount }}             # Reference a value
 {{ .Release.Name }}-my-service         # Release name injection

@@ -80,7 +80,9 @@ git gc --aggressive --prune=now
 #   feat: → minor bump (1.0.0 → 1.1.0)
 #   fix: → patch bump (1.0.0 → 1.0.1)
 #   feat!: or BREAKING CHANGE → major bump (1.0.0 → 2.0.0)
+```
 
+```hcl
 # Protected branch rules (enforce via GitHub API/Terraform)
 resource "github_branch_protection" "main" {
   repository_id = github_repository.app.node_id

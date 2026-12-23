@@ -43,28 +43,16 @@ Tekton is the foundation of **OpenShift Pipelines** — Red Hat's enterprise CI/
 
 #### Complete Task and Pipeline example
 
+Install the three Catalog Tasks the Pipeline uses into your namespace first:
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
+kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/maven/0.4/maven.yaml
+kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/buildah/0.9/buildah.yaml
+```
+
 ```yaml
-# Task — build and push a container image using Kaniko
-apiVersion: tekton.dev/v1
-kind: Task
-metadata:
-  name: docker-build-push
-spec:
-  params:
-  - name: IMAGE
-  - name: TAG
-    default: "latest"
-  workspaces:
-  - name: source
-  steps:
-  - name: build-and-push
-    image: gcr.io/kaniko-project/executor:latest
-    args:
-    - "--context=$(workspaces.source.path)"
-    - "--destination=$(params.IMAGE):$(params.TAG)"
-    - "--dockerfile=$(workspaces.source.path)/Dockerfile"
----
-# Pipeline — git clone → test → build and push
+# Pipeline — git clone → test (Maven) → build and push (Buildah)
 apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
@@ -76,6 +64,7 @@ spec:
   - name: IMAGE_TAG
   workspaces:
   - name: shared-workspace
+  - name: maven-settings         # the Catalog maven Task requires this workspace
   tasks:
   - name: clone
     taskRef:
@@ -90,10 +79,12 @@ spec:
   - name: unit-test
     runAfter: [clone]            # dependency — runs after clone
     taskRef:
-      name: maven
+      name: maven                # Catalog maven 0.4
     workspaces:
     - name: source
       workspace: shared-workspace
+    - name: maven-settings       # it writes a settings.xml here if none exists
+      workspace: maven-settings
     params:
     - name: GOALS
       value: ["test"]
@@ -101,16 +92,44 @@ spec:
   - name: build-push
     runAfter: [unit-test]
     taskRef:
-      name: docker-build-push
+      name: buildah              # Catalog buildah 0.9
     workspaces:
     - name: source
       workspace: shared-workspace
     params:
     - name: IMAGE
-      value: $(params.IMAGE)
-    - name: TAG
-      value: $(params.IMAGE_TAG)
+      value: $(params.IMAGE):$(params.IMAGE_TAG)
+---
+# PipelineRun — run it by hand (the Triggers section below creates the same thing from a webhook)
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: ci-run-
+spec:
+  pipelineRef:
+    name: ci-pipeline
+  params:
+  - name: REPO_URL
+    value: https://github.com/team/app.git
+  - name: IMAGE
+    value: registry.example.com/team/app
+  - name: IMAGE_TAG
+    value: "1.0"
+  workspaces:
+  - name: shared-workspace
+    volumeClaimTemplate:
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 1Gi
+  - name: maven-settings
+    emptyDir: {}
 ```
+
+**Why Buildah, not Kaniko:** Kaniko was archived upstream on 2025-06-03 and is no longer maintained ([GoogleContainerTools/kaniko](https://github.com/GoogleContainerTools/kaniko), checked 2026-12-23). OpenShift Pipelines builds images with its `buildah` Task.
+
+**On OpenShift Pipelines**, Red Hat ships `git-clone`, `maven` and `buildah` Tasks in the `openshift-pipelines` namespace; fetch them with the cluster resolver (`resolver: cluster` with `kind: task`, the Task `name` and `namespace: openshift-pipelines`). Two names differ from the Catalog: Red Hat's `maven` Task calls its settings workspace `maven_settings` (its example binds only `source`), and its `buildah` Task takes `TLS_VERIFY` where the Catalog's takes `TLSVERIFY`.
 
 
 #### Workspaces — how Tasks share files
@@ -195,4 +214,6 @@ spec:
             resources:
               requests:
                 storage: 1Gi
+      - name: maven-settings
+        emptyDir: {}
 ```

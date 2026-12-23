@@ -6,7 +6,7 @@ BeginnerEngineerArchitectLinux kernel programmability — Cilium, Hubble, Falco,
 [What is eBPF](#sec-what)[Cilium](#sec-cilium)[Hubble & Falco](#sec-observability-ebpf)[Q&A](#sec-interview)
 
 
-## ⚡ What is eBPF?›
+## ⚡ What is eBPF?
 
 
 #### What is eBPF?
@@ -35,7 +35,7 @@ Before eBPF: observing or changing kernel behaviour required writing kernel modu
 | Uprobe | User-space function calls (libc, application code) | Zero-instrumentation app tracing |
 
 
-## ⚡ eBPF in Production DevOps›
+## ⚡ eBPF in Production DevOps
 
 
 #### Three areas where eBPF changes everything
@@ -56,7 +56,7 @@ Cilium, Tetragon, Pixie, Hubble — practical usageCopy
 ```
 
 
-## 🛠️ eBPF Tools Reference›
+## 🛠️ eBPF Tools Reference
 
 
 BCC tools + bpftrace + interview answerCopy
@@ -66,7 +66,7 @@ BCC tools + bpftrace + interview answerCopy
 ```
 
 
-## 🔐 Cilium — eBPF for Kubernetes Networking›
+## 🔐 Cilium — eBPF for Kubernetes Networking
 
 #### Cilium — the most important eBPF tool for Kubernetes
 Cilium is a Kubernetes CNI (Container Network Interface) plugin that uses eBPF instead of iptables for networking and security. Used by AWS EKS, GKE, and many production clusters.
@@ -79,10 +79,11 @@ Cilium is a Kubernetes CNI (Container Network Interface) plugin that uses eBPF i
 | ClusterMesh | Multi-cluster connectivity — transparent networking between Kubernetes clusters |
 | Transparent Encryption | WireGuard or IPSec encryption between nodes — no sidecar needed |
 
-```
-# Install Cilium (replaces kube-proxy)
+```bash
+# Install Cilium (replaces kube-proxy). Without kube-proxy, Cilium must be
+# told where the API server is: set API_SERVER_IP and API_SERVER_PORT first.
 helm repo add cilium https://helm.cilium.io
-helm install cilium cilium/cilium   --namespace kube-system   --set kubeProxyReplacement=strict   --set hubble.relay.enabled=true   --set hubble.ui.enabled=true
+helm install cilium cilium/cilium   --namespace kube-system   --set kubeProxyReplacement=true   --set k8sServiceHost=${API_SERVER_IP}   --set k8sServicePort=${API_SERVER_PORT}   --set hubble.relay.enabled=true   --set hubble.ui.enabled=true
 
 # Check Cilium status
 cilium status
@@ -96,32 +97,32 @@ hubble observe --pod payment-api --verdict FORWARDED --type L7
 ```
 
 #### L7 network policy with Cilium (iptables cannot do this)
-```
+```yaml
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-name: payment-api-policy
+  name: payment-api-policy
 spec:
-endpointSelector:
-matchLabels:
-app: payment-api
-ingress:
-- fromEndpoints:
-- matchLabels:
-app: order-service
-toPorts:
-- ports:
-- port: "8080"
-protocol: TCP
-rules:
-http:
-- method: POST
-path: /api/v1/payment    # only allow POST to this path
+  endpointSelector:
+    matchLabels:
+      app: payment-api
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        app: order-service
+    toPorts:
+    - ports:
+      - port: "8080"
+        protocol: TCP
+      rules:
+        http:
+        - method: POST
+          path: /api/v1/payment    # only allow POST to this path
 # GET requests from order-service are DENIED
 ```
 
 
-## 👁️ Hubble, Falco and eBPF Observability›
+## 👁️ Hubble, Falco and eBPF Observability
 
 #### eBPF for observability — zero instrumentation tracing
 | Tool | What it does |
@@ -146,7 +147,7 @@ px run px/http_data -- -start_time="-5m"  # last 5 minutes of HTTP traffic
 ```
 
 
-## 🎯 Interview Questions›
+## 🎯 Interview Questions
 
 
 All

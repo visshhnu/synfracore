@@ -1,0 +1,547 @@
+# Run record — LESSON6
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 + Kustomize v5.8.1 (alpine/k8s:1.37.4), Docker 29.2.1, Tekton Pipelines v1.19.0 (infra.tekton.dev latest), Catalog git-clone 0.9 / maven 0.4 / buildah 0.9, tkn v0.47.1
+# what: tekton/fundamentals.md's Catalog install lines, Pipeline and PipelineRun run end to end (git-clone -> maven test -> buildah build and push) with REPO_URL/IMAGE pointed at an in-cluster git daemon and HTTP registry (the installed buildah Task's TLSVERIFY default set to false for that registry); the same Pipeline without maven-settings; tekton/cheatsheets.md's Pipeline + PipelineRun run end to end; overview's tkn pipeline start --use-pipelinerun re-run; server dry runs of overview's Pipeline, the OpenShift taskRef and troubleshooting's computeResources step; the old v1 resources: step
+# exit: 0
+# ---- script (lesson blocks embedded byte for byte) ----
+set -u
+cd /tmp
+echo "## versions"; kubectl version 2>&1 | sed -n 1,3p
+echo "## Tekton Pipelines (infra.tekton.dev latest)"
+kubectl apply -f https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml >/dev/null; echo "install exit=$?"
+kubectl get deploy -n tekton-pipelines -o jsonpath='{.items[0].metadata.labels.app\.kubernetes\.io/version}'; echo
+kubectl wait -n tekton-pipelines --for=condition=Available deploy --all --timeout=300s
+kubectl wait -n tekton-pipelines-resolvers --for=condition=Available deploy --all --timeout=300s
+echo "## test fixtures: in-cluster HTTP registry and git daemon (not lesson content)"
+kubectl create deployment registry --image=registry:3 --port=5000
+kubectl expose deployment registry --port=5000
+cat <<'SYNFRA_GIT_END' | kubectl apply -f -
+apiVersion: v1
+kind: Pod
+metadata: { name: git-server, labels: { app: git-server } }
+spec:
+  containers:
+  - name: git
+    image: alpine:3
+    command: ["sh", "-c"]
+    args:
+    - |
+      set -e
+      apk add --no-cache git git-daemon >/dev/null
+      mkdir -p /src /srv/git && cd /src
+      git init -q -b main && git config user.email ci@example.com && git config user.name ci
+      mkdir -p src/main/java/app src/test/java/app
+      printf '%s\n' '<project xmlns="http://maven.apache.org/POM/4.0.0">' '  <modelVersion>4.0.0</modelVersion>' '  <groupId>app</groupId><artifactId>app</artifactId><version>1.0</version>' '  <properties><maven.compiler.source>8</maven.compiler.source><maven.compiler.target>8</maven.compiler.target><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>' '  <dependencies><dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency></dependencies>' '</project>' > pom.xml
+      printf '%s\n' 'package app;' 'public class Calc { public static int add(int a, int b) { return a + b; } }' > src/main/java/app/Calc.java
+      printf '%s\n' 'package app;' 'import org.junit.Test;' 'import static org.junit.Assert.assertEquals;' 'public class CalcTest { @Test public void adds() { assertEquals(5, Calc.add(2, 3)); } }' > src/test/java/app/CalcTest.java
+      printf '%s\n' 'FROM docker.io/library/alpine:3' 'COPY pom.xml /app/pom.xml' 'CMD ["cat", "/app/pom.xml"]' > Dockerfile
+      git add -A && git commit -qm init && git clone -q --bare /src /srv/git/app.git
+      touch /srv/git/app.git/git-daemon-export-ok
+      exec git daemon --reuseaddr --base-path=/srv/git --export-all /srv/git
+    ports: [{ containerPort: 9418 }]
+SYNFRA_GIT_END
+kubectl expose pod git-server --port=9418
+kubectl wait --for=condition=Available deploy/registry --timeout=180s
+kubectl wait --for=condition=Ready pod/git-server --timeout=180s
+for i in $(seq 60); do kubectl exec git-server -- sh -c 'netstat -ltn 2>/dev/null | grep -q ":9418 "' && break; sleep 3; done
+kubectl exec git-server -- sh -c 'netstat -ltn | grep ":9418 "'
+echo "## tekton/fundamentals.md: install the Catalog Tasks (bash block, as written)"
+kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
+kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/maven/0.4/maven.yaml
+kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/buildah/0.9/buildah.yaml
+kubectl get task -o custom-columns=NAME:.metadata.name,VERSION:.metadata.labels.app\.kubernetes\.io/version
+echo "## test harness: the throwaway registry is plain HTTP, so set the installed buildah Task's TLSVERIFY default to false"
+kubectl get task buildah -o json | jq '(.spec.params[] | select(.name=="TLSVERIFY") | .default) = "false"' | kubectl apply -f -
+mkdir -p "$(dirname pipeline.yaml)"
+cat > pipeline.yaml <<'SYNFRA_BLOCK_END'
+# Pipeline — git clone → test (Maven) → build and push (Buildah)
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: ci-pipeline
+spec:
+  params:
+  - name: REPO_URL
+  - name: IMAGE
+  - name: IMAGE_TAG
+  workspaces:
+  - name: shared-workspace
+  - name: maven-settings         # the Catalog maven Task requires this workspace
+  tasks:
+  - name: clone
+    taskRef:
+      name: git-clone            # from the Tekton Catalog, installed in this namespace
+    workspaces:
+    - name: output
+      workspace: shared-workspace
+    params:
+    - name: url
+      value: $(params.REPO_URL)
+
+  - name: unit-test
+    runAfter: [clone]            # dependency — runs after clone
+    taskRef:
+      name: maven                # Catalog maven 0.4
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+    - name: maven-settings       # it writes a settings.xml here if none exists
+      workspace: maven-settings
+    params:
+    - name: GOALS
+      value: ["test"]
+
+  - name: build-push
+    runAfter: [unit-test]
+    taskRef:
+      name: buildah              # Catalog buildah 0.9
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+    params:
+    - name: IMAGE
+      value: $(params.IMAGE):$(params.IMAGE_TAG)
+SYNFRA_BLOCK_END
+
+mkdir -p "$(dirname pipelinerun.yaml)"
+cat > pipelinerun.yaml <<'SYNFRA_BLOCK_END'
+# PipelineRun — run it by hand (the Triggers section below creates the same thing from a webhook)
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: ci-run-
+spec:
+  pipelineRef:
+    name: ci-pipeline
+  params:
+  - name: REPO_URL
+    value: git://git-server.default.svc.cluster.local/app.git
+  - name: IMAGE
+    value: registry.default.svc.cluster.local:5000/team/app
+  - name: IMAGE_TAG
+    value: "1.0"
+  workspaces:
+  - name: shared-workspace
+    volumeClaimTemplate:
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 1Gi
+  - name: maven-settings
+    emptyDir: {}
+SYNFRA_BLOCK_END
+
+echo "## tekton/fundamentals.md Pipeline + PipelineRun (REPO_URL and IMAGE pointed at the in-cluster fixtures)"
+mkdir -p "$(dirname pipelinerun-lesson.yaml)"
+cat > pipelinerun-lesson.yaml <<'SYNFRA_BLOCK_END'
+# PipelineRun — run it by hand (the Triggers section below creates the same thing from a webhook)
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: ci-run-
+spec:
+  pipelineRef:
+    name: ci-pipeline
+  params:
+  - name: REPO_URL
+    value: https://github.com/team/app.git
+  - name: IMAGE
+    value: registry.example.com/team/app
+  - name: IMAGE_TAG
+    value: "1.0"
+  workspaces:
+  - name: shared-workspace
+    volumeClaimTemplate:
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 1Gi
+  - name: maven-settings
+    emptyDir: {}
+SYNFRA_BLOCK_END
+
+diff pipelinerun-lesson.yaml pipelinerun.yaml
+kubectl apply -f pipeline.yaml
+PR=$(kubectl create -f pipelinerun.yaml -o name); echo "created $PR"
+kubectl wait --for=condition=Succeeded "$PR" --timeout=1200s; echo "wait exit=$?"
+kubectl get "$PR" -o jsonpath='{.status.conditions[0].reason}{" | "}{.status.conditions[0].message}{"\n"}'
+kubectl get taskrun -l tekton.dev/pipelineRun=${PR#*/} -o custom-columns=TASK:.metadata.labels.tekton\.dev/pipelineTask,STATUS:.status.conditions[0].reason
+echo "## unit-test (maven) log tail"
+kubectl logs -l tekton.dev/pipelineRun=${PR#*/},tekton.dev/pipelineTask=unit-test -c step-mvn-goals --tail=400 | grep -E "Tests run:|BUILD (SUCCESS|FAILURE)" | tail -3
+echo "## build-push (buildah) results"
+kubectl get taskrun -l tekton.dev/pipelineRun=${PR#*/},tekton.dev/pipelineTask=build-push -o jsonpath='{range .items[0].status.results[*]}{.name}={.value}{"\n"}{end}'
+echo "## registry"
+kubectl exec deploy/registry -- wget -qO- http://localhost:5000/v2/team/app/tags/list; echo
+echo "## before LESSON6: the same Pipeline without the maven-settings workspace"
+mkdir -p "$(dirname pipeline-old.yaml)"
+cat > pipeline-old.yaml <<'SYNFRA_BLOCK_END'
+# Pipeline — git clone → test (Maven) → build and push (Buildah)
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: ci-pipeline-without-settings
+spec:
+  params:
+  - name: REPO_URL
+  - name: IMAGE
+  - name: IMAGE_TAG
+  workspaces:
+  - name: shared-workspace
+  tasks:
+  - name: clone
+    taskRef:
+      name: git-clone            # from the Tekton Catalog, installed in this namespace
+    workspaces:
+    - name: output
+      workspace: shared-workspace
+    params:
+    - name: url
+      value: $(params.REPO_URL)
+
+  - name: unit-test
+    runAfter: [clone]            # dependency — runs after clone
+    taskRef:
+      name: maven                # Catalog maven 0.4
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+    params:
+    - name: GOALS
+      value: ["test"]
+
+  - name: build-push
+    runAfter: [unit-test]
+    taskRef:
+      name: buildah              # Catalog buildah 0.9
+    workspaces:
+    - name: source
+      workspace: shared-workspace
+    params:
+    - name: IMAGE
+      value: $(params.IMAGE):$(params.IMAGE_TAG)
+SYNFRA_BLOCK_END
+
+kubectl apply -f pipeline-old.yaml
+OLD=$(sed 's/name: ci-pipeline$/name: ci-pipeline-without-settings/' pipelinerun.yaml | grep -v -e '- name: maven-settings' -e 'emptyDir: {}' | kubectl create -f - -o name); echo "created $OLD"
+sleep 20
+kubectl get taskrun -l tekton.dev/pipelineRun=${OLD#*/} -o jsonpath='{range .items[*]}{.metadata.labels.tekton\.dev/pipelineTask}{": "}{.status.conditions[0].reason}{"\n"}{end}'
+kubectl logs -l tekton.dev/pipelineRun=${OLD#*/},tekton.dev/pipelineTask=unit-test --all-containers --tail=4 2>&1 | tail -4
+kubectl get "$OLD" -o jsonpath='{.status.conditions[0].reason}{" | "}{.status.conditions[0].message}{"\n"}'
+echo "## tekton/cheatsheets.md Pipeline + PipelineRun (repo-url and image pointed at the fixtures)"
+mkdir -p "$(dirname sheet.yaml)"
+cat > sheet.yaml <<'SYNFRA_BLOCK_END'
+# Pipeline — Catalog Tasks git-clone 0.9 and buildah 0.9, installed in this namespace
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: build-push
+spec:
+  params:
+    - name: repo-url
+    - name: image
+  workspaces:
+    - name: shared-workspace
+  tasks:
+    - name: fetch-source
+      taskRef: { name: git-clone }
+      workspaces:
+        - name: output
+          workspace: shared-workspace
+      params:
+        - name: url
+          value: $(params.repo-url)
+    - name: build
+      taskRef: { name: buildah }
+      runAfter: [fetch-source]
+      workspaces:
+        - name: source
+          workspace: shared-workspace
+      params:
+        - name: IMAGE
+          value: $(params.image)
+---
+# PipelineRun — start it
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: build-push-
+spec:
+  pipelineRef: { name: build-push }
+  params:
+    - { name: repo-url, value: "git://git-server.default.svc.cluster.local/app.git" }
+    - { name: image, value: "registry.default.svc.cluster.local:5000/myapp:1.0" }
+  workspaces:
+    - name: shared-workspace
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          resources: { requests: { storage: 1Gi } }
+SYNFRA_BLOCK_END
+
+awk '/^---$/{n++; next} {print > ("sheetdoc0" (n+0))}' sheet.yaml
+kubectl apply -f sheetdoc00
+SR=$(kubectl create -f sheetdoc01 -o name); echo "created $SR"
+kubectl wait --for=condition=Succeeded "$SR" --timeout=900s; echo "wait exit=$?"
+kubectl get "$SR" -o jsonpath='{.status.conditions[0].reason}{"\n"}'
+kubectl exec deploy/registry -- wget -qO- http://localhost:5000/v2/myapp/tags/list; echo
+echo "## tekton/overview.md: tkn pipeline start --use-pipelinerun (the re-run command), tkn v0.47.1"
+curl -sSL -o tkn.tgz https://github.com/tektoncd/cli/releases/download/v0.47.1/tkn_0.47.1_Linux_x86_64.tar.gz
+curl -sSL https://github.com/tektoncd/cli/releases/download/v0.47.1/checksums.txt | grep " tkn_0.47.1_Linux_x86_64.tar.gz$" | sed "s/ tkn_0.47.1_Linux_x86_64.tar.gz$/ tkn.tgz/" | sha256sum -c -
+tar -xzf tkn.tgz tkn && ./tkn version | head -1
+./tkn pipeline start build-push --use-pipelinerun ${SR#*/} 2>&1 | head -3
+RR=$(kubectl get pipelinerun -l tekton.dev/pipeline=build-push --sort-by=.metadata.creationTimestamp -o name | tail -1)
+kubectl wait --for=condition=Succeeded "$RR" --timeout=900s; echo "wait exit=$?"
+kubectl get "$RR" -o jsonpath='{.metadata.name}{" "}{.status.conditions[0].reason}{" | params: "}{.spec.params}{"\n"}'
+echo "## tekton/overview.md Pipeline (cluster resolver to tekton-tasks): server dry run"
+mkdir -p "$(dirname overview.yaml)"
+cat > overview.yaml <<'SYNFRA_BLOCK_END'
+# Complete Task: run tests
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: run-tests
+spec:
+  workspaces:
+  - name: source
+  steps:
+  - name: test
+    image: node:24-alpine
+    workingDir: $(workspaces.source.path)
+    script: |
+      npm ci
+      npm test
+---
+# Complete Pipeline: clone → test → build → deploy
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: build-deploy
+spec:
+  params:
+  - name: git-url
+  - name: image-name
+  - name: namespace
+    default: production
+  workspaces:
+  - name: source
+  tasks:
+  - name: clone
+    taskRef:
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: git-clone
+      - name: namespace
+        value: tekton-tasks
+    params:
+    - name: url
+      value: $(params.git-url)
+    workspaces:
+    - name: output
+      workspace: source
+
+  - name: test
+    taskRef:
+      name: run-tests
+    runAfter: [clone]
+    workspaces:
+    - name: source
+      workspace: source
+
+  - name: build-push
+    taskRef:
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: buildah           # Kaniko was archived upstream on 2025-06-03
+      - name: namespace
+        value: tekton-tasks
+    runAfter: [test]
+    params:
+    - name: IMAGE
+      value: $(params.image-name):$(tasks.clone.results.commit)
+    workspaces:
+    - name: source
+      workspace: source
+
+  - name: deploy
+    taskRef:
+      resolver: cluster
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: kubernetes-actions
+      - name: namespace
+        value: tekton-tasks
+    runAfter: [build-push]
+    params:
+    - name: script
+      value: |
+        kubectl set image deployment/myapp \
+          app=$(params.image-name):$(tasks.clone.results.commit) \
+          -n $(params.namespace)
+        kubectl rollout status deployment/myapp -n $(params.namespace)
+SYNFRA_BLOCK_END
+
+kubectl apply --dry-run=server -f overview.yaml; echo "exit=$?"
+echo "## tekton/cheatsheets.md OpenShift taskRef fragment wrapped in a Pipeline: server dry run"
+{ printf 'apiVersion: tekton.dev/v1\nkind: Pipeline\nmetadata:\n  name: oc-buildah\nspec:\n  tasks:\n  - name: build\n'; sed 's/^/    /' <<'SYNFRA_BLOCK_END'
+# OpenShift Pipelines: Red Hat's buildah Task, fetched with the cluster resolver
+taskRef:
+  resolver: cluster
+  params:
+    - { name: kind, value: task }
+    - { name: name, value: buildah }
+    - { name: namespace, value: openshift-pipelines }
+SYNFRA_BLOCK_END
+printf '    params:\n    - { name: IMAGE, value: x }\n'; } > oc.yaml
+kubectl apply --dry-run=server -f oc.yaml; echo "exit=$?"
+echo "## tekton/troubleshooting.md step (computeResources) wrapped in a Task: server dry run"
+mkdir -p "$(dirname ts-step.yaml)"
+cat > ts-step.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: oom-step
+spec:
+  steps:
+  - name: build-and-push
+    image: quay.io/buildah/stable:v1
+    computeResources:            # tekton.dev/v1 name; v1beta1 called it "resources"
+      requests: { memory: "1Gi", cpu: "500m" }
+      limits: { memory: "4Gi", cpu: "2" }     # raised after confirming OOMKill was the cause
+SYNFRA_BLOCK_END
+
+kubectl apply --dry-run=server -f ts-step.yaml; echo "exit=$?"
+echo "## the same step with v1beta1's 'resources:' under tekton.dev/v1 (before LESSON6)"
+mkdir -p "$(dirname ts-step-old.yaml)"
+cat > ts-step-old.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: oom-step-old
+spec:
+  steps:
+  - name: build-and-push
+    image: quay.io/buildah/stable:v1
+    resources:
+      requests: { memory: "1Gi", cpu: "500m" }
+      limits: { memory: "4Gi", cpu: "2" }     # raised after confirming OOMKill was the cause
+SYNFRA_BLOCK_END
+
+kubectl apply --dry-run=server -f ts-step-old.yaml; echo "exit=$?"
+# ---- output ----
+## versions
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+## Tekton Pipelines (infra.tekton.dev latest)
+install exit=0
+v1.19.0
+deployment.apps/tekton-events-controller condition met
+deployment.apps/tekton-pipelines-controller condition met
+deployment.apps/tekton-pipelines-webhook condition met
+deployment.apps/tekton-pipelines-remote-resolvers condition met
+## test fixtures: in-cluster HTTP registry and git daemon (not lesson content)
+deployment.apps/registry created
+service/registry exposed
+pod/git-server created
+service/git-server exposed
+deployment.apps/registry condition met
+pod/git-server condition met
+command terminated with exit code 1
+tcp        0      0 0.0.0.0:9418            0.0.0.0:*               LISTEN      
+tcp        0      0 :::9418                 :::*                    LISTEN      
+## tekton/fundamentals.md: install the Catalog Tasks (bash block, as written)
+task.tekton.dev/git-clone created
+task.tekton.dev/maven created
+task.tekton.dev/buildah created
+NAME        VERSION
+buildah     <none>
+git-clone   <none>
+maven       <none>
+## test harness: the throwaway registry is plain HTTP, so set the installed buildah Task's TLSVERIFY default to false
+task.tekton.dev/buildah configured
+## tekton/fundamentals.md Pipeline + PipelineRun (REPO_URL and IMAGE pointed at the in-cluster fixtures)
+--- pipelinerun-lesson.yaml
++++ pipelinerun.yaml
+@@ -8,9 +8,9 @@
+     name: ci-pipeline
+   params:
+   - name: REPO_URL
+-    value: https://github.com/team/app.git
++    value: git://git-server.default.svc.cluster.local/app.git
+   - name: IMAGE
+-    value: registry.example.com/team/app
++    value: registry.default.svc.cluster.local:5000/team/app
+   - name: IMAGE_TAG
+     value: "1.0"
+   workspaces:
+pipeline.tekton.dev/ci-pipeline created
+created pipelinerun.tekton.dev/ci-run-kr6z2
+pipelinerun.tekton.dev/ci-run-kr6z2 condition met
+wait exit=0
+Succeeded | Tasks Completed: 3 (Failed: 0, Cancelled 0), Skipped: 0
+TASK     STATUS
+<none>   Succeeded
+<none>   Succeeded
+<none>   Succeeded
+## unit-test (maven) log tail
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.05 sec
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+## build-push (buildah) results
+IMAGE_DIGEST=sha256:c4236afe983e9470257d17447a7f9c0193795d7da9dcc3afe0769df023627bd6
+IMAGE_URL=registry.default.svc.cluster.local:5000/team/app:1.0
+## registry
+{"name":"team/app","tags":["1.0"]}
+
+## before LESSON6: the same Pipeline without the maven-settings workspace
+pipeline.tekton.dev/ci-pipeline-without-settings created
+created pipelinerun.tekton.dev/ci-run-zrkrw
+clone: Succeeded
+unit-test: TaskRunValidationFailed
+No resources found in default namespace.
+Failed | Tasks Completed: 2 (Failed: 1, Cancelled 0), Skipped: 1
+## tekton/cheatsheets.md Pipeline + PipelineRun (repo-url and image pointed at the fixtures)
+pipeline.tekton.dev/build-push created
+created pipelinerun.tekton.dev/build-push-xkgc9
+pipelinerun.tekton.dev/build-push-xkgc9 condition met
+wait exit=0
+Succeeded
+{"name":"myapp","tags":["1.0"]}
+
+## tekton/overview.md: tkn pipeline start --use-pipelinerun (the re-run command), tkn v0.47.1
+tkn.tgz: OK
+Client version: 0.47.1
+PipelineRun started: build-push-sn4nt
+
+In order to track the PipelineRun progress run:
+pipelinerun.tekton.dev/build-push-sn4nt condition met
+wait exit=0
+build-push-sn4nt Succeeded | params: [{"name":"repo-url","value":"git://git-server.default.svc.cluster.local/app.git"},{"name":"image","value":"registry.default.svc.cluster.local:5000/myapp:1.0"}]
+## tekton/overview.md Pipeline (cluster resolver to tekton-tasks): server dry run
+task.tekton.dev/run-tests created (server dry run)
+pipeline.tekton.dev/build-deploy created (server dry run)
+exit=0
+## tekton/cheatsheets.md OpenShift taskRef fragment wrapped in a Pipeline: server dry run
+pipeline.tekton.dev/oc-buildah created (server dry run)
+exit=0
+## tekton/troubleshooting.md step (computeResources) wrapped in a Task: server dry run
+task.tekton.dev/oom-step created (server dry run)
+exit=0
+## the same step with v1beta1's 'resources:' under tekton.dev/v1 (before LESSON6)
+Error from server (BadRequest): error when creating "ts-step-old.yaml": Task in version "v1" cannot be handled as a Task: strict decoding error: unknown field "spec.steps[0].resources"
+exit=1
+exit=0
+
+## follow-up query on the same cluster: why unit-test failed in the run without maven-settings
+ci-run-zrkrw-unit-test: [User error] declared workspace "maven-settings" is required but has not been bound
+exit=0

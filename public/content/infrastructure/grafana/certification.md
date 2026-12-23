@@ -93,7 +93,9 @@ datasources:
     jsonData:
       scrapeInterval: 15s
       httpMethod: POST
+```
 
+```yaml
 # dashboards/dashboards.yaml
 apiVersion: 1
 providers:

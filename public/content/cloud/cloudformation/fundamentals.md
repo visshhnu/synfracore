@@ -60,7 +60,7 @@ Outputs:                          # Values to export
 
 ## Common Intrinsic Functions
 
-```yaml
+```yaml fragment
 !Ref Resource           # Reference a resource's default value
 !GetAtt Resource.Attr   # Get specific attribute
 !Sub 'prefix-${Param}'  # String substitution

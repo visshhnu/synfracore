@@ -10,7 +10,7 @@
 **The Bedroom Rule**No phones in the bedroom. Charge it in the living room or kitchen. Every device that enters the bedroom trains your brain to associate that space with stimulation instead of rest. Bedrooms are for sleep and rest — nothing else. This one rule improves sleep quality for most people within one week.
 
 
-## 💪 Mandatory Daily Movement›
+## 💪 Mandatory Daily Movement
 
 
 #### Your body was designed to move — not sit for 10 hours

@@ -64,7 +64,7 @@ kubectl apply -f https://infra.tekton.dev/tekton-releases/dashboard/latest/relea
 # these with the cluster resolver)
 kubectl create namespace tekton-tasks
 kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
-kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/kaniko/0.7/kaniko.yaml
+kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/buildah/0.9/buildah.yaml
 kubectl apply -n tekton-tasks -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/kubernetes-actions/0.2/kubernetes-actions.yaml
 
 # Check installation
@@ -84,7 +84,7 @@ A Task is like a Job in Kubernetes — it runs one or more steps in containers. 
 - Workspaces for source code sharing — 🟡 Intermediate
 - PipelineRun — trigger execution — 🟢 Beginner
 
-```bash
+```yaml
 # Complete Task: run tests
 apiVersion: tekton.dev/v1
 kind: Task
@@ -147,7 +147,7 @@ spec:
       - name: kind
         value: task
       - name: name
-        value: kaniko
+        value: buildah           # Kaniko was archived upstream on 2025-06-03
       - name: namespace
         value: tekton-tasks
     runAfter: [test]
@@ -190,7 +190,7 @@ Tekton Triggers make CI/CD event-driven — push to GitHub → webhook fires →
 - TriggerTemplate — create PipelineRun — 🟡 Intermediate
 - GitHub webhook setup — 🟢 Beginner
 
-```bash
+```yaml
 # EventListener — receives GitHub webhook
 apiVersion: triggers.tekton.dev/v1beta1
 kind: EventListener
@@ -278,8 +278,8 @@ tkn pipelinerun logs build-deploy-xyz -f
 # Get logs of a specific Task within the run
 tkn pipelinerun logs build-deploy-xyz -t build-push -f
 
-# Re-run a failed PipelineRun
-tkn pipelinerun rerun build-deploy-xyz
+# Re-run a failed PipelineRun with the same params and workspaces
+tkn pipeline start build-deploy --use-pipelinerun build-deploy-xyz
 
 # Tekton vs Jenkins — When to choose Tekton:
 # ✓ Everything runs on Kubernetes already
@@ -316,7 +316,7 @@ tkn pipelinerun rerun build-deploy-xyz
 
 **Q3. What are the main components of Tekton?**
 
-**A:** **Problem:** Tekton's CRD-only design means there's no single "Tekton service" to point at — the components are the CRD types themselves plus the Triggers subsystem. **Solution:** `Task` (reusable unit of work; shared across namespaces by keeping it in one namespace and fetching it with the cluster resolver, since `ClusterTask` was removed in Tekton Pipelines v1.0.0), `Pipeline` (chains Tasks with `runAfter` and parameter passing), `PipelineRun` (one execution, creates the actual pods), `Workspace` (shared filesystem between Tasks — e.g. `git-clone` writes source code a later `build` Task reads), and `Trigger`/`EventListener`/`TriggerBinding`/`TriggerTemplate` (the event-driven layer that creates PipelineRuns from webhooks). **Result:** the Tekton Catalog (`git-clone`, `kaniko`, `kubernetes-actions` Tasks) covers most common steps out of the box, so a real pipeline is usually assembling existing Catalog Tasks via `runAfter` rather than writing custom Task definitions from scratch.
+**A:** **Problem:** Tekton's CRD-only design means there's no single "Tekton service" to point at — the components are the CRD types themselves plus the Triggers subsystem. **Solution:** `Task` (reusable unit of work; shared across namespaces by keeping it in one namespace and fetching it with the cluster resolver, since `ClusterTask` was removed in Tekton Pipelines v1.0.0), `Pipeline` (chains Tasks with `runAfter` and parameter passing), `PipelineRun` (one execution, creates the actual pods), `Workspace` (shared filesystem between Tasks — e.g. `git-clone` writes source code a later `build` Task reads), and `Trigger`/`EventListener`/`TriggerBinding`/`TriggerTemplate` (the event-driven layer that creates PipelineRuns from webhooks). **Result:** the Tekton Catalog (`git-clone`, `buildah`, `kubernetes-actions` Tasks) covers most common steps out of the box, so a real pipeline is usually assembling existing Catalog Tasks via `runAfter` rather than writing custom Task definitions from scratch.
 
 ---
 
@@ -340,7 +340,7 @@ tkn pipelinerun rerun build-deploy-xyz
 
 **Q7. What are the security considerations for Tekton?**
 
-**A:** **Problem:** every Task runs as a pod with whatever ServiceAccount the PipelineRun is given, so an over-privileged default ServiceAccount means any Task (including ones sourced from a third-party Catalog entry) can reach far more than it should. **Solution:** scope each PipelineRun's ServiceAccount to least privilege rather than relying on the namespace default; pin Catalog Tasks (like `git-clone`, `kaniko`) to a specific version rather than `latest`, since Tasks are just YAML pulled from wherever they're referenced; secure the `EventListener`'s webhook secret (`secretRef:` in the example above) so an attacker can't forge webhook payloads and trigger arbitrary PipelineRuns. **Result:** this is the same "everything is just Kubernetes objects with RBAC" security model as the rest of the cluster — Tekton doesn't introduce a separate security layer, which is a benefit if the platform team already has strong Kubernetes RBAC discipline and a gap if they don't.
+**A:** **Problem:** every Task runs as a pod with whatever ServiceAccount the PipelineRun is given, so an over-privileged default ServiceAccount means any Task (including ones sourced from a third-party Catalog entry) can reach far more than it should. **Solution:** scope each PipelineRun's ServiceAccount to least privilege rather than relying on the namespace default; pin Catalog Tasks (like `git-clone`, `buildah`) to a specific version rather than `latest`, since Tasks are just YAML pulled from wherever they're referenced; secure the `EventListener`'s webhook secret (`secretRef:` in the example above) so an attacker can't forge webhook payloads and trigger arbitrary PipelineRuns. **Result:** this is the same "everything is just Kubernetes objects with RBAC" security model as the rest of the cluster — Tekton doesn't introduce a separate security layer, which is a benefit if the platform team already has strong Kubernetes RBAC discipline and a gap if they don't.
 
 ---
 

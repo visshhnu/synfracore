@@ -143,7 +143,7 @@ spec:
 
 ### Configure Alertmanager
 
-```yaml
+```bash
 # Create secret with Alertmanager config
 cat <<EOF | oc apply -f -
 apiVersion: v1

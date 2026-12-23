@@ -1071,6 +1071,16 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       --dry-run=server`; the FAQ's cluster-resolver Pipeline ran and
       succeeded; a `kind: ClusterTask` taskRef is refused by the admission
       webhook. 37 rules in all, 131 in-memory self-tests.
+    - LESSON6 (2026-12-23) adds four rules: `kaniko` (any case) unless the
+      line says archived (GoogleContainerTools/kaniko archived, last commit
+      2025-06-03); Cilium `kubeProxyReplacement` `strict`/`partial`/
+      `disabled` (removed in Cilium 1.15; v1.20.6 values accept true or
+      false); Kustomize `bases:` (deprecated v2.1.0) and
+      `patchesStrategicMerge:`/`patchesJson6902:` (deprecated v5.0.0) at
+      the start of a line; `tkn pipelinerun|taskrun rerun` (tektoncd/cli has
+      no such command; use `tkn pipeline start --use-pipelinerun`). None had
+      a hit outside the lines LESSON6 fixed. 41 rules in all, 146 in-memory
+      self-tests. Run records: `scripts/labs/runs/2026-12-23/lesson6-*.txt`.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -1102,6 +1112,29 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - The runner passes the script in an environment variable with stdin at
       /dev/null: fed on stdin, `kubectl run -i` swallowed the rest of the
       script (found and fixed during the first run, 2026-12-22).
+61. **`check:yaml-blocks`** (LESSON6, 2026-12-23) — every YAML code block a
+    learner can copy must parse: each ```yaml / ```yml fence in
+    `public/content/**/*.md` (found the way `SectionContent.tsx` finds
+    fences), each lab step in `lib/data/labs/*.ts` with `language: "yaml"`
+    and each workbook `CodeBlock` in `lib/data/prep/**/*.ts` with
+    `lang: "yaml"`. Uses the `yaml` package's `parseAllDocuments`, so
+    several documents separated by `---` are fine. Skipped only when the
+    info string / language says so after the word yaml: `yaml fragment`
+    (pieces of files shown side by side: a cheat sheet, a list of
+    alternatives) or `yaml template` (Helm/Go template source, YAML only
+    after `helm` renders it); the page labels those blocks "YAML FRAGMENT" /
+    "YAML TEMPLATE". 16 in-memory self-tests. On origin/main 58b4594 it
+    reported 52 of 574 blocks failing (50 of 562 lesson blocks in 40 files,
+    2 of 12 lab/workbook blocks): 13 Helm templates (one a lab step), 5
+    with several documents and no `---`, 2 holding two separate files (now
+    split), 11 with shell or other code inside the YAML (one a lab step that
+    is a bash heredoc), 4 that were not YAML (Python, HCL, HTTP+JSON, a
+    plain list), 15 snippet collections, one real error (`"\\."` in a
+    double-quoted Argo CD annotation) and the Tekton cheat sheet
+    (rewritten). LESSON6 fixed or marked all 52.
+    - Writing a new block: if it is a whole file, it must parse; split shell
+      commands into a ```bash block; mark it `fragment` only when it really
+      is a set of pieces.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2580,7 +2613,35 @@ writeup.
   replaced with Artifact Hub, and the flattened YAML in
   `tekton/fundamentals.md` re-indented (and dry-run on the server). Guard
   59 records the sources and the run.
-- **Open — flagged (2026-12-23, LESSON5), outside its scope.**
+- **Fixed (2026-12-23, LESSON6) — the three LESSON5 flags below.** (1) The
+  eBPF and FluxCD YAML re-indented and tagged `yaml` (server dry run on
+  kind against the Cilium v1.20.6 and Flux v2.10.2 CRDs), the "›" headings
+  removed in all three files (no other file had one); the FluxCD overlay now
+  uses `resources:`/`patches:` (`bases:` and `patchesStrategicMerge:`
+  are deprecated) and builds with `kubectl kustomize`; the eBPF Cilium
+  install uses `kubeProxyReplacement=true` plus `k8sServiceHost`/
+  `k8sServicePort` (`strict` was removed in Cilium 1.15). (2) The Tekton
+  lessons build images with the Catalog `buildah` 0.9 Task (Red Hat's
+  `buildah` in `openshift-pipelines` on OpenShift) and say Kaniko was
+  archived upstream on 2025-06-03. (3) Verified by running it: the Catalog
+  `maven` 0.4 Task requires `maven-settings` ("declared workspace
+  \"maven-settings\" is required but has not been bound"); the Pipeline and
+  both PipelineRuns now bind it (an `emptyDir`), and the whole Pipeline
+  (git-clone → maven test → buildah push) ran and succeeded. Also fixed:
+  `tkn pipelinerun rerun` (no such command) → `tkn pipeline start
+  --use-pipelinerun`, and a v1 step's `resources:` → `computeResources:`
+  (v1 refuses `resources:`). Records:
+  `scripts/labs/runs/2026-12-23/lesson6-*.txt`; guards 59 and 61.
+- **Open — flagged (2026-12-23, LESSON6), outside its scope.** (1)
+  `devops/ebpf/fundamentals.md` and `devops/fluxcd/fundamentals.md` still
+  carry import debris: empty code blocks under "…Copy" captions, a run-on
+  level line ("BeginnerEngineerArchitect…"), an interview filter list and
+  sentences cut mid-word ("witho", "Kubernete"); needs a rewrite of those
+  sections. (2) `infrastructure/networking/advanced.md` uses Istio
+  `networking.istio.io/v1alpha3` (current Istio serves `v1`): needs
+  verification. (3) `cloud/aws-eks/intermediate.md` pins Karpenter
+  v0.33.0 / `v1beta1` (already marked needs verification in the page).
+- **Superseded by LESSON6 (above) — flagged (2026-12-23, LESSON5).**
   (1) `public/content/devops/ebpf/fundamentals.md` and
   `public/content/devops/fluxcd/fundamentals.md` have the same flattened
   (unindented, invalid) YAML blocks and headings ending in "›" that

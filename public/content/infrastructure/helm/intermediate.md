@@ -40,7 +40,7 @@ helm dependency update my-app/
 
 ## Advanced Templating
 
-```yaml
+```yaml template
 # _helpers.tpl — named templates for reuse
 {{/*
 Expand the name of the chart.
@@ -84,7 +84,7 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 ```
 
-```yaml
+```yaml template
 # Use named templates in manifests
 apiVersion: apps/v1
 kind: Deployment
@@ -123,7 +123,7 @@ spec:
 
 ## Helm Hooks
 
-```yaml
+```yaml template
 # Hooks run at specific points in release lifecycle
 # pre-install, post-install, pre-upgrade, post-upgrade, pre-delete, post-delete, test
 

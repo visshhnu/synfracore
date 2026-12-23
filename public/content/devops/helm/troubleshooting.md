@@ -39,7 +39,7 @@ helm template myapp ./chart --set image.tag=v1.0 --debug 2>&1 | head -50
 ```
 
 **Common template errors:**
-```yaml
+```yaml template
 # Wrong: accessing non-existent key
 {{ .Values.config.database.host }}  # fails if config.database doesn't exist
 

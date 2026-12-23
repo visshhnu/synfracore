@@ -22,7 +22,9 @@ outputs:
             payload: yes
             http: yes
             tls: yes
+```
 
+```text
 # Custom detection rules
 # /etc/suricata/rules/local.rules
 alert http $EXTERNAL_NET any -> $HOME_NET any (
@@ -39,7 +41,9 @@ alert dns any any -> any any (
     threshold:type both, track by_src, count 100, seconds 10;
     sid:1000002; rev:1;
 )
+```
 
+```bash
 # Run Suricata
 suricata -c /etc/suricata/suricata.yaml -i eth0
 
@@ -92,7 +96,7 @@ systemctl enable wg-quick@wg0
 
 ## Zero Trust with Cloudflare Access
 
-```yaml
+```hcl
 # Cloudflare Zero Trust — no VPN, identity-based access
 # Every request authenticated and authorized
 

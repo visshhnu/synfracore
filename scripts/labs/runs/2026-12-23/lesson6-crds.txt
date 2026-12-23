@@ -1,0 +1,304 @@
+# Run record — LESSON6
+# date: 2026-12-23 (run by the SynfraCore team)
+# engine: kind v0.33.0, Kubernetes v1.37.0 (kindest/node:v1.37.0), kubectl v1.37.4 + Kustomize v5.8.1 (alpine/k8s:1.37.4), Docker 29.2.1, Cilium v1.20.6 CRD, Flux v2.10.2
+# what: server dry run of ebpf/fundamentals.md's CiliumNetworkPolicy and fluxcd/fundamentals.md's GitRepository + Kustomization; kubectl kustomize + server dry run of the fluxcd production overlay (base written for the run) and the old bases/patchesStrategicMerge overlay for comparison; server dry run of infrastructure/kubernetes/cheatsheets.md's three documents
+# exit: 0
+# ---- script (lesson blocks embedded byte for byte) ----
+set -u
+echo "## versions"; kubectl version 2>&1 | sed -n 1,3p
+cd /tmp/w 2>/dev/null || { mkdir -p /tmp/w && cd /tmp/w; }
+echo "## Cilium v1.20.6 CiliumNetworkPolicy CRD (CRD only, no Cilium agent)"
+kubectl apply -f https://raw.githubusercontent.com/cilium/cilium/v1.20.6/pkg/k8s/apis/cilium.io/client/crds/v2/ciliumnetworkpolicies.yaml
+kubectl wait --for=condition=Established crd/ciliumnetworkpolicies.cilium.io --timeout=60s
+mkdir -p "$(dirname ebpf-cnp.yaml)"
+cat > ebpf-cnp.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: payment-api-policy
+spec:
+  endpointSelector:
+    matchLabels:
+      app: payment-api
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        app: order-service
+    toPorts:
+    - ports:
+      - port: "8080"
+        protocol: TCP
+      rules:
+        http:
+        - method: POST
+          path: /api/v1/payment    # only allow POST to this path
+# GET requests from order-service are DENIED
+SYNFRA_BLOCK_END
+
+echo "## ebpf/fundamentals.md CiliumNetworkPolicy: server dry run"
+kubectl apply --dry-run=server -f ebpf-cnp.yaml; echo "exit=$?"
+echo "## Flux v2.10.2 install.yaml"
+kubectl apply -f https://github.com/fluxcd/flux2/releases/download/v2.10.2/install.yaml >/dev/null; echo "flux install exit=$?"
+kubectl wait --for=condition=Established crd/gitrepositories.source.toolkit.fluxcd.io crd/kustomizations.kustomize.toolkit.fluxcd.io --timeout=120s
+mkdir -p "$(dirname flux.yaml)"
+cat > flux.yaml <<'SYNFRA_BLOCK_END'
+# GitRepository — watch a repo every 1 minute
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: payment-service
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/company/payment-service
+  ref:
+    branch: main
+---
+# Kustomization — apply ./deploy folder from the GitRepository
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: payment-service
+  namespace: flux-system
+spec:
+  interval: 5m
+  path: ./deploy
+  prune: true          # delete resources removed from Git
+  sourceRef:
+    kind: GitRepository
+    name: payment-service
+  targetNamespace: production
+SYNFRA_BLOCK_END
+
+echo "## fluxcd/fundamentals.md GitRepository + Kustomization: server dry run"
+kubectl apply --dry-run=server -f flux.yaml; echo "exit=$?"
+echo "## fluxcd/fundamentals.md Kustomize overlay (base written for this run)"
+mkdir -p "$(dirname deploy/base/kustomization.yaml)"
+cat > deploy/base/kustomization.yaml <<'SYNFRA_BLOCK_END'
+resources:
+- deployment.yaml
+- service.yaml
+SYNFRA_BLOCK_END
+
+mkdir -p "$(dirname deploy/base/deployment.yaml)"
+cat > deploy/base/deployment.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: payment-api }
+  template:
+    metadata:
+      labels: { app: payment-api }
+    spec:
+      containers:
+      - name: payment-api
+        image: myapp:latest
+SYNFRA_BLOCK_END
+
+mkdir -p "$(dirname deploy/base/service.yaml)"
+cat > deploy/base/service.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-api
+spec:
+  selector: { app: payment-api }
+  ports:
+  - port: 80
+    targetPort: 8080
+SYNFRA_BLOCK_END
+
+mkdir -p "$(dirname deploy/overlays/production/kustomization.yaml)"
+cat > deploy/overlays/production/kustomization.yaml <<'SYNFRA_BLOCK_END'
+# overlays/production/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: production
+resources:            # "bases:" is deprecated; list bases here
+- ../../base
+images:
+- name: myapp
+  newTag: v2.1.0      # override image tag for production
+patches:              # replaces the deprecated "patchesStrategicMerge:"
+- path: resource-patch.yaml   # patch replicas and CPU/memory limits
+SYNFRA_BLOCK_END
+
+mkdir -p "$(dirname deploy/overlays/production/resource-patch.yaml)"
+cat > deploy/overlays/production/resource-patch.yaml <<'SYNFRA_BLOCK_END'
+# overlays/production/resource-patch.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-api
+spec:
+  replicas: 5
+  template:
+    spec:
+      containers:
+      - name: payment-api
+        resources:
+          requests: { cpu: "500m", memory: "512Mi" }
+          limits:   { cpu: "2", memory: "2Gi" }
+SYNFRA_BLOCK_END
+
+kubectl kustomize deploy/overlays/production; echo "exit=$?"
+kubectl create namespace production
+kubectl apply --dry-run=server -k deploy/overlays/production; echo "exit=$?"
+echo "## the old overlay (bases + patchesStrategicMerge), for comparison"
+mkdir -p "$(dirname old/overlays/production/kustomization.yaml)"
+cat > old/overlays/production/kustomization.yaml <<'SYNFRA_BLOCK_END'
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: production
+bases:
+- ../../base
+images:
+- name: myapp
+  newTag: v2.1.0
+patchesStrategicMerge:
+- resource-patch.yaml
+SYNFRA_BLOCK_END
+
+cp -r deploy/base old/base && cp deploy/overlays/production/resource-patch.yaml old/overlays/production/
+kubectl kustomize old/overlays/production >/dev/null; echo "exit=$?"
+mkdir -p "$(dirname k8s-cheatsheet.yaml)"
+cat > k8s-cheatsheet.yaml <<'SYNFRA_BLOCK_END'
+# Minimal Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  labels: { app: app }
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: app }
+  template:
+    metadata:
+      labels: { app: app }
+    spec:
+      containers:
+      - name: app
+        image: myapp:1.0
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: { cpu: 100m, memory: 128Mi }
+          limits:   { cpu: 500m, memory: 512Mi }
+        readinessProbe:
+          httpGet: { path: /health, port: 8080 }
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: { path: /health, port: 8080 }
+          initialDelaySeconds: 30
+          periodSeconds: 10
+---
+# Service (ClusterIP)
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-svc
+spec:
+  selector: { app: app }
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+# Ingress (needs an Ingress controller; for new work see Gateway API HTTPRoute)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+spec:
+  rules:
+  - host: app.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: app-svc
+            port: { number: 80 }
+SYNFRA_BLOCK_END
+
+echo "## infrastructure/kubernetes/cheatsheets.md Deployment + Service + Ingress: server dry run"
+kubectl apply --dry-run=server -n production -f k8s-cheatsheet.yaml; echo "exit=$?"
+# ---- output ----
+## versions
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+## Cilium v1.20.6 CiliumNetworkPolicy CRD (CRD only, no Cilium agent)
+Warning: unrecognized format "idn-hostname"
+customresourcedefinition.apiextensions.k8s.io/ciliumnetworkpolicies.cilium.io created
+customresourcedefinition.apiextensions.k8s.io/ciliumnetworkpolicies.cilium.io condition met
+## ebpf/fundamentals.md CiliumNetworkPolicy: server dry run
+ciliumnetworkpolicy.cilium.io/payment-api-policy created (server dry run)
+exit=0
+## Flux v2.10.2 install.yaml
+flux install exit=0
+customresourcedefinition.apiextensions.k8s.io/gitrepositories.source.toolkit.fluxcd.io condition met
+customresourcedefinition.apiextensions.k8s.io/kustomizations.kustomize.toolkit.fluxcd.io condition met
+## fluxcd/fundamentals.md GitRepository + Kustomization: server dry run
+gitrepository.source.toolkit.fluxcd.io/payment-service created (server dry run)
+kustomization.kustomize.toolkit.fluxcd.io/payment-service created (server dry run)
+exit=0
+## fluxcd/fundamentals.md Kustomize overlay (base written for this run)
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-api
+  namespace: production
+spec:
+  ports:
+  - port: 80
+    targetPort: 8080
+  selector:
+    app: payment-api
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-api
+  namespace: production
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: payment-api
+  template:
+    metadata:
+      labels:
+        app: payment-api
+    spec:
+      containers:
+      - image: myapp:v2.1.0
+        name: payment-api
+        resources:
+          limits:
+            cpu: "2"
+            memory: 2Gi
+          requests:
+            cpu: 500m
+            memory: 512Mi
+exit=0
+namespace/production created
+service/payment-api created (server dry run)
+deployment.apps/payment-api created (server dry run)
+exit=0
+## the old overlay (bases + patchesStrategicMerge), for comparison
+# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+# Warning: 'patchesStrategicMerge' is deprecated. Please use 'patches' instead. Run 'kustomize edit fix' to update your Kustomization automatically.
+exit=0
+## infrastructure/kubernetes/cheatsheets.md Deployment + Service + Ingress: server dry run
+deployment.apps/app created (server dry run)
+service/app-svc created (server dry run)
+ingress.networking.k8s.io/app-ingress created (server dry run)
+exit=0
+exit=0

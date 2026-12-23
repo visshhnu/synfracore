@@ -1627,7 +1627,7 @@ helm dependency update ./myapp`,
         explanation: "helm dependency update downloads the listed charts into charts/ and writes Chart.lock. Without it, helm install stops because the dependency is missing." },
       { id: "h2-3", title: "Write a deployment template", type: "code",
         description: "Templates use Go templating. Values from values.yaml are accessible via .Values.",
-        language: "yaml",
+        language: "yaml template",
         code: `# myapp/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -2130,7 +2130,7 @@ docker compose down -v`,
     steps: [
       { id: "e1-1", title: "Start the ELK stack", type: "code",
         description: "Write the Docker Compose file for Elasticsearch, Logstash, and Kibana. Give Docker at least 4 GB of memory. We start it in the next step.",
-        language: "yaml",
+        language: "bash",
         code: `mkdir -p elk-lab && cd elk-lab
 cat > docker-compose.yml << 'COMPOSE'
 name: elk   # The network will be called elk_default

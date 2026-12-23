@@ -90,7 +90,7 @@ NAMED TEMPLATES (_helpers.tpl):
 
 ## Hooks and Tests
 
-```yaml
+```yaml template
 # Hook: run Job before install completes
 apiVersion: batch/v1
 kind: Job

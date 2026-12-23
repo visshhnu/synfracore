@@ -27,7 +27,7 @@ You also need a GitHub/GitLab/Bitbucket account with a repository ArgoCD can wat
 
 ### 3. Kubernetes YAML — Comfortable Writing It
 ArgoCD syncs YAML files from Git to your cluster. You'll spend a lot of time writing and reading:
-```yaml
+```yaml fragment
 apiVersion: apps/v1
 kind: Deployment
 metadata:

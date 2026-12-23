@@ -41,7 +41,7 @@ stages:
 
 ## Azure Boards Integration
 
-```yaml
+```yaml fragment
 # Automatically close work items when PR merges (requires "complete linked
 # work items after merging" enabled on the PR, or a branch policy for it)
 # In PR description or commit message:
@@ -63,7 +63,7 @@ Resolves AB#1234
 
 ## Pipeline Security
 
-```yaml
+```yaml fragment
 # Service connections: NEVER put credentials in pipelines
 # Use service connections: Project Settings → Service connections
 

@@ -33,7 +33,7 @@ aws cloudformation describe-stack-resource-drifts \
 
 ## CloudFormation Macros (Transform)
 
-```yaml
+```yaml fragment
 # AWS::Include macro — embed reusable snippets from S3
 Transform: AWS::Include
 Parameters:

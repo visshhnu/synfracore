@@ -143,5 +143,5 @@ metadata:
   annotations:
     argocd-image-updater.argoproj.io/image-list: myapp=ghcr.io/org/myapp
     argocd-image-updater.argoproj.io/myapp.update-strategy: semver
-    argocd-image-updater.argoproj.io/myapp.allow-tags: "regexp:^v[0-9]+\.[0-9]+\.[0-9]+"
+    argocd-image-updater.argoproj.io/myapp.allow-tags: 'regexp:^v[0-9]+\.[0-9]+\.[0-9]+'   # single quotes: "\." is not a valid escape in double quotes
 ```

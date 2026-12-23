@@ -35,6 +35,10 @@
 // LESSON5 (2026-12-23): Tekton ClusterTask (removed in Pipelines v1.0.0),
 // hub.tekton.dev (shut down 2026-01-08) and the old storage.googleapis.com
 // release host.
+// LESSON6 (2026-12-23): Kaniko (archived upstream 2025-06-03) unless the
+// line says so, Cilium kubeProxyReplacement strict/partial/disabled (removed
+// in Cilium 1.15), Kustomize's deprecated bases:/patchesStrategicMerge:/patchesJson6902:
+// and the nonexistent `tkn pipelinerun rerun`.
 //
 // Each rule is checked line by line; `code: true` rules
 // apply only inside ``` fences (prose may name an old flag to explain it).
@@ -113,6 +117,10 @@ const K8S_RULES = [
   { re: /clustertask/i, unless: /removed|deprecated|gone|no longer|replac/i, why: "Tekton ClusterTask was removed in Tekton Pipelines v1.0.0 (use a Task in a shared namespace + the cluster resolver)" },
   { re: /hub\.tekton\.dev/, unless: /shut down/i, why: "Tekton Hub (hub.tekton.dev) was shut down on 2026-01-08 (use Artifact Hub)" },
   { re: /storage\.googleapis\.com\/tekton-releases/, why: "Tekton releases are published at infra.tekton.dev (the storage.googleapis.com latest paths stopped at old versions)" },
+  { re: /\btkn (pipelinerun|taskrun) rerun\b/, why: "tkn has no rerun command (use tkn pipeline start <name> --use-pipelinerun <run>, or --last)" },
+  { re: /kaniko/i, unless: /archived/i, why: "Kaniko was archived upstream on 2025-06-03 (build images with Buildah, as OpenShift Pipelines does)" },
+  { re: /kubeProxyReplacement[=:]\s*["']?(strict|partial|disabled)\b/i, why: "Cilium removed kubeProxyReplacement strict/partial/disabled in v1.15 (use true or false)" },
+  { re: /^\s*(bases|patchesStrategicMerge|patchesJson6902):/, why: "Kustomize deprecated bases: (v2.1.0) and patchesStrategicMerge:/patchesJson6902: (v5.0.0); use resources: and patches:" },
 ];
 /** K8S_RULES hits, line by line (no code-fence logic). */
 function k8sScan(text) {
@@ -185,6 +193,8 @@ function selfTest() {
     "apiVersion: tekton.dev/v1beta1", "apiVersion: external-secrets.io/v1beta1",
     "      kind: ClusterTask", "kubectl get clustertask git-clone -o yaml", "- [Tekton Hub (ClusterTasks)](https://hub.tekton.dev/)",
     "kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml",
+    "    image: gcr.io/kaniko-project/executor:latest", "      taskRef: { name: kaniko }", "--set kubeProxyReplacement=strict", "  kubeProxyReplacement: \"partial\"",
+    "bases:", "patchesStrategicMerge:", "  patchesJson6902:", "tkn pipelinerun rerun build-deploy-xyz",
   ];
   const k8sGood = [
     "apiVersion: apps/v1", "apiVersion: networking.k8s.io/v1", "apiVersion: policy/v1", "apiVersion: autoscaling/v2", "apiVersion: discovery.k8s.io/v1",
@@ -195,6 +205,7 @@ function selfTest() {
     "apiVersion: tekton.dev/v1", "apiVersion: external-secrets.io/v1", "  restricted: true",
     "ClusterTask was removed in Tekton Pipelines v1.0.0", "Artifact Hub (Tekton Hub, hub.tekton.dev, shut down on 2026-01-08)",
     "kubectl apply -f https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml", "    taskRef:\n      resolver: cluster",
+    "Kaniko was archived upstream on 2025-06-03", "      taskRef: { name: buildah }", "--set kubeProxyReplacement=true", "resources:", "patches:", "Kustomize's bases field", "tkn pipeline start build-deploy --use-pipelinerun build-deploy-xyz",
   ];
   for (const s of k8sBad) if (k8sScan(s).length === 0) fails.push(`self-test: k8s not caught: ${s}`);
   for (const s of k8sGood) if (k8sScan(s).length) fails.push(`self-test: k8s false alarm (${k8sScan(s)[0].why}): ${s}`);

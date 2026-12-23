@@ -1,6 +1,6 @@
 # Azure DevOps — Cheatsheet
 
-```yaml
+```yaml fragment
 # ── BASIC PIPELINE STRUCTURE ─────────────────────────────
 trigger: [main, release/*]
 pr: [main]

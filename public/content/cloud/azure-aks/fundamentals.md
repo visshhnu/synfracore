@@ -77,7 +77,7 @@ metadata:
   name: app-sa
   annotations:
     azure.workload.identity/client-id: "<managed-identity-client-id>"
-
+---
 # 6. Label deployment pods
 apiVersion: apps/v1
 kind: Deployment

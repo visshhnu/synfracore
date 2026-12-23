@@ -27,7 +27,9 @@ scrape_configs:
       - targets: ['myapp:8080']   # correct port?
     metrics_path: '/metrics'       # correct path?
     scheme: 'http'                 # http vs https?
+```
 
+```bash
 # For K8s, check ServiceMonitor
 kubectl describe servicemonitor myapp -n monitoring
 kubectl get endpointslices -l kubernetes.io/service-name=myapp -n production  # are the Pod IPs correct?

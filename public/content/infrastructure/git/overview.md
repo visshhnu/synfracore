@@ -274,7 +274,7 @@ jobs:
 
 ## Secrets and Environments
 
-```yaml
+```yaml fragment
 # Access secrets
 env:
   DATABASE_URL: ${{ secrets.DATABASE_URL }}

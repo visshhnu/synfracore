@@ -40,7 +40,7 @@ hubble observe --pod api-server-xxx --follow
 
 ## Service Mesh (Istio)
 
-```yaml
+```bash
 # Istio adds mTLS, observability, traffic management without code changes
 
 # Install
@@ -48,7 +48,9 @@ istioctl install --set profile=production
 
 # Enable sidecar injection for namespace
 kubectl label namespace production istio-injection=enabled
+```
 
+```yaml
 # Traffic management — canary with weight
 apiVersion: networking.istio.io/v1alpha3
 kind: VirtualService

@@ -8,7 +8,7 @@ Build these 3 projects to prove Tekton mastery. Each includes code, architecture
 
 **Level:** Beginner | **Time:** 1 day | **GitHub:** `tekton-build-push-pipeline`
 
-**What you build:** A `Pipeline` chaining `git-clone` and `kaniko` (image build) Tasks, sharing source code between them via a `Workspace`.
+**What you build:** A `Pipeline` chaining `git-clone` and `buildah` (image build) Tasks, sharing source code between them via a `Workspace`.
 
 ### Pipeline definition
 ```yaml
@@ -24,19 +24,19 @@ spec:
       workspaces: [{ name: output, workspace: shared-workspace }]
       params: [{ name: url, value: "$(params.repo-url)" }]
     - name: build-image
-      taskRef: { name: kaniko }
+      taskRef: { name: buildah }   # Catalog buildah 0.9
       runAfter: [fetch-source]
       workspaces: [{ name: source, workspace: shared-workspace }]
       params: [{ name: IMAGE, value: "$(params.image-ref)" }]
 ```
 
 ### Interview points
-- `Workspace` is what makes `git-clone`'s output actually usable by `kaniko` — without a shared `Workspace`, each Task's pod has no visibility into another Task's filesystem, since they're genuinely separate pods
+- `Workspace` is what makes `git-clone`'s output actually usable by `buildah` — without a shared `Workspace`, each Task's pod has no visibility into another Task's filesystem, since they're genuinely separate pods
 - `runAfter` is the explicit sequencing mechanism when Tasks don't have a data dependency Tekton can infer automatically
 - Explaining why Tekton needs no central server here — `fetch-source` and `build-image` are each literally scheduled as pods by the Kubernetes scheduler, using the same resource model as any other workload
 
 ### Steps
-1. Apply the Catalog's `git-clone` and `kaniko` Tasks
+1. Apply the Catalog's `git-clone` and `buildah` Tasks (Kaniko was archived upstream on 2025-06-03)
 2. Write the Pipeline above referencing both, connected via a shared `Workspace`
 3. Create a `PipelineRun` with a real repo URL and image reference, backed by a `PersistentVolumeClaim` for the workspace
 4. Confirm the built image actually lands in the target registry

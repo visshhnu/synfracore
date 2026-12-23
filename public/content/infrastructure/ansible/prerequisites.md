@@ -27,7 +27,7 @@ Ansible connects via SSH. You should know:
 
 ### 3. Basic YAML Syntax
 All Ansible playbooks are YAML. You must be able to read and write:
-```yaml
+```yaml fragment
 # YAML is indentation-sensitive — always use 2 spaces, never tabs
 - name: Install nginx         # list item (starts with -)
   apt:                        # module name (indented 2 spaces)

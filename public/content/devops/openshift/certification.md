@@ -106,7 +106,9 @@ spec:
   tls:
     termination: edge              # edge | passthrough | reencrypt
     insecureEdgeTerminationPolicy: Redirect
+```
 
+```bash
 # Canary routing (traffic split)
 oc set route-backends myapp myapp=80 myapp-canary=20
 ```

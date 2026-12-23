@@ -103,7 +103,9 @@ datasources:
     isDefault: true
     jsonData:
       timeInterval: 15s
+```
 
+```yaml
 # /etc/grafana/provisioning/dashboards/dashboard.yml  
 apiVersion: 1
 providers:

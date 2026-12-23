@@ -2,7 +2,7 @@
 
 ## GitHub Actions
 
-```yaml
+```yaml fragment
 # Minimal CI workflow
 name: CI
 on: [push, pull_request]
