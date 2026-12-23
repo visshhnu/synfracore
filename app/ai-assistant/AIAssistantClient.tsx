@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Send, Bot, User, Loader2, Sparkles, Zap } from "lucide-react";
 import { AssistantMessageBubble } from "@/components/ai/AssistantMessageBubble";
+import { assistantReply, assistantRequestBody } from "@/lib/ai/assistantRequest";
 
 type Message = {
   role: "user" | "assistant";
@@ -134,44 +135,11 @@ export default function AIAssistantClient() {
       const res = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "claude-haiku-4-5-20251001",
-          max_tokens: 1000,
-          system: `You are SynfraAI — an expert DevOps, Cloud, Platform Engineering, and AI Engineering assistant. 
-Specialties: Linux, Docker, Kubernetes, Helm, ArgoCD, Terraform, Ansible, Jenkins, GitHub Actions, AWS, Azure, GCP, Prometheus, Grafana, ELK, Python, LangChain, RAG, LLMOps, Cybersecurity, Data Analytics, Medical Coding.
-Always provide: accurate technical answers, working code examples in fenced blocks with language tags, best practices, and clear structure using markdown.`,
-          messages: history,
-        }),
+        body: JSON.stringify(assistantRequestBody(history)),
       });
       const data = await res.json();
-      // /api/ai (app/api/ai/route.ts) returns several distinct shapes, not
-      // just "success or throw" — collapsing all of them into the generic
-      // fallback string was the exact bug being fixed here (see page.tsx
-      // history): it made a real, intentional "not enabled yet" state
-      // indistinguishable from a genuine failure.
-      let reply: string;
-      if (data.status === "coming_soon") {
-        // AI_ASSISTANT_ENABLED=false state — a real, controlled response,
-        // not an error. Show it as-is rather than the generic fallback.
-        reply = data.message || "The SynfraCore AI Assistant is switched off right now.";
-      } else if (data.status === "quota_exceeded") {
-        // Sitewide daily Neuron-quota gate — also a real, controlled
-        // response, not an error.
-        reply = data.message || "Daily free usage cap reached — try again tomorrow.";
-      } else if (data.error) {
-        // 401 (signed out) returns { error: "Sign in required..." } as a
-        // plain string; the proxy's own catch block returns
-        // { error: { message: "..." } }. Handle both shapes explicitly.
-        reply = typeof data.error === "string" ? data.error : (data.error.message || "Something went wrong. Please try again.");
-      } else if (data.response) {
-        // Workers AI's native shape is { response: string } — not
-        // Anthropic's { content: [{ type: "text", text }] }, which this
-        // route stopped returning when the backend moved off Anthropic
-        // (see app/api/ai/route.ts).
-        reply = data.response;
-      } else {
-        reply = "Sorry, I couldn't generate a response.";
-      }
+      // Reply shapes (coming_soon, quota_exceeded, error, response): lib/ai/assistantRequest.ts.
+      const reply = assistantReply(data);
       setMessages((prev) => [...prev, { role: "assistant", content: reply, id: (Date.now() + 1).toString() }]);
     } catch {
       setMessages((prev) => [...prev, { role: "assistant", content: "I encountered an error. Please try again.", id: (Date.now() + 1).toString() }]);

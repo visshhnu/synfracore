@@ -1321,6 +1321,24 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       after-note, which quotes them. Never part of a build.
     - GPU-only and paid-API items (`docTask`) are labelled "Reviewed
       against docs, not executed" and never get a record.
+66. **`test:ai-request`** (APP1, 2026-12-23) — the `/ai-assistant` page
+    no longer sends a `model` field to `/api/ai` (LESSON9 open item (3)):
+    `app/api/ai/route.ts` reads only `system` and `messages` and pins
+    its own model (`AI_MODEL`) and `max_tokens` (`AI_MAX_TOKENS`). The
+    request body and the reply reading now live in
+    `lib/ai/assistantRequest.ts` (pure; the system prompt and every reply
+    text are byte-identical to before). The gate checks the client source
+    (no `model:`, no Claude id, body and reply only through that module),
+    checks the body's keys (`max_tokens`, `system`, `messages`), then
+    bundles the REAL route with esbuild, with Clerk `auth()`, the
+    Cloudflare context and KV replaced by in-memory stubs (no network, no
+    model call): a signed-in request reaches the AI binding with the
+    route's own model and max_tokens and the system prompt first, and the
+    reply text comes back; a body that still carries `model` gives the
+    identical AI call; signed-out (401), flag off and quota-hit replies read
+    correctly. 14 in-memory self-tests. Not changed: the client still sends
+    `max_tokens: 1000`, which the route also ignores (left as is; out of
+    APP1's scope).
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -3197,8 +3215,9 @@ writeup.
   2026 … English" is older text on the same page. Both certification
   pages fixed, fact-corrections entries added. (5) The image and speech
   model ids moved to the monthly fast-moving AI facts list (§5); no other
-  change. (3) `AIAssistantClient.tsx`'s unused `model` field: left as
-  is, the owner sends it as a separate app-code task.
+  change. (3) `AIAssistantClient.tsx`'s unused `model` field: fixed in
+  APP1 (2026-12-23, branch `fix/app1-ai-model-field`): no longer sent;
+  guard 66 `test:ai-request`.
 - **Open (2026-12-23, PREP11) — Cloud workbook.** Branch
   `feat/prep-cloud-phase11` (not merged): 16 sections, 180 items, a 40-question
   mock (`/practice/prep-cloud-mock`) and the path
