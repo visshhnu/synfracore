@@ -36,7 +36,7 @@ aws logs tail /aws/lambda/my-fn --follow
 - Execution environment reuse: initialize outside handler for connection pooling
 - /tmp is 512MB-10GB — use for temporary files during execution
 - Lambda Powertools (Python/Java/TypeScript): structured logging, tracing, metrics
-- Avoid long-running tasks: the maximum timeout is 30 minutes (1,800 seconds; it was 15 minutes before) — use Step Functions for orchestration
+- Avoid long-running tasks: the timeout is up to 30 minutes (1,800 seconds) for on-demand Event Functions (since Nov 2026); Web Functions stay at 15 minutes; Lambda Managed Instances async/ESM invocations up to 90 minutes ([Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html), checked 2026-12-23) — use Step Functions for orchestration
 
 ## Study Plan
 

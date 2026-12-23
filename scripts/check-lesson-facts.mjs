@@ -58,8 +58,8 @@
 // below the current major (aws 6, azurerm 5, google 8), Karpenter v1alpha5/v1beta1 or a 0.x chart, old AWS exam codes
 // (SOA/SCS/SAP/DVA-C02), retired AZ-500/AZ-204 and retiring AZ-400 without a
 // date, the old "750 hours t2.micro" free tier, and the nonexistent
-// `az aks upgrade --node-image-upgrade-only`, and the old 15-minute AWS
-// Lambda timeout (1,800 seconds now; quotas page checked 2026-12-23). kubenetScan: a file naming
+// `az aks upgrade --node-image-upgrade-only`. The Lambda timeout wording is
+// LAMBDA_RULES (wider scope, see there). kubenetScan: a file naming
 // kubenet must carry KUBENET_NOTE (kubenet retires 31 March 2028).
 //
 // Each rule is checked line by line; `code: true` rules
@@ -184,8 +184,25 @@ const CLOUD_RULES = [
   { re: /750 hours[^\n]*t2\.micro|t2\.micro[^\n]*free tier/i, unless: /before the change|before July 2025/i, why: "AWS Free Tier changed in July 2025 (credits and a 6-month Free plan; t3.micro/t4g.micro are free-plan eligible)" },
   { re: /apiVersion:\s*["']?karpenter\.(sh|k8s\.aws)\/v1(alpha|beta)\d|karpenter[^\n]*--version\s+["']?v?0\.\d/, why: "Karpenter v1 (karpenter.sh/v1, karpenter.k8s.aws/v1) replaced v1alpha5/v1beta1 in Karpenter 1.0 (latest 1.15.5 on 2026-12-23)" },
   { re: /--node-image-upgrade-only/, why: "az aks upgrade has no --node-image-upgrade-only (the flag is --node-image-only)" },
-  { re: /(lambda|faas)[^\n]*\b15[- ]?min|\b15[- ]?min[^\n]*\b(lambda|faas)|max(imum)? (execution time|timeout)[^\n]*\b15 ?min|\|\s*(max )?timeout\s*\|[^\n]*\b15 ?min|\bTimeout: 900\b[^\n]*\bmax\b|max 15[- ]?min/i, unless: /1,?800|30[- ]min|before|token|IAM auth/i, why: "the AWS Lambda maximum timeout is 1,800 seconds (30 minutes), not 15 minutes" },
 ];
+/** LESSON8 follow-up 2 (owner wording, 2026-12-23): every Lambda timeout line
+ * says LAMBDA_TIMEOUT_TEXT. Sources: docs configuration-timeout (Event
+ * Functions 1,800 s; Managed Instances async/ESM 5,400 s) and the quotas page
+ * (Web Functions request timeout 3–900 s), read 2026-12-23; the Nov 2026
+ * announcement checked by the tech lead the same day. Scanned on every
+ * lesson, lab, workbook, mock set, blog post and interview bank. */
+export const LAMBDA_TIMEOUT_TEXT = "up to 30 minutes (1,800 seconds) for on-demand Event Functions (since Nov 2026); Web Functions stay at 15 minutes; Lambda Managed Instances async/ESM invocations up to 90 minutes";
+const LAMBDA_FULL = /^(?=.*Event Function)(?=.*Web Function)(?=.*\b90[- ]?min)/i;
+const LAMBDA_RULES = [
+  { re: /(lambda|faas)[^\n]*\b15[- ]?min|\b15[- ]?min[^\n]*\b(lambda|faas)|max(imum)? (execution time|timeout)[^\n]*\b15 ?min|\|\s*(max )?timeout\s*\|[^\n]*\b15 ?min|\bTimeout: 900\b[^\n]*\bmax\b|max 15[- ]?min|(lambda|faas)[^\n]*\b900 ?s(ec|\b)/i, unless: new RegExp(LAMBDA_FULL.source + "|token|IAM auth", "i"), why: "bare \"15 minutes max\" for AWS Lambda: say \"" + LAMBDA_TIMEOUT_TEXT + "\"" },
+  { re: /(lambda|faas)[^\n]*(\b30[- ]?min|\b1,?800\b)|(\b30[- ]?min|\b1,?800\b)[^\n]*\b(lambda|faas)|\|\s*(max )?timeout\s*\|[^\n]*(\b30 ?min|\b1,?800\b)/i, unless: LAMBDA_FULL, why: "Lambda timeout line without the full wording: say \"" + LAMBDA_TIMEOUT_TEXT + "\"" },
+];
+/** LAMBDA_RULES hits, line by line. */
+function lambdaScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of LAMBDA_RULES) if (r.re.test(l) && !r.unless.test(l)) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
 /** CLOUD_RULES hits, line by line. */
 function cloudScan(text) {
   const out = [];
@@ -316,7 +333,7 @@ function selfTest() {
     "--node-vm-size Standard_DS2_v2", "| F | F8s_v2 |", "--size Standard_B1s", "\"m4.large\"", "MySQL 5.7, 8.0", "PostgreSQL 11-16", "MySQL          → 5.7, 8.0", "PostgreSQL     → 13, 14, 15, 16",
     '    aws = { source = "hashicorp/aws", version = "~> 5.0" }', '    azurerm = { source = "hashicorp/azurerm", version = "~> 3.0" }', '    google = { source = "hashicorp/google", version = "~> 5.0" }',
     "AWS SysOps Administrator Associate (SOA-C02)", "- AZ-500 Azure Security", "**AZ-400 Designing", "**Free Tier:** 750 hours/month of t2.micro EC2",
-    "| Max timeout | 15 minutes |", "LAMBDA: serverless, event-driven, max 15min timeout", "      Timeout: 900            # 15 minutes max", "- Avoid long-running tasks: max 15 min — use Step Functions", "az aks upgrade --name x --node-image-upgrade-only", "apiVersion: karpenter.sh/v1beta1", "apiVersion: karpenter.k8s.aws/v1beta1", "helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter --version v0.33.0", "--master --cluster-version 1.29", "  cluster_version = \"1.30\"",
+    "az aks upgrade --name x --node-image-upgrade-only", "apiVersion: karpenter.sh/v1beta1", "apiVersion: karpenter.k8s.aws/v1beta1", "helm upgrade --install karpenter oci://public.ecr.aws/karpenter/karpenter --version v0.33.0", "--master --cluster-version 1.29", "  cluster_version = \"1.30\"",
   ];
   const cloudGood = [
     "Microsoft Entra ID (formerly Azure AD)", "IAM (IAM/Microsoft Entra ID/IAM)", "--assignee $AAD_GROUP_OBJECT_ID", "--enable-aad \\", "  --kubernetes-version 1.36 \\", '  version: "1.37"', "--version 2.1.0",
@@ -326,15 +343,21 @@ function selfTest() {
     "--node-vm-size Standard_NC4as_T4_v3", "--size Standard_D4s_v5", "| F | Fsv2 retires 15 Nov 2028 |", "--size Standard_B2s_v2", "\"m6i.large\"", "MySQL 8.4, 9.7 on standard support (5.7, 8.0: paid Extended Support only)",
     '    aws = { source = "hashicorp/aws", version = "~> 6.0" }', '    azurerm = { source = "hashicorp/azurerm", version = "~> 5.0" }', '    google = { source = "hashicorp/google", version = "~> 8.0" }',
     "AWS Certified CloudOps Engineer – Associate (SOA-C03; formerly SysOps Administrator)", "AZ-500 (retired 31 August 2026)", "AZ-400 (retires 1 February 2027)", "AZ-104 Azure Administrator",
-    "The old \"750 hours of t2.micro for 12 months\" offer applies only to accounts created before the change.", "| Max timeout | 30 minutes (1,800 seconds; 15 minutes before) |", "Generate IAM auth token (valid for 15 minutes, cache it).", "      Timeout: 900            # 15 minutes (the maximum is 1800)", "az aks upgrade --name x --node-image-only", "apiVersion: karpenter.sh/v1", "apiVersion: karpenter.k8s.aws/v1", "helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version 1.10.1 \\", "Nitro Sandboxes requires version 1.36",
+    "The old \"750 hours of t2.micro for 12 months\" offer applies only to accounts created before the change.", "az aks upgrade --name x --node-image-only", "apiVersion: karpenter.sh/v1", "apiVersion: karpenter.k8s.aws/v1", "helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version 1.10.1 \\", "Nitro Sandboxes requires version 1.36",
   ];
   for (const s of cloudBad) if (cloudScan(s).length === 0) fails.push(`self-test: cloud not caught: ${s}`);
   for (const s of cloudGood) if (cloudScan(s).length) fails.push(`self-test: cloud false alarm (${cloudScan(s)[0].why}): ${s}`);
+  const lamBad = ["| Max timeout | 15 minutes |", "LAMBDA: serverless, event-driven, max 15min timeout", "      Timeout: 900            # 15 minutes max", "- Avoid long-running tasks: max 15 min — use Step Functions",
+    "| Max timeout | 30 minutes (1,800 seconds; 15 minutes before) |", "Lambda max execution time is 900 seconds", "LAMBDA: max 30-minute timeout", "| Timeout | 3 sec | 30 min (1,800 s) |", "Lambda functions run for up to 30 minutes for Event Functions"];
+  const lamGood = ["Generate IAM auth token (valid for 15 minutes, cache it).", "      Timeout: 900            # 15 minutes here; the Event Function maximum is 1800",
+    `- Lambda: ${LAMBDA_TIMEOUT_TEXT}.`, "| Max timeout | 30 min for on-demand Event Functions (since Nov 2026); Web Functions 15 min; Managed Instances async/ESM 90 min |", "Lambda Step Functions workflow (30 steps)"];
+  for (const s of lamBad) if (lambdaScan(s).length === 0) fails.push(`self-test: lambda not caught: ${s}`);
+  for (const s of lamGood) if (lambdaScan(s).length) fails.push(`self-test: lambda false alarm (${lambdaScan(s)[0].why}): ${s}`);
   const kbBad = ["Kubenet: overlay, limited scale", "az aks create ... --network-plugin kubenet"];
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
+  return { fails, n: lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
 }
 
 function walk(dir) {
@@ -359,10 +382,12 @@ function walk(dir) {
     const text = readFileSync(f, "utf8");
     for (const p of [...cloudScan(text), ...kubenetScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
+  const lambdaFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...["lib/data/labs", "lib/data/prep", "lib/data/practice/sets", "lib/data/interview-bank"].flatMap((d) => walkAll(join(ROOT, d), /\.ts$/)), join(ROOT, "lib/data/blogPosts.ts")].filter((f) => existsSync(f));
+  for (const f of lambdaFiles) for (const p of lambdaScan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${n} self-tests: OK`);
 }

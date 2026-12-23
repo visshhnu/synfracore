@@ -221,7 +221,7 @@ EOF
 zip function.zip lambda_function.py
 
 aws lambda create-function   --function-name process-uploads   --runtime python3.12   --role arn:aws:iam::ACCOUNT:role/LambdaBasicRole   --handler lambda_function.lambda_handler   --zip-file fileb://function.zip   --timeout 30   --memory-size 256   --environment "Variables={LOG_LEVEL=INFO}"`,
-        explanation: "Lambda auto-scales: 0 to 10,000 concurrent executions. Pricing: pay only when running (no idle cost). timeout: max 15 minutes. memory-size: more memory = more CPU (vCPU scales linearly with memory)." },
+        explanation: "Lambda auto-scales: 0 to 10,000 concurrent executions. Pricing: pay only when running (no idle cost). timeout: up to 30 minutes for on-demand Event Functions (since Nov 2026); Web Functions stay at 15 minutes; Lambda Managed Instances async/ESM invocations up to 90 minutes. memory-size: more memory = more CPU (vCPU scales linearly with memory)." },
       { id: "lam2", title: "Invoke and monitor Lambda", type: "command",
         description: "Test the function, check logs, set up alarms.",
         code: `# Invoke directly

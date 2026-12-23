@@ -416,7 +416,7 @@ export const articles: Record<string, { title: string; tag: string; date: string
       "Serverless does not mean no servers — it means you do not manage servers. Write a function, upload it, the cloud handles scaling, patching, availability. Pay only for execution time, not idle capacity.",
       "## AWS Lambda\n```python\ndef handler(event, context):\n    bucket = event['Records'][0]['s3']['bucket']['name']\n    key    = event['Records'][0]['s3']['object']['key']\n    process_file(bucket, key)\n    return {'statusCode': 200}\n# Triggered on S3 upload. Runs 200ms. Zero cost when idle.\n```",
       "## When Serverless is Right\n- Event-driven: image resizing, webhook handlers, email notifications\n- Scheduled tasks replacing cron jobs\n- Unpredictable traffic: auto-scales 0 to 10,000 concurrently\n- Startup economics: zero cost at zero traffic",
-      "## When Serverless is Wrong\n- Long-running processes (Lambda max 15 minutes) — use EC2 or ECS\n- Cold starts matter (1-3s idle startup) — unacceptable for latency-sensitive APIs\n- High consistent volume — containers often cheaper at scale\n\nSee [Lambda Academy](/academies/cloud/aws-lambda) for deep dive."
+      "## When Serverless is Wrong\n- Long-running processes (Lambda timeout: up to 30 minutes for on-demand Event Functions since Nov 2026; Web Functions 15 minutes; Lambda Managed Instances async/ESM up to 90 minutes) — use EC2 or ECS\n- Cold starts matter (1-3s idle startup) — unacceptable for latency-sensitive APIs\n- High consistent volume — containers often cheaper at scale\n\nSee [Lambda Academy](/academies/cloud/aws-lambda) for deep dive."
     ]
   },
   "cloud-cost-optimization-2026": {

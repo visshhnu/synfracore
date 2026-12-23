@@ -76,7 +76,7 @@ def lambda_handler(event, context):
 ## Key Limits and Defaults
 | Setting | Default | Max |
 |---------|---------|-----|
-| Timeout | 3 sec | 30 min (1,800 s) |
+| Timeout | 3 sec | 30 min (1,800 s) for on-demand Event Functions (since Nov 2026); Web Functions stay at 15 min; Lambda Managed Instances async/ESM invocations up to 90 min |
 | Memory | 128 MB | 10,240 MB |
 | Concurrency | 1,000 (account) *(needs verification — default quota, check current AWS Lambda quotas page)* | Increase by request |
 | Package size | — | 50 MB (zip), 250 MB (unzipped) |

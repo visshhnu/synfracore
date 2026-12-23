@@ -1099,9 +1099,11 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       found one more instance, in `devops/ebpf/intermediate.md`, and fixed
       it. 44 checks in all, 159 in-memory self-tests. Run records:
       `scripts/labs/runs/2026-12-23/lesson7-*.txt`.
-    - LESSON8 (2026-12-23) adds the cloud scope: 27 `CLOUD_RULES` plus
+    - LESSON8 (2026-12-23) adds the cloud scope: 26 `CLOUD_RULES` plus
       `kubenetScan`, run on every `public/content/cloud/**/*.md` file and
-      every workbook file (`lib/data/prep`). Each fact was read on
+      every workbook file (`lib/data/prep`), and 2 `LAMBDA_RULES` run on
+      every lesson, lab, workbook, mock set, interview bank and
+      `lib/data/blogPosts.ts` (owner wording, below). Each fact was read on
       2026-12-23: Azure AD is Microsoft Entra ID (learn.microsoft.com
       `entra/fundamentals/new-name`; "formerly Azure AD" passes); EKS
       standard support 1.35–1.37 (`eks/latest/userguide/kubernetes-versions`)
@@ -2771,6 +2773,27 @@ writeup.
   fact-corrections entries and a 27th `CLOUD_RULES` check (a Lambda/FaaS
   line or a timeout table row with a 15-minute maximum fails unless it says
   1,800 / 30 minutes or "before"; RDS IAM auth tokens stay 15 minutes).
+- **Fixed (2026-12-23, LESSON8 follow-up 2) — Lambda timeout wording
+  (owner).** Every Lambda timeout line now says "up to 30 minutes for
+  on-demand Event Functions (since Nov 2026); Web Functions stay at 15
+  minutes; Lambda Managed Instances async/ESM up to 90 minutes"
+  (`LAMBDA_TIMEOUT_TEXT` in `check-lesson-facts.mjs`). Sources read
+  2026-12-23: `lambda/latest/dg/configuration-timeout` (Event Functions
+  1,800 s; Managed Instances async and ESM, except Amazon MQ and DocumentDB,
+  5,400 s) and the quotas page (it now shows 1,800 s; Web Functions request
+  timeout 3–900 s). The Nov 2026 announcement was checked by the tech lead;
+  an automated fetch could not load the What's New list. The 27th
+  `CLOUD_RULES` check became 2 `LAMBDA_RULES` on a wider scope: (a) a bare
+  15-minute maximum for Lambda/FaaS fails ("before" and "1,800" no longer
+  excuse it; IAM auth tokens still do); (b) a Lambda line giving a
+  30-minute / 1,800-second maximum must name Event Functions, Web Functions
+  and the 90-minute Managed Instances limit. 11 lesson lines, the cloud lab
+  (`lib/data/labs/cloud.ts`) and a blog post fixed; 42 fact-corrections
+  entries. **Open (needs a reviewed migration, report only):**
+  `docs/aws_saa_seed_paper_4.sql` line 132 (question-bank explanation:
+  "maximum 15-minute execution limit") and
+  `docs/quiz-questions-cloud-strategy-foundations-security.sql` line 34
+  (quiz correct answer: "around 15 minutes for AWS Lambda").
 - **Open — flagged (2026-12-23, LESSON8).** (1)
   `app/certifications/[id]/page.tsx` exam formats, prices, passing scores
   and domain weights are unchecked hard-coded values (no

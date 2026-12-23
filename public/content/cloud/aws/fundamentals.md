@@ -183,7 +183,7 @@ Lambda runs code in response to events without managing any servers — deploy a
 | Concept | Explanation |
 |---|---|
 | Trigger | What invokes the function: API Gateway (HTTP), S3 event (file upload), SQS message, EventBridge schedule (cron), DynamoDB stream |
-| Execution environment | Isolated container, 128 MB to 10,240 MB of memory, up to 30 minutes runtime, ephemeral `/tmp` storage of 512 MB to 10,240 MB ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23) |
+| Execution environment | Isolated container, 128 MB to 10,240 MB of memory, ephemeral `/tmp` storage of 512 MB to 10,240 MB ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), checked 2026-12-23); run time up to 30 minutes (1,800 seconds) for on-demand Event Functions (since Nov 2026); Web Functions stay at 15 minutes; Lambda Managed Instances async/ESM invocations up to 90 minutes ([Lambda Event Function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html), checked 2026-12-23) |
 | Cold start | First invocation after idle: roughly 100ms-3s latency to initialise the container — mitigated with Provisioned Concurrency *(needs verification — range varies heavily by runtime)* |
 | Concurrency | Each concurrent request gets its own execution environment *(needs verification — exact default unreserved concurrency limit per region/account)* |
 | Pricing | Pay per invocation plus duration (per GB-second) *(needs verification — exact per-million-request price and free-tier allowance)* |
