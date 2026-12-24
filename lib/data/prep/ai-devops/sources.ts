@@ -101,8 +101,8 @@ export const S = {
   nistRmf: s("NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
 };
 
-/** Read against the cited source on CHECKED. */
-export const checked = (method: string): Verification => ({ status: "source-checked", method, checkedOn: CHECKED });
+/** Read against the cited source on CHECKED, or on the date given (a later re-check). */
+export const checked = (method: string, on: string = CHECKED): Verification => ({ status: "source-checked", method, checkedOn: on });
 /** Plain teaching content with no changing facts. */
 export const plain: Verification = { status: "author-reviewed", method: "Teaching content with no changing facts.", checkedOn: CHECKED };
 /** A fact not yet checked against a current source. */
@@ -120,7 +120,10 @@ const base = (id: string, b: Base) => ({
   ...(b.volatile ? { volatile: V } : {}),
 });
 
-export const qa = (id: string, b: Base & { answer: string; v?: Verification }): QaItem => ({ ...base(id, b), type: "qa", answer: b.answer, verification: b.v ?? plain });
+// A volatile Q&A shows the date its verification was read, so a later re-check updates "Last checked" too.
+export const qa = (id: string, b: Base & { answer: string; v?: Verification }): QaItem => ({
+  ...base(id, b), ...(b.volatile && b.v ? { volatile: { lastChecked: b.v.checkedOn } } : {}), type: "qa", answer: b.answer, verification: b.v ?? plain,
+});
 export const note = (id: string, b: Base & { body: NoteItem["body"]; v?: Verification }): NoteItem => ({ ...base(id, b), type: "note", body: b.body, verification: b.v ?? plain });
 export const glossary = (id: string, b: Base & { terms: GlossaryItem["terms"]; v?: Verification }): GlossaryItem => ({ ...base(id, b), type: "glossary", terms: b.terms, verification: b.v ?? plain });
 

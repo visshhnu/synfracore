@@ -29022,5 +29022,13 @@
     "source": "Ollama library https://ollama.com/library/qwen3.5 (tag 0.8b, about 1.3GB) and Hugging Face model card https://huggingface.co/Qwen/Qwen3.5-0.8B (revision 2fc06364715b967f1860aea9cf38778875588b17, license apache-2.0); read 2026-12-23. The newer qwen4 generation lists only 35B tags, too large for the CPU fallback. Run with Ollama 0.40.25 on 2026-12-23 (runs/ollama-records.json sm05, 752.39M parameters).",
     "date": "2026-12-23",
     "note": "PREP12 (2026-12-23): pinned local models for the AI-DevOps workbook (owner rule: IBM Granite, Apache-2.0 as its model card says; fallback a small Apache-2.0 Qwen model). On the monthly fast-moving AI facts list in docs/OPERATIONAL-GUIDE.md §5."
+  },
+  {
+    "file": "lib/data/prep/ai-devops/observability.ts",
+    "new": "gen_ai.client.inference.duration",
+    "context": "Client metrics include `gen_ai.client.inference.duration`",
+    "source": "OpenTelemetry semantic-conventions-genai repository https://github.com/open-telemetry/semantic-conventions-genai at commit 984cd33869dc48a0121705af82e74f4a49915ac6: CHANGELOG.md v0.1.0 (released 2026-11-21; inference no longer reported on gen_ai.client.operation.duration, gen_ai.client.token.usage replaced by gen_ai.client.inference.operation.input_tokens/output_tokens), docs/gen-ai/registry/metrics/ pages and the gen_ai.client.inference span page (status Development); gen_ai.system deprecated in favour of gen_ai.provider.name in the core semantic-conventions registry docs/registry/gen-ai/README.md; read 2026-12-24.",
+    "date": "2026-12-24",
+    "note": "PREP12b (2026-12-24): ob05 was needs-verification; the old answer named gen_ai.client.operation.duration as the model-call metric, which v0.1.0 replaced. Now source-checked."
   }
 ]

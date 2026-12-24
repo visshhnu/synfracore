@@ -3204,8 +3204,18 @@ writeup.
   GPU-only/paid items are reviewed against docs only; the 5 kind tasks
   (sm06, t01, gp01, gp03, gp04) are written and pass `bash -n` but were
   NOT run (Docker Desktop stopped responding during the session), so they
-  show as reviewed, not executed, until their records exist. ob05 (the
-  OpenTelemetry GenAI attribute list) and sg10 stay needs-verification.
+  show as reviewed, not executed, until their records exist. ob05 and
+  sg10 were needs-verification here; both were source-checked on
+  2026-12-24 (PREP12b, branch `feat/prep12b-kind-runs`). ob05 was
+  corrected against the `semantic-conventions-genai` repo at commit
+  984cd33: v0.1.0 (2026-11-21) moved model calls to
+  `gen_ai.client.inference.duration` and replaced
+  `gen_ai.client.token.usage` with two token histograms, so the old
+  answer's metric names were out of date. sg10's function descriptions
+  were read in the AI 100-1 PDF, and the draft (named "SI RMF 2.0" on
+  NIST's page, comments due before 8 February 2027) on the NIST page.
+  `checked()` takes an optional date for a later re-check, and a
+  volatile Q&A's "Last checked" follows its verification date.
   The local models' answers in sm02 and sm05 are wrong (both say a
   failing readiness probe restarts the container); the after-notes use
   that to teach output checking.
