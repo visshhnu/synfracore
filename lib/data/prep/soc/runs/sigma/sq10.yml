@@ -1,0 +1,21 @@
+title: Member added to the local Administrators group
+id: 4b1d1f1e-5a8c-4b52-9a51-0d6c6b0f3a02
+status: experimental
+description: Windows event 4732 for the built-in Administrators group (SID S-1-5-32-544). Check who made the change, whether a ticket exists, and whether the account is new.
+author: SynfraCore team (lab rule)
+date: 2026-12-25
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+falsepositives:
+    - Approved admin changes; compare with the change calendar
+level: medium

@@ -1,0 +1,22 @@
+title: AWS CloudTrail logging stopped or trail deleted
+id: 4b1d1f1e-5a8c-4b52-9a51-0d6c6b0f3a04
+status: experimental
+description: StopLogging or DeleteTrail stops the audit trail. Restart logging, then find who did it and what else that identity did.
+author: SynfraCore team (lab rule)
+date: 2026-12-25
+tags:
+    - attack.defense-impairment
+    - attack.t1685.002
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: cloudtrail.amazonaws.com
+        eventName:
+            - StopLogging
+            - DeleteTrail
+    condition: selection
+falsepositives:
+    - A planned trail migration, with a change ticket
+level: high

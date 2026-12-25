@@ -1,0 +1,18 @@
+ip,host,owner,criticality,role
+192.0.2.10,SC07-DC01,infra-team,critical,domain controller
+192.0.2.30,SC07-FS01,infra-team,high,file server
+192.0.2.5,sc07-web01,web-team,high,internet-facing web server
+192.0.2.40,sc07-jump01,infra-team,high,ops jump host
+192.0.2.90,sc07-vulnscan01,security-team,medium,vulnerability scanner
+192.0.2.60,SC07-WS-010,kiran.t,medium,workstation
+192.0.2.61,SC07-WS-011,priya.s,medium,workstation
+192.0.2.62,SC07-WS-012,anil.r,medium,workstation
+192.0.2.63,SC07-WS-013,meera.k,medium,workstation
+192.0.2.64,SC07-WS-014,ravi.n,medium,workstation
+192.0.2.65,SC07-WS-015,divya.p,medium,workstation
+192.0.2.66,SC07-WS-016,arjun.m,medium,workstation
+192.0.2.67,SC07-WS-017,sana.f,medium,workstation
+192.0.2.68,SC07-WS-018,rahul.v,medium,workstation
+192.0.2.69,SC07-WS-019,neha.j,medium,workstation
+192.0.2.70,SC07-WS-020,vikram.b,medium,workstation
+192.0.2.71,SC07-WS-021,asha.d,medium,workstation

@@ -1,0 +1,202 @@
+{
+ "cm03": {
+  "sha": "8c82b868a6c42874c5358141fa007d8dfbb40a790ccac8971f228f3505280b02",
+  "command": "# CloudTrail: where each access key was used from, and what it did.\nimport json\nfrom collections import defaultdict\nuse = defaultdict(lambda: defaultdict(list))\nfor e in json.load(open(\"cloudtrail.json\", encoding=\"utf-8\"))[\"Records\"]:\n    key = e[\"userIdentity\"].get(\"accessKeyId\")\n    if key:\n        use[(key, e[\"userIdentity\"][\"userName\"])][e[\"sourceIPAddress\"]].append(e[\"eventName\"] + (\"!\" if \"errorCode\" in e else \"\"))\nfor (key, user), ips in use.items():\n    print(f\"{key} ({user})\")\n    for ip, names in ips.items():\n        print(f\"  from {ip}: {len(names)} calls: {', '.join(dict.fromkeys(names))}\")\nprint(\"(! = the call was denied)\")",
+  "output": "AKIAIOSFODNN7EXAMPLE (ci-deploy)\n  from 198.51.100.15: 6 calls: PutObject\n  from 203.0.113.99: 13 calls: GetCallerIdentity, ListUsers, ListBuckets, CreateUser!, CreateAccessKey, AttachUserPolicy, DeletePublicAccessBlock, PutBucketPolicy, GetObject, StopLogging\n(! = the call was denied)",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "cm06": {
+  "sha": "b6db80b0e88142d72313f3fd6f5617cf9dd5925dcc4a6040d1e4bdbc1a0f8d6d",
+  "command": "# S3: bucket policies that allow everyone, and public-access blocks removed.\nimport json\nfor e in json.load(open(\"cloudtrail.json\", encoding=\"utf-8\"))[\"Records\"]:\n    rp = e.get(\"requestParameters\") or {}\n    if e[\"eventName\"] == \"DeletePublicAccessBlock\":\n        print(f\"{e['eventTime']} public access block REMOVED on {rp['bucketName']}\")\n    if e[\"eventName\"] == \"PutBucketPolicy\":\n        for s in rp[\"bucketPolicy\"][\"Statement\"]:\n            if s[\"Effect\"] == \"Allow\" and s[\"Principal\"] in (\"*\", {\"AWS\": \"*\"}):\n                print(f\"{e['eventTime']} {rp['bucketName']}: policy allows ANYONE to {s['Action']} on {s['Resource']}\")\nreads = [e for e in json.load(open(\"cloudtrail.json\", encoding=\"utf-8\"))[\"Records\"] if e[\"eventName\"] == \"GetObject\"]\nprint(f\"GetObject calls after that: {len(reads)}, from {sorted({e['sourceIPAddress'] for e in reads})}\")",
+  "output": "2026-12-14T17:27:00Z public access block REMOVED on sc07-invoices\n2026-12-14T17:28:00Z sc07-invoices: policy allows ANYONE to s3:GetObject on arn:aws:s3:::sc07-invoices/*\nGetObject calls after that: 4, from ['203.0.113.99']",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "cm09": {
+  "sha": "9c9e253e198d9da60e01ffb5857e575816aeb9998b175a3ccc351e36c79f4142",
+  "command": "# Kubernetes audit log: anonymous access, exec into pods, cluster-wide secret reads, new bindings.\nimport json\nfor line in open(\"k8s_audit.jsonl\", encoding=\"utf-8\"):\n    e = json.loads(line)\n    o, u, code = e[\"objectRef\"], e[\"user\"][\"username\"], e[\"responseStatus\"][\"code\"]\n    why = \"\"\n    if u == \"system:anonymous\":\n        why = \"anonymous request\"\n    elif o.get(\"subresource\") == \"exec\":\n        why = \"exec into a pod\"\n    elif o[\"resource\"] == \"secrets\" and \"namespace\" not in o:\n        why = \"secrets read in ALL namespaces\"\n    elif o[\"resource\"] == \"clusterrolebindings\" and e[\"verb\"] == \"create\":\n        why = \"new cluster-wide role binding\"\n    if why:\n        print(f\"{e['requestReceivedTimestamp']} {u:32} {e['verb']:6} {e['requestURI']:52} {code}  {why}\")",
+  "output": "2026-12-14T09:32:10Z system:anonymous                 list   /api/v1/namespaces/kube-system/secrets               403  anonymous request\n2026-12-14T09:32:12Z system:anonymous                 get    /api/v1/pods                                         403  anonymous request\n2026-12-14T09:50:00Z system:serviceaccount:shop:web   create /api/v1/namespaces/shop/pods/web-7d4b9c-x2k8p/exec   101  exec into a pod\n2026-12-14T09:51:30Z system:serviceaccount:shop:web   list   /api/v1/secrets                                      200  secrets read in ALL namespaces\n2026-12-14T09:52:05Z system:serviceaccount:shop:web   create /api/v1/clusterrolebindings/web-admin                201  new cluster-wide role binding",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "en03": {
+  "sha": "1b2a5c55909c155cb2815e20bc653af99c57a9e8ed955ae6d126e8b9a2b90f86",
+  "command": "# Process tree on one host from 4688 events, linked by process id (NewProcessId -> ProcessId).\nimport csv\nrows = [r for r in csv.DictReader(open(\"windows_security.csv\", encoding=\"utf-8\")) if r[\"EventID\"] == \"4688\" and r[\"Computer\"] == \"SC07-WS-015\"]\nkids = {}\nfor r in rows:\n    kids.setdefault(r[\"ProcessId\"], []).append(r)\nname = lambda p: p.split(\"\\\\\")[-1]\ndef show(pid, depth):\n    for r in sorted(kids.get(pid, []), key=lambda r: r[\"TimeCreated\"]):\n        cmd = r[\"CommandLine\"] if depth > 1 else \"\"\n        print(f\"{'  ' * depth}{name(r['NewProcessName'])} ({r['NewProcessId']}) [{r['TimeCreated'][11:19]}Z] {cmd}\".rstrip())\n        show(r[\"NewProcessId\"], depth + 1)\nprint(\"explorer.exe (0x1f40)\")\nshow(\"0x1f40\", 1)",
+  "output": "explorer.exe (0x1f40)\n  notepad.exe (0x326c) [03:24:12Z]\n  cmd.exe (0x3294) [04:12:11Z]\n  WINWORD.EXE (0x2a10) [04:44:02Z]\n    cmd.exe (0x2b04) [04:44:40Z] cmd.exe /c C:\\Users\\Public\\inv_update.cmd\n      powershell.exe (0x2b18) [04:44:41Z] powershell.exe -NoProfile -File C:\\Users\\Public\\inv_update.ps1\n        svchelper.exe (0x2c3c) [04:45:03Z] C:\\Users\\Public\\svchelper.exe\n  EXCEL.EXE (0x3280) [05:42:05Z]\n  chrome.exe (0x32a8) [06:41:46Z]\n  EXCEL.EXE (0x32bc) [08:10:29Z]\n  notepad.exe (0x32d0) [12:15:15Z]",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "en06": {
+  "sha": "64c9b9cbdcc836fc76add515b2bdcd6adc78cc67aff81e79893c30b199afd228",
+  "command": "# Beaconing: regular intervals between requests from one source to one host.\nimport csv\nfrom datetime import datetime\nfrom statistics import mean, pstdev\nseen = {}\nfor r in csv.DictReader(open(\"proxy.csv\", encoding=\"utf-8\")):\n    seen.setdefault((r[\"src_ip\"], r[\"host\"]), []).append(datetime.strptime(r[\"time\"], \"%Y-%m-%dT%H:%M:%SZ\"))\nfor (src, host), ts in sorted(seen.items()):\n    if len(ts) < 20:\n        continue\n    gaps = [(b - a).total_seconds() for a, b in zip(ts, ts[1:])]\n    m, sd = mean(gaps), pstdev(gaps)\n    flag = \"  <- regular: possible beacon\" if sd / m < 0.1 else \"\"\n    print(f\"{src:12} -> {host:26} n={len(ts):3} mean gap {m:7.1f} s  jitter {sd / m:5.2f}{flag}\")",
+  "output": "192.0.2.30   -> backup.example.com         n= 30 mean gap    60.0 s  jitter  0.00  <- regular: possible beacon\n192.0.2.30   -> files.example.net          n= 86 mean gap    60.2 s  jitter  0.14\n192.0.2.65   -> cdn-check.example.net      n=120 mean gap    60.0 s  jitter  0.05  <- regular: possible beacon",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "en09": {
+  "sha": "560631b63c007828b6a8a9d5469065386ab8aefd8a341f1e8bb5ebf992255ed1",
+  "command": "# Read a pcap with the standard library: time, addresses, ports, and what the payload says.\nimport struct\nfrom datetime import datetime, timezone\ndata = open(\"beacon.pcap\", \"rb\").read()\noff = 24\nwhile off < len(data):\n    ts, _, caplen, _ = struct.unpack(\"<IIII\", data[off:off + 16]); off += 16\n    pkt = data[off:off + caplen]; off += caplen\n    ip = pkt[14:34]; proto = ip[9]\n    src, dst = \".\".join(map(str, ip[12:16])), \".\".join(map(str, ip[16:20]))\n    l4 = pkt[34:]\n    sport, dport = struct.unpack(\">HH\", l4[:4])\n    when = datetime.fromtimestamp(ts, timezone.utc).strftime(\"%H:%M:%SZ\")\n    if proto == 17:\n        q, i = [], 8 + 12\n        while l4[i]:\n            q.append(l4[i + 1:i + 1 + l4[i]].decode()); i += 1 + l4[i]\n        print(f\"{when} UDP {src}:{sport} -> {dst}:{dport}  DNS query {'.'.join(q)}\")\n    else:\n        flags = l4[13]; payload = l4[20:]\n        if flags == 0x02:\n            print(f\"{when} TCP {src}:{sport} -> {dst}:{dport}  SYN\")\n        else:\n            lines = payload.decode(errors=\"replace\").split(\"\\r\\n\")\n            host = next((l[6:] for l in lines if l.startswith(\"Host: \")), \"\")\n            ua = next((l[12:] for l in lines if l.startswith(\"User-Agent: \")), \"\")\n            print(f\"{when} TCP {src}:{sport} -> {dst}:{dport}  {lines[0]}  Host={host}  UA={ua}\")",
+  "output": "04:45:08Z UDP 192.0.2.65:53001 -> 192.0.2.53:53  DNS query cdn-check.example.net\n04:45:10Z TCP 192.0.2.65:49700 -> 203.0.113.50:80  SYN\n04:45:10Z TCP 192.0.2.65:49700 -> 203.0.113.50:80  GET /c HTTP/1.1  Host=cdn-check.example.net  UA=svchelper/1.0\n04:46:10Z TCP 192.0.2.65:49701 -> 203.0.113.50:80  SYN\n04:46:10Z TCP 192.0.2.65:49701 -> 203.0.113.50:80  GET /c HTTP/1.1  Host=cdn-check.example.net  UA=svchelper/1.0\n04:47:10Z TCP 192.0.2.65:49702 -> 203.0.113.50:80  SYN\n04:47:10Z TCP 192.0.2.65:49702 -> 203.0.113.50:80  GET /c HTTP/1.1  Host=cdn-check.example.net  UA=svchelper/1.0\n04:48:10Z TCP 192.0.2.65:49703 -> 203.0.113.50:80  SYN\n04:48:10Z TCP 192.0.2.65:49703 -> 203.0.113.50:80  GET /c HTTP/1.1  Host=cdn-check.example.net  UA=svchelper/1.0\n04:49:10Z TCP 192.0.2.65:49704 -> 203.0.113.50:80  SYN\n04:49:10Z TCP 192.0.2.65:49704 -> 203.0.113.50:80  GET /c HTTP/1.1  Host=cdn-check.example.net  UA=svchelper/1.0\n04:50:00Z UDP 192.0.2.65:53002 -> 192.0.2.53:53  DNS query intranet.corp.example.com\n04:50:01Z TCP 192.0.2.65:49800 -> 192.0.2.20:443  SYN",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ir05": {
+  "sha": "2cb49954edd9f4d2db527791a4779758c0160e061a761291f679b01bff51f311",
+  "command": "# One UTC timeline for the night, from four logs with two time formats.\nimport csv, json, re\nfrom datetime import datetime, timedelta, timezone\nIST = timezone(timedelta(hours=5, minutes=30))\nU = lambda s: datetime.strptime(s, \"%Y-%m-%dT%H:%M:%SZ\").replace(tzinfo=timezone.utc)\nev = []\nfor e in json.load(open(\"signins.json\", encoding=\"utf-8\")):\n    if e[\"userPrincipalName\"].startswith(\"anil.r\") and U(e[\"createdDateTime\"]).astimezone(IST).hour < 6:\n        ev.append((U(e[\"createdDateTime\"]), \"Entra ID\", f\"anil.r signs in from {e['location']['city']} ({e['ipAddress']}), {e['authenticationRequirement']}\"))\nfor r in csv.DictReader(open(\"windows_security.csv\", encoding=\"utf-8\")):\n    t = U(r[\"TimeCreated\"])\n    if t.astimezone(IST).hour < 6:\n        what = {\"4624\": f\"logon type {r['LogonType']} by {r['TargetUserName']} from {r['IpAddress']}\", \"4720\": f\"account {r['TargetUserName']} created by {r['SubjectUserName']}\",\n                \"4732\": f\"{r['MemberName'].split(',')[0][3:]} added to {r['GroupName']}\", \"1102\": f\"Security log cleared by {r['SubjectUserName']}\"}[r[\"EventID\"]]\n        ev.append((t, r[\"Computer\"], f\"{r['EventID']} {what}\"))\nups = [r for r in csv.DictReader(open(\"proxy.csv\", encoding=\"utf-8\")) if r[\"host\"] == \"files.example.net\"]\ngb = sum(int(r[\"bytes_out\"]) for r in ups) / 1e9\nev.append((U(ups[0][\"time\"]), \"proxy\", f\"first upload to files.example.net ({len(ups)} uploads, {gb:.2f} GB in total)\"))\nev.append((U(ups[-1][\"time\"]), \"proxy\", \"last upload to files.example.net\"))\nfor line in open(\"auth.log\", encoding=\"utf-8\"):\n    if \"useradd\" in line or \"Accepted password\" in line:\n        local = datetime.strptime(\"2026 \" + line[:15], \"%Y %b %d %H:%M:%S\").replace(tzinfo=IST)\n        ev.append((local.astimezone(timezone.utc), \"sc07-web01\", re.sub(r\"^.*?: +\", \"\", line.strip())))\nfor t, src, what in sorted(ev):\n    print(f\"{t:%Y-%m-%dT%H:%M:%SZ}  {t.astimezone(IST):%H:%M IST}  {src:11} {what}\")",
+  "output": "2026-12-13T19:50:04Z  01:20 IST  Entra ID    anil.r signs in from Pune (198.51.100.140), multiFactorAuthentication\n2026-12-13T20:22:17Z  01:52 IST  Entra ID    anil.r signs in from Frankfurt am Main (203.0.113.60), singleFactorAuthentication\n2026-12-13T20:33:12Z  02:03 IST  SC07-DC01   4624 logon type 10 by anil.r from 192.0.2.201\n2026-12-13T20:37:31Z  02:07 IST  SC07-DC01   4720 account svc-backup2 created by anil.r\n2026-12-13T20:38:02Z  02:08 IST  SC07-DC01   4732 svc-backup2 added to Administrators\n2026-12-13T20:42:45Z  02:12 IST  SC07-FS01   4624 logon type 3 by svc-backup2 from 192.0.2.10\n2026-12-13T20:45:06Z  02:15 IST  proxy       first upload to files.example.net (86 uploads, 2.96 GB in total)\n2026-12-13T21:01:09Z  02:31 IST  SC07-FS01   1102 Security log cleared by svc-backup2\n2026-12-13T21:51:40Z  03:21 IST  sc07-web01  Accepted password for deploy from 203.0.113.45 port 51812 ssh2\n2026-12-13T21:53:02Z  03:23 IST  sc07-web01  deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash backup2\n2026-12-13T21:53:02Z  03:23 IST  sc07-web01  new user: name=backup2, UID=1002, GID=1002, home=/home/backup2, shell=/bin/bash, from=/dev/pts/1\n2026-12-13T22:10:19Z  03:40 IST  proxy       last upload to files.example.net",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ir07": {
+  "sha": "29317548436097853f5c3136258b278754e0ef7d6ecc7160d4d6bd5c3fca00bf",
+  "command": "# Evidence manifest: SHA-256 and size of every collected file, for the chain of custody.\nimport hashlib, os\nfor f in sorted(os.listdir(\".\")):\n    if f.endswith((\".log\", \".csv\", \".json\", \".jsonl\", \".txt\", \".pcap\")):\n        data = open(f, \"rb\").read()\n        print(f\"{hashlib.sha256(data).hexdigest()}  {len(data):7}  {f}\")",
+  "output": "cc3b7ada3d1e2876b6fd15d9b6895e1dee904cb296ef880d7a72ad310237ffea      920  assets.csv\n241352ea88a39c221debe926863d58e0c3fae7c4f149d4acdcc8597f3db69ced    67543  auth.log\na7ff211480918ecdd5c11be1e13b9aab7fbfcdb6d1ad068e174f41e3e67ce7b5     1367  beacon.pcap\nca11630224e8cfe6e521a4a009324558a895f4458b148a0c4b6fa93453584597      282  changes.csv\n71fa1408c69f6ae83800d2d2a2b1ebfc28beaf2bec1654b9dec8c3b038c44255    12882  cloudtrail.json\n5ccd0d98eee188b61569cb80bbf95976b392d494f6abf3e5f8394d89ace07656    61896  dns.csv\ne97eb89835999e79f57bd0c388abb1da28330f156a71c46f43a265e90014fb0b     7261  edr_heartbeat.csv\n9916f476b8bf0b925d4e5bc5e77f88ff3e3408fef10cdeebc985ae296737ea40     1699  email_headers.txt\nfa7d1ef3e6985d304c679e7bdd298ced73aaff29f5559d6628c5d43f57d71a7c    36461  firewall.csv\ne0d6a23020d1c2f7553d0c4d4c39c11f84b78d91193c3ec9a84001ce49dbfcfb      374  iocs.csv\nea25fb7f4dd65204c3ca4ed2760e6f251208a9d2e24cf788fdab4c83151e6260    13310  k8s_audit.jsonl\n4f5a6dd24a3b99559bccebdea7b73308267a277ec4ce89f47e9c4adc5a0a4596   100502  proxy.csv\na4de36150acc17a9f102d8284a7b69dd76c850e5ae2520e5fcbecf34d54588f1    25651  signins.json\nff10da9ac27447383edd82d233f636304e51b0e7e00b8fe0033af9cda5e9a845    22982  windows_security.csv",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l03": {
+  "sha": "1ccc8fbc17f5b2213e64e4217c66e6bfe22c943dd6fb8e0b0007175dd4b9e118",
+  "command": "# Failed SSH passwords per source address, most first.\ngrep 'Failed password' auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn",
+  "output": "    500 203.0.113.45\n     36 203.0.113.80",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l04": {
+  "sha": "d9d3a086335b6aea937f893795433c468ca9eb648ab739fd8da55718d56dbfdd",
+  "command": "# For each source address: failed passwords, then the first success after them.\nimport re\nfails, first_ok = {}, {}\nfor line in open(\"auth.log\", encoding=\"utf-8\"):\n    m = re.search(r\"(Failed|Accepted) (password|publickey) for (?:invalid user )?(\\S+) from (\\S+)\", line)\n    if not m:\n        continue\n    result, method, user, ip = m.groups()\n    if result == \"Failed\":\n        fails[ip] = fails.get(ip, 0) + 1\n    elif ip in fails and ip not in first_ok:\n        first_ok[ip] = (line[:15], user, method)\nfor ip, n in sorted(fails.items(), key=lambda x: -x[1]):\n    ok = first_ok.get(ip)\n    after = f\"then SUCCESS at {ok[0]} as {ok[1]} ({ok[2]})\" if ok else \"no success\"\n    print(f\"{ip:15} {n:4} failed, {after}\")",
+  "output": "203.0.113.45     500 failed, then SUCCESS at Dec 14 03:21:40 as deploy (password)\n203.0.113.80      36 failed, no success",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l06": {
+  "sha": "3373ae67bebfeb52ec08713e965a79eb5960dfd9a869e1832d3471d95487056c",
+  "command": "# What ran through sudo, by whom, and new local accounts.\ngrep -E 'sudo: |useradd' auth.log | sed -E 's/^(.{15}) [^ ]+ /\\1 /' | sed -E 's/ ; TTY=[^;]+; PWD=[^;]+;/;/'",
+  "output": "Dec 14 03:23:02 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash backup2\nDec 14 03:23:02 useradd[2619]: new user: name=backup2, UID=1002, GID=1002, home=/home/backup2, shell=/bin/bash, from=/dev/pts/1\nDec 14 09:36:29 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx\nDec 14 10:19:22 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx\nDec 14 12:03:32 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx\nDec 14 13:44:41 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx\nDec 14 15:49:13 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx\nDec 14 16:19:20 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l08": {
+  "sha": "47a76241e243a2297b4b71594b95bd43f21506ae105ec18455e8e732d6f9b881",
+  "command": "# Windows 4625 (failed logon): who, from where, and why (SubStatus).\nimport csv\nfrom collections import Counter\nREASON = {\"0xC000006A\": \"wrong password\", \"0xC0000064\": \"no such user\"}\nc = Counter()\nfor r in csv.DictReader(open(\"windows_security.csv\", encoding=\"utf-8\")):\n    if r[\"EventID\"] == \"4625\":\n        c[(r[\"TargetUserName\"] if r[\"SubStatus\"] != \"0xC0000064\" else \"(unknown names)\", r[\"IpAddress\"], REASON.get(r[\"SubStatus\"], r[\"SubStatus\"]))] += 1\nfor (user, ip, why), n in c.most_common():\n    print(f\"{n:3}  {user:16} from {ip:12} {why}\")\nlocks = [r for r in csv.DictReader(open(\"windows_security.csv\", encoding=\"utf-8\")) if r[\"EventID\"] == \"4740\"]\nfor r in locks:\n    print(f\"4740 lockout: {r['TargetUserName']} at {r['TimeCreated']} on {r['Computer']}\")",
+  "output": " 40  meera.k          from 192.0.2.77   wrong password\n 12  (unknown names)  from 192.0.2.90   no such user\n4740 lockout: meera.k at 2026-12-14T04:30:00Z on SC07-DC01",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l09": {
+  "sha": "d119d17ddb90f6341def5c957827d96686a3e75251b6ef45f4a0921e417adf95",
+  "command": "# Windows 4688: an Office program starting a shell, and what that shell started.\nimport csv\nrows = [r for r in csv.DictReader(open(\"windows_security.csv\", encoding=\"utf-8\")) if r[\"EventID\"] == \"4688\"]\nname = lambda p: p.split(\"\\\\\")[-1].lower()\nOFFICE = {\"winword.exe\", \"excel.exe\", \"powerpnt.exe\", \"outlook.exe\"}\nSHELLS = {\"cmd.exe\", \"powershell.exe\", \"wscript.exe\", \"mshta.exe\"}\nhits = [r for r in rows if name(r[\"ParentProcessName\"]) in OFFICE and name(r[\"NewProcessName\"]) in SHELLS]\nfor h in hits:\n    print(f\"{h['TimeCreated']} {h['Computer']} {h['SubjectUserName']}: {name(h['ParentProcessName'])} -> {name(h['NewProcessName'])}\")\n    parent = h[\"NewProcessName\"]\n    for r in rows:\n        if r[\"Computer\"] == h[\"Computer\"] and r[\"ParentProcessName\"] == parent and r[\"TimeCreated\"] >= h[\"TimeCreated\"]:\n            print(f\"   {r['TimeCreated']} {name(parent)} -> {name(r['NewProcessName'])}: {r['CommandLine']}\")\n            parent = r[\"NewProcessName\"]\nprint(f\"{len(hits)} Office -> shell start(s) in {len(rows)} process starts\")",
+  "output": "2026-12-14T04:44:40Z SC07-WS-015 divya.p: winword.exe -> cmd.exe\n   2026-12-14T04:44:41Z cmd.exe -> powershell.exe: powershell.exe -NoProfile -File C:\\Users\\Public\\inv_update.ps1\n   2026-12-14T04:45:03Z powershell.exe -> svchelper.exe: C:\\Users\\Public\\svchelper.exe\n1 Office -> shell start(s) in 76 process starts",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l10": {
+  "sha": "3a35587d77b4029757f1acd309837bf51294a4426e6517e3a5e299de4c547ad1",
+  "command": "# 4720 (account created) followed by 4732 (added to a local group) within 10 minutes.\nimport csv\nfrom datetime import datetime, timedelta, timezone\nt = lambda s: datetime.strptime(s, \"%Y-%m-%dT%H:%M:%SZ\").replace(tzinfo=timezone.utc)\nIST = timezone(timedelta(hours=5, minutes=30))\nrows = list(csv.DictReader(open(\"windows_security.csv\", encoding=\"utf-8\")))\nfor c in (r for r in rows if r[\"EventID\"] == \"4720\"):\n    for g in (r for r in rows if r[\"EventID\"] == \"4732\"):\n        if c[\"TargetUserName\"] in g[\"MemberName\"] and timedelta(0) <= t(g[\"TimeCreated\"]) - t(c[\"TimeCreated\"]) <= timedelta(minutes=10):\n            local = t(c[\"TimeCreated\"]).astimezone(IST).strftime(\"%H:%M IST\")\n            print(f\"{c['TargetUserName']} created by {c['SubjectUserName']} on {c['Computer']} at {c['TimeCreated']} ({local})\")\n            print(f\"  added to {g['GroupName']} {int((t(g['TimeCreated']) - t(c['TimeCreated'])).total_seconds())} s later\")\n            later = [r for r in rows if r[\"TargetUserName\"] == c[\"TargetUserName\"] or r[\"SubjectUserName\"] == c[\"TargetUserName\"]]\n            for r in later:\n                if r[\"EventID\"] not in (\"4720\",):\n                    print(f\"  then {r['EventID']} on {r['Computer']} at {r['TimeCreated']}\")",
+  "output": "svc-backup2 created by anil.r on SC07-DC01 at 2026-12-13T20:37:31Z (02:07 IST)\n  added to Administrators 31 s later\n  then 4624 on SC07-FS01 at 2026-12-13T20:42:45Z\n  then 1102 on SC07-FS01 at 2026-12-13T21:01:09Z",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l12": {
+  "sha": "aa6b160c7be2dc82e82cea4ad610d14bbc4960869908dbb9f0dd8cb1a998daed",
+  "command": "# Proxy: data sent out at night (00:00-06:00 IST), by source and destination.\nimport csv\nfrom datetime import datetime, timedelta, timezone\nIST = timezone(timedelta(hours=5, minutes=30))\ntot = {}\nfor r in csv.DictReader(open(\"proxy.csv\", encoding=\"utf-8\")):\n    local = datetime.strptime(r[\"time\"], \"%Y-%m-%dT%H:%M:%SZ\").replace(tzinfo=timezone.utc).astimezone(IST)\n    if local.hour < 6:\n        k = (r[\"src_ip\"], r[\"user\"], r[\"host\"])\n        n, b, first, last = tot.get(k, (0, 0, local, local))\n        tot[k] = (n + 1, b + int(r[\"bytes_out\"]), min(first, local), max(last, local))\nfor (ip, user, host), (n, b, first, last) in sorted(tot.items(), key=lambda x: -x[1][1]):\n    print(f\"{ip} {user:12} -> {host:20} {n:3} requests {b / 1e9:5.2f} GB out  {first:%H:%M}-{last:%H:%M} IST\")",
+  "output": "192.0.2.30 svc-backup2  -> files.example.net     86 requests  2.96 GB out  02:15-03:40 IST\n192.0.2.30 svc-backup   -> backup.example.com    30 requests  0.67 GB out  01:00-01:29 IST",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l13": {
+  "sha": "d084462dba3ba6a2d803c651b1db06b89a37958293b1281069eaee61325f189e",
+  "command": "# DNS: very long query names, grouped by source and parent domain.\nimport csv\nfrom collections import defaultdict\nlong = defaultdict(list)\nfor r in csv.DictReader(open(\"dns.csv\", encoding=\"utf-8\")):\n    first = r[\"query\"].split(\".\")[0]\n    if len(first) >= 40:\n        parent = \".\".join(r[\"query\"].split(\".\")[-3:])\n        long[(r[\"src_ip\"], parent, r[\"qtype\"])].append(len(r[\"query\"]))\nfor (src, parent, qtype), lens in long.items():\n    print(f\"{src} -> *.{parent} ({qtype}): {len(lens)} queries, name length {min(lens)}-{max(lens)}\")\nprint(\"NXDOMAIN answers:\", sum(1 for r in csv.DictReader(open(\"dns.csv\", encoding=\"utf-8\")) if r[\"rcode\"] == \"NXDOMAIN\"))",
+  "output": "192.0.2.65 -> *.t.example.net (TXT): 64 queries, name length 66-66\nNXDOMAIN answers: 9",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l14": {
+  "sha": "13f1b1c84143b9c304055ef2318255299f73e6b57295305a0d188807d2eef576",
+  "command": "# Firewall: distinct destination ports per source, and how many were denied.\nawk -F, 'NR > 1 { k = $4 FS $6; if (!((k, $7) in seen)) { seen[k, $7] = 1; ports[k]++ } if ($2 == \"deny\") deny[k]++ }\nEND { for (k in ports) if (ports[k] >= 20) { split(k, a, FS); printf \"%s -> %s: %d distinct ports, %d denied\\n\", a[1], a[2], ports[k], deny[k] } }' firewall.csv",
+  "output": "203.0.113.23 -> 192.0.2.5: 200 distinct ports, 197 denied",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l15": {
+  "sha": "2a28c46f493e6235b4cfc5f9ad79dc9b0abcf3c7d287e9b76587e3201932bd45",
+  "command": "# CloudTrail: the calls a SOC should look at first.\nimport json\nWATCH = {\"ConsoleLogin\", \"CreateAccessKey\", \"AttachUserPolicy\", \"CreateUser\", \"DeletePublicAccessBlock\", \"PutBucketPolicy\", \"StopLogging\", \"DeleteTrail\"}\nfor e in json.load(open(\"cloudtrail.json\", encoding=\"utf-8\"))[\"Records\"]:\n    if e[\"eventName\"] not in WATCH:\n        continue\n    who = e[\"userIdentity\"].get(\"userName\", e[\"userIdentity\"][\"type\"])\n    note = \"\"\n    if e[\"eventName\"] == \"ConsoleLogin\":\n        note = f\"MFA={e['additionalEventData']['MFAUsed']}\"\n        if note == \"MFA=Yes\":\n            continue\n    if \"errorCode\" in e:\n        note = e[\"errorCode\"]\n    rp = e.get(\"requestParameters\") or {}\n    target = rp.get(\"userName\") or rp.get(\"bucketName\") or rp.get(\"name\", \"\")\n    print(f\"{e['eventTime']} {who:10} {e['sourceIPAddress']:13} {e['eventName']:24} {target} {note}\".rstrip())",
+  "output": "2026-12-14T17:11:00Z Root       203.0.113.99  ConsoleLogin              MFA=No\n2026-12-14T17:23:00Z ci-deploy  203.0.113.99  CreateUser               support-temp AccessDenied\n2026-12-14T17:24:00Z ci-deploy  203.0.113.99  CreateAccessKey          ravi.n\n2026-12-14T17:25:00Z ci-deploy  203.0.113.99  AttachUserPolicy         ravi.n\n2026-12-14T17:27:00Z ci-deploy  203.0.113.99  DeletePublicAccessBlock  sc07-invoices\n2026-12-14T17:28:00Z ci-deploy  203.0.113.99  PutBucketPolicy          sc07-invoices\n2026-12-14T17:36:00Z ci-deploy  203.0.113.99  StopLogging              arn:aws:cloudtrail:ap-south-1:123456789012:trail/org-trail",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "l16": {
+  "sha": "db7d9f0ec9bb6d390fbaff90498f65a0e94f1a9cd648518dc53a138f4b895964",
+  "command": "# Entra ID sign-ins: impossible travel (speed between two successful sign-ins).\nimport json\nfrom datetime import datetime\nfrom math import asin, cos, radians, sin, sqrt\ndef km(a, b):\n    la1, lo1, la2, lo2 = map(radians, (a[\"latitude\"], a[\"longitude\"], b[\"latitude\"], b[\"longitude\"]))\n    h = sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2\n    return 2 * 6371 * asin(sqrt(h))\nt = lambda s: datetime.strptime(s, \"%Y-%m-%dT%H:%M:%SZ\")\nlast = {}\nfor e in sorted(json.load(open(\"signins.json\", encoding=\"utf-8\")), key=lambda e: e[\"createdDateTime\"]):\n    if e[\"status\"][\"errorCode\"] != 0:\n        continue\n    u, here = e[\"userPrincipalName\"], e[\"location\"]\n    if u in last:\n        prev = last[u]\n        hours = (t(e[\"createdDateTime\"]) - t(prev[\"createdDateTime\"])).total_seconds() / 3600\n        d = km(prev[\"location\"][\"geoCoordinates\"], here[\"geoCoordinates\"])\n        if hours > 0 and d / hours > 1000:\n            print(f\"{u}: {prev['location']['city']} {prev['createdDateTime']} ({prev['ipAddress']}) -> {here['city']} {e['createdDateTime']} ({e['ipAddress']})\")\n            print(f\"  {d:.0f} km in {hours * 60:.0f} min = {d / hours:.0f} km/h; second sign-in: {e['appDisplayName']}, {e['authenticationRequirement']}\")\n    last[u] = e",
+  "output": "anil.r@corp.example.com: Pune 2026-12-13T19:50:04Z (198.51.100.140) -> Frankfurt am Main 2026-12-13T20:22:17Z (203.0.113.60)\n  6679 km in 32 min = 12439 km/h; second sign-in: SynfraCore VPN, singleFactorAuthentication",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "pe03": {
+  "sha": "b86cb28f3763fec7962c6b545d080597070ad4eaf001a5f59669ec6d0b3cf5cd",
+  "command": "# Email headers: authentication results and the addresses that matter, per message.\nimport re\nfrom email.parser import HeaderParser\nfor n, block in enumerate(open(\"email_headers.txt\", encoding=\"utf-8\").read().strip().split(\"\\n\\n\"), 1):\n    h = HeaderParser().parsestr(block)\n    ar = h[\"Authentication-Results\"]\n    res = dict(re.findall(r\"\\b(spf|dkim|dmarc)=(\\w+)\", ar))\n    dom = lambda a: a.split(\"@\")[-1].strip(\"<> \") if a else \"-\"\n    print(f\"Message {n}: {h['Subject']}\")\n    print(f\"  From domain {dom(h['From'])}, Return-Path domain {dom(h['Return-Path'])}, Reply-To {dom(h['Reply-To'])}\")\n    print(f\"  SPF {res.get('spf')}, DKIM {res.get('dkim')}, DMARC {res.get('dmarc')}; relay {re.search(r'\\[([\\d.]+)\\]', h['Received']).group(1)}\")",
+  "output": "Message 1: Invoice INV-20441 for November\n  From domain example.com, Return-Path domain example.com, Reply-To -\n  SPF pass, DKIM pass, DMARC pass; relay 198.51.100.25\nMessage 2: Action needed: confirm your salary account today\n  From domain corp.example.com, Return-Path domain example.net, Reply-To example.net\n  SPF fail, DKIM none, DMARC fail; relay 203.0.113.120\nMessage 3: Invoice_Dec.docm - please enable editing to view\n  From domain corp.example.net, Return-Path domain corp.example.net, Reply-To -\n  SPF pass, DKIM pass, DMARC pass; relay 203.0.113.121",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "t05": {
+  "sha": "0d99ed00cf01888c8f5a33b3f7dd15ed72c7add68d246e46e0146f4cad1b0d77",
+  "command": "# 20 EDR agents offline: group by site and version, and compare with the change log.\nimport csv\nfrom collections import Counter\nrows = list(csv.DictReader(open(\"edr_heartbeat.csv\", encoding=\"utf-8\")))\noff = [r for r in rows if r[\"status\"] == \"offline\"]\nprint(f\"{len(off)} of {len(rows)} agents offline\")\nfor (site, ver), n in Counter((r[\"site\"], r[\"agent_version\"]) for r in off).items():\n    print(f\"  {n} at {site}, agent {ver}, last seen {min(r['last_seen'] for r in off)} to {max(r['last_seen'] for r in off)}\")\nprint(\"other agents on 7.4.0:\", sum(1 for r in rows if r[\"agent_version\"] == \"7.4.0\" and r[\"status\"] != \"offline\"))\nfor c in csv.DictReader(open(\"changes.csv\", encoding=\"utf-8\")):\n    if c[\"start\"] <= min(r[\"last_seen\"] for r in off) <= c[\"end\"]:\n        print(f\"change in that window: {c['change_id']} {c['start']}-{c['end']} {c['summary']} ({c['owner']})\")",
+  "output": "20 of 120 agents offline\n  20 at Chennai-2, agent 7.4.0, last seen 2026-12-13T21:42:00Z to 2026-12-13T21:42:00Z\nother agents on 7.4.0: 0\nchange in that window: CHG-1042 2026-12-13T21:30:00Z-2026-12-13T22:00:00Z EDR agent 7.4.0 pilot: Chennai-2 pilot group (20 hosts) (endpoint-team)",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ti02": {
+  "sha": "377cbcd752fae70f0a77dcc5eb46f037b3a9f6756db8b6aad6f72300f3b80437",
+  "command": "# Recreate the harmless lab file, hash it, and look the hash up in the intel feed.\nimport csv, hashlib\nopen(\"lab_file.txt\", \"w\", encoding=\"utf-8\", newline=\"\\n\").write(\"SynfraCore lab file: harmless text, not malware.\\n\")\nh = hashlib.sha256(open(\"lab_file.txt\", \"rb\").read()).hexdigest()\nfeed = {r[\"value\"]: r for r in csv.DictReader(open(\"iocs.csv\", encoding=\"utf-8\"))}\nprint(\"sha256\", h)\nprint(\"in feed:\", f\"yes ({feed[h]['confidence']} confidence, first seen {feed[h]['first_seen']})\" if h in feed else \"no\")",
+  "output": "sha256 be528c423704a352cd7bd003b553911f94d0a032a416effd8d9b8bca3052aa7d\nin feed: yes (high confidence, first seen 2026-12-13)",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "ti04": {
+  "sha": "02a995fd79a7afab2cdbe55e95064dbf55b71043bae1c63e6f9bae1de9ae45b6",
+  "command": "# Sweep the logs for every indicator in the feed: where did each one show up?\nimport csv\nfeed = [r for r in csv.DictReader(open(\"iocs.csv\", encoding=\"utf-8\")) if r[\"type\"] in (\"ipv4\", \"domain\")]\nlogs = [\"auth.log\", \"firewall.csv\", \"proxy.csv\", \"dns.csv\", \"cloudtrail.json\", \"signins.json\"]\ntext = {f: open(f, encoding=\"utf-8\").read() for f in logs}\nfor i in feed:\n    where = [f\"{f} ({text[f].count(i['value'])})\" for f in logs if i[\"value\"] in text[f]]\n    print(f\"{i['value']:22} {i['confidence']:6} -> {', '.join(where) if where else 'not seen'}\")",
+  "output": "203.0.113.45           medium -> auth.log (501), firewall.csv (25)\n203.0.113.99           high   -> cloudtrail.json (14)\n203.0.113.200          low    -> not seen\ncdn-check.example.net  high   -> proxy.csv (120), dns.csv (1)\nfiles.example.net      medium -> proxy.csv (86), dns.csv (1)",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "tr04": {
+  "sha": "f6ed2e15df228c922f872044945c112b802905dd64e692b95908d86147c50ab9",
+  "command": "# Enrich the night's alert addresses: asset owner and criticality, and threat-intel matches.\nimport csv\nassets = {r[\"ip\"]: r for r in csv.DictReader(open(\"assets.csv\", encoding=\"utf-8\"))}\nintel = {r[\"value\"]: r for r in csv.DictReader(open(\"iocs.csv\", encoding=\"utf-8\"))}\nalerts = [(\"SSH success after 500 failures\", \"203.0.113.45\", \"192.0.2.5\"),\n          (\"Port scan\", \"203.0.113.23\", \"192.0.2.5\"),\n          (\"Large upload at night\", \"192.0.2.30\", \"files.example.net\"),\n          (\"Repeated failed logons\", \"192.0.2.77\", \"192.0.2.10\"),\n          (\"Unknown user names\", \"192.0.2.90\", \"192.0.2.30\")]\nfor name, src, dst in alerts:\n    print(name)\n    for role, v in ((\"source\", src), (\"target\", dst)):\n        a, i = assets.get(v), intel.get(v)\n        asset = f\"{a['host']} ({a['role']}, {a['criticality']}, owner {a['owner']})\" if a else \"not in asset list\"\n        hit = f\"; intel: {i['confidence']} confidence, first seen {i['first_seen']}\" if i else \"\"\n        print(f\"  {role:6} {v:18} {asset}{hit}\")",
+  "output": "SSH success after 500 failures\n  source 203.0.113.45       not in asset list; intel: medium confidence, first seen 2026-12-01\n  target 192.0.2.5          sc07-web01 (internet-facing web server, high, owner web-team)\nPort scan\n  source 203.0.113.23       not in asset list\n  target 192.0.2.5          sc07-web01 (internet-facing web server, high, owner web-team)\nLarge upload at night\n  source 192.0.2.30         SC07-FS01 (file server, high, owner infra-team)\n  target files.example.net  not in asset list; intel: medium confidence, first seen 2026-12-09\nRepeated failed logons\n  source 192.0.2.77         not in asset list\n  target 192.0.2.10         SC07-DC01 (domain controller, critical, owner infra-team)\nUnknown user names\n  source 192.0.2.90         sc07-vulnscan01 (vulnerability scanner, medium, owner security-team)\n  target 192.0.2.30         SC07-FS01 (file server, high, owner infra-team)",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ },
+ "tr08": {
+  "sha": "89935319c9f162f9e8c40b1abe6f5e3b03037ac178ea3f36cff868d5b8bb9672",
+  "command": "# Severity = asset criticality x attack stage (a simple, explainable matrix).\nCRIT = {\"critical\": 4, \"high\": 3, \"medium\": 2, \"low\": 1}\nSTAGE = {\"recon\": 1, \"noise\": 1, \"delivery\": 2, \"initial access\": 3, \"command and control\": 3, \"privilege change\": 4, \"exfiltration\": 4}\nalerts = [(\"New admin account on SC07-DC01 at 02:07 IST\", \"critical\", \"privilege change\"),\n          (\"2.96 GB to files.example.net from SC07-FS01 at night\", \"high\", \"exfiltration\"),\n          (\"SSH success after 500 failures on sc07-web01\", \"high\", \"initial access\"),\n          (\"Beacon every 60 s from SC07-WS-015\", \"medium\", \"command and control\"),\n          (\"Port scan of sc07-web01, 3 open ports\", \"high\", \"recon\"),\n          (\"meera.k locked out after 40 failures\", \"medium\", \"noise\")]\ndef sev(score):\n    return \"P1\" if score >= 12 else \"P2\" if score >= 6 else \"P3\" if score >= 3 else \"P4\"\nfor name, crit, stage in sorted(alerts, key=lambda a: -CRIT[a[1]] * STAGE[a[2]]):\n    s = CRIT[crit] * STAGE[stage]\n    print(f\"{sev(s)}  {CRIT[crit]} x {STAGE[stage]} = {s:2}  {name} ({stage})\")",
+  "output": "P1  4 x 4 = 16  New admin account on SC07-DC01 at 02:07 IST (privilege change)\nP1  3 x 4 = 12  2.96 GB to files.example.net from SC07-FS01 at night (exfiltration)\nP2  3 x 3 =  9  SSH success after 500 failures on sc07-web01 (initial access)\nP2  2 x 3 =  6  Beacon every 60 s from SC07-WS-015 (command and control)\nP3  3 x 1 =  3  Port scan of sc07-web01, 3 open ports (recon)\nP4  2 x 1 =  2  meera.k locked out after 40 failures (noise)",
+  "exit": 0,
+  "engine": "every build (Python 3 standard library, or bash with grep/awk/sed/sort, on the downloadable practice files)",
+  "date": "every build"
+ }
+}

@@ -1,0 +1,19 @@
+title: Windows Security event log cleared
+id: 4b1d1f1e-5a8c-4b52-9a51-0d6c6b0f3a03
+status: experimental
+description: Event 1102 (the audit log was cleared). Rare in normal operation; the log you need may be gone, so collect what the SIEM already holds and the host's other logs.
+author: SynfraCore team (lab rule)
+date: 2026-12-25
+tags:
+    - attack.defense-impairment
+    - attack.t1685.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+falsepositives:
+    - Lab machines or a documented log reset
+level: high

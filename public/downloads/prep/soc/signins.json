@@ -1,0 +1,1014 @@
+[
+ {
+  "createdDateTime": "2026-12-13T19:50:04Z",
+  "userPrincipalName": "anil.r@corp.example.com",
+  "ipAddress": "198.51.100.140",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-13T20:22:17Z",
+  "userPrincipalName": "anil.r@corp.example.com",
+  "ipAddress": "203.0.113.60",
+  "appDisplayName": "SynfraCore VPN",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T02:30:00Z",
+  "userPrincipalName": "divya.p@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T02:41:00Z",
+  "userPrincipalName": "asha.d@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T02:43:00Z",
+  "userPrincipalName": "arjun.m@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T02:57:00Z",
+  "userPrincipalName": "vikram.b@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:05:00Z",
+  "userPrincipalName": "priya.s@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:08:00Z",
+  "userPrincipalName": "meera.k@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:10:00Z",
+  "userPrincipalName": "anil.r@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:11:00Z",
+  "userPrincipalName": "neha.j@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:12:00Z",
+  "userPrincipalName": "kiran.t@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:21:00Z",
+  "userPrincipalName": "sana.f@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:21:00Z",
+  "userPrincipalName": "rahul.v@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T03:27:00Z",
+  "userPrincipalName": "ravi.n@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:30:00Z",
+  "userPrincipalName": "priya.s@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:31:00Z",
+  "userPrincipalName": "anil.r@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:40:00Z",
+  "userPrincipalName": "meera.k@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:42:00Z",
+  "userPrincipalName": "arjun.m@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:43:00Z",
+  "userPrincipalName": "asha.d@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:46:00Z",
+  "userPrincipalName": "divya.p@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:51:00Z",
+  "userPrincipalName": "ravi.n@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T05:55:00Z",
+  "userPrincipalName": "rahul.v@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T06:04:00Z",
+  "userPrincipalName": "neha.j@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T06:09:00Z",
+  "userPrincipalName": "vikram.b@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T06:18:00Z",
+  "userPrincipalName": "sana.f@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T06:24:00Z",
+  "userPrincipalName": "kiran.t@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "Microsoft Teams",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T08:44:00Z",
+  "userPrincipalName": "sana.f@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T08:49:00Z",
+  "userPrincipalName": "asha.d@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T08:51:00Z",
+  "userPrincipalName": "meera.k@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T08:52:00Z",
+  "userPrincipalName": "rahul.v@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:00:00Z",
+  "userPrincipalName": "kiran.t@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:00:20Z",
+  "userPrincipalName": "priya.s@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:00:40Z",
+  "userPrincipalName": "anil.r@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:01:00Z",
+  "userPrincipalName": "meera.k@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:01:20Z",
+  "userPrincipalName": "ravi.n@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:01:40Z",
+  "userPrincipalName": "divya.p@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:02:00Z",
+  "userPrincipalName": "arjun.m@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:02:20Z",
+  "userPrincipalName": "sana.f@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:02:40Z",
+  "userPrincipalName": "rahul.v@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:03:00Z",
+  "userPrincipalName": "neha.j@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:03:20Z",
+  "userPrincipalName": "vikram.b@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:03:40Z",
+  "userPrincipalName": "asha.d@corp.example.com",
+  "ipAddress": "203.0.113.80",
+  "appDisplayName": "Microsoft 365",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Frankfurt am Main",
+   "countryOrRegion": "DE",
+   "geoCoordinates": {
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   }
+  },
+  "status": {
+   "errorCode": 50126,
+   "failureReason": "Error validating credentials due to invalid username or password."
+  },
+  "authenticationRequirement": "singleFactorAuthentication",
+  "conditionalAccessStatus": "notApplied"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:05:00Z",
+  "userPrincipalName": "kiran.t@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:06:00Z",
+  "userPrincipalName": "neha.j@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:07:00Z",
+  "userPrincipalName": "ravi.n@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:08:00Z",
+  "userPrincipalName": "priya.s@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:10:00Z",
+  "userPrincipalName": "arjun.m@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Pune",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 18.5204,
+    "longitude": 73.8567
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:10:00Z",
+  "userPrincipalName": "vikram.b@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Chennai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:19:00Z",
+  "userPrincipalName": "divya.p@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ },
+ {
+  "createdDateTime": "2026-12-14T09:27:00Z",
+  "userPrincipalName": "anil.r@corp.example.com",
+  "ipAddress": "198.51.100.10",
+  "appDisplayName": "SynfraCore HR Portal",
+  "clientAppUsed": "Browser",
+  "location": {
+   "city": "Mumbai",
+   "countryOrRegion": "IN",
+   "geoCoordinates": {
+    "latitude": 19.076,
+    "longitude": 72.8777
+   }
+  },
+  "status": {
+   "errorCode": 0
+  },
+  "authenticationRequirement": "multiFactorAuthentication",
+  "conditionalAccessStatus": "success"
+ }
+]
