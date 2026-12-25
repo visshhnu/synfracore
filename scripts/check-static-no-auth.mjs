@@ -8,6 +8,9 @@
 // Client components reach the account through Clerk's client useAuth() and
 // POST /api/progress instead (lib/progress/useSaveProgress.ts).
 // Fails with the import chain that leads to the offending file.
+// Also (PREP13): every file type served from public/downloads/ must be
+// excluded by proxy.ts's config.matcher, so a download never runs Clerk
+// (e.g. /downloads/prep/soc/auth.log), while pages still go through it.
 // Run with: npm run check:static-no-auth
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -99,6 +102,27 @@ while (queue.length) {
     if (target && !seen.has(target)) { seen.set(target, file); queue.push(target); }
   }
 }
+
+// ---- matcher check: downloads skip the proxy (and so skip Clerk) ----
+function readMatcher() {
+  const src = readFileSync(join(ROOT, "proxy.ts"), "utf8");
+  const m = src.match(/matcher:\s*\[\s*"((?:[^"\\]|\\.)*)"/);
+  if (!m) throw new Error("config.matcher not found in proxy.ts");
+  // Next.js anchors each matcher source; unescape the TS string literal.
+  return new RegExp("^" + JSON.parse('"' + m[1] + '"') + "$");
+}
+const matcher = readMatcher();
+const runsProxy = (path) => matcher.test(path);
+const walkAll = (dir, out = []) => { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) walkAll(p, out); else out.push(p); } return out; };
+const downloads = walkAll(join(ROOT, "public", "downloads")).map((f) => "/" + rel(f).replace(/^public\//, ""));
+const matcherProblems = [];
+for (const d of downloads) if (runsProxy(d)) matcherProblems.push(`download reaches the proxy/Clerk: ${d}`);
+const mustSkip = ["/downloads/prep/soc/auth.log", "/downloads/prep/soc/k8s_audit.jsonl", "/downloads/prep/soc/beacon.pcap", "/downloads/prep/soc/cloudtrail.json"];
+const mustRun = ["/", "/prep/soc", "/dashboard", "/question-bank/aws-saa"];
+for (const p of mustSkip) if (runsProxy(p)) matcherProblems.push(`must skip the proxy but does not: ${p}`);
+for (const p of mustRun) if (!runsProxy(p)) matcherProblems.push(`must run the proxy but skips it: ${p}`);
+console.log(`check:static-no-auth — matcher: ${downloads.length} files under public/downloads + ${mustSkip.length} fixed downloads skip the proxy; ${mustRun.length} pages still run it.`);
+problems.push(...matcherProblems);
 
 console.log(`check:static-no-auth — ${prefixes.length} public static prefixes + "/" + root layout, ${seen.size} files scanned (entries + local imports).`);
 if (problems.length) {

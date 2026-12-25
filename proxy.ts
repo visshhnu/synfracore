@@ -186,9 +186,12 @@ export const config = {
   // practice files under public/downloads/prep/ (.bas = Excel VBA module; .sh added in
   // Phase 9 for the DevOps practice script; .txt added in Phase 10 for the
   // Kubernetes workbook's saved kubectl output. /robots.txt is public and needs
-  // no auth either).
+  // no auth either. log|json|jsonl|pcap added in PREP13 for the SOC workbook's
+  // practice logs; this also covers the AI-DevOps workbook's app.log.
+  // check:static-no-auth fails if any file type under public/downloads/ would
+  // reach Clerk).
   matcher: [
-    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas|sh|txt)).*)",
+    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas|sh|txt|log|json|jsonl|pcap)).*)",
     "/(api|trpc)(.*)",
   ],
 };
