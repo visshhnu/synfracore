@@ -146,6 +146,30 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "AI for DevOps mock test", set: "prep-ai-devops-mock" },
     ],
   },
+  // PREP13 (2026-12-25): blue team only.
+  {
+    slug: "soc-analyst",
+    role: "SOC Analyst (Blue Team)",
+    summary: "From security fundamentals, SOC, SIEM, network and cloud security and incident response lessons to the SOC workbook, with log tasks re-checked on every build, and its mock test.",
+    color: "#EF4444",
+    roadmap: "cybersecurity-ethical-hacking",
+    steps: [
+      { kind: "lessons", title: "Security fundamentals", academy: "security", technology: "security-fundamentals", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Network security", academy: "security", technology: "network-security", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "The SOC", academy: "security", technology: "soc", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "SIEM", academy: "security", technology: "siem", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Splunk", academy: "devops", technology: "splunk", sections: ["fundamentals"] },
+      { kind: "lessons", title: "Incident response", academy: "security", technology: "incident-response", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Cloud security", academy: "security", technology: "cloud-security", sections: ["fundamentals"] },
+      { kind: "prep", title: "Workbook: plan, doubts and foundations", workbook: "soc", part: "foundations" },
+      { kind: "prep", title: "Workbook: reading logs", workbook: "soc", part: "logs" },
+      { kind: "prep", title: "Workbook: SIEM, queries and triage", workbook: "soc", part: "siem-triage" },
+      { kind: "prep", title: "Workbook: incident response, endpoint, network and phishing", workbook: "soc", part: "respond" },
+      { kind: "prep", title: "Workbook: cloud monitoring, threat intel and compliance", workbook: "soc", part: "cloud-intel" },
+      { kind: "prep", title: "Workbook: troubleshooting, interview questions, HR round and study plan", workbook: "soc", part: "interview" },
+      { kind: "mock", title: "SOC Analyst mock test", set: "prep-soc-mock" },
+    ],
+  },
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

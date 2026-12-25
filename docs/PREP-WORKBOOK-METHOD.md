@@ -20,6 +20,7 @@ Live today:
 | Kubernetes & OpenShift Engineer | `k8s-openshift` | 16 | 182 | 40 MCQ | no | 4 files | 7 |
 | Cloud Engineer (AWS + Azure) | `cloud` | 16 | 180 | 40 MCQ | no | none | 6 |
 | AI for DevOps (AIOps, MLOps & LLMOps) | `ai-devops` | 17 | 192 | 40 MCQ | no | 9 files | 6 |
+| SOC Analyst & Blue Team | `soc` | 16 | 188 | 40 MCQ | no | 15 files | 6 |
 
 The DevOps workbook (Phase 9) has no founder guide: its source is this
 site's own DevOps content, selected and rewritten, with changing facts read
@@ -30,7 +31,11 @@ emulators (LocalStack, moto) and its Terraform/Bicep files are validated,
 not deployed (status `validated`, §3). The AI for DevOps workbook (PREP12)
 follows the same rule; its model tasks run on a small local model on CPU
 (Ollama with the pinned `granite4.2:3b`, Apache-2.0 per its model card,
-fallback `qwen3.5:0.8b`), never a paid API.
+fallback `qwen3.5:0.8b`), never a paid API. The SOC Analyst & Blue Team
+workbook (PREP13) is blue team only (detect, triage, investigate, contain,
+report; no attack tooling or how-to) and runs on synthetic data only: one
+fictional night of logs generated from a fixed seed, documentation IP
+ranges, example.com/.net domains, no real malware or live indicators.
 
 ---
 
@@ -159,7 +164,7 @@ Every item has exactly one status. The UI shows it in `VerificationNote`
 | `author-reviewed` | A plain definition with no facts that change | Author | No badge | `check:prep`: never on a `volatile` item |
 | `not-executed` | Code written from vendor docs that cannot run here (Power Query M, DAX) | Author, citing the docs | "Written from Microsoft docs, not executed." | `check:prep`: needs a cited source |
 | `data-checked` | Excel: the expected value is recomputed from the practice data on every build; the formula is not run in Excel | `test:prep-excel` | "Expected result re-checked against the practice data (<date>); formula not run in Excel." | `check:prep` (task with `expected`) + `test:prep-excel` |
-| `validated` | IaC (Terraform, Bicep) passed a syntax/schema validator on a stored record; nothing deployed | The SynfraCore team: `terraform fmt -check && terraform init -backend=false && terraform validate`, or `az bicep build` | "Validated (syntax/schema), not deployed." + "Validated by the SynfraCore team with <engine> on <date>: `<check>` …" | `check:prep` (record with `check`, label names engine, date and check) + `test:prep-cloud` |
+| `validated` | IaC (Terraform, Bicep) passed a syntax/schema validator on a stored record; nothing deployed. PREP13: a Sigma rule passed `sigma check` and was converted (`sigma convert`); never run in a SIEM, and the item's `headline` says so | The SynfraCore team: `terraform fmt -check && terraform init -backend=false && terraform validate`, or `az bicep build` | "Validated (syntax/schema), not deployed." + "Validated by the SynfraCore team with <engine> on <date>: `<check>` …" | `check:prep` (record with `check`, label names engine, date and check) + `test:prep-cloud` |
 | `code-reviewed` | Code reviewed line by line, not executed: VBA, or code for an engine we don't have (Jenkins, a GitHub repository, Argo CD), named in `verification.engine` | Author | "Reviewed line by line, not executed in Excel." / "… not executed here (needs <engine>)." | `check:prep`: VBA code must be `code-reviewed` (or needs-verification); other code must name its engine, show the code, cite a source and store no output |
 | `needs-verification` | Not yet checked against a current source | n/a | "Needs verification — recheck against current source." | n/a: this is the honest default |
 
@@ -185,6 +190,7 @@ Rules:
   | `devops` | 0 of 192 | – | – | 11 | 72 (28 on every build, 44 once) |
   | `k8s-openshift` | 3 of 182 | – | – | 11 (OpenShift tasks + Argo CD Application) | 53 (5 on every build, 48 once on kind) |
   | `cloud` | 2 of 180 | – | – | 8 (4 AWS services LocalStack lacks, 4 Azure CLI) | 28 (26 LocalStack, 2 moto; once) + 8 `validated` (6 Terraform, 2 Bicep) |
+  | `soc` | 3 of 188 | – | – | 4 (SPL/KQL/ES\|QL queries, no live SIEM) | 25 (every build) + 4 `validated` (Sigma: checked and converted, not run in a SIEM) |
 
 ## 4. Run-verified: who, what, when
 
@@ -203,6 +209,8 @@ A page never shows an output that was not produced by a real run.
 | 26 Cloud-workbook AWS CLI tasks | The SynfraCore team (Claude Code) | LocalStack 4.14.0 (AWS emulator; the last open-source image, newer ones need an auth token), AWS CLI 2.44.7, region ap-south-1, emulator restarted before each task | once, 2026-12-23 | `lib/data/prep/cloud/runs/localstack-records.json` (scripts in `runs/localstack/`) | Not re-run; `test:prep-cloud` compares the SHA-256 of each script |
 | 2 Cloud-workbook IAM-enforcement tasks (id05, t04) | Claude Code | moto 5.2.7 with `INITIAL_NO_AUTH_ACTION_COUNT` (IAM enforcement on after the admin setup calls) | once, 2026-12-23 | `lib/data/prep/cloud/runs/moto-records.json` | Same |
 | 8 Cloud-workbook IaC files (6 `.tf`, 2 `.bicep`) | Claude Code | Terraform 1.17.3 + hashicorp/aws 6.75.0 / azurerm 5.16.0; Bicep v0.50.24 (Azure CLI 2.94.1) | once, 2026-12-23 | `lib/data/prep/cloud/runs/iac-records.json` (records carry `check`) | SHA-256 of each file; status `validated`, never `run-verified` |
+| 25 SOC-workbook log tasks (22 Python, 3 bash) | Claude Code | Python 3 standard library, or bash with grep/awk/sort, on the practice files generated by `scripts/prep/soc-data.mjs` | every predeploy | `lib/data/prep/soc/runs/build-records.json` | `test:prep-soc` re-runs them against freshly generated files, byte for byte, and checks the downloads equal `generate()` |
+| 4 SOC-workbook Sigma rules | Claude Code | sigma-cli 3.1.0 (pySigma 1.5.1, Splunk backend 2.1.0, Kusto backend 1.0.1) | once, 2026-12-25 | `lib/data/prep/soc/runs/sigma-records.json` (records carry `check`) | SHA-256 of each rule; status `validated` with a headline naming only the conversions that ran (sq09 SPL + KQL, sq10–sq12 SPL only), never `run-verified` |
 | 25 YAML blocks in the same workbook | Claude Code | `kubectl apply --dry-run=server` on the same kind cluster | once, 2026-12-22 | `lib/data/prep/k8s-openshift/runs/dry-run-records.json` | SHA-256 of each block compared |
 
 Rules:
@@ -253,6 +261,14 @@ Rules:
      GPU-only and paid-API items say "Reviewed against docs, not executed:
      <pages>, read <date>". A written script with no record yet is shown as
      reviewed, not executed, with its code.
+   - SOC Analyst & Blue Team (PREP13): log tasks re-run on every build.
+     Sigma rules are `validated` from a sigma-cli record; the item's
+     `verification.headline` replaces the default validated line with
+     "Validated and converted to SPL [and KQL] (sigma-cli <version>) …, not
+     run in a SIEM", and claims only the conversions in the record's
+     `check`. SPL, KQL and ES|QL queries are `code-reviewed` (engine: a SIEM)
+     with "Reviewed against <docs pages>, read <date>, not executed".
+     Compliance items say "information, not legal advice".
 
 ## 5. Healthcare review gate
 

@@ -123,6 +123,32 @@ for (const f of files) {
   }
 }
 for (const f of DATA_FILES) scanFile(f, scanTsText);
+// PREP13 (2026-12-25): prep-workbook run files (scripts, rules, records) and
+// practice downloads, each scanned whole as one code block, so a command or
+// payload in a .py/.sh/.yml/.json/.log file is held to the same rules as a
+// fenced block in a lesson. The SOC workbook's files must also use only
+// documentation IPv4 ranges (RFC 5737); test:prep-soc checks IPv6 and domains.
+const walkAll = (d) => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAll(join(d, e.name)) : [join(d, e.name)])) : []);
+const PREP_DIR = join(ROOT, "lib/data/prep");
+const PREP_RUN_FILES = [
+  ...readdirSync(PREP_DIR, { withFileTypes: true }).filter((e) => e.isDirectory()).flatMap((e) => walkAll(join(PREP_DIR, e.name, "runs"))),
+  ...walkAll(join(ROOT, "public/downloads/prep")),
+].filter((p) => !/\.(xlsx|docx|zip|pcap)$/i.test(p));
+const asBlock = (text, opts) => scanText("```\n" + text + "\n```", opts);
+for (const f of PREP_RUN_FILES) scanFile(f, asBlock);
+const DOC_V4 = /^(192\.0\.2|198\.51\.100|203\.0\.113)\.\d{1,3}$/;
+let socIpFiles = 0;
+for (const f of PREP_RUN_FILES) {
+  const rel = relative(ROOT, f).replace(/\\/g, "/");
+  if (!/^(lib\/data\/prep\/soc\/|public\/downloads\/prep\/soc\/)/.test(rel)) continue;
+  socIpFiles++;
+  readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+    for (const m of line.matchAll(/(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?![\w.]*\d)/g)) {
+      if (m[0].split(".").some((x) => Number(x) > 255)) continue;
+      if (!DOC_V4.test(m[0])) { errors.push(`${rel}:${i + 1} — Level 1 (synthetic data: IPv4 outside the documentation ranges)`); l1++; }
+    }
+  });
+}
 for (const a of allowed) if (!allowUsed.has(a)) warnings.push(`allow-list: ${a} no longer has any Level 2 hit — remove the entry`);
 
 const scopePaths = [...loadSecurityOverviewPaths(), ...SCOPE_REQUIRED_EXTRA];
@@ -137,7 +163,7 @@ for (const p of scopePaths) {
   }
 }
 
-console.log(`check:security-safety — ${files.length} content file(s) + ${DATA_FILES.length} lib/data .ts file(s) scanned; ${trackFiles} track lesson(s) checked for lab-only targets; ${scopePaths.length} page(s) need the scope line; ${allowed.size} allow-listed file(s).`);
+console.log(`check:security-safety — ${files.length} content file(s) + ${DATA_FILES.length} lib/data .ts file(s) + ${PREP_RUN_FILES.length} prep run/download file(s) scanned (${socIpFiles} SOC file(s) held to documentation IP ranges); ${trackFiles} track lesson(s) checked for lab-only targets; ${scopePaths.length} page(s) need the scope line; ${allowed.size} allow-listed file(s).`);
 if (warnings.length) for (const w of warnings) console.warn(`  warning: ${w}`);
 if (errors.length) {
   console.error(`\ncheck:security-safety — FAIL: ${errors.length} issue(s) (Level 1: ${l1}, Level 2: ${l2}, scope: ${scopeMissing}):\n`);

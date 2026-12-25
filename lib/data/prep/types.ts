@@ -45,6 +45,10 @@ export type Verification = {
   method: string;
   /** ISO date the check was done (YYYY-MM-DD). */
   checkedOn: string;
+  /** validated only (PREP13): replaces the default "Validated (syntax/schema),
+   * not deployed." headline, e.g. for a Sigma rule: "Validated and converted to
+   * SPL (sigma-cli 3.1.0) …, not run in a SIEM." */
+  headline?: string;
 };
 
 type ItemBase = {

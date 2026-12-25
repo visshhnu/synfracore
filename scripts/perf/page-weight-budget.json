@@ -768,5 +768,135 @@
     "html": 131464,
     "inlineRsc": 63194,
     "rsc": 54848
+  },
+  "/prep/soc": {
+    "html": 109494,
+    "inlineRsc": 46954,
+    "rsc": 41328
+  },
+  "/prep/soc/one-hour-plan": {
+    "html": 96190,
+    "inlineRsc": 43327,
+    "rsc": 38528
+  },
+  "/prep/soc/doubts": {
+    "html": 113165,
+    "inlineRsc": 50326,
+    "rsc": 45242
+  },
+  "/prep/soc/foundations": {
+    "html": 139326,
+    "inlineRsc": 67631,
+    "rsc": 60415
+  },
+  "/prep/soc/logs": {
+    "html": 205837,
+    "inlineRsc": 103376,
+    "rsc": 92568
+  },
+  "/prep/soc/siem": {
+    "html": 200362,
+    "inlineRsc": 100906,
+    "rsc": 90727
+  },
+  "/prep/soc/triage": {
+    "html": 143272,
+    "inlineRsc": 67153,
+    "rsc": 60208
+  },
+  "/prep/soc/incident-response": {
+    "html": 155934,
+    "inlineRsc": 73697,
+    "rsc": 66715
+  },
+  "/prep/soc/endpoint-network": {
+    "html": 154476,
+    "inlineRsc": 74325,
+    "rsc": 66724
+  },
+  "/prep/soc/phishing": {
+    "html": 134109,
+    "inlineRsc": 63008,
+    "rsc": 56559
+  },
+  "/prep/soc/cloud-monitoring": {
+    "html": 158777,
+    "inlineRsc": 77146,
+    "rsc": 69442
+  },
+  "/prep/soc/threat-intel": {
+    "html": 133130,
+    "inlineRsc": 63230,
+    "rsc": 56480
+  },
+  "/prep/soc/compliance": {
+    "html": 122209,
+    "inlineRsc": 55817,
+    "rsc": 50608
+  },
+  "/prep/soc/troubleshooting": {
+    "html": 147814,
+    "inlineRsc": 69445,
+    "rsc": 62905
+  },
+  "/prep/soc/interview-questions": {
+    "html": 197993,
+    "inlineRsc": 92896,
+    "rsc": 84982
+  },
+  "/prep/soc/hr-round": {
+    "html": 106424,
+    "inlineRsc": 45604,
+    "rsc": 40670
+  },
+  "/prep/soc/study-plan": {
+    "html": 101775,
+    "inlineRsc": 46298,
+    "rsc": 40828
+  },
+  "/prep/soc/print": {
+    "html": 88368,
+    "inlineRsc": 37997,
+    "rsc": 33721
+  },
+  "/prep/soc/print/foundations": {
+    "html": 161757,
+    "inlineRsc": 84151,
+    "rsc": 74244
+  },
+  "/prep/soc/print/logs": {
+    "html": 186514,
+    "inlineRsc": 97139,
+    "rsc": 85987
+  },
+  "/prep/soc/print/siem-triage": {
+    "html": 226450,
+    "inlineRsc": 122135,
+    "rsc": 108419
+  },
+  "/prep/soc/print/respond": {
+    "html": 233466,
+    "inlineRsc": 125540,
+    "rsc": 111546
+  },
+  "/prep/soc/print/cloud-intel": {
+    "html": 210087,
+    "inlineRsc": 111930,
+    "rsc": 99474
+  },
+  "/prep/soc/print/interview": {
+    "html": 241372,
+    "inlineRsc": 132372,
+    "rsc": 117476
+  },
+  "/practice/prep-soc-mock": {
+    "html": 182989,
+    "inlineRsc": 54900,
+    "rsc": 49370
+  },
+  "/paths/soc-analyst": {
+    "html": 91994,
+    "inlineRsc": 39230,
+    "rsc": 34575
   }
 }

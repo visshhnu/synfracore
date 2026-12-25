@@ -33,7 +33,7 @@ function loadModule(entryPoint) {
 // in exactly one of these lists — see TRACK_SET_NAMES below for the
 // enforcement. "all" is not listed here; it's assembled from every set.
 export const TRACK_SET_NAMES = {
-  "tech-ai": ["ai-at-work", "ai-evals-llmops", "ai-rag-agents", "ml-fundamentals", "docker-dca", "prometheus-pca", "argo-capa", "prep-devops-mock", "prep-k8s-openshift-mock", "prep-cloud-mock", "prep-ai-devops-mock", "rhcsa-ex200", "nodejs", "typescript", "cybersecurity-level-1", "cybersecurity-level-2", "cybersecurity-level-3"],
+  "tech-ai": ["ai-at-work", "ai-evals-llmops", "ai-rag-agents", "ml-fundamentals", "docker-dca", "prometheus-pca", "argo-capa", "prep-devops-mock", "prep-k8s-openshift-mock", "prep-cloud-mock", "prep-ai-devops-mock", "prep-soc-mock", "rhcsa-ex200", "nodejs", "typescript", "cybersecurity-level-1", "cybersecurity-level-2", "cybersecurity-level-3"],
   data: ["statistics", "prep-mis-mock", "prep-excel-vba-mock"],
   healthcare: ["home-health-icd10", "oasis-poc", "prep-home-health-mock"],
   "govt-exams": ["rrb-general-science", "ctet-cdp", "exam-strategy"],

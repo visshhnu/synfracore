@@ -239,6 +239,25 @@ export const EXPECTED = {
     "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
     "study-plan": { items: 3 },
   },
+  // PREP13, from the task file (16 sections + the mock).
+  soc: {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    foundations: { items: 10, prefixed: { prefix: "f", count: 10 } },
+    logs: { items: 16, prefixed: { prefix: "l", count: 16 } },
+    siem: { items: 16, prefixed: { prefix: "sq", count: 16 } },
+    triage: { items: 12, prefixed: { prefix: "tr", count: 12 } },
+    "incident-response": { items: 14, prefixed: { prefix: "ir", count: 14 } },
+    "endpoint-network": { items: 12, prefixed: { prefix: "en", count: 12 } },
+    phishing: { items: 10, prefixed: { prefix: "pe", count: 10 } },
+    "cloud-monitoring": { items: 12, prefixed: { prefix: "cm", count: 12 } },
+    "threat-intel": { items: 8, prefixed: { prefix: "ti", count: 8 } },
+    compliance: { items: 8, prefixed: { prefix: "co", count: 8 } },
+    troubleshooting: { items: 15, prefixed: { prefix: "t", count: 15 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "q", count: 35 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 3 },
+  },
 };
 /** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
  * RECORDS { sha, command, output, exit, engine, date } (written by
@@ -255,6 +274,9 @@ export const RUN_RECORDS = {
   cloud: ["lib/data/prep/cloud/runs/localstack-records.json", "lib/data/prep/cloud/runs/moto-records.json", "lib/data/prep/cloud/runs/iac-records.json"],
   // PREP12: every-build Python records, plus once-run Ollama, MLflow and kind records.
   "ai-devops": ["lib/data/prep/ai-devops/runs/build-records.json", "lib/data/prep/ai-devops/runs/ollama-records.json", "lib/data/prep/ai-devops/runs/mlflow-records.json", "lib/data/prep/ai-devops/runs/kind-records.json"],
+  // PREP13: every-build log-task records, and Sigma validation records (with
+  // `check`: validated and converted, never run in a SIEM).
+  soc: ["lib/data/prep/soc/runs/build-records.json", "lib/data/prep/soc/runs/sigma-records.json"],
 };
 /** Pure: problems with run claims in one workbook against its records. */
 export function runRecordProblems(w, records) {
@@ -291,9 +313,9 @@ export const RESULT_COPIES = [
   ["lib/data/prep/excel-vba/answers.json", "docs/source-material/prep-workbooks/excel-vba/build/answers.json"],
 ];
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
-const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh)$/i;
+const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -721,6 +743,8 @@ export function checkEntryPoints(entryLinks, workbooks, { resolves, emrCaseIds }
   // Phase 7: the /interview strip's curated order.
   for (const slug of featured) if (!slugs.has(slug)) problems.push(`featured: PREP_INTERVIEW_FEATURED names unknown workbook "${slug}"`);
   if (new Set(featured).size !== featured.length) problems.push("featured: PREP_INTERVIEW_FEATURED has a duplicate slug");
+  // PREP13 (owner, 2026-12-25): /interview shows every workbook, so every workbook must be listed.
+  if (featured.length) for (const slug of slugs) if (!featured.includes(slug)) problems.push(`featured: workbook "${slug}" is missing from PREP_INTERVIEW_FEATURED (/interview shows every workbook)`);
   const linked = new Set();
   for (const [path, value] of Object.entries(entryLinks)) {
     if (!resolves(path)) problems.push(`entry link: page "${path}" does not resolve to a real page`);

@@ -28,6 +28,7 @@ export const PRACTICE_SET_TITLES: Record<string, string> = {
   "prep-home-health-mock": "Home Health Coding Mock Test (Prep Workbook)",
   "prep-k8s-openshift-mock": "Kubernetes & OpenShift Interview Mock Test (Prep Workbook)",
   "prep-mis-mock": "MIS Interview Mock Test (Prep Workbook)",
+  "prep-soc-mock": "SOC Analyst & Blue Team Interview Mock Test (Prep Workbook)",
   "prometheus-pca-practice": "Prometheus PCA Practice Questions",
   "rhcsa-ex200-practice": "RHCSA (EX200) Practice Questions",
   "rrb-general-science-practice": "RRB Group D General Science Practice",

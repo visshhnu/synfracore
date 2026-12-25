@@ -1,0 +1,85 @@
+// SOC workbook: foundations. Links the security lessons instead of repeating them.
+import type { PrepSection } from "../types";
+import { ATTACK, S, checked, glossary, note, qa } from "./sources";
+
+export const foundations: PrepSection = {
+  slug: "foundations",
+  title: "Foundations",
+  intro: "The words and models every SOC interview assumes. For the long version, read the [SOC lessons](/academies/security/soc) and [security fundamentals](/academies/security/security-fundamentals); this page is the interview-ready core.",
+  items: [
+    qa("f01", { level: "Basic", title: "Event, alert, incident: what is the difference?", tags: ["terms"],
+      answer: "An **event** is anything a system records: a logon, a file opened, a DNS query. Millions a day, nearly all normal. An **alert** is an event (or a pattern of events) that a detection rule flagged as worth a human look. An **incident** is a confirmed (or strongly suspected) breach of security policy that needs a response: an attacker logged in, data left the company, malware ran. So: events → some become alerts → a few alerts turn out to be incidents. Saying \"we had 400 incidents today\" when you mean alerts is a common slip interviewers notice.",
+      mistake: ["Calling every alert an incident.", "Use \"incident\" only after triage confirms it; until then it is an alert under investigation."] }),
+    qa("f02", { level: "Basic", title: "Confidentiality, integrity, availability: give a SOC example of each", tags: ["cia"],
+      answer: "**Confidentiality**: only the right people can read data; a SOC example is 2.96 GB of files uploaded to an unknown site at night ([l12](/prep/soc/logs)). **Integrity**: data and systems are not changed without permission; example: a new administrator account created at 02:07 by a user who never does that ([l10](/prep/soc/logs)). **Availability**: systems work when needed; example: 20 EDR agents going offline at once ([t05](/prep/soc/troubleshooting)), which is also a visibility gap. Good answers attach each letter to something you would see in a log." }),
+    note("f03", { level: "Basic", title: "SOC tiers and who does what", tags: ["roles"],
+      body: [
+        { table: { columns: ["Role", "Main work", "Hands off to"], rows: [
+          ["Tier 1 analyst", "Watches the alert queue, triages, closes false positives with a note, escalates the rest", "Tier 2, with the evidence gathered so far"],
+          ["Tier 2 analyst / incident responder", "Investigates escalated alerts, scopes the incident, leads containment steps", "Incident lead, Tier 3, IT owners"],
+          ["Tier 3 / threat hunter", "Looks for attacks no alert caught, builds and tunes detections", "Detection engineering, Tier 1 (new rules)"],
+          ["Detection engineer", "Writes, tests and tunes detection rules (often as Sigma or SIEM rules)", "SOC tiers"],
+          ["SOC manager / incident lead", "Priorities, communication, decisions (isolate a server? tell legal?)", "Leadership, legal, regulators"],
+        ] } },
+        { md: "Small companies merge these roles; MSSPs run the same tiers for many customers at once. In the interview, say which tier the job is and what you would escalate and when, rather than claiming you would \"handle everything\"." },
+      ] }),
+    qa("f04", { level: "Basic", title: "NIST CSF 2.0: the six Functions, and where the SOC fits", tags: ["frameworks", "nist"], sources: [S.csf], volatile: true,
+      answer: "The NIST Cybersecurity Framework 2.0 has six Functions: **Govern, Identify, Protect, Detect, Respond, Recover**. A SOC lives mainly in **Detect** (monitoring, alerting) and **Respond** (triage, containment, reporting), and feeds the others: lessons from incidents improve Protect, asset lists come from Identify, and recovery is coordinated with IT under Recover. Govern (added in 2.0) is where policy, roles and risk decisions sit.",
+      v: checked("The six Functions read on the NIST Cybersecurity Framework FAQs page on 2026-12-25.") }),
+    note("f05", { level: "Basic", title: "True and false positives and negatives", tags: ["terms", "tuning"],
+      body: [
+        { table: { columns: ["", "Something bad happened", "Nothing bad happened"], rows: [
+          ["**Alert fired**", "True positive: a real attack was caught", "False positive: noise; the rule needs tuning"],
+          ["**No alert**", "False negative: a miss; the worst case, found only by hunting or after damage", "True negative: correct silence"],
+        ] } },
+        { md: "A **benign true positive** is a third case analysts use: the rule fired correctly on the behaviour it describes, but the behaviour was approved (an administrator's scheduled backup that looks like data leaving). Close it with the reason and, if it repeats, add a precise exception. In [en06](/prep/soc/endpoint-network) the nightly backup is flagged as a possible beacon for exactly this reason." },
+      ] }),
+    note("f06", { level: "Basic", title: "Where the logs come from", tags: ["log-sources"],
+      body: [
+        { table: { columns: ["Layer", "Typical source", "Answers the question", "In the practice files"], rows: [
+          ["Identity", "Domain controller, Entra ID sign-ins", "Who logged in, from where, how?", "windows_security.csv, signins.json"],
+          ["Endpoint", "Windows Security log, Sysmon, EDR", "What ran, and what started it?", "windows_security.csv, edr_heartbeat.csv"],
+          ["Linux server", "auth.log / secure, journald", "Who connected over SSH, what ran as root?", "auth.log"],
+          ["Network", "Firewall, proxy, DNS, packet capture", "What talked to what, and how much?", "firewall.csv, proxy.csv, dns.csv, beacon.pcap"],
+          ["Cloud", "AWS CloudTrail, Azure activity log, Kubernetes audit", "Which identity called which API?", "cloudtrail.json, k8s_audit.jsonl"],
+          ["Email", "Mail gateway, message headers", "Who sent it, and did it pass SPF, DKIM, DMARC?", "email_headers.txt"],
+          ["Context", "Asset list (CMDB), change log, threat intel", "Is this expected? Is this known bad?", "assets.csv, changes.csv, iocs.csv"],
+        ] } },
+        { md: "Interviewers like the last row: an alert without context is half an answer. A good analyst checks the asset owner and the change log before calling anything an incident." },
+      ] }),
+    glossary("f07", { level: "Basic", title: "Glossary: tools and metrics", tags: ["terms"],
+      terms: [
+        { term: "SIEM", meaning: "Security information and event management: collects logs from many sources, normalises them, lets you search them and runs detection rules that raise alerts." },
+        { term: "EDR", meaning: "Endpoint detection and response: an agent on each computer that records process, file and network activity and can isolate the machine." },
+        { term: "XDR", meaning: "Extended detection and response: a vendor's EDR plus email, identity and cloud signals, correlated in one console." },
+        { term: "SOAR", meaning: "Security orchestration, automation and response: runs playbooks automatically (enrich an alert, open a ticket, isolate a host after approval)." },
+        { term: "IOC", meaning: "Indicator of compromise: a concrete artefact of known bad activity, such as an IP address, domain or file hash." },
+        { term: "TTP", meaning: "Tactics, techniques and procedures: how an attacker behaves, described in ATT&CK. Harder for an attacker to change than an IOC." },
+        { term: "Playbook / runbook", meaning: "Written steps for a type of alert or incident (phishing, malware, lost laptop), so every analyst responds the same way." },
+        { term: "MTTD / MTTR", meaning: "Mean time to detect / to respond (or recover): how long, on average, from attack to alert, and from alert to containment." },
+        { term: "Dwell time", meaning: "How long an attacker was inside before being found." },
+        { term: "Telemetry", meaning: "The raw data sources send to the SOC: logs, events, flows." },
+      ] }),
+    qa("f08", { level: "Basic", title: "Cyber kill chain or MITRE ATT&CK: which do SOCs use?", tags: ["frameworks", "attack"], sources: [S.attack], volatile: true,
+      answer: `Both appear, for different jobs. The **kill chain** is a simple seven-stage story of an intrusion (reconnaissance through to actions on objectives): useful to explain where you stopped an attack. **MITRE ATT&CK** is a detailed, maintained catalogue of attacker **tactics** (the goal, such as Credential Access) and **techniques** (how, with an ID such as T1110 Brute Force), each with detection notes. SOCs tag alerts and rules with ATT&CK IDs to see coverage gaps. Note the recent change: the old Defense Evasion tactic was split into **Stealth (TA0005)** and **Defense Impairment (TA0112)** ${ATTACK}. See [threat intel](/prep/soc/threat-intel).`,
+      v: checked("Tactic names and IDs read in the MITRE ATT&CK enterprise STIX data, v18.1, v19.0 and v20.2, on 2026-12-25.") }),
+    qa("f09", { level: "Basic", title: "Why do analysts convert everything to UTC?", tags: ["time"],
+      answer: "Because log sources disagree about time. In the practice files `auth.log` is in local syslog time with no zone and no year (\"Dec 14 03:21:40\", India Standard Time, UTC+5:30), while the Windows, proxy and cloud logs are in UTC with a Z. Sorted naively, the SSH break-in at 03:21 IST would appear **before** the 20:37 UTC admin account, although it happened an hour after it. Convert every timestamp to UTC first, keep the local time beside it for people, and write the zone in every report. [ir05](/prep/soc/incident-response) builds exactly that timeline.",
+      mistake: ["Merging logs by their printed time.", "Normalise to UTC, note each source's zone, and check one known event in two logs to confirm the offset."] }),
+    note("f10", { level: "Basic", title: "Ports and protocols every analyst should recognise", tags: ["network"],
+      body: [
+        { table: { columns: ["Port", "Protocol", "Why a SOC cares"], rows: [
+          ["22/tcp", "SSH", "Remote admin of Linux; brute-force target when exposed to the internet"],
+          ["25/tcp", "SMTP", "Mail between servers; a workstation sending on 25 is unusual"],
+          ["53/udp+tcp", "DNS", "Every lookup; long or random names can mean data tunnelled out"],
+          ["80, 443/tcp", "HTTP, HTTPS", "Most traffic, so attackers hide in it; watch destinations and volume"],
+          ["88/tcp", "Kerberos", "Windows domain authentication"],
+          ["389, 636/tcp", "LDAP, LDAPS", "Directory lookups; bursts can mean discovery"],
+          ["445/tcp", "SMB", "Windows file sharing; never expose to the internet; lateral movement path"],
+          ["3389/tcp", "RDP", "Remote desktop; exposed RDP is a common way in"],
+          ["514/udp, 6514/tcp", "Syslog, syslog over TLS", "How many devices send logs to the SIEM"],
+        ] } },
+        { md: "Ports are conventions, not guarantees: a service can run on any port. Judge by the process and the destination too, as the beacon on port 80 in [en09](/prep/soc/endpoint-network) shows." },
+      ] }),
+  ],
+};

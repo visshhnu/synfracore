@@ -1,0 +1,29 @@
+// SOC workbook: "Common doubts", what learners ask before they start.
+import type { PrepSection } from "../types";
+import { CERT_FACTS_CHECKED, S, checked, qa } from "./sources";
+
+export const doubts: PrepSection = {
+  slug: "doubts",
+  title: "Common doubts",
+  intro: "Eight questions people ask before preparing for a first SOC or blue-team interview. Short answers; the sections that follow go deeper.",
+  items: [
+    qa("w01", { level: "Basic", title: "What does a SOC analyst actually do all day?", tags: ["career"],
+      answer: "Most of the day is **alert triage**: an alert arrives from the SIEM or EDR, you look at the events behind it, add context (who owns the machine, is the address known, did this happen before), decide whether it is real, and either close it with a note or escalate it as an incident. Around that: tuning noisy detections, writing short reports, handing over to the next shift, and, at higher tiers, investigating incidents and hunting for things no alert caught. It is closer to careful detective work with logs than to the film version of hacking." }),
+    qa("w02", { level: "Basic", title: "Do I need to know how to hack to work in a SOC?", tags: ["career", "skills"],
+      answer: "No. You need to know what attacks **look like** (in logs, on an endpoint, in network traffic) and what to do about them. Defenders learn the attacker's steps from frameworks like [MITRE ATT&CK](/prep/soc/threat-intel), which describe each technique and how to detect it. Interviewers ask \"how would you spot a password-spraying attack in sign-in logs?\", not \"how would you run one\". This workbook stays on the defending side throughout." }),
+    qa("w03", { level: "Basic", title: "Which certification should I take first?", tags: ["career", "certification"], sources: [S.secPlus, S.cysa, S.isc2cc, S.sc200], volatile: true,
+      answer: "Pick by where you are. **Starting out:** ISC2 Certified in Cybersecurity (CC; 100–125 items in 2 hours per its exam outline effective 1 September 2026) or CompTIA Security+ (current version V8, exam SY0-801, launched 17 November 2026; V7 SY0-701 retires 11 June 2027 for English). **Analyst-specific, after some practice:** CompTIA CySA+ (V4, CS0-004, launched 23 June 2026), or a SIEM-vendor credential such as Microsoft's **Security Operations Analyst Associate** (exam SC-200). A certification gets you past a CV filter; the tasks in this workbook are what get you through the interview. Exam versions change: check the official page in the week you book.",
+      v: checked(`Security+ and CySA+ facts from this site's certification data (lib/data/certFacts.ts, read on the CompTIA pages ${CERT_FACTS_CHECKED}); the ISC2 CC exam outline and the Microsoft Learn credential page read 2026-12-25.`, CERT_FACTS_CHECKED) }),
+    qa("w04", { level: "Basic", title: "Can I practise without a SIEM or a company network?", tags: ["practice"],
+      answer: "Yes, for the core skill, which is reading logs and reasoning about them. Every task here runs on the downloadable practice files with Python or bash. A SIEM is a place to search logs quickly; the thinking is the same. When you want SIEM practice, use a vendor's free trial or community edition on your own data, and never point any tool at a network you don't own or aren't allowed to monitor. The SIEM queries in this workbook are marked as reviewed, not executed, so you know they have not been run." }),
+    qa("w05", { level: "Basic", title: "Is SOC work only night shifts?", tags: ["career"],
+      answer: "Many SOCs run 24×7, so shift work is common, especially at Tier 1 and at managed security service providers (MSSPs) that watch many customers. Some in-house teams cover business hours plus on-call. Ask in the interview: \"what is the shift pattern, and how does handover work?\" ([h08](/prep/soc/hr-round)). Good handover notes are a skill interviewers test ([ir12](/prep/soc/incident-response))." }),
+    qa("w06", { level: "Basic", title: "How much coding do I need?", tags: ["skills"],
+      answer: "Enough to search and count. Daily work is SIEM queries (SPL, KQL or a similar language), and short Python or bash scripts to parse a log, pull a field or check a list of indicators, exactly the size of the tasks here. You are not expected to build software. Regular expressions, grouping and counting, and reading JSON are the three skills that pay off fastest." }),
+    qa("w07", { level: "Basic", title: "Which SIEM should I learn?", tags: ["siem"], sources: [S.sentinel, S.secops, S.esql],
+      answer: "Learn the **ideas** once (ingest, normalise, search, correlate, alert) and one query language well; the second language then takes days, not months. Splunk (SPL), Microsoft Sentinel and Defender XDR (KQL), Elastic Security (ES|QL and KQL-style search) and Google Security Operations (Google SecOps) are all common in job ads. The [SIEM section](/prep/soc/siem) shows the same question in SPL, KQL and ES|QL side by side so you can see how little changes between them.",
+      v: checked("Product names read on the Microsoft Learn Sentinel overview, the Google SecOps overview and the Elastic ES|QL docs on 2026-12-25.") }),
+    qa("w08", { level: "Basic", title: "How do I talk about experience I don't have yet?", tags: ["interview", "honesty"],
+      answer: "Be exact about what you did. \"I investigated a synthetic night of logs: found an SSH brute force that succeeded, traced a new admin account to a log clearing on a file server, and wrote the timeline\" is a strong answer, as long as you add \"on practice data, not in production\". Then say what would change at work: real volume, a SIEM instead of scripts, escalation to the incident lead, and evidence handling. Claiming production incidents you didn't handle fails at the first follow-up question." }),
+  ],
+};
