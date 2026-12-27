@@ -342,7 +342,7 @@ export const articles: Record<string, { title: string; tag: string; date: string
       "## Market Share Reality (2026)",
       "AWS: 31% — first mover, broadest service catalog (200+ services), most enterprise adoption.\nAzure: 24% — Microsoft ecosystem, dominant in enterprises running Windows/Office365/Active Directory.\nGCP: 11% — best data and AI services (BigQuery, Vertex AI, GKE).",
       "## Service Mapping",
-      "| AWS | Azure | GCP |\n|---|---|---|\n| EC2 | Virtual Machines | Compute Engine |\n| S3 | Blob Storage | Cloud Storage |\n| VPC | Virtual Network | VPC |\n| IAM | Azure AD + RBAC | IAM |\n| EKS | AKS | GKE |\n| Lambda | Azure Functions | Cloud Functions |\n| RDS | Azure Database | Cloud SQL |\n| CloudWatch | Azure Monitor | Cloud Monitoring |",
+      "| AWS | Azure | GCP |\n|---|---|---|\n| EC2 | Virtual Machines | Compute Engine |\n| S3 | Blob Storage | Cloud Storage |\n| VPC | Virtual Network | VPC |\n| IAM | Microsoft Entra ID + RBAC | IAM |\n| EKS | AKS | GKE |\n| Lambda | Azure Functions | Cloud Functions |\n| RDS | Azure Database | Cloud SQL |\n| CloudWatch | Azure Monitor | Cloud Monitoring |",
       "## When to Learn Azure Instead",
       "If you work in a Microsoft-heavy enterprise (banks, insurance, government using Active Directory, SQL Server, .NET), Azure is the natural choice. Azure DevOps Pipelines are also widely used even in non-Azure environments.",
       "## Certification Order",

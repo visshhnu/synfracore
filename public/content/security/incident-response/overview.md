@@ -14,16 +14,16 @@ The moment a breach is confirmed is the worst possible moment to start figuring 
 
 **Analogy** — Think of an IR plan like an aircraft's emergency checklist, not a first-timer's improvisation. Pilots don't figure out engine-failure procedures in the moment — they've drilled a specific checklist so often that, under real stress, they execute it almost automatically, in the right order, without missing a step. An IR runbook is that same checklist for a ransomware outbreak or a data breach: written and rehearsed long before the real incident, so the team executes it rather than debates it while the damage is still spreading.
 
-**Try it (2 minutes)** — Reason through why "Preserve evidence" comes explicitly BEFORE containment actions in the Identification phase, without looking anything up: if a compromised server is immediately rebooted or wiped to "clean it up" before anyone captures a memory dump or disk image, what forensic evidence about how the attacker got in, what they touched, and whether they're still present elsewhere is permanently lost — and why would that matter even after the immediate threat is contained?
+**Try it (2 minutes)** — Reason through why "Preserve evidence" comes explicitly BEFORE containment actions in the Detection & Analysis phase, without looking anything up: if a compromised server is immediately rebooted or wiped to "clean it up" before anyone captures a memory dump or disk image, what forensic evidence about how the attacker got in, what they touched, and whether they're still present elsewhere is permanently lost — and why would that matter even after the immediate threat is contained?
 
-## NIST IR Framework — 4 Phases
+## NIST IR lifecycle — 4 phases (SP 800-61 Rev. 2)
 
 ```flow
 {
   "layout": "flow",
   "steps": [
     { "label": "Preparation", "sublabel": "Team, runbooks, logging, tabletop exercises", "color": "blue" },
-    { "label": "Identification", "sublabel": "Detect, classify severity, preserve evidence", "color": "purple" },
+    { "label": "Detection & Analysis", "sublabel": "Detect, classify severity, preserve evidence", "color": "purple" },
     { "label": "Containment/Eradication/Recovery", "sublabel": "Isolate, remove threat, restore clean state", "color": "red" },
     { "label": "Post-Incident", "sublabel": "Report, lessons learned -- loops back to Preparation", "color": "green" }
   ]
@@ -31,7 +31,7 @@ The moment a breach is confirmed is the worst possible moment to start figuring 
 ```
 
 ```
-Preparation → Identification → Containment/Eradication/Recovery → Post-Incident
+Preparation → Detection & Analysis → Containment/Eradication/Recovery → Post-Incident
      ↑                                                                    ↓
      └────────────────────────────────────────────────────────────────────┘
                         (Lessons Learned loop back to Preparation)
@@ -44,7 +44,7 @@ Preparation → Identification → Containment/Eradication/Recovery → Post-Inc
 - Establish communication templates and escalation matrix
 - Practice with tabletop exercises (quarterly)
 
-### Phase 2: Identification (Detection & Analysis)
+### Phase 2: Detection & Analysis (often called Identification)
 - Detect via: SIEM alerts, IDS/IPS, EDR, user reports, threat intel feeds
 - Classify severity:
 
@@ -126,7 +126,7 @@ iptables -A INPUT -s <attacker-ip> -j DROP
 1. What data? PII, financial, health records, credentials?
 2. How much? How many individuals?
 3. Was it exfiltrated or just accessible?
-4. Legal obligation to notify: GDPR (72 hours), HIPAA (60 days), RBI DPDP Act (India)
+4. Legal obligation to notify: GDPR (72 hours), HIPAA (60 days); in India, CERT-In within 6 hours for listed incident types, and under the DPDP Act 2023 the affected individuals without delay (information, not legal advice: confirm with legal)
 5. Preserve all logs and evidence (legal hold)
 
 ---
@@ -135,7 +135,7 @@ iptables -A INPUT -s <attacker-ip> -j DROP
 
 | Category | Tool | Purpose |
 |---------|------|---------|
-| SIEM | Splunk, Azure Sentinel, Elastic SIEM | Log aggregation, alert correlation |
+| SIEM | Splunk, Microsoft Sentinel, Elastic Security | Log aggregation, alert correlation |
 | EDR | CrowdStrike, SentinelOne, Microsoft Defender | Endpoint detection + response |
 | SOAR | Splunk SOAR, Palo Alto XSOAR | Automated playbook execution |
 | Forensics | Volatility (memory), Autopsy (disk), Wireshark (network) | Digital forensics |

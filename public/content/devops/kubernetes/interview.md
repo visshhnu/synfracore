@@ -144,7 +144,7 @@ egress:
 
 ---
 
-**Q11. What is Kubernetes RBAC and how do you configure it with Azure AD?**
+**Q11. What is Kubernetes RBAC and how do you configure it with Microsoft Entra ID (formerly Azure AD)?**
 
 **A:** RBAC controls who can do what inside the Kubernetes cluster.
 
@@ -154,9 +154,9 @@ egress:
 - **RoleBinding** — binds Role to user/group in one namespace
 - **ClusterRoleBinding** — binds ClusterRole cluster-wide
 
-**Azure AD integration:**
+**Microsoft Entra ID integration:**
 ```yaml
-# Give Azure AD group "dev-team" view access in dev namespace only
+# Give Microsoft Entra ID group "dev-team" view access in dev namespace only
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -164,7 +164,7 @@ metadata:
   namespace: development
 subjects:
 - kind: Group
-  name: "<azure-ad-group-object-id>"    # Azure AD group ID
+  name: "<azure-ad-group-object-id>"    # Microsoft Entra ID group ID
   apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
@@ -182,7 +182,7 @@ roleRef:
 
 **Where configured:** Enable Azure RBAC: `az aks update --enable-azure-rbac --enable-aad`. RBAC YAML files managed via GitOps.
 
-**Real challenge:** Developer accidentally gets cluster-admin. Solution: use Azure AD Privileged Identity Management (PIM) — elevated access requires approval and is time-limited. No standing cluster-admin for individuals.
+**Real challenge:** Developer accidentally gets cluster-admin. Solution: use Microsoft Entra Privileged Identity Management (PIM) — elevated access requires approval and is time-limited. No standing cluster-admin for individuals.
 
 ---
 

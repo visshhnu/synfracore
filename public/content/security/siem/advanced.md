@@ -37,13 +37,15 @@ Tactic              | Technique            | Detection Status
 --------------------|----------------------|-----------------
 Initial Access      | Phishing (T1566)     | COVERED - email gateway logs
 Execution           | PowerShell (T1059.001) | COVERED - EDR + Sysmon
-Persistence         | Scheduled Task (T1053)| PARTIAL - Windows event only
-Privilege Escalation| UAC Bypass (T1548)   | NOT COVERED
-Defense Evasion     | Log Clearing (T1070) | COVERED - EventCode 1102
-Credential Access   | Kerberoasting (T1558)| COVERED - 4769 anomaly
-Lateral Movement    | Pass-the-Hash (T1550)| COVERED - anomalous NTLM
+Persistence         | Scheduled Task (T1053.005)| PARTIAL - Windows event only
+Privilege Escalation| Bypass UAC (T1548.002) | NOT COVERED
+Defense Impairment  | Clear Windows Event Logs (T1685.005) | COVERED - EventCode 1102
+Credential Access   | Kerberoasting (T1558.003)| COVERED - 4769 anomaly
+Lateral Movement    | Pass the Hash (T1550.002)| COVERED - anomalous NTLM
 C&C                 | DNS Tunneling (T1071.004)| PARTIAL - DNS logs only
 ```
+
+Map to the sub-technique, not only the parent: a coverage map that says T1558 hides which Kerberos abuse you actually detect. Wiping the Windows logs is filed as technique T1685.005 in the **Defense Impairment** tactic (TA0112), since v19 (current v20.2); older rules tag it T1070.001 under Defense Evasion, which ATT&CK revoked when it split Defense Evasion into Stealth (TA0005) and Defense Impairment (TA0112). Technique pages read on attack.mitre.org (ATT&CK content v20.2) on 2026-12-27.
 
 ## Sentinel Detection Rules (KQL)
 

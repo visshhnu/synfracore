@@ -14,7 +14,7 @@ SIEM (Security Information and Event Management) is a platform that:
 | Platform | Type | Strength |
 |---|---|---|
 | Splunk | Commercial | Most powerful search, expensive |
-| Elastic SIEM | Open source + commercial | Flexible, integrates with ELK |
+| Elastic Security | Open source + commercial | Flexible, integrates with ELK |
 | Microsoft Sentinel | Cloud-native (Azure) | Best for Azure/M365 environments |
 | IBM QRadar | Commercial | Strong correlation engine |
 | LogRhythm | Commercial | Built-in SOAR |

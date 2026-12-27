@@ -58,7 +58,7 @@ SECRETS MANAGEMENT:
 ```
 PREPARATION:
   Enable all logging: CloudTrail/Activity Log/GCP Audit Log (all regions)
-  Centralise logs: Security Lake, Microsoft Sentinel, Chronicle
+  Centralise logs: Security Lake, Microsoft Sentinel, Google SecOps
   Define runbooks for: compromised IAM key, cryptomining, data exfil, ransomware
 
 DETECTION:

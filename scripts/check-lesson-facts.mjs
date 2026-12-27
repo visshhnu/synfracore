@@ -209,6 +209,37 @@ const LAMBDA_RULES = [
  * A line passes when it says the item is shut down, retired or replaced.
  * LESSON9b: a Claude reply must not be read as content[0].text (thinking
  * blocks can come first; platform.claude.com thinking docs, 2026-12-23). */
+/** LESSON10 (2026-12-27): security names, DMARC and ATT&CK. Sources: Microsoft
+ * Learn (Entra ID rename, Sentinel, Defender for Cloud, Defender XDR, SC-200
+ * credential name), Google SecOps overview, Elastic docs and certification
+ * page (read 2026-12-25); RFC 9989 (May 2026, obsoletes RFC 7489; read
+ * 2026-12-25 and 2026-12-27); attack.mitre.org, ATT&CK content v20.2 (15
+ * Enterprise tactics, Stealth TA0005 + Defense Impairment TA0112 since v19,
+ * T1685.005 Clear Windows Event Logs; read 2026-12-27); NIST SP 800-61 Rev. 3
+ * (CSRC, read 2026-12-25); CERT-In Directions 2022 and the PIB DPDP Rules
+ * explainer (read 2026-12-25). Scanned on every lesson, lab, workbook, mock
+ * set, blog post and interview bank. A line passes when it gives the rename. */
+const SECURITY_RULES = [
+  { re: /Azure Security Center|Azure Defender\b|Azure Sentinel/, unless: FORMERLY, why: "now Microsoft Defender for Cloud / Microsoft Sentinel" },
+  { re: /\bAzure AD\b|Azure Active Directory|\bAAD\b/, unless: new RegExp(FORMERLY.source + "|Attack and Defense|B2C|AAD_GROUP|aad-|enable-aad", "i"), why: "Azure AD was renamed Microsoft Entra ID in 2023 (say \"Microsoft Entra ID\", or \"formerly Azure AD\")" },
+  { re: /\bM365 Defender\b|Microsoft 365 Defender/, unless: FORMERLY, why: "Microsoft Learn names the product Microsoft Defender XDR" },
+  { re: /\bChronicle\b/, unless: new RegExp(FORMERLY.source + "|SecOps|Security Operations", "i"), why: "Google's SIEM is Google Security Operations (Google SecOps)" },
+  { re: /Elastic SIEM/, unless: FORMERLY, why: "Elastic's SIEM is Elastic Security" },
+  { re: /Elastic Security Analyst/, why: "Elastic's certification is the Elastic Certified SIEM Analyst" },
+  { re: /SC-200 Sentinel Analyst/, why: "SC-200 leads to Microsoft Certified: Security Operations Analyst Associate" },
+  { re: /RFC ?7489/, unless: /obsolete|9989/i, why: "RFC 7489 is obsolete: DMARC is RFC 9989 (May 2026), with RFC 9990 (aggregate) and RFC 9991 (failure) reports" },
+  { re: /Defen[cs]e Evasion/, unless: /Stealth|Defen[cs]e Impairment|TA0112|split|\bv19\b|formerly|renamed|revoked|replaced/i, why: "ATT&CK split Defense Evasion into Stealth (TA0005) and Defense Impairment (TA0112) since v19 (current v20.2)" },
+  { re: /\bT1070\.001\b|\bT1562\.00[18]\b/, unless: /revoked|replaced|older|T1685/i, why: "revoked ATT&CK ID: T1070.001 → T1685.005, T1562.008 → T1685.002, T1562.001 → T1685 (or say it was revoked)" },
+  { re: /RBI DPDP/i, why: "the DPDP Act is not an RBI law (the Data Protection Board oversees it)" },
+  { re: /DPDP[^\n]*evolving|evolving[^\n]*DPDP/i, why: "the DPDP Rules were notified on 14 Nov 2025 (18-month phase-in): state the rule, not \"evolving\"" },
+  { re: /NIST[^\n]*\b(4|four) phases/i, unless: /Rev\. ?[23]/, why: "say which NIST SP 800-61 revision: the four phases are Rev. 2 (withdrawn 3 April 2025); Rev. 3 uses the CSF 2.0 Functions" },
+];
+/** SECURITY_RULES hits, line by line. */
+function securityScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of SECURITY_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
 const AI_GONE = /shut(s)? ?down|shutdown|retir|deprecat|replac|closed|archived|last (day|exam)/i;
 const AI_RULES = [
   { re: /\b(gpt-4o(-mini)?|gpt-3\.5-turbo|gpt-4-turbo|o3-mini|o4-mini|dall-e-[23])\b|["'`](o1|o3|gpt-4)["'`]|model\s*[=:]\s*["']?(o1|o3|gpt-4)\b(?![.\w-])/i, unless: AI_GONE, why: "shut-down OpenAI model id: use a current model from developers.openai.com/api/docs/models (gpt-4o/gpt-4o-mini → gpt-6-luna; see the deprecations page)" },
@@ -386,11 +417,21 @@ function selfTest() {
     "AWS Certified Machine Learning – Specialty (MLS-C01) is retired", "AI-901 (replaced AI-900 on June 30, 2026)", "The TensorFlow Developer Certificate exam is closed", "vllm serve meta-llama/Meta-Llama-3-8B-Instruct", "o3 is a letter-digit pair in prose", "GPT-4 tokenizer", '    return "".join(b.text for b in response.content if b.type == "text")', "read text blocks by type instead of content[0], and leave max_tokens room"];
   for (const s of aiBad) if (aiScan(s).length === 0) fails.push(`self-test: ai not caught: ${s}`);
   for (const s of aiGood) if (aiScan(s).length) fails.push(`self-test: ai false alarm (${aiScan(s)[0].why}): ${s}`);
+  const secBad = ["| SIEM | Splunk, Azure Sentinel, Elastic SIEM |", "- Threat detection (AWS GuardDuty, Azure Defender, GCP SCC)", "  SigninLogs: Azure AD authentication", "  Microsoft: M365 Defender, Azure Activity",
+    "Chronicle (Google):", "Elastic SIEM (on ELK Stack):", "| **Elastic Security Analyst** | Elastic |", "| **SC-200 Sentinel Analyst** | Microsoft |", "DMARC is defined in RFC 7489.",
+    "TA0005  Defense Evasion", "T7 — Defense Evasion         ← Hiding from detection", "Defense Evasion     | Log Clearing (T1070.001) |", "Disable cloud logs (T1562.008)",
+    "GDPR (72 hours), HIPAA (60 days), RBI DPDP Act (India)", "| DPDP Act | India | Evolving — Data Protection Board oversight |", "## NIST IR Framework — 4 Phases"];
+  const secGood = ["| SIEM | Splunk, Microsoft Sentinel, Elastic Security |", "Microsoft Defender for Cloud (formerly Azure Defender)", "Microsoft Entra ID (formerly Azure AD)", "Microsoft Defender XDR",
+    "Google Security Operations (Google SecOps), formerly Chronicle", "Elastic Security", "| **Elastic Certified SIEM Analyst** | Elastic Security |", "Microsoft Certified: Security Operations Analyst Associate (exam SC-200)",
+    "RFC 9989 (May 2026) obsoletes RFC 7489", "RFC 7489 (2015, now obsolete)", "TA0005  Stealth (since v19 (current v20.2))", "the split of Defense Evasion in v19", "Older rules carry T1070.001, which ATT&CK has revoked and replaced.",
+    "T1685.005 Clear Windows Event Logs (was T1070.001)", "Mapped under Defense Impairment; older content says Defense Evasion", "the DPDP Act 2023 (Data Protection Board)", "## NIST IR lifecycle — 4 phases (SP 800-61 Rev. 2)", "Active Directory"];
+  for (const s of secBad) if (securityScan(s).length === 0) fails.push(`self-test: security not caught: ${s}`);
+  for (const s of secGood) if (securityScan(s).length) fails.push(`self-test: security false alarm (${securityScan(s)[0].why}): ${s}`);
   const kbBad = ["Kubenet: overlay, limited scale", "az aks create ... --network-plugin kubenet"];
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
+  return { fails, n: secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
 }
 
 function walk(dir) {
@@ -416,11 +457,11 @@ function walk(dir) {
     for (const p of [...cloudScan(text), ...kubenetScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
   const lambdaFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...["lib/data/labs", "lib/data/prep", "lib/data/practice/sets", "lib/data/interview-bank"].flatMap((d) => walkAll(join(ROOT, d), /\.ts$/)), join(ROOT, "lib/data/blogPosts.ts")].filter((f) => existsSync(f));
-  for (const f of lambdaFiles) for (const p of [...lambdaScan(readFileSync(f, "utf8")), ...aiScan(readFileSync(f, "utf8"))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  for (const f of lambdaFiles) for (const p of [...lambdaScan(readFileSync(f, "utf8")), ...aiScan(readFileSync(f, "utf8")), ...securityScan(readFileSync(f, "utf8"))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout and ${AI_RULES.length} AI model/cert checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${n} self-tests: OK`);
 }

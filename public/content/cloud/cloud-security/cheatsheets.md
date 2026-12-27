@@ -61,7 +61,7 @@ gcloud services enable securitycenter.googleapis.com
 | Tool | AWS | Azure | GCP |
 |------|-----|-------|-----|
 | Threat detection | GuardDuty | Defender for Cloud | SCC |
-| SIEM | Security Lake + partner | Sentinel | Chronicle |
+| SIEM | Security Lake + partner | Sentinel | Google SecOps |
 | Vuln scan | Inspector | Defender for Servers | SCC Premium |
 | Posture mgmt | Security Hub | Defender CSPM | SCC |
 | Secrets | Secrets Manager | Key Vault | Secret Manager |

@@ -688,13 +688,13 @@ Using the Secrets Store CSI Driver + Azure Key Vault Provider:
 4. Optionally sync to Kubernetes Secrets for env var use
 
 **What is Managed Identity?**
-An Azure identity assigned to a workload (pod) that allows it to authenticate to Azure services (Key Vault, Storage, etc.) without any credentials stored in the cluster. On AKS/ARO: Workload Identity (Pod Identity v2) assigns an Azure AD application to a Kubernetes Service Account. The pod gets an Azure token automatically — no keys or secrets needed.
+An Azure identity assigned to a workload (pod) that allows it to authenticate to Azure services (Key Vault, Storage, etc.) without any credentials stored in the cluster. On AKS/ARO: Workload Identity (Pod Identity v2) assigns a Microsoft Entra application to a Kubernetes Service Account. The pod gets an Azure token automatically — no keys or secrets needed.
 
 **How does an app get a secret from Key Vault?**
 ```
 Pod starts with Workload Identity service account
   ↓
-Azure AD issues token to pod (via projected service account token)
+Microsoft Entra ID issues token to pod (via projected service account token)
   ↓
 Secrets Store CSI Driver uses token to authenticate to Key Vault
   ↓

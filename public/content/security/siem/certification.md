@@ -8,10 +8,10 @@
 | **Splunk Core Certified Power User** | Splunk | Intermediate | Check the official site |
 | **Splunk Enterprise Certified Admin** | Splunk | Advanced | Check the official site |
 | **IBM QRadar SIEM Analyst** | IBM QRadar | Intermediate | Check the official site |
-| **Microsoft SC-200** | Microsoft Sentinel | Intermediate | Check the official site |
-| **Elastic Security Analyst** | Elastic SIEM | Intermediate | Check the official site |
+| **Microsoft Certified: Security Operations Analyst Associate (exam SC-200)** | Microsoft Sentinel | Intermediate | Check the official site |
+| **Elastic Certified SIEM Analyst** | Elastic Security | Intermediate | Check the official site |
 
-Prices change often and vary by country, so check each provider's own page before you book.
+Prices change often and vary by country, so check each provider's own page before you book. Vendors also rename certifications: the Splunk and IBM QRadar names above are (needs verification — recheck against current source) on each vendor's certification page.
 
 ---
 
@@ -77,7 +77,8 @@ SecurityEvent
 | where CommandLine contains "powershell" and CommandLine contains "-enc"
 | project TimeGenerated, Account, CommandLine, Computer
 
-// Data connectors: Office 365, Azure AD, Defender, Syslog, CEF
+// Data connectors: Microsoft 365 services, Microsoft Entra ID, Microsoft Defender XDR, Syslog, CEF
+// (connector names change: check the Content hub in your workspace)
 // Analytics rules: scheduled queries → alerts → incidents
 // Workbooks: dashboards using KQL
 // Playbooks: Logic Apps for automated response (SOAR)
@@ -143,6 +144,7 @@ SC-200 covers: Sentinel + Defender (XDR) + Purview (DLP)
 
 MITRE ATT&CK: map your detections to tactics/techniques
   Initial Access → Execution → Persistence → Privilege Escalation
-  → Defense Evasion → Credential Access → Discovery → Lateral Movement
-  → Collection → Exfiltration → Command & Control
+  → Stealth → Defense Impairment → Credential Access → Discovery → Lateral Movement
+  → Collection → Command and Control → Exfiltration → Impact
+  (since v19 (current v20.2), the single Defense Evasion tactic is two: Stealth is TA0005, Defense Impairment is TA0112)
 ```

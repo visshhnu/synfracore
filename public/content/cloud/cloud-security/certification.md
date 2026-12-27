@@ -19,7 +19,7 @@
 - CSPM tools: Security Hub (AWS), Defender for Cloud (Azure), Security Command Center (GCP)
 - Encryption: at rest (KMS managed keys) + in transit (TLS 1.2+)
 - Network security: private subnets, NACLs/NSGs, WAF, DDoS protection (Shield/Armor)
-- Threat detection: GuardDuty (AWS), Microsoft Sentinel (Azure), Chronicle (GCP)
+- Threat detection: GuardDuty (AWS), Microsoft Sentinel (Azure), Google SecOps (GCP)
 - Compliance: AWS Config/Azure Policy/GCP OrgPolicies for continuous compliance monitoring
 
 ## Must-Know CLI Commands
@@ -63,5 +63,5 @@ TOP TOPICS:
   CSPM tools: Security Hub (AWS), Defender for Cloud (Azure), Security Command Center (GCP)
   Encryption: at rest (KMS managed keys) + in transit (TLS 1.2+)
   Network security: private subnets, NACLs/NSGs, WAF, DDoS protection (Shield/Armor)
-  Threat detection: GuardDuty (AWS), Microsoft Sentinel (Azure), Chronicle (GCP)
+  Threat detection: GuardDuty (AWS), Microsoft Sentinel (Azure), Google SecOps (GCP)
 ```

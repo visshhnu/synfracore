@@ -6,7 +6,7 @@
 |------|----------|-------|------|--------|
 | **CompTIA CySA+ (CS0-004, V4)** | CompTIA | Intermediate | Check the official site | Max 85 questions, 165 min |
 | **EC-Council CND** | EC-Council | Entry | Check the official site | MCQ |
-| **SC-200 Sentinel Analyst** | Microsoft | Intermediate | Check the official site | MCQ |
+| **Microsoft Certified: Security Operations Analyst Associate (exam SC-200)** | Microsoft | Intermediate | Check the official site | MCQ |
 | **BTL1 (Blue Team Labs Level 1)** | Security Blue Team | Intermediate | Check the official site | Practical |
 | **IBM Cybersecurity Analyst** | IBM/Coursera | Entry | Check the official site | Project-based |
 | **GIAC GCIH** | SANS | Advanced | Check the official site | MCQ |

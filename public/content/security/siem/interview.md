@@ -8,7 +8,7 @@ SIEM = Security Information and Event Management. Collects security events from 
 
 Problems solved: single pane of glass for security events, detect multi-system attacks (lateral movement), compliance evidence (SOC 2, PCI DSS require log retention), reduce Mean Time to Detect (MTTD).
 
-Popular tools: Splunk, Microsoft Sentinel, IBM QRadar, Elastic SIEM.
+Popular tools: Splunk, Microsoft Sentinel, IBM QRadar, Elastic Security, Google Security Operations.
 
 ---
 

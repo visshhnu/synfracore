@@ -65,7 +65,7 @@ Zero Trust: Even internal traffic must be authenticated and authorised per reque
 5. **Data**: Classify and protect data. Encryption at rest and transit.
 
 **Implementation:**
-- Identity Provider (Okta, Azure AD) + MFA everywhere
+- Identity Provider (Okta, Microsoft Entra ID) + MFA everywhere
 - Service mesh with mTLS for service-to-service (Istio, Linkerd)
 - Network policies in Kubernetes
 - SPIFFE/SPIRE for workload identity

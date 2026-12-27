@@ -1166,6 +1166,22 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       `"".join(b.text for b in response.content if b.type == "text")`. A
       line that says "instead of" / "do not" passes, so prose that names the
       old pattern can explain it. 289 in-memory self-tests.
+    - LESSON10 (2026-12-27) adds 13 `SECURITY_RULES` on the same scope as
+      `LAMBDA_RULES`: Azure Security Center / Azure Defender / Azure
+      Sentinel and Azure AD (now site-wide, not only cloud), M365 Defender
+      (Microsoft Learn: Microsoft Defender XDR), Chronicle (Google Security
+      Operations), Elastic SIEM (Elastic Security), "Elastic Security
+      Analyst" (Elastic Certified SIEM Analyst), "SC-200 Sentinel Analyst"
+      (Microsoft Certified: Security Operations Analyst Associate), RFC 7489
+      without "obsolete" (RFC 9989, May 2026; RFC 9990/9991 for reports),
+      Defense Evasion as a current tactic (Stealth TA0005 + Defense
+      Impairment TA0112 since v19, current v20.2), the revoked IDs T1070.001 /
+      T1562.001 / T1562.008 (→ T1685.005 / T1685 / T1685.002), "RBI DPDP", DPDP
+      "evolving", and NIST "4 phases" without the SP 800-61 revision. Each
+      passes when the line gives the rename. Sources: Microsoft Learn, Google
+      SecOps and Elastic pages and NIST CSRC (read 2026-12-25), RFC 9989
+      (read 2026-12-25 and 2026-12-27), attack.mitre.org content v20.2
+      (read 2026-12-27). 323 in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -3294,8 +3310,27 @@ writeup.
   change. (3) `AIAssistantClient.tsx`'s unused `model` field: fixed in
   APP1 (2026-12-23, branch `fix/app1-ai-model-field`): no longer sent;
   guard 66 `test:ai-request`.
-- **Open (2026-12-25, PREP13) — SOC Analyst & Blue Team workbook.** Branch
-  `feat/prep13-soc-analyst` (not merged): 16 sections, 188 items, a
+- **Open (2026-12-27, LESSON10) — security lesson deprecations.** Branch
+  `fix/lesson10-security` (not merged): the 16 PREP13 deprecation-scan items
+  fixed in `public/content/security` (Microsoft Sentinel / Entra ID /
+  Defender for Cloud / Defender XDR names; Elastic Security; Google
+  Security Operations; Elastic Certified SIEM Analyst; the full SC-200
+  credential name; the SIEM coverage map on sub-technique IDs T1053.005,
+  T1548.002, T1685.005, T1558.003, T1550.002; Defense Evasion → Stealth /
+  Defense Impairment; the soc/overview tactic list on real TA IDs, 15
+  tactics, attack.mitre.org v20.2 read 2026-12-27; NIST SP 800-61 Rev. 2
+  labelled and Rev. 3 named; "RBI DPDP" and DPDP "evolving" replaced with
+  CERT-In's 6 hours and the DPDP Rules 2025, marked "information, not legal
+  advice"), plus the same old names in 6 cloud-security lessons, the
+  Kubernetes and OpenShift interview pages and one blog post. Sentinel's
+  data-connector list worded neutrally. Still needs verification: the
+  Splunk and IBM QRadar certification names (marked on the page). DMARC:
+  no lesson cited RFC 7489; the two DMARC details the lessons teach
+  (`_dmarc.<domain>` TXT record, `p=reject` after `p=none`) match
+  RFC 9989 §4.1, §4.7 and §5.1.4 (read 2026-12-27). Guard: `SECURITY_RULES`
+  (guard 59).
+- **Merged (2026-12-27, main 20f97fb) — PREP13 SOC Analyst & Blue Team workbook.** Branch
+  `feat/prep13-soc-analyst`: 16 sections, 188 items, a
   40-question mock (`/practice/prep-soc-mock`) and the path
   `/paths/soc-analyst` ("SOC Analyst (Blue Team)", roadmap
   `cybersecurity-ethical-hacking`). Blue team only; synthetic data

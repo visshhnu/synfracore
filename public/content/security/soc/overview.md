@@ -90,7 +90,7 @@ Log Sources:
 ├── Endpoints:    Windows Event Logs, Linux syslogs, EDR
 ├── Cloud:        AWS CloudTrail, Azure Activity Log, GCP Audit
 ├── Applications: Web servers, databases, auth systems
-└── Identity:     Active Directory, Azure AD, Okta
+└── Identity:     Active Directory, Microsoft Entra ID, Okta
 
      ↓  All logs ingested
      
@@ -110,7 +110,7 @@ SIEM Processing:
   "boxes": [
     { "title": "Splunk", "description": "Large enterprises, powerful analytics -- SPL query language", "color": "blue" },
     { "title": "Microsoft Sentinel", "description": "Azure/Microsoft shops, cloud-native -- KQL query language", "color": "purple" },
-    { "title": "Elastic SIEM", "description": "Open source, flexible -- KQL/Lucene query language", "color": "green" },
+    { "title": "Elastic Security", "description": "Open source, flexible -- KQL/Lucene query language", "color": "green" },
     { "title": "IBM QRadar", "description": "Traditional enterprises -- AQL query language", "color": "amber" }
   ]
 }
@@ -121,9 +121,9 @@ SIEM Processing:
 | **Splunk** | Large enterprises, powerful analytics | SPL (Splunk Query Language) |
 | **Microsoft Sentinel** | Azure/Microsoft shops, cloud-native | KQL (Kusto Query Language) |
 | **IBM QRadar** | Traditional enterprises | AQL |
-| **Elastic SIEM** | Open source, flexible | KQL/Lucene |
+| **Elastic Security** | Open source, flexible | ES|QL, KQL/Lucene |
 | **Datadog Security** | Cloud-native, already using Datadog | Log query |
-| **Google Chronicle** | Google Cloud, massive scale | YARA-L |
+| **Google Security Operations (Google SecOps)** | Google Cloud, massive scale | YARA-L |
 
 ## Splunk — Core Queries for SOC
 
@@ -196,22 +196,25 @@ AzureNetworkAnalytics_CL
 The MITRE ATT&CK framework is a knowledge base of adversary tactics, techniques, and procedures (TTPs). SOC analysts map detected behaviors to ATT&CK to understand what attackers are doing and what comes next.
 
 ```
-Tactics (the "why" — adversary goal):
-T1 — Reconnaissance
-T2 — Resource Development
-T3 — Initial Access          ← How they got in
-T4 — Execution               ← Running malicious code
-T5 — Persistence             ← Staying in the environment
-T6 — Privilege Escalation    ← Getting more access
-T7 — Defense Evasion         ← Hiding from detection
-T8 — Credential Access       ← Stealing passwords
-T9 — Discovery               ← Learning about environment
-T10 — Lateral Movement       ← Moving to other systems
-T11 — Collection             ← Gathering target data
-T12 — Command & Control (C2) ← Attacker maintaining control
-T13 — Exfiltration           ← Stealing the data
-T14 — Impact                 ← Ransomware, destruction
+Enterprise tactics (the "why" — adversary goal), in ATT&CK's order:
+TA0043 Reconnaissance
+TA0042 Resource Development
+TA0001 Initial Access          ← How they got in
+TA0002 Execution               ← Running malicious code
+TA0003 Persistence             ← Staying in the environment
+TA0004 Privilege Escalation    ← Getting more access
+TA0005 Stealth                 ← Hiding, looking like normal activity
+TA0112 Defense Impairment      ← Breaking security tools and logging
+TA0006 Credential Access       ← Stealing passwords
+TA0007 Discovery               ← Learning about environment
+TA0008 Lateral Movement        ← Moving to other systems
+TA0009 Collection              ← Gathering target data
+TA0011 Command and Control     ← Attacker maintaining control
+TA0010 Exfiltration            ← Stealing the data
+TA0040 Impact                  ← Ransomware, destruction
 ```
+
+The IDs are not sequential (TA0011 comes before TA0010), so always copy them from attack.mitre.org. Stealth and Defense Impairment exist since v19 (current v20.2): together they replaced the old Defense Evasion tactic. Read on attack.mitre.org (ATT&CK content v20.2) on 2026-12-27.
 
 ## Alert Triage Process
 
@@ -312,4 +315,4 @@ Dwell time — Time attacker in env  (industry avg: 21 days — minimize!)
 IDS (Intrusion Detection System) monitors traffic and generates alerts but takes no action — it's passive. IPS (Intrusion Prevention System) sits inline in the traffic path and can actively block or drop malicious traffic. SIEM ingests alerts from both. In cloud environments, AWS GuardDuty acts as an IDS; WAF and Security Groups act as IPS.
 
 **A user reports their account is locked out. How do you investigate?**
-Check Active Directory/Azure AD audit logs for lockout events, note source IP and timestamps. Look for password spray patterns — multiple accounts from same IP. Check if IP is on threat intel feeds. Review user's recent logins — is the lockout from an unrecognized location/device? If malicious: reset credentials, check for persistence, review user's recent file access and email activity. If legitimate: unlock account, educate user, enable MFA.
+Check Active Directory/Microsoft Entra ID audit logs for lockout events, note source IP and timestamps. Look for password spray patterns — multiple accounts from same IP. Check if IP is on threat intel feeds. Review user's recent logins — is the lockout from an unrecognized location/device? If malicious: reset credentials, check for persistence, review user's recent file access and email activity. If legitimate: unlock account, educate user, enable MFA.

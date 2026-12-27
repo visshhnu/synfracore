@@ -96,7 +96,7 @@ SIEM INTEGRATION:
   Centralise logs from all accounts/subscriptions/projects
   AWS: Security Lake (standardised OCSF format) or CloudWatch → SIEM
   Azure: Sentinel workbooks, analytics rules, automation playbooks
-  GCP: Chronicle (Google SIEM), or export to BigQuery/third-party
+  GCP: Google Security Operations (Google SecOps, the Google SIEM), or export to BigQuery/third-party
 ```
 
 ## Study Resources

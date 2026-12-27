@@ -82,9 +82,9 @@ Severity tiers (consistent across sources):
 ## MITRE ATT&CK — CORRECTED tactic IDs
 
 ```
-This course's own overview.md lists tactics as sequential "T1" through
-"T14" — THIS IS WRONG. Real ATT&CK tactic IDs are non-sequential "TA00XX"
-codes (verified against attack.mitre.org):
+Do not number tactics as sequential "T1", "T2" and so on: that is not
+ATT&CK's format. Real ATT&CK tactic IDs are non-sequential "TA00XX"
+codes (verified against attack.mitre.org, content v20.2, on 2026-12-27):
 
 TA0043  Reconnaissance
 TA0042  Resource Development
@@ -92,7 +92,8 @@ TA0001  Initial Access
 TA0002  Execution
 TA0003  Persistence
 TA0004  Privilege Escalation
-TA0005  Defense Evasion
+TA0005  Stealth               (since v19 (current v20.2))
+TA0112  Defense Impairment    (since v19 (current v20.2); with Stealth, replaced Defense Evasion)
 TA0006  Credential Access
 TA0007  Discovery
 TA0008  Lateral Movement
@@ -161,7 +162,7 @@ is the whole point of that hunt. Corrected version:
 
 ```
 SIEM:        Splunk (SPL), Microsoft Sentinel (KQL), IBM QRadar (AQL),
-             Elastic SIEM (KQL/Lucene), Google Chronicle (YARA-L)
+             Elastic Security (ES|QL, KQL/Lucene), Google Security Operations (YARA-L)
 EDR:         CrowdStrike Falcon, SentinelOne, Microsoft Defender for Endpoint
 NDR:         Darktrace, Vectra, Cisco StealthWatch
 Threat Intel: MISP, VirusTotal, Shodan, AlienVault OTX

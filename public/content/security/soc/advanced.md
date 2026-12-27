@@ -29,7 +29,7 @@ python3 vol.py -f memory.dmp linux.bash        # Bash history from memory
 
 ```
 # ── SOC TOOLS ─────────────────────────────────────────────
-SIEM:     Splunk, Microsoft Sentinel, Elastic SIEM
+SIEM:     Splunk, Microsoft Sentinel, Elastic Security
 EDR:      CrowdStrike Falcon, SentinelOne, Microsoft Defender for Endpoint
 NDR:      Darktrace, Vectra, Cisco StealthWatch
 Threat Intel: MISP, VirusTotal, Shodan, AlienVault OTX

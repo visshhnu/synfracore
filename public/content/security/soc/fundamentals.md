@@ -135,7 +135,7 @@ Exfiltration:
 ## Key Tools
 
 ```
-SIEM:           Splunk, Microsoft Sentinel, IBM QRadar, Elastic SIEM
+SIEM:           Splunk, Microsoft Sentinel, IBM QRadar, Elastic Security
 EDR:            CrowdStrike Falcon, SentinelOne, Microsoft Defender
 NDR:            Darktrace, Vectra, Cisco StealthWatch
 Threat Intel:   MISP, VirusTotal, Shodan, AlienVault OTX

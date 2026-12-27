@@ -1,12 +1,14 @@
 # Incident Response — Quick Reference
 
-## NIST IR phases
+## Incident response phases
 
 ```
 Preparation → Identification → Containment → Eradication → Recovery → Post-Incident
                                                                               ↓
                                                         (loops back to Preparation)
 ```
+
+This six-step split is a common teaching model. NIST SP 800-61 Rev. 2 (withdrawn 3 April 2025) used four phases: Preparation, then Detection and Analysis, then Containment, Eradication and Recovery as one phase, then Post-Incident Activity. The current Rev. 3 (April 2025) instead maps incident response onto CSF 2.0's six Functions (Govern, Identify, Protect, Detect, Respond and Recover).
 
 ## Severity classification
 
@@ -73,13 +75,16 @@ iptables -A INPUT -s <attacker-ip> -j DROP
 |---|---|---|
 | GDPR | EU | 72 hours to supervisory authority |
 | HIPAA | US healthcare | 60 days to affected individuals |
-| DPDP Act | India | Evolving — Data Protection Board oversight |
+| CERT-In Directions (28 April 2022) | India | 6 hours to CERT-In for the listed incident types; ICT logs kept 180 days in India |
+| DPDP Act 2023 + DPDP Rules 2025 | India | Inform affected individuals without delay; Data Protection Board oversight (Rules notified 14 Nov 2025, phased in over 18 months) |
+
+These are information, not legal advice: confirm what applies with your legal team.
 
 ## Tools by category
 
 | Category | Tools |
 |---|---|
-| SIEM | Splunk, Azure Sentinel, Elastic SIEM |
+| SIEM | Splunk, Microsoft Sentinel, Elastic Security |
 | EDR | CrowdStrike, SentinelOne, Microsoft Defender |
 | SOAR | Splunk SOAR, Palo Alto XSOAR |
 | Forensics | Volatility (memory), Autopsy (disk), Wireshark (network) |

@@ -20,7 +20,7 @@ On-prem, a misconfiguration usually stays contained behind a physical firewall â
 - Identity and Access Management (IAM) in cloud
 - Network security (security groups, NACLs, VPC design)
 - Data protection (encryption at rest, in transit)
-- Threat detection (AWS GuardDuty, Azure Defender, GCP SCC)
+- Threat detection (AWS GuardDuty, Microsoft Defender for Cloud, GCP SCC)
 - Compliance and governance (SOC2, ISO27001, PCI-DSS in cloud)
 - CSPM (Cloud Security Posture Management)
 
@@ -111,7 +111,7 @@ Common misconfigurations CSPM detects:
 7. No password policy (min length, rotation)
 8. Public RDS instances
 
-**Tools**: AWS Security Hub, Azure Defender, Prisma Cloud, Wiz, Orca Security, Lacework
+**Tools**: AWS Security Hub, Microsoft Defender for Cloud, Prisma Cloud, Wiz, Orca Security, Lacework
 
 ---
 

@@ -53,7 +53,7 @@ SIEM functions:
   "boxes": [
     { "title": "Splunk", "description": "Industry leader, most deployed -- SPL, expensive per-GB pricing", "color": "blue" },
     { "title": "Microsoft Sentinel", "description": "Cloud-native, SIEM + SOAR combined -- deep Azure/M365 integration, KQL", "color": "purple" },
-    { "title": "Elastic SIEM", "description": "Open-source ELK base, free tier, excellent scalability -- EQL", "color": "green" },
+    { "title": "Elastic Security", "description": "Open-source ELK base, free tier, excellent scalability -- EQL", "color": "green" },
     { "title": "IBM QRadar", "description": "Strong network flow analysis, common in finance/healthcare", "color": "amber" }
   ]
 }
@@ -74,16 +74,16 @@ IBM QRadar:
   
 Microsoft Sentinel (Azure):
   Cloud-native, SIEM + SOAR combined
-  Deep integration with Microsoft 365, Azure AD
+  Deep integration with Microsoft 365, Microsoft Entra ID
   Pay per GB, scales elastically
   KQL (Kusto Query Language)
 
-Elastic SIEM (on ELK Stack):
+Elastic Security (on the Elastic Stack):
   Open-source base, free tier available
   Excellent scalability
   EQL (Event Query Language)
 
-Chronicle (Google):
+Google Security Operations (Google SecOps):
   Petabyte-scale, flat pricing
   Threat intelligence built-in
 
@@ -168,13 +168,13 @@ Threat hunting SPL examples:
 Workspace → Connectors → Analytic Rules → Incidents → SOAR Playbooks
 
 Connectors bring in data:
-  Microsoft: Azure AD, M365 Defender, Azure Activity, Defender for Cloud
+  Microsoft: Microsoft Entra ID, Microsoft Defender XDR, Azure Activity, Defender for Cloud
   Third-party: Check Point, Cisco, Fortinet, Palo Alto
-  Custom: Log Analytics Agent (Windows/Linux), Syslog, CEF
+  Custom: Azure Monitor Agent (Windows/Linux), Syslog, CEF
 
 Data types:
-  SigninLogs: Azure AD authentication
-  AuditLogs: Azure AD admin actions
+  SigninLogs: Microsoft Entra ID sign-ins
+  AuditLogs: Microsoft Entra ID admin actions
   SecurityEvent: Windows Security events
   Syslog: Linux systems
   AzureActivity: Azure resource operations

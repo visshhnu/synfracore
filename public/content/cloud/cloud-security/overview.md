@@ -94,7 +94,7 @@ THE BOUNDARY SHIFTS BY SERVICE TYPE:
    AWS: GuardDuty (AI threat detection), Security Hub (aggregation)
    Azure: Defender for Cloud (CSPM + CWPP)
    GCP: Security Command Center
-   SIEM: Splunk, Microsoft Sentinel, Chronicle
+   SIEM: Splunk, Microsoft Sentinel, Google SecOps
 
 5. VULNERABILITY MANAGEMENT:
    Patch OS promptly (Systems Manager Patch Manager, Azure Update Manager)

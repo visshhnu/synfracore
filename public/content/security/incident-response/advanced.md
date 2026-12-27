@@ -59,11 +59,16 @@ A data breach affecting individuals across multiple jurisdictions triggers genui
 ```
 GDPR (EU)         — 72 hours to notify the relevant supervisory authority
 HIPAA (US health) — 60 days to notify affected individuals
-India's DPDP Act   — notification timelines and specifics still evolving;
-                     Data Protection Board oversight
+India (CERT-In)    — 6 hours to CERT-In for the listed incident types
+                     (Directions of 28 April 2022)
+India's DPDP Act   — inform affected individuals without delay; Data
+                     Protection Board oversight (DPDP Rules notified
+                     14 Nov 2025, phased in over 18 months)
 State-level US laws — vary significantly by state, some stricter than
                       federal requirements
 ```
+
+These are information, not legal advice: confirm with your legal team what applies.
 The practical implication: an organization operating across multiple jurisdictions needs its IR runbook and legal escalation path to already have pre-identified which regulations could apply *before* an incident occurs — determining this for the first time during an active breach, under the pressure of GDPR's genuinely tight 72-hour window, is a real, avoidable source of delay and risk. This is exactly why the Preparation phase (Overview tab) explicitly includes legal as a defined IR team role from the start — legal counsel needs to be looped in early enough in an actual incident to make jurisdiction-specific notification-timeline decisions correctly, not brought in only once notification is already overdue.
 
 ## Post-incident review: extracting the maximum value from a bad situation
