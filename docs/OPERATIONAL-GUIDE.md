@@ -3310,8 +3310,8 @@ writeup.
   change. (3) `AIAssistantClient.tsx`'s unused `model` field: fixed in
   APP1 (2026-12-23, branch `fix/app1-ai-model-field`): no longer sent;
   guard 66 `test:ai-request`.
-- **Open (2026-12-27, LESSON10) — security lesson deprecations.** Branch
-  `fix/lesson10-security` (not merged): the 16 PREP13 deprecation-scan items
+- **Merged (2026-12-27, main 00c1cc9, LESSON10) — security lesson
+  deprecations.** Branch `fix/lesson10-security`: the 16 PREP13 deprecation-scan items
   fixed in `public/content/security` (Microsoft Sentinel / Entra ID /
   Defender for Cloud / Defender XDR names; Elastic Security; Google
   Security Operations; Elastic Certified SIEM Analyst; the full SC-200
