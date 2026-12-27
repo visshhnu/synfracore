@@ -170,6 +170,32 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "SOC Analyst mock test", set: "prep-soc-mock" },
     ],
   },
+  // PREP14 (2026-12-27).
+  {
+    slug: "data-engineer",
+    role: "Data Engineer",
+    summary: "From SQL, pandas, Spark, Airflow, dbt, cloud warehouse and Kafka lessons to the Data Engineer workbook, with SQL and Python tasks re-checked on every build, and its mock test.",
+    color: "#0EA5E9",
+    roadmap: "data-engineer",
+    steps: [
+      { kind: "lessons", title: "SQL", academy: "data", technology: "sql", sections: ["fundamentals", "intermediate", "advanced"] },
+      { kind: "lessons", title: "pandas", academy: "data", technology: "pandas", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Apache Spark", academy: "data", technology: "spark", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Apache Airflow", academy: "data", technology: "airflow", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "dbt", academy: "data", technology: "dbt", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Cloud data warehouses", academy: "data", technology: "cloud-data-warehouses", sections: ["overview", "fundamentals"] },
+      { kind: "lessons", title: "Apache Kafka", academy: "devops", technology: "kafka", sections: ["overview", "fundamentals"] },
+      { kind: "prep", title: "Workbook: plan, doubts and foundations", workbook: "data-engineer", part: "foundations" },
+      { kind: "prep", title: "Workbook: SQL", workbook: "data-engineer", part: "sql" },
+      { kind: "prep", title: "Workbook: Python and Spark", workbook: "data-engineer", part: "python-spark" },
+      { kind: "prep", title: "Workbook: orchestration and dbt", workbook: "data-engineer", part: "orchestration-dbt" },
+      { kind: "prep", title: "Workbook: table formats and streaming", workbook: "data-engineer", part: "tables-streaming" },
+      { kind: "prep", title: "Workbook: data quality and cloud platforms", workbook: "data-engineer", part: "quality-cloud" },
+      { kind: "prep", title: "Workbook: troubleshooting and interview questions", workbook: "data-engineer", part: "interview" },
+      { kind: "prep", title: "Workbook: system design, HR round and study plan", workbook: "data-engineer", part: "design-plan" },
+      { kind: "mock", title: "Data Engineer mock test", set: "prep-data-engineer-mock" },
+    ],
+  },
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

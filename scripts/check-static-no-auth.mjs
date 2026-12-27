@@ -117,7 +117,7 @@ const walkAll = (dir, out = []) => { for (const n of readdirSync(dir)) { const p
 const downloads = walkAll(join(ROOT, "public", "downloads")).map((f) => "/" + rel(f).replace(/^public\//, ""));
 const matcherProblems = [];
 for (const d of downloads) if (runsProxy(d)) matcherProblems.push(`download reaches the proxy/Clerk: ${d}`);
-const mustSkip = ["/downloads/prep/soc/auth.log", "/downloads/prep/soc/k8s_audit.jsonl", "/downloads/prep/soc/beacon.pcap", "/downloads/prep/soc/cloudtrail.json"];
+const mustSkip = ["/downloads/prep/soc/auth.log", "/downloads/prep/soc/k8s_audit.jsonl", "/downloads/prep/soc/beacon.pcap", "/downloads/prep/soc/cloudtrail.json", "/downloads/prep/data-engineer/clickstream.jsonl", "/downloads/prep/data-engineer/synframart_dbt.zip"];
 const mustRun = ["/", "/prep/soc", "/dashboard", "/question-bank/aws-saa"];
 for (const p of mustSkip) if (runsProxy(p)) matcherProblems.push(`must skip the proxy but does not: ${p}`);
 for (const p of mustRun) if (!runsProxy(p)) matcherProblems.push(`must run the proxy but skips it: ${p}`);

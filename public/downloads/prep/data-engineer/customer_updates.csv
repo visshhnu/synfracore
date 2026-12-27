@@ -1,0 +1,31 @@
+customer_id,city,state,segment,updated_at
+C0032,Kochi,Kerala,regular,2026-11-02T09:00:00+05:30
+C0317,Kolkata,West Bengal,regular,2026-11-02T11:20:00+05:30
+C0222,Kolkata,West Bengal,vip,2026-11-02T12:24:00+05:30
+C0098,Kolkata,West Bengal,vip,2026-11-02T13:28:00+05:30
+C0371,Jaipur,Rajasthan,regular,2026-11-02T15:48:00+05:30
+C0257,Indore,Madhya Pradesh,new,2026-11-02T16:52:00+05:30
+C0208,Hyderabad,Telangana,regular,2026-11-02T17:56:00+05:30
+C0211,Kochi,Kerala,vip,2026-11-03T09:03:00+05:30
+C0061,Kolkata,West Bengal,regular,2026-11-03T10:07:00+05:30
+C0345,Mumbai,Maharashtra,vip,2026-11-03T12:27:00+05:30
+C0229,Ahmedabad,Gujarat,regular,2026-11-03T13:31:00+05:30
+C0107,Bengaluru,Karnataka,new,2026-11-03T14:35:00+05:30
+C0384,Kochi,Kerala,new,2026-11-03T16:55:00+05:30
+C0260,Chennai,Tamil Nadu,regular,2026-11-03T17:59:00+05:30
+C0032,Kochi,Kerala,vip,2026-11-03T18:00:00+05:30
+C0273,Chennai,Tamil Nadu,vip,2026-11-04T09:06:00+05:30
+C0212,Kolkata,West Bengal,regular,2026-11-04T10:10:00+05:30
+C0078,Bengaluru,Karnataka,regular,2026-11-04T11:14:00+05:30
+C0346,Indore,Madhya Pradesh,regular,2026-11-04T13:34:00+05:30
+C0231,Bengaluru,Karnataka,regular,2026-11-04T14:38:00+05:30
+C0119,Indore,Madhya Pradesh,regular,2026-11-04T15:42:00+05:30
+C0399,Indore,Madhya Pradesh,new,2026-11-04T17:02:00+05:30
+C0211,Kochi,Kerala,vip,2026-11-04T18:00:00+05:30
+C0293,Hyderabad,Telangana,new,2026-11-05T10:13:00+05:30
+C0219,Indore,Madhya Pradesh,regular,2026-11-05T11:17:00+05:30
+C0081,Chennai,Tamil Nadu,vip,2026-11-05T12:21:00+05:30
+C0358,Indore,Madhya Pradesh,regular,2026-11-05T14:41:00+05:30
+C0252,Kolkata,West Bengal,vip,2026-11-05T15:45:00+05:30
+C0197,Ahmedabad,Gujarat,regular,2026-11-05T16:49:00+05:30
+C0273,Chennai,Tamil Nadu,vip,2026-11-05T18:00:00+05:30

@@ -1,0 +1,49 @@
+product_id,product_name,category,price_inr,is_active
+P001,SynfraMart Steel Bottle 1L,Kitchen,929,true
+P002,SynfraMart Non-stick Pan 24cm,Kitchen,2379,true
+P003,SynfraMart Glass Jar Set,Kitchen,2009,true
+P004,SynfraMart Pressure Cooker 3L,Kitchen,1179,true
+P005,SynfraMart Chopping Board,Kitchen,1139,true
+P006,SynfraMart Spice Box,Kitchen,1679,true
+P007,SynfraMart Mixer Jar,Kitchen,1429,true
+P008,SynfraMart Tiffin Box,Kitchen,2319,true
+P009,SynfraMart USB-C Cable 1m,Electronics,279,true
+P010,SynfraMart Power Bank 10000mAh,Electronics,3599,true
+P011,SynfraMart Wireless Mouse,Electronics,1539,true
+P012,SynfraMart Earbuds,Electronics,1789,true
+P013,SynfraMart Smart Plug,Electronics,3599,true
+P014,SynfraMart LED Desk Lamp,Electronics,1399,true
+P015,SynfraMart Phone Stand,Electronics,2329,true
+P016,SynfraMart Laptop Sleeve 14in,Electronics,3809,true
+P017,SynfraMart Cotton Kurta,Fashion,349,true
+P018,SynfraMart Running Shoes,Fashion,829,true
+P019,SynfraMart Denim Jeans,Fashion,1459,true
+P020,SynfraMart Silk Dupatta,Fashion,1989,true
+P021,SynfraMart Wool Socks Pack,Fashion,2099,true
+P022,SynfraMart Leather Belt,Fashion,1419,true
+P023,SynfraMart Rain Jacket,Fashion,2159,false
+P024,SynfraMart Canvas Tote,Fashion,1969,true
+P025,SynfraMart SQL Pocket Notes,Books,469,true
+P026,SynfraMart Python Workbook,Books,749,true
+P027,SynfraMart Data Stories,Books,229,true
+P028,SynfraMart Mystery Novel,Books,709,true
+P029,SynfraMart Kids Atlas,Books,329,true
+P030,SynfraMart Cookbook,Books,719,true
+P031,SynfraMart Poetry Collection,Books,799,true
+P032,SynfraMart Exam Guide,Books,539,true
+P033,SynfraMart Basmati Rice 5kg,Grocery,669,true
+P034,SynfraMart Toor Dal 1kg,Grocery,1169,true
+P035,SynfraMart Filter Coffee 500g,Grocery,869,true
+P036,SynfraMart Green Tea 100,Grocery,1069,true
+P037,SynfraMart Cold-pressed Oil 1L,Grocery,389,true
+P038,SynfraMart Jaggery 1kg,Grocery,849,true
+P039,SynfraMart Millet Mix,Grocery,209,true
+P040,SynfraMart Dry Fruits 250g,Grocery,949,true
+P041,SynfraMart Bedsheet Double,Home,339,true
+P042,SynfraMart Cushion Covers,Home,379,true
+P043,SynfraMart Wall Clock,Home,669,true
+P044,SynfraMart Door Mat,Home,299,true
+P045,SynfraMart Storage Basket,Home,1569,true
+P046,SynfraMart Table Runner,Home,759,false
+P047,SynfraMart Curtain Set,Home,319,true
+P048,SynfraMart Plant Pot,Home,1519,true

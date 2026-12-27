@@ -1,0 +1,322 @@
+{
+ "dq03": {
+  "sha": "2eaa80984e66359c4cbda5c692a77da3494a528a97bd9f8b374f1b4df1de5696",
+  "command": "# Freshness: is each table as new as the dashboard needs? (Checked as of\n# 2026-11-08 09:00 IST; orders must be under 12 hours old, clicks under 2.)\nimport duckdb\nduckdb.sql(\"\"\"\n  with checks as (\n    select 'orders' as tbl, max(cast(order_ts as timestamptz)) as newest, interval 12 hour as allowed from read_csv('orders.csv')\n    union all\n    select 'clickstream', max(cast(event_ts as timestamptz)), interval 2 hour from read_json('clickstream.jsonl')\n  )\n  select tbl,\n         strftime(timezone('Asia/Kolkata', newest), '%Y-%m-%d %H:%M') as newest_ist,\n         timestamptz '2026-11-08 09:00:00+05:30' - newest as age,\n         case when timestamptz '2026-11-08 09:00:00+05:30' - newest <= allowed then 'PASS' else 'FAIL' end as freshness\n  from checks order by tbl\n\"\"\").show()",
+  "output": "┌─────────────┬──────────────────┬──────────┬───────────┐\n│     tbl     │    newest_ist    │   age    │ freshness │\n│   varchar   │     varchar      │ interval │  varchar  │\n├─────────────┼──────────────────┼──────────┼───────────┤\n│ clickstream │ 2026-11-08 00:02 │ 08:57:54 │ FAIL      │\n│ orders      │ 2026-11-07 23:57 │ 09:02:53 │ PASS      │\n└─────────────┴──────────────────┴──────────┴───────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "dq04": {
+  "sha": "749d66afd5d74d0741217a1b4d6ee89e03ef02a14c3af940a79197ecf602c2e8",
+  "command": "# Volume check: flag a day whose orders are far below the trailing median.\nimport duckdb\nduckdb.sql(\"\"\"\n  with daily as (\n    select cast(timezone('Asia/Kolkata', cast(order_ts as timestamptz)) as date) as d,\n           count(distinct order_id) as orders\n    from read_csv('orders.csv') group by 1\n  ), scored as (\n    select d, orders,\n           median(orders) over (order by d rows between 3 preceding and 1 preceding) as trailing_median\n    from daily\n  )\n  select d, orders, trailing_median,\n         case when orders < 0.6 * trailing_median then 'ALERT' else 'ok' end as volume\n  from scored order by d\n\"\"\").show()",
+  "output": "┌────────────┬────────┬─────────────────┬─────────┐\n│     d      │ orders │ trailing_median │ volume  │\n│    date    │ int64  │     double      │ varchar │\n├────────────┼────────┼─────────────────┼─────────┤\n│ 2026-11-01 │    290 │            NULL │ ok      │\n│ 2026-11-02 │    305 │           290.0 │ ok      │\n│ 2026-11-03 │    298 │           297.5 │ ok      │\n│ 2026-11-04 │    312 │           298.0 │ ok      │\n│ 2026-11-05 │    141 │           305.0 │ ALERT   │\n│ 2026-11-06 │    336 │           298.0 │ ok      │\n│ 2026-11-07 │    318 │           312.0 │ ok      │\n└────────────┴────────┴─────────────────┴─────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "dq05": {
+  "sha": "2cb52473d623255ce4afce90a8b7611483ce78850ce54adf114b991996eb2496",
+  "command": "# Schema check against a contract: names, order and types of the 8 Nov batch.\nimport duckdb\n\ncontract = {\"order_id\": \"VARCHAR\", \"customer_id\": \"VARCHAR\", \"order_ts\": \"TIMESTAMP WITH TIME ZONE\",\n            \"channel\": \"VARCHAR\", \"status\": \"VARCHAR\", \"total_inr\": \"BIGINT\", \"updated_at\": \"TIMESTAMP WITH TIME ZONE\"}\nactual = {name: typ for name, typ, *_ in duckdb.sql(\"describe select * from read_csv('orders_2026-11-08.csv')\").fetchall()}\nprint(\"columns match the contract:\", list(actual) == list(contract))\nfor col in contract:\n    print(f\"  {col:<12} expected {contract[col]:<25} got {actual.get(col, 'MISSING')}\")\n\n# The upstream team renames a column without telling anyone:\nwith open(\"orders_2026-11-08.csv\", encoding=\"utf-8\") as f:\n    text = f.read().replace(\"total_inr\", \"amount_inr\", 1)\nopen(\"renamed.csv\", \"w\", encoding=\"utf-8\").write(text)\nrenamed = [r[0] for r in duckdb.sql(\"describe select * from read_csv('renamed.csv')\").fetchall()]\nprint(\"missing:\", sorted(set(contract) - set(renamed)), \"| unexpected:\", sorted(set(renamed) - set(contract)))",
+  "output": "columns match the contract: True\n  order_id     expected VARCHAR                   got VARCHAR\n  customer_id  expected VARCHAR                   got VARCHAR\n  order_ts     expected TIMESTAMP WITH TIME ZONE  got TIMESTAMP WITH TIME ZONE\n  channel      expected VARCHAR                   got VARCHAR\n  status       expected VARCHAR                   got VARCHAR\n  total_inr    expected BIGINT                    got BIGINT\n  updated_at   expected TIMESTAMP WITH TIME ZONE  got TIMESTAMP WITH TIME ZONE\nmissing: ['total_inr'] | unexpected: ['amount_inr']",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "dq06": {
+  "sha": "6db7b253e759b0bc4d158f221c1f97f74c1a0f139b4902f6087199ea23f0fd9d",
+  "command": "# Profile a table before trusting it: nulls, distinct values, ranges.\nimport duckdb\nduckdb.sql(\"\"\"\n  select count(*) as rows,\n         count(*) - count(customer_id) as null_customer,\n         count(distinct session_id) as sessions,\n         count(distinct event_type) as event_types,\n         count(*) - count(product_id) as null_product,\n         min(event_ts) as first_event, max(event_ts) as last_event\n  from read_json('clickstream.jsonl')\n\"\"\").show()",
+  "output": "┌───────┬───────────────┬──────────┬─────────────┬──────────────┬──────────────────────────┬──────────────────────────┐\n│ rows  │ null_customer │ sessions │ event_types │ null_product │       first_event        │        last_event        │\n│ int64 │     int64     │  int64   │    int64    │    int64     │ timestamp with time zone │ timestamp with time zone │\n├───────┼───────────────┼──────────┼─────────────┼──────────────┼──────────────────────────┼──────────────────────────┤\n│  4771 │          2039 │      900 │           5 │         3414 │ 2026-11-07 02:32:39+00   │ 2026-11-07 18:32:06+00   │\n└───────┴───────────────┴──────────┴─────────────┴──────────────┴──────────────────────────┴──────────────────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "f04": {
+  "sha": "100eaaf8fbbed9f0c7e2b363b93de86990f1bec0c56791d171287fcf901888d9",
+  "command": "# Star schema: one fact table (order lines) and three dimensions.\nimport duckdb\ncon = duckdb.connect()\ncon.sql(\"\"\"create table dim_product as\n           select product_id, product_name, category from read_csv('products.csv')\"\"\")\ncon.sql(\"\"\"create table dim_customer as\n           select customer_id, city, state, segment from read_csv('customers.csv')\"\"\")\ncon.sql(\"\"\"create table dim_date as\n           select d::date as date_key, dayname(d) as day_name\n           from range(date '2026-11-01', date '2026-11-08', interval 1 day) t(d)\"\"\")\ncon.sql(\"\"\"create table fct_order_line as\n           select i.order_id, i.line_no, i.product_id, o.customer_id,\n                  cast(timezone('Asia/Kolkata', cast(o.order_ts as timestamptz)) as date) as date_key,\n                  i.quantity, i.quantity * i.unit_price_inr as revenue_inr\n           from read_csv('order_items.csv') i\n           join (select * from read_csv('orders.csv')\n                 qualify row_number() over (partition by order_id order by updated_at desc) = 1) o\n             using (order_id)\n           where o.status <> 'cancelled'\"\"\")\n# Grain: one row per order line. Ask a business question across the star:\ncon.sql(\"\"\"select d.day_name, p.category, sum(f.revenue_inr) as revenue_inr\n           from fct_order_line f\n           join dim_date d using (date_key)\n           join dim_product p using (product_id)\n           where d.date_key = date '2026-11-06'\n           group by all order by revenue_inr desc\"\"\").show()",
+  "output": "┌──────────┬─────────────┬─────────────┐\n│ day_name │  category   │ revenue_inr │\n│ varchar  │   varchar   │   int128    │\n├──────────┼─────────────┼─────────────┤\n│ Friday   │ Fashion     │      336427 │\n│ Friday   │ Electronics │      213658 │\n│ Friday   │ Kitchen     │      152457 │\n│ Friday   │ Grocery     │       76608 │\n│ Friday   │ Books       │       65770 │\n│ Friday   │ Home        │       54262 │\n└──────────┴─────────────┴─────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "f08": {
+  "sha": "8d1dc5ac0aada93ff5eaebf6cb2f3ff740ca3811b42ea5a6651cb9a30d27dd83",
+  "command": "# SCD type 2: keep every version of a customer's city and segment,\n# with valid_from / valid_to and an is_current flag.\nimport duckdb\ncon = duckdb.connect()\ncon.sql(\"\"\"create table versions as\n  select customer_id, city, segment, cast(updated_at as timestamptz) as valid_from\n  from read_csv('customers.csv')\n  union all\n  select customer_id, city, segment, cast(updated_at as timestamptz)\n  from read_csv('customer_updates.csv')\"\"\")\ncon.sql(\"\"\"create table dim_customer_scd2 as\n  select customer_id, city, segment, valid_from,\n         lead(valid_from) over (partition by customer_id order by valid_from) as valid_to,\n         lead(valid_from) over (partition by customer_id order by valid_from) is null as is_current\n  from versions\"\"\")\ncon.sql(\"\"\"select count(*) as rows, count(distinct customer_id) as customers,\n                  count(*) filter (where is_current) as current_rows\n           from dim_customer_scd2\"\"\").show()\n# One customer who changed twice: three versions.\ncon.sql(\"\"\"select customer_id, city, segment,\n                  strftime(timezone('Asia/Kolkata', valid_from), '%Y-%m-%d %H:%M') as valid_from_ist,\n                  coalesce(strftime(timezone('Asia/Kolkata', valid_to), '%Y-%m-%d %H:%M'), '-') as valid_to_ist,\n                  is_current\n           from dim_customer_scd2\n           where customer_id = (select customer_id from read_csv('customer_updates.csv')\n                                group by customer_id having count(*) = 2 order by customer_id limit 1)\n           order by valid_from\"\"\").show()",
+  "output": "┌───────┬───────────┬──────────────┐\n│ rows  │ customers │ current_rows │\n│ int64 │   int64   │    int64     │\n├───────┼───────────┼──────────────┤\n│   430 │       400 │          400 │\n└───────┴───────────┴──────────────┘\n\n┌─────────────┬─────────┬─────────┬──────────────────┬──────────────────┬────────────┐\n│ customer_id │  city   │ segment │  valid_from_ist  │   valid_to_ist   │ is_current │\n│   varchar   │ varchar │ varchar │     varchar      │     varchar      │  boolean   │\n├─────────────┼─────────┼─────────┼──────────────────┼──────────────────┼────────────┤\n│ C0032       │ Chennai │ new     │ 2024-09-27 00:00 │ 2026-11-02 09:00 │ false      │\n│ C0032       │ Kochi   │ regular │ 2026-11-02 09:00 │ 2026-11-03 18:00 │ false      │\n│ C0032       │ Kochi   │ vip     │ 2026-11-03 18:00 │ -                │ true       │\n└─────────────┴─────────┴─────────┴──────────────────┴──────────────────┴────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py02": {
+  "sha": "b68849f8a1e4e463c2ab8367a13afa0ededd1508b5d03feee634ff152dac8638",
+  "command": "# pandas: load orders with explicit types, then keep the latest version.\nimport pandas as pd\n\norders = pd.read_csv(\n    \"orders.csv\",\n    dtype={\"order_id\": \"string\", \"customer_id\": \"string\", \"channel\": \"category\", \"status\": \"category\", \"total_inr\": \"int64\"},\n    parse_dates=[\"order_ts\", \"updated_at\"],\n)\nprint(\"rows read:\", len(orders))\nlatest = (orders.sort_values([\"order_id\", \"updated_at\"])\n                .drop_duplicates(\"order_id\", keep=\"last\"))\nprint(\"orders after dedup:\", len(latest))\nprint(latest.dtypes.to_string())\nby_channel = latest[latest[\"status\"] != \"cancelled\"].groupby(\"channel\", observed=True)[\"total_inr\"].agg([\"count\", \"sum\"])\nprint(by_channel.to_string())",
+  "output": "rows read: 2065\norders after dedup: 2000\norder_id                          string\ncustomer_id                       string\norder_ts       datetime64[us, UTC+05:30]\nchannel                         category\nstatus                          category\ntotal_inr                          int64\nupdated_at     datetime64[us, UTC+05:30]\n         count      sum\nchannel\napp       1169  4702539\nweb        717  2866752",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py03": {
+  "sha": "dc9b6d96b45ddbc92c245fb486d7d5910186845d90ae14812dfd68eaf8f391c5",
+  "command": "# Polars lazy: the same dedup, planned before it runs.\nimport polars as pl\n\nq = (\n    pl.scan_csv(\"orders.csv\")\n    .with_columns(pl.col(\"updated_at\").str.to_datetime(time_zone=\"Asia/Kolkata\"))\n    .sort(\"updated_at\")\n    .group_by(\"order_id\", maintain_order=True)\n    .last()\n    .filter(pl.col(\"status\") != \"cancelled\")\n    .group_by(\"channel\")\n    .agg(orders=pl.len(), revenue_inr=pl.col(\"total_inr\").sum())\n    .sort(\"channel\")\n)\nplan = q.explain(optimized=True)\nprint(\"\\n\".join(l for l in plan.splitlines() if \"PROJECT\" in l or \"Csv SCAN\" in l or \"SELECTION\" in l))   # what the scan reads\nprint(q.collect())",
+  "output": "                  Csv SCAN [orders.csv]\n                  PROJECT 5/7 COLUMNS\nshape: (2, 3)\n┌─────────┬────────┬─────────────┐\n│ channel ┆ orders ┆ revenue_inr │\n│ ---     ┆ ---    ┆ ---         │\n│ str     ┆ u32    ┆ i64         │\n╞═════════╪════════╪═════════════╡\n│ app     ┆ 1169   ┆ 4702539     │\n│ web     ┆ 717    ┆ 2866752     │\n└─────────┴────────┴─────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py04": {
+  "sha": "3641efd018c314e3d9e4d38aebfa1c2d954cc6e4cfbc4e3d6c6fe2158ac34162",
+  "command": "# Big file, small memory: read in chunks and aggregate as you go.\nimport pandas as pd\n\ntotals = {}\nrows = 0\nfor chunk in pd.read_csv(\"order_items.csv\", chunksize=1000, usecols=[\"product_id\", \"quantity\"]):\n    rows += len(chunk)\n    for pid, qty in chunk.groupby(\"product_id\")[\"quantity\"].sum().items():\n        totals[pid] = totals.get(pid, 0) + int(qty)\nprint(\"rows:\", rows, \"in\", -(-rows // 1000), \"chunks\")\nfor pid, qty in sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))[:5]:\n    print(pid, qty)",
+  "output": "rows: 5039 in 6 chunks\nP017 424\nP018 297\nP038 155\nP016 151\nP006 147",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py05": {
+  "sha": "17ef20e4888e5360bf51d20e6e4b8e1a7c450ac9430c5b881bdf076ca197c058",
+  "command": "# JSON Lines with Polars: parse, drop repeated events, count by type and device.\nimport polars as pl\n\nclicks = pl.read_ndjson(\"clickstream.jsonl\")\nprint(\"lines:\", clicks.height, \"| unique event_id:\", clicks[\"event_id\"].n_unique())\nclicks = clicks.unique(subset=\"event_id\", keep=\"first\", maintain_order=True)\nprint(clicks.group_by(\"event_type\").len().sort(\"len\", descending=True))\nprint(clicks.group_by(\"device\").len().sort(\"device\"))",
+  "output": "lines: 4771 | unique event_id: 4731\nshape: (5, 2)\n┌────────────────┬──────┐\n│ event_type     ┆ len  │\n│ ---            ┆ ---  │\n│ str            ┆ u32  │\n╞════════════════╪══════╡\n│ page_view      ┆ 3198 │\n│ product_view   ┆ 900  │\n│ add_to_cart    ┆ 318  │\n│ checkout_start ┆ 186  │\n│ purchase       ┆ 129  │\n└────────────────┴──────┘\nshape: (3, 2)\n┌─────────────┬──────┐\n│ device      ┆ len  │\n│ ---         ┆ ---  │\n│ str         ┆ u32  │\n╞═════════════╪══════╡\n│ app         ┆ 3063 │\n│ desktop-web ┆ 505  │\n│ mobile-web  ┆ 1163 │\n└─────────────┴──────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py06": {
+  "sha": "cd652c5da644830e01d5c9ef528f253faf804b05b019575616a2df8302ec821c",
+  "command": "# Validate rows before loading them: reject bad rows with a reason, keep going.\nimport csv\nfrom dataclasses import dataclass\nfrom datetime import datetime\n\nSTATUSES = {\"placed\", \"shipped\", \"delivered\", \"cancelled\", \"returned\"}\n\n@dataclass(frozen=True)\nclass Order:\n    order_id: str\n    customer_id: str\n    order_ts: datetime\n    status: str\n    total_inr: int\n\ndef parse(row: dict) -> Order:\n    if not row[\"order_id\"].startswith(\"O\"):\n        raise ValueError(\"bad order_id\")\n    if row[\"status\"] not in STATUSES:\n        raise ValueError(f\"unknown status {row['status']!r}\")\n    total = int(row[\"total_inr\"])\n    if total <= 0:\n        raise ValueError(\"total must be positive\")\n    return Order(row[\"order_id\"], row[\"customer_id\"], datetime.fromisoformat(row[\"order_ts\"]), row[\"status\"], total)\n\nrows = list(csv.DictReader(open(\"orders_2026-11-08.csv\", encoding=\"utf-8\")))\nrows[5][\"status\"] = \"shiped\"          # two bad rows, as a broken upstream would send them\nrows[9][\"total_inr\"] = \"-499\"\ngood, bad = [], []\nfor n, row in enumerate(rows, start=2):   # line 1 is the header\n    try:\n        good.append(parse(row))\n    except ValueError as e:\n        bad.append((n, row[\"order_id\"], str(e)))\nprint(\"valid:\", len(good), \"rejected:\", len(bad))\nfor line, oid, why in bad:\n    print(f\"  line {line} {oid}: {why}\")",
+  "output": "valid: 128 rejected: 2\n  line 7 O101278: unknown status 'shiped'\n  line 11 O101333: total must be positive",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py07": {
+  "sha": "622f23fbaf017a69a52121dbc5dc22e4636c1dd087b7671687bddfb74c1b3eea",
+  "command": "# Retries with exponential backoff and jitter, around a flaky call.\n# The \"API\" fails twice, then works; sleeping is replaced by a log line.\nimport random\n\nrandom.seed(7)\ncalls = {\"n\": 0}\n\ndef fetch_page(page: int) -> list[str]:\n    calls[\"n\"] += 1\n    if calls[\"n\"] <= 2:\n        raise TimeoutError(\"upstream timed out\")\n    return [f\"O{100000 + page * 10 + i}\" for i in range(3)]\n\ndef with_retries(fn, *args, attempts=5, base=1.0, cap=30.0):\n    for attempt in range(1, attempts + 1):\n        try:\n            return fn(*args)\n        except TimeoutError as e:\n            if attempt == attempts:\n                raise\n            wait = min(cap, base * 2 ** (attempt - 1)) * random.uniform(0.5, 1.0)\n            print(f\"attempt {attempt} failed ({e}); would wait {wait:.2f}s\")\n\nprint(with_retries(fetch_page, 1))",
+  "output": "attempt 1 failed (upstream timed out); would wait 0.66s\nattempt 2 failed (upstream timed out); would wait 1.15s\n['O100010', 'O100011', 'O100012']",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py08": {
+  "sha": "be80721851cb8d504a9b8d93d70fb34d454d4fb0d039a2219744ca200c42cdcc",
+  "command": "# Structured logs: one JSON object per line, with the run id on every line.\nimport json, logging, sys\n\nclass JsonFormatter(logging.Formatter):\n    def format(self, record):\n        out = {\"level\": record.levelname, \"msg\": record.getMessage(), \"run_id\": getattr(record, \"run_id\", None)}\n        out.update(getattr(record, \"fields\", {}))\n        return json.dumps(out)\n\nlog = logging.getLogger(\"synframart.load\")\nhandler = logging.StreamHandler(sys.stdout)\nhandler.setFormatter(JsonFormatter())\nlog.addHandler(handler)\nlog.setLevel(logging.INFO)\nctx = {\"run_id\": \"daily_sales__2026-11-07\"}\n\nrows = sum(1 for _ in open(\"orders.csv\", encoding=\"utf-8\")) - 1\nlog.info(\"read file\", extra={**ctx, \"fields\": {\"file\": \"orders.csv\", \"rows\": rows}})\nids = {line.split(\",\")[0] for line in list(open(\"orders.csv\", encoding=\"utf-8\"))[1:]}\nlog.warning(\"duplicate versions dropped\", extra={**ctx, \"fields\": {\"rows\": rows - len(ids)}})\nlog.info(\"load finished\", extra={**ctx, \"fields\": {\"orders\": len(ids)}})",
+  "output": "{\"level\": \"INFO\", \"msg\": \"read file\", \"run_id\": \"daily_sales__2026-11-07\", \"file\": \"orders.csv\", \"rows\": 2065}\n{\"level\": \"WARNING\", \"msg\": \"duplicate versions dropped\", \"run_id\": \"daily_sales__2026-11-07\", \"rows\": 65}\n{\"level\": \"INFO\", \"msg\": \"load finished\", \"run_id\": \"daily_sales__2026-11-07\", \"orders\": 2000}",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py09": {
+  "sha": "406d6ab4a51f7a60cf10c0cc34085a1ab3019e67ddc1abecfd6691aecf0e4680",
+  "command": "# pandas 3 (Copy-on-Write): chained assignment no longer changes the frame.\nimport warnings\nimport pandas as pd\nwarnings.simplefilter(\"ignore\")\n\ndf = pd.read_csv(\"customers.csv\", usecols=[\"customer_id\", \"city\"]).head(3)\ndf.loc[1, \"city\"] = None\ndf[\"city\"].fillna(\"Unknown\", inplace=True)        # chained: changes a temporary copy\nprint(\"after chained fillna :\", df[\"city\"].isna().sum(), \"missing\")\ndf[\"city\"] = df[\"city\"].fillna(\"Unknown\")          # assign the result back\nprint(\"after assigning back :\", df[\"city\"].isna().sum(), \"missing\")\nprint(\"pandas\", pd.__version__)",
+  "output": "after chained fillna : 1 missing\nafter assigning back : 0 missing\npandas 3.1.2",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py11": {
+  "sha": "d0147c145be935a712f348da0c536547e10c9aeb314892b56e809c34081dc8c8",
+  "command": "# Parquet: write the orders with a schema, then read only the metadata.\nimport pyarrow.csv as pv\nimport pyarrow.parquet as pq\n\ntable = pv.read_csv(\"orders.csv\")\npq.write_table(table, \"orders.parquet\", row_group_size=500, compression=\"zstd\")\nmeta = pq.ParquetFile(\"orders.parquet\").metadata\nprint(\"rows:\", meta.num_rows, \"| row groups:\", meta.num_row_groups, \"| columns:\", meta.num_columns)\nprint(pq.read_schema(\"orders.parquet\").to_string(show_schema_metadata=False))\nrg = meta.row_group(0).column(4)\nprint(\"row group 0, column\", rg.path_in_schema, \"| min:\", rg.statistics.min, \"| max:\", rg.statistics.max)",
+  "output": "rows: 2065 | row groups: 5 | columns: 7\norder_id: string\ncustomer_id: string\norder_ts: timestamp[ms, tz=UTC]\nchannel: string\nstatus: string\ntotal_inr: int64\nupdated_at: timestamp[ms, tz=UTC]\nrow group 0, column status | min: cancelled | max: returned",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "py12": {
+  "sha": "53bf933dcd08b9985b888811b8e882e686f83f3927a304925e51cea1aede4a60",
+  "command": "# Load each file once: a manifest of file name + checksum makes re-runs safe.\nimport hashlib, json, os\n\nMANIFEST = \"loaded_files.json\"\n\ndef sha256(path):\n    return hashlib.sha256(open(path, \"rb\").read()).hexdigest()[:12]\n\ndef load_new_files(files):\n    done = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}\n    loaded = []\n    for f in files:\n        digest = sha256(f)\n        if done.get(f) == digest:\n            continue                      # same file, same content: skip\n        loaded.append(f)                  # (the real load would go here)\n        done[f] = digest\n    json.dump(done, open(MANIFEST, \"w\"), indent=1, sort_keys=True)\n    return loaded\n\nfiles = [\"orders.csv\", \"orders_2026-11-08.csv\"]\nprint(\"first run :\", load_new_files(files))\nprint(\"second run:\", load_new_files(files))\nwith open(\"orders_2026-11-08.csv\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"O999999,C0001,2026-11-08T23:00:00+05:30,app,placed,499,2026-11-08T23:00:00+05:30\\n\")\nprint(\"after a late row was appended:\", load_new_files(files))",
+  "output": "first run : ['orders.csv', 'orders_2026-11-08.csv']\nsecond run: []\nafter a late row was appended: ['orders_2026-11-08.csv']",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sp07": {
+  "sha": "6289432f98ea2a6cd9dbbd438ae666c6c1298dafd01a1bd915d867e7ccbd7ebe",
+  "command": "# Find skew before Spark does: how uneven are the join keys on 6 Nov?\n# (Spark is not run here; the same counts tell you which key will make one\n# task run far longer than the others after a shuffle.)\nimport duckdb\nduckdb.sql(\"\"\"\n  with lines as (\n    select i.product_id\n    from read_csv('order_items.csv') i\n    join (select distinct order_id, order_ts from read_csv('orders.csv')) o using (order_id)\n    where cast(timezone('Asia/Kolkata', cast(o.order_ts as timestamptz)) as date) = date '2026-11-06'\n  ), counts as (select product_id, count(*) as lines from lines group by product_id)\n  select count(*) as keys, sum(lines) as lines, max(lines) as biggest_key,\n         round(median(lines), 1) as median_key,\n         round(max(lines) / median(lines), 1) as biggest_vs_median,\n         arg_max(product_id, lines) as hot_key\n  from counts\n\"\"\").show()",
+  "output": "┌───────┬────────┬─────────────┬────────────┬───────────────────┬─────────┐\n│ keys  │ lines  │ biggest_key │ median_key │ biggest_vs_median │ hot_key │\n│ int64 │ int128 │    int64    │   double   │      double       │ varchar │\n├───────┼────────┼─────────────┼────────────┼───────────────────┼─────────┤\n│    48 │    821 │         234 │        9.0 │              26.0 │ P017    │\n└───────┴────────┴─────────────┴────────────┴───────────────────┴─────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq01": {
+  "sha": "5fa0fbae1ca612c6ad8b37fc1b1bbc0f32e9fd76f0b55a18a41e0ddc21e54d17",
+  "command": "# How many rows in orders.csv are exact duplicates of another row?\nimport duckdb\nduckdb.sql(\"\"\"\n  with o as (select * from read_csv('orders.csv'))\n  select (select count(*) from o)                    as rows_in_file,\n         (select count(*) from (select distinct * from o)) as distinct_rows,\n         (select count(distinct order_id) from o)    as distinct_orders\n\"\"\").show()",
+  "output": "┌──────────────┬───────────────┬─────────────────┐\n│ rows_in_file │ distinct_rows │ distinct_orders │\n│    int64     │     int64     │      int64      │\n├──────────────┼───────────────┼─────────────────┤\n│         2065 │          2040 │            2000 │\n└──────────────┴───────────────┴─────────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq02": {
+  "sha": "b2836414a2812037d90a34d61046965a2ef0ad66a79728d295676bd8a1e7f4d7",
+  "command": "# Keep only the latest version of each order (the extract re-sends old ones).\nimport duckdb\nduckdb.sql(\"\"\"\n  create view orders_latest as\n  select * from read_csv('orders.csv')\n  qualify row_number() over (partition by order_id order by updated_at desc) = 1\n\"\"\")\nduckdb.sql(\"select count(*) as orders, count(distinct order_id) as distinct_ids from orders_latest\").show()\nduckdb.sql(\"select status, count(*) as orders from orders_latest group by status order by orders desc\").show()",
+  "output": "┌────────┬──────────────┐\n│ orders │ distinct_ids │\n│ int64  │    int64     │\n├────────┼──────────────┤\n│   2000 │         2000 │\n└────────┴──────────────┘\n\n┌───────────┬────────┐\n│  status   │ orders │\n│  varchar  │ int64  │\n├───────────┼────────┤\n│ delivered │   1094 │\n│ shipped   │    451 │\n│ placed    │    295 │\n│ cancelled │    114 │\n│ returned  │     46 │\n└───────────┴────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq03": {
+  "sha": "f9edb20eb6cdcecd42c0aaad563f57c7ea3d662a1e33515cd097471e13b79ea8",
+  "command": "# Revenue per day (IST) and its running total for the week.\nimport duckdb\nduckdb.sql(\"\"\"\n  with o as (\n    select *, cast(timezone('Asia/Kolkata', cast(order_ts as timestamptz)) as date) as order_date\n    from read_csv('orders.csv')\n    qualify row_number() over (partition by order_id order by updated_at desc) = 1\n  )\n  select order_date, sum(total_inr) as revenue_inr,\n         sum(sum(total_inr)) over (order by order_date) as running_total_inr\n  from o where status <> 'cancelled'\n  group by order_date order by order_date\n\"\"\").show()",
+  "output": "┌────────────┬─────────────┬───────────────────┐\n│ order_date │ revenue_inr │ running_total_inr │\n│    date    │   int128    │      int128       │\n├────────────┼─────────────┼───────────────────┤\n│ 2026-11-01 │     1065418 │           1065418 │\n│ 2026-11-02 │     1286505 │           2351923 │\n│ 2026-11-03 │     1234269 │           3586192 │\n│ 2026-11-04 │     1224172 │           4810364 │\n│ 2026-11-05 │      603349 │           5413713 │\n│ 2026-11-06 │      899182 │           6312895 │\n│ 2026-11-07 │     1256396 │           7569291 │\n└────────────┴─────────────┴───────────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq04": {
+  "sha": "4c77605acaf7179604734688ee8da0e2d7beefc90170611e7f885c031464977a",
+  "command": "# Top 3 products by units sold in each category (ties share a rank).\nimport duckdb\nduckdb.sql(\"\"\"\n  with units as (\n    select p.category, p.product_name, sum(i.quantity) as units\n    from read_csv('order_items.csv') i join read_csv('products.csv') p using (product_id)\n    group by all\n  )\n  select category, dense_rank() over (partition by category order by units desc) as rnk,\n         product_name, units\n  from units\n  qualify rnk <= 3\n  order by category, rnk, product_name\n\"\"\").show(max_rows=40)",
+  "output": "┌─────────────┬───────┬────────────────────────────────┬────────┐\n│  category   │  rnk  │          product_name          │ units  │\n│   varchar   │ int64 │            varchar             │ int128 │\n├─────────────┼───────┼────────────────────────────────┼────────┤\n│ Books       │     1 │ SynfraMart Cookbook            │    138 │\n│ Books       │     2 │ SynfraMart Python Workbook     │    137 │\n│ Books       │     3 │ SynfraMart Exam Guide          │    135 │\n│ Electronics │     1 │ SynfraMart Laptop Sleeve 14in  │    151 │\n│ Electronics │     2 │ SynfraMart Earbuds             │    144 │\n│ Electronics │     3 │ SynfraMart Power Bank 10000mAh │    141 │\n│ Fashion     │     1 │ SynfraMart Cotton Kurta        │    424 │\n│ Fashion     │     2 │ SynfraMart Running Shoes       │    297 │\n│ Fashion     │     3 │ SynfraMart Denim Jeans         │    142 │\n│ Grocery     │     1 │ SynfraMart Jaggery 1kg         │    155 │\n│ Grocery     │     2 │ SynfraMart Basmati Rice 5kg    │    142 │\n│ Grocery     │     2 │ SynfraMart Toor Dal 1kg        │    142 │\n│ Grocery     │     3 │ SynfraMart Filter Coffee 500g  │    138 │\n│ Home        │     1 │ SynfraMart Table Runner        │    138 │\n│ Home        │     2 │ SynfraMart Curtain Set         │    135 │\n│ Home        │     2 │ SynfraMart Door Mat            │    135 │\n│ Home        │     3 │ SynfraMart Plant Pot           │    127 │\n│ Kitchen     │     1 │ SynfraMart Spice Box           │    147 │\n│ Kitchen     │     2 │ SynfraMart Chopping Board      │    133 │\n│ Kitchen     │     2 │ SynfraMart Tiffin Box          │    133 │\n│ Kitchen     │     3 │ SynfraMart Glass Jar Set       │    132 │\n└─────────────┴───────┴────────────────────────────────┴────────┘\n  21 rows                                             4 columns",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq05": {
+  "sha": "731888f53f3f971942f1393b4370cdcd0532ee6d1ebf8e0ffdbb352d8c02899b",
+  "command": "# Orders per day and the change from the day before: find the bad day.\nimport duckdb\nduckdb.sql(\"\"\"\n  with daily as (\n    select cast(timezone('Asia/Kolkata', cast(order_ts as timestamptz)) as date) as order_date,\n           count(distinct order_id) as orders\n    from read_csv('orders.csv') group by 1\n  )\n  select order_date, orders,\n         orders - lag(orders) over (order by order_date) as change,\n         round(100.0 * orders / avg(orders) over (), 1) as pct_of_week_avg\n  from daily order by order_date\n\"\"\").show()",
+  "output": "┌────────────┬────────┬────────┬─────────────────┐\n│ order_date │ orders │ change │ pct_of_week_avg │\n│    date    │ int64  │ int64  │     double      │\n├────────────┼────────┼────────┼─────────────────┤\n│ 2026-11-01 │    290 │   NULL │           101.5 │\n│ 2026-11-02 │    305 │     15 │           106.8 │\n│ 2026-11-03 │    298 │     -7 │           104.3 │\n│ 2026-11-04 │    312 │     14 │           109.2 │\n│ 2026-11-05 │    141 │   -171 │            49.4 │\n│ 2026-11-06 │    336 │    195 │           117.6 │\n│ 2026-11-07 │    318 │    -18 │           111.3 │\n└────────────┴────────┴────────┴─────────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq06": {
+  "sha": "6d11aa85f33a774ece70f72a838ee4dddd2be282d695db6d1b7a7adf2beb28ef",
+  "command": "# Gaps and islands: each customer's longest run of consecutive order days.\nimport duckdb\nduckdb.sql(\"\"\"\n  with days as (\n    select distinct customer_id,\n           cast(timezone('Asia/Kolkata', cast(order_ts as timestamptz)) as date) as d\n    from read_csv('orders.csv')\n  ), islands as (\n    select customer_id, d,\n           d - cast(row_number() over (partition by customer_id order by d) as integer) as grp\n    from days\n  ), runs as (\n    select customer_id, min(d) as first_day, max(d) as last_day, count(*) as days\n    from islands group by customer_id, grp\n  )\n  select customer_id, first_day, last_day, days\n  from runs where days >= 3\n  order by days desc, customer_id, first_day\n\"\"\").show(max_rows=8)",
+  "output": "┌─────────────┬────────────┬────────────┬───────┐\n│ customer_id │ first_day  │  last_day  │ days  │\n│   varchar   │    date    │    date    │ int64 │\n├─────────────┼────────────┼────────────┼───────┤\n│ C0037       │ 2026-11-01 │ 2026-11-07 │     7 │\n│ C0171       │ 2026-11-01 │ 2026-11-07 │     7 │\n│ C0254       │ 2026-11-01 │ 2026-11-07 │     7 │\n│ C0280       │ 2026-11-01 │ 2026-11-07 │     7 │\n│   ·         │     ·      │     ·      │     · │\n│   ·         │     ·      │     ·      │     · │\n│   ·         │     ·      │     ·      │     · │\n│ C0390       │ 2026-11-01 │ 2026-11-03 │     3 │\n│ C0390       │ 2026-11-05 │ 2026-11-07 │     3 │\n│ C0397       │ 2026-11-01 │ 2026-11-03 │     3 │\n│ C0400       │ 2026-11-03 │ 2026-11-05 │     3 │\n└─────────────┴────────────┴────────────┴───────┘\n  133 rows (8 shown)                  4 columns",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq07": {
+  "sha": "499a282a39d96cb19b8410bb69d3cb2c848248b4ed033a829c7fef18fd2a8307",
+  "command": "# Sessionise the clickstream: a new session starts after 30 minutes of quiet.\n# (The app's own session_id is ignored here on purpose.)\nimport duckdb\nduckdb.sql(\"\"\"\n  with e as (\n    select distinct event_id, customer_id, cast(event_ts as timestamptz) as ts\n    from read_json('clickstream.jsonl') where customer_id is not null\n  ), marked as (\n    select *, case when ts - lag(ts) over (partition by customer_id order by ts)\n                        <= interval 30 minute then 0 else 1 end as new_session\n    from e\n  ), numbered as (\n    select *, sum(new_session) over (partition by customer_id order by ts) as session_no\n    from marked\n  )\n  select count(distinct customer_id) as customers,\n         count(distinct (customer_id, session_no)) as sessions,\n         round(count(*) / count(distinct (customer_id, session_no)), 2) as events_per_session\n  from numbered\n\"\"\").show()",
+  "output": "┌───────────┬──────────┬────────────────────┐\n│ customers │ sessions │ events_per_session │\n│   int64   │  int64   │       double       │\n├───────────┼──────────┼────────────────────┤\n│       285 │      503 │               5.38 │\n└───────────┴──────────┴────────────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq08": {
+  "sha": "85a4bf58588715c146410310ef14c14ab1da463ceafb2c00ed0e6bf367a9ca88",
+  "command": "# Funnel for 7 Nov: how many sessions reached each step?\nimport duckdb\nduckdb.sql(\"\"\"\n  with steps as (\n    select session_id,\n           max(event_type = 'product_view')   as viewed,\n           max(event_type = 'add_to_cart')    as carted,\n           max(event_type = 'checkout_start') as checkout,\n           max(event_type = 'purchase')       as purchased\n    from read_json('clickstream.jsonl') group by session_id\n  )\n  select count(*) as sessions,\n         count(*) filter (viewed)    as viewed_product,\n         count(*) filter (carted)    as added_to_cart,\n         count(*) filter (checkout)  as started_checkout,\n         count(*) filter (purchased) as purchased,\n         round(100.0 * count(*) filter (purchased) / count(*), 1) as conversion_pct\n  from steps\n\"\"\").show()",
+  "output": "┌──────────┬────────────────┬───────────────┬──────────────────┬───────────┬────────────────┐\n│ sessions │ viewed_product │ added_to_cart │ started_checkout │ purchased │ conversion_pct │\n│  int64   │     int64      │     int64     │      int64       │   int64   │     double     │\n├──────────┼────────────────┼───────────────┼──────────────────┼───────────┼────────────────┤\n│      900 │            900 │           318 │              186 │       129 │           14.3 │\n└──────────┴────────────────┴───────────────┴──────────────────┴───────────┴────────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq09": {
+  "sha": "7ef7401273ec0ae687ec25c7aaf233d6b6891e4e7daf9c47d9f89f53b53ed363",
+  "command": "# CTEs as named steps: average order value by customer segment (IST week).\nimport duckdb\nduckdb.sql(\"\"\"\n  with orders as (            -- step 1: one row per order\n    select * from read_csv('orders.csv')\n    qualify row_number() over (partition by order_id order by updated_at desc) = 1\n  ), valid as (               -- step 2: business rule\n    select * from orders where status not in ('cancelled', 'returned')\n  ), joined as (              -- step 3: add the segment\n    select v.*, c.segment from valid v join read_csv('customers.csv') c using (customer_id)\n  )\n  select segment, count(*) as orders, round(avg(total_inr), 0) as avg_order_inr\n  from joined group by segment order by avg_order_inr desc, segment\n\"\"\").show()",
+  "output": "┌─────────┬────────┬───────────────┐\n│ segment │ orders │ avg_order_inr │\n│ varchar │ int64  │    double     │\n├─────────┼────────┼───────────────┤\n│ new     │    728 │        4181.0 │\n│ regular │    889 │        3926.0 │\n│ vip     │    220 │        3781.0 │\n└─────────┴────────┴───────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq10": {
+  "sha": "0cc458ffdb0a53982e5bf50efe4705447a1ddb506d1df4d91add8d0c4bb3d4e5",
+  "command": "# Incremental load: MERGE the 8 Nov batch into the orders table.\nimport duckdb\ncon = duckdb.connect()\ncon.sql(\"\"\"create table orders as select * from read_csv('orders.csv')\n           qualify row_number() over (partition by order_id order by updated_at desc) = 1\"\"\")\ncon.sql(\"create table batch as select * from read_csv('orders_2026-11-08.csv')\")\nprint(\"before:\", con.sql(\"select count(*) from orders\").fetchall()[0][0], \"orders\")\ncon.sql(\"\"\"\n  merge into orders as t\n  using batch as s\n  on t.order_id = s.order_id\n  when matched and s.updated_at > t.updated_at then update set status = s.status, updated_at = s.updated_at\n  when not matched then insert *\n\"\"\")\nprint(\"after: \", con.sql(\"select count(*) from orders\").fetchall()[0][0], \"orders\")\n# Run the same MERGE again: nothing changes (idempotent).\ncon.sql(\"\"\"\n  merge into orders as t using batch as s on t.order_id = s.order_id\n  when matched and s.updated_at > t.updated_at then update set status = s.status, updated_at = s.updated_at\n  when not matched then insert *\n\"\"\")\nprint(\"re-run:\", con.sql(\"select count(*) from orders\").fetchall()[0][0], \"orders\")\n# What the MERGE did: rows that now carry a batch row's updated_at.\ncon.sql(\"\"\"select case when s.order_id in (select order_id from read_csv('orders.csv')) then 'updated' else 'inserted' end as action,\n                  t.status, count(*) as orders\n           from batch s join orders t on t.order_id = s.order_id and t.updated_at = s.updated_at\n           group by all order by action, t.status\"\"\").show()",
+  "output": "before: 2000 orders\nafter:  2100 orders\nre-run: 2100 orders\n┌──────────┬───────────┬────────┐\n│  action  │  status   │ orders │\n│ varchar  │  varchar  │ int64  │\n├──────────┼───────────┼────────┤\n│ inserted │ placed    │    100 │\n│ updated  │ delivered │     27 │\n│ updated  │ returned  │      3 │\n└──────────┴───────────┴────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq11": {
+  "sha": "909c2fbf929df32b5fe04f64ad1df6d7d333d044ff01404863f73cc5ef418079",
+  "command": "// SQLite upsert (INSERT ... ON CONFLICT), the pattern behind many\n// \"load the latest state\" jobs. Runs with Node.js's built-in node:sqlite.\nimport { DatabaseSync } from \"node:sqlite\";\nimport { readFileSync } from \"node:fs\";\n\nconst rows = (file) => {\n  const [head, ...lines] = readFileSync(file, \"utf8\").trim().split(\"\\n\");\n  const cols = head.split(\",\");\n  return lines.map((l) => Object.fromEntries(l.split(\",\").map((v, i) => [cols[i], v])));\n};\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(`create table orders (order_id text primary key, status text, updated_at text)`);\nconst upsert = db.prepare(`\n  insert into orders (order_id, status, updated_at) values (?, ?, ?)\n  on conflict (order_id) do update set status = excluded.status, updated_at = excluded.updated_at\n  where excluded.updated_at > orders.updated_at`);\nconst load = (file) => { db.exec(\"begin\"); for (const r of rows(file)) upsert.run(r.order_id, r.status, r.updated_at); db.exec(\"commit\"); };\n\nload(\"orders.csv\");\nconsole.log(\"after orders.csv:\", db.prepare(\"select count(*) as n from orders\").get().n, \"orders\");\nload(\"orders_2026-11-08.csv\");\nconsole.log(\"after the 8 Nov batch:\", db.prepare(\"select count(*) as n from orders\").get().n, \"orders\");\nload(\"orders_2026-11-08.csv\");\nconsole.log(\"after loading it again:\", db.prepare(\"select count(*) as n from orders\").get().n, \"orders\");\nfor (const r of db.prepare(`select status, count(*) as n from orders group by status order by status`).all()) console.log(`  ${r.status}: ${r.n}`);",
+  "output": "after orders.csv: 2000 orders\nafter the 8 Nov batch: 2100 orders\nafter loading it again: 2100 orders\n  cancelled: 114\n  delivered: 1121\n  placed: 395\n  returned: 49\n  shipped: 421",
+  "exit": 0,
+  "engine": "node:sqlite (Node.js 24.16.0, SQLite 3.53.0)",
+  "date": "2026-12-27"
+ },
+ "sq12": {
+  "sha": "2681aeb37276d251c7df6ec5e1a2299a95cd4b655f9aaa096dd035a51f82e7fa",
+  "command": "# Reconcile: do order header totals equal the sum of their lines?\nimport duckdb\nduckdb.sql(\"\"\"\n  with o as (select * from read_csv('orders.csv')\n             qualify row_number() over (partition by order_id order by updated_at desc) = 1),\n       l as (select order_id, sum(quantity * unit_price_inr) as lines_inr\n             from read_csv('order_items.csv') group by order_id)\n  select o.order_id, o.total_inr, l.lines_inr, o.total_inr - l.lines_inr as diff_inr\n  from o join l using (order_id)\n  where o.total_inr <> l.lines_inr\n  order by o.order_id\n\"\"\").show()",
+  "output": "┌──────────┬───────────┬───────────┬──────────┐\n│ order_id │ total_inr │ lines_inr │ diff_inr │\n│ varchar  │   int64   │  int128   │  int128  │\n├──────────┼───────────┼───────────┼──────────┤\n│ O100038  │      1097 │       997 │      100 │\n│ O100412  │      2429 │      2329 │      100 │\n│ O100903  │      8105 │      8005 │      100 │\n│ O101334  │      4587 │      4487 │      100 │\n│ O101891  │      5836 │      5736 │      100 │\n└──────────┴───────────┴───────────┴──────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq13": {
+  "sha": "b28b175135fd5d5884ed987e5e0fb01e1b340644a0e30b5efeb513b7d2b81c8f",
+  "command": "# Orphans: orders whose customer does not exist, and orders with no lines.\nimport duckdb\nduckdb.sql(\"\"\"\n  select o.order_id, o.customer_id\n  from read_csv('orders.csv') o\n  anti join read_csv('customers.csv') c using (customer_id)\n  group by all order by o.order_id\n\"\"\").show()\nduckdb.sql(\"\"\"\n  select count(*) as orders_without_lines\n  from (select distinct order_id from read_csv('orders.csv')) o\n  anti join read_csv('order_items.csv') i using (order_id)\n\"\"\").show()",
+  "output": "┌──────────┬─────────────┐\n│ order_id │ customer_id │\n│ varchar  │   varchar   │\n├──────────┼─────────────┤\n│ O100121  │ C9999       │\n│ O100778  │ C9999       │\n│ O101501  │ C9999       │\n└──────────┴─────────────┘\n\n┌──────────────────────┐\n│ orders_without_lines │\n│        int64         │\n├──────────────────────┤\n│                    0 │\n└──────────────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq14": {
+  "sha": "2a774b9e9150a3b569875d768f8da5712c39280ecd704ae384a380bc70edd0eb",
+  "command": "# Read a query plan: what runs first, and where the join and filter go.\nimport duckdb\ncon = duckdb.connect()\ncon.sql(\"create table orders as select * from read_csv('orders.csv')\")\ncon.sql(\"create table items as select * from read_csv('order_items.csv')\")\nplan = con.sql(\"\"\"\n  explain\n  select o.channel, sum(i.quantity) as units\n  from orders o join items i using (order_id)\n  where o.status = 'delivered'\n  group by o.channel\n\"\"\").fetchall()[0][1]\nprint(plan)",
+  "output": "╭─ Projection ─────────────────────────────╮\n│ Projections:                             │\n│ __internal_decompress_string(#0), #1     │\n│ ~2 rows                                  │\n╰─────────────────────┬────────────────────╯\n╭─ Hash Group By ─────┴────────────────────╮\n│ Groups: #0                               │\n│ Aggregates: sum(#1)                      │\n│ ~2 rows                                  │\n╰─────────────────────┬────────────────────╯\n╭─ Projection ────────┴────────────────────╮\n│ Projections: channel, quantity           │\n│ ~601 rows                                │\n╰─────────────────────┬────────────────────╯\n╭─ Projection ────────┴────────────────────╮\n│ Projections:                             │\n│ #0,                                      │\n│ __internal_compress_string_uinteger(#1)  │\n│ ~601 rows                                │\n╰─────────────────────┬────────────────────╯\n╭─ Hash Join ─────────┴────────────────────╮\n│ Join Type: INNER                         │\n│ Conditions: order_id = order_id          │\n│ ~601 rows                                │\n╰─────────────────────┬────────────────────╯\n                      ├───────────────────────────────────────╮\n╭─ Seq Scan ──────────┴────────────────────╮  ╭─ Seq Scan ────┴───────────────╮\n│ Table: memory.main.items                 │  │ Table: memory.main.orders     │\n│ Type: Sequential Scan                    │  │ Type: Sequential Scan         │\n│ Projections: order_id, quantity          │  │ Projections: order_id,        │\n│ ~5,039 rows                              │  │              channel          │\n╰──────────────────────────────────────────╯  │ Filters: status = 'delivered' │\n                                              │ ~413 rows                     │\n                                              ╰───────────────────────────────╯",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq16": {
+  "sha": "e61944419e54c64a0ff213cf9617c4a1222eb9975a3615089e95d0b5696ae712",
+  "command": "# The NOT IN trap: one NULL in the list makes NOT IN return nothing.\nimport duckdb\ncon = duckdb.connect()\ncon.sql(\"create table clicks as select * from read_json('clickstream.jsonl')\")\ncon.sql(\"create table customers as select * from read_csv('customers.csv')\")\nprint(\"NOT IN    :\", con.sql(\"\"\"select count(*) from customers\n      where customer_id not in (select customer_id from clicks)\"\"\").fetchall()[0][0])\nprint(\"NOT EXISTS:\", con.sql(\"\"\"select count(*) from customers c\n      where not exists (select 1 from clicks k where k.customer_id = c.customer_id)\"\"\").fetchall()[0][0])\nprint(\"nulls in clicks.customer_id:\", con.sql(\"select count(*) from clicks where customer_id is null\").fetchall()[0][0])",
+  "output": "NOT IN    : 0\nNOT EXISTS: 115\nnulls in clicks.customer_id: 2039",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq18": {
+  "sha": "0a2c5edd8ffe4385c0b1294f9a704ffd000421f05c8c3bff615feb892f098525",
+  "command": "# Pivot: successful payment amount by method and day (IST), with FILTER.\nimport duckdb\nduckdb.sql(\"\"\"\n  select cast(timezone('Asia/Kolkata', cast(paid_ts as timestamptz)) as date) as paid_date,\n         sum(amount_inr) filter (where method = 'upi')        as upi_inr,\n         sum(amount_inr) filter (where method = 'card')       as card_inr,\n         sum(amount_inr) filter (where method = 'netbanking') as netbanking_inr,\n         sum(amount_inr) filter (where method = 'cod')        as cod_inr\n  from read_csv('payments.csv')\n  where status = 'success'\n  group by paid_date order by paid_date\n\"\"\").show()",
+  "output": "┌────────────┬─────────┬──────────┬────────────────┬─────────┐\n│ paid_date  │ upi_inr │ card_inr │ netbanking_inr │ cod_inr │\n│    date    │ int128  │  int128  │     int128     │ int128  │\n├────────────┼─────────┼──────────┼────────────────┼─────────┤\n│ 2026-11-01 │  641192 │   242372 │          79461 │    NULL │\n│ 2026-11-02 │  655614 │   339287 │         137888 │    NULL │\n│ 2026-11-03 │  732864 │   323899 │          55284 │  102293 │\n│ 2026-11-04 │  727396 │   265708 │          79316 │  153616 │\n│ 2026-11-05 │  314053 │   163705 │          69755 │  117985 │\n│ 2026-11-06 │  408258 │   274183 │          65534 │  146785 │\n│ 2026-11-07 │  723394 │   334592 │          61648 │    NULL │\n└────────────┴─────────┴──────────┴────────────────┴─────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq19": {
+  "sha": "74854ddc3b0ca5049b7215132e397538a6bc979890486b9d0e89e60c094f4087",
+  "command": "# Time zones: the same orders counted by UTC date and by IST date.\nimport duckdb\nduckdb.sql(\"\"\"\n  with o as (select distinct order_id, cast(order_ts as timestamptz) as ts from read_csv('orders.csv'))\n  select 'UTC date' as counted_by, cast(timezone('UTC', ts) as date) as d, count(*) as orders\n  from o where cast(timezone('UTC', ts) as date) in (date '2026-11-01', date '2026-11-02') group by all\n  union all\n  select 'IST date', cast(timezone('Asia/Kolkata', ts) as date), count(*)\n  from o where cast(timezone('Asia/Kolkata', ts) as date) in (date '2026-11-01', date '2026-11-02') group by all\n  order by counted_by, d\n\"\"\").show()",
+  "output": "┌────────────┬────────────┬────────┐\n│ counted_by │     d      │ orders │\n│  varchar   │    date    │ int64  │\n├────────────┼────────────┼────────┤\n│ IST date   │ 2026-11-01 │    290 │\n│ IST date   │ 2026-11-02 │    305 │\n│ UTC date   │ 2026-11-01 │    302 │\n│ UTC date   │ 2026-11-02 │    279 │\n└────────────┴────────────┴────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "sq20": {
+  "sha": "2b328ec76aa3f96c01fe0ff4b1636c687503e72f221edfc717d7d740643d0c06",
+  "command": "# 3-day moving average of daily orders: ROWS frame vs RANGE frame.\nimport duckdb\nduckdb.sql(\"\"\"\n  with daily as (\n    select cast(timezone('Asia/Kolkata', cast(order_ts as timestamptz)) as date) as d,\n           count(distinct order_id) as orders\n    from read_csv('orders.csv') group by 1\n  ), with_gap as (select * from daily where d <> date '2026-11-04')   -- pretend 4 Nov failed to load\n  select d, orders,\n         round(avg(orders) over (order by d rows between 2 preceding and current row), 1) as avg_3_rows,\n         round(avg(orders) over (order by d range between interval 2 day preceding and current row), 1) as avg_3_days\n  from with_gap order by d\n\"\"\").show()",
+  "output": "┌────────────┬────────┬────────────┬────────────┐\n│     d      │ orders │ avg_3_rows │ avg_3_days │\n│    date    │ int64  │   double   │   double   │\n├────────────┼────────┼────────────┼────────────┤\n│ 2026-11-01 │    290 │      290.0 │      290.0 │\n│ 2026-11-02 │    305 │      297.5 │      297.5 │\n│ 2026-11-03 │    298 │      297.7 │      297.7 │\n│ 2026-11-05 │    141 │      248.0 │      219.5 │\n│ 2026-11-06 │    336 │      258.3 │      238.5 │\n│ 2026-11-07 │    318 │      265.0 │      265.0 │\n└────────────┴────────┴────────────┴────────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "st08": {
+  "sha": "581f5110191f192d2ab0250ccab492082ea95a512f9de73336b3687381b116e1",
+  "command": "# Apply CDC events to a table: order by lsn, then create / update / delete.\nimport json\n\nevents = [json.loads(line) for line in open(\"cdc_orders.jsonl\", encoding=\"utf-8\")]\narrival = [e[\"lsn\"] for e in events]\nprint(\"events:\", len(events), \"| arrived in lsn order:\", arrival == sorted(arrival))\n\ntable = {}\nfor e in sorted(events, key=lambda e: e[\"lsn\"]):\n    if e[\"op\"] in (\"r\", \"c\", \"u\"):\n        table[e[\"after\"][\"order_id\"]] = e[\"after\"]\n    elif e[\"op\"] == \"d\":\n        table.pop(e[\"before\"][\"order_id\"], None)\nprint(\"rows after replay:\", len(table))\nfor oid in sorted(table):\n    print(\" \", oid, table[oid][\"status\"], table[oid][\"total_inr\"])\n\n# The wrong way: apply in arrival order and compare.\nwrong = {}\nfor e in events:\n    if e[\"op\"] == \"d\":\n        wrong.pop(e[\"before\"][\"order_id\"], None)\n    else:\n        wrong[e[\"after\"][\"order_id\"]] = e[\"after\"]\nprint(\"rows that differ if applied in arrival order:\", sorted(k for k in table if wrong.get(k) != table[k]))",
+  "output": "events: 27 | arrived in lsn order: False\nrows after replay: 10\n  O101701 delivered 4376\n  O101704 delivered 1539\n  O101707 delivered 2379\n  O101710 delivered 2946\n  O101713 delivered 2379\n  O101716 delivered 4216\n  O101719 placed 5244\n  O109001 placed 999\n  O109002 placed 1149\n  O109003 placed 1499\nrows that differ if applied in arrival order: ['O101704']",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "st09": {
+  "sha": "3317b891ffec0dd05bee31de184de3f9303e525196ddb91ca062c1e59eeec838",
+  "command": "# Tumbling 1-hour windows by EVENT time vs by ARRIVAL time (purchases only).\nimport json\nfrom collections import Counter\nfrom datetime import datetime\n\ndef hour(ts):\n    return datetime.fromisoformat(ts.replace(\"Z\", \"+00:00\")).strftime(\"%H:00\")\n\nseen, by_event, by_arrival = set(), Counter(), Counter()\nfor line in open(\"clickstream.jsonl\", encoding=\"utf-8\"):\n    e = json.loads(line)\n    if e[\"event_type\"] != \"purchase\" or e[\"event_id\"] in seen:\n        continue\n    seen.add(e[\"event_id\"])\n    by_event[hour(e[\"event_ts\"])] += 1\n    by_arrival[hour(e[\"received_ts\"])] += 1\nprint(\"hour(UTC)  by_event  by_arrival\")\nfor h in sorted(set(by_event) | set(by_arrival)):\n    print(f\"{h}      {by_event[h]:>8}  {by_arrival[h]:>10}\")\nprint(\"total     \", sum(by_event.values()), \"  \", sum(by_arrival.values()))",
+  "output": "hour(UTC)  by_event  by_arrival\n02:00             5           5\n03:00            13          13\n04:00             7           7\n05:00             8           8\n06:00             6           6\n07:00            10          10\n08:00             5           5\n09:00             5           5\n10:00             5           5\n11:00             8           7\n12:00             9           9\n13:00            11          12\n14:00             8           8\n15:00            15          15\n16:00             8           8\n17:00             4           4\n18:00             2           2\ntotal      129    129",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "st10": {
+  "sha": "66335428ae5dccd9e2dab263eee352f72b357b8e0c06a687656b31f24ee5e503",
+  "command": "# Late data: with a 30-minute watermark, which events would a streaming job drop?\nimport json\nfrom datetime import datetime, timedelta\n\nts = lambda s: datetime.fromisoformat(s.replace(\"Z\", \"+00:00\"))\nWATERMARK = timedelta(minutes=30)\nevents = sorted((json.loads(l) for l in open(\"clickstream.jsonl\", encoding=\"utf-8\")), key=lambda e: (e[\"received_ts\"], e[\"event_id\"]))\nmax_event_time = None\non_time = late_kept = dropped = 0\nlateness = []\nfor e in events:\n    et, rt = ts(e[\"event_ts\"]), ts(e[\"received_ts\"])\n    if max_event_time is None or et > max_event_time:\n        max_event_time = et\n    if rt - et > timedelta(minutes=5):\n        lateness.append((rt - et).total_seconds() / 60)\n    if et >= max_event_time - WATERMARK:\n        on_time += 1 if rt - et <= timedelta(minutes=5) else 0\n        late_kept += 1 if rt - et > timedelta(minutes=5) else 0\n    else:\n        dropped += 1\nprint(\"events:\", len(events))\nprint(\"arrived within 5 min:\", on_time)\nprint(\"late but inside the watermark:\", late_kept)\nprint(\"behind the watermark (dropped):\", dropped)\nprint(\"lateness of late events, minutes: min\", round(min(lateness)), \"max\", round(max(lateness)))",
+  "output": "events: 4771\narrived within 5 min: 4683\nlate but inside the watermark: 12\nbehind the watermark (dropped): 76\nlateness of late events, minutes: min 22 max 90",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "st11": {
+  "sha": "2f8b272cea7c88a89ee544e0dbe180f1c8cc2072364e8f88668c44a45561cc26",
+  "command": "# At-least-once delivery means repeats: count them, then drop them by event_id.\nimport json\nfrom collections import Counter\n\nids = Counter(json.loads(l)[\"event_id\"] for l in open(\"clickstream.jsonl\", encoding=\"utf-8\"))\nrepeats = {k: v for k, v in ids.items() if v > 1}\nprint(\"lines:\", sum(ids.values()), \"| unique events:\", len(ids), \"| repeated ids:\", len(repeats))\nprint(\"first three repeated ids:\", sorted(repeats)[:3])",
+  "output": "lines: 4771 | unique events: 4731 | repeated ids: 40\nfirst three repeated ids: ['E000008', 'E000105', 'E000202']",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ },
+ "tf02": {
+  "sha": "9de2f661cc43dc15d1d1483d9892ef550ce9a550bc219fef6958dfab32efc44b",
+  "command": "# Parquet with DuckDB: write sorted, partitioned files, then prune with a filter.\nimport duckdb\ncon = duckdb.connect()\ncon.sql(\"\"\"copy (select *, cast(timezone('Asia/Kolkata', cast(order_ts as timestamptz)) as date) as order_date\n                from read_csv('orders.csv') order by order_ts)\n           to 'orders_parquet' (format parquet, partition_by (order_date))\"\"\")\ncon.sql(\"\"\"select replace(file, '\\\\', '/') as file from glob('orders_parquet/*/*.parquet') order by file\"\"\").show()\n# Only one partition folder is read for this filter (Hive-style pruning):\ncon.sql(\"\"\"select count(*) as orders_6_nov\n           from read_parquet('orders_parquet/*/*.parquet', hive_partitioning = true)\n           where order_date = date '2026-11-06'\"\"\").show()\ncon.sql(\"\"\"select row_group_id, row_group_num_rows, path_in_schema as col, stats_min, stats_max\n           from parquet_metadata('orders_parquet/order_date=2026-11-06/*.parquet')\n           where path_in_schema = 'status'\"\"\").show()",
+  "output": "┌─────────────────────────────────────────────────────┐\n│                        file                         │\n│                       varchar                       │\n├─────────────────────────────────────────────────────┤\n│ orders_parquet/order_date=2026-11-01/data_0.parquet │\n│ orders_parquet/order_date=2026-11-02/data_0.parquet │\n│ orders_parquet/order_date=2026-11-03/data_0.parquet │\n│ orders_parquet/order_date=2026-11-04/data_0.parquet │\n│ orders_parquet/order_date=2026-11-05/data_0.parquet │\n│ orders_parquet/order_date=2026-11-06/data_0.parquet │\n│ orders_parquet/order_date=2026-11-07/data_0.parquet │\n└─────────────────────────────────────────────────────┘\n\n┌──────────────┐\n│ orders_6_nov │\n│    int64     │\n├──────────────┤\n│          344 │\n└──────────────┘\n\n┌──────────────┬────────────────────┬─────────┬───────────┬───────────┐\n│ row_group_id │ row_group_num_rows │   col   │ stats_min │ stats_max │\n│    int64     │       int64        │ varchar │  varchar  │  varchar  │\n├──────────────┼────────────────────┼─────────┼───────────┼───────────┤\n│            0 │                344 │ status  │ cancelled │ shipped   │\n└──────────────┴────────────────────┴─────────┴───────────┴───────────┘",
+  "exit": 0,
+  "engine": "DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0 and PyArrow 27.0.0 on Python 3.14.6",
+  "date": "2026-12-27"
+ }
+}

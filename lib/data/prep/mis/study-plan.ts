@@ -71,7 +71,9 @@ export const studyPlan: PrepSection = {
           md: `- Run P01–P14 in Jupyter/VS Code with the dataset; change parameters and re-run.
 - Turn P12 into your own daily script and schedule it once.
 - Senior round: prepare STAR answers for every scenario using real examples from your own work.
-- Take the mock test twice; revise every wrong answer's explanation.`,
+- Take the mock test twice; revise every wrong answer's explanation.
+
+**Next step:** if you want to build the pipelines behind the reports, continue with the [Data Engineer workbook](/prep/data-engineer): SQL at scale, Spark, Airflow, dbt and streaming on one synthetic shop's data.`,
         },
       ],
       sources: [],

@@ -1,0 +1,12 @@
+{
+ "synframart_dbt (DBT_FILES)": "4d7177d927144a0b98b808ef525572456406a8810e1e02de61f1002a98c34332",
+ "cdc_orders.jsonl": "58ece8c6c9b120dc1d72b0e02f3bef85b904d4c63d52158341ee40790d05a888",
+ "clickstream.jsonl": "38db4f4230d8f75ff09b38dcb48e4a79efed8cd99c326974b3566556179b05bf",
+ "customer_updates.csv": "047c56ff5aee2dbacd862815fe0e2781426b046b948c50c53765d9305ed1e013",
+ "customers.csv": "aa14a12a35114ac4dbfa59dda0a5a81c4e61682b8355b017476fc1914619e639",
+ "order_items.csv": "d15aba685b3a7c1603a19ed8e27fc6c2a3c2ba5cf0fbc2a54317eafbe06ad150",
+ "orders.csv": "10baeaed4bde78a6cd06e5f8ad703bd336957d70a12e15deaac140b7efcd336a",
+ "orders_2026-11-08.csv": "86a7a77f67a7e9e4dcc226a293c72a6ccd23cf275bf2e2d79a97394173a4c1a3",
+ "payments.csv": "7e6503d8b5fcff0c988863b7b543afd6ea8d7cdf41296208916c4950b702a040",
+ "products.csv": "9b3cc1fcd5f4887b5565d951c24233c98a4bdf9496b7e1d3e4aa12c344f37e92"
+}

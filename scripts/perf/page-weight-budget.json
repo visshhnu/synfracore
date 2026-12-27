@@ -898,5 +898,150 @@
     "html": 91994,
     "inlineRsc": 39230,
     "rsc": 34575
+  },
+  "/prep/data-engineer": {
+    "html": 110712,
+    "inlineRsc": 47350,
+    "rsc": 41747
+  },
+  "/prep/data-engineer/one-hour-plan": {
+    "html": 96378,
+    "inlineRsc": 43428,
+    "rsc": 38645
+  },
+  "/prep/data-engineer/doubts": {
+    "html": 123486,
+    "inlineRsc": 57635,
+    "rsc": 51828
+  },
+  "/prep/data-engineer/foundations": {
+    "html": 165325,
+    "inlineRsc": 80970,
+    "rsc": 72936
+  },
+  "/prep/data-engineer/sql": {
+    "html": 262376,
+    "inlineRsc": 130234,
+    "rsc": 118371
+  },
+  "/prep/data-engineer/python": {
+    "html": 183552,
+    "inlineRsc": 89149,
+    "rsc": 79791
+  },
+  "/prep/data-engineer/spark": {
+    "html": 189238,
+    "inlineRsc": 94145,
+    "rsc": 84590
+  },
+  "/prep/data-engineer/orchestration": {
+    "html": 180516,
+    "inlineRsc": 90942,
+    "rsc": 81490
+  },
+  "/prep/data-engineer/dbt": {
+    "html": 172243,
+    "inlineRsc": 84429,
+    "rsc": 76095
+  },
+  "/prep/data-engineer/table-formats": {
+    "html": 166467,
+    "inlineRsc": 81404,
+    "rsc": 73193
+  },
+  "/prep/data-engineer/streaming": {
+    "html": 167206,
+    "inlineRsc": 81454,
+    "rsc": 73051
+  },
+  "/prep/data-engineer/data-quality": {
+    "html": 143639,
+    "inlineRsc": 66678,
+    "rsc": 60147
+  },
+  "/prep/data-engineer/cloud-platforms": {
+    "html": 193796,
+    "inlineRsc": 101728,
+    "rsc": 91477
+  },
+  "/prep/data-engineer/troubleshooting": {
+    "html": 143623,
+    "inlineRsc": 67994,
+    "rsc": 61266
+  },
+  "/prep/data-engineer/interview-questions": {
+    "html": 178924,
+    "inlineRsc": 80732,
+    "rsc": 73072
+  },
+  "/prep/data-engineer/system-design": {
+    "html": 116259,
+    "inlineRsc": 54743,
+    "rsc": 48940
+  },
+  "/prep/data-engineer/hr-round": {
+    "html": 104550,
+    "inlineRsc": 44402,
+    "rsc": 39663
+  },
+  "/prep/data-engineer/study-plan": {
+    "html": 106485,
+    "inlineRsc": 49270,
+    "rsc": 43384
+  },
+  "/prep/data-engineer/print": {
+    "html": 89965,
+    "inlineRsc": 38986,
+    "rsc": 34653
+  },
+  "/prep/data-engineer/print/foundations": {
+    "html": 195424,
+    "inlineRsc": 103556,
+    "rsc": 92073
+  },
+  "/prep/data-engineer/print/sql": {
+    "html": 239151,
+    "inlineRsc": 124620,
+    "rsc": 112773
+  },
+  "/prep/data-engineer/print/python-spark": {
+    "html": 252716,
+    "inlineRsc": 136641,
+    "rsc": 121447
+  },
+  "/prep/data-engineer/print/orchestration-dbt": {
+    "html": 238584,
+    "inlineRsc": 129946,
+    "rsc": 115654
+  },
+  "/prep/data-engineer/print/tables-streaming": {
+    "html": 224096,
+    "inlineRsc": 120311,
+    "rsc": 107083
+  },
+  "/prep/data-engineer/print/quality-cloud": {
+    "html": 227816,
+    "inlineRsc": 124893,
+    "rsc": 111324
+  },
+  "/prep/data-engineer/print/interview": {
+    "html": 194149,
+    "inlineRsc": 105008,
+    "rsc": 92595
+  },
+  "/prep/data-engineer/print/design-plan": {
+    "html": 144082,
+    "inlineRsc": 74268,
+    "rsc": 65057
+  },
+  "/practice/prep-data-engineer-mock": {
+    "html": 185632,
+    "inlineRsc": 57318,
+    "rsc": 51575
+  },
+  "/paths/data-engineer": {
+    "html": 92903,
+    "inlineRsc": 39695,
+    "rsc": 34959
   }
 }
