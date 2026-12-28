@@ -1210,6 +1210,19 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       (data_tests, versions, dbt platform); BigQuery pricing and editions;
       the AWS, Microsoft Learn and Google Cloud certification pages; the AWS
       Quick Sight page; all read 2026-12-27/28. 393 in-memory self-tests.
+    - LESSON11b (2026-12-28) adds `certFactScan` on every
+      `public/content/**/certification.md`: a line with a pass mark ("70%
+      pass", "passing score 700", "700/1000", a "| 70%+ |" cell) or a fee
+      ("$", "Rs.", "₹", "USD", "INR" before a number) needs a dated source on
+      the same line ("read 2026-12-27"), or the page needs the
+      "_Last verified: … against official sources._" line. A "verify against
+      the official guide" hedge is not a source; the neutral wording is "Check
+      the exam format and fee on the official site". Security-page fees stay
+      with check:cert-facts. The 219 lines already there on 2026-12-28 (68
+      pages) are in `data/cert-facts-baseline.json` (file + SHA-256 of the
+      trimmed line, no text): a hit not in the baseline fails, and a baseline
+      entry that no longer matches fails as stale, so the list only shrinks.
+      409 in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -3413,8 +3426,8 @@ writeup.
   stay "Reviewed against Spark 4.3.0 docs, not executed" (no JDK; owner:
   do not install one for this). The deprecation-scan fixes for the data
   lessons are LESSON11 (below).
-- **Open (2026-12-28, LESSON11) — data lesson deprecations.** Branch
-  `fix/lesson11-data` (not merged): the 25 PREP14 scan items fixed in the
+- **Merged (2026-12-28, main 03bceec, LESSON11) — data lesson deprecations.** Branch
+  `fix/lesson11-data`: the 25 PREP14 scan items fixed in the
   data, SQL, Python, Kafka and cloud-data lessons — Airflow 3 commands,
   imports, `schedule=` and the catchup default; DEA-C01 / DP-700 named, DAS-C01
   "no longer listed" and DP-203 "retired 31 March 2025"; the Strimzi examples
@@ -3434,9 +3447,20 @@ writeup.
   whether dbt still accepts `tests:`, the Simple Auth admin-login setup, the
   KafkaTopic apiVersion in Strimzi 1.x, the migrate-on-3.x-before-4.x path,
   the dbt certification name, the DAS-C01 retirement date and the PDE
-  question count. Flagged, not changed: the "50-60 MCQ | 2 hours | 70%+"
-  format line on the Cloud Run and GKE certification pages (other Google
-  exams, not checked) and the GATE CS fee on the DBMS certification page.
+  question count. The "50-60 MCQ | 2 hours | 70%+" lines on the Cloud Run
+  and GKE certification pages and the GATE CS fee were fixed in LESSON11b.
+- **Open (2026-12-28, LESSON11b) — unsourced exam facts.** Branch
+  `fix/lesson11b-exam-facts` (not merged): the Cloud Run and GKE
+  certification pages' "50-60 MCQ | 2 hours | 70%+ | $200 USD" line (the only
+  two Google pages with it) and the GATE CS fee on the DBMS certification
+  page now read "Check the exam format and fee on the official site"; no
+  official page was read for them (owner decision 2026-12-28). 8 sourced
+  fact-corrections entries. Guard 59 `certFactScan`. **Open backlog:**
+  219 unsourced pass-mark or fee lines on 68 certification pages, listed in
+  `data/cert-facts-baseline.json` (largest: essentials/personal-finance,
+  infrastructure/kubernetes, networking and shell-scripting). Fix them in
+  batches: cite the official page with the date read, or use the neutral
+  wording, then delete the baseline entry (check:lesson-facts fails until you do).
 - **Merged (2026-12-27, main 00c1cc9, LESSON10) — security lesson
   deprecations.** Branch `fix/lesson10-security`: the 16 PREP13 deprecation-scan items
   fixed in `public/content/security` (Microsoft Sentinel / Entra ID /

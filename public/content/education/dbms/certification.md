@@ -6,7 +6,7 @@
 |------|----------|------|--------|
 | **Oracle SQL Associate (1Z0-071)** | Oracle | Check the official site | MCQ, 90 min |
 | **Microsoft DP-900** | Microsoft | Check the official site (price varies by country) | MCQ |
-| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |
+| **GATE CS** | IIT/IISc | Check the exam format and fee on the official site | MCQ + NAT, 3 hrs |
 | **NPTEL DBMS MOOC** | NPTEL | Free | Proctored exam |
 
 ---

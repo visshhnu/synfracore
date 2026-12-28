@@ -4,7 +4,7 @@
 
 **Google Cloud Professional Cloud Developer**
 
-*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*
+*Format*: Check the exam format and fee on the official site (Google Cloud certification pages at cloud.google.com/learn/certification).
 
 ## Related Certifications
 

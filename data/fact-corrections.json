@@ -31622,5 +31622,69 @@
     "source": "python.org/downloads https://www.python.org/downloads/ lists the currently supported Python 3 releases (stable-core wording change, no version claim).",
     "date": "2026-12-28",
     "note": "LESSON11 (2026-12-28): data/SQL/Python/Kafka/cloud-data lesson deprecations D1–D25 from the PREP14 scan; guarded by check:lesson-facts DATA_RULES."
+  },
+  {
+    "file": "public/content/cloud/cloud-run/certification.md",
+    "old": "60",
+    "context": "*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
+  },
+  {
+    "file": "public/content/cloud/cloud-run/certification.md",
+    "old": "70%",
+    "context": "*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
+  },
+  {
+    "file": "public/content/cloud/cloud-run/certification.md",
+    "old": "$200",
+    "context": "*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
+  },
+  {
+    "file": "public/content/cloud/gke/certification.md",
+    "old": "50",
+    "context": "*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
+  },
+  {
+    "file": "public/content/cloud/gke/certification.md",
+    "old": "60",
+    "context": "*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
+  },
+  {
+    "file": "public/content/cloud/gke/certification.md",
+    "old": "70%",
+    "context": "*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
+  },
+  {
+    "file": "public/content/cloud/gke/certification.md",
+    "old": "$200",
+    "context": "*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
+  },
+  {
+    "file": "public/content/education/dbms/certification.md",
+    "old": "1,800",
+    "context": "| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |",
+    "source": "Neutral wording, owner decision 2026-12-28: the previous format line (50-60 MCQ, 2 hours, 70%+, $200) and the GATE CS fee (Rs.1,800) had no dated official source; no official page was read for them, so the pages now say to check the exam format and fee on the official site (Google Cloud certification pages; the GATE organising institute).",
+    "date": "2026-12-28",
+    "note": "LESSON11b (2026-12-28): unsourced exam format, pass mark and fee lines replaced with neutral wording (owner decision 2026-12-28); guarded by check:lesson-facts certFactScan."
   }
 ]
