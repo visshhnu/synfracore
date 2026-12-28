@@ -3470,8 +3470,8 @@ writeup.
   change. (3) `AIAssistantClient.tsx`'s unused `model` field: fixed in
   APP1 (2026-12-23, branch `fix/app1-ai-model-field`): no longer sent;
   guard 66 `test:ai-request`.
-- **Open (2026-12-28, PREP15) — Agentic & Applied AI Engineer workbook.** Branch
-  `feat/prep15-ai-engineer` (not merged): 17 sections, 206 items, a 40-question
+- **Merged (2026-12-28, PREP15, fast-forward from 4b6bfc4) — Agentic & Applied AI Engineer workbook.** Branch
+  `feat/prep15-ai-engineer`: 17 sections, 206 items, a 40-question
   mock (`/practice/prep-ai-engineer-mock`) and the path `/paths/ai-engineer`
   ("AI Engineer (Applied & Agentic)"), on the synthetic SynfraCore Helpdesk
   data. 30 run-verified (27 every build, 3 once; 9 of them with a scripted
@@ -3481,7 +3481,7 @@ writeup.
   `/roadmaps/ai-engineer` and the llm-engineering, ai-agents, mcp, ai-evals,
   rag and ai-security lesson pages (with AI-DevOps where it was already
   linked), `/interview`, `/prep`, and the AI-DevOps workbook's links ("Build
-  side: AI Engineer workbook"). **Owner decisions to confirm:** (1) the
+  side: AI Engineer workbook"). **Owner decisions (approved 2026-12-28):** (1) the
   AI-DevOps path moved from roadmap `ai-engineer` to `sre-engineer`
   (check:paths allows one path per roadmap, and `ai-engineer` now has the
   matching AI Engineer path); (2) hub budgets, raised to the new measured
@@ -3489,9 +3489,21 @@ writeup.
   workbook" — `/prep` inlineRsc 35655 → 41752 (measured 39764), `/prep` rsc
   31597 → 36918 (measured 35160), and **`/interview`** inlineRsc 114111 →
   132614 (measured 126299), rsc 99842 → 115822 (measured 110307): `/interview`
-  renders one card per workbook and was not on the pre-approved list.
-  `/paths` stayed within budget, unchanged. The deprecation-scan fixes for
-  the AI lessons (A1–A10) are queued as LESSON12 (`fix/lesson12-ai`).
+  renders one card per workbook; this raise was approved by the owner on
+  2026-12-28 (it was not on the task's pre-approved list).
+  `/paths` stayed within budget, unchanged.
+- **Open (2026-12-28, LESSON12 queue) — AI lesson deprecations.** Branch
+  `fix/lesson12-ai` (not started). A1–A10: the PREP15 deprecation scan of
+  `public/content/ai/**` and `security/ai-security` (MCP handshake, sampling
+  and transports taught as current; OWASP list without an edition; AutoGen
+  named as current; "Claude: 200K tokens"; "temperature 0 = deterministic";
+  `langchain_community` vector stores (needs verification); the MLA-C01
+  successor code (needs verification); no regulation coverage). **A11**
+  (owner, 2026-12-28): `lib/data/prep/ai-engineer/runs/build/mc09.py` reads
+  the tool-result text by position (`r.content[0].text`); change it to
+  read the text blocks by type, then re-record its run
+  (`PREP_AIE_PYTHON=<python> node scripts/prep/aie-runs.mjs --build --only mc09`)
+  so the page, the record and `test:prep-ai-engineer` stay in step.
 - **Merged (2026-12-28, main 7b1ed1c, PREP14) — Data Engineer workbook.** Branch
   `feat/prep14-data-engineer`: 17 sections, 204 items, a
   40-question mock (`/practice/prep-data-engineer-mock`) and the path
