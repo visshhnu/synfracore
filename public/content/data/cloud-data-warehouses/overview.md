@@ -47,12 +47,14 @@ A data engineer's real job is choosing and operating a data warehouse — not me
 |---|---|
 | Already deep in GCP, want zero ops | BigQuery |
 | Already deep in AWS ecosystem | Redshift |
-| Already deep in Azure, want warehouse + big data together | Synapse |
+| Already deep in Azure, want warehouse + big data together | Synapse or Microsoft Fabric (compare both) |
 | Multi-cloud portability, or not yet locked into one cloud | Snowflake |
 
 ## Cost Model Basics
 
 - BigQuery/Snowflake/Redshift Serverless: pay primarily for **query bytes scanned** or **compute-seconds** + storage.
+> Microsoft also offers **Microsoft Fabric** (OneLake, Fabric Data Warehouse) and publishes a migration guide from Synapse dedicated SQL pools to Fabric; Microsoft's current data engineer certification, DP-700, is a Fabric one (Microsoft Learn, read 2026-12-27). Compare both for new Azure work.
+
 - Redshift (provisioned)/Synapse (dedicated pools): pay for **reserved cluster capacity**, running whether queried or not — cheaper at very high, constant utilization; wasteful at low/spiky usage.
 
 ## Where This Fits in a Data Pipeline

@@ -56,7 +56,7 @@ Python is the scripting language of DevOps. It's used for automation, infrastruc
 ## Setup — Python Environments
 
 ```bash
-# Python 3.11+ recommended
+# Use a currently supported Python 3.x (python.org/downloads lists them)
 python3 --version
 
 # Virtual environment (always use one!)

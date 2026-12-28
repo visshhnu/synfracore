@@ -77,12 +77,12 @@ CLUSTERING:
   Eliminates blocks containing non-matching values
 
 SLOT OPTIMIZATION:
-  On-demand: priced per TB processed (query cost = data scanned x rate) --
-    the commonly-cited $5/TB figure needs verification against current
-    official pricing
-  Reservations: dedicated slots for predictable workloads
-  Flex Slots: short-term slot commitment for burst capacity -- exact minimum
-    commitment duration needs verification against current docs
+  On-demand: priced per TiB processed (query cost = data scanned x rate) --
+    $6.25 per TiB, first 1 TiB per month free (pricing page read 2026-12-27;
+    varies by region)
+  Capacity: BigQuery editions (Standard, Enterprise, Enterprise Plus) with
+    reserved or autoscaled slots -- older material calls this flat-rate or
+    Flex Slots, which the editions docs no longer list
   Best practice: SELECT only columns needed (avoid SELECT *)
 
 MATERIALIZED VIEWS:

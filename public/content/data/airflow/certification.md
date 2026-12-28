@@ -8,7 +8,7 @@
 
 ## Adjacent certifications worth knowing about
 
-- **Cloud-provider data engineering certifications** (AWS Certified Data Analytics, Google's Professional Data Engineer, Azure Data Engineer Associate) — these include workflow orchestration as one topic among several (sometimes Airflow-specific if the provider offers managed Airflow, like AWS's MWAA or GCP's Cloud Composer), not a dedicated Airflow-deep-dive.
+- **Cloud-provider data engineering certifications** (AWS Certified Data Engineer – Associate (DEA-C01), Google Cloud Professional Data Engineer, Microsoft Certified: Fabric Data Engineer Associate (DP-700); AWS no longer lists the older Data Analytics – Specialty (DAS-C01) among its specialty certifications, and Microsoft retired Azure Data Engineer Associate (DP-203) on 31 March 2025 (AWS and Microsoft Learn certification pages, read 2026-12-28)) — these include workflow orchestration as one topic among several (sometimes Airflow-specific if the provider offers managed Airflow, like AWS's MWAA or GCP's Cloud Composer), not a dedicated Airflow-deep-dive.
 
 ## What the Astronomer certification actually tests
 

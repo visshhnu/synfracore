@@ -134,4 +134,4 @@ TTL (Time to Live):
 - **DynamoDB documentation** (docs.aws.amazon.com/dynamodb) — official
 - **The DynamoDB Book** (Alex DeBrie) — best single resource for DynamoDB design
 - **DynamoDB Design Patterns** (AWS re:Invent sessions on YouTube) — real examples
-- **AWS SAA-C03 / DAS-C01** — certifications that include DynamoDB heavily
+- **AWS SAA-C03 / DEA-C01 (Data Engineer – Associate)** — certifications that include DynamoDB (the older DAS-C01, Data Analytics – Specialty, is no longer listed by AWS; AWS certification pages read 2026-12-28)

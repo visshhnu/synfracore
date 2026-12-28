@@ -9,7 +9,7 @@ source spark-env/bin/activate      # Windows: spark-env\Scripts\activate
 pip install pyspark
 
 # Requires a Java runtime — Spark runs on the JVM even when driven from Python
-java -version   # needs Java 8, 11, or 17 depending on your Spark version — check compatibility
+java -version   # check: Spark 4.3.0 needs JDK 17/21/25 plus Python >= 3.11 (Spark 3.x took 8/11/17); spark.apache.org/docs/latest, read 2026-12-27
 ```
 
 ```python

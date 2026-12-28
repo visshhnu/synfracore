@@ -82,7 +82,7 @@ class DataPipeline:
     def extract(self, source_dir: Path) -> dict:
         dataframes = {}
         for csv_file in source_dir.glob("*.csv"):
-            df = pd.read_csv(csv_file, parse_dates=True, infer_datetime_format=True)
+            df = pd.read_csv(csv_file, parse_dates=True)  # infer_datetime_format was removed in pandas 3
             logger.info(f"Loaded {csv_file.name}: {df.shape}")
             dataframes[csv_file.stem] = df
         return dataframes

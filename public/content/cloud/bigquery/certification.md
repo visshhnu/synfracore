@@ -4,19 +4,19 @@
 
 **Google Cloud Professional Data Engineer**
 
-*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(exact question count, time limit, pass threshold, and price fluctuate across Google's exam updates and regions — verify against the current official exam guide before relying on these numbers)*
+*Format*: 2 hours | $200 USD (Google Cloud certification page, read 2026-12-27). Google does not publish a pass mark; the question count is not on that page *(needs verification — recheck against current source)*.
 
 ## Related Certifications
 
 - Google Associate Cloud Engineer
-- dbt Analytics Engineer
+- dbt Labs' certification exam (current name and format on getdbt.com/dbt-certification *(needs verification — recheck against current source)*)
 
 ## Key Exam Topics
 
 - BigQuery architecture: serverless, columnar storage (Dremel), separate compute+storage
 - Partitioning: PARTITION BY DATE — prune partitions to scan less data (cost!)
 - Clustering: organize data within partitions by column values (filter/group performance)
-- Slots: units of compute; on-demand (auto-scale) vs reservations (flat-rate, predictable)
+- Slots: units of compute; on-demand (per TiB scanned) vs capacity with BigQuery editions (reserved or autoscaled slots)
 - BigQuery ML: train ML models in SQL without moving data to separate service
 - Authorized views: share query results without sharing underlying table
 - Streaming inserts vs batch load: streaming is near-instant but billed per volume ingested *(exact current streaming-insert pricing needs verification against official docs)*; batch loading is free
@@ -42,7 +42,7 @@ bq show --format=prettyjson mydataset.mytable
 
 **Week 1-2**: Read official docs + overview/fundamentals sections in this platform
 **Week 3-4**: Hands-on labs (AWS free tier / Azure sandbox / GCP free tier)
-**Week 5**: Practice exams (TutorialsDojo, ExamTopics, Whizlabs)
+**Week 5**: Practice exams (TutorialsDojo, Whizlabs; skip exam-dump sites)
 **Final days**: Review weak areas + cheatsheet
 
 ## Free Study Resources
@@ -60,5 +60,5 @@ TOP TOPICS:
   BigQuery architecture: serverless, columnar storage (Dremel), separate compute+storage
   Partitioning: PARTITION BY DATE — prune partitions to scan less data (cost!)
   Clustering: organize data within partitions by column values (filter/group performance)
-  Slots: units of compute; on-demand (auto-scale) vs reservations (flat-rate, predictable)
+  Slots: units of compute; on-demand (per TiB scanned) vs capacity with BigQuery editions (reserved or autoscaled slots)
 ```

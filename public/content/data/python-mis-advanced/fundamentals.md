@@ -59,14 +59,14 @@ Task Scheduler runs one script. Airflow manages many scripts with dependencies, 
 **Do not start with Airflow.** Learn Python automation first, get it working, then move to Airflow once the dependency management and visibility are genuinely needed — month 6, not month 1.
 
 ```python
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 from datetime import datetime, timedelta
 
 default_args = {"retries": 3, "retry_delay": timedelta(minutes=5)}
 
 with DAG("weekly_mis_pipeline", start_date=datetime(2026, 1, 1),
-         schedule_interval="0 8 * * 1", default_args=default_args) as dag:
+         schedule="0 8 * * 1", default_args=default_args) as dag:  # Airflow 3: `schedule=` (`schedule_interval=` is gone)
 
     collect = PythonOperator(task_id="collect_files", python_callable=collect_team_files)
     process = PythonOperator(task_id="process_data", python_callable=build_report)

@@ -153,16 +153,57 @@ Strimzi is the CNCF Kafka Operator for Kubernetes — manages the entire Kafka c
 kubectl create namespace kafka
 kubectl apply -f https://strimzi.io/install/latest?namespace=kafka -n kafka
 
-# Deploy a 3-broker Kafka cluster
-apiVersion: kafka.strimzi.io/v1beta2
+# Deploy a 3-broker Kafka cluster in KRaft mode (Kafka 4.x has no ZooKeeper).
+# Strimzi puts replicas, roles and storage on KafkaNodePools: one pool of
+# controllers and one of brokers, as in Strimzi's kafka-persistent.yaml
+# example (read 2026-12-28; Strimzi 1.4.0 defaults to Kafka 4.4.0).
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: controller
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: prod-kafka
+spec:
+  replicas: 3
+  roles:
+    - controller
+  storage:
+    type: jbod
+    volumes:
+      - id: 0
+        type: persistent-claim
+        size: 100Gi
+        kraftMetadata: shared
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: broker
+  namespace: kafka
+  labels:
+    strimzi.io/cluster: prod-kafka
+spec:
+  replicas: 3
+  roles:
+    - broker
+  storage:
+    type: jbod
+    volumes:
+      - id: 0
+        type: persistent-claim
+        size: 100Gi
+        kraftMetadata: shared
+---
+apiVersion: kafka.strimzi.io/v1
 kind: Kafka
 metadata:
   name: prod-kafka
   namespace: kafka
 spec:
   kafka:
-    version: 3.6.0
-    replicas: 3
+    version: 4.4.0
+    metadataVersion: 4.4-IV2
     listeners:
       - name: plain
         port: 9092
@@ -179,20 +220,12 @@ spec:
       default.replication.factor: 3
       min.insync.replicas: 2
       log.retention.hours: 168     # 7 days
-    storage:
-      type: persistent-claim
-      size: 100Gi
-      class: managed-premium
-  zookeeper:
-    replicas: 3
-    storage:
-      type: persistent-claim
-      size: 20Gi
   entityOperator:
     topicOperator: {}    # Manages KafkaTopic CRDs
     userOperator: {}     # Manages KafkaUser CRDs
 
 # Create topic via CRD
+# KafkaTopic apiVersion: check your Strimzi release's topic example (needs verification — recheck against current source)
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
 metadata:

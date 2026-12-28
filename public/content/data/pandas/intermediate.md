@@ -77,18 +77,23 @@ df['has_promo'] = df['code'].str.startswith('PROMO')
 ## Merging Strategies
 
 ```python
-# Fuzzy join (merge on similar but not exact strings)
-# pip install fuzzymatch
-import fuzzymatch
+# Fuzzy join (merge on similar but not exact strings) with the standard library
+import difflib
 
-# When you have "Microsoft Corp" and "Microsoft Corporation"
-result = fuzzymatch.join_left(
-    left=df_orders,
-    right=df_accounts,
-    left_on='company_name',
-    right_on='account_name',
-    threshold=0.8  # 80% similarity required
-)
+# When you have "Synfra Traders Pvt Ltd" and "Synfra Traders Private Limited"
+df_orders = pd.DataFrame({"company_name": ["Synfra Traders Pvt Ltd", "Lakeview Foods"]})
+df_accounts = pd.DataFrame({"account_name": ["Synfra Traders Private Limited", "Blue Lake Stores"],
+                            "account_id": [101, 102]})
+
+def best_match(name, choices, cutoff=0.6):
+    hit = difflib.get_close_matches(name, choices, n=1, cutoff=cutoff)  # 0.6 = minimum similarity ratio
+    return hit[0] if hit else None
+
+choices = df_accounts["account_name"].tolist()
+df_orders["account_name"] = df_orders["company_name"].apply(best_match, choices=choices)
+result = df_orders.merge(df_accounts, on="account_name", how="left")
+# Synfra Traders Pvt Ltd -> account 101; Lakeview Foods has no close match -> NaN
+# (for large tables, dedicated libraries such as rapidfuzz are faster)
 
 # Time-based merge (asof merge) — match nearest timestamp
 # Useful for joining trades with market prices

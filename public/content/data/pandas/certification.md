@@ -68,5 +68,5 @@ PANDAS ESSENTIALS:
   Clean: dropna/fillna/drop_duplicates/str.strip/astype
   Aggregate: groupby().agg() | pivot_table | value_counts
   Merge: pd.merge(df1, df2, on="key", how="left/right/inner/outer")
-  Apply: df["col"].apply(func) | df.applymap(func)
+  Apply: df["col"].apply(func) | df.map(func)   (applymap is gone in pandas 3)
 ```

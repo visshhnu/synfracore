@@ -4,7 +4,7 @@ Unlike some Real World pages on this site that cite specific, dated, publicly-do
 
 ## The catchup backfill that overwhelmed a downstream system
 
-A common, recurring pattern: a DAG is deployed with a `start_date` set months or years in the past (sometimes copy-pasted from another DAG template without adjusting it) and `catchup` left at a permissive default — on deployment, Airflow immediately triggers a large wave of backfilled runs, all hitting the same downstream API or database simultaneously, in a way the downstream system was never sized to handle. The result ranges from a downstream rate-limit lockout to a genuine downstream outage, caused entirely by an orchestration configuration mistake, not by any actual problem in the downstream system itself.
+A common, recurring pattern: a DAG is deployed with a `start_date` set months or years in the past (sometimes copy-pasted from another DAG template without adjusting it) and `catchup` left on (the Airflow 2 default, or `catchup=True` set explicitly) — on deployment, Airflow immediately triggers a large wave of backfilled runs, all hitting the same downstream API or database simultaneously, in a way the downstream system was never sized to handle. The result ranges from a downstream rate-limit lockout to a genuine downstream outage, caused entirely by an orchestration configuration mistake, not by any actual problem in the downstream system itself.
 
 **Lesson:** `catchup`/`start_date` (see Fundamentals) aren't just scheduling-semantics trivia — a mismatched configuration is a real, common way to accidentally generate a traffic spike against a downstream system, and it's exactly why this page recommends `catchup=False` as the safer default unless backfilling is a deliberate, sized-for choice.
 

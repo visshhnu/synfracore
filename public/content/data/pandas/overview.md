@@ -165,8 +165,8 @@ df.dropna(subset=['revenue', 'date'])   # Drop rows with null in these cols
 df.dropna(thresh=5)                     # Keep rows with at least 5 non-null
 df.fillna(0)                            # Fill all nulls with 0
 df['revenue'].fillna(df['revenue'].mean())  # Fill with mean
-df.fillna(method='ffill')               # Forward fill
-df.fillna(method='bfill')               # Backward fill
+df.ffill()                              # Forward fill (pandas 3 removed fillna(method='ffill'))
+df.bfill()                              # Backward fill
 
 # Data types
 df['date'] = pd.to_datetime(df['date'])

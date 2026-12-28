@@ -63,22 +63,37 @@ kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
 
 ```yaml
 # Strimzi Operator — the standard way to run Kafka on K8s
-apiVersion: kafka.strimzi.io/v1beta2
+# Kafka 4.x has no ZooKeeper: Strimzi runs it in KRaft mode. Replicas, roles
+# and storage sit on a KafkaNodePool (here 3 nodes that are both controller
+# and broker); the Kafka resource holds the version, listeners and config.
+# From Strimzi's kafka-with-dual-role-nodes.yaml example (read 2026-12-28).
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: dual-role
+  labels: { strimzi.io/cluster: my-cluster }
+spec:
+  replicas: 3
+  roles: [controller, broker]
+  storage:
+    type: jbod
+    volumes:
+      - { id: 0, type: persistent-claim, size: 100Gi, kraftMetadata: shared }
+---
+apiVersion: kafka.strimzi.io/v1
 kind: Kafka
 metadata: { name: my-cluster }
 spec:
   kafka:
-    replicas: 3
+    version: 4.4.0
+    metadataVersion: 4.4-IV2
     listeners:
       - name: plain
         port: 9092
         type: internal
         tls: false
-    storage: { type: persistent-claim, size: 100Gi }
-  zookeeper:
-    replicas: 3
-    storage: { type: persistent-claim, size: 20Gi }
 ---
+# KafkaTopic apiVersion: check your Strimzi release's topic example (needs verification — recheck against current source)
 apiVersion: kafka.strimzi.io/v1beta2
 kind: KafkaTopic
 metadata: { name: orders, labels: { strimzi.io/cluster: my-cluster } }

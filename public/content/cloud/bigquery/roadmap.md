@@ -14,7 +14,7 @@
 
 ## Phase 2: Cost Model and Query Optimization (Week 2-4)
 
-- On-demand pricing (pay per byte scanned) vs. flat-rate/capacity-based pricing, and which workload profile actually justifies each
+- On-demand pricing (pay per byte scanned) vs. capacity-based pricing (BigQuery editions), and which workload profile actually justifies each
 - Why `SELECT *` is a genuine cost problem in BigQuery specifically (not just a style issue) — every column scanned is billed, so selecting only needed columns directly reduces cost
 - Partitioning (commonly by date) and clustering (by frequently-filtered columns) as the two primary levers for reducing bytes scanned on real queries
 - Query cost estimation before running (the dry-run/bytes-processed estimate) as a habit for any query touching a large table
@@ -33,7 +33,7 @@
 ## Phase 4: Governance and Interview Readiness (Week 5-7)
 
 - IAM at the project, dataset, and table level for controlling who can query, and the principle of least-privilege access to sensitive datasets
-- Slot allocation and reservations for organizations using flat-rate pricing, and monitoring actual slot utilization
+- Slot allocation and reservations for organizations using capacity (editions) pricing, and monitoring actual slot utilization
 - Cost controls: custom quotas, budget alerts, and query cost estimation as an organizational discipline, not just an individual habit
 - Review this course's Interview Q&A material, particularly the pricing-model and partitioning/clustering design questions
 
@@ -41,7 +41,7 @@
 
 - **Using `SELECT *` out of habit** — this is a direct, measurable cost problem in BigQuery's column-scan billing model, not just a style preference like it is in a traditional row-store database
 - **Ignoring partitioning on large, date-heavy tables** — an unpartitioned table forces every query to scan the entire table's history even when only recent data is needed
-- **Assuming flat-rate pricing is always cheaper** — it's only cost-effective at genuinely high, sustained query volume; on-demand is often cheaper for lighter or spikier usage
+- **Assuming capacity (editions) pricing is always cheaper** — it's only cost-effective at genuinely high, sustained query volume; on-demand is often cheaper for lighter or spikier usage
 - **Treating BigQuery like a traditional normalized relational warehouse** — nested/repeated fields exist specifically because BigQuery's model rewards a different, more denormalized design in many cases
 
 ## Getting Your First BigQuery-Heavy Role

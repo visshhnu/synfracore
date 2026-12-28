@@ -64,7 +64,7 @@ Design a cost-visibility platform across a multi-account AWS Organization: enfor
 
 1. Define a required-tags policy (Team/Project/Environment/Owner) and enforce it with an SCP or Config Rule that flags non-compliant resources
 2. Pull consolidated billing data via Cost Explorer's API, grouped by tag, across all member accounts
-3. Build a showback dashboard (even a simple QuickSight or Grafana view) so each team can see their own spend trend without needing account-admin access
+3. Build a showback dashboard (even a simple AWS Quick Sight — formerly Amazon QuickSight — or Grafana view) so each team can see their own spend trend without needing account-admin access
 4. Set AWS Budgets with alert thresholds (50%/80%/100% of monthly allocation) per team, notifying the team's own Slack channel — not just a central FinOps inbox nobody checks
 5. Add a monthly "commitment coverage" report: what % of steady-state usage is covered by Reserved Instances/Savings Plans vs. still running On-Demand unnecessarily
 

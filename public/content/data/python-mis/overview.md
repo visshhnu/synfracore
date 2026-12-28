@@ -53,7 +53,7 @@ Python does not replace what you know — it automates what you already do. Ever
 ```bash
 # Verify Python is installed — run in Command Prompt
 python --version
-# Should show: Python 3.11.x
+# Should show: Python 3.x.y (any currently supported 3.x release)
 
 # Install the libraries you need for MIS work
 pip install pandas openpyxl matplotlib plotly

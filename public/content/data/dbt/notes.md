@@ -37,4 +37,4 @@
 
 - Slim CI (`state:modified+`) runs only what a PR's changes could actually affect, compared against a known-good production state — essential once a project reaches real size (hundreds of models).
 - Exposures make downstream consumers (dashboards, ML pipelines) visible in the lineage graph — without them, "what would break if I changed this" is invisible tribal knowledge.
-- dbt Core (free, self-orchestrated) vs. dbt Cloud (managed, real licensing cost) is a tradeoff about who owns scheduling/CI/docs-hosting overhead, not a difference in dbt's core capability — teams with existing orchestration infrastructure (Airflow, Dagster) often prefer Core; teams without it often prefer Cloud's faster path to a working pipeline.
+- dbt Core (free, self-orchestrated) vs. dbt Cloud — now called the dbt platform — (managed, real licensing cost) is a tradeoff about who owns scheduling/CI/docs-hosting overhead, not a difference in dbt's core capability — teams with existing orchestration infrastructure (Airflow, Dagster) often prefer Core; teams without it often prefer Cloud's faster path to a working pipeline.

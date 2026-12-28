@@ -45,6 +45,8 @@ dbt test
 # Run and test in one command, in dependency order
 dbt build
 ```
+
+This installs **dbt Core v1** (the `dbt-core` package; 1.12.8 on PyPI when checked, 2026-12-27). dbt v2 reached general availability on 14 September 2026 and installs with `pip install dbt` (dbt docs, *dbt versions*, read 2026-12-27); check that page for which adapters support v2 before switching *(needs verification — recheck against current source)*.
 `dbt build` is generally the right default for local development and CI — it runs each model and then immediately tests it before moving to dependent models, so a broken model or failing test is caught immediately rather than propagating downstream and only being discovered after everything has already run.
 
 ## Project structure: staging, intermediate, marts
@@ -86,10 +88,12 @@ models:
   - name: stg_orders
     columns:
       - name: order_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: status
-        tests:
+        data_tests:
           - accepted_values:
               values: ['pending', 'shipped', 'delivered', 'cancelled']
 ```
+
+Current dbt docs name this property `data_tests:` (docs.getdbt.com, *data_tests* reference, read 2026-12-28). Older projects use `tests:`; whether your dbt version still accepts it is on the dbt deprecations page *(needs verification — recheck against current source)*.
 Built-in generic tests (`unique`, `not_null`, `accepted_values`, `relationships`) run as real SQL queries against the actual built data, failing the `dbt test`/`dbt build` run if a violation is found. This is what turns dbt from "a way to organize SQL transformations" into a real data quality gate — a broken upstream source (a new, unexpected status value appearing, a duplicate order_id from a source system bug) is caught automatically the next time the pipeline runs, rather than silently propagating incorrect data downstream into a dashboard where a stakeholder eventually notices something looks wrong, days later, with no clear trace back to the actual cause.

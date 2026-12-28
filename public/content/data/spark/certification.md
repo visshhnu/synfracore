@@ -8,7 +8,7 @@
 
 ## Adjacent certifications worth knowing about
 
-- **Cloud-provider data engineering certifications** that include Spark as one component — AWS Certified Data Analytics, Azure Data Engineer Associate, Google's Professional Data Engineer — test Spark usage within a broader data pipeline/platform context rather than Spark in isolation.
+- **Cloud-provider data engineering certifications** that include Spark as one component — AWS Certified Data Engineer – Associate (DEA-C01), Google Cloud Professional Data Engineer, Microsoft Certified: Fabric Data Engineer Associate (DP-700) (AWS no longer lists the older Data Analytics – Specialty (DAS-C01) among its specialty certifications, and Microsoft retired Azure Data Engineer Associate (DP-203) on 31 March 2025 (AWS and Microsoft Learn certification pages, read 2026-12-28)) — test Spark usage within a broader data pipeline/platform context rather than Spark in isolation.
 - **Cloudera certifications** — relevant specifically if your target organization uses Cloudera's Hadoop/Spark distribution, less broadly applicable otherwise.
 
 ## What the Databricks exam actually tests, and how it maps to this page

@@ -430,7 +430,7 @@ LIMIT 10'
 
 # Check bytes processed BEFORE running (cost control)
 bq query --dry_run --use_legacy_sql=false 'SELECT COUNT(*) FROM bigquery-public-data.github_repos.commits'`,
-        explanation: "BigQuery charges per bytes scanned ($5/TB). --dry_run shows bytes without running query. Use partitioned tables and WHERE on partition column to reduce scan. SELECT * on large tables = expensive mistake." },
+        explanation: "BigQuery on-demand charges per bytes scanned ($6.25 per TiB, first 1 TiB per month free, on the pricing page read 2026-12-27; varies by region). --dry_run shows bytes without running query. Use partitioned tables and WHERE on partition column to reduce scan. SELECT * on large tables = expensive mistake." },
     ],
   },
 ],

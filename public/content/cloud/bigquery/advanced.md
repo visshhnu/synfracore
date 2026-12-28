@@ -56,7 +56,7 @@ SELECT date, SUM(total) FROM aws_data.orders WHERE date = '2024-01-15' GROUP BY 
 -- Custom cost controls
 -- 1. Column-level security: use policy tags, mask PII
 -- 2. Project-level quotas: limit bytes processed per day
--- 3. Reservations: buy flat-rate slots instead of on-demand
+-- 3. Reservations: buy capacity (slots) with a BigQuery edition instead of on-demand
 -- 4. BI Engine: reserve memory for fast dashboard queries
 -- 5. Materialized views: pre-aggregate expensive queries
 
@@ -66,9 +66,9 @@ SELECT
   user_email,
   query,
   total_bytes_processed / POW(10,12) AS tb_processed,
-  -- $5/TB is the commonly-cited on-demand rate -- verify current pricing
-  -- before using this for real budget/alerting decisions
-  total_bytes_processed / POW(10,12) * 5 AS cost_usd,
+  -- on-demand: $6.25 per TiB (pricing page read 2026-12-27; first 1 TiB/month free,
+  -- varies by region) -- check current pricing before real budget/alerting decisions
+  total_bytes_processed / POW(2,40) * 6.25 AS cost_usd,
   creation_time
 FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
 WHERE DATE(creation_time) = CURRENT_DATE()

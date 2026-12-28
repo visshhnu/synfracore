@@ -54,7 +54,7 @@ df.isnull().sum()                          # count nulls per column
 df.dropna()                                # drop rows with any null
 df.dropna(subset=['sales', 'region'])      # drop if specific cols null
 df.fillna({'sales': 0, 'region': 'Unknown'})
-df['sales'].fillna(df['sales'].median(), inplace=True)
+df['sales'] = df['sales'].fillna(df['sales'].median())  # pandas 3: chained inplace=True no longer updates df
 df.ffill()                                 # forward fill (time series)
 
 # Duplicates

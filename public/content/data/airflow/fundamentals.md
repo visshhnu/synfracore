@@ -5,8 +5,8 @@
 A DAG (Directed Acyclic Graph) is Airflow's core abstraction: a workflow expressed as tasks with dependencies between them, where the dependency graph has no cycles — task A can depend on task B, but there's no path back from B to A, directly or transitively. "No cycles" isn't a limitation you'll fight against in practice — most real workflows are naturally acyclic (extract, then transform, then load, in that order), and Airflow enforces this as a structural guarantee that prevents a genuinely broken infinite-dependency scenario.
 
 ```python
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 from datetime import datetime
 
 with DAG("etl_pipeline", start_date=datetime(2024, 1, 1), schedule="@daily", catchup=False) as dag:
@@ -30,7 +30,7 @@ with DAG("daily_report", start_date=datetime(2024, 1, 1), schedule="@daily", cat
     ...
 ```
 
-`schedule` accepts cron expressions (`"0 2 * * *"` for 2am daily) or Airflow's presets (`@daily`, `@hourly`). **`catchup` is a genuinely important, frequently-misunderstood setting**: if `True` (Airflow's historical default in older versions), Airflow will run *every* scheduled interval between your DAG's `start_date` and now that hasn't run yet — meaning a DAG with a `start_date` from a year ago, deployed today, would trigger 365 backfilled daily runs immediately unless `catchup=False` is set. This surprises people constantly; explicitly setting `catchup=False` unless you genuinely want automatic backfilling is the safer default for most new DAGs.
+`schedule` accepts cron expressions (`"0 2 * * *"` for 2am daily) or Airflow's presets (`@daily`, `@hourly`). **`catchup` is a genuinely important, frequently-misunderstood setting**: if `True` (the default before Airflow 3; Airflow 3's `catchup_by_default` is False), Airflow will run *every* scheduled interval between your DAG's `start_date` and now that hasn't run yet — meaning a DAG with a `start_date` from a year ago, deployed today, would trigger 365 backfilled daily runs immediately unless `catchup=False` is set. This surprises people constantly; explicitly setting `catchup=False` unless you genuinely want automatic backfilling is the safer default for most new DAGs.
 
 ## The scheduler, webserver, and metadata database — Airflow's actual architecture
 

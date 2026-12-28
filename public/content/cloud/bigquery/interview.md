@@ -16,7 +16,7 @@ BigQuery is Google Cloud's fully managed, serverless, petabyte-scale data wareho
 
 **Pricing:**
 - Storage: active vs long-term (after 90 days unmodified) tiers, with long-term cheaper *(exact current $/GB figures need verification against official pricing)*
-- Queries: priced per TB scanned (on-demand) or flat-rate slots *(the commonly-cited $5/TB figure needs verification — verify against the live BigQuery pricing page)*
+- Queries: priced per TiB scanned (on-demand) or capacity slots with BigQuery editions; on-demand is $6.25 per TiB scanned, with the first 1 TiB per month free (BigQuery pricing page, read 2026-12-27; varies by region — check before budgeting)
 
 ---
 
@@ -100,7 +100,7 @@ SELECT APPROX_COUNT_DISTINCT(user_id) FROM events  -- Much faster than COUNT(DIS
 CREATE MATERIALIZED VIEW my_dataset.daily_summary AS
 SELECT DATE(timestamp) as day, COUNT(*) as events FROM events GROUP BY 1;
 
--- 7. Reservations (flat-rate) for predictable workloads
+-- 7. Reservations (BigQuery editions capacity) for predictable workloads
 ```
 
 ---
@@ -117,7 +117,7 @@ SELECT DATE(timestamp) as day, COUNT(*) as events FROM events GROUP BY 1;
 
 ## Revision Notes
 ```
-BIGQUERY: Serverless data warehouse. Pay per query (TB scanned) or flat-rate slots.
+BIGQUERY: Serverless data warehouse. Pay per query (TiB scanned) or capacity slots with BigQuery editions.
 Columnar storage = scan only needed columns. Massively parallel.
 
 KEY CONCEPTS:

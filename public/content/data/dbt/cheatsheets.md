@@ -50,17 +50,19 @@ models:
   - name: stg_orders
     columns:
       - name: order_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: status
-        tests:
+        data_tests:
           - accepted_values:
               values: ['pending', 'shipped', 'delivered']
       - name: customer_id
-        tests:
+        data_tests:
           - relationships:
               to: ref('stg_customers')
               field: customer_id
 ```
+
+Current dbt docs name this property `data_tests:` (docs.getdbt.com, *data_tests* reference, read 2026-12-28). Older projects use `tests:`; whether your dbt version still accepts it is on the dbt deprecations page *(needs verification — recheck against current source)*.
 ```sql
 -- Singular test (tests/assert_positive_totals.sql)
 -- Fails if it returns any rows

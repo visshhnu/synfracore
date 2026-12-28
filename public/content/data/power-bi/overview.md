@@ -43,7 +43,7 @@ Power BI Embedded   → Embed reports in your own apps
 Direct connect to:
 - SQL Server, MySQL, PostgreSQL, Oracle
 - Excel, CSV, JSON, XML files
-- Azure SQL, Azure Synapse, Snowflake
+- Azure SQL, Azure Synapse, Microsoft Fabric, Snowflake
 - SharePoint, OneDrive
 - REST APIs (Web connector)
 - Google Analytics, Salesforce
@@ -286,7 +286,7 @@ Power BI Service workflow:
 
 Licensing:
 Free → Publish to My Workspace, no sharing
-Pro  → Share with others, collaborate ($10/user/month)  
+Pro  → Share with others, collaborate (per-user licence; price on Microsoft's Power BI pricing page)  
 Premium → Large deployments, paginated reports, AI features
 ```
 

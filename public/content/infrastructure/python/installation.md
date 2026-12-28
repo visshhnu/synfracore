@@ -23,7 +23,7 @@ pip3 --version
 ```
 
 ### Windows
-1. Download from **python.org/downloads** — get Python 3.12.x
+1. Download from **python.org/downloads** — get the latest Python 3 release (3.12 is used in the examples on this page; any currently supported 3.x works)
 2. Run installer — **CHECK "Add Python to PATH"** before clicking Install
 3. Open Command Prompt:
 ```cmd

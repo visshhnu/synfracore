@@ -77,6 +77,8 @@ cd my_project
 dbt run   # builds the example models dbt scaffolds by default
 ```
 
+This installs **dbt Core v1** (the `dbt-core` package; 1.12.8 on PyPI when checked, 2026-12-27). dbt v2 reached general availability on 14 September 2026 and installs with `pip install dbt` (dbt docs, *dbt versions*, read 2026-12-27); check that page for which adapters support v2 before switching *(needs verification — recheck against current source)*.
+
 1. After `dbt run` completes, open `target/run/` and note the models it built — dbt scaffolds two example models (`my_first_dbt_model`, `my_second_dbt_model`) so there's something to build immediately.
 2. Open `models/example/my_second_dbt_model.sql` and find the `ref()` call referencing the first model — this is the exact mechanism from the `fct_orders`/`stg_orders` example above, just with dbt's own starter models.
 3. Run `dbt test` — dbt runs the built-in tests defined in the scaffolded `schema.yml` and reports pass/fail, demonstrating the test-as-you-build workflow real dbt projects rely on.

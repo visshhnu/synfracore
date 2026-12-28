@@ -4,8 +4,8 @@
 
 | Cert / Course | Provider | Cost |
 |---------------|----------|------|
-| **DP-900: Azure Data Fundamentals** | Microsoft | $165 |
-| **Oracle Database SQL Certified Associate** | Oracle | $245 |
+| **DP-900: Azure Data Fundamentals** | Microsoft | Check the official site (price varies by country) |
+| **Oracle Database SQL Certified Associate** | Oracle | Check the official site |
 | **Kaggle SQL Course** | Kaggle | Free |
 | **Mode Analytics SQL Tutorial** | Mode | Free |
 

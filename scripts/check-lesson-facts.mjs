@@ -66,6 +66,22 @@
 // apply only inside ``` fences (prose may name an old flag to explain it).
 // A rule's `unless` lets a line that explains the old form pass.
 //
+// DATA_RULES (LESSON11, 2026-12-28; the PREP14 deprecation scan D1–D25),
+// line by line on every lesson, lab, workbook, mock, blog post and interview
+// bank: Airflow 2 commands, imports and arguments (webserver, users create,
+// AIRFLOW_VERSION=2.x, airflow.operators/sensors/decorators/models imports,
+// schedule_interval=, an "old default" catchup); the AWS Data Analytics
+// specialty (DAS-C01) and Azure DP-203 named as current; a Strimzi
+// `zookeeper:` block and "KRaft default in Kafka 3"; Spark on Java 8/11/17;
+// pandas 3 removals (chained inplace, fillna(method=), applymap,
+// infer_datetime_format) and the unverified fuzzymatch API; dbt `tests:` in
+// dbt files, "dbt Cloud" without the dbt platform name, "dbt Analytics
+// Engineer"; BigQuery flat-rate/Flex Slots and $5/TB; the PDE "70%" format
+// line; exam-dump sites; unsourced PL-300/DP-900/Oracle SQL prices; QuickSight
+// without the AWS Quick Sight name; pinned "Download Python 3.1x" installs.
+// dataFileScan: a cloud-data-warehouses lesson naming Synapse must also name
+// Microsoft Fabric. Sources: docs/OPERATIONAL-GUIDE.md guard 59 (LESSON11).
+//
 // Sources (checked 2026-12-22) are in docs/OPERATIONAL-GUIDE.md, guard 59.
 // To change a rule, update the version or source there too.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
@@ -234,6 +250,45 @@ const SECURITY_RULES = [
   { re: /DPDP[^\n]*evolving|evolving[^\n]*DPDP/i, why: "the DPDP Rules were notified on 14 Nov 2025 (18-month phase-in): state the rule, not \"evolving\"" },
   { re: /NIST[^\n]*\b(4|four) phases/i, unless: /Rev\. ?[23]/, why: "say which NIST SP 800-61 revision: the four phases are Rev. 2 (withdrawn 3 April 2025); Rev. 3 uses the CSF 2.0 Functions" },
 ];
+const OLD_OK = /Airflow 2|formerly|older|no longer|removed|replaced|deprecated|gone|was called|earlier name|used to/i;
+const DATA_RULES = [
+  { re: /airflow webserver/, unless: /replaced|Airflow 2|formerly|api-server/, why: "Airflow 3 replaced `airflow webserver` with `airflow api-server` (Upgrading to Airflow 3)" },
+  { re: /airflow users create/, unless: /Airflow 2|no longer|Flask AppBuilder|\bFAB\b/, why: "Airflow 3's default auth manager is Simple Auth: `airflow users create` is not part of a default install" },
+  { re: /AIRFLOW_VERSION=2\./, why: "pin a current Airflow 3 release (3.4.1 when checked 2026-12-27)" },
+  { re: /from airflow\.(operators|sensors)\.|from airflow\.decorators import|from airflow\.models import BaseOperator|from airflow import DAG\b/, unless: /Airflow 2|formerly|airflow\.sdk/, why: "Airflow 3 imports: airflow.sdk (DAG, task, BaseOperator) and airflow.providers.standard for the core operators and sensors" },
+  { re: /catchup[^\n]*\b(old|historical|permissive) default/i, unless: /Airflow 3|catchup_by_default/, why: "say which version: Airflow 3's catchup_by_default is False" },
+  { re: /schedule_interval\s*=(?!>)/, unless: OLD_OK, why: "Airflow 3 uses schedule= (schedule_interval= is gone)" },
+  { re: /AWS Certified Data Analytics|\bDAS-C01\b/, unless: /no longer|retired|older|not listed|formerly/i, why: "AWS no longer lists Data Analytics – Specialty (DAS-C01): name AWS Certified Data Engineer – Associate (DEA-C01)" },
+  { re: /Azure Data Engineer Associate|\bDP-203\b/, unless: /retire/i, why: "DP-203 (Azure Data Engineer Associate) retired 31 March 2025: name DP-700 (Fabric Data Engineer Associate) or say it is retired" },
+  { re: /^\s+zookeeper:\s*$/, why: "Kafka 4.x has no ZooKeeper: Strimzi runs KRaft, with replicas/roles/storage on KafkaNodePools" },
+  { re: /KRaft is (the )?default in Kafka 3/i, why: "Kafka 4.0 removed ZooKeeper: Kafka 4.x runs in KRaft mode only" },
+  { re: /Java 8, 11,? (or|and) 17/, unless: /Spark 3|older/, why: "Spark 4.3.0 runs on Java 17/21/25 (spark.apache.org/docs/latest)" },
+  { re: /\[['"][^'"\]]+['"]\]\.(fillna|replace|dropna)\(.*inplace\s*=\s*True/, unless: OLD_OK, why: "pandas 3 Copy-on-Write: chained df['col'].method(inplace=True) no longer updates df — assign the result back" },
+  { re: /fillna\(\s*method\s*=/, unless: OLD_OK, why: "pandas 3 removed fillna(method=): use ffill()/bfill()" },
+  { re: /\.applymap\(/, unless: OLD_OK, why: "pandas 3 removed DataFrame.applymap: use DataFrame.map" },
+  { re: /infer_datetime_format\s*=/, unless: OLD_OK, why: "pandas 3 removed read_csv(infer_datetime_format=)" },
+  { re: /\bfuzzymatch\b/, why: "the fuzzymatch API was not verified: use difflib.get_close_matches or a library whose API you have checked" },
+  { re: /^\s+tests:\s*(\[|$)/, file: /dbt/, why: "current dbt docs name this property data_tests:" },
+  { re: /dbt Cloud/, unless: /dbt platform|formerly|now called|earlier name/i, why: "dbt's docs now call the hosted product the dbt platform (say \"formerly dbt Cloud\")" },
+  { re: /dbt Analytics Engineer(?!ing)/, why: "name dbt Labs' certification as its page does (getdbt.com/dbt-certification)" },
+  { re: /(flat-rate|flat rate)[^\n]*(slot|BigQuery|reservation)|(slot|BigQuery|reservation)[^\n]*(flat-rate|flat rate)|Flex Slots/i, unless: /older|no longer|replaced|formerly|editions/i, why: "BigQuery capacity is sold as editions (Standard, Enterprise, Enterprise Plus) plus on-demand" },
+  { re: /\$5 ?\/ ?TB|\$5 per TB/i, unless: OLD_OK, why: "BigQuery on-demand is $6.25 per TiB, first 1 TiB per month free (pricing page, read 2026-12-27)" },
+  { re: /50-60 MCQ \| 2 hours \| 70%/, file: /bigquery/, why: "Google publishes no pass mark for Professional Data Engineer (2 hours, $200)" },
+  { re: /examtopics/i, unless: /dump|avoid|never|skip/i, why: "exam-dump site: against the no-dump rule (CLAUDE.md)" },
+  { re: /(PL-300|DP-900|Oracle (Database )?SQL (Certified )?Associate|1Z0-071)[^\n]*\$\d|\$10\/user\/month/, why: "unsourced exam or licence price: say \"Check the official site\" or cite a dated official page" },
+  { re: /QuickSight/, unless: /Quick Sight|formerly/, why: "the AWS page names the product AWS Quick Sight (say \"formerly Amazon QuickSight\")" },
+  { re: /Download Python 3\.1[0-3]\b|Should show:? `?Python 3\.1[0-3]\.x/, why: "don't pin an install to an old 3.x: say the latest Python 3 release and check with python --version" },
+];
+/** DATA_RULES hits, line by line (a rule with `file` applies only to matching paths). */
+function dataScan(text, path = "") {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of DATA_RULES) if ((!r.file || r.file.test(path)) && r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
+/** A cloud-data-warehouses lesson that names Synapse must also name Microsoft Fabric. */
+function dataFileScan(text, path) {
+  return /cloud-data-warehouses/.test(path) && /Synapse/.test(text) && !/Fabric/.test(text) ? [{ line: 1, why: "names Azure Synapse without Microsoft Fabric (compare both; Microsoft publishes a Synapse → Fabric migration guide)" }] : [];
+}
 /** SECURITY_RULES hits, line by line. */
 function securityScan(text) {
   const out = [];
@@ -427,11 +482,29 @@ function selfTest() {
     "T1685.005 Clear Windows Event Logs (was T1070.001)", "Mapped under Defense Impairment; older content says Defense Evasion", "the DPDP Act 2023 (Data Protection Board)", "## NIST IR lifecycle — 4 phases (SP 800-61 Rev. 2)", "Active Directory"];
   for (const s of secBad) if (securityScan(s).length === 0) fails.push(`self-test: security not caught: ${s}`);
   for (const s of secGood) if (securityScan(s).length) fails.push(`self-test: security false alarm (${securityScan(s)[0].why}): ${s}`);
+  const dataBad = ["airflow webserver --port 8080 &", "airflow users create --username admin --role Admin", "AIRFLOW_VERSION=2.9.0", "from airflow.operators.python import PythonOperator", "from airflow.sensors.filesystem import FileSensor", "from airflow.decorators import task", "from airflow.models import BaseOperator", "from airflow import DAG",
+    "catchup left at an old default", '    schedule_interval="0 8 * * 1",', "(AWS Certified Data Analytics, Google's Professional Data Engineer)", "- **AWS SAA-C03 / DAS-C01**", "Azure Data Engineer Associate covers Spark", "  zookeeper:", "KRaft is default in Kafka 3.x.", "java -version   # needs Java 8, 11, or 17",
+    "df['sales'].fillna(df['sales'].median(), inplace=True)", "df.fillna(method='ffill')", "df.applymap(func)", "pd.read_csv(f, infer_datetime_format=True)", "import fuzzymatch", "dbt Cloud is the managed offering", "- dbt Analytics Engineer",
+    "-- 3. Reservations: buy flat-rate slots instead of on-demand", "  Flex Slots: short-term slot commitment", "Pay per query ($5/TB, first 1TB/month free)", "- **ExamTopics PL-300** — community practice questions", "| **PL-300: Power BI Data Analyst** | Microsoft | $165 |", "Pro  → Share with others ($10/user/month)", "(even a simple QuickSight view)", "click Download Python 3.11, run the installer"];
+  const dataBadDbt = "        tests: [unique, not_null]";
+  const dataGood = ["`airflow webserver` was replaced by `airflow api-server`", "airflow api-server --port 8080 &", "the Airflow 2 step `airflow users create` is no longer part of a default install", "AIRFLOW_VERSION=3.4.1", "from airflow.providers.standard.operators.python import PythonOperator", "from airflow.sdk import DAG, task, BaseOperator", '["`from airflow import DAG`", "`from airflow.sdk import DAG`"]',
+    "catchup (the default before Airflow 3; Airflow 3's catchup_by_default is False)", "schedule_interval => INTERVAL '1 hour'", '# Airflow 3: `schedule=` (`schedule_interval=` is gone)', "the older DAS-C01 is no longer listed by AWS", "AWS Certified Data Engineer – Associate (DEA-C01)", "DP-203 (Azure Data Engineer Associate) retired on 31 March 2025", "  kafka:", "Kafka 4.x runs in KRaft mode only",
+    "Spark 4.3.0 runs on Java 17, 21 or 25; older Spark 3.x ran on Java 8/11/17", "df['sales'] = df['sales'].fillna(df['sales'].median())", "df.ffill()   # pandas 3 removed fillna(method='ffill')", "df.map(func)", "pd.read_csv(f, parse_dates=True)", "import difflib", "dbt Cloud (the dbt platform) vs. dbt Core", "the dbt platform's own scheduler (formerly dbt Cloud)", "dbt Labs' certification exam",
+    "capacity with BigQuery editions; older material calls this flat-rate or Flex Slots", "on-demand $6.25 per TiB, first 1 TiB per month free", "*Format*: 2 hours | $200 USD", "(TutorialsDojo, Whizlabs; skip exam-dump sites)", "| **PL-300: Power BI Data Analyst** | Microsoft | Check the official site |", "AWS Quick Sight — formerly Amazon QuickSight", "click the Download button for the latest Python 3 release", "brew install python@3.12"];
+  for (const s of dataBad) if (dataScan(s).length === 0) fails.push(`self-test: data not caught: ${s}`);
+  if (dataScan("*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD", "public/content/cloud/bigquery/certification.md").length === 0) fails.push("self-test: data not caught: PDE format line");
+  if (dataScan(dataBadDbt, "public/content/data/dbt/fundamentals.md").length === 0) fails.push("self-test: data not caught: dbt tests: key");
+  if (dataScan(dataBadDbt, "public/content/devops/github-actions/fundamentals.md").length) fails.push("self-test: data false alarm: tests: key outside dbt files");
+  if (dataScan("        data_tests: [unique, not_null]", "public/content/data/dbt/fundamentals.md").length) fails.push("self-test: data false alarm: data_tests:");
+  for (const s of dataGood) if (dataScan(s).length) fails.push(`self-test: data false alarm (${dataScan(s)[0].why}): ${s}`);
+  if (dataFileScan("| Synapse | Azure |", "public/content/data/cloud-data-warehouses/overview.md").length === 0) fails.push("self-test: data not caught: Synapse without Fabric");
+  if (dataFileScan("| Synapse | Azure |\n| Microsoft Fabric | Azure |", "public/content/data/cloud-data-warehouses/overview.md").length) fails.push("self-test: data false alarm: Synapse with Fabric");
+  if (dataFileScan("| Synapse | Azure |", "public/content/data/power-bi/overview.md").length) fails.push("self-test: data false alarm: Synapse outside cloud-data-warehouses");
   const kbBad = ["Kubenet: overlay, limited scale", "az aks create ... --network-plugin kubenet"];
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
+  return { fails, n: dataBad.length + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
 }
 
 function walk(dir) {
@@ -457,11 +530,14 @@ function walk(dir) {
     for (const p of [...cloudScan(text), ...kubenetScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
   const lambdaFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...["lib/data/labs", "lib/data/prep", "lib/data/practice/sets", "lib/data/interview-bank"].flatMap((d) => walkAll(join(ROOT, d), /\.ts$/)), join(ROOT, "lib/data/blogPosts.ts")].filter((f) => existsSync(f));
-  for (const f of lambdaFiles) for (const p of [...lambdaScan(readFileSync(f, "utf8")), ...aiScan(readFileSync(f, "utf8")), ...securityScan(readFileSync(f, "utf8"))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  for (const f of lambdaFiles) {
+    const text = readFileSync(f, "utf8");
+    for (const p of [...lambdaScan(text), ...aiScan(text), ...securityScan(text), ...dataScan(text, rel(f)), ...dataFileScan(text, rel(f))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  }
   if (problems.length) {
     console.error(`check:lesson-facts — ${problems.length} problem(s):`);
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${n} self-tests: OK`);
 }

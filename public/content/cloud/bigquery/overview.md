@@ -68,7 +68,7 @@ Compare the bytes-scanned estimate for `SELECT *` versus selecting only the two 
 
 ## Why BigQuery
 
-Traditional data warehouse: provision a cluster, pay for it 24/7. BigQuery: pay only for queries run (or flat-rate if predictable).
+Traditional data warehouse: provision a cluster, pay for it 24/7. BigQuery: pay only for queries run (or buy capacity with a BigQuery edition if predictable).
 
 ```conceptgrid
 {
@@ -147,14 +147,14 @@ FROM ML.PREDICT(MODEL my_dataset.churn_model,
 ## Cost Management
 
 ```
-Query pricing: on-demand pricing is per TB of bytes scanned *(the commonly-cited $5/TB figure needs verification against current official BigQuery pricing — it varies by region and Google has changed pricing tiers before)*
+Query pricing: on-demand pricing is per TiB of bytes scanned; on-demand is $6.25 per TiB scanned, with the first 1 TiB per month free (BigQuery pricing page, read 2026-12-27; varies by region — check before budgeting)
   Use partitioning and clustering to reduce bytes scanned
   
 Storage pricing: active vs long-term (90+ days unmodified) storage are priced differently, with long-term being cheaper *(exact current $/GB/month figures need verification against the official pricing page)*
 
 Cost controls:
   Custom quotas: Limit bytes per user/project per day
-  BigQuery reservations: Flat-rate pricing for predictable workloads
+  BigQuery reservations: capacity pricing (BigQuery editions) for predictable workloads
   Dry run: Estimate bytes before running query
 
 -- Check query cost before running (Python client)

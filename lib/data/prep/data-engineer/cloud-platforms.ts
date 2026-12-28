@@ -75,7 +75,7 @@ export const cloudPlatforms: PrepSection = {
       level: "Basic", title: "Data engineering certifications (codes checked " + CHECKED + ")", tags: ["certifications"],
       body: [
         { table: { columns: ["Vendor", "Certification", "Code", "Notes"], rows: [
-          ["AWS", "AWS Certified Data Engineer - Associate", "DEA-C01", "Current. The older AWS Certified Data Analytics - Specialty (DAS-C01) is retired; its retirement date was not found on the pages read (needs verification — recheck against current source)."],
+          ["AWS", "AWS Certified Data Engineer - Associate", "DEA-C01", "Current. The older AWS Certified Data Analytics - Specialty (DAS-C01) is no longer listed among AWS's specialty certifications (AWS certification page read 2026-12-28); its retirement date was not found on the pages read (needs verification — recheck against current source)."],
           ["Microsoft", "Microsoft Certified: Fabric Data Engineer Associate", "DP-700", "Current."],
           ["Microsoft", "Microsoft Certified: Azure Data Engineer Associate", "DP-203", "Retired on 31 March 2025, per its Microsoft Learn page."],
           ["Google Cloud", "Professional Data Engineer", "—", "2-hour exam; the page read listed a $200 fee and publishes no pass mark."],

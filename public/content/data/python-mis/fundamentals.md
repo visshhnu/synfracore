@@ -14,9 +14,9 @@
 
 ## Setup — Python Running in 15 Minutes
 
-**Step 1 — Install Python:** go to `python.org/downloads`, click Download Python 3.11, run the installer, and **check the box "Add Python to PATH"** — this is critical, don't miss it — then click Install Now.
+**Step 1 — Install Python:** go to `python.org/downloads`, click the Download button for the latest Python 3 release, run the installer, and **check the box "Add Python to PATH"** — this is critical, don't miss it — then click Install Now.
 
-**Step 2 — Verify it worked:** press Windows + R, type `cmd`, press Enter, then type `python --version` — it should show `Python 3.11.x`.
+**Step 2 — Verify it worked:** press Windows + R, type `cmd`, press Enter, then type `python --version` — it should show `Python 3.x.y` (any currently supported 3.x release — python.org/downloads lists them).
 
 **Step 3 — Install VS Code:** go to `code.visualstudio.com`, download and install, then in VS Code open the Extensions sidebar (Ctrl+Shift+X), search "Python," and install Microsoft's Python extension.
 

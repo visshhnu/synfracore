@@ -1182,6 +1182,34 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       SecOps and Elastic pages and NIST CSRC (read 2026-12-25), RFC 9989
       (read 2026-12-25 and 2026-12-27), attack.mitre.org content v20.2
       (read 2026-12-27). 323 in-memory self-tests.
+    - LESSON11 (2026-12-28) adds 26 `DATA_RULES` plus `dataFileScan` on the
+      same scope, for the PREP14 deprecation scan D1–D25: Airflow 2
+      `airflow webserver` / `airflow users create` / `AIRFLOW_VERSION=2.x`,
+      the `airflow.operators` / `airflow.sensors` / `airflow.decorators` /
+      `airflow.models` / `from airflow import DAG` imports (Airflow 3:
+      `airflow.sdk` and `airflow.providers.standard`), `schedule_interval=`
+      (not TimescaleDB's `schedule_interval =>`) and an "old default" catchup;
+      DAS-C01 / AWS Certified Data Analytics and DP-203 / Azure Data Engineer
+      Associate named as current; a YAML `zookeeper:` key and "KRaft default
+      in Kafka 3"; Spark on "Java 8, 11 or 17"; pandas 3 removals (chained
+      `df['col'].fillna(..., inplace=True)`, `fillna(method=)`, `.applymap(`,
+      `infer_datetime_format=`) and the unverified `fuzzymatch` API; a dbt
+      `tests:` key in dbt files, "dbt Cloud" without the dbt platform name,
+      "dbt Analytics Engineer"; BigQuery flat-rate / Flex Slots and `$5/TB`;
+      the BigQuery page's "50-60 MCQ | 2 hours | 70%" line; ExamTopics (an
+      exam-dump site) unless the line warns against dumps; unsourced
+      PL-300 / DP-900 / Oracle SQL / 1Z0-071 prices and `$10/user/month`;
+      QuickSight without "AWS Quick Sight"; "Download Python 3.1x" pins. A
+      cloud-data-warehouses lesson naming Synapse must name Microsoft Fabric.
+      Each passes when the line names the old form as old. Sources: Airflow
+      docs (Upgrading to Airflow 3, release notes; read 2026-12-27) and the
+      Airflow 3.4.1 package (imports and CLI definition, checked 2026-12-28);
+      Strimzi 1.4.0 docs and the kafka-persistent / kafka-with-dual-role-nodes
+      examples, Kafka downloads (4.4.0) and Kafka 4.0 docs; Spark 4.3.0 docs;
+      pandas whatsnew 2.0/2.1/3.0 and a run on pandas 3.1.2; dbt docs
+      (data_tests, versions, dbt platform); BigQuery pricing and editions;
+      the AWS, Microsoft Learn and Google Cloud certification pages; the AWS
+      Quick Sight page; all read 2026-12-27/28. 393 in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -3366,8 +3394,8 @@ writeup.
   change. (3) `AIAssistantClient.tsx`'s unused `model` field: fixed in
   APP1 (2026-12-23, branch `fix/app1-ai-model-field`): no longer sent;
   guard 66 `test:ai-request`.
-- **Open (2026-12-27, PREP14) — Data Engineer workbook.** Branch
-  `feat/prep14-data-engineer` (not merged): 17 sections, 204 items, a
+- **Merged (2026-12-28, main 7b1ed1c, PREP14) — Data Engineer workbook.** Branch
+  `feat/prep14-data-engineer`: 17 sections, 204 items, a
   40-question mock (`/practice/prep-data-engineer-mock`) and the path
   `/paths/data-engineer` (roadmap `data-engineer`), on synthetic
   SynfraMart data. 46 run-verified (40 every build, 6 once), 3 Airflow
@@ -3383,8 +3411,32 @@ writeup.
   `/paths` inlineRsc 36346 → 42501 (measured 40477), `/paths` rsc
   32223 → 37683 (measured 35889). No other budget changed. Spark items
   stay "Reviewed against Spark 4.3.0 docs, not executed" (no JDK; owner:
-  do not install one for this). Open: the deprecation-scan fixes for the
-  data lessons follow in `fix/lesson11-data`.
+  do not install one for this). The deprecation-scan fixes for the data
+  lessons are LESSON11 (below).
+- **Open (2026-12-28, LESSON11) — data lesson deprecations.** Branch
+  `fix/lesson11-data` (not merged): the 25 PREP14 scan items fixed in the
+  data, SQL, Python, Kafka and cloud-data lessons — Airflow 3 commands,
+  imports, `schedule=` and the catchup default; DEA-C01 / DP-700 named, DAS-C01
+  "no longer listed" and DP-203 "retired 31 March 2025"; the Strimzi examples
+  on KRaft with KafkaNodePools (Kafka 4.4.0); Spark 4.3.0 on Java 17/21/25;
+  pandas 3 removals (checked on pandas 3.1.2) and `difflib` in place of the
+  unverified `fuzzymatch` API; dbt `data_tests:`, "the dbt platform" and the
+  dbt v2 note; BigQuery editions and on-demand $6.25 per TiB (1 TiB/month
+  free); the Professional Data Engineer format without a pass mark; Microsoft
+  Fabric named beside Synapse; ExamTopics removed (also from 20 cloud
+  certification pages and the Terraform one); unsourced PL-300 / DP-900 /
+  Oracle prices replaced with "Check the official site" (also the DBMS and
+  Oracle certification pages); AWS Quick Sight; Python install pins.
+  Also fixed: `$5/TB` in one lab and one blog post, the dbt Cloud name in the
+  data-engineer interview bank, and the workbook's "DAS-C01 is retired" now
+  "no longer listed". Guard 59 `DATA_RULES`; 212 sourced
+  `data/fact-corrections.json` entries. Neutral, still needs verification:
+  whether dbt still accepts `tests:`, the Simple Auth admin-login setup, the
+  KafkaTopic apiVersion in Strimzi 1.x, the migrate-on-3.x-before-4.x path,
+  the dbt certification name, the DAS-C01 retirement date and the PDE
+  question count. Flagged, not changed: the "50-60 MCQ | 2 hours | 70%+"
+  format line on the Cloud Run and GKE certification pages (other Google
+  exams, not checked) and the GATE CS fee on the DBMS certification page.
 - **Merged (2026-12-27, main 00c1cc9, LESSON10) — security lesson
   deprecations.** Branch `fix/lesson10-security`: the 16 PREP13 deprecation-scan items
   fixed in `public/content/security` (Microsoft Sentinel / Entra ID /

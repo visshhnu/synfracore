@@ -5,7 +5,7 @@
 By default, a task only runs if all its upstream dependencies succeeded. Trigger rules override this for cases where that default isn't what you actually need:
 
 ```python
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
 
 cleanup = PythonOperator(
     task_id="cleanup",
@@ -19,7 +19,7 @@ Common trigger rules beyond the default `all_success`: `all_done` (run once upst
 ## Dynamic task mapping: generating tasks at runtime based on data
 
 ```python
-from airflow.decorators import task
+from airflow.sdk import task
 
 @task
 def get_file_list():
@@ -39,7 +39,7 @@ Dynamic task mapping generates a variable number of parallel task instances base
 When existing operators don't cover your specific integration, writing a custom operator (subclassing `BaseOperator`) is the correct extension mechanism, keeping the reusable logic in one place rather than duplicating similar `PythonOperator` code across many DAGs:
 
 ```python
-from airflow.models import BaseOperator
+from airflow.sdk import BaseOperator
 
 class MyCustomOperator(BaseOperator):
     def __init__(self, my_param: str, **kwargs):

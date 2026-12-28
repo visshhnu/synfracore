@@ -447,7 +447,7 @@ export const articles: Record<string, { title: string; tag: string; date: string
     tag: "Cloud", date: "June 2026", readTime: "9 min read",
     body: [
       "## Why BigQuery Wins for Data Analytics",
-      "Serverless — no infrastructure to manage. Query petabytes in seconds with standard SQL. Pay per query ($5/TB, first 1TB/month free). Google invented MapReduce; BigQuery is the production-grade evolution.",
+      "Serverless — no infrastructure to manage. Query petabytes in seconds with standard SQL. Pay per query (on-demand $6.25 per TiB, first 1 TiB per month free, on Google's pricing page read 2026-12-27; varies by region). Google invented MapReduce; BigQuery is the production-grade evolution.",
       "## First Query — No Setup Needed\n```sql\nSELECT country_name, SUM(cumulative_confirmed) AS total_cases\nFROM `bigquery-public-data.covid19_open_data.covid19_open_data`\nWHERE date = '2022-01-01'\nGROUP BY country_name ORDER BY total_cases DESC LIMIT 10;\n-- Returns in seconds on millions of rows. Hits free tier.\n```",
       "## Cost Optimization with Partitioning\n```sql\nCREATE TABLE myproject.dataset.events\nPARTITION BY DATE(event_timestamp)\nAS SELECT * FROM source_table;\n\n-- Only scans Jan 2026 partitions, not entire table\nSELECT * FROM myproject.dataset.events\nWHERE DATE(event_timestamp) >= '2026-01-01';\n-- 90% less data scanned = 90% lower cost\n```",
       "## When to Choose GCP\n- Data warehouse at scale — BigQuery pricing beats Redshift running 24/7\n- Python-heavy teams — Vertex AI Workbench is the best managed notebook\n- Real-time analytics — Pub/Sub + Dataflow + BigQuery is mature\n- ML at scale — Vertex AI ahead of SageMaker in 2026\n\nSee [BigQuery Academy](/academies/cloud/bigquery)."

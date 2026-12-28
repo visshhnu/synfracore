@@ -19,7 +19,7 @@ Partitioning output by the DAG run's logical date (rather than always appending 
 ## Retries and failure handling
 
 ```python
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
 from datetime import timedelta
 
 task = PythonOperator(
@@ -50,7 +50,7 @@ XComs (cross-communications) let tasks pass small pieces of data to each other â
 ## Sensors: waiting for an external condition, without wasting resources naively
 
 ```python
-from airflow.sensors.filesystem import FileSensor
+from airflow.providers.standard.sensors.filesystem import FileSensor
 
 wait_for_file = FileSensor(
     task_id="wait_for_upload",
@@ -66,7 +66,7 @@ A Sensor waits for a condition (a file arriving, a database row appearing, an ex
 ## Branching: conditional workflow paths
 
 ```python
-from airflow.operators.python import BranchPythonOperator
+from airflow.providers.standard.operators.python import BranchPythonOperator
 
 def choose_branch(**context):
     return "path_a" if some_condition else "path_b"

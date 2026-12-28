@@ -18,8 +18,8 @@ Airflow (schedule, sequence, retry, monitor)   -->  the "tower"
 Airflow represents a workflow as a **DAG** (Directed Acyclic Graph) — a set of tasks with dependencies between them, and no cycles (task A can depend on B, but nothing can depend back on A through any path). Almost every real pipeline is naturally acyclic: extract, then transform, then load, in that order, never circling back.
 
 ```python
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 from datetime import datetime
 
 with DAG("etl_pipeline", start_date=datetime(2024, 1, 1), schedule="@daily", catchup=False) as dag:

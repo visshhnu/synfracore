@@ -7,6 +7,7 @@
 | BigQuery | Google Cloud | Serverless | No cluster management, pay per query/storage |
 | Redshift | AWS | Cluster-based or Serverless | Deep AWS ecosystem integration |
 | Synapse | Azure | Cluster + serverless SQL pools | Warehousing + big data in one service |
+| Microsoft Fabric | Azure | Capacity-based, OneLake storage | Microsoft's newer analytics platform (compare with Synapse) |
 | Snowflake | Multi-cloud | Storage/compute fully separated | True multi-cloud portability, instant compute scaling |
 
 ## Core concepts

@@ -168,7 +168,7 @@ COMMON EXAM TRAPS:
 - **HashiCorp Learn** (developer.hashicorp.com/terraform/tutorials) — official, free
 - **Udemy: HashiCorp Certified Terraform Associate** (Zeal Vora or Andrew Brown)
 - **FreeCodeCamp** — free full-length Terraform course (YouTube)
-- **ExamTopics** — community practice questions
+- Skip exam-dump sites — practise with original questions instead.
 
 ## Revision Notes
 ```

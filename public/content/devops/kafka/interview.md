@@ -10,7 +10,7 @@ Set of consumers that collectively read from a topic. Each partition is assigned
 Ordering guaranteed within a partition only, not across partitions. Use partition key to route related messages to same partition (e.g. user_id as key — all events for user go to same partition in order).
 
 **Q: What is the role of ZooKeeper/KRaft in Kafka?**
-ZooKeeper (legacy): managed broker metadata, leader election. KRaft (Kafka 2.8+): Kafka's own Raft-based consensus — no ZooKeeper dependency. Simpler operations. KRaft is default in Kafka 3.x.
+ZooKeeper (legacy): managed broker metadata, leader election. KRaft (first available in Kafka 2.8): Kafka's own Raft-based consensus — no ZooKeeper dependency, simpler operations. Kafka 4.0 removed ZooKeeper, so Kafka 4.x runs in KRaft mode only (Kafka 4.0 docs, read 2026-12-27; current release 4.4.0). Clusters still on ZooKeeper must migrate to KRaft on a 3.x release before upgrading to 4.x *(needs verification — recheck against current source)*.
 
 **Q: How does Kafka guarantee exactly-once semantics?**
 Three delivery guarantees: At-most-once (may lose), At-least-once (may duplicate), Exactly-once (EOS). EOS in Kafka: producer idempotence (deduplicates retries with sequence numbers) + transactional API (atomic writes to multiple partitions). Kafka Streams uses EOS by default. Requires acks=all, enable.idempotence=true, transactional.id set.

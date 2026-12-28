@@ -4,8 +4,8 @@
 
 | Cert | Provider | Cost |
 |------|----------|------|
-| **PL-300: Power BI Data Analyst** | Microsoft | $165 |
-| **DP-900: Azure Data Fundamentals** | Microsoft | $165 |
+| **PL-300: Power BI Data Analyst** | Microsoft | Check the official site (price varies by country) |
+| **DP-900: Azure Data Fundamentals** | Microsoft | Check the official site (price varies by country) |
 
 PL-300 is the primary Power BI cert. 50-60 questions, 120 min, 700/1000 passing.
 
@@ -44,7 +44,7 @@ Sales Rolling 3M = CALCULATE([Total Sales],
 - **Microsoft Learn PL-300** (free, official, includes practice labs)
 - **Guy in a Cube** (YouTube) — best free Power BI channel
 - **SQLBI** (dax.guide) — definitive DAX reference
-- **ExamTopics PL-300** — community practice questions
+- Skip exam-dump sites — practise with original questions and the Microsoft Learn material above instead.
 
 ## Revision Notes
 

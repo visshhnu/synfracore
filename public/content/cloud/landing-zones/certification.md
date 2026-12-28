@@ -42,7 +42,7 @@ aws controltower list-landing-zones  # If using Control Tower
 
 **Week 1-2**: Read official docs + overview/fundamentals sections in this platform
 **Week 3-4**: Hands-on labs (AWS free tier / Azure sandbox / GCP free tier)
-**Week 5**: Practice exams (TutorialsDojo, ExamTopics, Whizlabs)
+**Week 5**: Practice exams (TutorialsDojo, Whizlabs; skip exam-dump sites)
 **Final days**: Review weak areas + cheatsheet
 
 ## Free Study Resources
