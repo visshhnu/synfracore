@@ -4,8 +4,8 @@
 
 | Cert | Provider | Cost (verify current pricing at certiport.com — varies by region/reseller and changes over time) |
 |------|----------|------|
-| **Microsoft Office Specialist (MOS) Excel Associate (MO-200)** | Microsoft | ~$165 |
-| **Microsoft Excel Expert (MO-201)** | Microsoft | ~$165 |
+| **Microsoft Office Specialist (MOS) Excel Associate (MO-200)** | Microsoft | Check the official site |
+| **Microsoft Excel Expert (MO-201)** | Microsoft | Check the official site |
 | **Excel VBA certification (various)** | Third-party | Varies |
 
 MOS Excel Associate (MO-200): workbooks, formulas, charts, pivot tables, data management -- no VBA/macros. MOS Excel Expert (MO-201) builds on that with advanced formulas, macros/VBA basics, Power Pivot, and What-If Analysis -- start with MO-200 unless you're already comfortable with everything it covers.

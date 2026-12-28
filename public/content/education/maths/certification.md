@@ -4,8 +4,8 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **GATE MA (Mathematics)** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |
-| **GATE CS (Engg Maths section)** | IIT/IISc | Rs.1,800 | MCQ + NAT |
+| **GATE MA (Mathematics)** | IIT/IISc | Check the official site | MCQ + NAT, 3 hrs |
+| **GATE CS (Engg Maths section)** | IIT/IISc | Check the official site | MCQ + NAT |
 | **NPTEL Engineering Mathematics** | NPTEL | Free | Proctored exam |
 | **MIT OCW 18.06 Linear Algebra** | MIT | Free | Self-paced |
 

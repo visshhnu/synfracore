@@ -4,9 +4,9 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **AWS Certified Database Specialty (DBS-C01)** | AWS | $300 | MCQ, 180 min |
-| **AWS Certified Developer Associate (DVA-C02)** | AWS | $150 | MCQ, 130 min |
-| **AWS Solutions Architect Associate** | AWS | $150 | MCQ — covers DynamoDB |
+| **AWS Certified Database Specialty (DBS-C01)** | AWS | Check the official site | MCQ, 180 min |
+| **AWS Certified Developer Associate (DVA-C02)** | AWS | Check the official site | MCQ, 130 min |
+| **AWS Solutions Architect Associate** | AWS | Check the official site | MCQ — covers DynamoDB |
 
 DynamoDB is a major topic in AWS Database Specialty and Developer Associate exams.
 

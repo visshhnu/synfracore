@@ -4,9 +4,9 @@
 
 | Cert | Full Name | Format | Cost |
 |------|-----------|--------|------|
-| **Elastic Certified Engineer** | ECE | Hands-on lab, 3 hours | $400 |
-| **Elastic Certified Analyst** | ECA | Hands-on lab, 3 hours | $400 |
-| **Elastic Certified Observability Engineer** | ECOE | Hands-on lab, 3 hours | $400 |
+| **Elastic Certified Engineer** | ECE | Hands-on lab, 3 hours | Check the official site |
+| **Elastic Certified Analyst** | ECA | Hands-on lab, 3 hours | Check the official site |
+| **Elastic Certified Observability Engineer** | ECOE | Hands-on lab, 3 hours | Check the official site |
 
 All Elastic certifications are **performance-based** on a live Elasticsearch cluster.
 
@@ -138,7 +138,7 @@ output {
 
 ## Revision Notes
 ```
-ELASTIC CERTS: hands-on, 3 hours, live cluster, expensive ($400)
+ELASTIC CERTS: hands-on, 3 hours, live cluster (fee: check the official site)
 Study from elastic.co/training — official learning paths
 
 CLUSTER HEALTH:

@@ -4,10 +4,10 @@
 
 | Resource | Provider | Cost | Format |
 |----------|----------|------|--------|
-| **System Design Interview Vol 1 & 2** | Alex Xu | $30 ea | Books |
-| **Grokking System Design Interview** | DesignGurus | $79 | Self-paced |
-| **AWS Solutions Architect Associate** | AWS | $150 | MCQ — covers distributed design |
-| **Google Cloud Architect** | Google | $200 | MCQ + case study |
+| **System Design Interview Vol 1 & 2** | Alex Xu | Check the official site | Books |
+| **Grokking System Design Interview** | DesignGurus | Check the official site | Self-paced |
+| **AWS Solutions Architect Associate** | AWS | Check the official site | MCQ — covers distributed design |
+| **Google Cloud Architect** | Google | Check the official site | MCQ + case study |
 
 No single "system design" certification — it is tested in senior engineering interviews.
 

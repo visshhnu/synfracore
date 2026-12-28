@@ -4,8 +4,8 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **EDB Postgres Associate** | EDB | $200 | MCQ |
-| **EDB Postgres Professional** | EDB | $400 | MCQ + practical |
+| **EDB Postgres Associate** | EDB | Check the official site | MCQ |
+| **EDB Postgres Professional** | EDB | Check the official site | MCQ + practical |
 | **PostgreSQL CE (community)** | Various | Varies | MCQ |
 
 EDB (EnterpriseDB) is the primary commercial training and certification provider for PostgreSQL.

@@ -95,7 +95,10 @@
 // line in data/cert-facts-baseline.json (an open backlog, OPS-GUIDE §9): the
 // check fails on any hit not in the baseline, and on a baseline entry that no
 // longer matches a hit (fixed or edited: delete the entry), so the list only
-// shrinks.
+// shrinks. Not counted: lines inside a code fence with a language tag
+// (```bash, ```sql …: shell $1, SQL placeholders), 2-cell domain-weight rows,
+// and arithmetic marked "worked example" (built on figures cited elsewhere
+// on the page with their date).
 //
 // Sources (checked 2026-12-22) are in docs/OPERATIONAL-GUIDE.md, guard 59.
 // To change a rule, update the version or source there too.
@@ -305,8 +308,11 @@ function dataScan(text, path = "") {
 function dataFileScan(text, path) {
   return /cloud-data-warehouses/.test(path) && /Synapse/.test(text) && !/Fabric/.test(text) ? [{ line: 1, why: "names Azure Synapse without Microsoft Fabric (compare both; Microsoft publishes a Synapse → Fabric migration guide)" }] : [];
 }
-const CERT_PASS = /\b\d{2,3}\s?%\+?\s*(to\s+)?pass(ing)?\b|\bpass(ing)?\s*(mark|score|threshold)?\s*(is|of|:|=)?\s*\d{2,3}\s?(%|\/\s?1000\b)|\b\d{3}\s?\/\s?1000\b|\|\s*\d{2}%\+?\s*\|/i;
-const CERT_FEE = /(\$|\bUSD\s?|\bRs\.?\s?|₹|\bINR\s?)\d/;
+const CERT_PASS = /\b\d{2,3}\s?%\+?\s*(to\s+)?pass(ing)?\b|\bpass(ing)?\s*(mark|score|threshold|grade)?\s*(is|of|:|=|\|)?\s*\d{2,3}\s?(%|\/\s?\d{3,4}\b)|\b\d{3}\s?\/\s?(900|1000)\b/i;
+/** A pass mark in the last cell of a table row of 3+ cells ("| CKA | … | 66% |"); 2-cell rows are domain weights. */
+const lastCellPass = (l) => { const c = l.trim().startsWith("|") ? l.trim().split("|").slice(1, -1) : []; return c.length >= 3 && /^\s*\d{2}%\+?\s*$/.test(c[c.length - 1]); };
+const CODE_FENCE = /^\s*```\s*(bash|sh|shell|zsh|sql|python|py|javascript|js|typescript|ts|yaml|yml|hcl|alloy|logql|promql|json|go|java|c|cpp|dockerfile|ini|toml|powershell|ps1)\b/i;
+const CERT_FEE = /(\$|\bUSD\s?|\bRs\.?\s?|₹|\bINR\s?)\d|\b\d[\d,.]*\s?USD\b/;
 const CERT_DATED = /\b(read|checked|verified)\b[^\n]*\b20\d\d\b/i;
 const LAST_VERIFIED = /^_Last verified: \d{1,2} [A-Z][a-z]{2} \d{4} against official sources\._$/m;
 const lineSha = (l) => createHash("sha256").update(l.trim()).digest("hex");
@@ -315,9 +321,11 @@ function certFactScan(text, path) {
   if (!/(^|\/)public\/content\/.+\/certification\.md$/.test(path) || LAST_VERIFIED.test(text)) return [];
   const security = /\/content\/security\//.test(path);
   const out = [];
+  let fence = null; // null outside a fence; true inside a code fence with a language tag; false inside a plain fence
   text.split(/\r?\n/).forEach((l, i) => {
-    if (CERT_DATED.test(l)) return;
-    if (CERT_PASS.test(l) || (!security && CERT_FEE.test(l))) out.push({ line: i + 1, sha: lineSha(l), why: "unsourced pass mark or fee on a certification page: cite the official page with the date read, or say \"Check the exam format and fee on the official site\"" });
+    if (/^\s*```/.test(l)) { fence = fence === null ? CODE_FENCE.test(l) : null; return; }
+    if (fence === true || CERT_DATED.test(l) || /worked example/i.test(l)) return;
+    if (CERT_PASS.test(l) || lastCellPass(l) || (!security && CERT_FEE.test(l))) out.push({ line: i + 1, sha: lineSha(l), why: "unsourced pass mark or fee on a certification page: cite the official page with the date read, or say \"Check the exam format and fee on the official site\"" });
   });
   return out;
 }
@@ -533,8 +541,10 @@ function selfTest() {
   if (dataFileScan("| Synapse | Azure |\n| Microsoft Fabric | Azure |", "public/content/data/cloud-data-warehouses/overview.md").length) fails.push("self-test: data false alarm: Synapse with Fabric");
   if (dataFileScan("| Synapse | Azure |", "public/content/data/power-bi/overview.md").length) fails.push("self-test: data false alarm: Synapse outside cloud-data-warehouses");
   const cp = "public/content/cloud/gke/certification.md";
-  const certBad = ["*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(verify against the current official exam guide)*", "| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |", "EXAM FORMAT: 57 MCQ, 60 min, 70% pass, $70.50, no hands-on", "Passing score: 700/1000", "| CKA | 66% | $445 |", "Fee: ₹1,500 per attempt", "Cost: USD 150"];
-  const certGood = ["*Format*: Check the exam format and fee on the official site.", "*Format*: 2 hours | $200 USD (Google Cloud certification page, read 2026-12-27).", "| **GATE CS** | IIT/IISc | Check the exam format and fee on the official site | MCQ + NAT, 3 hrs |", "Score 70% on the practice set before booking", "Spend 2 hours a day for 3 weeks"];
+  const certBad = ["*Format*: 50-60 MCQ | 2 hours | 70%+ | $200 USD *(verify against the current official exam guide)*", "| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |", "EXAM FORMAT: 57 MCQ, 60 min, 70% pass, $70.50, no hands-on", "Passing score: 700/1000", "| CKA | 66% | $445 |", "Fee: ₹1,500 per attempt", "Cost: USD 150", "| Passing Score | 70% |", "| **ICA** | Istio | 2 hours | 68% |", "| **AIF-C01** | AWS | 100 USD |", "1 theory quiz, 75% passing grade required on each"];
+  if (certFactScan("```bash\necho $1 costs $5\n```", cp).length) fails.push("self-test: cert-fact false alarm in a bash fence");
+  if (certFactScan("```\nCPC: $399, 70% to pass\n```", cp).length === 0) fails.push("self-test: cert-fact not caught in a plain cheat-sheet fence");
+  const certGood = ["| Traffic Management | 35% | routing, retries |", "| Troubleshooting | 30% |", "- **Sonnet 5.6:** 50,000 × ($2 + $10) = **$180 a day** (worked example)", "*Format*: Check the exam format and fee on the official site.", "*Format*: 2 hours | $200 USD (Google Cloud certification page, read 2026-12-27).", "| **GATE CS** | IIT/IISc | Check the exam format and fee on the official site | MCQ + NAT, 3 hrs |", "Score 70% on the practice set before booking", "Spend 2 hours a day for 3 weeks"];
   for (const s of certBad) if (certFactScan(s, cp).length === 0) fails.push(`self-test: cert-fact not caught: ${s}`);
   for (const s of certGood) if (certFactScan(s, cp).length) fails.push(`self-test: cert-fact false alarm: ${s}`);
   if (certFactScan("Passing score: 700/1000", "public/content/cloud/gke/notes.md").length) fails.push("self-test: cert-fact false alarm outside certification pages");
@@ -545,7 +555,7 @@ function selfTest() {
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: dataBad.length + certBad.length + certGood.length + 4 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
+  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
 }
 
 function walk(dir) {
@@ -592,5 +602,5 @@ function walk(dir) {
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length} baselined, open backlog); ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
 }

@@ -5,8 +5,8 @@
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
 | **Food Hygiene Level 2** | Highfield / Chartered Institute | £20–40 | Online MCQ |
-| **Food Safety Manager (ServSafe)** | NRA / ServSafe | $180 | MCQ exam |
-| **HACCP Certificate** | Various | $100–200 | Online course |
+| **Food Safety Manager (ServSafe)** | NRA / ServSafe | Check the official site | MCQ exam |
+| **HACCP Certificate** | Various | Check the official site | Online course |
 | **Infection Control Certificate** | NHS / WHO | Free | Online |
 | **Environmental Health Officer (Diploma)** | Various | £1,000+ | Professional |
 

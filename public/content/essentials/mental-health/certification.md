@@ -4,11 +4,11 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **Mental Health First Aid (MHFA)** | MHFA England / MHFA India | Rs.2,500–5,000 | 2-day course |
-| **Applied Suicide Intervention (ASIST)** | LivingWorks | $300 | 2-day workshop |
-| **safeTALK** | LivingWorks | $80 | 3.5-hour workshop |
+| **Mental Health First Aid (MHFA)** | MHFA England / MHFA India | Check the official site | 2-day course |
+| **Applied Suicide Intervention (ASIST)** | LivingWorks | Check the official site | 2-day workshop |
+| **safeTALK** | LivingWorks | Check the official site | 3.5-hour workshop |
 | **Psychological First Aid (PFA)** | WHO / Red Cross | Free (online) | Self-paced |
-| **CBT Practitioner Certificate** | Various | $200–500 | Online course |
+| **CBT Practitioner Certificate** | Various | Check the official site | Online course |
 
 ---
 

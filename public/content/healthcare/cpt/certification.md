@@ -4,10 +4,10 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **CPC (Certified Professional Coder)** | AAPC | $399 member / $499 non-member | 100 MCQ, 4 hrs, 70% to pass |
-| **COC (Certified Outpatient Coder)** | AAPC | ~$399 | MCQ format, verify current question count |
-| **CPC-P (Payer)** | AAPC | ~$399 | MCQ format, verify current question count |
-| **CCS (Certified Coding Specialist)** | AHIMA | ~$299 | MCQ + coding, verify current format |
+| **CPC (Certified Professional Coder)** | AAPC | Check the official site | 100 MCQ, 4 hrs |
+| **COC (Certified Outpatient Coder)** | AAPC | Check the official site | MCQ format, verify current question count |
+| **CPC-P (Payer)** | AAPC | Check the official site | MCQ format, verify current question count |
+| **CCS (Certified Coding Specialist)** | AHIMA | Check the official site | MCQ + coding, verify current format |
 
 CPT knowledge is tested heavily in all AAPC certifications. **The CPC exam format changed from its older 150-question/5h40m version to the current 100-question/4-hour format — if you're studying from older material, confirm the format directly against current AAPC guidance before building a study/timing plan around it.** All costs above should be re-confirmed on aapc.com before registering, since pricing is revised periodically.
 

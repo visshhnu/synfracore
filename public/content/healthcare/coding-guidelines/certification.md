@@ -4,12 +4,12 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **CPC (Certified Professional Coder)** | AAPC | $399 member / $499 non-member | 100 MCQ, 4 hrs, 70% to pass |
-| **CCS (Certified Coding Specialist)** | AHIMA | ~$299 | MCQ + coding, verify current format |
-| **COC (Certified Outpatient Coder)** | AAPC | ~$399 | MCQ format, verify current question count |
-| **CIC (Certified Inpatient Coder)** | AAPC | ~$399 | MCQ format, verify current question count |
-| **RHIT** | AHIMA | ~$229 | MCQ, verify current format |
-| **RHIA** | AHIMA | ~$299 | MCQ, verify current format |
+| **CPC (Certified Professional Coder)** | AAPC | Check the official site | 100 MCQ, 4 hrs |
+| **CCS (Certified Coding Specialist)** | AHIMA | Check the official site | MCQ + coding, verify current format |
+| **COC (Certified Outpatient Coder)** | AAPC | Check the official site | MCQ format, verify current question count |
+| **CIC (Certified Inpatient Coder)** | AAPC | Check the official site | MCQ format, verify current question count |
+| **RHIT** | AHIMA | Check the official site | MCQ, verify current format |
+| **RHIA** | AHIMA | Check the official site | MCQ, verify current format |
 
 ---
 
@@ -51,8 +51,8 @@ EXAM FORMAT (current — verify against aapc.com before relying on this for exam
   100 multiple choice questions
   4 hours total time
   Open book: current-year ICD-10-CM, CPT, and HCPCS Level II codebooks allowed
-  Passing: 70% (70/100 correct)
-  Cost: $399 (AAPC member) / $499 (non-member); membership required to register
+  Passing score: check the official AAPC site
+  Cost and membership rules: check the official AAPC site
 
 QUESTION DISTRIBUTION:
   AAPC does not publish an exact fixed question count per domain for the current
@@ -84,7 +84,7 @@ STRATEGY:
 THREE SYSTEMS: ICD-10-CM (dx) + CPT (outpatient proc) + ICD-10-PCS (inpatient proc)
 HCPCS II: supplies, DME, drugs — use when no CPT code exists
 
-CPC EXAM: 100 Q, 4 hrs, open book, 70% passing (verify against current AAPC guidance — this format has changed before)
+CPC EXAM: 100 Q, 4 hrs, open book (pass mark and fee: check the current AAPC guidance — this format has changed before)
 BOOKS ALLOWED: bring tabbed and highlighted current-year codebooks
 TIME: ~2.4 min/question average — skip hard, return later
 

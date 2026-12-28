@@ -8,7 +8,7 @@ There is no single, universally recognized "Certified Aerodynamicist" credential
 
 | Credential | Provider | What it actually validates |
 |---|---|---|
-| Getting Started with Ansys Fluent (Professional Certification) | Ansys | Practical CFD simulation competency in Fluent specifically — 1 theory quiz plus 4 simulation-based tests, 75% passing grade required on each; a genuine, verifiable digital badge tied to one vendor's CFD tool | 
+| Getting Started with Ansys Fluent (Professional Certification) | Ansys | Practical CFD simulation competency in Fluent specifically — 1 theory quiz plus 4 simulation-based tests; a genuine, verifiable digital badge tied to one vendor's CFD tool |
 | Higher-level Ansys Fluids certifications (Associate/Simulation/Professional tiers) | Ansys | Broader fluid-simulation competency across Ansys's tool suite, at increasing depth | 
 | FE (Fundamentals of Engineering) / PE exams, Aerospace-relevant | NCEES (United States) | General engineering licensure, not aerodynamics-specific — relevant primarily for engineers pursuing licensure in the US; not part of the India-focused GATE/PSU pathway this academy is built around |
 

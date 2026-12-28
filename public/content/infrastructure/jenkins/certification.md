@@ -4,8 +4,8 @@
 
 | Cert | Full Name | Questions | Time | Passing |
 |------|-----------|-----------|------|---------|
-| **CJE** | CloudBees Certified Jenkins Engineer | 60 | 90 min | 70% |
-| **CJPE** | CloudBees Certified Jenkins Platform Engineer | 60 | 90 min | 70% |
+| **CJE** | CloudBees Certified Jenkins Engineer | 60 | 90 min | Check the official site |
+| **CJPE** | CloudBees Certified Jenkins Platform Engineer | 60 | 90 min | Check the official site |
 
 CJE focuses on Jenkins core. CJPE adds CloudBees-specific features (team management, RBAC, plugins).
 
@@ -150,7 +150,7 @@ MULTIBRANCH PIPELINE:
 
 ## Revision Notes
 ```
-CJE: 60 MCQ, 90 min, 70% pass, CloudBees proctored
+CJE: 60 MCQ, 90 min, CloudBees proctored (pass mark and fee: check the official site)
 
 MUST KNOW:
   Declarative Pipeline: agent/environment/options/triggers/parameters/stages/post

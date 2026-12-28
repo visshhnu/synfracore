@@ -4,9 +4,9 @@
 
 | Cert | Code | Cost | Format |
 |------|------|------|--------|
-| **MySQL Database Admin OCA** | 1Z0-908 | $245 | MCQ, 90 min |
-| **MySQL Database Admin OCP** | 1Z0-909 | $245 | MCQ, 90 min |
-| **MySQL Developer** | 1Z0-910 | $245 | MCQ |
+| **MySQL Database Admin OCA** | 1Z0-908 | Check the official site | MCQ, 90 min |
+| **MySQL Database Admin OCP** | 1Z0-909 | Check the official site | MCQ, 90 min |
+| **MySQL Developer** | 1Z0-910 | Check the official site | MCQ |
 
 *(needs verification — exam codes, pricing, and format details change on Oracle's side; confirm current values on Oracle's certification page before treating any of the above as current)*
 

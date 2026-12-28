@@ -4,7 +4,7 @@
 
 **AWS Advanced Networking Specialty (ANS-C01)**
 
-*Format*: 65 questions | 170 minutes | 750/1000 | $300 USD (Advanced Networking) *(needs verification — question count, duration, passing score, and fee are subject to change by AWS; check the current ANS-C01 exam guide)*
+*Format*: Check the exam format and fee on the official site (the AWS Certification page for this exam).
 
 ## Related Certifications
 

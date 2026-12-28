@@ -4,8 +4,8 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **DataStax Certified Cassandra Developer** | DataStax | $200 | MCQ |
-| **DataStax Certified Cassandra Administrator** | DataStax | $200 | MCQ |
+| **DataStax Certified Cassandra Developer** | DataStax | Check the official site | MCQ |
+| **DataStax Certified Cassandra Administrator** | DataStax | Check the official site | MCQ |
 
 DataStax Academy at academy.datastax.com — free courses and paid certification exams.
 

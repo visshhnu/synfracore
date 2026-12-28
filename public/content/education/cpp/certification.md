@@ -4,9 +4,9 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **C++ Institute PCPP** | C++ Institute | $295 | MCQ |
+| **C++ Institute PCPP** | C++ Institute | Check the official site | MCQ |
 | **ISO C++ Foundation** | Various | Varies | MCQ |
-| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |
+| **GATE CS** | IIT/IISc | Check the official site | MCQ + NAT, 3 hrs |
 | **NPTEL C++ MOOC** | NPTEL/IIT | Free | Proctored exam |
 
 ---

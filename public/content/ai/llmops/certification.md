@@ -41,17 +41,17 @@ Three terms from the diagram:
 
 | Credential | Provider | Cost | What it covers |
 |---|---|---|---|
-| **Professional Machine Learning Engineer** | Google Cloud | $200 plus tax | Serving and scaling models, ML pipelines, monitoring and generative AI on Vertex AI. 2 hours, 50–60 questions |
-| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | 150 USD | Deploying, running and monitoring ML workloads on SageMaker AI. 65 questions, 130 minutes |
+| **Professional Machine Learning Engineer** | Google Cloud | $200 plus tax | Serving and scaling models, ML pipelines, monitoring and generative AI on Vertex AI. 2 hours, 50–60 questions (Google Cloud exam page, read 2026-12-28) |
+| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | Check the official site | Deploying, running and monitoring ML workloads on SageMaker AI. 65 questions, 130 minutes |
 | **DeepLearning.AI short courses (LLMOps, evaluation)** | DeepLearning.AI | Check deeplearning.ai for current terms | LLM pipelines and evaluation, hands-on notebooks |
 | **MLOps Zoomcamp** | DataTalks.Club | Check datatalks.club for current terms | Classic MLOps end to end: tracking, orchestration, deployment, monitoring |
 
 Sources, read 2026-12-23:
 - **Google Professional Machine Learning Engineer:** cloud.google.com.
 - **AWS MLA-C01:** aws.amazon.com.
-  - MLA-C01 is being updated to **ME1-C02** (beta, 75 USD, English only).
+    - MLA-C01 is being updated to **ME1-C02** (beta; check the exam format and fee on the official site).
   - AWS's page (read 2026-12-23) says MLA-C01 stays available in all languages, English included, until January 13, 2027 (its last day). A key-dates list for the beta on the same page still shows September 28, 2026 for English, but the page's notice and exam text both give January 13, 2027. Check the AWS page before booking.
-- **AWS Certified Machine Learning – Specialty (MLS-C01):** retired. The last day to take it was March 31, 2026, and AWS recommends the Machine Learning Engineer – Associate instead. Older guides still list it at $300.
+- **AWS Certified Machine Learning – Specialty (MLS-C01):** retired. The last day to take it was March 31, 2026, and AWS recommends the Machine Learning Engineer – Associate instead. Older guides still list it as current.
 
 ## Annotated Example: Serve an Open Model and Call It
 
@@ -102,18 +102,18 @@ peft_model.print_trainable_parameters()    # prints trainable vs total parameter
 - **Example:** r = 16 on a 4096 × 4096 projection trains 16 × 8,192 = 131,072 numbers. The full matrix has 16,777,216, so LoRA trains under 1% of it.
 
 **Try it (2 minutes)** — Do this on paper, no code. A support bot handles 50,000 requests a day. Each request is about 800 input tokens and 200 output tokens. Prices per 1M tokens are from the Claude models overview (platform.claude.com, read 2026-12-23):
-- Claude Haiku 5.5: from $0.10 input, $0.50 output.
-- Claude Sonnet 5.6: $2 input, $10 output.
+- Claude Haiku 5.5: $0.10 input, $0.50 output (prompts up to 100,000 tokens; platform.claude.com pricing page, read 2026-12-28).
+- Claude Sonnet 5.6: $2 input, $10 output (platform.claude.com pricing page, read 2026-12-28).
 
 Work out the daily cost on each model. Then answer: what would you need to see from an evaluation before you moved the bot to the cheaper model?
 
 <details>
 <summary>Answer</summary>
 
-- **Haiku 5.5:** 50,000 × (800 × $0.10 + 200 × $0.50) ÷ 1,000,000 = 50,000 × $0.00018 = **$9 a day**.
-- **Sonnet 5.6:** 50,000 × (800 × $2 + 200 × $10) ÷ 1,000,000 = 50,000 × $0.0036 = **$180 a day**.
+- **Haiku 5.5:** 50,000 × (800 × $0.10 + 200 × $0.50) ÷ 1,000,000 = 50,000 × $0.00018 = **$9 a day** (worked example).
+- **Sonnet 5.6:** 50,000 × (800 × $2 + 200 × $10) ÷ 1,000,000 = 50,000 × $0.0036 = **$180 a day** (worked example).
 
-The saving is about $171 a day. It only counts if quality holds. Run both models on the same golden dataset of real support questions with known good answers. Compare the scores, then send a small share of live traffic to the cheaper model before switching fully. That is the Evaluate → Release part of the loop.
+The saving in this worked example is about $171 a day. It only counts if quality holds. Run both models on the same golden dataset of real support questions with known good answers. Compare the scores, then send a small share of live traffic to the cheaper model before switching fully. That is the Evaluate → Release part of the loop.
 
 </details>
 
@@ -200,6 +200,6 @@ VLLM: "vllm serve <model>" → OpenAI-compatible API; swap clients via base_url
       (check vLLM's current benchmarks for numbers; they change by release)
 
 CERTS (checked 2026-12-23): no LLMOps-specific cert found;
-  Google PMLE $200 | AWS MLA-C01 150 USD (ME1-C02 beta 75 USD)
+  Google PMLE $200 plus tax (read 2026-12-28) | AWS MLA-C01 and ME1-C02 beta: check the exam format and fee on the official site
   AWS ML – Specialty (MLS-C01): retired, last exam Mar 31, 2026
 ```

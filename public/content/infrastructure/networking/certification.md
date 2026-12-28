@@ -12,11 +12,11 @@ CompTIA Network+  →    Cisco CCNA        →        CCNP / CCIE
 
 | Cert | Provider | Cost | Format | Passing |
 |------|----------|------|--------|---------|
-| **CompTIA Network+** | CompTIA | $358 | MCQ + performance, 90 min | 720/900 |
-| **Cisco CCNA (200-301)** | Cisco | $330 | MCQ + sim, 120 min | 825/1000 |
-| **Cisco CCNP Enterprise** | Cisco | $400/exam | MCQ + lab | 750/1000 |
-| **AWS ANS-C01** | AWS | $300 | MCQ, 170 min | 750/1000 |
-| **AZ-700** | Microsoft | $165 | MCQ, 120 min | 700/1000 |
+| **CompTIA Network+** | CompTIA | Check the official site | MCQ + performance, 90 min | Check the official site |
+| **Cisco CCNA (200-301)** | Cisco | Check the official site | MCQ + sim, 120 min | Check the official site |
+| **Cisco CCNP Enterprise** | Cisco | Check the official site | MCQ + lab | Check the official site |
+| **AWS ANS-C01** | AWS | Check the official site | MCQ, 170 min | Check the official site |
+| **AZ-700** | Microsoft | Check the official site | MCQ, 120 min | Check the official site |
 
 ---
 
@@ -138,7 +138,7 @@ OSI: All People Seem To Need Data Processing (7→1)
 ROUTING: Static | RIP(legacy) | OSPF(link-state, cost) | BGP(internet)
 SWITCHING: STP prevents loops | VLANs segment | EtherChannel bundles
 
-CCNA: 200-301 | MCQ + simulations | 120 min | 825/1000 passing
+CCNA: 200-301 | MCQ + simulations | 120 min | pass mark: check the official site
   Focus: subnetting (25%), OSPF config, VLANs, troubleshooting
 
 AWS ANS-C01: VPC deep dive, Direct Connect, Transit Gateway, Route 53

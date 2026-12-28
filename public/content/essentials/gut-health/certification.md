@@ -4,10 +4,10 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **Gut Health Practitioner Certificate** | College of Naturopathic Medicine | $500 | Online |
-| **Integrative Nutrition Coach (IIN)** | IIN | $1,500+ | Online, 1 year |
-| **Applied Functional Medicine** | AFMCP | $2,000+ | Advanced |
-| **Nutrition and Gut Health Diploma** | Shaw Academy | $200 | Online |
+| **Gut Health Practitioner Certificate** | College of Naturopathic Medicine | Check the official site | Online |
+| **Integrative Nutrition Coach (IIN)** | IIN | Check the official site | Online, 1 year |
+| **Applied Functional Medicine** | AFMCP | Check the official site | Advanced |
+| **Nutrition and Gut Health Diploma** | Shaw Academy | Check the official site | Online |
 
 ---
 

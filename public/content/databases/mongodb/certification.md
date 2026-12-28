@@ -4,14 +4,14 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **MongoDB Associate Developer (Python/JS/Java)** | MongoDB | $150 | 53 questions, 75 min, online-proctored |
-| **MongoDB Associate DBA** | MongoDB | $150 | MCQ + practical, similar format |
+| **MongoDB Associate Developer (Python/JS/Java)** | MongoDB | Check the official site | 53 questions, 75 min, online-proctored |
+| **MongoDB Associate DBA** | MongoDB | Check the official site | MCQ + practical, similar format |
 | **MongoDB Atlas Developer** | MongoDB | Free | Course + badge (this specific one genuinely is free) |
 
 MongoDB University at learn.mongodb.com — free courses; a 50% exam discount
 is available after completing the official learning path (this is likely
 the source of "free exam" claims in older material — the exam itself is
-$150, not free, though the discount can make it feel that way after free
+a paid exam, not free (fee: check the official site), though the discount can make it feel that way after free
 prep). Certification does not expire, but is issued for a specific major
 MongoDB version. *(needs verification — confirm current pricing and format
 on MongoDB's own certification page before treating the above as current)*

@@ -4,9 +4,9 @@
 
 | Cert | Full Name | Level | Passing Score |
 |------|-----------|-------|--------------|
-| **CKA** | Certified Kubernetes Administrator | Intermediate | 66% |
-| **CKAD** | Certified Kubernetes Application Developer | Intermediate | 66% |
-| **CKS** | Certified Kubernetes Security Specialist | Advanced | 67% |
+| **CKA** | Certified Kubernetes Administrator | Intermediate | Check the official site |
+| **CKAD** | Certified Kubernetes Application Developer | Intermediate | Check the official site |
+| **CKS** | Certified Kubernetes Security Specialist | Advanced | Check the official site |
 
 All three are **performance-based** (hands-on tasks, not multiple choice). CKS requires CKA first.
 

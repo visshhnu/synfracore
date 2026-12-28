@@ -9,8 +9,8 @@
 | Format | Multiple choice + true/false (no hands-on) |
 | Questions | 57 questions |
 | Time | 60 minutes |
-| Passing Score | 70% |
-| Cost | $70.50 USD |
+| Passing Score | Check the official site |
+| Cost | Check the official site |
 | Validity | 2 years |
 
 ---
@@ -172,7 +172,7 @@ COMMON EXAM TRAPS:
 
 ## Revision Notes
 ```
-EXAM FORMAT: 57 MCQ, 60 min, 70% pass, $70.50, no hands-on
+EXAM FORMAT: 57 MCQ, 60 min, no hands-on (pass mark and fee: check the official site)
 
 MOST TESTED:
   State: remote backends, locking, state commands, import

@@ -4,7 +4,7 @@
 
 **AZ-700 Microsoft Azure Network Engineer Associate**
 
-*Format*: check current question count, time limit, passing score, and price on the official Microsoft Certification page before relying on these *(needs verification — exam format and price change periodically; previously stated here as 40-60 MCQ, 3 hours, 700/1000, $165 USD)*
+*Format*: Check the exam format and fee on the official site (the Microsoft Learn certification page for this exam).
 
 ## Related Certifications
 

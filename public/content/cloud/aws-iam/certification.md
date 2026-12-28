@@ -4,7 +4,7 @@
 
 **AWS Certified Security – Specialty (SCS-C03)**
 
-*Format*: check current question count, time limit, passing score, and price on the official AWS Certification page before relying on these *(needs verification — exam format and price change periodically; previously stated here as 65 questions, 170 minutes, 750/1000, $300 USD)*
+*Format*: Check the exam format and fee on the official site (the AWS Certification page for this exam).
 
 ## Related Certifications
 

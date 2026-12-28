@@ -1223,6 +1223,14 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       trimmed line, no text): a hit not in the baseline fails, and a baseline
       entry that no longer matches fails as stale, so the list only shrinks.
       409 in-memory self-tests.
+    - LESSON11c (2026-12-28) cleared the baseline: `data/cert-facts-baseline.json`
+      is `[]` and `certFactScan` runs strict. The rule now skips code fences
+      with a language tag (shell `$1`, SQL placeholders), counts a bare "70%"
+      cell only as the last cell of a 3+ cell row (2-cell domain-weight rows
+      are not pass marks), reads "| Passing Score | 70% |", "75% passing
+      grade" and "100 USD", and skips arithmetic marked "worked example"
+      (built on figures cited with their date elsewhere on the page). 418
+      in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -3449,8 +3457,8 @@ writeup.
   the dbt certification name, the DAS-C01 retirement date and the PDE
   question count. The "50-60 MCQ | 2 hours | 70%+" lines on the Cloud Run
   and GKE certification pages and the GATE CS fee were fixed in LESSON11b.
-- **Open (2026-12-28, LESSON11b) — unsourced exam facts.** Branch
-  `fix/lesson11b-exam-facts` (not merged): the Cloud Run and GKE
+- **Merged (2026-12-28, main ec6b84d, LESSON11b) — unsourced exam facts.** Branch
+  `fix/lesson11b-exam-facts`: the Cloud Run and GKE
   certification pages' "50-60 MCQ | 2 hours | 70%+ | $200 USD" line (the only
   two Google pages with it) and the GATE CS fee on the DBMS certification
   page now read "Check the exam format and fee on the official site"; no
@@ -3461,6 +3469,25 @@ writeup.
   infrastructure/kubernetes, networking and shell-scripting). Fix them in
   batches: cite the official page with the date read, or use the neutral
   wording, then delete the baseline entry (check:lesson-facts fails until you do).
+  Cleared in LESSON11c (below).
+- **Open (2026-12-28, LESSON11c) — certification-page facts.** Branch
+  `fix/lesson11c-cert-facts` (not merged): the whole baseline cleared, 177
+  flagged lines on 65 certification pages (the 219 baselined lines less the
+  code-fence and domain-weight false positives, plus 100-USD-style fees the
+  refined rule now reads). Default: "Check the exam format and fee on the
+  official site" (table cells: "Check the official site"). Kept and cited,
+  read 2026-12-28: AWS Certified AI Practitioner (100 USD, 65 questions, 90
+  minutes), Google Cloud Professional ML Engineer ($200 plus tax, two hours,
+  50-60 questions) and Claude Haiku 5.5 / Sonnet 5.6 prices (the llmops cost
+  example is marked a worked example). Security+ points to certFacts.ts.
+  Personal finance: tax limits (80C, 80D, 80CCD(1B), Section 24, HRA) point to
+  incometaxindia.gov.in without figures (the site returned HTTP 403), the SIP
+  example corrected (Rs.12 lakh invested → about Rs.49.5 lakh in 20 years;
+  about Rs.1.75 crore in 30, at an assumed 12% a year), the "information, not
+  financial advice" line added. RRB NTPC starting pay points to the CEN
+  notice. Not verified (neutral): MLA-C01 / ME1-C02 (page summary only), the
+  AAPC CPC facts (page 404), the Income Tax Department limits. 244 sourced
+  fact-corrections entries.
 - **Merged (2026-12-27, main 00c1cc9, LESSON10) — security lesson
   deprecations.** Branch `fix/lesson10-security`: the 16 PREP13 deprecation-scan items
   fixed in `public/content/security` (Microsoft Sentinel / Entra ID /

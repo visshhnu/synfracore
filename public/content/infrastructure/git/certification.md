@@ -4,10 +4,10 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **GitHub Foundations** | GitHub | $99 | Multiple choice |
-| **GitHub Actions** | GitHub | $99 | Multiple choice |
-| **GitHub Advanced Security** | GitHub | $99 | Multiple choice |
-| **GitHub Administration** | GitHub | $99 | Multiple choice |
+| **GitHub Foundations** | GitHub | Check the official site | Multiple choice |
+| **GitHub Actions** | GitHub | Check the official site | Multiple choice |
+| **GitHub Advanced Security** | GitHub | Check the official site | Multiple choice |
+| **GitHub Administration** | GitHub | Check the official site | Multiple choice |
 | **GitLab Certified Associate** | GitLab | Free | Online |
 
 No vendor-neutral "Git certification" exists — these test platform-specific workflows.

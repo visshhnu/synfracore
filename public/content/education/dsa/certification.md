@@ -4,10 +4,10 @@
 
 | Cert / Path | Provider | Cost | Format |
 |-------------|----------|------|--------|
-| **DSA Specialization** | Coursera / UCSD | $50/mo | Project-based |
-| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |
-| **LeetCode Premium** | LeetCode | $35/mo | Guided coding |
-| **GeeksForGeeks DSA Course** | GFG | Rs.3,999 | Video + practice |
+| **DSA Specialization** | Coursera / UCSD | Check the official site | Project-based |
+| **GATE CS** | IIT/IISc | Check the official site | MCQ + NAT, 3 hrs |
+| **LeetCode Premium** | LeetCode | Check the official site | Guided coding |
+| **GeeksForGeeks DSA Course** | GFG | Check the official site | Video + practice |
 
 ---
 

@@ -4,11 +4,11 @@
 
 | Cert | Provider | Cost | Valid |
 |------|----------|------|-------|
-| **BLS (Basic Life Support)** | American Heart Association | $50 | 2 years |
-| **First Aid / CPR / AED** | Red Cross | $60 | 2 years |
-| **Emergency First Response (EFR)** | PADI | $80 | 2 years |
-| **Wilderness First Aid (WFA)** | NOLS / SOLO | $200 | 3 years |
-| **First Aid at Work (FAW)** | HSE UK | $200 | 3 years |
+| **BLS (Basic Life Support)** | American Heart Association | Check the official site | 2 years |
+| **First Aid / CPR / AED** | Red Cross | Check the official site | 2 years |
+| **Emergency First Response (EFR)** | PADI | Check the official site | 2 years |
+| **Wilderness First Aid (WFA)** | NOLS / SOLO | Check the official site | 3 years |
+| **First Aid at Work (FAW)** | HSE UK | Check the official site | 3 years |
 
 ---
 

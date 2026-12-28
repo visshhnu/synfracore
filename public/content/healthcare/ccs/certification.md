@@ -5,7 +5,7 @@
 | Cert | Provider | Scope | Format |
 |------|----------|-------|--------|
 | **CCA (Certified Coding Associate)** | AHIMA | Entry-level, coding fundamentals | MCQ, verify current format |
-| **CPC (Certified Professional Coder)** | AAPC | Outpatient/physician-office | 100 MCQ, 4 hrs, 70% to pass |
+| **CPC (Certified Professional Coder)** | AAPC | Outpatient/physician-office | 100 MCQ, 4 hrs |
 | **CCS (Certified Coding Specialist)** | AHIMA | Inpatient AND outpatient — this technology's target | 107 items (97 scored + 10 pretest), 4 hrs, passing score 300 |
 | **CCS-P (Physician-based)** | AHIMA | Physician-based coding, CCS's outpatient-focused counterpart | MCQ, verify current format |
 

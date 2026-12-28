@@ -10,7 +10,7 @@ pricing and curricula periodically.)*
 
 | Cert | Full Name | Issued By | Format | Duration | Passing |
 |------|-----------|-----------|--------|----------|---------|
-| **ICA** | Istio Certified Associate | Linux Foundation / CNCF | Open-book, remote-proctored, hands-on + multiple-choice | 2 hours | 68% |
+| **ICA** | Istio Certified Associate | Linux Foundation / CNCF | Open-book, remote-proctored, hands-on + multiple-choice | 2 hours | Check the official site |
 
 Unlike Jenkins' CJE/CJPE (vendor-issued by CloudBees), the ICA is a
 CNCF-backed certification — the same certifying body behind Kubernetes'
@@ -98,7 +98,7 @@ spec:
 
 ## Revision Notes
 ```
-ICA: CNCF/Linux Foundation, 2hr, open-book, hands-on + MCQ, 68% pass
+ICA: CNCF/Linux Foundation, 2hr, open-book, hands-on + MCQ (pass mark: check the official site)
 
 DOMAIN WEIGHTS (heaviest first):
   Traffic Management     35%  -- VirtualService/DestinationRule/retries

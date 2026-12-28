@@ -1,14 +1,16 @@
 # Personal Finance Certification Guide
 
+_Information, not financial advice. Tax limits, rates and fees change: check the official source (the Income Tax Department, SEBI, RBI or the insurance regulator) before acting._
+
 ## Top Certifications
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **CFP (Certified Financial Planner)** | FPSB India | Rs.15,000 | 4 exams |
-| **NISM Series Certifications** | SEBI/NISM | Rs.1,500–2,500 | MCQ |
-| **CFA Level 1** | CFA Institute | $1,000 | MCQ, 4.5 hrs × 2 |
-| **AMFI (Mutual Fund Distributor)** | AMFI/NISM | Rs.1,500 | MCQ |
-| **IRDA Insurance License** | IRDA India | Rs.500 | MCQ |
+| **CFP (Certified Financial Planner)** | FPSB India | Check the official site | 4 exams |
+| **NISM Series Certifications** | SEBI/NISM | Check the official site | MCQ |
+| **CFA Level 1** | CFA Institute | Check the official site | MCQ, 4.5 hrs × 2 |
+| **AMFI (Mutual Fund Distributor)** | AMFI/NISM | Check the official site | MCQ |
+| **IRDA Insurance License** | IRDA India | Check the official site | MCQ |
 
 ---
 
@@ -40,7 +42,7 @@ TERM INSURANCE:
 
 HEALTH INSURANCE:
   Individual: cover yourself | Family floater: one policy covers family
-  Cover: minimum Rs.5–10 lakh base | super top-up for higher coverage cheaply
+  Cover: size the base cover to hospital costs where you live | super top-up for higher coverage cheaply
   Get before 30: no pre-existing conditions, lower premium
   Key features: cashless hospitals, no sub-limits, restoration benefit
 
@@ -51,15 +53,16 @@ MUTUAL FUNDS:
     Debt funds: bonds, lower return, lower risk
     Hybrid: mix of equity and debt
     Index funds: track Nifty/Sensex — low cost, no fund manager risk
-  Power of compounding: Rs.5,000/month SIP for 20 years at 12% = Rs.49.9 lakh invested → Rs.1.8 crore
+  Power of compounding (worked example; 12% a year is an assumption, not a promise): Rs.5,000/month for 20 years = Rs.12 lakh invested → about Rs.49.5 lakh; for 30 years, Rs.18 lakh → about Rs.1.75 crore
   ELSS: Equity Linked Savings Scheme — tax saving under 80C + market returns
 
 TAX PLANNING (India):
-  Section 80C (Rs.1.5 lakh limit): PPF, ELSS, EPF, NPS, life insurance premium, tuition fees
-  Section 80D: health insurance premium (Rs.25,000 self + Rs.25,000 parents)
-  NPS (Tier I): additional Rs.50,000 deduction under 80CCD(1B)
-  HRA: exempt based on least of — actual HRA | 50% salary (metro) | rent minus 10% salary
-  Home loan: principal under 80C | interest under Section 24 (Rs.2 lakh limit)
+  Section 80C: PPF, ELSS, EPF, NPS, life insurance premium, tuition fees (limit: check incometaxindia.gov.in)
+  Section 80D: health insurance premium for self/family and parents (limits: check incometaxindia.gov.in)
+  NPS (Tier I): additional deduction under 80CCD(1B) (limit: check incometaxindia.gov.in)
+  HRA: partly exempt under a formula set by the Income Tax Department — check the current rule on incometaxindia.gov.in
+  Home loan: principal under 80C | interest under Section 24 (limit: check incometaxindia.gov.in)
+  Which deductions you can claim depends on the tax regime you choose: check incometaxindia.gov.in
 ```
 
 ---
@@ -76,8 +79,8 @@ TAX PLANNING (India):
 50/30/20 RULE: Needs | Wants | Savings (India: 40/30/30)
 EMERGENCY FUND: 3-6 months expenses | liquid savings/FD/liquid MF — build FIRST
 TERM INSURANCE: 10-15x annual income | pure term only (no ULIP/endowment)
-HEALTH INSURANCE: 5-10 lakh min | family floater | cashless | before age 30
+HEALTH INSURANCE: cover sized to local hospital costs | family floater | cashless | before age 30
 SIP + COMPOUNDING: small monthly amounts + time = large wealth (start early!)
-80C: Rs.1.5L limit — PPF/ELSS/EPF/NPS/LIC premium/tuition
-NPS: extra Rs.50K deduction under 80CCD(1B) — great for salaried
+80C: PPF/ELSS/EPF/NPS/LIC premium/tuition — limit and regime rules on incometaxindia.gov.in
+NPS: extra deduction under 80CCD(1B) — limit on incometaxindia.gov.in
 ```

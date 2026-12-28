@@ -5,9 +5,9 @@
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
 | **C Programming Certificate** | NPTEL | Free | Proctored exam |
-| **C Programming Specialist** | Certiport | $130 | MCQ + coding |
-| **IBM C/C++ Developer** | IBM/Coursera | ~$300 | Project-based |
-| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |
+| **C Programming Specialist** | Certiport | Check the official site | MCQ + coding |
+| **IBM C/C++ Developer** | IBM/Coursera | Check the official site | Project-based |
+| **GATE CS** | IIT/IISc | Check the official site | MCQ + NAT, 3 hrs |
 
 C is foundational — tested heavily in GATE CS, placements, and embedded systems roles.
 

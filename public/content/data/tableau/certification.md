@@ -4,9 +4,9 @@
 
 | Cert | Provider | Cost |
 |------|----------|------|
-| **Tableau Desktop Specialist** | Salesforce | $250 |
-| **Tableau Desktop Certified Associate** | Salesforce | $500 |
-| **Tableau Server Certified Associate** | Salesforce | $500 |
+| **Tableau Desktop Specialist** | Salesforce | Check the official site |
+| **Tableau Desktop Certified Associate** | Salesforce | Check the official site |
+| **Tableau Server Certified Associate** | Salesforce | Check the official site |
 
 Desktop Specialist: multiple choice. Certified Associate: practical tasks + MCQ.
 

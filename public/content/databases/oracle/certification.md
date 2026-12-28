@@ -7,7 +7,7 @@
 | **Oracle SQL Certified Associate** | 1Z0-071 | Entry | Check the official site | MCQ, 90 min |
 | **Oracle DB Admin OCA** | 1Z0-082 | Intermediate | Check the official site | MCQ |
 | **Oracle DB Admin OCP** | 1Z0-083 | Advanced | Check the official site | MCQ |
-| **Oracle DB OCM** | Lab exam | Expert | $375 | Hands-on, 2 days |
+| **Oracle DB OCM** | Lab exam | Expert | Check the official site | Hands-on, 2 days |
 
 Certification path: SQL Associate (1Z0-071) → OCA → OCP → OCM.
 

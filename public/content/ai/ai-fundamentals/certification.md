@@ -4,7 +4,7 @@
 
 | Cert | Provider | Level | Cost | Format |
 |------|----------|-------|------|--------|
-| **AWS Certified AI Practitioner (AIF-C01)** | AWS | Beginner | 100 USD | 65 questions (50 scored), 90 min, 700/1000 to pass |
+| **AWS Certified AI Practitioner (AIF-C01)** | AWS | Beginner | 100 USD | 65 questions, 90 min (AWS exam page, read 2026-12-28; no pass mark on that page) |
 | **Microsoft Azure AI Fundamentals (AI-901)** | Microsoft | Beginner | Priced by country/region | 700 to pass |
 | **Google Cloud Digital Leader** | Google | Beginner | See cloud.google.com/learn/certification | MCQ |
 | **DeepLearning.AI ML Specialization** | Coursera | Intermediate | Coursera pricing — check coursera.org | Project-based |
@@ -105,7 +105,7 @@ Exam domains (AI-901 — learn.microsoft.com, read 2026-12-23):
 ## Revision Notes
 ```
 AI-901 (replaced AI-900 on June 30, 2026): 700 to pass; expects basic Python and Azure familiarity
-AIF-C01: 100 USD, 65 questions, 90 min, 700/1000 — GenAI-focused, for people who use (not build) AI on AWS
+AIF-C01: 100 USD, 65 questions, 90 min (AWS exam page, read 2026-12-28) — GenAI-focused, for people who use (not build) AI on AWS
 
 SUPERVISED vs UNSUPERVISED vs REINFORCEMENT — know the difference cold
 METRICS: Precision (quality) | Recall (coverage) | F1 (balance)

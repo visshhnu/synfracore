@@ -4,9 +4,9 @@
 
 | Cert | Code | Cost | Format |
 |------|------|------|--------|
-| **Oracle Java SE 17 Foundations** | 1Z0-811 | $245 | MCQ |
-| **Oracle Java SE 17 Associate** | 1Z0-829 | $245 | MCQ |
-| **Spring Professional** | VMware | $200 | MCQ |
+| **Oracle Java SE 17 Foundations** | 1Z0-811 | Check the official site | MCQ |
+| **Oracle Java SE 17 Associate** | 1Z0-829 | Check the official site | MCQ |
+| **Spring Professional** | VMware | Check the official site | MCQ |
 | **NPTEL Java MOOC** | NPTEL | Free | Proctored exam |
 
 Path: 1Z0-811 (Foundations) -> 1Z0-829 (Associate) -> 1Z0-830 (Professional).

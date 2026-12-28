@@ -4,8 +4,8 @@
 
 | Cert | Provider | Cost | Coverage |
 |------|----------|------|---------|
-| **CPC (Certified Professional Coder)** | AAPC | $399 member / $499 non-member | 100 MCQ, 4 hrs, 70% to pass — HCPCS tested within the exam |
-| **CDEO (Clinical Documentation Expert)** | AAPC | ~$399 | Documentation side; verify current format |
+| **CPC (Certified Professional Coder)** | AAPC | Check the official site | 100 MCQ, 4 hrs — HCPCS tested within the exam |
+| **CDEO (Clinical Documentation Expert)** | AAPC | Check the official site | Documentation side; verify current format |
 
 *Note: an earlier version of this table included a "CHCA (Certified Home Care Aide)" entry — that credential is a home-care **aide/caregiver** certification, not a medical coding certification, and its relevance to HCPCS coding specifically was not established. Removed rather than left as an unverified, likely-miscategorized entry. AHIMA's CCS (Certified Coding Specialist) is the other major coding credential that includes HCPCS — verify current cost/format directly with AHIMA before relying on a specific number.*
 

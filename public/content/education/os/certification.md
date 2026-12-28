@@ -4,9 +4,9 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **Linux Foundation LFCS** | Linux Foundation | $395 | Hands-on, 2 hrs |
-| **CompTIA Linux+** | CompTIA | $338 | MCQ + performance |
-| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |
+| **Linux Foundation LFCS** | Linux Foundation | Check the official site | Hands-on, 2 hrs |
+| **CompTIA Linux+** | CompTIA | Check the official site | MCQ + performance |
+| **GATE CS** | IIT/IISc | Check the official site | MCQ + NAT, 3 hrs |
 | **NPTEL OS MOOC** | NPTEL | Free | Proctored exam |
 
 ---

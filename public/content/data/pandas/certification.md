@@ -5,9 +5,9 @@
 | Cert / Course | Provider | Cost |
 |---------------|----------|------|
 | **Kaggle Pandas Course** | Kaggle | Free |
-| **DataCamp Data Analyst with Python** | DataCamp | ~$300/yr |
-| **IBM Data Analyst Professional** | Coursera | ~$300 |
-| **Associate Data Analyst in SQL+Python** | DataCamp | ~$300/yr |
+| **DataCamp Data Analyst with Python** | DataCamp | Check the official site |
+| **IBM Data Analyst Professional** | Coursera | Check the official site |
+| **Associate Data Analyst in SQL+Python** | DataCamp | Check the official site |
 
 No standalone Pandas cert — assessed as part of Python/data analyst tracks.
 

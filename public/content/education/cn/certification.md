@@ -4,9 +4,9 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **CompTIA Network+** | CompTIA | $358 | MCQ + performance |
-| **Cisco CCNA (200-301)** | Cisco | $330 | MCQ + simulation |
-| **GATE CS** | IIT/IISc | Rs.1,800 | MCQ + NAT, 3 hrs |
+| **CompTIA Network+** | CompTIA | Check the official site | MCQ + performance |
+| **Cisco CCNA (200-301)** | Cisco | Check the official site | MCQ + simulation |
+| **GATE CS** | IIT/IISc | Check the official site | MCQ + NAT, 3 hrs |
 | **NPTEL Computer Networks MOOC** | NPTEL | Free | Proctored exam |
 
 ---

@@ -11,8 +11,8 @@ No dedicated "AI Agents" certification exists yet. Most relevant paths:
 | **DeepLearning.AI AI Agents in LangGraph** | Coursera/DL.AI | Free | Core agents |
 | **Hugging Face Agents Course** | HF | Free | Open source agents |
 | **LangChain Academy — LangGraph** | LangChain | Free | Production agents |
-| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | 150 USD | ML workloads on AWS (replaces the retired ML – Specialty, MLS-C01) |
-| **Google Professional ML Engineer** | Google | $200 | ML + agent platforms |
+| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | Check the official site | ML workloads on AWS (replaces the retired ML – Specialty, MLS-C01) |
+| **Google Professional ML Engineer** | Google | $200 plus tax (Google Cloud exam page, read 2026-12-28) | ML + agent platforms |
 
 ---
 

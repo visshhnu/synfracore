@@ -4,11 +4,11 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **Precision Nutrition Level 1** | Precision Nutrition | $1,299 | Online, 5 months |
-| **ACE Fitness Nutrition Specialist** | ACE | $649 | Online exam |
-| **ISSA Nutritionist** | ISSA | $799 | Online exam |
-| **Diploma in Nutrition (India)** | IGNOU / NIN | Rs.5,000–10,000 | Distance learning |
-| **PG Diploma Clinical Nutrition** | CFTRI / NIN | Rs.15,000+ | 1 year |
+| **Precision Nutrition Level 1** | Precision Nutrition | Check the official site | Online, 5 months |
+| **ACE Fitness Nutrition Specialist** | ACE | Check the official site | Online exam |
+| **ISSA Nutritionist** | ISSA | Check the official site | Online exam |
+| **Diploma in Nutrition (India)** | IGNOU / NIN | Check the official site | Distance learning |
+| **PG Diploma Clinical Nutrition** | CFTRI / NIN | Check the official site | 1 year |
 
 ---
 

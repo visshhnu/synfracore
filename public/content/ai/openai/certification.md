@@ -5,7 +5,7 @@
 | Cert / Course | Provider | Cost | Format |
 |---------------|----------|------|--------|
 | **DeepLearning.AI Prompt Engineering** | DL.AI/OpenAI | Free | Practical notebooks |
-| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | 150 USD | 65 questions, 130 min — SageMaker AI + ML workloads |
+| **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** | AWS | Check the official site | 65 questions, 130 min — SageMaker AI + ML workloads |
 
 _Checked 2026-12-23 against the official pages:_
 - _**Azure AI Engineer Associate (AI-102) is retired.** Microsoft's page says "This certification and the renewal assessment are retired" and names no replacement (learn.microsoft.com)._

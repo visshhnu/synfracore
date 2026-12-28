@@ -4,7 +4,7 @@
 
 **FinOps Certified Practitioner (FOCP — finops.org)**
 
-*Format*: 50 questions | 90 minutes | 70% passing | $300 USD (FOCP)
+*Format*: Check the exam format and fee on the official site (the FinOps Foundation certification page for this exam).
 
 ## Related Certifications
 

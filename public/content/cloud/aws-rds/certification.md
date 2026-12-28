@@ -4,7 +4,7 @@
 
 **AWS Certified Database Specialty (DBS-C01)**
 
-*Format*: 65 questions | 180 minutes | 750/1000 | $300 USD (DB Specialty)
+*Format*: Check the exam format and fee on the official site (the AWS Certification page for this exam).
 
 *(needs verification — question count, duration, passing score, and price are set by AWS and have changed for other specialty exams before; confirm current figures on the official AWS Certified Database - Specialty exam guide before treating these as fixed.)*
 

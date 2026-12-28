@@ -4,7 +4,7 @@
 
 **AWS Certified Security – Specialty (SCS-C03)**
 
-*Format*: Varies by vendor | *(needs verification — exact price and format for AWS SCS-C03/CCSP change periodically and vary by vendor; previously stated here as a flat $300-$400 USD for specialties — check the current official certification page before relying on this)*
+*Format*: Check the exam format and fee on the official site (the AWS and ISC2 certification pages for this exam).
 
 ## Related Certifications
 

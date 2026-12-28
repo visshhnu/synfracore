@@ -4,9 +4,9 @@
 
 | Cert | Provider | Cost | Format |
 |------|----------|------|--------|
-| **FACHE (Fellow, ACHE)** | ACHE | $250 + membership | Portfolio + exam |
-| **CMPE (Certified Medical Practice Executive)** | MGMA | ~$500 | MCQ |
-| **RHIA (Registered Health Info Admin)** | AHIMA | ~$299 | MCQ, verify current format |
+| **FACHE (Fellow, ACHE)** | ACHE | Check the official site | Portfolio + exam |
+| **CMPE (Certified Medical Practice Executive)** | MGMA | Check the official site | MCQ |
+| **RHIA (Registered Health Info Admin)** | AHIMA | Check the official site | MCQ, verify current format |
 | **CPHM (Certified Professional Healthcare Management)** | NAHSE | Varies | MCQ |
 | **MHA degree programs** | Universities | Varies | Degree + residency |
 

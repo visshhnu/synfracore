@@ -4,7 +4,7 @@
 
 **AWS Solutions Architect Associate (SAA-C03)**
 
-*Format*: 65 questions | 130 minutes | 720/1000 | $150 USD *(needs verification — exam format/pricing changes over time, check the current AWS Certification page before relying on these numbers)*
+*Format*: Check the exam format and fee on the official site (the AWS Certification page for this exam).
 
 ## Related Certifications
 

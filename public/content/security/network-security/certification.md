@@ -125,7 +125,7 @@ Advanced → CISSP:
 ## Revision Notes
 ```
 Security+ SY0-801 (V8): entry level, broad coverage, good first cert
-  Passing: 750/900 | 90 min | MCQ + performance
+  Passing score, length and format: CompTIA's V8 exam page (checked 2026-12-12 for this site's certification facts)
 
 ATTACK TYPES TO MEMORISE:
   MITM → certificate pinning + TLS

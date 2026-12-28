@@ -9,9 +9,9 @@ This section supports exam-readiness practice for the credentials covered in thi
 | Detail | Info |
 |--------|------|
 | Format | 100 MCQ, 4 hours |
-| Passing score | 70% (70/100 correct) |
+| Passing score | Check the official AAPC site |
 | Open book | Current-year ICD-10-CM, CPT, and HCPCS Level II codebooks |
-| Cost | $399 member / $499 non-member (AAPC membership required to register) |
+| Cost | Check the official AAPC site (fee and membership rules) |
 | Retake | Verify current retake policy/waiting period with AAPC |
 
 *Related credentials tested similarly by AAPC: COC (formerly CPC-H, hospital outpatient coding) and CIC (inpatient coding) — verify current question counts/time limits for each directly, since they may differ from CPC's.*

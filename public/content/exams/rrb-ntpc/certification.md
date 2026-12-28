@@ -52,15 +52,15 @@ GENERAL AWARENESS:
 
 ```
 GROUP B POSTS (CBT 1 + CBT 2):
-  Station Master: Rs.29,200/- | Traffic Assistant: Rs.25,500/-
-  Goods Guard: Rs.29,200/- | Commercial Apprentice: Rs.29,200/-
-  Junior Account Assistant cum Typist: Rs.25,500/-
+  Station Master | Traffic Assistant — starting pay: see the official RRB CEN notice
+  Goods Guard | Commercial Apprentice — starting pay: see the official RRB CEN notice
+  Junior Account Assistant cum Typist — starting pay: see the official RRB CEN notice
 
 GROUP C POSTS (CBT 1 + CBT 2 + Typing):
-  Junior Clerk cum Typist: Rs.19,900/-
-  Accounts Clerk cum Typist: Rs.19,900/-
-  Junior Time Keeper: Rs.19,900/-
-  Commercial cum Ticket Clerk: Rs.21,700/-
+  Junior Clerk cum Typist — starting pay: see the official RRB CEN notice
+  Accounts Clerk cum Typist — starting pay: see the official RRB CEN notice
+  Junior Time Keeper — starting pay: see the official RRB CEN notice
+  Commercial cum Ticket Clerk — starting pay: see the official RRB CEN notice
 
 PERKS: Free railway pass (self + family) | Subsidised canteen | Housing
   Medical facilities | Pension | Job security | Leave benefits

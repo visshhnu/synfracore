@@ -4,8 +4,8 @@
 
 | Cert | Full Name | Format | Passing |
 |------|-----------|--------|---------|
-| **Grafana Associate** | Grafana Certified Associate | MCQ + practical | 70% |
-| **Grafana Associate — Loki** | Loki-focused associate | MCQ + practical | 70% |
+| **Grafana Associate** | Grafana Certified Associate | MCQ + practical | Check the official site |
+| **Grafana Associate — Loki** | Loki-focused associate | MCQ + practical | Check the official site |
 | Grafana Cloud courses | Free badges on grafana.com/training | Online | — |
 
 Exam available at: **grafana.com/training/certification/**

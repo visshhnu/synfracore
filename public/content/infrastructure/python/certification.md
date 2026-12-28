@@ -182,7 +182,7 @@ response = s3.list_objects_v2(Bucket='my-bucket', Prefix='data/')
 
 ## Revision Notes
 ```
-PCAP EXAM: 40 questions, 65 minutes, 70% pass, ~$295
+PCAP EXAM: 40 questions, 65 minutes (pass mark and fee: check the official site)
 
 HIGHEST-TESTED TOPICS:
   String methods: strip/split/join/replace/format/f-strings

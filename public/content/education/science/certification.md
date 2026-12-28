@@ -6,7 +6,7 @@
 |-------------|-----------|------|--------|
 | **CBSE Class 10 Science Board** | CBSE | — | 80 marks theory + 20 practical |
 | **NTSE (Science section)** | NCERT | Free | MCQ |
-| **NSO (National Science Olympiad)** | SOF | Rs.125 | MCQ |
+| **NSO (National Science Olympiad)** | SOF | Check the official site | MCQ |
 | **Homi Bhabha Balvaidnyanik** | HBCSE | Free | Written exam |
 | **KVPY SA** | DST/IISc | Free | MCQ + Interview |
 | **JSTS (State Science Talent Search)** | State Govts | Free | Written |
