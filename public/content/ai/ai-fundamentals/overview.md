@@ -34,8 +34,8 @@ Inside the model, a **parameter** is a single adjustable number — think of it 
 ```conceptgrid
 {
   "boxes": [
-    { "title": "Temperature", "description": "How random the next-token pick is: 0 = always the single most likely token (same input, same output every time), 1 = natural variety, >1 = increasingly random", "color": "blue" },
-    { "title": "Context Window", "description": "The max text the model can read + write in one go, measured in tokens. Claude: 200K tokens ≈ 150K words", "color": "green" },
+    { "title": "Temperature", "description": "How random the next-token pick is: 0 = always the single most likely token (the least random setting, but providers don't promise identical output), 1 = natural variety, >1 = increasingly random; the Claude API removed it in API version 2026-10-21", "color": "blue" },
+    { "title": "Context Window", "description": "The max text the model can read + write in one go, measured in tokens. current Claude models: 1M tokens (Claude models overview, read 2026-12-28)", "color": "green" },
     { "title": "Tokens", "description": "The chunks of text a model actually reads/writes, not whole words — ~4 characters each. 1K tokens ≈ 750 words", "color": "purple" },
     { "title": "Hallucination", "description": "A confident, fluent, wrong answer — the model predicting plausible text, not checking a fact. Fixed by RAG + grounding (below)", "color": "amber" },
     { "title": "Fine-tuning", "description": "Training the model further on your own data, adjusting its parameters directly. Costly but powerful for teaching a specific style or task", "color": "slate" },
@@ -52,7 +52,7 @@ Inside the model, a **parameter** is a single adjustable number — think of it 
   "steps": [
     { "label": "LLMOps", "sublabel": "LangSmith, Weights & Biases, Arize, MLflow", "detail": "Tracing · Evaluation · Cost tracking · A/B testing · Monitoring", "color": "amber" },
     { "label": "Vector Databases", "sublabel": "Pinecone, Chroma, Weaviate, pgvector", "detail": "Store embeddings · Semantic search · RAG retrieval", "color": "purple" },
-    { "label": "AI Frameworks", "sublabel": "LangChain, LlamaIndex, CrewAI, AutoGen", "detail": "Chains · Agents · RAG pipelines · Tool use · Memory", "color": "blue" },
+    { "label": "AI Frameworks", "sublabel": "LangChain, LlamaIndex, CrewAI, Microsoft Agent Framework", "detail": "Chains · Agents · RAG pipelines · Tool use · Memory", "color": "blue" },
     { "label": "Model APIs", "sublabel": "Anthropic API, OpenAI API, Bedrock, Vertex AI", "detail": "Pay per token · No infrastructure management · Easy to start", "color": "green" },
     { "label": "Foundation Models", "sublabel": "GPT, Claude, Gemini, Llama, Mistral", "color": "slate" }
   ]

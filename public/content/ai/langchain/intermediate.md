@@ -60,6 +60,8 @@ MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's d
 # prompt-with-scratchpad needed — pass a system_prompt string instead).
 from langchain.agents import create_agent
 from langchain_core.tools import tool
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.tools import DuckDuckGoSearchRun, WikipediaQueryRun
 
 # Custom tool with @tool decorator

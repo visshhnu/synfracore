@@ -6,7 +6,9 @@ MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's d
 OPENAI_MODEL = os.environ["OPENAI_MODEL"]  # set to a current model from your provider's docs
 # ── INSTALLATION ──────────────────────────────────────────
 # pip install langchain langchain-anthropic langchain-openai
-# pip install langchain-community chromadb sentence-transformers
+# pip install langchain-chroma sentence-transformers
+# pip install langchain-community  # loaders; archived on PyPI on 24 June 2026,
+#   check the LangChain integrations page for each loader's current package
 
 # ── LLM SETUP ─────────────────────────────────────────────
 from langchain_anthropic import ChatAnthropic
@@ -41,9 +43,9 @@ result = await chain.ainvoke({"role": "x", "question": "q"})
 
 # ── RAG ───────────────────────────────────────────────────
 from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import TextLoader
+from langchain_community.document_loaders import TextLoader  # see the install note
 
 # Load and split
 docs = TextLoader("file.txt").load()

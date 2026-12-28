@@ -18,6 +18,8 @@ class ResearchState(TypedDict):
 
 def search_node(state: ResearchState) -> dict:
     """Search for information."""
+    # langchain-community was archived on PyPI on 24 June 2026; check the
+    # LangChain integrations page for this tool's current package.
     from langchain_community.tools import DuckDuckGoSearchRun
     search = DuckDuckGoSearchRun()
     results = [search.run(state["question"])]

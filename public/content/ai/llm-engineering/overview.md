@@ -11,7 +11,7 @@ A working LLM demo takes an afternoon: call an API, print the response, done. A 
 
 **Analogy** — Calling an LLM API is like hiring a brilliant but overconfident consultant who has read almost everything ever published, but has no access to your company's actual files and will state a guess with total confidence if it doesn't know the real answer. LLM Engineering is the job of building the consultant's actual working environment: giving them the right files to reference before they answer (RAG), a way to check their answers against reality before they're shown to a customer (evaluation), and rules for when they should say "I don't know" instead of guessing (guardrails).
 
-**Try it (2 minutes)** — Reason through why temperature matters without running any code: if you're building a system that classifies support tickets into exactly one of five fixed categories, would you want `temperature=0` (deterministic) or `temperature=1` (creative)? Now consider a system that brainstorms five different marketing taglines — does the same answer still hold? The parameter table below explains exactly what's being traded off in each case.
+**Try it (2 minutes)** — Reason through why temperature matters without running any code: if you're building a system that classifies support tickets into exactly one of five fixed categories, would you want `temperature=0` (least random) or `temperature=1` (creative)? (Where an API no longer takes the setting, as the Claude API since API version 2026-10-21, ask the same question about how tightly the prompt and output format pin the answer down.) Now consider a system that brainstorms five different marketing taglines — does the same answer still hold? The parameter table below explains exactly what's being traded off in each case.
 
 ## Core Responsibilities
 - Design and implement RAG (Retrieval Augmented Generation) pipelines
@@ -44,7 +44,7 @@ Key parameters that control this loop:
 
 | Parameter | What it controls |
 |---|---|
-| Temperature | Randomness of sampling — 0 = deterministic, 1 = creative, >1 = often incoherent |
+| Temperature | Randomness of sampling — 0 = least random (not guaranteed identical), 1 = creative, >1 = often incoherent; removed from the Claude API in API version 2026-10-21 |
 | Context window | Maximum tokens the model can "see" at once (input + output combined) |
 | Max tokens | Hard cap on how many tokens the response can generate |
 | Top-p / Top-k | Restricts sampling to the most likely N tokens or cumulative probability mass |

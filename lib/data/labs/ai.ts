@@ -146,12 +146,15 @@ Review: {review}"""))`,
       { id: "lc1", title: "Complete RAG pipeline", type: "code",
         description: "Full RAG in one script — from documents to answers.",
         language: "python",
-        code: `# pip install langchain langchain-openai langchain-community chromadb
-from langchain.document_loaders import TextLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+        code: `# pip install langchain-openai langchain-text-splitters langchain-chroma langchain-classic langchain-community
+# (langchain-community, for TextLoader, was archived on PyPI on 24 June 2026;
+# check the LangChain integrations page for the loader's current package)
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain_community.vectorstores import Chroma
-from langchain.chains import RetrievalQA
+from langchain_chroma import Chroma
+# RetrievalQA is legacy pre-v1; shown via langchain_classic
+from langchain_classic.chains import RetrievalQA
 
 # 1. Load document
 with open("devops-guide.txt", "w") as f:
@@ -192,11 +195,13 @@ print("Sources:", len(result["source_documents"]), "chunks retrieved")`,
       { id: "rag1", title: "Hybrid search pipeline", type: "code",
         description: "Combine semantic search (dense) and keyword search (sparse) for better retrieval.",
         language: "python",
-        code: `# pip install langchain langchain-openai rank-bm25 sentence-transformers chromadb
+        code: `# pip install langchain-openai langchain-chroma langchain-classic langchain-community rank-bm25 sentence-transformers
+# (langchain-community, for BM25Retriever, was archived on PyPI on 24 June 2026;
+# check the LangChain integrations page for its current package)
 from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_community.retrievers import BM25Retriever
-from langchain.retrievers import EnsembleRetriever
+from langchain_classic.retrievers import EnsembleRetriever
 from sentence_transformers import CrossEncoder
 
 # Setup

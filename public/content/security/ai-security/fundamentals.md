@@ -44,7 +44,22 @@ A common, genuinely useful mitigation is designing the system so tool outputs an
 
 ## The OWASP LLM risk categories, as a starting map
 
-*The OWASP Top 10 for LLM Applications is periodically revised — verify the current category list and numbering against the live OWASP project page rather than an earlier snapshot.* As a general map of where the risk actually concentrates, the recurring themes are: prompt injection (direct and indirect), insecure handling of model output (treating generated text as safe to execute or render without checking), training-data and supply-chain risks, excessive agency (a model or agent granted more capability than its task needs), and sensitive information disclosure (the model revealing data it had access to but shouldn't have shared).
+The OWASP Top 10 for LLM Applications is revised every year or so, and the names and order change between editions, so always say which edition you mean. The **2026 edition** (genai.owasp.org, read 2026-12-28) lists:
+
+| Id | Risk |
+|---|---|
+| LLM01:2026 | Prompt Injection |
+| LLM02:2026 | Sensitive Information Disclosure |
+| LLM03:2026 | Excessive Agency |
+| LLM04:2026 | Supply Chain |
+| LLM05:2026 | Data and Model Poisoning |
+| LLM06:2026 | Unbounded Consumption |
+| LLM07:2026 | Misinformation |
+| LLM08:2026 | Hidden Context Exposure |
+| LLM09:2026 | Vector and Embedding Weaknesses |
+| LLM10:2026 | Improper Output Handling |
+
+The 2025 edition, still on OWASP's site, used a different order and included System Prompt Leakage, which the 2026 list replaces with Hidden Context Exposure. Older material calls output handling "insecure output handling". For agents there is a separate **OWASP Top 10 for Agentic Applications 2026**, running from Agent Goal Hijack (ASI01) to Rogue Agents (ASI10), covering tool misuse, identity and privilege abuse, memory and context poisoning, and cascading failures. Where the risk concentrates is the same either way: injected instructions, model output trusted without checks, poisoned data and dependencies, tools with more power than the task needs, and data the model can reach but shouldn't share.
 
 ## Least privilege, applied to an agent's tool access
 

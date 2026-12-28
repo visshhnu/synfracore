@@ -90,8 +90,8 @@ token_splitter = TokenTextSplitter(
 ## Vector Databases
 
 ```python
-# Chroma — local, great for development
-from langchain_community.vectorstores import Chroma
+# Chroma — local, great for development (pip install langchain-chroma)
+from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
@@ -131,19 +131,17 @@ results = vectorstore.similarity_search_with_relevance_scores(
 
 ```python
 # Pinecone — managed, production-grade
+# pip install langchain-pinecone (it relies on the current pinecone client;
+# remove an old pinecone-client v2 dependency first)
 import pinecone
-from langchain_community.vectorstores import Pinecone
+from langchain_pinecone import PineconeVectorStore
 
 pc = pinecone.Pinecone(api_key="YOUR_API_KEY")
 index = pc.Index("company-knowledge-base")
 
-vectorstore = Pinecone(
-    index=index,
-    embedding=embeddings,
-    text_key="text"
-)
+vectorstore = PineconeVectorStore(index=index, embedding=embeddings)
 
-# Metadata filtering — only search within specific namespace
+# Metadata filtering — only search chunks whose metadata matches
 results = vectorstore.similarity_search(
     "deployment policy",
     k=5,
@@ -155,7 +153,9 @@ results = vectorstore.similarity_search(
 
 ```python
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.document_loaders import (
     PyPDFLoader, WebBaseLoader, ConfluenceLoader
 )
@@ -299,7 +299,8 @@ print(answer)
 
 ```python
 # 1. Hybrid Search — combine semantic + keyword
-# BM25Retriever lives in langchain_community; EnsembleRetriever moved to
+# BM25Retriever lives in langchain_community (archived on PyPI on 24 June
+# 2026; check the LangChain integrations page); EnsembleRetriever moved to
 # langchain_classic in the LangChain v1 reorganization (pip install
 # langchain-classic).
 from langchain_community.retrievers import BM25Retriever

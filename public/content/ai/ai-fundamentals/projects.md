@@ -76,10 +76,12 @@ if prompt := st.chat_input("Ask about Docker, Kubernetes, AWS..."):
 import os
 MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 from anthropic import Anthropic
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.embeddings import OllamaEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_ollama import OllamaEmbeddings  # pip install langchain-ollama
+from langchain_chroma import Chroma  # pip install langchain-chroma
 
 client = Anthropic()
 

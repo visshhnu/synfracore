@@ -3492,18 +3492,49 @@ writeup.
   renders one card per workbook; this raise was approved by the owner on
   2026-12-28 (it was not on the task's pre-approved list).
   `/paths` stayed within budget, unchanged.
-- **Open (2026-12-28, LESSON12 queue) — AI lesson deprecations.** Branch
-  `fix/lesson12-ai` (not started). A1–A10: the PREP15 deprecation scan of
-  `public/content/ai/**` and `security/ai-security` (MCP handshake, sampling
-  and transports taught as current; OWASP list without an edition; AutoGen
-  named as current; "Claude: 200K tokens"; "temperature 0 = deterministic";
-  `langchain_community` vector stores (needs verification); the MLA-C01
-  successor code (needs verification); no regulation coverage). **A11**
-  (owner, 2026-12-28): `lib/data/prep/ai-engineer/runs/build/mc09.py` reads
-  the tool-result text by position (`r.content[0].text`); change it to
-  read the text blocks by type, then re-record its run
-  (`PREP_AIE_PYTHON=<python> node scripts/prep/aie-runs.mjs --build --only mc09`)
-  so the page, the record and `test:prep-ai-engineer` stay in step.
+- **Open (2026-12-28, LESSON12) — AI lesson deprecations, pushed for review.**
+  Branch `fix/lesson12-ai` from main d27ecbe; not merged, not deployed.
+  Every changed fact re-read on 2026-12-28 and logged in
+  `data/fact-corrections.json` (notes start "LESSON12").
+  - **A1–A3 MCP:** the mcp lessons teach spec revision 2026-07-28: no
+    handshake (version on every request, `server/discover`, -32022), stdio and
+    Streamable HTTP with HTTP+SSE deprecated, Sampling/Roots/Logging
+    deprecated (earliest removal 2027-07-28); the older `initialize` flow is
+    named as 2025-11-25 and earlier.
+  - **A4 OWASP:** the 2026 LLM Top 10 with edition labels, a 2025-vs-2026
+    note, and the Agentic Top 10 2026 (ai-security fundamentals, cheatsheets).
+  - **A5 AutoGen:** archived 2026-11-20, Microsoft Agent Framework named as
+    the successor (ai-agents, llm-engineering, ai-fundamentals).
+  - **A6:** "Claude: 200K" → current Claude models 1M (models overview).
+  - **A7:** "temperature 0 = deterministic" → "least random, not guaranteed
+    identical", with the Claude API removal (API version 2026-10-21) where it
+    fits. No official source says temperature 0 is non-deterministic, so the
+    pages make no such claim.
+  - **A8 LangChain:** vector stores and embeddings moved to partner packages
+    (`langchain_chroma`, `langchain_qdrant.QdrantVectorStore` with an explicit
+    `url`, `langchain_pinecone.PineconeVectorStore`, `langchain_ollama`,
+    `langchain_huggingface`) in the lessons, two AI labs
+    (`lib/data/labs/ai.ts`, also their pre-v1 `langchain.*` imports) and three
+    blog posts. Chroma, Qdrant and Ollama were run-checked in a scratch venv
+    (1.2.0 each); Pinecone and Hugging Face are checked against the docs only
+    (the Pinecone install needed a C compiler). Loaders, BM25Retriever and
+    tools stay on `langchain_community` with a dated note (archived on PyPI
+    24 June 2026): no official page names their new home. The FAISS docs
+    page returned 404; no lesson imports FAISS from community.
+  - **A9:** MLA-C01's successor is quoted both ways AWS's page gives it
+    (ME1-C02 in the table, MLA-C02 in the notice), read 2026-12-28.
+  - **A10:** a dated "Regulation and frameworks" section in
+    `security/ai-security/intermediate.md` (EU AI Act dates, NIST AI RMF 1.0
+    and draft SI RMF 2.0; India/UAE/Saudi point to their official pages).
+  - **A11:** `mc09.py` joins the text blocks by type; re-recorded with
+    `aie-runs.mjs --build --only mc09` (output unchanged, new SHA-256).
+  - **Guard:** `check:lesson-facts` AI_RULES gained five LESSON12 rules
+    (MCP handshake without a revision, AutoGen without "archived", Claude
+    200K, "0 = deterministic", `langchain_community.vectorstores/embeddings`)
+    with self-tests.
+  - **Still open:** the AI lab's hardcoded `model="gpt-6-luna"` (not checked
+    in LESSON12); "more deterministic" in prompt-engineering advanced and
+    interview (comparative, left as is).
 - **Merged (2026-12-28, main 7b1ed1c, PREP14) — Data Engineer workbook.** Branch
   `feat/prep14-data-engineer`: 17 sections, 204 items, a
   40-question mock (`/practice/prep-data-engineer-mock`) and the path

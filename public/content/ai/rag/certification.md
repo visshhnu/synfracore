@@ -20,10 +20,12 @@ RAG is a technique, not a certification track — no vendor currently issues a s
 
 ```python
 import os
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma  # pip install langchain-chroma
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser

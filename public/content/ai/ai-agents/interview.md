@@ -100,7 +100,7 @@ User query → Supervisor → Research Agent (web search)
 Planner → Researcher → Critic → Writer → Editor
 ```
 
-A **debate/critique** pattern pairs a proposer agent with a critic agent that improve answer quality through disagreement. Frameworks that implement these coordination patterns include CrewAI, LangGraph (in its multi-agent mode), and AutoGen. The design rule that matters most in practice is least-privilege: give each specialist only the tools its own role needs — a writer agent with code-execution access is a bigger blast radius than it needs to be, for no benefit.
+A **debate/critique** pattern pairs a proposer agent with a critic agent that improve answer quality through disagreement. Frameworks that implement these coordination patterns include CrewAI, LangGraph (in its multi-agent mode), and Microsoft Agent Framework (the successor to AutoGen, whose repository was archived on 20 November 2026). The design rule that matters most in practice is least-privilege: give each specialist only the tools its own role needs — a writer agent with code-execution access is a bigger blast radius than it needs to be, for no benefit.
 
 **Q8: What is MCP, and how does it relate to the tool-calling you'd build by hand?**
 
@@ -146,7 +146,7 @@ MULTI-AGENT:
 Supervisor+Workers: decompose → route → aggregate
 Sequential pipeline: each agent feeds next
 Debate: proposer + critic improves quality
-Frameworks: CrewAI, LangGraph, AutoGen
+Frameworks: CrewAI, LangGraph, Microsoft Agent Framework (AutoGen: archived 2026-11-20)
 
 FAILURE MODES:
 Infinite loops → max_iterations | Tool errors → retry + fallback

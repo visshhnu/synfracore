@@ -35,10 +35,12 @@ for chunk in chain.stream({"text": "Hello"}):      # streaming
 await chain.ainvoke({"text": "Hello"})             # async
 
 # RAG PIPELINE
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma  # pip install langchain-chroma
 
 # 1. Load and split
 docs = PyPDFLoader("doc.pdf").load()

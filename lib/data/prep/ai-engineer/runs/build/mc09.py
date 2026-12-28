@@ -14,7 +14,7 @@ async def main():
     async with Client(server) as client:
         for tid in [own, other, "T-9999"]:
             r = await client.call_tool("get_ticket", {"ticket_id": tid})
-            text = r.content[0].text
+            text = "".join(b.text for b in r.content if b.type == "text")
             print(f"get_ticket({tid}) is_error={r.is_error} -> {text}")
         r = await client.call_tool("get_ticket", {})
         print("missing argument -> is_error:", r.is_error)

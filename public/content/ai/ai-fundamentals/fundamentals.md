@@ -22,7 +22,8 @@ Training: Show the model billions of documents
   → It learns relationships between concepts
 
 Inference: Given a prompt, sample next token, append, repeat
-  → Temperature 0: Always pick most likely token (deterministic)
+  → Temperature 0: Always pick most likely token (least random; output
+    can still differ between calls, and the Claude API no longer takes it)
   → Temperature 1: Sample proportionally (creative)
   → Temperature > 1: More random, less coherent
 ```

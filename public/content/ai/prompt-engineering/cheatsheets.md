@@ -62,7 +62,7 @@ Context: {context}"
 1. Add explicit format requirements
 2. Add "bad example" (show what NOT to do)
 3. Add more few-shot examples
-4. Lower temperature (0 = deterministic)
+4. Lower temperature where the API takes it (0 = least random, not guaranteed identical)
 5. Break into smaller subtasks
 6. Ask model to explain its reasoning first
 7. Use tool use to force JSON output

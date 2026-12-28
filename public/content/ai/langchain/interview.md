@@ -55,11 +55,15 @@ result = agent.invoke({"messages": [{"role": "user", "content": "Is api-server r
 ```python
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Qdrant
+from langchain_qdrant import QdrantVectorStore  # pip install langchain-qdrant
 
 splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 chunks = splitter.split_documents(docs)
-vectorstore = Qdrant.from_documents(chunks, OpenAIEmbeddings())
+vectorstore = QdrantVectorStore.from_documents(
+    chunks, OpenAIEmbeddings(),
+    url="http://localhost:6333",  # a running Qdrant; location=":memory:" to try it
+    collection_name="docs",
+)
 retriever = vectorstore.as_retriever(search_kwargs={"k": 4})
 ```
 

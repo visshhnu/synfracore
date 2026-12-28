@@ -49,8 +49,8 @@ Three terms from the diagram:
 Sources, read 2026-12-23:
 - **Google Professional Machine Learning Engineer:** cloud.google.com.
 - **AWS MLA-C01:** aws.amazon.com.
-    - MLA-C01 is being updated to **ME1-C02** (beta; check the exam format and fee on the official site).
-  - AWS's page (read 2026-12-23) says MLA-C01 stays available in all languages, English included, until January 13, 2027 (its last day). A key-dates list for the beta on the same page still shows September 28, 2026 for English, but the page's notice and exam text both give January 13, 2027. Check the AWS page before booking.
+    - MLA-C01 is being updated. AWS's page (read 2026-12-28) names the updated exam two ways: **ME1-C02** (Updated – Beta) in its exam table, and **MLA-C02** in its notice ("MLA-C01 is available through January 13, 2027 until the general availability of MLA-C02") and its beta registration button. Check the code on the AWS page when you book.
+  - The same page says the last day to take MLA-C01 in all languages is January 13, 2027. A key-dates list on the page still shows September 28, 2026 for English, but the notice and exam text give January 13, 2027. Check the AWS page before booking.
 - **AWS Certified Machine Learning – Specialty (MLS-C01):** retired. The last day to take it was March 31, 2026, and AWS recommends the Machine Learning Engineer – Associate instead. Older guides still list it as current.
 
 ## Annotated Example: Serve an Open Model and Call It
@@ -200,6 +200,6 @@ VLLM: "vllm serve <model>" → OpenAI-compatible API; swap clients via base_url
       (check vLLM's current benchmarks for numbers; they change by release)
 
 CERTS (checked 2026-12-23): no LLMOps-specific cert found;
-  Google PMLE $200 plus tax (read 2026-12-28) | AWS MLA-C01 and ME1-C02 beta: check the exam format and fee on the official site
+  Google PMLE $200 plus tax (read 2026-12-28) | AWS MLA-C01 and its updated beta (ME1-C02 / MLA-C02 on AWS's page): check the exam format and fee on the official site
   AWS ML – Specialty (MLS-C01): retired, last exam Mar 31, 2026
 ```

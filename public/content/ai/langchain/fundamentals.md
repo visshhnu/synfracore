@@ -47,12 +47,14 @@ import os
 MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
 from langchain_anthropic import ChatAnthropic
 from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma  # pip install langchain-chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 # RetrievalQA is legacy pre-v1 — an LCEL runnable (retriever | prompt | llm)
 # is the current approach; shown here via langchain_classic since existing
 # code still uses it (pip install langchain-classic).
 from langchain_classic.chains import RetrievalQA
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
 
 # Load documents

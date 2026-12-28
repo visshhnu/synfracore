@@ -60,7 +60,7 @@ A tool is something the model actively decides to call, with arguments, expectin
 
 **Topics covered:**
 
-- Initialization handshake — client and server agree on protocol version and capabilities — 🟡 Intermediate
+- Protocol versions — every request carries its version (revision 2026-07-28); older revisions opened with a handshake — 🟡 Intermediate
 - Listing tools/resources/prompts dynamically — 🟡 Intermediate
 - Why a client should never assume a capability exists without checking — 🔴 Advanced
 
@@ -135,9 +135,9 @@ Connecting a host to a server that can delete files, send emails, or move money 
 
 ---
 
-**Q3. A server requests sampling — asking the connected client to run a model completion for it. Why might a host say no?**
+**Q3. A server you are building needs a model completion in the middle of a tool call. Should it ask the connected client for one (sampling)?**
 
-**A:** **Problem:** a server generating model calls through the host's own connection is still spending that host's real resources and model access, on a request the host didn't directly initiate. **Solution:** sampling is explicitly opt-in from the host's side — a host can decline it outright, or gate it behind its own approval and rate-limiting logic, rather than letting any connected server trigger model calls freely. **Result:** the host keeps control over its own resource and cost exposure, instead of inheriting an open-ended liability from every server it happens to be connected to.
+**A:** **Problem:** sampling let a server ask its client to run a model completion for it, spending the host's model access on a request the host didn't start; hosts could always decline it. **Solution:** sampling is **deprecated** in specification revision 2026-07-28 (read 2026-12-28; earliest removal in a revision released on or after 2027-07-28). The specification's replacement is to integrate directly with the model provider's API from the server, with the server's own credentials and limits. **Result:** costs and permissions stay with the component that makes the call, and the server doesn't depend on a feature that is on its way out.
 
 ---
 

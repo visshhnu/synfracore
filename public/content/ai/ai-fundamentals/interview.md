@@ -20,7 +20,7 @@ Each token creates Query (Q), Key (K), Value (V) vectors. Attention score = Q*K^
 **Q: Key parameters — temperature, top-p, context window.**
 
 **Temperature (0-2):** Controls randomness.
-- 0 = deterministic (factual tasks) | 1 = balanced | 2 = creative
+- 0 = least random (factual tasks; not guaranteed identical) | 1 = balanced | 2 = creative
 
 **Top-p (0-1):** Only consider tokens comprising top p% of probability mass.
 - 0.9 = more focused | 0.95 = more diverse
@@ -59,7 +59,8 @@ Self-attention: Q*K^T/sqrt(d) -> weights -> weighted sum of V
 Captures context: same word, different meaning based on surrounding tokens
 
 PARAMETERS:
-Temperature: 0=deterministic, 1=balanced, 2=creative
+Temperature: 0=least random (not guaranteed identical), 1=balanced, 2=creative
+  (Claude API: removed in API version 2026-10-21)
 Top-p: nucleus sampling (consider top p% probability tokens)
 Context window: total tokens in/out (current Claude models: 1M)
 

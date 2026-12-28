@@ -60,10 +60,14 @@ pip install anthropic
 pip install openai
 
 # LangChain (chain LLM calls, build RAG systems)
-pip install langchain langchain-community langchain-anthropic
+pip install langchain langchain-anthropic
 
-# Vector database for RAG
-pip install chromadb
+# Vector database for RAG (LangChain's Chroma integration; installs chromadb)
+pip install langchain-chroma
+
+# Loaders and tools that have no package of their own yet. langchain-community
+# was archived on PyPI on 24 June 2026: check the LangChain integrations page
+pip install langchain-community
 
 # Document loaders
 pip install pypdf python-docx

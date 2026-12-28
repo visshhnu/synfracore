@@ -114,7 +114,7 @@ This is the foundation a full agent loop builds on top of (deciding which tools 
 ## Key Parameters
 | Parameter | What It Does | Good Defaults |
 |-----------|-------------|--------------|
-| temperature | Randomness (0=deterministic) | 0.2 for facts, 0.7 for creative |
+| temperature | Randomness (0=least random, not guaranteed identical; the Claude API removed it in API version 2026-10-21) | 0.2 for facts, 0.7 for creative |
 | max_tokens | Max output length | 500-2000 depending on task |
 | top_p | Alternative sampling | Usually leave at 1.0 |
 | frequency_penalty | Reduce repetition | 0.3-0.5 for long outputs |

@@ -16,7 +16,7 @@ Key components:
 **Inference:** Input tokens → forward pass → softmax → sample or argmax next token → repeat (autoregressive generation).
 
 **Key parameters affecting output:**
-- **Temperature** (0-2): 0 = deterministic, 1 = normal, 2 = very creative/random
+- **Temperature** (0-2): 0 = least random (repeatable, not guaranteed identical), 1 = normal, 2 = very creative/random. Claude's API version 2026-10-21 dropped all three sampling settings (temperature, top_p, top_k)
 - **Top-p (nucleus sampling)**: Only consider tokens comprising top p% of probability mass
 - **Max tokens**: Maximum output length
 - **System prompt**: Persistent instructions for the model's behaviour
@@ -101,7 +101,7 @@ LLM: "I now have enough info. Final answer: BYD focuses on..."
 - **LLM** (brain): Reasoning and planning
 - **Tools**: Functions the agent can call (search, code execution, API calls, database)
 - **Memory**: Short-term (conversation) + Long-term (vector DB)
-- **Orchestrator**: LangChain, LangGraph, AutoGen, CrewAI
+- **Orchestrator**: LangChain, LangGraph, CrewAI, Microsoft Agent Framework (AutoGen's successor; AutoGen was archived on 20 November 2026)
 
 ---
 
@@ -128,10 +128,13 @@ result = chain.invoke({"input": "What is RAG?"})
 # RAG chain — RetrievalQA is legacy pre-v1 (an LCEL runnable, retriever |
 # prompt | llm, is the current approach); shown via langchain_classic
 # since existing code still uses it (pip install langchain-classic)
-from langchain_community.vectorstores import Qdrant
+from langchain_qdrant import QdrantVectorStore  # pip install langchain-qdrant
 from langchain_classic.chains import RetrievalQA
 
-vectorstore = Qdrant.from_texts(texts, embedding_model)
+vectorstore = QdrantVectorStore.from_texts(
+    texts, embedding_model,
+    url="http://localhost:6333", collection_name="docs",
+)
 retriever = vectorstore.as_retriever(search_kwargs={"k": 4})
 qa_chain = RetrievalQA.from_chain_type(llm=llm, retriever=retriever)
 result = qa_chain.invoke({"query": "What does our API documentation say about authentication?"})

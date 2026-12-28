@@ -13,10 +13,12 @@ Internal knowledge base Q&A -- upload company policy PDFs, get accurate answers 
 ```python
 import os
 from anthropic import Anthropic
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.document_loaders import DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import OllamaEmbeddings
+from langchain_chroma import Chroma  # pip install langchain-chroma
+from langchain_ollama import OllamaEmbeddings  # pip install langchain-ollama
 
 client = Anthropic()
 MODEL = os.environ["LLM_MODEL"]  # set to a current model from your provider's docs
@@ -92,6 +94,8 @@ print("Sources:", result["sources"])
 RAG system that searches across web + internal docs + uploaded files simultaneously.
 
 ```python
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.tools import DuckDuckGoSearchResults
 from langchain_community.document_loaders import PyPDFLoader
 
@@ -138,7 +142,9 @@ def research(question: str, uploaded_files: list = None):
 A product search tool that combines exact matching (SKU codes, model numbers) with semantic search (natural-language descriptions) — the case where vector-only search genuinely falls short.
 
 ```python
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma  # pip install langchain-chroma
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.retrievers import BM25Retriever
 # EnsembleRetriever moved to langchain_classic in the LangChain v1
 # reorganization (pip install langchain-classic).

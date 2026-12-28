@@ -1,10 +1,18 @@
 # Model Context Protocol — Intermediate
 
-## Sampling: when a server needs the model's help
+## Sampling, roots and logging: deprecated in revision 2026-07-28
 
-Most of the protocol describes a client calling into a server. Sampling runs the relationship the other direction: a server, in the middle of handling a request, can ask the connecting client to run a model completion on its behalf — useful when a server needs some LLM reasoning as part of its own work but shouldn't need its own separate API key and model access configured independently.
+Most of the protocol describes a client calling into a server. **Sampling** ran the relationship the other direction: a server, in the middle of handling a request, could ask the connecting client to run a model completion on its behalf, so it didn't need its own API key. Hosts could always refuse it or route it through their own approval and rate limits, because those calls spent the host's model access.
 
-This capability is explicitly opt-in and host-controlled: a host can choose not to support sampling requests at all, or route them through its own approval and rate-limiting logic, since a server freely generating model calls through the client it's connected to is still consuming real resources and real model access on the host's behalf.
+The current specification revision, 2026-07-28 (modelcontextprotocol.io deprecated-features registry, read 2026-12-28), deprecates three features and names a replacement for each:
+
+| Feature | Replacement | Earliest removal |
+|---|---|---|
+| Sampling | Integrate directly with the model provider's API | A revision released on or after 2027-07-28 |
+| Roots | Pass directories or files through tool parameters, resource URIs or server configuration | Same |
+| Logging | Write logs to stderr on stdio; use OpenTelemetry for observability | Same |
+
+Deprecated features keep working until a later revision removes them, so you will still see them in existing servers. Don't build new servers on them.
 
 ## Composing multiple servers behind one host
 

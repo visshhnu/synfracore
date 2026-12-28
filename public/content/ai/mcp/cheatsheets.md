@@ -11,16 +11,28 @@ Tool     -- model calls it with arguments, gets a result back (an action)
 Resource -- readable data the host pulls in as context (no model call needed)
 Prompt   -- a reusable, parameterized prompt template the server offers
 
-# Connection sequence
-1. Client connects to server
-2. Initialization handshake -- agree on protocol version + capabilities
+# Connection sequence (spec revision 2026-07-28)
+1. Client connects to server (starts the process, or calls the HTTP endpoint)
+2. No handshake: EVERY request carries its protocol version
+   (in _meta; on HTTP also the MCP-Protocol-Version header).
+   Client may call server/discover first; an unsupported version gets
+   UnsupportedProtocolVersionError (-32022) with the supported list
+   (2025-11-25 and earlier used an initialize handshake instead)
 3. Client lists what the server actually offers (don't assume!)
 4. Model calls tools / host reads resources / prompts get used as needed
 5. Results flow back through the client into the model's context
 
-# Transport (how bytes move -- separate from the message protocol itself)
-stdio      -- local process on the same machine
-HTTP-based -- server reachable over a network
+# Transports (how bytes move -- separate from the message protocol itself)
+stdio            -- local process; newline-delimited JSON-RPC on stdin/stdout,
+                    stdout ONLY for MCP messages, logs go to stderr
+Streamable HTTP  -- over a network; server MUST validate Origin, SHOULD bind
+                    to 127.0.0.1 when local; no protocol-level sessions
+HTTP+SSE         -- deprecated since 2025-03-26, replaced by Streamable HTTP
+
+# Deprecated in 2026-07-28 (still work; earliest removal 2027-07-28)
+Sampling -> call the model provider's API directly
+Roots    -> pass paths via tool parameters, resource URIs or config
+Logging  -> stderr on stdio; OpenTelemetry for observability
 
 # Security checklist before connecting a host to a new server
 [ ] Does this server expose only what THIS task needs, or far more?
@@ -36,7 +48,7 @@ Tool execution error  -- comes back as a normal, readable result
 Protocol-level error   -- malformed request / unsupported capability,
                           breaks the exchange rather than returning a result
 
-# Verify against the current spec before relying on these
-- Exact handshake message shapes and protocol version numbers
+# Checked against spec revision 2026-07-28 (modelcontextprotocol.io, read 2026-12-28)
+- Re-read the versioning and deprecated-features pages when a new revision ships
 - Current role/capability terminology (actively developed protocol)
 ```

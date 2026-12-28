@@ -33,11 +33,17 @@ Exists the moment a tool/permission is granted beyond what the task
 needs, regardless of whether it's ever exploited. Fix before deploy,
 not after.
 
-# OWASP LLM risk categories -- recurring themes (verify current list/
-# numbering against the live OWASP project page, it's periodically revised)
-- Prompt injection (direct + indirect)
-- Insecure output handling (executing/rendering model output unchecked)
-- Training-data / supply-chain risk (data poisoning)
-- Excessive agency (over-provisioned tool/permission access)
-- Sensitive information disclosure (model reveals data it had but shouldn't share)
+# OWASP Top 10 for LLM Applications, 2026 edition (genai.owasp.org,
+# read 2026-12-28; name the edition: names and order change)
+LLM01 Prompt Injection (direct + indirect)
+LLM02 Sensitive Information Disclosure
+LLM03 Excessive Agency (over-provisioned tool/permission access)
+LLM04 Supply Chain
+LLM05 Data and Model Poisoning
+LLM06 Unbounded Consumption
+LLM07 Misinformation
+LLM08 Hidden Context Exposure
+LLM09 Vector and Embedding Weaknesses
+LLM10 Improper Output Handling (executing/rendering model output unchecked)
+# Agents: OWASP Top 10 for Agentic Applications 2026 (ASI01-ASI10)
 ```

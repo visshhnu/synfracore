@@ -87,7 +87,7 @@ embedding = r.data[0].embedding  # list of 1536 floats
 
 # ── KEY CONCEPTS ──────────────────────────────────────────
 # Token ≈ 4 chars ≈ 0.75 words
-# Temperature: 0=deterministic, 0.7=balanced, 1=creative
+# Temperature: 0=least random (not guaranteed identical), 0.7=balanced, 1=creative
 #   (the Claude API removed temperature/top_p/top_k in API version 2026-10-21:
 #    steer Claude with the prompt and the effort setting instead)
 # Context window: max tokens in+out (current Claude models: 1M; gpt-6-luna: 1,050,000)

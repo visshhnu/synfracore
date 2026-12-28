@@ -32,15 +32,22 @@ A server could technically expose every operation a system supports — but a se
 }
 ```
 
-## The initialization handshake, at a high level
+## How client and server agree on a protocol version
 
-Before any tool call or resource read happens, a client and server go through an initialization step: the client states what protocol version and features it supports, the server responds with its own supported version and the capabilities (tools, resources, prompts) it currently offers. Only after this exchange does the client know what it's actually allowed to ask for.
+In the current specification revision, **2026-07-28** (modelcontextprotocol.io, read 2026-12-28), there is no opening handshake. Every request carries the protocol version it uses, in the request's `_meta` and, over HTTP, in an `MCP-Protocol-Version` header. The server accepts or rejects each request on its own. A client may first call `server/discover` to learn which versions and capabilities a server offers. If it sends a version the server doesn't support, the server answers with an `UnsupportedProtocolVersionError` (code -32022) that lists the versions it does support, and the client retries with one of them.
 
-*Protocol version numbers and the exact handshake message shapes are defined by the MCP specification and change as the protocol evolves — verify these against the current spec rather than an earlier version's documentation.*
+Older revisions (2025-11-25 and earlier) worked differently: client and server exchanged an `initialize` request and response before anything else. You will still meet that pattern in older servers, SDK versions and tutorials, so check which revision a server implements.
+
+Either way, the rule for the client is the same: ask the server what it actually offers (`tools/list` and friends) instead of assuming.
 
 ## Transport: how the bytes actually move
 
-MCP defines the message protocol (what gets said), separately from the transport (how it physically travels between host and server) — commonly a local process communicating over standard input/output for a server running on the same machine, or an HTTP-based transport for a server reachable over a network. A server implementation generally supports one or more of these without changing what tools/resources/prompts it exposes — the transport is a plumbing detail, not something that changes the protocol-level conversation itself.
+MCP defines the message protocol (what gets said), separately from the transport (how it physically travels between host and server). The 2026-07-28 revision defines two standard transports:
+
+- **stdio:** the host starts the server as a local process. They exchange newline-delimited JSON-RPC messages over standard input and output. The server must write nothing to stdout except MCP messages; logs go to stderr. A stray `print()` to stdout breaks the connection.
+- **Streamable HTTP:** for a server reachable over a network. The server must validate the `Origin` header (to block DNS-rebinding attacks) and, when it runs locally, should listen only on 127.0.0.1. This revision has no protocol-level sessions.
+
+The older HTTP+SSE transport has been deprecated since revision 2025-03-26 in favour of Streamable HTTP. A server implementation generally supports one or more transports without changing what tools/resources/prompts it exposes — the transport is a plumbing detail, not something that changes the protocol-level conversation itself.
 
 ## A worked example: one tool call, start to finish
 

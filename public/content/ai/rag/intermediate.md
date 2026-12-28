@@ -36,7 +36,9 @@ results = vectorstore.similarity_search(
 # Hybrid Search = Dense (semantic) + Sparse (keyword) retrieval
 # Combines semantic understanding with exact term matching
 
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma  # pip install langchain-chroma
+# langchain-community was archived on PyPI on 24 June 2026; check the LangChain
+# integrations page for this component's current package.
 from langchain_community.retrievers import BM25Retriever
 # EnsembleRetriever moved out of the core `langchain` package in the
 # LangChain v1 reorganization — pip install langchain-classic to use it.

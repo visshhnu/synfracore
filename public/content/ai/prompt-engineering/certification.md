@@ -93,7 +93,8 @@ COST REDUCTION:
   Model routing: simple tasks to small models (e.g. gpt-6-luna / claude-haiku-5-5)
 
 QUALITY IMPROVEMENT:
-  Temperature=0 for deterministic structured output
+  Low temperature (where the API still takes it) for more repeatable output;
+  for structured output, use a JSON schema / structured-output mode
   Use XML/delimiter tags to separate parts of prompt
   Specify exact output format (length, style, structure)
   Use "ONLY" and "EXACTLY" for strict compliance
