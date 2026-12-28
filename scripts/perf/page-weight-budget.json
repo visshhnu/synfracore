@@ -26,8 +26,8 @@
   },
   "/prep": {
     "html": 101703,
-    "inlineRsc": 35655,
-    "rsc": 31597
+    "inlineRsc": 41752,
+    "rsc": 36918
   },
   "/prep/home-health": {
     "html": 94426,
@@ -186,8 +186,8 @@
   },
   "/interview": {
     "html": 231848,
-    "inlineRsc": 114111,
-    "rsc": 99842
+    "inlineRsc": 132614,
+    "rsc": 115822
   },
   "/roadmaps/healthcare-coder": {
     "html": 122931,
@@ -1043,5 +1043,145 @@
     "html": 92903,
     "inlineRsc": 39695,
     "rsc": 34959
+  },
+  "/prep/ai-engineer": {
+    "html": 110906,
+    "inlineRsc": 47451,
+    "rsc": 41882
+  },
+  "/prep/ai-engineer/one-hour-plan": {
+    "html": 97394,
+    "inlineRsc": 44072,
+    "rsc": 39240
+  },
+  "/prep/ai-engineer/doubts": {
+    "html": 117872,
+    "inlineRsc": 53530,
+    "rsc": 48112
+  },
+  "/prep/ai-engineer/foundations": {
+    "html": 201947,
+    "inlineRsc": 100483,
+    "rsc": 90406
+  },
+  "/prep/ai-engineer/prompting": {
+    "html": 130862,
+    "inlineRsc": 59145,
+    "rsc": 53375
+  },
+  "/prep/ai-engineer/rag": {
+    "html": 204869,
+    "inlineRsc": 98647,
+    "rsc": 89137
+  },
+  "/prep/ai-engineer/agents": {
+    "html": 166605,
+    "inlineRsc": 77930,
+    "rsc": 70189
+  },
+  "/prep/ai-engineer/mcp": {
+    "html": 175341,
+    "inlineRsc": 86203,
+    "rsc": 78091
+  },
+  "/prep/ai-engineer/frameworks": {
+    "html": 154522,
+    "inlineRsc": 73408,
+    "rsc": 65792
+  },
+  "/prep/ai-engineer/evaluation": {
+    "html": 149672,
+    "inlineRsc": 69041,
+    "rsc": 62306
+  },
+  "/prep/ai-engineer/guardrails": {
+    "html": 172527,
+    "inlineRsc": 83340,
+    "rsc": 75133
+  },
+  "/prep/ai-engineer/cost-latency": {
+    "html": 143032,
+    "inlineRsc": 66031,
+    "rsc": 59414
+  },
+  "/prep/ai-engineer/shipping": {
+    "html": 130623,
+    "inlineRsc": 60122,
+    "rsc": 54181
+  },
+  "/prep/ai-engineer/troubleshooting": {
+    "html": 138987,
+    "inlineRsc": 64197,
+    "rsc": 58175
+  },
+  "/prep/ai-engineer/interview-questions": {
+    "html": 178250,
+    "inlineRsc": 79509,
+    "rsc": 72198
+  },
+  "/prep/ai-engineer/system-design": {
+    "html": 126962,
+    "inlineRsc": 62132,
+    "rsc": 55715
+  },
+  "/prep/ai-engineer/hr-round": {
+    "html": 105419,
+    "inlineRsc": 44941,
+    "rsc": 40133
+  },
+  "/prep/ai-engineer/study-plan": {
+    "html": 106912,
+    "inlineRsc": 49432,
+    "rsc": 43518
+  },
+  "/prep/ai-engineer/print": {
+    "html": 90595,
+    "inlineRsc": 39275,
+    "rsc": 34939
+  },
+  "/prep/ai-engineer/print/foundations": {
+    "html": 223700,
+    "inlineRsc": 118585,
+    "rsc": 105625
+  },
+  "/prep/ai-engineer/print/prompting-rag": {
+    "html": 217800,
+    "inlineRsc": 113093,
+    "rsc": 101324
+  },
+  "/prep/ai-engineer/print/agents-mcp": {
+    "html": 224635,
+    "inlineRsc": 117766,
+    "rsc": 105262
+  },
+  "/prep/ai-engineer/print/frameworks-evals": {
+    "html": 196461,
+    "inlineRsc": 102241,
+    "rsc": 91190
+  },
+  "/prep/ai-engineer/print/guardrails-ops": {
+    "html": 236491,
+    "inlineRsc": 125609,
+    "rsc": 112234
+  },
+  "/prep/ai-engineer/print/interview": {
+    "html": 188211,
+    "inlineRsc": 99435,
+    "rsc": 88283
+  },
+  "/prep/ai-engineer/print/design-plan": {
+    "html": 152801,
+    "inlineRsc": 79477,
+    "rsc": 69685
+  },
+  "/practice/prep-ai-engineer-mock": {
+    "html": 183322,
+    "inlineRsc": 55739,
+    "rsc": 50339
+  },
+  "/paths/ai-engineer": {
+    "html": 92878,
+    "inlineRsc": 39644,
+    "rsc": 34897
   }
 }

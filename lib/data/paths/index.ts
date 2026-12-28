@@ -124,7 +124,9 @@ export const learningPaths: LearningPath[] = [
     role: "AI for DevOps: AIOps & MLOps Engineer",
     summary: "For engineers who already know DevOps or Kubernetes: AI and LLM lessons, evals, agents, observability and AI security, then the AI-DevOps workbook, with tasks run on a local model, and its mock test.",
     color: "#7C3AED",
-    roadmap: "ai-engineer",
+    // PREP15 (2026-12-28): moved from "ai-engineer" (now the AI Engineer path's
+    // roadmap; check:paths allows one path per roadmap) to the SRE roadmap.
+    roadmap: "sre-engineer",
     steps: [
       { kind: "lessons", title: "AI fundamentals", academy: "ai", technology: "ai-fundamentals", sections: ["overview", "fundamentals"] },
       { kind: "lessons", title: "Machine learning", academy: "ai", technology: "machine-learning", sections: ["fundamentals", "intermediate"] },
@@ -194,6 +196,31 @@ export const learningPaths: LearningPath[] = [
       { kind: "prep", title: "Workbook: troubleshooting and interview questions", workbook: "data-engineer", part: "interview" },
       { kind: "prep", title: "Workbook: system design, HR round and study plan", workbook: "data-engineer", part: "design-plan" },
       { kind: "mock", title: "Data Engineer mock test", set: "prep-data-engineer-mock" },
+    ],
+  },
+  // PREP15 (2026-12-28): the build side of AI engineering.
+  {
+    slug: "ai-engineer",
+    role: "AI Engineer (Applied & Agentic)",
+    summary: "From LLM engineering, prompting, RAG, agents, MCP, evals and AI security lessons to the Agentic & Applied AI Engineer workbook, with retrieval, eval, guardrail and MCP tasks re-checked on every build, and its mock test.",
+    color: "#D946EF",
+    roadmap: "ai-engineer",
+    steps: [
+      { kind: "lessons", title: "LLM engineering", academy: "ai", technology: "llm-engineering", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Prompt engineering", academy: "ai", technology: "prompt-engineering", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "RAG", academy: "ai", technology: "rag", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "AI agents", academy: "ai", technology: "ai-agents", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "MCP", academy: "ai", technology: "mcp", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "AI evals", academy: "ai", technology: "ai-evals", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "AI security", academy: "security", technology: "ai-security", sections: ["fundamentals", "intermediate"] },
+      { kind: "prep", title: "Workbook: plan, doubts and foundations", workbook: "ai-engineer", part: "foundations" },
+      { kind: "prep", title: "Workbook: prompting and RAG", workbook: "ai-engineer", part: "prompting-rag" },
+      { kind: "prep", title: "Workbook: agents and MCP", workbook: "ai-engineer", part: "agents-mcp" },
+      { kind: "prep", title: "Workbook: frameworks and evaluation", workbook: "ai-engineer", part: "frameworks-evals" },
+      { kind: "prep", title: "Workbook: guardrails, cost and shipping", workbook: "ai-engineer", part: "guardrails-ops" },
+      { kind: "prep", title: "Workbook: troubleshooting and interview questions", workbook: "ai-engineer", part: "interview" },
+      { kind: "prep", title: "Workbook: system design, HR round and study plan", workbook: "ai-engineer", part: "design-plan" },
+      { kind: "mock", title: "AI Engineer mock test", set: "prep-ai-engineer-mock" },
     ],
   },
 ];

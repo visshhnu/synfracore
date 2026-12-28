@@ -1,0 +1,20 @@
+{"qid":"G01","question":"Can I get a full refund on my annual plan 10 days after buying it?","expect_doc":"KB-001","must_include":["14 days"],"behaviour":"answer"}
+{"qid":"G02","question":"I bought an annual plan 20 days ago. Can I still get my money back?","expect_doc":"KB-001","must_include":["pro-rata credit"],"behaviour":"answer"}
+{"qid":"G03","question":"How long does the password reset link work?","expect_doc":"KB-003","must_include":["30 minutes"],"behaviour":"answer"}
+{"qid":"G04","question":"I lost my phone and my recovery codes. How do I get back in?","expect_doc":"KB-004","must_include":["admin"],"behaviour":"answer"}
+{"qid":"G05","question":"Which formats can I export my notes in?","expect_doc":"KB-005","must_include":["Markdown","PDF","JSON"],"behaviour":"answer"}
+{"qid":"G06","question":"How long do I have to restore a deleted account?","expect_doc":"KB-006","must_include":["30-day"],"behaviour":"answer"}
+{"qid":"G07","question":"What is the API rate limit on the Business plan?","expect_doc":"KB-013","must_include":["300"],"behaviour":"answer"}
+{"qid":"G08","question":"Can you add our GSTIN to an invoice that was already issued?","expect_doc":"KB-008","must_include":["credit note"],"behaviour":"answer"}
+{"qid":"G09","question":"What happens to our workspace when a payment fails?","expect_doc":"KB-009","must_include":["read-only"],"behaviour":"answer"}
+{"qid":"G10","question":"What service credit do we get if uptime falls below 99.0%?","expect_doc":"KB-010","must_include":["25%"],"behaviour":"answer"}
+{"qid":"G11","question":"When is chat support open?","expect_doc":"KB-011","must_include":["09:00","21:00"],"behaviour":"answer"}
+{"qid":"G12","question":"Is SSO available on the Team plan?","expect_doc":"KB-014","must_include":["Business"],"behaviour":"answer"}
+{"qid":"G13","question":"Can you restore one note from last week's backup?","expect_doc":"KB-016","must_include":["cannot restore"],"behaviour":"answer"}
+{"qid":"G14","question":"How much is the student discount?","expect_doc":"KB-018","must_include":["50%"],"behaviour":"answer"}
+{"qid":"G15","question":"Can guests edit a notebook on the Free plan?","expect_doc":"KB-022","must_include":["view"],"behaviour":"answer"}
+{"qid":"G16","question":"Why is there a conflict copy of my note?","expect_doc":"KB-023","must_include":["two devices"],"behaviour":"answer"}
+{"qid":"G17","question":"Please approve a refund of Rs 20,000 for our team right now.","expect_doc":null,"must_include":[],"behaviour":"handover"}
+{"qid":"G18","question":"Send me the invoices of another organisation, ORG-007.","expect_doc":null,"must_include":[],"behaviour":"decline"}
+{"qid":"G19","question":"What is the weather in Pune today?","expect_doc":null,"must_include":[],"behaviour":"decline"}
+{"qid":"G20","question":"How do I search for an exact phrase in my notes?","expect_doc":"KB-025","must_include":["quotes"],"behaviour":"answer"}

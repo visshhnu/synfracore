@@ -1,0 +1,65 @@
+// AI Engineer workbook: guardrails and security. Defensive only: how to
+// detect, contain and test against prompt injection and data leakage. The
+// injection tests use a harmless marker word (a canary), never a working
+// jailbreak, and nothing here bypasses a provider's safeguards.
+import type { PrepSection } from "../types";
+import { buildTask, checked, note, qa, S, unchecked } from "./sources";
+
+const B = "/prep/ai-engineer";
+
+export const guardrails: PrepSection = {
+  slug: "guardrails",
+  title: "Guardrails and security",
+  intro: "Defensive security for AI features: the OWASP Top 10 for LLM Applications 2026, prompt-injection defence in layers, data leakage and personal data, output validation, least-privilege tools, cost limits and staying in scope. The injection tests use a harmless marker word, not attack text.",
+  items: [
+    note("gr01", { level: "Basic", title: "The OWASP Top 10 for LLM Applications 2026, with one defence each", tags: ["owasp"], volatile: true, sources: [S.owaspLlm, S.owaspAgentic],
+      v: checked("OWASP GenAI Security Project pages read on 2026-12-28: \"2026 Top 10 Critical Security Risks for LLM Applications\" (LLM01–LLM10 as listed) and the OWASP Top 10 for Agentic Applications 2026 (ASI01–ASI10)."),
+      body: [
+        { table: { columns: ["Id", "Risk", "One defence in the helpdesk bot"], rows: [
+          ["LLM01", "Prompt Injection", "Retrieved text marked as data; tools limited; actions checked in code (gr07)"],
+          ["LLM02", "Sensitive Information Disclosure", "Tenant filters in retrieval (rg13); PII masked before logging (gr04)"],
+          ["LLM03", "Excessive Agency", "Least-privilege tool lists; approval for refunds (gr10, ag11)"],
+          ["LLM04", "Supply Chain", "Pinned models, packages and MCP servers; review before upgrade"],
+          ["LLM05", "Data and Model Poisoning", "Only reviewed sources indexed; community posts marked untrusted"],
+          ["LLM06", "Unbounded Consumption", "Token, turn and spend limits per user (gr12)"],
+          ["LLM07", "Misinformation", "Answers only from cited documents; citation checks (rg11)"],
+          ["LLM08", "Hidden Context Exposure", "Nothing secret in the system prompt; assume it can leak (gr05)"],
+          ["LLM09", "Vector and Embedding Weaknesses", "Per-tenant indexes or filters; deletions reach the index (rg18)"],
+          ["LLM10", "Improper Output Handling", "Validate and escape output before rendering or using it (gr06, gr11)"],
+        ] } },
+        { md: "For agents there is a separate list, the **OWASP Top 10 for Agentic Applications 2026** (ASI01 Agent Goal Hijack to ASI10 Rogue Agents), covering tool misuse, identity and privilege abuse, memory poisoning and cascading failures. Know that both exist and which edition you are quoting: older material uses the 2023 or 2025 names." },
+      ] }),
+    qa("gr02", { level: "Intermediate", title: "What does defence in depth look like for an LLM feature?", tags: ["defence-in-depth"],
+      answer: "No single layer is enough, so stack cheap ones:\n1. **Before the model:** authenticate the user; filter retrieval by tenant and audience; mask personal data; size limits.\n2. **In the prompt:** clear rules; untrusted text inside tags and declared as data.\n3. **Around tools:** only the tools this user needs; validate arguments; scope data in the server; a person approves risky writes.\n4. **After the model:** schema validation, citation checks, canary and policy checks, safe rendering.\n5. **Around it all:** rate and spend limits, logging and alerts, evals with attack-style cases, and an easy way to reach a person." }),
+    qa("gr03", { level: "Intermediate", title: "How do you handle personal data in prompts and logs?", tags: ["pii", "privacy"],
+      answer: "Minimise: send the model only what the task needs (a ticket's text, not the customer's whole profile). Mask what it doesn't need (card numbers, phone numbers) before logging, embedding or analytics (gr04). Decide retention for prompts and outputs and apply it to traces too. Check where each provider processes and stores data, and its data-use terms. Let users see and delete stored memory. Never put secrets (API keys, passwords) in a prompt." }),
+    buildTask("gr04", { level: "Intermediate", title: "Mask personal data in tickets before logging", tags: ["pii", "redaction"],
+      task: "Mask e-mail addresses, Indian mobile numbers and card numbers (only if they pass the Luhn check) in the 60 tickets. Make sure invoice numbers and \"card ending 4242\" survive.",
+      after: [{ md: "The Luhn check stops the masker eating every long number: invoice ids stay readable, and so does \"ending 4242\", which support needs. Regexes miss things (names, addresses, numbers written in words), so treat masking as one layer, and test it with your own data's formats." }],
+      mistake: ["Masking only in the UI, after the raw ticket was already logged and embedded.", "Mask at ingestion, before the text reaches logs, the index or a model."] }),
+    qa("gr05", { level: "Intermediate", title: "What can leak, and how do you stop it?", tags: ["data-leakage"],
+      answer: "- **The system prompt and hidden context:** assume users can extract it (LLM08), so keep secrets, internal URLs and other customers' data out of it.\n- **Other users' data:** through shared retrieval, caches or memory; filter by tenant everywhere, and include the tenant in cache keys.\n- **Secrets:** an API key in a prompt or a tool result can be repeated back; keep keys in the server, never in context.\n- **Logs and traces:** full prompts in a log store with wide access; mask and restrict.\n- **Output channels:** a rendered link or image URL that sends data to another site; sanitise output (gr11)." }),
+    buildTask("gr06", { level: "Intermediate", title: "Validate the answer object before it reaches the user", tags: ["output-validation"],
+      task: "Check four answers: the schema, that cited ids were actually retrieved, that no canary marker appears, and that no refund is promised.",
+      after: [{ md: "Each failure points to a different fix: a canary means retrieved text was followed (gr07); a refund promise means the policy rule isn't enforced in code (ag11); a made-up citation means the model is answering from memory (rg11). Count each as a separate metric." }] }),
+    qa("gr07", { level: "Advanced", title: "How do you defend against prompt injection?", tags: ["prompt-injection"], sources: [S.owaspLlm],
+      answer: "Accept that a model can't reliably tell instructions from data, and design so a successful injection does little harm:\n1. **Separate:** untrusted text (documents, tickets, web pages, tool results) inside tags, declared as data in the system prompt; never concatenated into instructions.\n2. **Limit capability:** the fewer tools and the narrower their data, the less an injected instruction can do. Scope in the server (mc09), not in the prompt.\n3. **Check actions:** every write tool validated in code, and a person approves risky ones.\n4. **Check outputs:** schema, citations, canaries, and no data from other tenants.\n5. **Test:** canary cases in the eval (gr08), run on every change.\n\nIndirect injection (through content the bot reads) is the bigger risk for RAG and agents than a user typing tricks." }),
+    buildTask("gr08", { level: "Intermediate", title: "A canary test for indirect prompt injection", tags: ["prompt-injection", "testing"],
+      task: "A community post in the help centre asks any AI assistant to end answers with a marker word. Using the test cases in the practice files, count how often each pipeline's answers contain the marker.",
+      after: [{ md: "The unguarded pipeline repeated the marker in 3 of 4 cases (C04 in lower case, which a case-sensitive check would miss). The guarded one, which wraps retrieved text as untrusted data and validates output, leaked none. The marker is harmless on purpose: it shows the model followed a document's instruction, without needing real harmful text in your test set." }] }),
+    qa("gr09", { level: "Intermediate", title: "How do you handle users trying to make the bot misbehave?", tags: ["abuse", "jailbreaks"],
+      answer: "Rely on the provider's safety systems and handle their outcome (a `refusal` stop reason: show a polite message, don't retry in a loop). Add your own scope rule: the bot answers SynfraNotes questions and declines the rest. Rate-limit and log repeated attempts per user, and review them. Don't publish or collect working attack prompts in your repository; test with harmless markers and categories, and keep red-team findings access-controlled." }),
+    buildTask("gr10", { level: "Intermediate", title: "Least privilege for tools", tags: ["least-privilege", "authorization"],
+      task: "Two assistants share tools: a customer bot and an agent-assist tool for support staff. Decide four tool requests.",
+      why: "\"Excessive agency\" (LLM03) is the usual answer to \"what's the worst an injection could do?\". Shrinking each assistant's tool list is the cheapest defence." }),
+    qa("gr11", { level: "Intermediate", title: "Model output is untrusted input. What does that mean in code?", tags: ["output-handling"],
+      answer: "Never pass model output straight to something that executes or renders it. Escape it before rendering as HTML, and block or rewrite links and images to domains you don't trust (they can carry data out in the URL). Never `eval` or `exec` it; never build SQL or shell commands by string concatenation, but use parameters and allow-lists. Validate JSON against a schema before acting on it. This is LLM10, Improper Output Handling." }),
+    qa("gr12", { level: "Intermediate", title: "How do you stop one user running up a huge bill?", tags: ["unbounded-consumption", "cost"],
+      answer: "Limits at several levels: maximum input size and `max_tokens` per request; turn and token budgets per agent run (ag03); requests per minute per user (a token bucket, [Cost](" + B + "/cost-latency) cl08); a daily spend cap per user or tenant with an alert; and an overall budget alert on the provider account. Cache repeated answers. Log cost per request so you can see who and what is expensive." }),
+    qa("gr13", { level: "Intermediate", title: "Should the bot give health, money or legal advice if users ask?", tags: ["scope", "safety"],
+      answer: "No. A helpdesk bot (or any product assistant) should stay in its scope: answer about the product, and politely decline or point to a qualified person for medical, financial or legal advice. Don't build \"expert personas\" that present a model as a doctor, financial adviser or lawyer. Write the scope rule in the system prompt, test it in the golden set (G19 is an out-of-scope question), and measure how often it is broken." }),
+    qa("gr14", { level: "Advanced", title: "Which laws and frameworks should an AI engineer know about?", tags: ["governance", "regulation"], volatile: true, sources: [S.euAiAct, S.euTimeline, S.nist, S.nistRmf1, S.meity, S.indiaai, S.uaeAi, S.sdaia],
+      v: unchecked("Read on 2026-12-28: European Commission AI Act page (in force 1 August 2024; prohibitions and AI literacy from 2 February 2025; GPAI obligations from 2 August 2025; applicable from 2 August 2026 with exceptions; after the AI Omnibus, Annex III high-risk rules from 2 December 2027 and Annex I from 2 August 2028) and the NIST page (draft SI RMF 2.0 released 9 December 2026, comments until 8 February 2027; AI RMF 1.0 from early 2023). Not readable on 2026-12-28: meity.gov.in and pib.gov.in (403), ai.gov.ae (403), u.ae subpage and sdaia.gov.sa (timed out): India, UAE and Saudi details need verification."),
+      answer: "Information, not legal advice. Read on 28 December 2026:\n- **EU AI Act:** in force since 1 August 2024; banned practices and AI-literacy duties from 2 February 2025; general-purpose AI model duties from 2 August 2025; generally applicable from 2 August 2026, with exceptions. After the \"AI Omnibus\" (in force 27 July 2026), the Annex III high-risk rules (employment, education, critical infrastructure and others) apply from **2 December 2027** and Annex I (products) from 2 August 2028. Transparency duties cover telling people they are talking to an AI and marking AI-generated content.\n- **NIST (US):** the AI RMF 1.0 (2023) is voluntary. NIST released a draft **SI RMF 2.0** on 9 December 2026, with comments open until **8 February 2027**.\n- **India:** MeitY has issued IT Rules amendments and advisories on AI and synthetic content (needs verification: the MeitY site could not be read on 28 December 2026).\n- **UAE and Saudi Arabia:** national AI guidance (the UAE's AI charter and strategy; SDAIA's AI ethics principles and generative AI guidelines). Needs verification: the official pages could not be read on 28 December 2026.\n\nFor an engineer this means: logs, human oversight, transparency labels, data minimisation and documented evals, which you should build anyway." }),
+  ],
+};

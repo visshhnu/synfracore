@@ -187,11 +187,12 @@ export const config = {
   // Phase 9 for the DevOps practice script; .txt added in Phase 10 for the
   // Kubernetes workbook's saved kubectl output. /robots.txt is public and needs
   // no auth either. log|json|jsonl|pcap added in PREP13 for the SOC workbook's
-  // practice logs; this also covers the AI-DevOps workbook's app.log.
+  // practice logs; this also covers the AI-DevOps workbook's app.log. py added
+  // in PREP15 for the AI Engineer workbook's MCP server file.
   // check:static-no-auth fails if any file type under public/downloads/ would
   // reach Clerk).
   matcher: [
-    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas|sh|txt|log|json|jsonl|pcap)).*)",
+    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas|sh|txt|log|json|jsonl|pcap|py)).*)",
     "/(api|trpc)(.*)",
   ],
 };

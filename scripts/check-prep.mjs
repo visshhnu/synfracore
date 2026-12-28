@@ -278,6 +278,26 @@ export const EXPECTED = {
     "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
     "study-plan": { items: 4 },
   },
+  // PREP15, from the task file (17 sections + the mock).
+  "ai-engineer": {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    foundations: { items: 14, prefixed: { prefix: "f", count: 14 } },
+    prompting: { items: 12, prefixed: { prefix: "pc", count: 12 } },
+    rag: { items: 18, prefixed: { prefix: "rg", count: 18 } },
+    agents: { items: 16, prefixed: { prefix: "ag", count: 16 } },
+    mcp: { items: 12, prefixed: { prefix: "mc", count: 12 } },
+    frameworks: { items: 10, prefixed: { prefix: "fw", count: 10 } },
+    evaluation: { items: 14, prefixed: { prefix: "ev", count: 14 } },
+    guardrails: { items: 14, prefixed: { prefix: "gr", count: 14 } },
+    "cost-latency": { items: 10, prefixed: { prefix: "cl", count: 10 } },
+    shipping: { items: 10, prefixed: { prefix: "sh", count: 10 } },
+    troubleshooting: { items: 15, prefixed: { prefix: "t", count: 15 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "q", count: 35 } },
+    "system-design": { items: 5, prefixed: { prefix: "sd", count: 5 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 4 },
+  },
 };
 /** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
  * RECORDS { sha, command, output, exit, engine, date } (written by
@@ -301,6 +321,9 @@ export const RUN_RECORDS = {
   // once-run dbt, delta-rs and pyiceberg records, and Airflow parse-and-import
   // records (with `check`: validated, never run).
   "data-engineer": ["lib/data/prep/data-engineer/runs/build-records.json", "lib/data/prep/data-engineer/runs/once-records.json", "lib/data/prep/data-engineer/runs/airflow-records.json"],
+  // PREP15: every-build retrieval/validation/eval/MCP-over-stdio records, and
+  // once-run local embedding and reranking records.
+  "ai-engineer": ["lib/data/prep/ai-engineer/runs/build-records.json", "lib/data/prep/ai-engineer/runs/once-records.json"],
 };
 /** Pure: problems with run claims in one workbook against its records. */
 export function runRecordProblems(w, records) {
@@ -337,9 +360,9 @@ export const RESULT_COPIES = [
   ["lib/data/prep/excel-vba/answers.json", "docs/source-material/prep-workbooks/excel-vba/build/answers.json"],
 ];
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
-const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl)$/i;
+const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl|py)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

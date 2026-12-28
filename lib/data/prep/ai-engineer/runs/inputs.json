@@ -1,0 +1,9 @@
+{
+ "bot_answers_v1.jsonl": "afebb907d5a4c8c072cdd434fcb0718f92f183f28ff3473c4caedd00e59d8fb5",
+ "bot_answers_v2.jsonl": "12cd9a5de4072c244d00aa494d86ad873200c15abef79976b47564a61d560ba3",
+ "canary_cases.jsonl": "978aad0d841c3a93e1f9d1564f5b65a7ad7fd6548dffdf2a1960b74cd5b2b3cd",
+ "golden_set.jsonl": "ead2485037fd4dd35895593e73c130933ff63d413077bfbe0b5b1b392a433552",
+ "helpdesk_docs.jsonl": "6e7abf9fb12abe00c665342df52fd9e9d17ac9308e5d6f9c3e71f1e5d25ffcaf",
+ "helpdesk_mcp_server.py": "40de4cc528326687f5dbbb3ac6b578ebf4df5186716ea3e25ae764800e0b38b4",
+ "tickets.jsonl": "41eb841eb6b91517965d49d3f4b62c2d92a3eff161920dc48cf20ca80b1f1dae"
+}

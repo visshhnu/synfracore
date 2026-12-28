@@ -53,14 +53,16 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/cloud/architecture-patterns": "cloud",
   "/academies/cloud/multi-cloud": "cloud",
   // PREP12 (2026-12-23): the AI-DevOps workbook, on the AI operations lessons and the AI engineer roadmap.
-  "/roadmaps/ai-engineer": "ai-devops",
+  // PREP15 (2026-12-28): the build-side AI engineer workbook first, then AI-DevOps for the serving side.
+  "/roadmaps/ai-engineer": ["ai-engineer", "ai-devops"],
   "/academies/ai/llmops": "ai-devops",
-  "/academies/ai/llm-engineering": "ai-devops",
-  "/academies/ai/ai-evals": "ai-devops",
-  "/academies/ai/ai-agents": "ai-devops",
-  "/academies/ai/mcp": "ai-devops",
+  "/academies/ai/llm-engineering": ["ai-engineer", "ai-devops"],
+  "/academies/ai/ai-evals": ["ai-engineer", "ai-devops"],
+  "/academies/ai/ai-agents": ["ai-engineer", "ai-devops"],
+  "/academies/ai/mcp": ["ai-engineer", "ai-devops"],
+  "/academies/ai/rag": "ai-engineer",
   "/academies/devops/opentelemetry": "ai-devops",
-  "/academies/security/ai-security": "ai-devops",
+  "/academies/security/ai-security": ["ai-engineer", "ai-devops"],
   // PREP13 (2026-12-25): the SOC workbook, on the security academy pages and the cybersecurity roadmap.
   "/roadmaps/cybersecurity-ethical-hacking": "soc",
   "/academies/security/soc": "soc",
@@ -100,7 +102,7 @@ export function prepCardsForPath(path: string): PrepCard[] {
 /** Phase 7: the workbooks /interview shows first, most relevant first
  * (owner-curated). check:prep fails on an unknown slug. The strip is
  * topped up from the registry order when this lists fewer than asked. */
-export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "soc", "data-engineer", "home-health", "excel-vba"];
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "ai-engineer", "soc", "data-engineer", "home-health", "excel-vba"];
 
 export function featuredPrepCards(n = 3): PrepCard[] {
   const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];

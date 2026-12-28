@@ -35,6 +35,7 @@ import { prepCloudMock } from "./sets/prep-cloud-mock";
 import { prepAiDevopsMock } from "./sets/prep-ai-devops-mock";
 import { prepSocMock } from "./sets/prep-soc-mock";
 import { prepDataEngineerMock } from "./sets/prep-data-engineer-mock";
+import { prepAiEngineerMock } from "./sets/prep-ai-engineer-mock";
 
 export const practiceSets: PracticeSet[] = [
   homeHealthIcd10Practice,
@@ -69,6 +70,7 @@ export const practiceSets: PracticeSet[] = [
   prepAiDevopsMock,
   prepSocMock,
   prepDataEngineerMock,
+  prepAiEngineerMock,
 ];
 
 // SEC1 Stage 3: timed mock exams. Validated like every set (the sets folder
