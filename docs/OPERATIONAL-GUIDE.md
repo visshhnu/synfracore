@@ -3375,11 +3375,16 @@ writeup.
   Kafka task reviewed, not executed. Guard 68 `test:prep-data-engineer`.
   Entry points: `/roadmaps/data-analyst` (with MIS), `/roadmaps/data-engineer`,
   six data academy pages, `/academies/devops/kafka`, and the end of the
-  MIS study plan. Open: the `/prep` and `/paths` hub pages are past
-  their budget + 10 % with the new card (owner decision: raise those two
-  budgets in a reviewed change, or trim the hub cards); the
-  deprecation-scan fixes for the data lessons follow in
-  `fix/lesson11-data`.
+  MIS study plan. Hub budgets (owner decision, 2026-12-28): the new
+  workbook card put `/prep` and the new path card put `/paths` past
+  budget + 10 %; the three values in `scripts/perf/page-weight-budget.json`
+  were raised to the new measured size + 5 %, reason "one card per new
+  workbook/path" — `/prep` html 87810 → 101703 (measured 96860),
+  `/paths` inlineRsc 36346 → 42501 (measured 40477), `/paths` rsc
+  32223 → 37683 (measured 35889). No other budget changed. Spark items
+  stay "Reviewed against Spark 4.3.0 docs, not executed" (no JDK; owner:
+  do not install one for this). Open: the deprecation-scan fixes for the
+  data lessons follow in `fix/lesson11-data`.
 - **Merged (2026-12-27, main 00c1cc9, LESSON10) — security lesson
   deprecations.** Branch `fix/lesson10-security`: the 16 PREP13 deprecation-scan items
   fixed in `public/content/security` (Microsoft Sentinel / Entra ID /
