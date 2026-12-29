@@ -3492,8 +3492,9 @@ writeup.
   renders one card per workbook; this raise was approved by the owner on
   2026-12-28 (it was not on the task's pre-approved list).
   `/paths` stayed within budget, unchanged.
-- **Open (2026-12-28, LESSON12) — AI lesson deprecations, pushed for review.**
-  Branch `fix/lesson12-ai` from main d27ecbe; not merged, not deployed.
+- **Merged (2026-12-29, LESSON12) — AI lesson deprecations.**
+  Branch `fix/lesson12-ai` from main d27ecbe (commit 8e1f4bd); approved by
+  the owner 2026-12-29, fast-forwarded to main; not deployed.
   Every changed fact re-read on 2026-12-28 and logged in
   `data/fact-corrections.json` (notes start "LESSON12").
   - **A1–A3 MCP:** the mcp lessons teach spec revision 2026-07-28: no
@@ -3532,9 +3533,14 @@ writeup.
     (MCP handshake without a revision, AutoGen without "archived", Claude
     200K, "0 = deterministic", `langchain_community.vectorstores/embeddings`)
     with self-tests.
-  - **Still open:** the AI lab's hardcoded `model="gpt-6-luna"` (not checked
-    in LESSON12); "more deterministic" in prompt-engineering advanced and
-    interview (comparative, left as is).
+  - **Closed (owner, 2026-12-29):** the AI lab's `model="gpt-6-luna"` is
+    verified (OpenAI model page, read 2026-12-28). Left as is:
+    "more deterministic" in prompt-engineering advanced and interview
+    (comparative).
+- **Open (2026-12-29, later) — gpt-4o-mini shutdown date in the AI lab.**
+  `lib/data/labs/ai.ts` says gpt-4o-mini "shuts down Jan 14, 2027"; confirm
+  that date against OpenAI's API deprecations page and fix the comment
+  (and any lesson that repeats it) if it differs. Not urgent.
 - **Merged (2026-12-28, main 7b1ed1c, PREP14) — Data Engineer workbook.** Branch
   `feat/prep14-data-engineer`: 17 sections, 204 items, a
   40-question mock (`/practice/prep-data-engineer-mock`) and the path
