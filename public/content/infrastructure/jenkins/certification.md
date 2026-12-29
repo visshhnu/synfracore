@@ -17,7 +17,7 @@ CJE focuses on Jenkins core. CJPE adds CloudBees-specific features (team managem
 |--------|--------|
 | CI/CD & Jenkins Concepts | CI vs CD, Jenkins purpose, build triggers |
 | Jenkins Administration | Install, config, system management |
-| Building Continuous Delivery Pipelines | Declarative Pipeline, Blue Ocean |
+| Building Continuous Delivery Pipelines | Declarative Pipeline, pipeline visualisation (older guides list Blue Ocean, deprecated since July 2026: check the current exam guide) |
 | CD Patterns | Artifacts, deployment strategies, testing |
 | Jenkins Plugins | Core plugins, manage plugins |
 
@@ -118,7 +118,7 @@ TRIGGERS:
   SCM polling | Webhooks (preferred) | Cron | Upstream build
 
 PLUGINS (know these for exam):
-  Pipeline | Git | Docker Pipeline | Kubernetes | Blue Ocean
+  Pipeline | Git | Docker Pipeline | Kubernetes | Pipeline Graph View (Blue Ocean: deprecated)
   Credentials | SonarQube | Nexus Artifact Uploader | Slack Notification
   JUnit | HTML Publisher | Email Extension
 

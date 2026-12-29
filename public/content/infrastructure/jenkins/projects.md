@@ -53,7 +53,7 @@ pipeline {
 
 Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.
 
-**Steps:** Jenkins via Docker, webhooks, Blue Ocean, intentionally break coverage to test gate
+**Steps:** Jenkins via Docker, webhooks, Pipeline Graph View for the run view (not Blue Ocean, which is deprecated), intentionally break coverage to test gate
 
 ---
 
@@ -93,4 +93,4 @@ stage("Approve Production") {
 - [ ] Jenkinsfiles in the same Git repo as the application
 - [ ] No credentials in Jenkinsfile -- use Jenkins Credential Store
 - [ ] Pipeline fails fast (lint before test, test before build)
-- [ ] Blue Ocean UI configured
+- [ ] Pipeline Graph View installed for stage-by-stage run views (Blue Ocean is deprecated since July 2026)

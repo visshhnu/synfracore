@@ -70,7 +70,7 @@ Production Jenkins runs agents on Kubernetes for dynamic, ephemeral provisioning
 // Production Runbook — "the pipeline used to take 10 minutes, now takes 40"
 
 // Step 1: Look at real data before guessing at a cause.
-// Jenkins' Stage View (or Blue Ocean's timeline) shows per-stage timing
+// Jenkins' Pipeline Graph View (or Stage View) shows per-stage timing
 // directly -- start there, not with a hunch.
 
 // Step 2: Check the usual suspects, roughly in likely-impact order:
@@ -157,7 +157,7 @@ stage('Test') {
 
 **Q6. How do you monitor and observe Jenkins in production?**
 
-**A:** **Problem:** a Jenkins instance itself can degrade (disk filling with old build artifacts, a plugin leaking memory) independently of any individual pipeline's health. **Solution:** the Stage View/Blue Ocean for per-pipeline timing, `Manage Jenkins → Manage Nodes` for agent/executor health, disk usage monitoring on the controller (`df -h /var/lib/jenkins`), and a Build Discarder policy on every job so artifacts don't accumulate indefinitely. **Result:** most real Jenkins outages trace back to disk exhaustion or a stuck/offline agent — both are visible well before they cause an outage if actually monitored.
+**A:** **Problem:** a Jenkins instance itself can degrade (disk filling with old build artifacts, a plugin leaking memory) independently of any individual pipeline's health. **Solution:** Pipeline Graph View or Stage View for per-pipeline timing, `Manage Jenkins → Manage Nodes` for agent/executor health, disk usage monitoring on the controller (`df -h /var/lib/jenkins`), and a Build Discarder policy on every job so artifacts don't accumulate indefinitely. **Result:** most real Jenkins outages trace back to disk exhaustion or a stuck/offline agent — both are visible well before they cause an outage if actually monitored.
 
 ---
 

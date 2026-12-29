@@ -363,6 +363,8 @@ function aiScan(text) {
 const TESTING_RULES = [
   { re: /--reporter[= ]["']?junit\b/, unless: /vitest|playwright|mocha-junit-reporter|jest-junit/i, why: "Mocha has no built-in junit reporter (mochajs.org, read 2026-12-29; Mocha 12.0.3 fails with \"Could not load reporter\"): use --reporter xunit --reporter-option output=<file>, or name the runner that has one (Vitest, Playwright)" },
   { re: /coverage-summary\.json/, unless: /json-summary|(do not|don't|doesn't|does not) write/i, why: "Jest's default coverageReporters (clover, json, lcov, text; jestjs.io configuration, read 2026-12-29) do not write coverage-summary.json: add json-summary to coverageReporters, or gate with coverageThreshold" },
+  // LESSON14 (read 2026-12-29): jenkins.io/doc/book/blueocean "Blue Ocean status" and the plugins.jenkins.io/blueocean "Deprecated" banner.
+  { re: /\bblue ?ocean\b/i, unless: /deprecat|strategy/i, why: "Blue Ocean is deprecated since July 2026 and gets no further security fixes or functionality updates (jenkins.io/doc/book/blueocean, read 2026-12-29): name Pipeline Graph View (or Pipeline: Stage View) and say Blue Ocean is deprecated" },
   { re: /\bk6 run\b.*(--stage\b|\s-s\s+\d)/, why: "put k6 stages in the script's options next to its thresholds (Grafana k6 options reference and thresholds, read 2026-12-29); --stage still works in k6 v2.4.0 but carries no pass/fail threshold" },
 ];
 /** TESTING_RULES hits, line by line. */
@@ -563,10 +565,12 @@ function selfTest() {
   for (const s of aiGood) if (aiScan(s).length) fails.push(`self-test: ai false alarm (${aiScan(s)[0].why}): ${s}`);
   // LESSON13: testing tools (line rules, then fenced-block rules on a whole lesson file).
   const testBad = ['        sh "npm run test:${type} -- --reporter junit --reporter-options output=results/${type}.xml"', "npx mocha --reporter=junit", "cat coverage/coverage-summary.json | jq .total.lines.pct",
-    "k6 run --stage 2m:100,5m:500,2m:0 load-test.js", "k6 run -s 30s:10 script.js"];
+    "k6 run --stage 2m:100,5m:500,2m:0 load-test.js", "k6 run -s 30s:10 script.js",
+    "Blue Ocean              — modern pipeline visualization UI", "- [ ] Blue Ocean UI configured", "Start with the Stage View or Blue Ocean's timeline", "Pipeline | Git | Docker Pipeline | Kubernetes | BlueOcean"];
   const testGood = ["npx mocha --reporter xunit --reporter-option output=results/unit.xml", "npx vitest run --reporter=junit --outputFile=results/unit.xml", "npx playwright test --reporter=junit",
     "jest --reporters=default --reporters=jest-junit", "// (Mocha has no built-in \"junit\" reporter; Vitest: --reporter=junit --outputFile=x.xml)", "coverageReporters: ['json-summary'] writes coverage/coverage-summary.json",
-    "Jest's default reporters do not write `coverage/coverage-summary.json`", "k6 run --vus 5 --duration 30s load-test.js", "k6 run -e BASE_URL=http://localhost:3000 load-test.js", "stages: [{ duration: '2m', target: 100 }]"];
+    "Jest's default reporters do not write `coverage/coverage-summary.json`", "k6 run --vus 5 --duration 30s load-test.js", "k6 run -e BASE_URL=http://localhost:3000 load-test.js", "stages: [{ duration: '2m', target: 100 }]",
+    "Pipeline Graph View     — stage-by-stage pipeline visualization (replaces Blue Ocean, deprecated since July 2026)", "Pipeline Graph View (Blue Ocean: deprecated)", "A Blue Ocean strategy creates uncontested market space"];
   for (const s of testBad) if (testingScan(s).length === 0) fails.push(`self-test: testing not caught: ${s}`);
   for (const s of testGood) if (testingScan(s).length) fails.push(`self-test: testing false alarm (${testingScan(s)[0].why}): ${s}`);
   const k6script = (opts) => "```javascript\nimport http from 'k6/http';\n" + opts + "\nexport default function () { http.get('http://localhost:3000/'); }\n```\n";
@@ -631,7 +635,7 @@ function selfTest() {
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length };
+  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length + testBad.length + testGood.length + fileBad.length + fileGood.length };
 }
 
 function walk(dir) {

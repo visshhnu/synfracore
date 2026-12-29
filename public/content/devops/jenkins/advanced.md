@@ -33,7 +33,7 @@ CasC defines the Jenkins instance's own configuration — security realm, author
 
 ## Pipeline performance: diagnosing a genuinely slow pipeline
 
-The Jenkins Pipeline Stage View and Blue Ocean's timeline both show per-stage timing directly — start there before guessing at causes. Common real culprits, roughly in likely-impact order: no dependency caching (reinstalling everything from scratch every build), agent provisioning overhead (a Kubernetes agent's pod startup time, uncached, adding 10-30 seconds per build), sequential stages that have no real dependency on each other and could run in parallel, and an oversized Docker build context being sent to the daemon on every image build.
+The Pipeline Graph View and Pipeline: Stage View plugins both show per-stage timing directly (Blue Ocean, which also did, is deprecated since July 2026) — start there before guessing at causes. Common real culprits, roughly in likely-impact order: no dependency caching (reinstalling everything from scratch every build), agent provisioning overhead (a Kubernetes agent's pod startup time, uncached, adding 10-30 seconds per build), sequential stages that have no real dependency on each other and could run in parallel, and an oversized Docker build context being sent to the daemon on every image build.
 
 ## Distributed builds at scale: static pools vs. dynamic Kubernetes agents
 

@@ -78,7 +78,7 @@ After first login → Manage Jenkins → Plugins → Available:
 
 ```
 Docker Pipeline         — run pipeline steps inside Docker containers
-Blue Ocean              — modern pipeline visualization UI
+Pipeline Graph View     — stage-by-stage pipeline visualization (replaces Blue Ocean, deprecated since July 2026)
 GitHub Integration      — webhook-based GitHub builds
 Credentials Binding     — inject secrets safely into pipelines
 Slack Notification      — send build results to Slack

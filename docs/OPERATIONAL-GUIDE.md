@@ -1249,6 +1249,14 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       `24/alpine3.25/Dockerfile`; behaviour confirmed by running Mocha
       12.0.3, Jest 30.5.2, Vitest 5.1.2 and k6 v2.4.0 locally. 433 in-memory
       self-tests.
+    - LESSON14 (2026-12-29) adds a Blue Ocean line rule to `TESTING_RULES`:
+      a line naming Blue Ocean must say it is deprecated (jenkins.io "Blue
+      Ocean status", read 2026-12-29: deprecated since July 2026, no further
+      security fixes or functionality updates; Pipeline Graph View named as
+      the maintained alternative). A line about "Blue Ocean strategy" (the
+      business term) is skipped. The self-test total now also counts the
+      LESSON13 testing cases, which ran but were left out of the sum: 465
+      in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -3657,9 +3665,9 @@ writeup.
   v22.24.0. New rule: PREP-WORKBOOK-METHOD §4 rule 6. Fast-forwarded to
   main 2d1502b (owner approved); not deployed. The next deploy carries
   PREP16 and this fix together.
-- **Open (2026-12-29, LESSON13) — testing lesson fixes from the PREP16
-  scan.** Branch `fix/lesson13-testing` from main 2d1502b; pushed, not
-  merged, not deployed. Every changed fact was read in the official docs on
+- **Merged (2026-12-29, main cc4c71c, LESSON13) — testing lesson fixes
+  from the PREP16 scan.** Branch `fix/lesson13-testing` from main 2d1502b;
+  approved by the owner and fast-forwarded; not deployed. Every changed fact was read in the official docs on
   2026-12-29 and, where a tool could run locally, run; all are logged in
   `data/fact-corrections.json` (notes start "LESSON13", 45 entries).
   - **T1 capacity-planning (k6):** overview, fundamentals and cheatsheets
@@ -3701,14 +3709,29 @@ writeup.
     (education/java intermediate and interview) pause threads in
     concurrency demos, not inside tests. SonarQube's 80% default and
     azure-devops pytest `--junit-xml` stand as in the PREP16 scan.
-  - **Flagged for later (not read today):** Jenkins Blue Ocean appears as a
-    current UI in jenkins installation, roadmap, certification and the
-    projects checklist; check its status on jenkins.io before calling it
-    current.
-- **Open (2026-12-29, later) — gpt-4o-mini shutdown date in the AI lab.**
-  `lib/data/labs/ai.ts` says gpt-4o-mini "shuts down Jan 14, 2027"; confirm
-  that date against OpenAI's API deprecations page and fix the comment
-  (and any lesson that repeats it) if it differs. Not urgent.
+  - The Blue Ocean item flagged here was done in LESSON14.
+- **Open (2026-12-29, LESSON14) — Jenkins Blue Ocean and the gpt-4o-mini
+  date.** Branch `fix/lesson14-jenkins-ai` from main cc4c71c; pushed, not
+  merged, not deployed.
+  - **Blue Ocean:** jenkins.io/doc/book/blueocean, read 2026-12-29: "Blue
+    Ocean has been deprecated since July 2026. It will not receive further
+    security fixes or functionality updates"; the Pipeline Graph View
+    plugin "is actively maintained and provides the most crucial features
+    of Blue Ocean". plugins.jenkins.io/blueocean shows a "Deprecated"
+    banner. jenkins.io names Pipeline Graph View and Pipeline: Stage View
+    as alternatives and calls neither the default, so the lessons do the
+    same. Fixed in infrastructure/jenkins installation (plugin list),
+    roadmap, certification (exam-domain row and the plugin list, with
+    "check the current exam guide": the CJE outline was not re-read) and
+    projects (steps and checklist), and in devops/jenkins advanced,
+    interview and overview ("Stage View or Blue Ocean's timeline").
+    10 entries in `data/fact-corrections.json` (notes start "LESSON14").
+  - **Closed: gpt-4o-mini date.** developers.openai.com/api/docs/deprecations,
+    read 2026-12-29: `gpt-4o-mini` and `gpt-4o-mini-2024-07-18`, shutdown
+    Jan 14, 2027, notice Oct 14, 2026, replacement `gpt-6-luna` (gpt-4o:
+    same date and replacement). `lib/data/labs/ai.ts` already says this,
+    so nothing changed and no fact-correction entry was needed.
+  - **Guard:** the Blue Ocean rule above; 465 self-tests.
 - **Merged (2026-12-28, main 7b1ed1c, PREP14) — Data Engineer workbook.** Branch
   `feat/prep14-data-engineer`: 17 sections, 204 items, a
   40-question mock (`/practice/prep-data-engineer-mock`) and the path

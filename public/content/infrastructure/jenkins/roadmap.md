@@ -36,7 +36,7 @@
 
 - Jenkins HA: multiple controllers
 - Kubernetes agents (ephemeral)
-- Blue Ocean UI
+- Pipeline Graph View for run visualisation (Blue Ocean is deprecated since July 2026)
 - Job DSL for programmatic job creation
 
 ## Job Roles This Enables
