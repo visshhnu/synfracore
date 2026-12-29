@@ -2,8 +2,8 @@
 // pages only (blocked on 2026-12-29: needs-verification); the False Claims
 // Act and the DOJ case are from govinfo and justice.gov, read that day.
 import type { PrepSection } from "../types";
-import { cmsPending, REVIEWED, sourceChecked, TEAM } from "./common";
-import { CFR_422_311, CMS_RA, DOJ_KAISER, FCA, OIG_MA, READ_ON, RATE_ANNOUNCEMENT } from "./sources";
+import { cmsPending, REVIEWED, sourceChecked, TEAM, raChecked } from "./common";
+import { CFR_422_311, CMS_RA, DOJ_KAISER, FCA, OIG_MA, READ_ON, RATE_ANNOUNCEMENT, RA_MEMO } from "./sources";
 
 const V = { lastChecked: READ_ON };
 
@@ -47,9 +47,9 @@ export const audits: PrepSection = {
     {
       id: "a06", type: "qa", level: "Advanced", tags: ["chart review", "unlinked"],
       title: "Unlinked chart review records",
-      answer: "A chart review record that adds a diagnosis **without tying it to a submitted encounter** is \"unlinked\". Oversight bodies have flagged that a large share of MA risk scores comes from such records and health risk assessments. How CMS treats unlinked chart review records and HRA-only diagnoses in **PY2027** scores is a Rate Announcement fact: quote it, with the date, from the CMS document.",
-      sources: [RATE_ANNOUNCEMENT, OIG_MA], volatile: V,
-      verification: cmsPending("PY2027 treatment of unlinked chart review records must be quoted from the CY 2027 Rate Announcement (owner download pending)."),
+      answer: "A chart review record (CRR) that adds a diagnosis **without tying it to a submitted encounter** is \"unlinked\". **PY2027:** the CY 2027 Rate Announcement says \"CMS is finalizing the proposal to exclude diagnoses from unlinked chart review records (CRRs), with an exception for beneficiaries who switch from one MA organization to another\". CMS's implementation memo (9 July 2026) adds:\n\n- the exclusion covers unlinked CRRs \"for 2026 dates of service\", for organisations other than PACE;\n- the exception is for members who switch to a contract \"in a different parent organization\";\n- CMS \"will delay implementation until the CY 2027 Midyear risk adjustment model run\": January–June 2027 payments (the Initial run) still include those diagnoses.\n\nOn the same timing CMS excludes diagnoses from **audio-only** services for 2026 dates of service — only when every risk adjustment eligible line on the record carries modifier 93 or FQ. Linked chart review records are not excluded. Practical effect: a diagnosis found in review counts only through the encounter that supports it.",
+      sources: [RATE_ANNOUNCEMENT, RA_MEMO, OIG_MA], volatile: V,
+      verification: raChecked("key changes: sources of diagnoses; dates, PACE scope, the switcher exception, the audio-only rule and the midyear timing are quoted from the CMS HPMS memo of 2026-07-09 (section III and the FAQs)"),
     },
     {
       id: "a07", type: "qa", level: "Intermediate", tags: ["internal audit"],

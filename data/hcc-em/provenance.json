@@ -1,7 +1,7 @@
 {
   "icd10cmOrderSubset": {
     "file": "data/hcc-em/icd10cm-order-2027-subset.txt",
-    "sha256": "07b2b7b6a68fd0da64e72fcb396f74d3ac9712ec820670343d697a16a67818ff",
+    "sha256": "2c9db81404158e02c1f5064d30a18df7da75d07e43e8dd813b76f3a0d79e7559",
     "cutFrom": "icd10cm-order-2027.txt (in icd10cm-code-descriptions-2027.zip; file dated 2026-06-03)",
     "fullFileSha256": "38981fb2c1226e2b92393cef7d921d2293494dd184b5ad039dde08e4b364265f",
     "fullFileBytes": 14724229,
@@ -10,7 +10,7 @@
     "zipBytes": 2192779,
     "zipLastModified": "2026-06-16T13:20:11Z",
     "fetchedOn": "2026-12-29",
-    "note": "CDC/NCHS mirror of the FY 2027 files; cms.gov refused automated download. Compare with the CMS zip if the owner downloads it."
+    "note": "CDC/NCHS mirror of the FY 2027 files; cms.gov refused automated download."
   },
   "guidelines": {
     "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf",
@@ -18,8 +18,101 @@
     "readOn": "2026-12-29"
   },
   "v28Mapping": {
-    "status": "pending",
-    "expectedFile": "data/hcc-em/v28-2027-subset.tsv",
-    "source": "CMS 2027 Model Software / ICD-10 Mappings (cms.gov, owner download)"
+    "status": "checked",
+    "source": "CMS file via Internet Archive copy",
+    "file": "2027 Midyear_Final ICD-10-CM Mappings.csv (in 2027-midyear-final-icd-10-cm-mappings.zip)",
+    "originalUrl": "https://www.cms.gov/files/zip/2027-midyear-final-icd-10-cm-mappings.zip",
+    "archiveCapture": "2026-12-29T11:29:28Z",
+    "archiveUrl": "https://web.archive.org/web/20261229112928/https://www.cms.gov/files/zip/2027-midyear-final-icd-10-cm-mappings.zip",
+    "archiveDigestSha1Base32": "WUHYQBDEOOIEXVNEA5QZPFX5VZ2SBJ5L",
+    "zipSha256": "2b20773d066b6d8bb6073e1e797c5d47de362de9c4c585bfee2404836601fc3a",
+    "zipBytes": 703983,
+    "csvSha256": "f2a6a34550974f0e5db70b1234627569bd03b2479fcf8a6976b3f5f6797ea2c2",
+    "csvBytes": 1320440,
+    "csvDateInZip": "2026-12-21",
+    "scopeRow": "Includes ICD-10 codes valid in CY2026 (FY2026 and FY2027)",
+    "subsetFile": "data/hcc-em/v28-2027-midyear-final-subset.csv",
+    "subsetSha256": "c19d71e62ce9381aeb1460e2e100f166eeb5158dca7e4159b584e6e0c56886d0",
+    "subsetNote": "The 4 title/header rows plus the verbatim data lines (CRLF, Latin-1 as in the CMS file) for every ICD-10-CM code the hcc-em workbook and mock name.",
+    "absentCodes": [
+      "E66.81",
+      "E66.9",
+      "F10.2",
+      "I50",
+      "I63",
+      "I69",
+      "I69.30",
+      "N18",
+      "N18.3",
+      "R97.20",
+      "Z79.01",
+      "Z79.631",
+      "Z79.84",
+      "Z79.85",
+      "Z80",
+      "Z80.42",
+      "Z85",
+      "Z85.46",
+      "Z86",
+      "Z86.73",
+      "Z87",
+      "Z87.891",
+      "Z99.81"
+    ],
+    "absentNote": "Named in the workbook but not in the CMS file (non-billable categories, or codes CMS does not map): no V28 payment HCC.",
+    "labelsFile": "data/hcc-em/v28-labels-2024.tsv",
+    "labelsSha256": "7baf0ddb8b9b8fde14879f3b1e69271193330bab4d97af593679ee2698d50c60",
+    "readOn": "2026-12-29"
+  },
+  "v28MappingInitial": {
+    "source": "CMS file via Internet Archive copy",
+    "file": "2027 Initial ICD-10-CM Mappings.csv (in 2027-initial-icd-10-cm-mappings.zip)",
+    "originalUrl": "https://www.cms.gov/files/zip/2027-initial-icd-10-cm-mappings.zip",
+    "archiveCapture": "2026-12-29T11:31:28Z",
+    "archiveUrl": "https://web.archive.org/web/20261229113128/https://www.cms.gov/files/zip/2027-initial-icd-10-cm-mappings.zip",
+    "archiveDigestSha1Base32": "3S2XPYO2AJUZPASIALQOPODOENGXVBVS",
+    "zipSha256": "71c8bc7c37903024573ec3820bab4a843788acafb715c2c32107d37043f387a2",
+    "zipBytes": 704676,
+    "csvSha256": "9c260b06d0dd280622dff809c9af65d3a3067aba32dc7e4063a20656a031f885",
+    "csvDateInZip": "2026-05-13",
+    "scopeRow": "Includes ICD-10 codes valid in FY2025 and FY2026",
+    "comparedWithMidyear": "Every code the workbook names: no V28 difference (2026-12-29)."
+  },
+  "rateAnnouncement2027": {
+    "source": "CMS file via Internet Archive copy",
+    "title": "Announcement of Calendar Year (CY) 2027 Medicare Advantage (MA) Capitation Rates and Part C and Part D Payment Policies",
+    "documentDate": "2026-04-06",
+    "originalUrl": "https://www.cms.gov/files/document/2027-announcement.pdf",
+    "archiveCapture": "2026-04-06T22:06:04Z (earliest capture with this content; later captures carry the same digest)",
+    "archiveUrl": "https://web.archive.org/web/20260406220604/https://www.cms.gov/files/document/2027-announcement.pdf",
+    "archiveDigestSha1Base32": "B4MOMCBZLZQSZLYATQRRUOEZSEP4TZ5Q",
+    "sha256": "8bb37a0969062c57600f5cea9a0f2f281ee1377d91444afc36554f58ad0d8504",
+    "bytes": 1622523,
+    "readOn": "2026-12-29"
+  },
+  "riskAdjustmentMemo2027": {
+    "source": "CMS file via Internet Archive copy",
+    "title": "Calendar Year (CY) 2027 Risk Adjustment Implementation Information (CMS HPMS memo)",
+    "documentDate": "2026-07-09",
+    "originalUrl": "needs owner input (not found in the Internet Archive index on 2026-12-29)",
+    "archiveCapture": "needs owner input",
+    "archiveDigestSha1Base32": "HACSMPHAMXKJQMYAK7IDG2MDG6LIMN4T",
+    "sha256": "a782984000c85d7456a3e595e1208bd805ba5c64d556a688d8752d5e2aa7a499",
+    "bytes": 409291,
+    "readOn": "2026-12-29"
+  },
+  "rateAnnouncement2024": {
+    "source": "CMS file via Internet Archive copy",
+    "title": "Announcement of Calendar Year (CY) 2024 Medicare Advantage (MA) Capitation Rates and Part C and Part D Payment Policies",
+    "documentDate": "2023-03-31",
+    "use": "2024 CMS-HCC (V28) labels (Table VIII-1) and disease hierarchies (Table VIII-4)",
+    "originalUrl": "https://www.cms.gov/files/document/2024-announcement.pdf",
+    "archiveCapture": "2023-03-31T20:30:19Z",
+    "archiveUrl": "https://web.archive.org/web/20230331203019/https://www.cms.gov/files/document/2024-announcement.pdf",
+    "archiveDigestSha1Base32": "IU575XCONL64CJBLH2XG7OOXEUOMN6RY",
+    "sha256": "be13ad87298108d7aeb761a695ddc72044882eaf78d58bcc30bb5bff7ea588a5",
+    "bytes": 1778699,
+    "fetchedBy": "Claude Code from the Internet Archive capture; digest matched the archive index",
+    "readOn": "2026-12-29"
   }
 }

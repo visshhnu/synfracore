@@ -4,6 +4,10 @@
 04409 E11621  1 Type 2 diabetes mellitus with foot ulcer                     Type 2 diabetes mellitus with foot ulcer
 04418 E1165   1 Type 2 diabetes mellitus with hyperglycemia                  Type 2 diabetes mellitus with hyperglycemia
 04421 E119    1 Type 2 diabetes mellitus without complications               Type 2 diabetes mellitus without complications
+04688 E43     1 Unspecified severe protein-calorie malnutrition              Unspecified severe protein-calorie malnutrition
+04690 E440    1 Moderate protein-calorie malnutrition                        Moderate protein-calorie malnutrition
+04691 E441    1 Mild protein-calorie malnutrition                            Mild protein-calorie malnutrition
+04693 E46     1 Unspecified protein-calorie malnutrition                     Unspecified protein-calorie malnutrition
 04756 E6601   1 Morbid (severe) obesity due to excess calories               Morbid (severe) obesity due to excess calories
 04762 E6681   0 Obesity class                                                Obesity class
 04765 E66813  1 Obesity, class 3                                             Obesity, class 3
@@ -29,6 +33,7 @@
 11898 I4891   1 Unspecified atrial fibrillation                              Unspecified atrial fibrillation
 11916 I50     0 Heart failure                                                Heart failure
 11926 I5032   1 Chronic diastolic (congestive) heart failure                 Chronic diastolic (congestive) heart failure
+11927 I5033   1 Acute on chronic diastolic (congestive) heart failure        Acute on chronic diastolic (congestive) heart failure
 11944 I509    1 Heart failure, unspecified                                   Heart failure, unspecified
 12000 I63     0 Cerebral infarction                                          Cerebral infarction
 12116 I639    1 Cerebral infarction, unspecified                             Cerebral infarction, unspecified
@@ -62,5 +67,6 @@
 97944 Z87     0 Personal history of other diseases and conditions            Personal history of other diseases and conditions
 98015 Z87891  1 Personal history of nicotine dependence                      Personal history of nicotine dependence
 98085 Z89511  1 Acquired absence of right leg below knee                     Acquired absence of right leg below knee
+98260 Z941    1 Heart transplant status                                      Heart transplant status
 98394 Z992    1 Dependence on renal dialysis                                 Dependence on renal dialysis
 98397 Z9981   1 Dependence on supplemental oxygen                            Dependence on supplemental oxygen

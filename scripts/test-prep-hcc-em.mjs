@@ -10,15 +10,19 @@
 //    is there, and its long description equals both the subset line and
 //    data/icd10cm/fy2027-billable-codes.tsv (two independent cuts of the
 //    FY 2027 files).
-// 3. HCC (V28): every code in hcc.ts is in the subset; every "HCC n" in the
-//    workbook and mock is a claim or a label in hcc.ts. When
-//    data/hcc-em/v28-2027-subset.tsv exists (cut from the CMS 2027 mapping
-//    file), every claim — "maps to HCC n" and "no V28 payment HCC" — must
-//    match it and every label must match its HCC. Until then: the claims are
-//    reported UNCHECKED and every item that names an HCC number must be
-//    "needs-verification".
+// 3. HCC (V28): every code in hcc.ts is in the ICD subset; every "HCC n" in
+//    the workbook and mock is a claim or a label in hcc.ts.
+//    data/hcc-em/v28-2027-midyear-final-subset.csv (verbatim lines of the CMS
+//    "2027 Midyear_Final ICD-10-CM Mappings" CSV; SHA-256 in provenance.json)
+//    must hash to provenance, carry the CMS title and header rows, and give
+//    every claim exactly its V28 HCC set (a code absent from the CMS file
+//    must be listed in provenance's absentCodes, and maps to none). Every
+//    code the workbook names must be in the subset or in absentCodes.
+//    Labels (V28_LABELS) and hierarchies (V28_DROPS) must equal
+//    data/hcc-em/v28-labels-2024.tsv (2024 CMS-HCC model tables, CY 2024
+//    Rate Announcement), which also hashes to provenance.
 // 4. E/M teaching aid: mdmLevel against a brute-force 2-of-3 over all 64
-//    combinations; dataLevel, codeByTime, officeCode and units99417 against
+//    combinations; dataLevel, codeByTime, officeCode, units99417 and unitsG2212 against
 //    fixed cases; every chart's stored E/M level equals the computed one; the
 //    e01 table equals OFFICE_TIME_MIN.
 // 5. CPT/HCPCS: every code number in the workbook and mock is in
@@ -82,23 +86,52 @@ export function parseOrderLines(text) {
   return m;
 }
 
-/** V28 subset: "code<TAB>hcc" (empty hcc = no payment HCC), plus "#label<TAB>n<TAB>text" rows. */
-export function parseV28(text) {
-  const codes = new Map(), labels = new Map();
-  for (const line of text.split(/\r?\n/)) {
-    if (!line.trim()) continue;
-    const f = line.split("\t");
-    if (f[0] === "#label") labels.set(Number(f[1]), f[2]);
-    else if (!line.startsWith("#")) codes.set(f[0], f[1] ? Number(f[1]) : null);
+/** One CSV line (CMS quoting: "" inside quotes). */
+export function splitCsv(line) {
+  const out = []; let f = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q) { if (c === '"') { if (line[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { out.push(f); f = ""; } else f += c;
   }
-  return { codes, labels };
+  out.push(f);
+  return out;
+}
+const dotted = (c) => (c.length > 3 ? `${c.slice(0, 3)}.${c.slice(3)}` : c);
+
+/** The CMS mapping subset: title rows + verbatim data rows. Map dotted code → sorted V28 HCC numbers. */
+export function parseV28(text) {
+  const lines = text.split(/\r?\n/).filter((l) => l.length);
+  const header = splitCsv(lines[3] ?? "");
+  const iV28 = header.indexOf("CMS-HCC Model Category V28");
+  const codes = new Map();
+  for (const l of lines.slice(4)) {
+    const f = splitCsv(l);
+    const code = dotted(f[0]);
+    const set = codes.get(code) ?? [];
+    if (f[iV28]) set.push(Number(f[iV28]));
+    codes.set(code, [...new Set(set)].sort((a, b) => a - b));
+  }
+  return { title: lines[0] ?? "", scope: lines[1] ?? "", header, iV28, codes };
+}
+
+/** Labels/hierarchy file: "label<TAB>n<TAB>text" and "drops<TAB>n<TAB>a,b". */
+export function parseLabels(text) {
+  const labels = new Map(), drops = new Map();
+  for (const l of text.split(/\r?\n/)) {
+    if (!l || l.startsWith("#")) continue;
+    const [k, n, v] = l.split("\t");
+    if (k === "label") labels.set(Number(n), v);
+    else if (k === "drops") drops.set(Number(n), v.split(",").map(Number));
+  }
+  return { labels, drops };
 }
 
 /** Pure: all checks over loaded data. Returns { problems, notes }. */
 export function check(d) {
   const P = [], N = [];
   const p = (m) => P.push(m);
-  const { wb, listed, mock, listedSets, paths, listedPaths, em, charts, hcc, order, orderSha, prov, billableTsv, codeDescriptions, cptList, v28, hidden } = d;
+  const { wb, listed, mock, listedSets, paths, listedPaths, em, charts, hcc, order, orderSha, prov, billableTsv, codeDescriptions, cptList, v28, v28Sha, labelsFile, labelsSha, hidden } = d;
 
   // 1. Counts
   if (!wb) { p(`workbook "${WB}" is not registered`); return { problems: P, notes: N }; }
@@ -132,22 +165,31 @@ export function check(d) {
   const claimCodes = new Set(hcc.HCC_CLAIMS.map((c) => c.code));
   for (const c of claimCodes) if (!order.has(c)) p(`hcc: claim code ${c} is not in the FY 2027 order subset`);
   for (const ch of charts) for (const x of ch.codes) if (!claimCodes.has(x.code)) p(`hcc: chart ${ch.id} code ${x.code} has no row in hcc.ts`);
-  const knownNums = new Set([...hcc.HCC_CLAIMS.map((c) => c.v28).filter((n) => n !== null), ...Object.keys(hcc.V28_LABELS).map(Number)]);
+  const knownNums = new Set([...hcc.HCC_CLAIMS.flatMap((c) => c.v28), ...Object.keys(hcc.V28_LABELS).map(Number)]);
   for (const m of allText.matchAll(HCC_NUM)) if (!knownNums.has(Number(m[1]))) p(`hcc: "HCC ${m[1]}" is in the text but not in hcc.ts`);
-  for (const n of hcc.HCC_CLAIMS.map((c) => c.v28)) if (n !== null && !hcc.V28_LABELS[n]) p(`hcc: HCC ${n} has no label in hcc.ts`);
-  if (v28) {
+  for (const n of hcc.HCC_CLAIMS.flatMap((c) => c.v28)) if (!hcc.V28_LABELS[n]) p(`hcc: HCC ${n} has no label in hcc.ts`);
+  const vp = prov.v28Mapping ?? {};
+  if (!v28) p("hcc: data/hcc-em/v28-2027-midyear-final-subset.csv is missing");
+  else {
+    if (v28Sha !== vp.subsetSha256) p("hcc: the V28 subset does not match its SHA-256 in provenance.json (edited by hand?)");
+    if (!/ICD-10-CM Codes, ESRD, CMS-HCC and RxHCC Models/.test(v28.title) || !/FY2027/.test(v28.scope) || v28.iV28 < 0) p("hcc: the V28 subset lost the CMS title/header rows or is not the FY2027 (midyear/final) file");
+    const absent = new Set(vp.absentCodes ?? []);
     for (const c of hcc.HCC_CLAIMS) {
-      if (!v28.codes.has(c.code)) { p(`hcc: ${c.code} is not in the V28 subset`); continue; }
-      const real = v28.codes.get(c.code);
-      if (real !== c.v28) p(`hcc: ${c.code} maps to ${real === null ? "no payment HCC" : `HCC ${real}`} in the CMS 2027 file, hcc.ts says ${c.v28 === null ? "none" : `HCC ${c.v28}`}`);
+      const real = v28.codes.get(c.code) ?? (absent.has(c.code) ? [] : undefined);
+      if (real === undefined) { p(`hcc: ${c.code} is neither in the V28 subset nor listed as absent from the CMS file`); continue; }
+      const mine = [...c.v28].sort((a, b) => a - b);
+      if (JSON.stringify(real) !== JSON.stringify(mine)) p(`hcc: ${c.code} maps to ${real.length ? real.map((n) => `HCC ${n}`).join(" + ") : "no payment HCC"} in the CMS 2027 file, hcc.ts says ${mine.length ? mine.map((n) => `HCC ${n}`).join(" + ") : "none"}`);
     }
-    for (const [n, label] of Object.entries(hcc.V28_LABELS)) if (v28.labels.has(Number(n)) && v28.labels.get(Number(n)) !== label) p(`hcc: HCC ${n} label differs from the CMS file`);
-    N.push(`HCC: ${hcc.HCC_CLAIMS.length} claim(s) checked against the CMS 2027 V28 subset.`);
-  } else {
-    const naming = items.filter((i) => /\bHCCs? \d{1,3}\b/.test(strings(i).join("\n")));
-    for (const i of naming) if (i.verification.status !== "needs-verification") p(`hcc: ${i.id} names an HCC number but is "${i.verification.status}" while the V28 file is missing`);
-    N.push(`HCC: ${hcc.HCC_CLAIMS.length} claim(s) UNCHECKED — data/hcc-em/v28-2027-subset.tsv not yet committed (CMS file pending); ${naming.length} item(s) carry needs-verification.`);
+    for (const c of named) if (!v28.codes.has(c) && !absent.has(c)) p(`hcc: ${c} is named but neither in the V28 subset nor listed as absent`);
+    for (const c of absent) if (v28.codes.has(c)) p(`hcc: ${c} is listed as absent but is in the V28 subset`);
   }
+  if (!labelsFile) p("hcc: data/hcc-em/v28-labels-2024.tsv is missing");
+  else {
+    if (labelsSha !== vp.labelsSha256) p("hcc: v28-labels-2024.tsv does not match its SHA-256 in provenance.json");
+    for (const [n, label] of Object.entries(hcc.V28_LABELS)) if (labelsFile.labels.get(Number(n)) !== label) p(`hcc: HCC ${n} label "${label}" differs from the 2024 model table ("${labelsFile.labels.get(Number(n)) ?? "missing"}")`);
+    for (const [n, low] of Object.entries(hcc.V28_DROPS)) if (JSON.stringify(labelsFile.drops.get(Number(n))) !== JSON.stringify(low)) p(`hcc: hierarchy for HCC ${n} differs from the 2024 model table`);
+  }
+  N.push(`HCC: ${hcc.HCC_CLAIMS.length} claim(s) checked against the CMS 2027 Midyear/Final mapping subset; ${Object.keys(hcc.V28_LABELS).length} labels and ${Object.keys(hcc.V28_DROPS).length} hierarchies against the 2024 model tables.`);
 
   // 4. E/M teaching aid
   const L = em.MDM_LEVELS;
@@ -162,6 +204,9 @@ export function check(d) {
   for (const [pt, min, want] of timeCases) if (em.codeByTime(pt, min) !== want) p(`em: codeByTime(${pt}, ${min}) = ${em.codeByTime(pt, min)}, expected ${want}`);
   const want417 = [["new", 74, 0], ["new", 75, 1], ["new", 89, 1], ["new", 90, 2], ["established", 54, 0], ["established", 55, 1], ["established", 70, 2]];
   for (const [pt, min, n] of want417) if (em.units99417(pt, min) !== n) p(`em: units99417(${pt}, ${min}) = ${em.units99417(pt, min)}, expected ${n}`);
+  // G2212 (Medicare): from 89 min new / 69 min established, +1 unit per further full 15 min.
+  const wantG2212 = [["new", 74, 0], ["new", 88, 0], ["new", 89, 1], ["new", 103, 1], ["new", 104, 2], ["new", 119, 3], ["established", 54, 0], ["established", 68, 0], ["established", 69, 1], ["established", 83, 1], ["established", 84, 2], ["established", 99, 3]];
+  for (const [pt, min, n] of wantG2212) if (em.unitsG2212(pt, min) !== n) p(`em: unitsG2212(${pt}, ${min}) = ${em.unitsG2212(pt, min)}, expected ${n}`);
   const oc = em.officeCode("established", "moderate", 45);
   if (oc?.code !== "99215" || oc.basis !== "time") p("em: officeCode should pick time when it supports a higher level");
   if (em.officeCode("established", "high", 20)?.code !== "99215") p("em: officeCode should keep the MDM level when time is lower");
@@ -252,7 +297,8 @@ function load() {
   const { CODE_DESCRIPTIONS } = loadModule(join(ROOT, "lib/data/prep/codeDescriptions.ts"));
   const orderBuf = readFileSync(join(ROOT, "data/hcc-em/icd10cm-order-2027-subset.txt"));
   const billableTsv = new Map(readFileSync(join(ROOT, "data/icd10cm/fy2027-billable-codes.tsv"), "utf8").split(/\r?\n/).filter(Boolean).map((l) => l.split("\t")).map(([c, d]) => [c, d]));
-  const v28File = join(ROOT, "data/hcc-em/v28-2027-subset.tsv");
+  const v28Buf = readFileSync(join(ROOT, "data/hcc-em/v28-2027-midyear-final-subset.csv"));
+  const labelsBuf = readFileSync(join(ROOT, "data/hcc-em/v28-labels-2024.tsv"));
   const hh = prep.getWorkbook("home-health");
   return {
     wb: prep.getWorkbook(WB), listed: prep.prepWorkbooks,
@@ -263,7 +309,8 @@ function load() {
     prov: JSON.parse(readFileSync(join(ROOT, "data/hcc-em/provenance.json"), "utf8")),
     billableTsv, codeDescriptions: CODE_DESCRIPTIONS,
     cptList: JSON.parse(readFileSync(join(ROOT, "data/hcc-em/pfs2027-codes.json"), "utf8")),
-    v28: existsSync(v28File) ? parseV28(readFileSync(v28File, "utf8")) : null,
+    v28: parseV28(v28Buf.toString("latin1")), v28Sha: sha256(v28Buf),
+    labelsFile: parseLabels(labelsBuf.toString("utf8")), labelsSha: sha256(labelsBuf),
     hidden: hiddenChecks({ prep, entry, vis, pathsMod, hh }),
     mods: { prep, entry, vis, pathsMod, hh },
     pack: existsSync(join(ROOT, "docs/review/PREP17-coder-review.md")) ? readFileSync(join(ROOT, "docs/review/PREP17-coder-review.md"), "utf8") : "",
@@ -273,7 +320,7 @@ function load() {
 function selfTest(d) {
   let fail = 0;
   const clone = () => {
-    const c = { ...d, wb: JSON.parse(JSON.stringify(d.wb)), mock: JSON.parse(JSON.stringify(d.mock)), charts: JSON.parse(JSON.stringify(d.charts)), hcc: { ...d.hcc, HCC_CLAIMS: d.hcc.HCC_CLAIMS.map((x) => ({ ...x })), V28_LABELS: { ...d.hcc.V28_LABELS } }, listed: [...d.listed], listedSets: [...d.listedSets], listedPaths: [...d.listedPaths], paths: d.paths.map((x) => ({ ...x })), hidden: { problems: [] } };
+    const c = { ...d, wb: JSON.parse(JSON.stringify(d.wb)), mock: JSON.parse(JSON.stringify(d.mock)), charts: JSON.parse(JSON.stringify(d.charts)), hcc: { ...d.hcc, HCC_CLAIMS: d.hcc.HCC_CLAIMS.map((x) => ({ ...x, v28: [...x.v28] })), V28_LABELS: { ...d.hcc.V28_LABELS }, V28_DROPS: { ...d.hcc.V28_DROPS } }, listed: [...d.listed], listedSets: [...d.listedSets], listedPaths: [...d.listedPaths], paths: d.paths.map((x) => ({ ...x })), hidden: { problems: [] } };
     return c;
   };
   const expect = (name, mutate, re) => {
@@ -290,10 +337,16 @@ function selfTest(d) {
   expect("description drift", (c) => { c.codeDescriptions = { ...c.codeDescriptions, "C61": "Prostate cancer" }; }, /codeDescriptions\.ts C61/);
   expect("subset edited by hand", (c) => { c.orderSha = "0".repeat(64); }, /SHA-256/);
   expect("unknown HCC number in text", (c) => { c.wb.sections[0].items[0].body.push({ md: "maps to HCC 999" }); }, /"HCC 999"/);
-  expect("HCC item marked checked without the file", (c) => { const it = c.wb.sections.find((s) => s.slug === "charts").items[0]; it.verification = { ...it.verification, status: "source-checked" }; }, /names an HCC number/);
-  expect("V28 file disagrees", (c) => { c.v28 = { codes: new Map(c.hcc.HCC_CLAIMS.map((x) => [x.code, x.v28])), labels: new Map() }; c.v28.codes.set("F33.1", null); }, /F33\.1 maps to no payment HCC/);
+  expect("claim disagrees with the CMS file", (c) => { c.hcc.HCC_CLAIMS.find((x) => x.code === "Z79.4").v28 = []; }, /Z79\.4 maps to HCC 38 in the CMS 2027 file, hcc\.ts says none/);
+  expect("second HCC of a code dropped", (c) => { c.hcc.HCC_CLAIMS.find((x) => x.code === "E11.621").v28 = [37]; }, /E11\.621 maps to HCC 37 \+ HCC 383/);
+  expect("V28 subset edited by hand", (c) => { c.v28Sha = "0".repeat(64); }, /V28 subset does not match its SHA-256/);
+  expect("V28 subset from the initial file", (c) => { c.v28 = { ...c.v28, scope: "Includes ICD-10 codes valid in FY2025 and FY2026" }; }, /not the FY2027/);
+  expect("named code not in the CMS subset", (c) => { c.wb.sections[0].items[0].body.push({ md: "see Z99.89 here" }); c.order = new Map(c.order); c.order.set("Z99.89", { billable: true, short: "x", long: "x" }); }, /Z99\.89 is named but neither in the V28 subset/);
+  expect("label drift", (c) => { c.hcc.V28_LABELS[139] = "Alcohol Use Disorder, Moderate/Severe, or Alcohol Use with Specified Nonpsychotic Complications"; }, /HCC 139 label/);
+  expect("hierarchy drift", (c) => { c.hcc.V28_DROPS = { ...c.hcc.V28_DROPS, 37: [] }; }, /hierarchy for HCC 37/);
   expect("chart E/M level wrong", (c) => { c.charts[0].em = "99215"; }, /chart c01 stores 99215/);
   expect("chart shows the Home Health findings heading", (c) => { delete c.wb.sections.find((s) => s.slug === "charts-2").items[0].findingsLabel; }, /c09 has no findingsLabel/);
+  expect("G2212 counted from the minimum", (c) => { c.em = { ...c.em, unitsG2212: c.em.units99417 }; }, /unitsG2212\(new, 75\)|unitsG2212\(new, 88\)/);
   expect("mdmLevel broken", (c) => { c.em = { ...c.em, mdmLevel: () => "high" }; }, /mdmLevel\(/);
   expect("time threshold drift", (c) => { c.em = { ...c.em, OFFICE_TIME_MIN: { ...c.em.OFFICE_TIME_MIN, "99214": 25 } }; }, /e01 row 99214/);
   expect("unknown CPT code", (c) => { c.wb.sections[0].items[0].body.push({ md: "code 99499 here" }); }, /99499 is not in/);

@@ -3,8 +3,8 @@
 // workbook; these items cover what changes a risk score. All codes are FY
 // 2027 (1 Oct 2026 – 30 Sep 2027) and checked by check:prep.
 import type { PrepSection } from "../types";
-import { cmsPending, guideline, HCC_PENDING } from "./common";
-import { CMS_RA, GUIDELINES, READ_ON } from "./sources";
+import { guideline, HCC_CHECKED, sourceChecked } from "./common";
+import { GUIDELINES, READ_ON, CMS_MAPPING_2027, RA_MEMO, RATE_ANNOUNCEMENT } from "./sources";
 
 const G = [GUIDELINES];
 
@@ -16,8 +16,8 @@ export const icd10Risk: PrepSection = {
     {
       id: "d01", type: "qa", level: "Basic", tags: ["specificity"],
       title: "Why does specificity matter more in risk adjustment?",
-      answer: "Because the model groups codes, and the group decides the weight. \"Heart failure, unspecified\" and \"chronic diastolic heart failure\" may land in the same category, but \"depression, unspecified\" (F32.A) and \"major depressive disorder, recurrent, moderate\" (F33.1) do not: one counts, one does not. The coder never adds detail; the coder codes **all** the detail the provider wrote, and queries when it is missing.",
-      sources: [...G, CMS_RA], verification: HCC_PENDING,
+      answer: "Because the model groups codes, and the group decides the weight. \"Heart failure, unspecified\" (I50.9) and \"chronic diastolic heart failure\" (I50.32) land in the same V28 category, HCC 226, but \"depression, unspecified\" (F32.A) and \"major depressive disorder, recurrent, moderate\" (F33.1) do not: one maps to no payment HCC, the other to HCC 155. The coder never adds detail; the coder codes **all** the detail the provider wrote, and queries when it is missing.",
+      sources: [...G, CMS_MAPPING_2027], verification: HCC_CHECKED,
     },
     {
       id: "d02", type: "qa", level: "Basic", tags: ["conventions", "with"],
@@ -59,7 +59,7 @@ export const icd10Risk: PrepSection = {
       id: "d08", type: "qa", level: "Intermediate", tags: ["depression", "hcc"],
       title: "Depression: which words count?",
       answer: "**\"Depression\"** alone is **F32.A**. **\"Major depressive disorder\"** needs single vs recurrent and severity (mild, moderate, severe, with/without psychotic features, in remission). Under V28, F32.A and mild MDD (F33.0) map to no payment HCC; moderate or severe MDD such as F33.1 maps to HCC 155. A PHQ-9 score is a screen, not a diagnosis.",
-      sources: [...G, CMS_RA], volatile: { lastChecked: READ_ON }, verification: HCC_PENDING,
+      sources: [...G, CMS_MAPPING_2027], volatile: { lastChecked: READ_ON }, verification: HCC_CHECKED,
     },
     {
       id: "d09", type: "qa", level: "Intermediate", tags: ["cancer"],
@@ -76,9 +76,9 @@ export const icd10Risk: PrepSection = {
     {
       id: "d11", type: "qa", level: "Intermediate", tags: ["status codes"],
       title: "Status codes that matter",
-      answer: "Some Z codes describe a status that changes care and cost: **amputation status** (for example Z89.511), **dialysis dependence** (Z99.2), **transplant status** (Z94.-), **oxygen dependence** (Z99.81). They are easy to miss because they do not change from visit to visit. They still need the provider to document them in a face-to-face encounter in the year to be captured.",
-      sources: [...G, CMS_RA], volatile: { lastChecked: READ_ON },
-      verification: cmsPending("Which status codes map to a payment HCC is in the CMS mapping file; codes checked against FY 2027 by check:prep."),
+      answer: "Some Z codes describe a status that changes care and cost: **amputation status** (for example Z89.511), **dialysis dependence** (Z99.2), **transplant status** (Z94.-), **oxygen dependence** (Z99.81). They are easy to miss because they do not change from visit to visit. Their risk adjustment effect differs, so check the file rather than assume: in the CMS 2027 mapping Z89.511 maps to HCC 409 and Z94.1 (heart transplant status) to a payment HCC, Z99.2 has no V28 payment HCC (it maps only in the ESRD model's V24 column) and Z99.81 is not in the file at all. Whatever the mapping, the provider must document the status in a face-to-face encounter in the year.",
+      sources: [...G, CMS_MAPPING_2027], volatile: { lastChecked: READ_ON },
+      verification: HCC_CHECKED,
     },
     {
       id: "d12", type: "qa", level: "Intermediate", tags: ["obesity", "bmi"],
@@ -108,8 +108,8 @@ export const icd10Risk: PrepSection = {
       id: "d16", type: "qa", level: "Intermediate", tags: ["recapture", "hcc"],
       title: "Why chronic conditions must be documented every year",
       answer: "The CMS-HCC model is **prospective**: diagnoses from one calendar year (the data collection year) set the risk score used for the next payment year. A condition documented last year but not this year drops out of next year's score — even if it is lifelong, such as an amputation. That is why plans review whole years of records, and why \"recapture\" means **the provider assesses the condition again this year**, never copying it forward.",
-      sources: [CMS_RA], volatile: { lastChecked: READ_ON },
-      verification: cmsPending("The data-year → payment-year rule is how CMS describes the model; not yet re-read on cms.gov."),
+      sources: [RA_MEMO, RATE_ANNOUNCEMENT], volatile: { lastChecked: READ_ON },
+      verification: sourceChecked(`Prospective timing: the CMS HPMS memo of 2026-07-09 applies the CY 2027 (payment) diagnosis rules to "2026 dates of service". Read ${READ_ON}.`),
     },
   ],
 };

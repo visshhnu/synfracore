@@ -5,8 +5,8 @@
 // (public); CPT descriptors are never copied.
 import type { PrepSection } from "../types";
 import { cmsPending, REVIEWED, sourceChecked, TEAM } from "./common";
-import { units99417 } from "./em";
-import { AMA_EM_2023, HCPCS, PFS_2027, READ_ON } from "./sources";
+import { units99417, unitsG2212 } from "./em";
+import { AMA_EM_2023, HCPCS, PFS_2027, READ_ON, PFS_2021, PFS_2020_PROPOSED, CMS_EM_FACT_SHEET, PALMETTO_PROLONGED } from "./sources";
 
 const RULE = (part: string) => sourceChecked(`Read against the CY 2027 PFS final rule (91 FR 70992, FR doc 2026-22743, published 2026-11-09), ${part}, on ${READ_ON} (Federal Register full text).`);
 const V = { lastChecked: READ_ON };
@@ -62,9 +62,9 @@ export const emPractice: PrepSection = {
     {
       id: "x08", type: "qa", level: "Advanced", tags: ["prolonged", "g2212", "medicare"],
       title: "Medicare uses G2212 instead of 99417",
-      answer: "Medicare does not pay 99417; it uses HCPCS **G2212**. The CY 2027 rule quotes its descriptor: prolonged office/outpatient E/M service(s) \"beyond the maximum required time of the primary procedure which has been selected using total time on the date of the primary service; each additional 15 minutes\", listed with 99205, 99215 or 99483, not on the same date as 99358, 99359, 99415 or 99416, and not for under 15 minutes. Because Medicare counts from a **different start point**, the minute thresholds differ from 99417 — look them up in CMS's current guidance; we have not verified them here.",
-      sources: [PFS_2027], volatile: V,
-      verification: { status: "needs-verification", method: `The G2212 descriptor is quoted from the CY 2027 PFS final rule (read ${READ_ON}); CMS's minute thresholds for G2212 were not found in a primary source here.`, checkedOn: READ_ON },
+      answer: "Medicare does not pay 99417; it uses HCPCS **G2212**. The CY 2027 rule quotes its descriptor: prolonged office/outpatient E/M service(s) \"beyond the maximum required time of the primary procedure which has been selected using total time on the date of the primary service; each additional 15 minutes\", listed with 99205, 99215 or 99483, not on the same date as 99358, 99359, 99415 or 99416, and not for under 15 minutes. Medicare counts from the **top** of the level-5 time range (99215: 40–54 minutes; 99205: 60–74), not its minimum, so: **99215 + G2212 from 69 minutes**, **99205 + G2212 from 89 minutes**, and one more unit for each further full 15 minutes. Examples: established, " + 69 + " minutes → " + unitsG2212("established", 69) + " unit; " + 84 + " minutes → " + unitsG2212("established", 84) + " units. New, " + 88 + " minutes → " + unitsG2212("new", 88) + "; " + 89 + " minutes → " + unitsG2212("new", 89) + " unit. Only when the visit was levelled **by time**.",
+      sources: [PFS_2027, PFS_2021, PFS_2020_PROPOSED, CMS_EM_FACT_SHEET, PALMETTO_PROLONGED], volatile: V,
+      verification: sourceChecked(`Descriptor quoted from the CY 2027 PFS final rule. Thresholds derived from Federal Register text read on ${READ_ON}: the CY 2021 final rule (FR doc 2020-26815) counts from "the maximum time for the level 5 office/outpatient E/M visit ... exceeded by at least 15 minutes" and gives 99215 as "40-54 minutes"; the CY 2020 proposed rule (FR doc 2019-16041) gives 99205 as "60-74". They match the owner's figures from the CMS fact sheet and Palmetto GBA, which could not be fetched here. Units computed by em.ts.`),
     },
     {
       id: "x09", type: "qa", level: "Intermediate", tags: ["prolonged"],

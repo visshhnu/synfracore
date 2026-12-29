@@ -1,7 +1,7 @@
 // PREP17 — "Your doubts answered" (8 items).
 import type { PrepSection } from "../types";
-import { cmsPending, guideline, REVIEWED, sourceChecked } from "./common";
-import { AAPC_CPC, AAPC_CRC, AHIMA_CCS, CMS_RA, GUIDELINES, PFS_2027, READ_ON } from "./sources";
+import { guideline, REVIEWED, sourceChecked } from "./common";
+import { AAPC_CPC, AAPC_CRC, AHIMA_CCS, CMS_RA, GUIDELINES, PFS_2027, READ_ON, RA_2024, RATE_ANNOUNCEMENT, CMS_MAPPING_2027 } from "./sources";
 
 export const doubts: PrepSection = {
   slug: "doubts",
@@ -30,9 +30,9 @@ export const doubts: PrepSection = {
     {
       id: "w04", type: "qa", level: "Basic", tags: ["hcc", "v28"],
       title: "What do V24 and V28 mean?",
-      answer: "They are **versions** of the CMS-HCC model used for Medicare Advantage. V24 was the older version; V28 is the newer one, which was phased in over several payment years with fewer payment HCCs and many codes removed (for example some angina, protein-calorie malnutrition and mild depression codes). Which versions and blend percentages apply to **payment year 2027** come from the CY 2027 Rate Announcement — see [V28 and PY2027](/prep/hcc-em/v28-py2027).",
-      sources: [CMS_RA], volatile: { lastChecked: READ_ON },
-      verification: cmsPending("The phase-in description and the examples of removed codes are not yet checked against the CMS model files."),
+      answer: "They are **versions** of the CMS-HCC model used for Medicare Advantage. V24 was the older version; V28 is the 2024 CMS-HCC model, phased in over three years from CY 2024 (2024: 33% V28 + 67% the 2020 model). V28 **increased** the payment HCCs from 86 to 115 but removed many codes from the model (for example protein-calorie malnutrition, unspecified angina and mild depression codes). For **payment year 2027** non-PACE scores use V28 alone — see [V28 and PY2027](/prep/hcc-em/v28-py2027).",
+      sources: [RA_2024, RATE_ANNOUNCEMENT, CMS_MAPPING_2027], volatile: { lastChecked: READ_ON },
+      verification: sourceChecked(`Phase-in (33%/67% in CY 2024) and "increased from 86 to 115" read in the CY 2024 Rate Announcement; PY2027 model from the CY 2027 Rate Announcement; the example codes (E43, E44.0, E44.1, E46, I20.9, F33.0) have no V28 payment HCC in the CMS 2027 mapping. Read ${READ_ON}.`),
     },
     {
       id: "w05", type: "qa", level: "Basic", tags: ["documentation"],

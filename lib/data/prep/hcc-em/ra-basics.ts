@@ -1,8 +1,8 @@
 // PREP17 — "Risk adjustment basics" (16 items): CMS-HCC for Medicare
 // Advantage, and how HHS-HCC (ACA markets) differs.
 import type { PrepSection } from "../types";
-import { cmsPending, HCC_PENDING, REVIEWED, sourceChecked } from "./common";
-import { CFR_422_310, CMS_HHS_RA, CMS_RA, READ_ON } from "./sources";
+import { cmsPending, REVIEWED, sourceChecked, HCC_CHECKED, raChecked } from "./common";
+import { CFR_422_310, CMS_HHS_RA, CMS_RA, READ_ON, RA_2024, RATE_ANNOUNCEMENT, CMS_MAPPING_2027 } from "./sources";
 
 const PENDING = { lastChecked: READ_ON };
 
@@ -20,22 +20,22 @@ export const raBasics: PrepSection = {
     {
       id: "r02", type: "qa", level: "Basic", tags: ["raf"],
       title: "What goes into a RAF score?",
-      answer: "A member's **risk adjustment factor** adds: demographic factors (age/sex band, Medicaid status, original reason for entitlement, community or institutional status) + the weight of each payment HCC the member has + any **interaction** terms (certain disease pairs, or disease count). CMS then applies a **normalisation** factor and a **coding pattern (intensity) adjustment** before payment. The exact factors for 2027 are in the CY 2027 Rate Announcement.",
-      sources: [CMS_RA], volatile: PENDING,
-      verification: cmsPending("The list of score components follows how CMS describes the model; the 2027 normalisation and coding adjustment values are in the Rate Announcement, not read here."),
+      answer: "A member's **risk adjustment factor** adds: demographic factors (age/sex band, Medicaid status, original reason for entitlement, community or institutional status) + the relative factor of each payment HCC the member has + any **interaction** terms (certain disease pairs, or the count of payment HCCs). CMS then applies a **normalisation** factor and a **coding pattern (intensity) adjustment** before payment. For 2027 the Rate Announcement sets the 2024 CMS-HCC normalisation factor at **1.079** and the MA coding pattern difference adjustment at the statutory minimum of **5.90 percent**.",
+      sources: [RA_2024, RATE_ANNOUNCEMENT], volatile: PENDING,
+      verification: sourceChecked(`Score components read in the 2024 CMS-HCC model tables (CY 2024 Rate Announcement); the 2027 normalisation factor and the 5.90 percent adjustment quoted from the CY 2027 Rate Announcement. Read ${READ_ON}.`),
     },
     {
       id: "r03", type: "qa", level: "Intermediate", tags: ["hierarchy"],
       title: "What does \"hierarchical\" do?",
       answer: "Related categories are ranked. If a member has codes in two ranked categories of the same family, **only the most severe one counts**. Example in V28's diabetes family: a member with E11.22 (HCC 37) and E11.9 (HCC 38) in the same year keeps HCC 37 only. Coding the less specific code as well changes nothing — and may look like padding.",
-      sources: [CMS_RA], verification: HCC_PENDING,
+      sources: [CMS_MAPPING_2027, RA_2024], verification: HCC_CHECKED,
     },
     {
       id: "r04", type: "qa", level: "Intermediate", tags: ["interactions"],
       title: "Interaction terms",
       answer: "Some pairs of conditions cost more together than the sum of their parts, so the model adds an **interaction** weight when both are present (for example diabetes with heart failure). The model also has payment-HCC **count** variables. This is why one missing, well-supported diagnosis can move a score more than its own weight suggests.",
-      sources: [CMS_RA], volatile: PENDING,
-      verification: cmsPending("Interaction and count variables are described in the CMS model documentation; the 2027 list is not checked here."),
+      sources: [RA_2024], volatile: PENDING,
+      verification: sourceChecked(`The 2024 CMS-HCC model table (CY 2024 Rate Announcement) lists disease interactions (DIABETES_HF, diabetes with heart failure) and payment HCC count variables (D1 to D10P); the CY 2027 Rate Announcement continues that model. Read ${READ_ON}.`),
     },
     {
       id: "r05", type: "qa", level: "Intermediate", tags: ["models"],
@@ -70,9 +70,9 @@ export const raBasics: PrepSection = {
     {
       id: "r08", type: "qa", level: "Intermediate", tags: ["data"],
       title: "How do diagnoses get to CMS?",
-      answer: "Plans submit **encounter data** (the Encounter Data System, EDS: claim-like records of each service) and, historically, **RAPS** files (diagnosis-only). Chart review findings go in as chart review records — **linked** to an encounter or **unlinked** (not tied to one). 42 CFR 422.310 requires risk adjustment data to account for each item and service and lets plans require complete and accurate submissions from providers.",
-      sources: [CFR_422_310, CMS_RA], volatile: PENDING,
-      verification: cmsPending("42 CFR 422.310 was read (2024 CFR edition); which sources CMS uses for PY2027 scores and how unlinked chart review records are treated are in the Rate Announcement, not read here."),
+      answer: "Plans submit **encounter data** (the Encounter Data System, EDS: claim-like records of each service) and, historically, **RAPS** files (diagnosis-only). Chart review findings go in as chart review records — **linked** to an encounter or **unlinked** (not tied to one). 42 CFR 422.310 requires risk adjustment data to account for each item and service and lets plans require complete and accurate submissions from providers. For PY2027, CMS calculates non-PACE scores \"using only risk adjustment-eligible diagnoses from encounter data and FFS claims\" (RAPS is used only in PACE's blend), and diagnoses from unlinked chart review records are excluded — see a06.",
+      sources: [CFR_422_310, RATE_ANNOUNCEMENT], volatile: PENDING,
+      verification: raChecked("key changes: sources of diagnoses; 42 CFR 422.310 read in the 2024 CFR edition"),
     },
     {
       id: "r09", type: "qa", level: "Basic", tags: ["roles"],
@@ -95,16 +95,16 @@ export const raBasics: PrepSection = {
     {
       id: "r12", type: "qa", level: "Advanced", tags: ["adjustments"],
       title: "Normalisation and the coding intensity adjustment",
-      answer: "**Normalisation** rescales scores so the average stays at the model's baseline as coding and costs drift. The **coding pattern adjustment** reduces all MA scores by a set percentage because MA plans code more intensively than fee-for-service Medicare. Both are announced each year in the Rate Announcement; never quote a figure from memory.",
-      sources: [CMS_RA], volatile: PENDING,
-      verification: cmsPending("The 2027 normalisation factor and coding adjustment are in the CY 2027 Rate Announcement, not read here."),
+      answer: "**Normalisation** rescales scores so the average stays at the model's baseline as coding and costs drift. The **coding pattern adjustment** reduces all MA scores by a set percentage because MA plans code more intensively than fee-for-service Medicare. Both are announced each year in the Rate Announcement. **CY 2027:** normalisation factor 1.079 for the 2024 CMS-HCC model (1.202 for the 2017 model in PACE's blend), and \"the statutory minimum MA coding pattern difference adjustment of 5.90 percent\". Never quote a figure from memory.",
+      sources: [RATE_ANNOUNCEMENT], volatile: PENDING,
+      verification: raChecked("key changes: normalisation factors and MA coding pattern difference adjustment"),
     },
     {
       id: "r13", type: "qa", level: "Advanced", tags: ["models"],
       title: "Other CMS-HCC models",
-      answer: "Besides the community model there are separate models or segments for **new enrollees** (no full year of diagnoses, so demographics only), **institutional** members, **ESRD** members (dialysis, transplant, functioning graft) and **PACE** organisations. Which model version each uses in 2027 is set in the Rate Announcement — see [V28 and PY2027](/prep/hcc-em/v28-py2027).",
-      sources: [CMS_RA], volatile: PENDING,
-      verification: cmsPending("Model segments as CMS describes them; 2027 versions not read here."),
+      answer: "Besides the community model there are separate model segments for **new enrollees** (no full year of diagnoses, so demographics only), **institutional** members, **ESRD** members (dialysis, transplant, functioning graft) and **PACE** organisations. For 2027: non-PACE plans use the 2024 CMS-HCC model and the 2023 ESRD models; PACE uses 50/50 blends with the 2017 CMS-HCC and 2019 ESRD models (CY 2027 Rate Announcement) — see [V28 and PY2027](/prep/hcc-em/v28-py2027).",
+      sources: [RA_2024, RATE_ANNOUNCEMENT], volatile: PENDING,
+      verification: sourceChecked(`Segments read in the 2024 CMS-HCC model tables (community, institutional and new-enrollee factors; CY 2024 Rate Announcement); 2027 versions quoted from the CY 2027 Rate Announcement. Read ${READ_ON}.`),
     },
     {
       id: "r14", type: "note", level: "Intermediate", tags: ["raf", "example"],

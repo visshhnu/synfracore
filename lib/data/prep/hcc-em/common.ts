@@ -15,12 +15,19 @@ export const guideline = (where: string): Verification => ({
 /** Read against a named primary source (method says which part). */
 export const sourceChecked = (method: string): Verification => ({ status: "source-checked", method, checkedOn: READ_ON });
 
-/** States a V28 HCC number: unchecked until the CMS 2027 mapping subset is committed. */
-export const HCC_PENDING: Verification = {
-  status: "needs-verification",
-  method: "The HCC numbers here come from hcc.ts; test:prep-hcc-em checks them against the CMS 2027 ICD-10-to-HCC mapping file (V28 column) once the owner supplies it. cms.gov blocks automated downloads, so they are not yet checked.",
+/** States V28 HCC numbers, labels or hierarchies: checked by test:prep-hcc-em on every build. */
+export const HCC_CHECKED: Verification = {
+  status: "source-checked",
+  method: `HCC numbers checked against the CMS 2027 Midyear/Final mapping (V28 column), labels and hierarchies against the 2024 model tables, by test:prep-hcc-em on every build; read ${READ_ON}.`,
   checkedOn: READ_ON,
 };
+
+/** Quoted from the CY 2027 Rate Announcement (and its implementation memo). */
+export const raChecked = (where: string): Verification => ({
+  status: "source-checked",
+  method: `Quoted from the CY 2027 Rate Announcement (CMS, 2026-04-06)${where ? `, ${where}` : ""}; read ${READ_ON}.`,
+  checkedOn: READ_ON,
+});
 
 /** A CMS/OIG fact that could not be read here. */
 export const cmsPending = (what: string): Verification => ({

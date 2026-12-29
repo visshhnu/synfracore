@@ -1,0 +1,57 @@
+"ICD-10-CM Codes, ESRD, CMS-HCC and RxHCC Models",,,,,,,,,,,
+Includes ICD-10 codes valid in CY2026 (FY2026 and FY2027),,,,,,,,,,,
+,,,,,,,,,,,
+Diagnosis Code,Description,CMS-HCC ESRD Model Category V21,CMS-HCC ESRD Model Category V24,CMS-HCC Model Category V22,CMS-HCC Model Category V28,RxHCC Model Category V08,CMS-HCC ESRD Model Category V21 for 2027 Payment Year,CMS-HCC ESRD Model Category V24 for 2027 Payment Year,CMS-HCC Model Category V22 for 2027 Payment Year,CMS-HCC Model Category V28 for 2027 Payment Year,RxHCC Model Category V08 for 2027 Payment Year
+C61,Malignant neoplasm of prostate,12,12,12,23,22,Yes,Yes,Yes,Yes,Yes
+E1122,Type 2 diabetes mellitus with diabetic chronic kidney disease,18,18,18,37,30,Yes,Yes,Yes,Yes,Yes
+E1122,Type 2 diabetes mellitus with diabetic chronic kidney disease,139,,,,,Yes,--,--,--,--
+E1142,Type 2 diabetes mellitus with diabetic polyneuropathy,18,18,18,37,30,Yes,Yes,Yes,Yes,Yes
+E1142,Type 2 diabetes mellitus with diabetic polyneuropathy,75,,,,,Yes,--,--,--,--
+E11621,Type 2 diabetes mellitus with foot ulcer,18,18,18,37,30,Yes,Yes,Yes,Yes,Yes
+E11621,Type 2 diabetes mellitus with foot ulcer,161,161,161,383,311,Yes,Yes,Yes,Yes,Yes
+E1165,Type 2 diabetes mellitus with hyperglycemia,18,18,18,38,30,Yes,Yes,Yes,Yes,Yes
+E119,Type 2 diabetes mellitus without complications,19,19,19,38,31,Yes,Yes,Yes,Yes,Yes
+E43,Unspecified severe protein-calorie malnutrition,21,21,21,,,Yes,Yes,Yes,No,No
+E440,Moderate protein-calorie malnutrition,21,21,21,,,Yes,Yes,Yes,No,No
+E441,Mild protein-calorie malnutrition,21,21,21,,,Yes,Yes,Yes,No,No
+E46,Unspecified protein-calorie malnutrition,21,21,21,,,Yes,Yes,Yes,No,No
+E6601,Morbid (severe) obesity due to excess calories,22,22,22,48,,Yes,Yes,Yes,Yes,No
+E66813,"Obesity, class 3",22,22,22,48,,Yes,Yes,Yes,Yes,No
+E785,"Hyperlipidemia, unspecified",,,,,47,No,No,No,No,Yes
+F0390,"Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",52,52,,127,112,Yes,Yes,No,Yes,Yes
+F03A0,"Unspecified dementia, mild, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",52,52,,127,112,Yes,Yes,No,Yes,Yes
+F1020,"Alcohol dependence, uncomplicated",55,55,55,139,,Yes,Yes,Yes,Yes,No
+F322,"Major depressive disorder, single episode, severe without psychotic features",58,59,58,155,132,Yes,Yes,Yes,Yes,Yes
+F32A,"Depression, unspecified",,,,,132,No,No,No,No,Yes
+F330,"Major depressive disorder, recurrent, mild",58,59,58,,132,Yes,Yes,Yes,No,Yes
+F331,"Major depressive disorder, recurrent, moderate",58,59,58,155,132,Yes,Yes,Yes,Yes,Yes
+F332,"Major depressive disorder, recurrent severe without psychotic features",58,59,58,155,132,Yes,Yes,Yes,Yes,Yes
+I10,Essential (primary) hypertension,,,,,187,No,No,No,No,Yes
+I110,Hypertensive heart disease with heart failure,85,85,85,226,186,Yes,Yes,Yes,Yes,Yes
+I129,"Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",139,,,,187,Yes,No,No,No,Yes
+I130,"Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",85,85,85,226,186,Yes,Yes,Yes,Yes,Yes
+I130,"Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",139,,,,,Yes,--,--,--,--
+I209,"Angina pectoris, unspecified",88,88,88,,188,Yes,Yes,Yes,No,Yes
+I2510,Atherosclerotic heart disease of native coronary artery without angina pectoris,,,,,188,No,No,No,No,Yes
+I25119,Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris,88,88,88,,188,Yes,Yes,Yes,No,Yes
+I252,Old myocardial infarction,,,,,188,No,No,No,No,Yes
+I4891,Unspecified atrial fibrillation,96,96,96,238,193,Yes,Yes,Yes,Yes,Yes
+I5032,Chronic diastolic (congestive) heart failure,85,85,85,226,186,Yes,Yes,Yes,Yes,Yes
+I5033,Acute on chronic diastolic (congestive) heart failure,85,85,85,224,186,Yes,Yes,Yes,Yes,Yes
+I509,"Heart failure, unspecified",85,85,85,226,186,Yes,Yes,Yes,Yes,Yes
+I639,"Cerebral infarction, unspecified",100,100,100,249,,Yes,Yes,Yes,Yes,No
+I69351,Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side,103,103,103,253,,Yes,Yes,Yes,Yes,No
+J441,Chronic obstructive pulmonary disease with (acute) exacerbation,111,111,111,280,229,Yes,Yes,Yes,Yes,Yes
+J449,"Chronic obstructive pulmonary disease, unspecified",111,111,111,280,229,Yes,Yes,Yes,Yes,Yes
+J9611,Chronic respiratory failure with hypoxia,84,84,84,213,,Yes,Yes,Yes,Yes,No
+L97512,Non-pressure chronic ulcer of other part of right foot with fat layer exposed,161,161,161,383,311,Yes,Yes,Yes,Yes,Yes
+M069,"Rheumatoid arthritis, unspecified",40,40,40,93,83,Yes,Yes,Yes,Yes,Yes
+N1830,"Chronic kidney disease, stage 3 unspecified",138,138,,329,,Yes,Yes,No,Yes,No
+N1831,"Chronic kidney disease, stage 3a",138,138,,329,,Yes,Yes,No,Yes,No
+N1832,"Chronic kidney disease, stage 3b",138,138,,328,,Yes,Yes,No,Yes,No
+N184,"Chronic kidney disease, stage 4 (severe)",137,137,137,327,263,Yes,Yes,Yes,Yes,Yes
+Z6841,"Body mass index [BMI] 40.0-44.9, adult",22,22,22,48,,Yes,Yes,Yes,Yes,No
+Z794,Long term (current) use of insulin,19,19,19,38,31,Yes,Yes,Yes,Yes,Yes
+Z89511,Acquired absence of right leg below knee,189,189,189,409,,Yes,Yes,Yes,Yes,No
+Z941,Heart transplant status,186,186,186,221,396,Yes,Yes,Yes,Yes,Yes
+Z992,Dependence on renal dialysis,134,134,134,,261,Yes,Yes,Yes,No,Yes

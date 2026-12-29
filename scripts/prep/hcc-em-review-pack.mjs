@@ -51,9 +51,9 @@ for (const s of wb.sections) {
   for (const i of s.items) out.push(`| ${i.id} | **${cell(i.title)}** — ${cell(claim(i))} | ${cell(src(i))} | ☐ OK ☐ change ☐ remove | |`);
   out.push("");
 }
-out.push("## HCC claims (V28) — check each against the CMS 2027 mapping file", "");
+out.push("## HCC claims (V28) — checked by the guard against the CMS 2027 Midyear/Final mapping; confirm the coding view", "");
 out.push("| Code | Workbook says | OK / change / remove | Notes |", "|---|---|---|---|");
-for (const c of HCC_CLAIMS) out.push(`| ${c.code} | ${c.v28 === null ? "no V28 payment HCC" : `HCC ${c.v28} — ${V28_LABELS[c.v28]}`} | ☐ OK ☐ change ☐ remove | |`);
+for (const c of HCC_CLAIMS) out.push(`| ${c.code} | ${c.v28.length === 0 ? "no V28 payment HCC" : c.v28.map((n) => `HCC ${n} — ${V28_LABELS[n]}`).join("; ")} | ☐ OK ☐ change ☐ remove | |`);
 out.push("", "## Chart E/M inputs (teaching aid: 2 of 3, or total time)", "");
 out.push("| Chart | Patient | Problems | Data facts | Risk | Minutes | Level | OK / change / remove | Notes |", "|---|---|---|---|---|---|---|---|---|");
 for (const c of CHART_CASES) out.push(`| ${c.id} | ${c.patient} | ${c.mdm.problems} | ${c.mdm.data.tests} tests/docs${c.mdm.data.historian ? ", historian" : ""}${c.mdm.data.interpretation ? ", interpretation" : ""}${c.mdm.data.discussion ? ", discussion" : ""} | ${c.mdm.risk} | ${c.minutes ?? "—"} | ${computedEm(c)} | ☐ OK ☐ change ☐ remove | |`);

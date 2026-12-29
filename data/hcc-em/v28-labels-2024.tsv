@@ -1,0 +1,35 @@
+# PREP17: V28 (2024 CMS-HCC model) labels and disease hierarchies for the HCCs the hcc-em workbook names.
+# Source: CMS, Announcement of CY 2024 MA Capitation Rates and Part C and Part D Payment Policies (2023-03-31),
+#   Table VIII-1 (2024 CMS-HCC model relative factors: labels) and Table VIII-4 (2024 CMS-HCC Model with Disease Hierarchies).
+#   CMS file via Internet Archive copy: https://web.archive.org/web/20230331203019/https://www.cms.gov/files/document/2024-announcement.pdf
+#   SHA-256 be13ad87298108d7aeb761a695ddc72044882eaf78d58bcc30bb5bff7ea588a5 (archive digest IU575XCONL64CJBLH2XG7OOXEUOMN6RY). Read 2026-12-29.
+# The CY 2027 Rate Announcement (2026-04-06) continues the 2024 CMS-HCC model for non-PACE organizations.
+# Rows: label<TAB>HCC<TAB>CMS label  |  drops<TAB>HCC<TAB>HCCs dropped when this HCC is present
+label	23	Prostate, Breast, and Other Cancers and Tumors
+label	36	Diabetes with Severe Acute Complications
+label	37	Diabetes with Chronic Complications
+label	38	Diabetes with Glycemic, Unspecified, or No Complications
+label	48	Morbid Obesity
+label	93	Rheumatoid Arthritis and Other Specified Inflammatory Rheumatic Disorders
+label	127	Dementia, Mild or Unspecified
+label	139	Alcohol Use Disorder, Moderate/Severe, or Alcohol Use with Specified Non-Psychotic Complications
+label	155	Major Depression, Moderate or Severe, without Psychosis
+label	213	Cardio-Respiratory Failure and Shock
+label	224	Acute on Chronic Heart Failure
+label	226	Heart Failure, Except End-Stage and Acute
+label	238	Specified Heart Arrhythmias
+label	253	Hemiplegia/Hemiparesis
+label	280	Chronic Obstructive Pulmonary Disease, Interstitial Lung Disorders, and Other Chronic Lung Disorders
+label	327	Chronic Kidney Disease, Severe (Stage 4)
+label	328	Chronic Kidney Disease, Moderate (Stage 3B)
+label	329	Chronic Kidney Disease, Moderate (Stage 3, Except 3B)
+label	383	Chronic Ulcer of Skin, Except Pressure, Not Specified as Through to Bone or Muscle
+label	409	Amputation Status, Lower Limb/Amputation Complications
+drops	36	37,38
+drops	37	38
+drops	93	94
+drops	224	225,226,227
+drops	226	227
+drops	253	254
+drops	327	328,329
+drops	328	329

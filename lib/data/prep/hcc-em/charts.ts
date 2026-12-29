@@ -3,14 +3,14 @@
 // chart's answer key is built from the structured data below:
 // - ICD-10-CM codes: checked against the FY 2027 code list by check:prep
 //   (billable, and the description comes from codeDescriptions.ts);
-// - V28 HCCs: from hcc.ts (checked against the CMS 2027 mapping subset by
-//   test:prep-hcc-em once the owner supplies the CMS file);
+// - V28 HCCs: from hcc.ts (checked against the CMS 2027 Midyear/Final mapping
+//   subset and the 2024 model hierarchies by test:prep-hcc-em);
 // - E/M level: recomputed from `mdm` and `minutes` with em.ts on every build
 //   (test:prep-hcc-em fails if the stored `em` differs).
 import type { ChartItem, PrepSection } from "../types";
 import { dataLevel, mdmLevel, officeCode, type DataFacts, type MdmLevel, type Patient } from "./em";
-import { hccText } from "./hcc";
-import { AMA_EM_2023, GUIDELINES, PFS_2027, RATE_ANNOUNCEMENT } from "./sources";
+import { hccFor, hccText, V28_DROPS } from "./hcc";
+import { AMA_EM_2023, CMS_MAPPING_2027, GUIDELINES, PFS_2027, RA_2024 } from "./sources";
 
 export type ChartCase = {
   id: string;
@@ -24,6 +24,8 @@ export type ChartCase = {
   /** The expected office code (the guard recomputes it). */
   em: string;
   trap: string;
+  /** Extra answer-key line: a query or counting condition. */
+  note?: string;
 };
 
 const none: DataFacts = { tests: 0, historian: false, interpretation: false, discussion: false };
@@ -46,6 +48,7 @@ export const CHART_CASES: ChartCase[] = [
     mdm: { problems: "moderate", data: { tests: 3, historian: false, interpretation: false, discussion: false }, risk: "moderate", note: "two stable chronic illnesses (diabetes, CKD); three unique tests (two reviewed, one ordered); prescription drug management" },
     minutes: 25, em: "99214",
     trap: "Coding E11.9 plus N18.31 separately. The \"with\" convention links diabetes and CKD, so E11.22 is correct unless the provider says the CKD is NOT due to diabetes.",
+    note: "**Z79.4 and the score:** in the CMS 2027 mapping Z79.4 (long-term insulin use) maps to HCC 38, but HCC 37 (from E11.22) drops HCC 38, so it adds nothing here. Code it because it is documented, not for the score.",
   },
   {
     id: "c02", title: "Heart failure with hypertension", patient: "established",
@@ -61,6 +64,7 @@ export const CHART_CASES: ChartCase[] = [
     mdm: { problems: "moderate", data: { tests: 3, historian: false, interpretation: false, discussion: false }, risk: "moderate", note: "one chronic illness with progression; three unique tests; prescription drug management" },
     minutes: null, em: "99214",
     trap: "Coding I10 with I50.32. Hypertension plus heart failure is I11.0 unless the provider documents another cause of the heart failure.",
+    note: "**Query:** \"worse\" is not a stated acuity. Code I50.33 (acute on chronic diastolic heart failure) only if the provider documents \"acute on chronic\"; never infer it from the weight gain or the furosemide change. It matters for the score: I50.33 maps to HCC 224 (Acute on Chronic Heart Failure), which drops HCC 226. If the record supports it but does not say it, send a non-leading query that offers the clinically supported options (acute on chronic, chronic only, other, unable to determine).",
   },
   {
     id: "c03", title: "Depression: the specificity is the code", patient: "established",
@@ -163,9 +167,10 @@ export const CHART_CASES: ChartCase[] = [
     codes: [
       { code: "C61", why: "The cancer is still present and being monitored, so it is a current malignancy, not history (Guideline I.C.2.d and I.C.2.m)." },
     ],
-    mdm: { problems: "low", data: { tests: 3, historian: false, interpretation: false, discussion: false }, risk: "low", note: "one stable chronic illness; one test reviewed, one ordered and one outside note; no prescription management" },
+    mdm: { problems: "low", data: { tests: 2, historian: false, interpretation: false, discussion: false }, risk: "low", note: "one stable chronic illness; the PSA reviewed and the repeat PSA ordered are one unique test, plus one outside note (two items: limited data); no prescription management" },
     minutes: null, em: "99203",
     trap: "Coding Z85.46 (history of prostate cancer). History codes are for a cancer that was removed or eradicated with no further treatment and no evidence of disease; surveillance of a present cancer is still C61.",
+    note: "**Counting data:** each unique test counts once — reviewing last PSA and ordering the next PSA is one test, not two (the AMA guideline counts each unique test and treats ordering as including the review of its result).",
   },
   {
     id: "c10", title: "Dementia with a family historian", patient: "established",
@@ -257,6 +262,7 @@ export const CHART_CASES: ChartCase[] = [
     mdm: { problems: "high", data: { tests: 3, historian: false, interpretation: true, discussion: false }, risk: "high", note: "chronic illness with severe exacerbation; three tests + independent interpretation (two categories); decision regarding hospitalisation" },
     minutes: null, em: "99215",
     trap: "Coding respiratory failure from the home oxygen alone. J96.11 needs the provider's diagnosis; oxygen use by itself is Z99.81.",
+    note: "**Counting data:** the provider's own X-ray reading counts as independent interpretation only if that interpretation is **not separately reported** (the same practitioner does not bill the X-ray reading as its own service). If it is billed, drop that category: data becomes moderate, and MDM is still high (problems and risk are high).",
   },
 ];
 
@@ -264,6 +270,14 @@ export const CHART_CASES: ChartCase[] = [
 export function computedEm(c: ChartCase): string | undefined {
   const mdm = mdmLevel({ problems: c.mdm.problems, data: dataLevel(c.mdm.data), risk: c.mdm.risk });
   return officeCode(c.patient, mdm, c.minutes)?.code;
+}
+
+/** " HCC 38 is dropped: HCC 37 is present (hierarchy)." when the chart's own HCCs trigger a hierarchy. */
+export function droppedText(c: ChartCase): string {
+  const hccs = new Set(c.codes.flatMap((x) => hccFor(x.code)?.v28 ?? []));
+  const out: string[] = [];
+  for (const h of hccs) for (const low of V28_DROPS[h] ?? []) if (hccs.has(low)) out.push(`HCC ${low} is dropped because HCC ${h} is present (V28 hierarchy)`);
+  return out.length ? ` ${out.join("; ")}.` : "";
 }
 
 export function toItem(c: ChartCase): ChartItem {
@@ -279,19 +293,20 @@ export function toItem(c: ChartCase): ChartItem {
     codes: c.codes.map((x, i) => ({ position: String(i + 1), code: x.code, why: x.why })),
     findingsLabel: "HCCs, MDM and E/M level",
     findings: [
-      `**V28 HCCs:** ${c.codes.map((x) => `${x.code} → ${hccText(x.code)}`).join("; ")}. (Unchecked until the CMS 2027 mapping file is committed.)`,
+      `**V28 HCCs** (CMS 2027 midyear/final mapping): ${c.codes.map((x) => `${x.code} → ${hccText(x.code)}`).join("; ")}.${droppedText(c)}`,
       `**MDM:** problems ${c.mdm.problems}, data ${dl}, risk ${c.mdm.risk} → **${mdm}** (2 of 3). ${c.mdm.note[0].toUpperCase()}${c.mdm.note.slice(1)}.`,
       pick.basis === "time"
         ? `**E/M:** MDM gives ${byMdm}; total time ${c.minutes} minutes supports **${pick.code}**, so code by time.`
         : `**E/M:** **${pick.code}** by MDM${c.minutes !== null ? ` (time, ${c.minutes} minutes, supports no higher level)` : ""}.`,
       `**Trap:** ${c.trap}`,
+      ...(c.note ? [c.note] : []),
     ],
     scoring: "Codes in the right order and the right E/M level: full marks. A correct code without the reason: half. Any code from a problem list, a medication list or a screening score alone: zero for that code.",
-    sources: [GUIDELINES, AMA_EM_2023, PFS_2027, RATE_ANNOUNCEMENT],
+    sources: [GUIDELINES, AMA_EM_2023, PFS_2027, CMS_MAPPING_2027, RA_2024],
     volatile: { lastChecked: "2026-12-29" },
     verification: {
-      status: "needs-verification",
-      method: "ICD-10-CM codes checked against the FY 2027 code list (check:prep); E/M level recomputed from the MDM inputs on every build (test:prep-hcc-em, teaching aid). The V28 HCC column is not yet checked: the CMS 2027 mapping file could not be fetched (cms.gov blocks automated downloads).",
+      status: "source-checked",
+      method: "ICD-10-CM codes checked against the FY 2027 code list (check:prep); V28 HCCs against the CMS 2027 Midyear/Final ICD-10-CM Mappings and labels and hierarchies against the 2024 CMS-HCC model tables (test:prep-hcc-em); E/M level recomputed from the MDM inputs on every build (test:prep-hcc-em, teaching aid).",
       checkedOn: "2026-12-29",
     },
   };

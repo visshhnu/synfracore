@@ -15,10 +15,18 @@
 //   99205 (60) and 99214 (30) (CY 2023 PFS final rule, FR doc 2022-23873) are the start of the
 //   ranges those rules quote. Check the current CPT code book.
 // - 99417 start points (75 / 55 minutes): AMA 2023 guideline PDF.
-// - Medicare's G2212 counts from a different point (the descriptor quoted in
-//   the CY 2027 PFS rule: "beyond the maximum required time"); its minute
-//   thresholds were not found in a primary source here, so this module does
-//   not compute G2212 (needs verification).
+// - Medicare's G2212 (owner-supplied figures, PREP17 follow-up 2026-12-29:
+//   99215 + G2212 from 69 minutes, 99205 + G2212 from 89, one more unit per
+//   further full 15 minutes). Derived here from Federal Register text: the
+//   CY 2021 PFS final rule (FR doc 2020-26815) creates G2212 "beyond the
+//   maximum required time of the primary procedure ... each additional 15
+//   minutes", says "the time range for CPT code 99215 is 40-54 minutes" and
+//   reports prolonged time "when the maximum time for the level 5
+//   office/outpatient E/M visit is exceeded by at least 15 minutes"; the
+//   CY 2020 PFS proposed rule (FR doc 2019-16041) lists 99205 as "60-74".
+//   So 54 + 15 = 69 and 74 + 15 = 89. The CY 2027 rule still quotes the
+//   G2212 descriptor. CMS's fact sheet and Palmetto GBA's "Documenting
+//   Prolonged Care" (the owner's sources) could not be fetched here.
 
 export const MDM_LEVELS = ["straightforward", "low", "moderate", "high"] as const;
 export type MdmLevel = (typeof MDM_LEVELS)[number];
@@ -90,4 +98,15 @@ export function officeCode(patient: Patient, mdm: MdmLevel | null, minutes: numb
 export function units99417(patient: Patient, minutes: number): number {
   const top = patient === "new" ? 60 : 40;
   return minutes >= top + 15 ? Math.floor((minutes - top) / 15) : 0;
+}
+
+/** The top of the 99205 / 99215 time ranges Medicare counts G2212 from. */
+export const G2212_FROM_MAX: Record<Patient, number> = { new: 74, established: 54 };
+
+/** Medicare HCPCS G2212 units (with 99205/99215 levelled by time): the first
+ * unit needs 15 full minutes past the range's MAXIMUM (89 / 69 minutes),
+ * then one unit per further full 15 minutes (104 / 84, ...). */
+export function unitsG2212(patient: Patient, minutes: number): number {
+  const max = G2212_FROM_MAX[patient];
+  return minutes >= max + 15 ? Math.floor((minutes - max) / 15) : 0;
 }

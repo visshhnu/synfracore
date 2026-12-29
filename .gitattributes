@@ -27,3 +27,7 @@ supabase/migrations/rollback/0004_relink_user_id_exact_body.sql -text
 # VBA module download: ships with CRLF (the VBA editor's Import File expects
 # it). Stored byte for byte; check:prep fails if it is ever not CRLF-only.
 public/downloads/prep/excel-vba/All_VBA_Macros.bas -text
+
+# PREP17: verbatim CMS mapping lines (CRLF as published); the guard checks
+# their SHA-256, so the bytes must not be normalised.
+data/hcc-em/v28-2027-midyear-final-subset.csv -text
