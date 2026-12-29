@@ -13,7 +13,7 @@ export const CODE_FILES = { label: "ICD-10-CM FY 2027 code descriptions and orde
 // CMS-HCC (Medicare Advantage). cms.gov blocks automated fetch: these are the
 // owner-supplied Internet Archive copies (provenance in data/hcc-em/provenance.json).
 export const RATE_ANNOUNCEMENT = { label: "CMS, CY 2027 Rate Announcement, 2026-04-06 (CMS file via Internet Archive copy)", url: "https://www.cms.gov/files/document/2027-announcement.pdf" };
-export const RA_MEMO = { label: "CMS HPMS memo, CY 2027 Risk Adjustment Implementation Information, 2026-07-09 (owner copy; file URL not confirmed, link is CMS's risk adjustment page)", url: "https://www.cms.gov/medicare/payment/medicare-advantage-rates-statistics/risk-adjustment" };
+export const RA_MEMO = { label: "CMS HPMS memo, CY 2027 Risk Adjustment Implementation Information, 2026-07-09 (CMS file via Internet Archive copy)", url: "https://www.cms.gov/files/document/calendar-year-2027-risk-adjustment-implementation-information-g-pdf.pdf" };
 export const CMS_MAPPING_2027 = { label: "CMS, 2027 Midyear/Final ICD-10-CM Mappings (CMS file via Internet Archive copy)", url: "https://www.cms.gov/files/zip/2027-midyear-final-icd-10-cm-mappings.zip" };
 export const CMS_MAPPING_2027_INITIAL = { label: "CMS, 2027 Initial ICD-10-CM Mappings (CMS file via Internet Archive copy)", url: "https://www.cms.gov/files/zip/2027-initial-icd-10-cm-mappings.zip" };
 export const RA_2024 = { label: "CMS, CY 2024 Rate Announcement, 2023-03-31: 2024 model tables (CMS file via Internet Archive copy)", url: "https://www.cms.gov/files/document/2024-announcement.pdf" };

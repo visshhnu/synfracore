@@ -3756,8 +3756,8 @@ writeup.
     HCC check on (43 claims; Z79.4 and E11.621 fixed); PY2027 model and
     blend quoted in v02/v09/a06; no V28 difference between the Initial and
     Midyear/Final files for any code the workbook names.
-  - **Waiting on the owner:** the memo's original cms.gov URL and an
-    archive capture (not found in the Internet Archive index).
+  - **Memo:** original cms.gov URL supplied by the owner; Internet Archive
+    capture 2026-12-29T11:34:38Z, digest equal to the owner's copy.
   - **Still needs verification (16):** r05 r06 (HHS-HCC), r07, m08–m12
     m14 (query brief, telehealth), a01 a02 a09 (RADV/OIG pages blocked),
     e13 (split/shared), x04, x11 (telehealth 2027), x15 (HCPCS file).
