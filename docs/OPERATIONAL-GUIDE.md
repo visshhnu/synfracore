@@ -1532,6 +1532,46 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       `proxy.ts` and `check:static-no-auth`'s fixed downloads.
     - No local LLM ran (no native Ollama on the build machine; Docker is
       out of scope): local-LLM items are reviewed, not run.
+70. **`test:prep-qa-automation`** (Prep workbooks PREP16, 2026-12-29) — the
+    QA & Test Automation workbook's honesty gate. Every task runs against
+    "the practice app" (`lib/data/prep/qa-automation/practice-app/`: a tiny
+    synthetic shop, Node.js 22+, no dependencies, 127.0.0.1:3300 only; two
+    example.com users). Records live in `lib/data/prep/qa-automation/runs/`,
+    written by `scripts/prep/qa-runs.mjs`; the downloads are the practice-app
+    files plus the practice CI workflow (`scripts/prep/qa-data.mjs --write`):
+    - The 6 files in `public/downloads/prep/qa-automation/` must equal the
+      practice-app files and `ci-workflow.ts` byte for byte, and ci04's code
+      must be that workflow. The workflow is a practice file only: the gate
+      fails if it ever appears in this repository's `.github/workflows`.
+    - `build-records.json`: 9 node:test tasks (Node.js v24.16.0 and the
+      built-in fetch), **re-run on every predeploy** against the practice app
+      started on port 3300. Same Node.js version: output compared byte for
+      byte; another version: exit code and every test and count line.
+    - `py-records.json`: 5 pytest tasks (Python 3.14.6, pytest 9.2.0, httpx
+      0.29.0, jsonschema 4.26.0), re-run byte for byte when `PREP_QA_PYTHON`
+      has the recorded versions, otherwise skipped with a note.
+    - `once-records.json`: 19 tasks run once on 2026-12-29: Playwright
+      (@playwright/test 1.66.1, Chromium 161.0.8219.4 headless shell,
+      @axe-core/playwright 4.14.1), Vitest 5.1.2, Selenium 4.55.0 with
+      Selenium Manager and Microsoft Edge 159.0.4402.78 (headless), and k6
+      v2.4.0 (≤ 30 s, ≤ 10 VUs, localhost). The gate compares each script's
+      SHA-256, and the practice app must still hash to `app-hash.json`.
+      Refresh: `QA_NODE_PROJECT=<folder with the pinned package.json
+      installed> PREP_QA_PYTHON=<python> K6_BIN=<k6> QA_EDGE_VERSION=<edge>
+      node scripts/prep/qa-runs.mjs --once`.
+    - The planted behaviour stays as taught: BUG-1 (`validateQty(11)` is
+      true), BUG-2 (a new order returns 200, not 201; seen in the re-run
+      td06/ap09 output) and the flaky seeds 1, 4 and 7 of 1–10.
+    - Every e-mail address in the downloads and records is @example.com;
+      no local user path in any record.
+    - The page: `run-verified` exactly for build + py + once records; every
+      `code-reviewed` item says "not executed"; 221 items. 33 in-memory
+      self-tests. `check:prep` adds the label side
+      (`RUN_RECORDS["qa-automation"]`); `mjs`, `ts` and `yml` join the
+      static-file matcher in `proxy.ts` and `check:static-no-auth`'s fixed
+      downloads. `tsconfig.json` and `eslint.config.mjs` exclude the
+      practice app and run scripts (they belong to the learner's own
+      project with Playwright installed, not to this app).
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -2663,6 +2703,23 @@ data centre this site is served from, not the Worker.
     2026-12-28): India (MeitY), UAE and Saudi AI rules, the MLA-C01
     successor code, and whether the LangChain community vector stores are
     deprecated.
+  - The QA & Test Automation workbook's changing facts (PREP16), all in
+    `lib/data/prep/qa-automation/sources.ts` and the sections citing it,
+    read 2026-12-29: Playwright (locators, auto-waiting, storage state,
+    fixtures, route mocking, traces, sharding, reporters, the test runner
+    CLI), Selenium 4 (Selenium Manager, waits, BiDi, Grid 4), Appium 2+
+    drivers, Vitest and Jest, pytest, JSON Schema, k6 v2 (thresholds,
+    scenarios, stages), Locust, Cypress, WCAG 2.2 and axe-core rule ids,
+    GitHub Actions (`actions/*@v7`, permissions, artifacts), and the ISTQB
+    pages: CTFL v4.0 (40 questions, pass 26, 60 minutes), CTAL-TA v4.0,
+    CTAL-TAE v2.0, CT-AI v2.0 (v1.0 English until 21 April 2027,
+    non-English until 21 October 2027), CT-GenAI v1.1. Re-run the 19 once
+    records (§3, guard 70) when Playwright, Vitest, Selenium or k6 changes a
+    major version. Still needs verification: the CTFL v4.0 syllabus wording
+    of the seven principles (fd10), Playwright UI/debug/codegen flags
+    (pw16), cloud-grid capabilities (se09), Jenkins and GitLab CI keywords
+    (ci12), `--repeat-each` / `--fail-on-flaky-tests` (fl04) and visual
+    comparison options (ax07); no CTFL v3.1.1 retirement date found.
 - **Monthly: check premium demand** (P1). Run this read-only query in the
   Supabase SQL editor. It counts attempts started in the last 30 days on
   premium vs free papers. BCHHC is left out by `exam_type`; it returns
@@ -3537,6 +3594,58 @@ writeup.
     verified (OpenAI model page, read 2026-12-28). Left as is:
     "more deterministic" in prompt-engineering advanced and interview
     (comparative).
+- **Open (2026-12-29, PREP16) — QA & Test Automation workbook.** Branch
+  `feat/prep16-qa-automation` from main 86cfe87; pushed, not merged, not
+  deployed. 20 sections, 221 items (the task file says "about 185"; its
+  section table adds up to 221, which was followed), a 40-question mock
+  (`/practice/prep-qa-automation-mock`, premium label), roadmap
+  `qa-automation-engineer` (new, additive; steps link only to existing
+  lessons) and path `/paths/qa-automation`. Verification: 140
+  author-reviewed, 34 source-checked, 33 run-verified (9 every build, 5
+  pytest when the versions match, 19 once), 8 code-reviewed (not executed),
+  6 needs verification. Guard 70 `test:prep-qa-automation`. Entry points:
+  `/interview`, `/prep`, `/roadmaps/qa-automation-engineer`, the DevOps
+  workbook's CI section ("Testing side: the QA & Test Automation
+  workbook") and `/academies/web-dev/rest-api-design`.
+  - `proxy.ts`: the static-file matcher adds `mjs`, `ts` and `yml` (the
+    practice-app downloads `server.mjs`, `pricing.mjs`,
+    `playwright.config.ts` and `qa-ci-workflow.yml`), so those files skip
+    Clerk like every other download; `check:static-no-auth` lists them.
+  - `tsconfig.json` excludes `public/downloads`,
+    `lib/data/prep/qa-automation/practice-app` and `.../runs`;
+    `eslint.config.mjs` ignores the two lib folders (they import
+    `@playwright/test` and `vitest`, which this app does not install);
+    `check:yaml-blocks` skips any `lib/data/prep/<wb>/practice-app/` and
+    `runs/` folder for the same reason (ci04's workflow YAML is still
+    checked through `ci-gates.ts`).
+  - Print parts rebalanced before the budget was written: mobile and AI in
+    testing moved from Part 5 to Part 7, so every page stays under the
+    homepage on HTML, inline RSC and `.rsc` (Part 5 was 143.6 KB inline
+    RSC against the homepage's 142.0 KB).
+  - Hub budgets: new pages got budgets at their measured size (32 entries).
+    `/paths` html 85748 → 100779 (measured 95980, + 5 %), reason "one card
+    per new path"; `/prep` and `/interview` stayed within budget,
+    unchanged. No other budget changed.
+- **Queued (2026-12-29, from the PREP16 deprecation scan) — LESSON13 on
+  `fix/lesson13-testing`, with `check:lesson-facts` rules.** Not fixed in
+  PREP16:
+  - `public/content/devops/capacity-planning/` (cheatsheets.md lines 3–16,
+    fundamentals.md 20–31, overview.md 48–49): k6 examples without
+    thresholds, no localhost/permission note, 500 virtual users and a 4-hour
+    soak with no laptop caveat, the `--stage` CLI flag, and k6 is now v2.
+  - `infrastructure/jenkins/projects.md` Project 1 (about lines 9–30): a
+    `node:24-alpine` step that pipes to `python3` (needs verification: the
+    image has no Python), and `coverage/coverage-summary.json`, which Jest's
+    default reporters do not write (needs verification).
+  - `jenkins/intermediate.md` line 20: a mocha-style `--reporter junit`
+    flag (needs verification for the runner it is shown with).
+  - The `full-stack-developer` interview-bank answer on test levels:
+    re-read against the workbook's foundations section.
+  - Checked, left as is: SonarQube's 80 % default, azure-devops pytest
+    `--junit-xml`, Java `Thread.sleep` demos (minor; re-read in LESSON13).
+  - None found: Protractor, `DesiredCapabilities`, `find_element_by_*`,
+    `waitForTimeout` used as a fix, `cy.server`/`cy.route`, Appium 1
+    commands, Enzyme, Karma.
 - **Open (2026-12-29, later) — gpt-4o-mini shutdown date in the AI lab.**
   `lib/data/labs/ai.ts` says gpt-4o-mini "shuts down Jan 14, 2027"; confirm
   that date against OpenAI's API deprecations page and fix the comment

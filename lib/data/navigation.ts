@@ -202,6 +202,9 @@ export const roadmaps = [
     steps: ["Linux", "Networking", "Kubernetes Advanced", "Terraform", "Helm", "ArgoCD / GitOps", "Service Mesh", "Observability"] },
   { slug: "ai-engineer", title: "AI Engineer", icon: "🤖", color: "#8B5CF6", category: "tech", duration: "6 months",
     steps: ["Python Foundations", "ML Fundamentals", "LLM Concepts", "Prompt Engineering", "LangChain & RAG", "AI Agents", "LLMOps"] },
+  // PREP16 (2026-12-29): additive; steps link only to existing lessons (roadmapDetails.ts).
+  { slug: "qa-automation-engineer", title: "QA Automation Engineer", icon: "🧪", color: "#0EA5E9", category: "tech", duration: "4 months",
+    steps: ["JavaScript", "TypeScript", "Python", "Git", "REST API Design", "GitHub Actions"] },
   { slug: "data-analyst", title: "Data Analyst", icon: "📊", color: "#06B6D4", category: "tech", duration: "4 months",
     // 6 steps, not the previous 7 — Power BI/Tableau merged into one
     // "BI Tool" fork step. See roadmapDetails.ts's matching comment.

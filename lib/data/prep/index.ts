@@ -12,8 +12,9 @@ import { aiDevops } from "./ai-devops";
 import { soc } from "./soc";
 import { dataEngineer } from "./data-engineer";
 import { aiEngineer } from "./ai-engineer";
+import { qaAutomation } from "./qa-automation";
 
-export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops, k8sOpenshift, cloud, aiDevops, soc, dataEngineer, aiEngineer];
+export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops, k8sOpenshift, cloud, aiDevops, soc, dataEngineer, aiEngineer, qaAutomation];
 
 export function getWorkbook(slug: string): PrepWorkbook | undefined {
   return prepWorkbooks.find((w) => w.slug === slug);

@@ -223,6 +223,30 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "AI Engineer mock test", set: "prep-ai-engineer-mock" },
     ],
   },
+  // PREP16 (2026-12-29).
+  {
+    slug: "qa-automation",
+    role: "QA & Test Automation Engineer",
+    summary: "From JavaScript, TypeScript, Python, Git, REST API and GitHub Actions lessons to the QA & Test Automation workbook, with API and unit tests re-checked on every build against its practice app, and its mock test.",
+    color: "#0EA5E9",
+    roadmap: "qa-automation-engineer",
+    steps: [
+      { kind: "lessons", title: "JavaScript", academy: "web-dev", technology: "javascript", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "TypeScript", academy: "web-dev", technology: "typescript", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Python", academy: "devops", technology: "python", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Git", academy: "devops", technology: "git", sections: ["overview", "fundamentals"] },
+      { kind: "lessons", title: "REST API design", academy: "web-dev", technology: "rest-api-design", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "GitHub Actions", academy: "devops", technology: "github-actions", sections: ["fundamentals", "intermediate"] },
+      { kind: "prep", title: "Workbook: plan, doubts, foundations and test design", workbook: "qa-automation", part: "foundations" },
+      { kind: "prep", title: "Workbook: Playwright", workbook: "qa-automation", part: "playwright" },
+      { kind: "prep", title: "Workbook: Selenium and API testing", workbook: "qa-automation", part: "selenium-api" },
+      { kind: "prep", title: "Workbook: unit tests, test data and CI", workbook: "qa-automation", part: "unit-data-ci" },
+      { kind: "prep", title: "Workbook: flaky tests, performance and accessibility", workbook: "qa-automation", part: "flaky-perf-a11y" },
+      { kind: "prep", title: "Workbook: troubleshooting and interview questions", workbook: "qa-automation", part: "interview" },
+      { kind: "prep", title: "Workbook: mobile, AI in testing, framework design, HR round and study plan", workbook: "qa-automation", part: "design-plan" },
+      { kind: "mock", title: "QA & Test Automation mock test", set: "prep-qa-automation-mock" },
+    ],
+  },
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

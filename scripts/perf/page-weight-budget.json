@@ -230,7 +230,7 @@
     "rsc": 67833
   },
   "/paths": {
-    "html": 85748,
+    "html": 100779,
     "inlineRsc": 42501,
     "rsc": 37683
   },
@@ -1183,5 +1183,165 @@
     "html": 92878,
     "inlineRsc": 39644,
     "rsc": 34897
+  },
+  "/prep/qa-automation": {
+    "html": 112691,
+    "inlineRsc": 47837,
+    "rsc": 42201
+  },
+  "/prep/qa-automation/one-hour-plan": {
+    "html": 99886,
+    "inlineRsc": 45839,
+    "rsc": 40869
+  },
+  "/prep/qa-automation/doubts": {
+    "html": 115356,
+    "inlineRsc": 51988,
+    "rsc": 46749
+  },
+  "/prep/qa-automation/foundations": {
+    "html": 149040,
+    "inlineRsc": 72319,
+    "rsc": 64708
+  },
+  "/prep/qa-automation/test-design": {
+    "html": 151068,
+    "inlineRsc": 71687,
+    "rsc": 64125
+  },
+  "/prep/qa-automation/playwright": {
+    "html": 231475,
+    "inlineRsc": 115382,
+    "rsc": 104152
+  },
+  "/prep/qa-automation/selenium": {
+    "html": 147334,
+    "inlineRsc": 69391,
+    "rsc": 62260
+  },
+  "/prep/qa-automation/api-testing": {
+    "html": 216712,
+    "inlineRsc": 106820,
+    "rsc": 95913
+  },
+  "/prep/qa-automation/unit-tests": {
+    "html": 138526,
+    "inlineRsc": 64670,
+    "rsc": 57781
+  },
+  "/prep/qa-automation/test-data": {
+    "html": 136467,
+    "inlineRsc": 63593,
+    "rsc": 57251
+  },
+  "/prep/qa-automation/ci-gates": {
+    "html": 159670,
+    "inlineRsc": 78036,
+    "rsc": 70133
+  },
+  "/prep/qa-automation/flaky-tests": {
+    "html": 133918,
+    "inlineRsc": 62689,
+    "rsc": 56267
+  },
+  "/prep/qa-automation/performance": {
+    "html": 147979,
+    "inlineRsc": 70255,
+    "rsc": 63150
+  },
+  "/prep/qa-automation/accessibility-visual": {
+    "html": 137022,
+    "inlineRsc": 64563,
+    "rsc": 58042
+  },
+  "/prep/qa-automation/mobile": {
+    "html": 111437,
+    "inlineRsc": 50355,
+    "rsc": 44966
+  },
+  "/prep/qa-automation/ai-in-testing": {
+    "html": 124911,
+    "inlineRsc": 57714,
+    "rsc": 51836
+  },
+  "/prep/qa-automation/troubleshooting": {
+    "html": 126597,
+    "inlineRsc": 57625,
+    "rsc": 52094
+  },
+  "/prep/qa-automation/interview-questions": {
+    "html": 168796,
+    "inlineRsc": 73068,
+    "rsc": 66625
+  },
+  "/prep/qa-automation/framework-design": {
+    "html": 111029,
+    "inlineRsc": 51581,
+    "rsc": 46106
+  },
+  "/prep/qa-automation/hr-round": {
+    "html": 106580,
+    "inlineRsc": 45677,
+    "rsc": 40827
+  },
+  "/prep/qa-automation/study-plan": {
+    "html": 108202,
+    "inlineRsc": 50363,
+    "rsc": 44367
+  },
+  "/prep/qa-automation/print": {
+    "html": 90922,
+    "inlineRsc": 39438,
+    "rsc": 35099
+  },
+  "/prep/qa-automation/print/foundations": {
+    "html": 223790,
+    "inlineRsc": 122679,
+    "rsc": 108232
+  },
+  "/prep/qa-automation/print/playwright": {
+    "html": 207093,
+    "inlineRsc": 108163,
+    "rsc": 96714
+  },
+  "/prep/qa-automation/print/selenium-api": {
+    "html": 243051,
+    "inlineRsc": 128659,
+    "rsc": 114760
+  },
+  "/prep/qa-automation/print/unit-data-ci": {
+    "html": 231933,
+    "inlineRsc": 125018,
+    "rsc": 111244
+  },
+  "/prep/qa-automation/print/flaky-perf-a11y": {
+    "html": 217772,
+    "inlineRsc": 116037,
+    "rsc": 103327
+  },
+  "/prep/qa-automation/print/interview": {
+    "html": 174303,
+    "inlineRsc": 90836,
+    "rsc": 80950
+  },
+  "/prep/qa-automation/print/design-plan": {
+    "html": 193766,
+    "inlineRsc": 104332,
+    "rsc": 91952
+  },
+  "/practice/prep-qa-automation-mock": {
+    "html": 182826,
+    "inlineRsc": 55239,
+    "rsc": 49780
+  },
+  "/paths/qa-automation": {
+    "html": 92928,
+    "inlineRsc": 39905,
+    "rsc": 35135
+  },
+  "/roadmaps/qa-automation-engineer": {
+    "html": 121888,
+    "inlineRsc": 58243,
+    "rsc": 50796
   }
 }

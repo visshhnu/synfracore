@@ -1,0 +1,16 @@
+{
+  "name": "qa-practice-app",
+  "private": true,
+  "type": "module",
+  "description": "The practice app and pinned test tools from the SynfraCore QA & Test Automation workbook.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test:e2e": "playwright test",
+    "test:unit": "vitest run"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "vitest": "5.1.2"
+  }
+}

@@ -117,7 +117,7 @@ const walkAll = (dir, out = []) => { for (const n of readdirSync(dir)) { const p
 const downloads = walkAll(join(ROOT, "public", "downloads")).map((f) => "/" + rel(f).replace(/^public\//, ""));
 const matcherProblems = [];
 for (const d of downloads) if (runsProxy(d)) matcherProblems.push(`download reaches the proxy/Clerk: ${d}`);
-const mustSkip = ["/downloads/prep/soc/auth.log", "/downloads/prep/soc/k8s_audit.jsonl", "/downloads/prep/soc/beacon.pcap", "/downloads/prep/soc/cloudtrail.json", "/downloads/prep/data-engineer/clickstream.jsonl", "/downloads/prep/data-engineer/synframart_dbt.zip", "/downloads/prep/ai-engineer/helpdesk_mcp_server.py"];
+const mustSkip = ["/downloads/prep/soc/auth.log", "/downloads/prep/soc/k8s_audit.jsonl", "/downloads/prep/soc/beacon.pcap", "/downloads/prep/soc/cloudtrail.json", "/downloads/prep/data-engineer/clickstream.jsonl", "/downloads/prep/data-engineer/synframart_dbt.zip", "/downloads/prep/ai-engineer/helpdesk_mcp_server.py", "/downloads/prep/qa-automation/server.mjs", "/downloads/prep/qa-automation/pricing.mjs", "/downloads/prep/qa-automation/playwright.config.ts", "/downloads/prep/qa-automation/qa-ci-workflow.yml"];
 const mustRun = ["/", "/prep/soc", "/dashboard", "/question-bank/aws-saa"];
 for (const p of mustSkip) if (runsProxy(p)) matcherProblems.push(`must skip the proxy but does not: ${p}`);
 for (const p of mustRun) if (!runsProxy(p)) matcherProblems.push(`must run the proxy but skips it: ${p}`);

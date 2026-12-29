@@ -5,7 +5,7 @@ import { S, reviewed, reviewedTask } from "./sources";
 export const cicdTasks: PrepSection = {
   slug: "cicd",
   title: "CI/CD: Jenkins and GitHub Actions",
-  intro: "Six Jenkins pipelines and four GitHub Actions workflows, from a first build to a production approval. The syntax was accepted by Jenkins' own validator and by actionlint, and the files were checked against the official docs. They were **not executed here**, because they need a Jenkins server or a GitHub repository. Step by step: [Jenkins labs](/academies/devops/jenkins/labs). Lessons: [GitHub Actions](/academies/devops/github-actions).",
+  intro: "Six Jenkins pipelines and four GitHub Actions workflows, from a first build to a production approval. The syntax was accepted by Jenkins' own validator and by actionlint, and the files were checked against the official docs. They were **not executed here**, because they need a Jenkins server or a GitHub repository. Step by step: [Jenkins labs](/academies/devops/jenkins/labs). Lessons: [GitHub Actions](/academies/devops/github-actions). Testing side: [the QA & Test Automation workbook](/prep/qa-automation/ci-gates) (test gates, reports and flaky tests).",
   items: [
     reviewedTask("j01", {
       level: "Basic",

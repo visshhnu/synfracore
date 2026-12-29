@@ -188,11 +188,13 @@ export const config = {
   // Kubernetes workbook's saved kubectl output. /robots.txt is public and needs
   // no auth either. log|json|jsonl|pcap added in PREP13 for the SOC workbook's
   // practice logs; this also covers the AI-DevOps workbook's app.log. py added
-  // in PREP15 for the AI Engineer workbook's MCP server file.
+  // in PREP15 for the AI Engineer workbook's MCP server file. mjs, ts and yml
+  // added in PREP16 for the QA & Test Automation workbook's practice app
+  // (server.mjs, pricing.mjs, playwright.config.ts, qa-ci-workflow.yml).
   // check:static-no-auth fails if any file type under public/downloads/ would
   // reach Clerk).
   matcher: [
-    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas|sh|txt|log|json|jsonl|pcap|py)).*)",
+    "/((?!_next|.*\\.(?:html?|css|js|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|md|sql|bas|sh|txt|log|json|jsonl|pcap|py|mjs|ts|yml)).*)",
     "/(api|trpc)(.*)",
   ],
 };

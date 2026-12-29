@@ -23,6 +23,7 @@ Live today:
 | SOC Analyst & Blue Team | `soc` | 16 | 188 | 40 MCQ | no | 15 files | 6 |
 | Data Engineer | `data-engineer` | 17 | 204 | 40 MCQ | no | 12 files | 8 |
 | Agentic & Applied AI Engineer | `ai-engineer` | 17 | 206 | 40 MCQ | no | 8 files | 7 |
+| QA & Test Automation | `qa-automation` | 20 | 221 | 40 MCQ | no | 6 files | 7 |
 
 The DevOps workbook (Phase 9) has no founder guide: its source is this
 site's own DevOps content, selected and rewritten, with changing facts read
@@ -46,7 +47,17 @@ tools, MCP, evals, guardrails, cost) and links to the AI-DevOps workbook for
 serving; it runs on synthetic data only (the SynfraCore Helpdesk of a
 fictional app) with pip packages and small local models on CPU, never a paid
 API or a hosted model, and its prompt-injection items are defensive only
-(harmless canary markers, no working jailbreaks).
+(harmless canary markers, no working jailbreaks). The QA & Test Automation
+workbook (PREP16) runs every task against "the practice app", a tiny
+synthetic shop in Node.js with no dependencies, served on 127.0.0.1 only,
+with two example.com users, two planted bugs and a flaky mode (kept in the
+suites as expected failures: node:test `todo`, pytest `xfail(strict=True)`,
+Playwright `test.fail()`, Vitest `it.fails`). Playwright is taught in
+TypeScript first; Selenium, API, unit, k6 and axe-core tasks run locally.
+Cloud grids, Appium, Cypress Cloud and CI workflows are reviewed against
+the docs, not executed, and the practice workflow never goes in this
+repository's `.github/workflows`. Security testing stays at definition level
+(links to the SOC workbook and DevSecOps).
 
 ---
 
@@ -204,6 +215,7 @@ Rules:
   | `soc` | 3 of 188 | – | – | 4 (SPL/KQL/ES\|QL queries, no live SIEM) | 25 (every build) + 4 `validated` (Sigma: checked and converted, not run in a SIEM) |
   | `data-engineer` | 1 of 204 | – | – | 5 (4 Spark: no full Java runtime; 1 Kafka: no broker) | 46 (40 every build, 6 once) + 3 `validated` (Airflow DAGs: parsed and imported, never run) |
   | `ai-engineer` | 2 of 206 | – | – | 9 (hosted-model and agent-SDK code: no paid API calls) | 30 (27 every build, 3 once; 9 of them with a scripted model) |
+  | `qa-automation` | 6 of 221 | – | – | 8 (cloud grid, Appium, Jest, CI workflows, Locust, AI test generation: not executed) | 33 (9 every build, 5 pytest when the versions match, 19 once) |
 
 ## 4. Run-verified: who, what, when
 
@@ -227,6 +239,9 @@ A page never shows an output that was not produced by a real run.
 | 6 Data-Engineer once tasks (3 dbt, 3 delta-rs/pyiceberg) | Claude Code | dbt-core 1.12.8 + dbt-duckdb 1.12.0; deltalake 1.7.0; pyiceberg 0.12.0 (SQLite catalog) | once, 2026-12-27 | `lib/data/prep/data-engineer/runs/once-records.json` + `once-inputs.json` | SHA-256 of each script and of its inputs (dbt project, practice files); `bash -n` on the dbt scripts |
 | 27 AI-Engineer build tasks (9 with a scripted model) | Claude Code | Python 3.14.6 with rank-bm25 0.2.2, NumPy 2.5.5, jsonschema 4.26.0 and the MCP Python SDK `mcp` 2.4.1 (MCP tasks start the helpdesk server over stdio) | every predeploy when `PREP_AIE_PYTHON` has the recorded versions, otherwise skipped with a note | `lib/data/prep/ai-engineer/runs/build-records.json` | `test:prep-ai-engineer` re-runs them byte for byte, checks each script's SHA-256 and that the downloads equal `generate()` |
 | 3 AI-Engineer embedding/reranking tasks | Claude Code | fastembed 0.10.0 (ONNX Runtime 1.32.0), faiss-cpu 1.16.1; BAAI/bge-small-en-v1.5 and Xenova/ms-marco-MiniLM-L-6-v2 on CPU | once, 2026-12-28 | `lib/data/prep/ai-engineer/runs/once-records.json` + `inputs.json` | SHA-256 of each script and of the practice files |
+| 9 QA-workbook node:test tasks | Claude Code | Node.js v24.16.0 (node:test and the built-in fetch) against the practice app on 127.0.0.1 | every predeploy (byte for byte on the same Node.js version; otherwise exit code and every test and count line) | `lib/data/prep/qa-automation/runs/build-records.json` | `test:prep-qa-automation` re-runs them, checks each script's SHA-256 and that the downloads equal `generate()` |
+| 5 QA-workbook pytest tasks | Claude Code | Python 3.14.6 with pytest 9.2.0, httpx 0.29.0, jsonschema 4.26.0 | every predeploy when `PREP_QA_PYTHON` has the recorded versions, otherwise skipped with a note | `lib/data/prep/qa-automation/runs/py-records.json` | Same, byte for byte |
+| 19 QA-workbook once tasks (Playwright, Vitest, Selenium, k6) | Claude Code | @playwright/test 1.66.1 with Chromium 161.0.8219.4 (headless shell), @axe-core/playwright 4.14.1, Vitest 5.1.2, Selenium 4.55.0 with Selenium Manager and Microsoft Edge 159.0.4402.78 (headless), k6 v2.4.0 (≤ 30 s, ≤ 10 VUs, localhost) | once, 2026-12-29 | `lib/data/prep/qa-automation/runs/once-records.json` + `app-hash.json` | SHA-256 of each script and of the practice app (server, pricing, Playwright config) |
 | 3 Data-Engineer Airflow DAGs | Claude Code | apache-airflow 3.4.1 (task SDK 1.4.1, standard provider 1.23.0): `ast.parse`, then import and list the DAG | once, 2026-12-27 | `lib/data/prep/data-engineer/runs/airflow-records.json` (records carry `check`) | DAG text equal to the zip's file; status `validated` with "Never scheduled or run", never `run-verified` |
 | 4 SOC-workbook Sigma rules | Claude Code | sigma-cli 3.1.0 (pySigma 1.5.1, Splunk backend 2.1.0, Kusto backend 1.0.1) | once, 2026-12-25 | `lib/data/prep/soc/runs/sigma-records.json` (records carry `check`) | SHA-256 of each rule; status `validated` with a headline naming only the conversions that ran (sq09 SPL + KQL, sq10–sq12 SPL only), never `run-verified` |
 | 25 YAML blocks in the same workbook | Claude Code | `kubectl apply --dry-run=server` on the same kind cluster | once, 2026-12-22 | `lib/data/prep/k8s-openshift/runs/dry-run-records.json` | SHA-256 of each block compared |
@@ -308,6 +323,17 @@ Rules:
      executed: no paid API calls for this workbook"; it reads text blocks by
      type and sends no sampling parameters. Regulation items say
      "information, not legal advice".
+   - QA & Test Automation (PREP16): node:test and pytest tasks are
+     `run-verified` from build/py records; Playwright, Vitest, Selenium and
+     k6 tasks from once records ("run once; times will differ"). Every label
+     says "this exact file, against the downloadable practice app on
+     localhost". A task that shows a planted bug keeps the failing test in
+     the suite as an expected failure and says so; the output shows it.
+     Cloud grids, Appium, Jest, Locust, AI test generation and the practice
+     CI workflow are `code-reviewed` with "Reviewed against <docs>, read
+     <date>, not executed"; the gate fails if the practice workflow ever
+     appears in `.github/workflows`. Load tests stay on localhost (≤ 30 s,
+     ≤ 10 virtual users) with a note never to load-test a site you don't own.
 
 ## 5. Healthcare review gate
 

@@ -298,6 +298,30 @@ export const EXPECTED = {
     "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
     "study-plan": { items: 4 },
   },
+  // PREP16, from the task file's table (20 sections + the mock; the task file's
+  // "about 185 items" is superseded by its own per-section table, 221 items).
+  "qa-automation": {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    foundations: { items: 14, prefixed: { prefix: "fd", count: 14 } },
+    "test-design": { items: 14, prefixed: { prefix: "td", count: 14 } },
+    playwright: { items: 22, prefixed: { prefix: "pw", count: 22 } },
+    selenium: { items: 10, prefixed: { prefix: "se", count: 10 } },
+    "api-testing": { items: 18, prefixed: { prefix: "ap", count: 18 } },
+    "unit-tests": { items: 8, prefixed: { prefix: "ut", count: 8 } },
+    "test-data": { items: 10, prefixed: { prefix: "dt", count: 10 } },
+    "ci-gates": { items: 12, prefixed: { prefix: "ci", count: 12 } },
+    "flaky-tests": { items: 10, prefixed: { prefix: "fl", count: 10 } },
+    performance: { items: 10, prefixed: { prefix: "pf", count: 10 } },
+    "accessibility-visual": { items: 8, prefixed: { prefix: "ax", count: 8 } },
+    mobile: { items: 5, prefixed: { prefix: "mb", count: 5 } },
+    "ai-in-testing": { items: 8, prefixed: { prefix: "ai", count: 8 } },
+    troubleshooting: { items: 12, prefixed: { prefix: "t", count: 12 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "q", count: 35 } },
+    "framework-design": { items: 4, prefixed: { prefix: "fw", count: 4 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 4 },
+  },
 };
 /** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
  * RECORDS { sha, command, output, exit, engine, date } (written by
@@ -324,6 +348,9 @@ export const RUN_RECORDS = {
   // PREP15: every-build retrieval/validation/eval/MCP-over-stdio records, and
   // once-run local embedding and reranking records.
   "ai-engineer": ["lib/data/prep/ai-engineer/runs/build-records.json", "lib/data/prep/ai-engineer/runs/once-records.json"],
+  // PREP16: every-build node:test records, pytest records (re-run when the
+  // versions match), and once-run Playwright/Vitest/Selenium/k6 records.
+  "qa-automation": ["lib/data/prep/qa-automation/runs/build-records.json", "lib/data/prep/qa-automation/runs/py-records.json", "lib/data/prep/qa-automation/runs/once-records.json"],
 };
 /** Pure: problems with run claims in one workbook against its records. */
 export function runRecordProblems(w, records) {
@@ -360,9 +387,9 @@ export const RESULT_COPIES = [
   ["lib/data/prep/excel-vba/answers.json", "docs/source-material/prep-workbooks/excel-vba/build/answers.json"],
 ];
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
-const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl|py)$/i;
+const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl|py|mjs|ts|yml)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40, "qa-automation": 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

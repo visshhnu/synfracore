@@ -333,6 +333,46 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
     topEmployers: ["Sarvam AI", "Krutrim", "Google", "Microsoft", "Amazon", "AI Startups"],
     timelineNote: "Python proficiency is the prerequisite. Build portfolio projects — GitHub matters more than certifications.", color: "#8B5CF6",
   },
+  // PREP16 (2026-12-29): additive. Every step links to an existing lesson;
+  // the testing itself is taught in the QA & Test Automation workbook
+  // (/prep/qa-automation), linked from this page's prep card and the path.
+  "qa-automation-engineer": {
+    description: "Test web applications and automate the checks: test design, Playwright and Selenium UI tests, API tests, CI quality gates and flaky-test fixing.",
+    whyChoose: "Every team that ships software needs people who can find what's broken before users do and keep automated checks trustworthy. It starts from programming basics and grows into SDET and test-architecture work.",
+    skills: ["Test design techniques", "Playwright (TypeScript)", "Selenium WebDriver", "API testing and JSON Schema", "CI quality gates", "Debugging flaky tests"],
+    techLinks: [
+      { name: "JavaScript", academy: "web-dev", slug: "javascript" },
+      { name: "TypeScript", academy: "web-dev", slug: "typescript" },
+      { name: "Python", academy: "devops", slug: "python" },
+      { name: "Git", academy: "devops", slug: "git" },
+      { name: "REST API Design", academy: "web-dev", slug: "rest-api-design" },
+      { name: "GitHub Actions", academy: "devops", slug: "github-actions" },
+    ],
+    steps: [
+      { label: "JavaScript", techLink: { name: "JavaScript", academy: "web-dev", slug: "javascript" } },
+      { label: "TypeScript", techLink: { name: "TypeScript", academy: "web-dev", slug: "typescript" } },
+      { label: "Python", techLink: { name: "Python", academy: "devops", slug: "python" } },
+      { label: "Git", techLink: { name: "Git", academy: "devops", slug: "git" } },
+      { label: "REST API Design", techLink: { name: "REST API Design", academy: "web-dev", slug: "rest-api-design" } },
+      { label: "GitHub Actions", techLink: { name: "GitHub Actions", academy: "devops", slug: "github-actions" } },
+    ],
+    nextSteps: {
+      practice: [
+        { label: "QA & Test Automation mock test", href: "/practice/prep-qa-automation-mock" },
+        { label: "TypeScript practice", href: "/practice/typescript-practice" },
+      ],
+      resume: true,
+    },
+    interviewQuestions: [
+      "Give boundary-value test cases for a field that accepts 1 to 10.",
+      "Why is a web-first assertion more reliable than reading the text once?",
+      "What does an API test check besides the status code?",
+      "How do you find and fix a flaky test without adding retries?",
+    ],
+    salaryRange: "Pay varies widely by city, company type and whether the role is manual QA, automation or SDET. This page quotes no figure: check current listings for your city and role.", jobTitles: ["QA Engineer", "Test Automation Engineer", "SDET", "QA Analyst"],
+    topEmployers: ["Product companies", "IT services firms", "Startups", "Banks and fintech", "E-commerce"],
+    timelineNote: "Learn one programming language well before a framework. Then build a small suite against a practice app and keep it in a public repository: UI, API and CI together.", color: "#0EA5E9",
+  },
   "data-analyst": {
     description: "Turn raw data into business insights that drive decisions. Essential in every company.",
     whyChoose: "Accessible entry point into tech — SQL and Excel get you started. High demand across all industries.",

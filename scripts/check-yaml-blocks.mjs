@@ -132,7 +132,13 @@ function main() {
     }
   }
 
-  const tsFiles = [...walkFiles(join(ROOT, "lib/data/labs"), ".ts"), ...walkFiles(join(ROOT, "lib/data/prep"), ".ts")];
+  // A workbook's practice-app/ and runs/ folders hold the learner's own test
+  // files (PREP16: Playwright and Vitest specs that import packages this app
+  // does not install), not workbook data: the page shows their code from the
+  // run records, so they are not loaded here.
+  const NOT_WORKBOOK_DATA = /\/lib\/data\/prep\/[^/]+\/(practice-app|runs)\//;
+  const tsFiles = [...walkFiles(join(ROOT, "lib/data/labs"), ".ts"), ...walkFiles(join(ROOT, "lib/data/prep"), ".ts")]
+    .filter((p) => !NOT_WORKBOOK_DATA.test(p.replace(/\\/g, "/")));
   const seen = new Set();
   for (const file of tsFiles) {
     const rel = relative(ROOT, file).replace(/\\/g, "/");
