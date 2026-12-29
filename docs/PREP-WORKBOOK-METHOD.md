@@ -334,6 +334,21 @@ Rules:
      <date>, not executed"; the gate fails if the practice workflow ever
      appears in `.github/workflows`. Load tests stay on localhost (≤ 30 s,
      ≤ 10 virtual users) with a note never to load-test a site you don't own.
+6. **Every run-record guard passes on the `.nvmrc` Node.js version before
+   push (owner rule, 2026-12-29).** CI (GitHub Actions) runs the Node.js
+   major in `.nvmrc` (today 22); records may be made on a newer local
+   version. Before every push that touches a run-record guard
+   (`test:prep-*`), a record, or a runner, run that guard and its
+   `--self-test` on the `.nvmrc` version as well as the local one, and
+   paste both outputs in the report. A guard that compares re-runs across
+   Node.js versions normalises only what the runtime prints differently,
+   and has a self-test for each difference.
+   - Why: PREP16 merged at f685f69 with records from Node.js 24, and the
+     deploy failed in CI on Node.js 22: node:test prints a failing `todo`
+     test with ✖ on 22 and ⚠ on 24, so `test:prep-qa-automation` reported
+     build/ap09, td04 and td06 as "re-run tests or counts differ". Fixed on
+     `fix/prep16-node22`: `testLines` maps a `⚠ … # …` line to `✖`
+     (4 self-test cases).
 
 ## 5. Healthcare review gate
 

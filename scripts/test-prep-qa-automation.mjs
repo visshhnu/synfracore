@@ -60,7 +60,7 @@ export function downloadProblems(generated, onDisk) {
 }
 
 /** Pure: the summary lines of a node:test run (test names and counts), for a cross-version compare. */
-export const testLines = (out) => (out ?? "").split("\n").filter((l) => /^\s*(✔|✖|⚠|﹣|ℹ (tests|suites|pass|fail|cancelled|skipped|todo) )/.test(l)).map((l) => l.trim());
+export const testLines = (out) => (out ?? "").split("\n").filter((l) => /^\s*(✔|✖|⚠|﹣|ℹ (tests|suites|pass|fail|cancelled|skipped|todo) )/.test(l)).map((l) => l.trim().replace(/^⚠ (?=.* # )/u, "✖ "));
 
 /** Pure: records against their scripts (and fresh re-runs, where made). */
 export function recordProblems(kind, scripts, records, fresh = {}, exact = true) {
@@ -212,6 +212,13 @@ function selfTest() {
   hit("re-run differs", recordProblems("build", { ap03: js }, { ap03: r }, { ap03: { code: 0, output: out + " " } }), "differs from the record");
   clean("other Node.js, same tests", recordProblems("build", { ap03: js }, { ap03: r }, { ap03: { code: 0, output: "▶ suite\n✔ x\nℹ tests 1\nℹ pass 1\nℹ duration_ms 3" } }, false));
   hit("other Node.js, a test changed", recordProblems("build", { ap03: js }, { ap03: r }, { ap03: { code: 0, output: "✖ x\nℹ tests 1\nℹ fail 1" } }, false), "tests or counts differ");
+  // A failing todo test: Node.js 24 prints ⚠, Node.js 22 (.nvmrc, CI) prints ✖. Both directions are equal.
+  const todo24 = "✔ x\n⚠ y # BUG-1: open\nℹ tests 2\nℹ pass 1\nℹ todo 1";
+  const todo22 = "✔ x\n✖ y # BUG-1: open\nℹ tests 2\nℹ pass 1\nℹ todo 1";
+  clean("todo icon: Node 24 record, Node 22 re-run", recordProblems("build", { ap03: js }, { ap03: { ...r, output: todo24 } }, { ap03: { code: 0, output: todo22 } }, false));
+  clean("todo icon: Node 22 record, Node 24 re-run", recordProblems("build", { ap03: js }, { ap03: { ...r, output: todo22 } }, { ap03: { code: 0, output: todo24 } }, false));
+  hit("todo icon: a different todo test is still caught", recordProblems("build", { ap03: js }, { ap03: { ...r, output: todo24 } }, { ap03: { code: 0, output: todo22.replace("✖ y", "✖ z") } }, false), "tests or counts differ");
+  if (testLines("⚠ warning without a todo directive").join() !== "⚠ warning without a todo directive") { fail++; console.log("  FAIL: ⚠ without ' # ' must stay ⚠"); }
   hit("re-run fails", recordProblems("build", { ap03: js }, { ap03: r }, { ap03: { code: 1, output: out } }), "re-run exited 1");
   hit("failed record", recordProblems("once", { pw03: js }, { pw03: { ...r, exit: 1 } }), "exited 1");
   hit("no date", recordProblems("build", { ap03: js }, { ap03: { ...r, date: "today" } }), "ISO date");
@@ -245,7 +252,7 @@ function selfTest() {
   hit("item count", workbookProblems(wb(task("ci04", "code-reviewed", "not executed", "name: tests")), [], yml, 221), "the task's table says 221");
   clean("no practice workflow in the repo", realWorkflowProblems({ "ci.yml": "name: ci" }));
   hit("practice workflow in the repo", realWorkflowProblems({ "tests.yml": "# Practice file from the SynfraCore QA & Test Automation workbook." }), "must not be a real workflow");
-  console.log(fail ? `test:prep-qa-automation self-test — ${fail} FAIL` : "test:prep-qa-automation self-test — OK (33 cases)");
+  console.log(fail ? `test:prep-qa-automation self-test — ${fail} FAIL` : "test:prep-qa-automation self-test — OK (37 cases)");
   if (fail) process.exit(1);
 }
 

@@ -1546,7 +1546,10 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - `build-records.json`: 9 node:test tasks (Node.js v24.16.0 and the
       built-in fetch), **re-run on every predeploy** against the practice app
       started on port 3300. Same Node.js version: output compared byte for
-      byte; another version: exit code and every test and count line.
+      byte; another version: exit code and every test and count line (a
+      failing `todo` test prints ⚠ on Node.js 24 and ✖ on 22; `testLines`
+      treats them as the same). Must pass on the `.nvmrc` Node.js version
+      (CI) before push (PREP-WORKBOOK-METHOD §4 rule 6).
     - `py-records.json`: 5 pytest tasks (Python 3.14.6, pytest 9.2.0, httpx
       0.29.0, jsonschema 4.26.0), re-run byte for byte when `PREP_QA_PYTHON`
       has the recorded versions, otherwise skipped with a note.
@@ -3594,10 +3597,10 @@ writeup.
     verified (OpenAI model page, read 2026-12-28). Left as is:
     "more deterministic" in prompt-engineering advanced and interview
     (comparative).
-- **Open (2026-12-29, PREP16) — QA & Test Automation workbook.** Branch
-  `feat/prep16-qa-automation` from main 86cfe87; pushed, not merged, not
-  deployed. 20 sections, 221 items (the task file says "about 185"; its
-  section table adds up to 221, which was followed), a 40-question mock
+- **Merged (2026-12-29, main f685f69, PREP16) — QA & Test Automation
+  workbook.** Branch `feat/prep16-qa-automation` from main 86cfe87;
+  approved by the owner and fast-forwarded. 20 sections, 221 items (owner:
+  the task table's 221 is right), a 40-question mock
   (`/practice/prep-qa-automation-mock`, premium label), roadmap
   `qa-automation-engineer` (new, additive; steps link only to existing
   lessons) and path `/paths/qa-automation`. Verification: 140
@@ -3626,6 +3629,15 @@ writeup.
     `/paths` html 85748 → 100779 (measured 95980, + 5 %), reason "one card
     per new path"; `/prep` and `/interview` stayed within budget,
     unchanged. No other budget changed.
+- **Open (2026-12-29, fix/prep16-node22) — deploy of f685f69 failed in
+  GitHub Actions.** `test:prep-qa-automation` reported build/ap09, td04 and
+  td06 "re-run tests or counts differ from the record": CI runs Node.js 22
+  (`.nvmrc`), the records are from Node.js 24, and node:test prints a
+  failing `todo` test with ✖ on 22 and ⚠ on 24. Fix: `testLines` maps
+  `⚠ … # …` to `✖` (4 new self-test cases, 37 in all). The guard passes on
+  Node.js v22.24.0 and v24.16.0; the other 7 run-record guards also pass on
+  v22.24.0. New rule: PREP-WORKBOOK-METHOD §4 rule 6. Not merged, not
+  deployed.
 - **Queued (2026-12-29, from the PREP16 deprecation scan) — LESSON13 on
   `fix/lesson13-testing`, with `check:lesson-facts` rules.** Not fixed in
   PREP16:
