@@ -1,0 +1,20 @@
+// PREP17 — "HR / manager round" (8 items). No salary or market figures:
+// the workbook quotes none without a named, dated source.
+import type { PrepSection } from "../types";
+import { TEAM } from "./common";
+
+export const hrRound: PrepSection = {
+  slug: "hr-round",
+  title: "HR / manager round",
+  intro: "The questions HR and team leads ask risk adjustment and E/M coders, with answers in our-team style. No salary figures: ask the employer, and use a named, dated survey if you need one.",
+  items: [
+    { id: "h01", type: "qa", level: "Basic", tags: ["hr"], title: "\"Why risk adjustment?\"", answer: "\"I like work where accuracy matters beyond one claim. A risk adjustment code follows the patient for a year and is audited years later, so the discipline — reading the whole record, coding only what is supported — fits how I work. And it uses my ICD-10-CM depth more than procedure coding does.\"", sources: [], verification: TEAM },
+    { id: "h02", type: "qa", level: "Basic", tags: ["hr"], title: "\"What are your accuracy and productivity numbers?\"", answer: "Give both, honestly, with how they were measured: \"On my last team our audited HCC accuracy target was set by compliance and I stayed above it for the last four quarters; I coded around a set number of charts a day depending on chart length.\" Then: \"I'd rather miss a productivity target than an accuracy one.\" Use your real numbers; never inflate them.", sources: [], verification: TEAM },
+    { id: "h03", type: "qa", level: "Basic", tags: ["hr"], title: "\"How do you handle a provider who won't answer queries?\"", answer: "\"Follow the escalation path: a reminder, then the CDI lead or physician advisor, and education on why the clarification matters for the patient's record — never on payment. Meanwhile I code only what the record supports and report the open query.\"", sources: [], verification: TEAM },
+    { id: "h04", type: "qa", level: "Basic", tags: ["hr", "ethics"], title: "\"Your lead tells you to add a diagnosis. What do you do?\"", answer: "\"I ask where the support is. If there is none, I say I can't code it, offer a compliant query, and write down the exchange. If it continues I go to compliance. I'd explain it calmly: unsupported codes are a False Claims Act risk for the whole organisation.\"", sources: [], verification: TEAM },
+    { id: "h05", type: "qa", level: "Basic", tags: ["hr"], title: "\"How do you keep up with changes?\"", answer: "\"Every October I read the new ICD-10-CM Guidelines and the code addenda; every year the CMS Rate Announcement and mapping files for the HCC model, and the PFS final rule for E/M — this year that meant learning modifier B1 replacing G2211. I keep a one-page change log for the team.\"", sources: [], verification: TEAM },
+    { id: "h06", type: "qa", level: "Basic", tags: ["hr", "remote"], title: "\"Can you work remotely and securely?\"", answer: "\"Yes: approved device and VPN only, a private space, screen locked when away, no printing, and records accessed only for my assigned work. I've followed those rules before and I'm comfortable with access audits.\"", sources: [], verification: TEAM },
+    { id: "h07", type: "qa", level: "Basic", tags: ["hr"], title: "\"Tell me about a mistake you made\"", answer: "\"I once coded a cancer as current from an old problem list. The audit caught it; I traced why — I'd read the list before the assessment — and changed my order: assessment first, every time. Since then I've also added that example to our training deck.\" Pick a real, small, fixed mistake.", sources: [], verification: TEAM },
+    { id: "h08", type: "qa", level: "Basic", tags: ["hr"], title: "\"Do you have questions for us?\"", answer: "Ask three: \"Which HCC model and code year will I be audited against?\", \"How are accuracy and productivity weighted?\", \"Do your chart reviews report deletes as well as adds?\" The last one tells you a lot about the employer's compliance culture.", sources: [], verification: TEAM },
+  ],
+};

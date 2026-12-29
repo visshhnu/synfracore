@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPath, learningPaths } from "@/lib/data/paths";
+import { allLearningPaths, getPath } from "@/lib/data/paths";
+import { REVIEW_ROBOTS } from "@/lib/data/prep/visibility";
 import { resolvePath } from "@/lib/paths/resolve";
 import { roadmaps } from "@/lib/data/navigation";
 import { getTrack } from "@/lib/data/tracks/cybersecurity";
@@ -18,17 +19,18 @@ type Props = { params: Promise<{ role: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return learningPaths.map((p) => ({ role: p.slug }));
+  return allLearningPaths.map((p) => ({ role: p.slug })); // review paths too (noindex)
 }
 
 export async function generateMetadata({ params }: Props) {
   const { role } = await params;
   const path = getPath(role);
-  return pageMetadata({
+  const meta = pageMetadata({
     title: path ? `${path.role} Learning Path — Free` : "Learning path",
     description: path ? `${path.summary} Free, no login needed.` : "Learning path not found.",
     path: `/paths/${role}`,
   });
+  return path?.status ? { ...meta, robots: REVIEW_ROBOTS } : meta;
 }
 
 export default async function PathPage({ params }: Props) {

@@ -1,0 +1,25 @@
+{
+  "icd10cmOrderSubset": {
+    "file": "data/hcc-em/icd10cm-order-2027-subset.txt",
+    "sha256": "07b2b7b6a68fd0da64e72fcb396f74d3ac9712ec820670343d697a16a67818ff",
+    "cutFrom": "icd10cm-order-2027.txt (in icd10cm-code-descriptions-2027.zip; file dated 2026-06-03)",
+    "fullFileSha256": "38981fb2c1226e2b92393cef7d921d2293494dd184b5ad039dde08e4b364265f",
+    "fullFileBytes": 14724229,
+    "zipUrl": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip",
+    "zipSha256": "93e3ad6004badf470c55bfe679b748ae88fd9b2b421851e409eec382c7713b9a",
+    "zipBytes": 2192779,
+    "zipLastModified": "2026-06-16T13:20:11Z",
+    "fetchedOn": "2026-12-29",
+    "note": "CDC/NCHS mirror of the FY 2027 files; cms.gov refused automated download. Compare with the CMS zip if the owner downloads it."
+  },
+  "guidelines": {
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf",
+    "sha256": "1f0065b609b678e98f85bf047b3b012c6a88ba3222e42be2f2435889e05738ab",
+    "readOn": "2026-12-29"
+  },
+  "v28Mapping": {
+    "status": "pending",
+    "expectedFile": "data/hcc-em/v28-2027-subset.tsv",
+    "source": "CMS 2027 Model Software / ICD-10 Mappings (cms.gov, owner download)"
+  }
+}

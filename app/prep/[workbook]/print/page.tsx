@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getWorkbook, prepWorkbooks } from "@/lib/data/prep";
+import { allPrepWorkbooks, getWorkbook } from "@/lib/data/prep";
+import { REVIEW_ROBOTS } from "@/lib/data/prep/visibility";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
 import { bannerText } from "@/lib/data/prep/review";
@@ -14,12 +15,12 @@ type Props = { params: Promise<{ workbook: string }> };
 // its parts (/prep/<wb>/print/<part>); any other workbook prints whole here.
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return prepWorkbooks.map((w) => ({ workbook: w.slug }));
+  return allPrepWorkbooks.map((w) => ({ workbook: w.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const w = getWorkbook((await params).workbook);
-  return { ...pageMetadata({ title: `${w?.title ?? "Prep workbook"} — printable`, description: w?.summary ?? "", path: `/prep/${w?.slug ?? ""}/print` }), robots: { index: false, follow: true } };
+  return { ...pageMetadata({ title: `${w?.title ?? "Prep workbook"} — printable`, description: w?.summary ?? "", path: `/prep/${w?.slug ?? ""}/print` }), robots: w?.status ? REVIEW_ROBOTS : { index: false, follow: true } };
 }
 
 export default async function PrintPage({ params }: Props) {

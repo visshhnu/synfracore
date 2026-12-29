@@ -107,10 +107,15 @@ export type ChartItem = ItemBase & {
   task: string;
   codes: ChartCode[];
   findings: string[];
+  /** Heading over `findings` (default "OASIS / POC findings", the Home
+   * Health charts). PREP17 uses "HCCs, MDM and E/M level". */
+  findingsLabel?: string;
   scoring: string;
   /** The Practice EMR case for the same skill (/emr-practice/<id>). Linked,
-   * never copied. `related` when the topic matches but the case differs. */
-  emrCase: { id: string; title: string; related?: boolean };
+   * never copied. `related` when the topic matches but the case differs.
+   * Required on Home Health charts (check:prep); PREP17's HCC/E/M charts
+   * have no matching EMR case (the Practice EMR is home health only). */
+  emrCase?: { id: string; title: string; related?: boolean };
 };
 
 /** A practice task: question → (click path) → solution code → the verified
@@ -180,9 +185,19 @@ export type ExpertReview = {
   items?: string[];
 };
 
+/** PREP17 (2026-12-29): a workbook waiting for expert sign-off. Its pages
+ * build (so the reviewer can read them) but it is not listed or linked
+ * anywhere: no /prep or /interview card, no entry-point card, no path card,
+ * no link from another workbook, not in the sitemap, pages `noindex`
+ * (lib/data/prep/visibility.ts; enforced by check:prep and each review
+ * workbook's guard). Launch = delete the `status` line. */
+export type PublishStatus = "review";
+
 export type PrepWorkbook = {
   /** Lowercase kebab (URL segment, lesson_progress.technology_slug). */
   slug: string;
+  /** "review": hidden until expert sign-off (see PublishStatus). */
+  status?: PublishStatus;
   title: string;
   /** One-line description for the index card and metadata. */
   summary: string;

@@ -156,7 +156,7 @@ function ChartKey({ item }: { item: ChartItem }) {
           }} />
         </>
       )}
-      <div className="prep-label">OASIS / POC findings</div>
+      <div className="prep-label">{item.findingsLabel ?? "OASIS / POC findings"}</div>
       <ul style={{ margin: "4px 0", paddingLeft: "20px", fontSize: "14px", lineHeight: 1.7, color: "var(--text-2)" }}>
         {item.findings.map((f, i) => <li key={i}>{inline(f)}</li>)}
       </ul>
@@ -183,10 +183,12 @@ function ChartBody({ item, expanded }: { item: ChartItem; expanded: boolean }) {
           </details>
         </>
       )}
-      <div className="no-print" style={{ fontSize: "13px", marginTop: "10px" }}>
-        {item.emrCase.related ? "Related Practice EMR case: " : "Practise the same skill in the Practice EMR: "}
-        <Link href={`/emr-practice/${item.emrCase.id}`} prefetch={false}>{item.emrCase.title} →</Link>
-      </div>
+      {item.emrCase && (
+        <div className="no-print" style={{ fontSize: "13px", marginTop: "10px" }}>
+          {item.emrCase.related ? "Related Practice EMR case: " : "Practise the same skill in the Practice EMR: "}
+          <Link href={`/emr-practice/${item.emrCase.id}`} prefetch={false}>{item.emrCase.title} →</Link>
+        </div>
+      )}
     </div>
   );
 }

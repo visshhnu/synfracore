@@ -300,6 +300,25 @@ export const EXPECTED = {
   },
   // PREP16, from the task file's table (20 sections + the mock; the task file's
   // "about 185 items" is superseded by its own per-section table, 221 items).
+  // PREP17, from the task file (docs/tasks, 15 sections incl. the mock).
+  "hcc-em": {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    "icd10-risk": { items: 16, prefixed: { prefix: "d", count: 16 } },
+    "ra-basics": { items: 16, prefixed: { prefix: "r", count: 16 } },
+    "v28-py2027": { items: 12, prefixed: { prefix: "v", count: 12 } },
+    documentation: { items: 16, prefixed: { prefix: "m", count: 16 } },
+    audits: { items: 12, prefixed: { prefix: "a", count: 12 } },
+    "em-foundations": { items: 16, prefixed: { prefix: "e", count: 16 } },
+    "em-practice": { items: 16, prefixed: { prefix: "x", count: 16 } },
+    charts: { items: 8, prefixed: { prefix: "c", count: 8 } }, // c01–c08
+    "charts-2": { items: 7, prefixed: { prefix: "c", count: 7 } }, // c09–c15 (split for page weight)
+    "tools-ai": { items: 8, prefixed: { prefix: "t", count: 8 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "q", count: 35 } },
+    "coding-tests": { items: 4, prefixed: { prefix: "ct", count: 4 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 4 },
+  },
   "qa-automation": {
     "one-hour-plan": { items: 1 },
     doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
@@ -389,7 +408,7 @@ export const RESULT_COPIES = [
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
 const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl|py|mjs|ts|yml)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40, "qa-automation": 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40, "qa-automation": 40, "hcc-em": 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -566,7 +585,8 @@ export function checkWorkbooks(workbooks, ctx) {
         }
         if (item.type === "chart") {
           if (!item.chart?.length || !item.task?.trim() || !item.findings?.length || !item.scoring?.trim()) p(I, "chart needs an excerpt, task, findings and scoring");
-          if (!item.emrCase?.id || !emrCaseIds.has(item.emrCase.id)) p(I, `Practice EMR case "${item.emrCase?.id}" does not exist`);
+          // PREP17: the Practice EMR is home health only, so only Home Health charts must link a case; a link given anywhere must exist.
+          if ((w.slug === "home-health" || item.emrCase) && (!item.emrCase?.id || !emrCaseIds.has(item.emrCase.id))) p(I, `Practice EMR case "${item.emrCase?.id}" does not exist`);
           // 9. Answer-key codes: billable, with a description from the code list.
           for (const c of item.codes ?? []) {
             if (!c.position?.trim() || !c.why?.trim()) p(I, "a code row needs a position and a reason");
@@ -781,7 +801,7 @@ function buildContext() {
   const { SDOH_ITEM_CODE } = loadModule(join(ROOT, "lib/emr-practice/sdohRules.ts"));
   const { CODE_DESCRIPTIONS } = loadModule(join(ROOT, "lib/data/prep/codeDescriptions.ts"));
   const { emrCases } = loadModule(join(ROOT, "lib/data/emr/index.ts"));
-  const { practiceSets } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
+  const { allPracticeSets: practiceSets } = loadModule(join(ROOT, "lib/data/practice/index.ts"));
   const deny = JSON.parse(readFileSync(join(ROOT, "scripts/prep/pii-denylist.json"), "utf8"));
   if (!Array.isArray(deny.sha256) || deny.sha256.some((h) => !/^[0-9a-f]{64}$/.test(h))) throw new Error("pii-denylist.json: sha256 must be an array of 64-char hex hashes");
 
@@ -817,8 +837,14 @@ export function checkEntryPoints(entryLinks, workbooks, { resolves, emrCaseIds }
   // Phase 7: the /interview strip's curated order.
   for (const slug of featured) if (!slugs.has(slug)) problems.push(`featured: PREP_INTERVIEW_FEATURED names unknown workbook "${slug}"`);
   if (new Set(featured).size !== featured.length) problems.push("featured: PREP_INTERVIEW_FEATURED has a duplicate slug");
-  // PREP13 (owner, 2026-12-25): /interview shows every workbook, so every workbook must be listed.
-  if (featured.length) for (const slug of slugs) if (!featured.includes(slug)) problems.push(`featured: workbook "${slug}" is missing from PREP_INTERVIEW_FEATURED (/interview shows every workbook)`);
+  // PREP17: a workbook in expert review is listed nowhere: not featured, and its status is "review" or absent.
+  const inReview = new Set(workbooks.filter((w) => w.status).map((w) => w.slug));
+  for (const w of workbooks) if (w.status !== undefined && w.status !== "review") problems.push(`review gate: workbook "${w.slug}" has unknown status "${w.status}" (only "review")`);
+  for (const slug of featured) if (inReview.has(slug)) problems.push(`review gate: workbook "${slug}" is in review but listed in PREP_INTERVIEW_FEATURED`);
+  // (A listed workbook may carry a prepared link to a review page: the
+  // workbook page drops it through visibleLinks; test:prep-hcc-em checks that.)
+  // PREP13 (owner, 2026-12-25): /interview shows every workbook, so every listed workbook must be featured.
+  if (featured.length) for (const slug of slugs) if (!inReview.has(slug) && !featured.includes(slug)) problems.push(`featured: workbook "${slug}" is missing from PREP_INTERVIEW_FEATURED (/interview shows every workbook)`);
   const linked = new Set();
   for (const [path, value] of Object.entries(entryLinks)) {
     if (!resolves(path)) problems.push(`entry link: page "${path}" does not resolve to a real page`);
@@ -1095,7 +1121,8 @@ ${body}
 
 const args = process.argv.slice(2);
 if (args[0] === "--hash-file") { hashFile(args[1]); process.exit(0); }
-const { prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
+// PREP17: every workbook, review ones included (they build, so they are checked in full).
+const { allPrepWorkbooks: prepWorkbooks } = loadModule(join(ROOT, "lib/data/prep/index.ts"));
 if (args.includes("--write-code-descriptions")) { writeCodeDescriptions(prepWorkbooks); process.exit(0); }
 const ctx = buildContext();
 // Phase 7: hub fields + review records (same module the pages use).

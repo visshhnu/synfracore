@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPracticeSet, getAllPracticeSlugs } from "@/lib/data/practice";
+import { REVIEW_ROBOTS } from "@/lib/data/prep/visibility";
 import { getAcademy } from "@/lib/data/academies";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSeoOverride } from "@/lib/data/seoOverrides";
@@ -25,11 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const override = getSeoOverride(`/practice/${slug}`);
   const defaultDescription = `${set.questions.length} original, free practice questions on ${set.examName ?? set.title}. No login, no time limit — check your answer and see the explanation instantly.`;
 
-  return pageMetadata({
+  const meta = pageMetadata({
     title: override?.title ?? set.title,
     description: override?.description ?? defaultDescription,
     path: `/practice/${slug}`,
   });
+  return set.status ? { ...meta, robots: REVIEW_ROBOTS } : meta;
 }
 
 export default async function PracticeSetPage({ params }: Props) {

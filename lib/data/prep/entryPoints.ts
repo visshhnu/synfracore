@@ -1,13 +1,16 @@
 // Phase 5 (2026-12-19): where the prep workbooks are linked from outside
 // /prep. Pure data + lookups, no DOM; scripts/check-prep.mjs checks that
 // every path here is a real page and every workbook slug exists.
-import { getWorkbook, prepWorkbooks, workbookItemIds } from "./index";
+import { getWorkbook, isListedWorkbook, prepWorkbooks, workbookItemIds } from "./index";
 
 /** Site page → the workbook(s) its callout cards link to (a list shows
  * one card per workbook, in that order). */
 export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
-  "/roadmaps/healthcare-coder": "home-health",
+  // PREP17: hcc-em is prepared here but prepCard() shows no card while it is in review.
+  "/roadmaps/healthcare-coder": ["home-health", "hcc-em"],
   "/academies/healthcare/home-health-coding": "home-health",
+  "/academies/healthcare/coding-guidelines": "hcc-em",
+  "/academies/healthcare/cpt": "hcc-em",
   "/roadmaps/data-analyst": ["mis", "data-engineer"], // PREP14: the data engineer workbook as the next step
   "/roadmaps/mis-executive": "mis",
   "/academies/data/mis-overview": "mis",
@@ -91,7 +94,8 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
 export type PrepCard = { slug: string; title: string; tagline: string; items: number; color: string };
 
 export function prepCard(slug: string): PrepCard | undefined {
-  const w = getWorkbook(slug);
+  // A workbook in expert review gets no card anywhere (PREP17).
+  const w = isListedWorkbook(slug) ? getWorkbook(slug) : undefined;
   return w && { slug: w.slug, title: w.title, tagline: w.tagline, items: workbookItemIds(w).length, color: w.color };
 }
 
@@ -117,8 +121,8 @@ export function featuredPrepCards(n = 3): PrepCard[] {
 export function practiceChartForEmrCase(caseId: string): { href: string; title: string; related: boolean } | undefined {
   for (const section of getWorkbook("home-health")?.sections ?? []) {
     for (const item of section.items) {
-      if (item.type === "chart" && item.emrCase.id === caseId) {
-        return { href: `/prep/home-health/${section.slug}#${item.id}`, title: item.title, related: Boolean(item.emrCase.related) };
+      if (item.type === "chart" && item.emrCase?.id === caseId) {
+        return { href: `/prep/home-health/${section.slug}#${item.id}`, title: item.title, related: Boolean(item.emrCase?.related) };
       }
     }
   }

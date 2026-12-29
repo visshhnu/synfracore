@@ -34,17 +34,19 @@ function loadModule(root, entryPoint) {
  * against, now reusable by any other script with the same kind of href. */
 export function createResolver(root) {
   const { educationBoards } = loadModule(root, join(root, "lib/data/education.ts"));
-  const { practiceSets } = loadModule(root, join(root, "lib/data/practice/index.ts"));
+  const { allPracticeSets: practiceSets } = loadModule(root, join(root, "lib/data/practice/index.ts"));
   const { interviewRoles } = loadModule(root, join(root, "lib/data/interview-bank/index.ts"));
   const { academies } = loadModule(root, join(root, "lib/data/academies.ts"));
   const { roadmaps } = loadModule(root, join(root, "lib/data/navigation.ts"));
   const { emrCases } = loadModule(root, join(root, "lib/data/emr/index.ts"));
   const { tracks } = loadModule(root, join(root, "lib/data/tracks/cybersecurity.ts"));
   // Learning paths (/paths, /paths/<role>), Phase 8.
-  const { learningPaths } = loadModule(root, join(root, "lib/data/paths/index.ts"));
-  const learningPathUrls = new Set(["/paths", ...learningPaths.map((p) => `/paths/${p.slug}`)]);
+  // PREP17: pages in expert review build too, so they resolve (the review
+  // guard, not the resolver, keeps listed pages from linking to them).
+  const { allLearningPaths } = loadModule(root, join(root, "lib/data/paths/index.ts"));
+  const learningPathUrls = new Set(["/paths", ...allLearningPaths.map((p) => `/paths/${p.slug}`)]);
   // Prep workbooks (/prep, /prep/<wb>, /prep/<wb>/<section>, /prep/<wb>/print).
-  const { prepWorkbooks } = loadModule(root, join(root, "lib/data/prep/index.ts"));
+  const { allPrepWorkbooks: prepWorkbooks } = loadModule(root, join(root, "lib/data/prep/index.ts"));
   // Phase 3: print parts (/prep/<wb>/print/<part>) too.
   const prepPaths = new Set(["/prep", ...prepWorkbooks.flatMap((w) => [
     `/prep/${w.slug}`, `/prep/${w.slug}/print`,

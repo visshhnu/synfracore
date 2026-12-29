@@ -1,7 +1,10 @@
 // Phase 8: the learning paths. Existing content only — see types.ts.
 import type { LearningPath } from "./types";
 
-export const learningPaths: LearningPath[] = [
+/** Every path, including any in expert review (status "review"): the
+ * /paths/<slug> pages build from this. Hubs, roadmaps, the sitemap and the
+ * dashboard read `learningPaths` (listed only). */
+export const allLearningPaths: LearningPath[] = [
   {
     slug: "mis-executive",
     role: "MIS Executive",
@@ -247,13 +250,42 @@ export const learningPaths: LearningPath[] = [
       { kind: "mock", title: "QA & Test Automation mock test", set: "prep-qa-automation-mock" },
     ],
   },
+  // PREP17 (2026-12-29): prepared, HIDDEN while the hcc-em workbook is in
+  // coder review (status "review": page builds noindex; no hub, roadmap,
+  // sitemap or dashboard entry). check:paths allows one path per roadmap and
+  // healthcare-coder already has home-health-coder, so `roadmap` below is a
+  // placeholder that no roadmap page reads while this is in review. Proposed
+  // for launch (owner decision, check:paths unchanged): a new roadmap
+  // "risk-adjustment-coder" in lib/data/navigation.ts, then set roadmap to it.
+  {
+    slug: "hcc-em-coder",
+    status: "review",
+    role: "Risk Adjustment & E/M Coder",
+    summary: "From the ICD-10-CM, coding guidelines and CPT lessons to the Risk Adjustment (HCC) & E/M workbook — V28, documentation, audits, E/M levels and 15 practice charts — and its mock test.",
+    color: "#F43F5E",
+    roadmap: "healthcare-coder",
+    steps: [
+      { kind: "lessons", title: "ICD-10-CM", academy: "healthcare", technology: "icd-10-cm", sections: ["overview", "fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Coding guidelines", academy: "healthcare", technology: "coding-guidelines", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "CPT and E/M", academy: "healthcare", technology: "cpt", sections: ["fundamentals", "intermediate"] },
+      { kind: "prep", title: "Workbook: plan, doubts, ICD-10-CM and risk adjustment basics", workbook: "hcc-em", part: "coding" },
+      { kind: "prep", title: "Workbook: V28, documentation and audits", workbook: "hcc-em", part: "hcc-compliance" },
+      { kind: "prep", title: "Workbook: E/M foundations and practice", workbook: "hcc-em", part: "em" },
+      { kind: "prep", title: "Workbook: chart scenarios", workbook: "hcc-em", part: "charts" },
+      { kind: "prep", title: "Workbook: tools, interview, tests, HR and study plan", workbook: "hcc-em", part: "interview" },
+      { kind: "mock", title: "Risk Adjustment & E/M mock test", set: "prep-hcc-em-mock" },
+    ],
+  },
 ];
 
+/** Listed paths only (no status): what every hub and link reads. */
+export const learningPaths: LearningPath[] = allLearningPaths.filter((p) => !p.status);
+
 export function getPath(slug: string): LearningPath | undefined {
-  return learningPaths.find((p) => p.slug === slug);
+  return allLearningPaths.find((p) => p.slug === slug);
 }
 
-/** The path a roadmap page links to, if any. */
+/** The path a roadmap page links to, if any (listed paths only). */
 export function pathForRoadmap(roadmap: string): LearningPath | undefined {
   return learningPaths.find((p) => p.roadmap === roadmap);
 }

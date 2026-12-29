@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getSection, getWorkbook, prepWorkbooks } from "@/lib/data/prep";
+import { allPrepWorkbooks, getSection, getWorkbook } from "@/lib/data/prep";
+import { REVIEW_ROBOTS } from "@/lib/data/prep/visibility";
 import { itemLabel, itemSearchText } from "@/lib/data/prep/present";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
@@ -15,17 +16,18 @@ type Props = { params: Promise<{ workbook: string; section: string }> };
 // Static, prerendered (see app/prep/page.tsx). Unknown slugs 404.
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return prepWorkbooks.flatMap((w) => w.sections.map((s) => ({ workbook: w.slug, section: s.slug })));
+  return allPrepWorkbooks.flatMap((w) => w.sections.map((s) => ({ workbook: w.slug, section: s.slug })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { workbook, section } = await params;
   const w = getWorkbook(workbook), s = getSection(workbook, section);
-  return pageMetadata({
+  const meta = pageMetadata({
     title: s && w ? `${s.title} — ${w.title}` : "Prep workbook",
     description: s ? s.intro.replace(/[*_`]/g, "") : "Interview prep workbook section.",
     path: `/prep/${workbook}/${section}`,
   });
+  return w?.status ? { ...meta, robots: REVIEW_ROBOTS } : meta;
 }
 
 export default async function SectionPage({ params }: Props) {

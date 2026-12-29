@@ -1,0 +1,66 @@
+01952 C61     1 Malignant neoplasm of prostate                               Malignant neoplasm of prostate
+04315 E1122   1 Type 2 diabetes mellitus w diabetic chronic kidney disease   Type 2 diabetes mellitus with diabetic chronic kidney disease
+04395 E1142   1 Type 2 diabetes mellitus with diabetic polyneuropathy        Type 2 diabetes mellitus with diabetic polyneuropathy
+04409 E11621  1 Type 2 diabetes mellitus with foot ulcer                     Type 2 diabetes mellitus with foot ulcer
+04418 E1165   1 Type 2 diabetes mellitus with hyperglycemia                  Type 2 diabetes mellitus with hyperglycemia
+04421 E119    1 Type 2 diabetes mellitus without complications               Type 2 diabetes mellitus without complications
+04756 E6601   1 Morbid (severe) obesity due to excess calories               Morbid (severe) obesity due to excess calories
+04762 E6681   0 Obesity class                                                Obesity class
+04765 E66813  1 Obesity, class 3                                             Obesity, class 3
+04767 E669    1 Obesity, unspecified                                         Obesity, unspecified
+05000 E785    1 Hyperlipidemia, unspecified                                  Hyperlipidemia, unspecified
+05232 F0390   1 Unsp dementia, unsp severity, without beh/psych/mood/anx     Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+05240 F03A0   1 Unspecified dementia, mild, without beh/psych/mood/anx       Unspecified dementia, mild, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+05311 F102    0 Alcohol dependence                                           Alcohol dependence
+05312 F1020   1 Alcohol dependence, uncomplicated                            Alcohol dependence, uncomplicated
+05946 F322    1 Major depressv disord, single epsd, sev w/o psych features   Major depressive disorder, single episode, severe without psychotic features
+05954 F32A    1 Depression, unspecified                                      Depression, unspecified
+05956 F330    1 Major depressive disorder, recurrent, mild                   Major depressive disorder, recurrent, mild
+05957 F331    1 Major depressive disorder, recurrent, moderate               Major depressive disorder, recurrent, moderate
+05958 F332    1 Major depressv disorder, recurrent severe w/o psych features Major depressive disorder, recurrent severe without psychotic features
+11589 I10     1 Essential (primary) hypertension                             Essential (primary) hypertension
+11591 I110    1 Hypertensive heart disease with heart failure                Hypertensive heart disease with heart failure
+11595 I129    1 Hypertensive chronic kidney disease w stg 1-4/unsp chr kdny  Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+11597 I130    1 Hyp hrt & chr kdny dis w hrt fail and stg 1-4/unsp chr kdny  Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+11621 I209    1 Angina pectoris, unspecified                                 Angina pectoris, unspecified
+11665 I2510   1 Athscl heart disease of native coronary artery w/o ang pctrs Atherosclerotic heart disease of native coronary artery without angina pectoris
+11671 I25119  1 Athscl heart disease of native cor art w unsp ang pctrs      Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris
+11672 I252    1 Old myocardial infarction                                    Old myocardial infarction
+11898 I4891   1 Unspecified atrial fibrillation                              Unspecified atrial fibrillation
+11916 I50     0 Heart failure                                                Heart failure
+11926 I5032   1 Chronic diastolic (congestive) heart failure                 Chronic diastolic (congestive) heart failure
+11944 I509    1 Heart failure, unspecified                                   Heart failure, unspecified
+12000 I63     0 Cerebral infarction                                          Cerebral infarction
+12116 I639    1 Cerebral infarction, unspecified                             Cerebral infarction, unspecified
+12175 I69     0 Sequelae of cerebrovascular disease                          Sequelae of cerebrovascular disease
+12321 I6930   1 Unspecified sequelae of cerebral infarction                  Unspecified sequelae of cerebral infarction
+12350 I69351  1 Hemiplga following cerebral infrc aff right dominant side    Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side
+13591 J441    1 Chronic obstructive pulmonary disease w (acute) exacerbation Chronic obstructive pulmonary disease with (acute) exacerbation
+13595 J449    1 Chronic obstructive pulmonary disease, unspecified           Chronic obstructive pulmonary disease, unspecified
+13804 J9611   1 Chronic respiratory failure with hypoxia                     Chronic respiratory failure with hypoxia
+15914 L97512  1 Non-prs chronic ulcer oth prt right foot w fat layer exposed Non-pressure chronic ulcer of other part of right foot with fat layer exposed
+16903 M069    1 Rheumatoid arthritis, unspecified                            Rheumatoid arthritis, unspecified
+25032 N18     0 Chronic kidney disease (CKD)                                 Chronic kidney disease (CKD)
+25035 N183    0 Chronic kidney disease, stage 3 (moderate)                   Chronic kidney disease, stage 3 (moderate)
+25036 N1830   1 Chronic kidney disease, stage 3 unspecified                  Chronic kidney disease, stage 3 unspecified
+25037 N1831   1 Chronic kidney disease, stage 3a                             Chronic kidney disease, stage 3a
+25038 N1832   1 Chronic kidney disease, stage 3b                             Chronic kidney disease, stage 3b
+25039 N184    1 Chronic kidney disease, stage 4 (severe)                     Chronic kidney disease, stage 4 (severe)
+31607 R9720   1 Elevated prostate specific antigen [PSA]                     Elevated prostate specific antigen [PSA]
+97524 Z6841   1 Body mass index [BMI] 40.0-44.9, adult                       Body mass index [BMI] 40.0-44.9, adult
+97693 Z7901   1 Long term (current) use of anticoagulants                    Long term (current) use of anticoagulants
+97698 Z794    1 Long term (current) use of insulin                           Long term (current) use of insulin
+97713 Z79631  1 Long term (current) use of antimetabolite agent              Long term (current) use of antimetabolite agent
+97726 Z7984   1 Long term (current) use of oral hypoglycemic drugs           Long term (current) use of oral hypoglycemic drugs
+97727 Z7985   1 Lng trm (crnt) use injectable non-insulin antidiabetic drugs Long-term (current) use of injectable non-insulin antidiabetic drugs
+97732 Z80     0 Family history of primary malignant neoplasm                 Family history of primary malignant neoplasm
+97739 Z8042   1 Family history of malignant neoplasm of prostate             Family history of malignant neoplasm of prostate
+97813 Z85     0 Personal history of malignant neoplasm                       Personal history of malignant neoplasm
+97853 Z8546   1 Personal history of malignant neoplasm of prostate           Personal history of malignant neoplasm of prostate
+97893 Z86     0 Personal history of certain other diseases                   Personal history of certain other diseases
+97941 Z8673   1 Prsnl hx of TIA (TIA), and cereb infrc w/o resid deficits    Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits
+97944 Z87     0 Personal history of other diseases and conditions            Personal history of other diseases and conditions
+98015 Z87891  1 Personal history of nicotine dependence                      Personal history of nicotine dependence
+98085 Z89511  1 Acquired absence of right leg below knee                     Acquired absence of right leg below knee
+98394 Z992    1 Dependence on renal dialysis                                 Dependence on renal dialysis
+98397 Z9981   1 Dependence on supplemental oxygen                            Dependence on supplemental oxygen

@@ -13,11 +13,23 @@ import { soc } from "./soc";
 import { dataEngineer } from "./data-engineer";
 import { aiEngineer } from "./ai-engineer";
 import { qaAutomation } from "./qa-automation";
+import { hccEm } from "./hcc-em";
 
-export const prepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops, k8sOpenshift, cloud, aiDevops, soc, dataEngineer, aiEngineer, qaAutomation];
+/** Every workbook, including any in expert review (status "review"): the
+ * /prep/<wb> pages build from this, and getWorkbook reads it. */
+export const allPrepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops, k8sOpenshift, cloud, aiDevops, soc, dataEngineer, aiEngineer, qaAutomation, hccEm];
+
+/** Listed workbooks only (no status): every hub, card, sitemap and
+ * dashboard list reads this, so a review workbook appears nowhere. */
+export const prepWorkbooks: PrepWorkbook[] = allPrepWorkbooks.filter((w) => !w.status);
 
 export function getWorkbook(slug: string): PrepWorkbook | undefined {
-  return prepWorkbooks.find((w) => w.slug === slug);
+  return allPrepWorkbooks.find((w) => w.slug === slug);
+}
+
+/** False for a workbook in expert review. */
+export function isListedWorkbook(slug: string): boolean {
+  return prepWorkbooks.some((w) => w.slug === slug);
 }
 
 export function getSection(workbook: string, section: string): PrepSection | undefined {

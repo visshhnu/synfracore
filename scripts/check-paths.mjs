@@ -38,7 +38,12 @@ function loadModule(entryPoint) {
   }
 }
 
-const { learningPaths } = loadModule(join(ROOT, "lib/data/paths/index.ts"));
+const { learningPaths, allLearningPaths } = loadModule(join(ROOT, "lib/data/paths/index.ts"));
+// PREP17: a path in expert review (status "review") is not listed anywhere,
+// so the rules above run on listed paths only; each review path's own steps
+// are still checked, alone (the one-path-per-roadmap rule is unchanged and
+// applies when it launches). test:prep-hcc-em checks it stays hidden.
+const reviewPaths = allLearningPaths.filter((p) => p.status);
 const { STEP_ORDER } = loadModule(join(ROOT, "lib/data/paths/types.ts"));
 const { resolvePath } = loadModule(join(ROOT, "lib/paths/resolve.ts"));
 const { unitKeys } = loadModule(join(ROOT, "lib/paths/progress.ts"));
@@ -170,12 +175,15 @@ if (process.argv.includes("--self-test")) {
   selfTest();
 } else {
   const { pathForRoadmap } = loadModule(join(ROOT, "lib/data/paths/index.ts"));
-  const problems = [...checkPaths(learningPaths, ctx), ...checkRoadmapLinks(learningPaths, pathForRoadmap)];
+  const problems = [
+    ...checkPaths(learningPaths, ctx), ...checkRoadmapLinks(learningPaths, pathForRoadmap),
+    ...reviewPaths.flatMap((p) => checkPaths([p], ctx).map((m) => `(in review) ${m}`)),
+  ];
   if (problems.length) {
     console.error(`check:paths — ${problems.length} problem(s):`);
     for (const m of problems) console.error(`  - ${m}`);
     process.exit(1);
   }
   const units = learningPaths.map((p) => `${p.slug} ${resolvePath(p).length} steps / ${resolvePath(p).reduce((n, s) => n + unitKeys(s).length, 0)} units`);
-  console.log(`check:paths — ${learningPaths.length} paths OK (${units.join("; ")}).`);
+  console.log(`check:paths — ${learningPaths.length} paths OK (${units.join("; ")}); ${reviewPaths.length} in review, steps OK (${reviewPaths.map((p) => p.slug).join(", ") || "none"}).`);
 }

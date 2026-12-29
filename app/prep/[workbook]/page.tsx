@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getWorkbook, prepWorkbooks } from "@/lib/data/prep";
+import { allPrepWorkbooks, getWorkbook } from "@/lib/data/prep";
+import { REVIEW_ROBOTS, visibleLinks } from "@/lib/data/prep/visibility";
 import { sectionCountLabel } from "@/lib/data/prep/present";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
@@ -17,12 +18,13 @@ const size = (bytes: number) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed
 // Static, prerendered (see app/prep/page.tsx). Unknown slugs 404.
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return prepWorkbooks.map((w) => ({ workbook: w.slug }));
+  return allPrepWorkbooks.map((w) => ({ workbook: w.slug })); // review workbooks too (noindex)
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const w = getWorkbook((await params).workbook);
-  return pageMetadata({ title: w?.title ?? "Prep workbook", description: w?.summary ?? "Interview prep workbook.", path: `/prep/${w?.slug ?? ""}` });
+  const meta = pageMetadata({ title: w?.title ?? "Prep workbook", description: w?.summary ?? "Interview prep workbook.", path: `/prep/${w?.slug ?? ""}` });
+  return w?.status ? { ...meta, robots: REVIEW_ROBOTS } : meta;
 }
 
 export default async function WorkbookPage({ params }: Props) {
@@ -71,7 +73,7 @@ export default async function WorkbookPage({ params }: Props) {
         <Link href={`/prep/${w.slug}/print`} style={{ color: w.color, fontWeight: 600 }}>{w.printParts ? `Printable version in ${w.printParts.length} parts (all answers open)` : "Printable version (all answers open)"}</Link>
         <div style={{ marginTop: "8px" }}>
           Also on SynfraCore:{" "}
-          {w.links.map((l, i) => (
+          {visibleLinks(w.links, Boolean(w.status)).map((l, i) => (
             <span key={l.href}>{i > 0 && " · "}<Link href={l.href} style={{ color: "var(--text-3)" }}>{l.label}</Link></span>
           ))}
         </div>

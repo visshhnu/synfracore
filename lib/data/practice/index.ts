@@ -37,8 +37,12 @@ import { prepSocMock } from "./sets/prep-soc-mock";
 import { prepDataEngineerMock } from "./sets/prep-data-engineer-mock";
 import { prepAiEngineerMock } from "./sets/prep-ai-engineer-mock";
 import { prepQaAutomationMock } from "./sets/prep-qa-automation-mock";
+import { prepHccEmMock } from "./sets/prep-hcc-em-mock";
 
-export const practiceSets: PracticeSet[] = [
+/** Every set, including any in expert review (status "review"): the
+ * /practice/<slug> pages build from this. The hub, sitemap and Daily pool
+ * read `practiceSets` (listed only). */
+export const allPracticeSets: PracticeSet[] = [
   homeHealthIcd10Practice,
   oasisPocPractice,
   prometheusPcaPractice,
@@ -73,7 +77,11 @@ export const practiceSets: PracticeSet[] = [
   prepDataEngineerMock,
   prepAiEngineerMock,
   prepQaAutomationMock,
+  prepHccEmMock, // PREP17: status "review" (hidden until coder sign-off)
 ];
+
+/** Listed sets only (no status). */
+export const practiceSets: PracticeSet[] = allPracticeSets.filter((s) => !s.status);
 
 // SEC1 Stage 3: timed mock exams. Validated like every set (the sets folder
 // is what validate:practice reads) but deliberately NOT in practiceSets:
@@ -86,11 +94,12 @@ export function getMockExamSet(slug: string): PracticeSet | undefined {
 }
 
 export function getPracticeSet(slug: string): PracticeSet | undefined {
-  return practiceSets.find((s) => s.slug === slug);
+  return allPracticeSets.find((s) => s.slug === slug);
 }
 
+/** Every page to build, review sets included (they are noindex). */
 export function getAllPracticeSlugs(): string[] {
-  return practiceSets.map((s) => s.slug);
+  return allPracticeSets.map((s) => s.slug);
 }
 
 export function getPracticeSetsByAcademy(): Map<string, PracticeSet[]> {

@@ -44,4 +44,7 @@ export type PracticeSet = {
   /** Show the "Premium · Free during launch" label (premium option B, owner
    * 2026-12-18): a label only — no gating, the set stays free and public. */
   premiumLabel?: boolean;
+  /** PREP17: "review" while its workbook is in expert review: the page
+   * builds (noindex) but /practice, the sitemap and the Daily pool skip it. */
+  status?: "review";
 };

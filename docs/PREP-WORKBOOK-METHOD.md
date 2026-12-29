@@ -352,7 +352,8 @@ Rules:
 
 ## 5. Healthcare review gate
 
-Applies to a workbook with `healthcare: true` (today: `home-health`).
+Applies to a workbook with `healthcare: true` (today: `home-health`, and
+`hcc-em` in review).
 
 1. **Banner until an expert review is recorded:** "Fictional patients. Not
    yet reviewed by a certified coder." (owner spec, Phase 2).
@@ -407,6 +408,34 @@ Applies to a workbook with `healthcare: true` (today: `home-health`).
    check 10).
 7. **BCHHC exam-bank tables and the 10 BCHHC mock papers are permanently
    off-limits.** Never read, reuse or write them from a workbook.
+8. **Hidden until sign-off: `status: "review"` (PREP17, 2026-12-29).** A
+   workbook that needs an outside expert's sign-off before launch is built
+   and published but **not listed anywhere**. One optional field,
+   `status?: "review"`, on `PrepWorkbook`, `PracticeSet` and
+   `LearningPath` (the only allowed value; `check:prep` fails on any other).
+   - **Registries split into all vs listed:** `allPrepWorkbooks` /
+     `prepWorkbooks`, `allPracticeSets` / `practiceSets`,
+     `allLearningPaths` / `learningPaths`. Listed = no `status`. Pages
+     build from the "all" lists (so the URL works for the reviewer); hubs,
+     cards, `/interview`, the sitemap and `pathForRoadmap` read only the
+     listed ones.
+   - **What a review page gets:** `robots: REVIEW_ROBOTS` (noindex,
+     nofollow; `lib/data/prep/visibility.ts`) on the workbook, section,
+     print, mock and path pages. `prepCard()` returns nothing for it, and
+     `visibleLinks()` drops links to it from listed workbooks (so the Home
+     Health workbook's prepared link stays hidden).
+   - **Entry points can be prepared ahead** in `entryPoints.ts`; they show
+     nothing while the target is in review.
+   - **The guard** (`test:prep-hcc-em` for PREP17) checks the gate on the
+     source; its self-test plants a listing, a dropped status, a removed
+     robots tag and a removed link filter **in memory**.
+   - **Launch = delete the `status` line** in the workbook's `index.ts`,
+     its mock set and its path (three one-line deletions in one commit), add
+     it to `PREP_INTERVIEW_FEATURED`, record the review in `reviews`, add
+     hub budgets if the hubs grow, and run predeploy. For PREP17 also pick
+     the path's roadmap (OPS-GUIDE §9).
+   - **check:paths:** a path in review is checked alone ("(in review)"); the
+     one-path-per-roadmap rule counts only listed paths.
 
 ## 6. The checks (all in `npm run predeploy`)
 
@@ -419,6 +448,7 @@ Applies to a workbook with `healthcare: true` (today: `home-health`).
 | `npm run test:prep-k8s-openshift` (+ self-test) | A snapshot task's output differs from its record; a kind script edited without a new run (SHA-256), or its record missing, failed, empty, or showing unexpected error text; a YAML block that does not parse or has no passing `kubectl apply --dry-run=server` record; `bash -n` fails; a recorded task not shown as run, or a run shown without a script |
 | `npm run test:prep-cloud` (+ self-test) | A LocalStack/moto script edited without a new run (SHA-256), or its record missing, failed, empty, carrying a `check`, or showing unexpected error text; a Terraform/Bicep file edited without a new validation, or its record missing, failed or naming the wrong validator; `bash -n` fails; a recorded task not shown as `run-verified`/`validated`, or such a claim without a script/file |
 | `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
+| `npm run test:prep-hcc-em` (+ self-test) | PREP17: section and mock counts; the committed FY 2027 order-file subset (SHA-256, billable, description equals `codeDescriptions.ts`); every HCC claim against the CMS 2027 V28 subset once it is committed (until then any item naming an HCC must be `needs-verification`); the E/M teaching aid (all 64 MDM combinations, data and time thresholds, 99417 units) and every chart's stored level; chart findings labels; every CPT/HCPCS number listed in `data/hcc-em/pfs2027-codes.json` with a source; the review gate (§5 rule 8); the reviewer pack lists every item. Must pass on Node 22 (`.nvmrc`) and 24 |
 | `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
 | `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |
 
@@ -648,6 +678,10 @@ deploy to the owner.
   `lib/data/prep/cloud/index.ts` (role founder, credential AZ-104, items
   `AZURE_ITEMS`, 42 ids); the owner fills the date. The owner adds one when a reviewer has agreed, keeping the
   name and consent outside the repo.
+- **PREP17 `hcc-em` is in review (hidden).** It launches after a BCHH-C
+  coder signs off on `docs/review/PREP17-coder-review.md` and the CMS 2027
+  files (Rate Announcement, ICD-10-to-HCC mapping) are committed and the
+  HCC claims checked; see §5 rule 8 for the launch steps.
 - **Not built yet:** the template folder (`docs/prep-workbook-template/`)
   and the candidate-domains list (both in the original Phase 6 spec).
 - **No CI re-run of the MIS Python tasks** (Phase 0 decision): pandas

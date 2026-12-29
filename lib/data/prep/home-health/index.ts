@@ -38,6 +38,8 @@ export const homeHealth: PrepWorkbook = {
     { label: "Healthcare coder roadmap", href: "/roadmaps/healthcare-coder" },
     { label: "EMR practice cases", href: "/emr-practice" },
     { label: "Interview questions", href: "/interview/home-health-coder" },
+    // PREP17: hidden by visibleLinks() while hcc-em is in coder review.
+    { label: "Risk adjustment & E/M workbook", href: "/prep/hcc-em" },
   ],
   mockTest: { setSlug: "prep-home-health-mock", title: "Mock test: 40 questions on OASIS, POC, SDOH, coding and PDGM" },
   // Print view split by part (2026-12-19): the one-page print was 599 KB,

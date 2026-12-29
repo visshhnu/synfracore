@@ -1343,5 +1343,130 @@
     "html": 121888,
     "inlineRsc": 58243,
     "rsc": 50796
+  },
+  "/prep/hcc-em": {
+    "html": 98036,
+    "inlineRsc": 40102,
+    "rsc": 35311
+  },
+  "/prep/hcc-em/one-hour-plan": {
+    "html": 90655,
+    "inlineRsc": 39692,
+    "rsc": 35020
+  },
+  "/prep/hcc-em/doubts": {
+    "html": 117629,
+    "inlineRsc": 53179,
+    "rsc": 47724
+  },
+  "/prep/hcc-em/icd10-risk": {
+    "html": 157928,
+    "inlineRsc": 74509,
+    "rsc": 67474
+  },
+  "/prep/hcc-em/ra-basics": {
+    "html": 157507,
+    "inlineRsc": 75003,
+    "rsc": 67484
+  },
+  "/prep/hcc-em/v28-py2027": {
+    "html": 136725,
+    "inlineRsc": 62756,
+    "rsc": 56620
+  },
+  "/prep/hcc-em/documentation": {
+    "html": 145241,
+    "inlineRsc": 66710,
+    "rsc": 60120
+  },
+  "/prep/hcc-em/audits": {
+    "html": 134728,
+    "inlineRsc": 61891,
+    "rsc": 55848
+  },
+  "/prep/hcc-em/em-foundations": {
+    "html": 160450,
+    "inlineRsc": 76976,
+    "rsc": 69205
+  },
+  "/prep/hcc-em/em-practice": {
+    "html": 151608,
+    "inlineRsc": 70864,
+    "rsc": 63950
+  },
+  "/prep/hcc-em/charts": {
+    "html": 207012,
+    "inlineRsc": 112657,
+    "rsc": 101014
+  },
+  "/prep/hcc-em/charts-2": {
+    "html": 188883,
+    "inlineRsc": 100996,
+    "rsc": 90527
+  },
+  "/prep/hcc-em/tools-ai": {
+    "html": 104327,
+    "inlineRsc": 44507,
+    "rsc": 39759
+  },
+  "/prep/hcc-em/interview-questions": {
+    "html": 166952,
+    "inlineRsc": 71537,
+    "rsc": 64978
+  },
+  "/prep/hcc-em/coding-tests": {
+    "html": 96686,
+    "inlineRsc": 41729,
+    "rsc": 36992
+  },
+  "/prep/hcc-em/hr-round": {
+    "html": 102594,
+    "inlineRsc": 43307,
+    "rsc": 38608
+  },
+  "/prep/hcc-em/study-plan": {
+    "html": 94013,
+    "inlineRsc": 40272,
+    "rsc": 35526
+  },
+  "/prep/hcc-em/print": {
+    "html": 86526,
+    "inlineRsc": 37000,
+    "rsc": 32789
+  },
+  "/prep/hcc-em/print/coding": {
+    "html": 237375,
+    "inlineRsc": 130672,
+    "rsc": 116585
+  },
+  "/prep/hcc-em/print/hcc-compliance": {
+    "html": 214105,
+    "inlineRsc": 115527,
+    "rsc": 103277
+  },
+  "/prep/hcc-em/print/em": {
+    "html": 199858,
+    "inlineRsc": 107412,
+    "rsc": 95512
+  },
+  "/prep/hcc-em/print/charts": {
+    "html": 270857,
+    "inlineRsc": 153614,
+    "rsc": 136043
+  },
+  "/prep/hcc-em/print/interview": {
+    "html": 185251,
+    "inlineRsc": 98334,
+    "rsc": 86957
+  },
+  "/practice/prep-hcc-em-mock": {
+    "html": 174189,
+    "inlineRsc": 49814,
+    "rsc": 44500
+  },
+  "/paths/hcc-em-coder": {
+    "html": 89203,
+    "inlineRsc": 37921,
+    "rsc": 33371
   }
 }

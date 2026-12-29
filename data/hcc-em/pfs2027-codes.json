@@ -1,0 +1,162 @@
+{
+  "readOn": "2026-12-29",
+  "note": "Code numbers only (no descriptors). A code found only in the AMA PDF is a CPT code the CY 2027 PFS rule text does not mention; G2211 is replaced by modifier B1 for Medicare from 2027-01-01 (CY 2027 PFS final rule).",
+  "sources": {
+    "pfs2027": {
+      "title": "CY 2027 PFS final rule, 91 FR 70992, FR doc 2026-22743 (published 2026-11-09)",
+      "url": "https://www.federalregister.gov/documents/full_text/text/2026/11/09/2026-22743.txt",
+      "sha256OfFullText": "2bc2e8548953ec46f1882da003cc11b3da32e48e634f4176e41f0de818b2e62e"
+    },
+    "ama2023": {
+      "title": "AMA, CPT E/M code and guideline changes effective 2023-01-01 (public PDF)",
+      "url": "https://www.ama-assn.org/system/files/2023-e-m-descriptors-guidelines.pdf",
+      "sha256OfPdf": "5f6165e7c6370ed477889ff6db05369285bba364a4ef5f4012a40de0ab5360b2"
+    }
+  },
+  "codes": {
+    "99202": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99203": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99204": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99205": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99211": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99212": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99213": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99214": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99215": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99217": {
+      "foundIn": [
+        "ama2023"
+      ],
+      "status": "deleted 2023-01-01 (AMA 2023 E/M changes)"
+    },
+    "99220": {
+      "foundIn": [
+        "ama2023"
+      ],
+      "status": "deleted 2023-01-01 (AMA 2023 E/M changes)"
+    },
+    "99221": {
+      "foundIn": [
+        "ama2023"
+      ]
+    },
+    "99223": {
+      "foundIn": [
+        "ama2023"
+      ]
+    },
+    "99231": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99239": {
+      "foundIn": [
+        "ama2023"
+      ]
+    },
+    "99241": {
+      "foundIn": [
+        "ama2023"
+      ],
+      "status": "deleted 2023-01-01 (AMA 2023 E/M changes)"
+    },
+    "99251": {
+      "foundIn": [
+        "ama2023"
+      ],
+      "status": "deleted 2023-01-01 (AMA 2023 E/M changes)"
+    },
+    "99358": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99359": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99415": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99416": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "99417": {
+      "foundIn": [
+        "ama2023"
+      ]
+    },
+    "99483": {
+      "foundIn": [
+        "pfs2027",
+        "ama2023"
+      ]
+    },
+    "G2211": {
+      "foundIn": [
+        "pfs2027"
+      ]
+    },
+    "G2212": {
+      "foundIn": [
+        "pfs2027"
+      ]
+    }
+  }
+}
