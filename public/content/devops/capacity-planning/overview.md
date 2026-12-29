@@ -45,9 +45,11 @@ You can't plan capacity you haven't tested. Common approaches:
 ```
 
 ```bash
-# Example: simple load test with k6
-k6 run --vus 500 --duration 10m load-test.js
+# Example: a short smoke run with k6 (10 virtual users for 30 seconds)
+k6 run --vus 10 --duration 30s load-test.js
 ```
+
+Only load-test a system you own or have written permission to test. The real peak numbers (hundreds of virtual users, multi-hour soaks) and the pass/fail thresholds belong in the script; the Fundamentals tab shows how.
 
 ## Scaling Thresholds
 

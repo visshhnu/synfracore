@@ -2,19 +2,39 @@
 
 ## k6 load testing — core commands
 
+Only load-test a system you own or have written permission to test.
+
 ```bash
-# Basic load test — fixed number of virtual users
-k6 run --vus 500 --duration 10m load-test.js
+# Smoke run — a few virtual users, briefly, to check the script works
+k6 run --vus 5 --duration 30s load-test.js
 
-# Ramping load — gradually increase VUs to find the breaking point (stress test)
-k6 run --stage 2m:100,5m:500,5m:1000,2m:0 load-test.js
-
-# Soak test — moderate sustained load over hours, catches slow leaks
-k6 run --vus 200 --duration 4h load-test.js
+# Load, stress or soak run — the shape (stages) and pass/fail thresholds live in the script
+k6 run -e BASE_URL=https://staging.internal.example.com load-test.js
 
 # Output results to a file for later analysis
 k6 run --out json=results.json load-test.js
 ```
+
+```javascript
+// Stress shape: ramp past the expected peak to find the breaking point
+export const options = {
+  stages: [
+    { duration: '2m', target: 100 },
+    { duration: '5m', target: 500 },
+    { duration: '5m', target: 1000 },
+    { duration: '2m', target: 0 },
+  ],
+  thresholds: {
+    http_req_failed: ['rate<0.01'],   // fail the run above 1% errors
+    http_req_duration: ['p(99)<500'], // fail the run if p99 goes over the SLO
+  },
+};
+
+// Soak shape: moderate load held for hours to catch slow leaks
+// stages: [{ duration: '5m', target: 200 }, { duration: '4h', target: 200 }, { duration: '5m', target: 0 }],
+```
+
+A run that crosses a threshold exits with a non-zero code. **500–1,000 virtual users and a 4-hour soak are not laptop numbers:** k6's guide sizes simple scripts at about 1–5 MB per virtual user and wants 20% of the load generator's CPU left idle, so run them from a dedicated load-generator machine near the test environment. On a laptop, use 5–10 VUs for under a minute.
 
 ## Scaling thresholds — starting reference
 

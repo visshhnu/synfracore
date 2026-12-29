@@ -8,33 +8,34 @@
 
 Pipeline that enforces 80% code coverage -- fails the build if coverage drops below threshold.
 
+```javascript
+// jest.config.js — the coverage gate lives in Jest itself
+module.exports = {
+  coverageThreshold: {
+    global: { lines: 80 }, // below 80% line coverage, Jest fails the run (non-zero exit)
+  },
+};
+```
+
 ```groovy
 pipeline {
-    agent { docker { image "node:24-alpine" } }
+    agent none
     environment {
-        DOCKER_CREDS = credentials("dockerhub-creds")
-        IMAGE        = "yourdockerhub/nodeapp"
-        COVERAGE_MIN = 80
+        IMAGE = "yourdockerhub/nodeapp"
     }
     stages {
-        stage("Install") { steps { sh "npm ci" } }
-        stage("Lint")    { steps { sh "npm run lint" } }
-        stage("Test + Coverage") {
-            steps { sh "npm test -- --coverage" }
-        }
-        stage("Coverage Gate") {
+        stage("Install, Lint, Test + Coverage Gate") {
+            agent { docker { image "node:24-alpine" } }
             steps {
-                script {
-                    def cov = sh(script: "cat coverage/coverage-summary.json | python3 -c \"import sys,json; print(json.load(sys.stdin)[\'total\'][\'lines\'][\'pct\'])\"",
-                                 returnStdout: true).trim().toFloat()
-                    if (cov < env.COVERAGE_MIN.toFloat()) {
-                        error "Coverage ${cov}% below ${env.COVERAGE_MIN}%"
-                    }
-                }
+                sh "npm ci"
+                sh "npm run lint"
+                // coverageThreshold in jest.config.js makes this step fail below 80%
+                sh "npm test -- --coverage"
             }
         }
         stage("Build & Push") {
             when { branch "main" }
+            agent { label "docker" } // a node with the Docker CLI; the node:24-alpine container has none
             steps {
                 script {
                     docker.withRegistry("", "dockerhub-creds") {
@@ -49,6 +50,8 @@ pipeline {
     }
 }
 ```
+
+Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.
 
 **Steps:** Jenkins via Docker, webhooks, Blue Ocean, intentionally break coverage to test gate
 

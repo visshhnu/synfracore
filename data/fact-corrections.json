@@ -35214,5 +35214,365 @@
     "source": "European Commission AI Act page, last update 27 November 2026, read 2026-12-28: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (in force 1 Aug 2024; prohibitions and AI literacy 2 Feb 2025; GPAI 2 Aug 2025; applicable 2 Aug 2026 with exceptions; AI Omnibus in force 27 Jul 2026; Annex III 2 Dec 2027, Annex I 2 Aug 2028). NIST page read 2026-12-28: https://www.nist.gov/itl/ai-risk-management-framework (AI RMF 1.0, voluntary, early 2023; draft SI RMF 2.0 released December 9, 2026, comments before February 8, 2027).",
     "date": "2026-12-28",
     "note": "LESSON12 (2026-12-28): AI lesson deprecations A1–A10 from the PREP15 scan (MCP revision 2026-07-28, OWASP 2026 lists, AutoGen archived, Claude 1M context, temperature wording, langchain-community partner packages, MLA-C01 successor codes, regulation section); guarded by check:lesson-facts AI_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "old": "```bash\n# Basic load test — fixed number of virtual users\nk6 run --vus 500 --duration 10m load-test.js\n\n# Ramping load — gradually increase VUs to find the breaking point (stress test)\nk6 run --stage 2m:100,5m:500,5m:1000,2m:0 load-test.js\n\n# Soak test — moderate sustained load over hours, catches slow leaks\nk6 run --vus 200 --duration 4h load-test.js\n\n# Output results to a file for later analysis\nk6 run --out json=results.json load-test.js\n```",
+    "context": "```bash\n# Basic load test — fixed number of virtual users\nk6 run --vus 500 --duration 10m load-test.js\n\n# Ramping load — gradually increase VUs to find the breaking point (stress test)\nk6 run --stage 2m:100,5m:500,5m:1000,2m:0 load-test.js\n\n# Soak test — moderate sustained load over hours, catches slow leaks\nk6 run --vus 200 --duration 4h load-test.js\n\n# Output results to a file for later analysis\nk6 run --out json=results.json load-test.js\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "new": "```bash\n# Smoke run — a few virtual users, briefly, to check the script works\nk6 run --vus 5 --duration 30s load-test.js\n\n# Load, stress or soak run — the shape (stages) and pass/fail thresholds live in the script\nk6 run -e BASE_URL=https://staging.internal.example.com load-test.js\n\n# Output results to a file for later analysis\nk6 run --out json=results.json load-test.js\n```",
+    "context": "```bash\n# Smoke run — a few virtual users, briefly, to check the script works\nk6 run --vus 5 --duration 30s load-test.js\n\n# Load, stress or soak run — the shape (stages) and pass/fail thresholds live in the script\nk6 run -e BASE_URL=https://staging.internal.example.com load-test.js\n\n# Output results to a file for later analysis\nk6 run --out json=results.json load-test.js\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "new": "```javascript\n// Stress shape: ramp past the expected peak to find the breaking point\nexport const options = {\n  stages: [\n    { duration: '2m', target: 100 },\n    { duration: '5m', target: 500 },\n    { duration: '5m', target: 1000 },\n    { duration: '2m', target: 0 },\n  ],\n  thresholds: {\n    http_req_failed: ['rate<0.01'],   // fail the run above 1% errors\n    http_req_duration: ['p(99)<500'], // fail the run if p99 goes over the SLO\n  },\n};\n\n// Soak shape: moderate load held for hours to catch slow leaks\n// stages: [{ duration: '5m', target: 200 }, { duration: '4h', target: 200 }, { duration: '5m', target: 0 }],\n```",
+    "context": "```javascript\n// Stress shape: ramp past the expected peak to find the breaking point\nexport const options = {\n  stages: [\n    { duration: '2m', target: 100 },\n    { duration: '5m', target: 500 },\n    { duration: '5m', target: 1000 },\n    { duration: '2m', target: 0 },\n  ],\n  thresholds: {\n    http_req_failed: ['rate<0.01'],   // fail the run above 1% errors\n    http_req_duration: ['p(99)<500'], // fail the run if p99 goes over the SLO\n  },\n};\n\n// Soak shape: moderate load held for hours to catch slow leaks\n// stages: [{ duration: '5m', target: 200 }, { duration: '4h', target: 200 }, { duration: '5m', target: 0 }],\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "new": "https://staging.internal.example.com",
+    "context": "k6 run -e BASE_URL=https://staging.internal.example.com load-test.js",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "new": "30",
+    "context": "k6 run --vus 5 --duration 30s load-test.js",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "new": "0.01",
+    "context": "    http_req_failed: ['rate<0.01'],   // fail the run above 1% errors",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "new": "1%",
+    "context": "    http_req_failed: ['rate<0.01'],   // fail the run above 1% errors",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/cheatsheets.md",
+    "new": "1,000",
+    "context": "A run that crosses a threshold exits with a non-zero code. **500–1,000 virtual users and a 4-hour soak are not laptop numbers:** k6's guide sizes simple scripts at about 1–5 MB per virtual user and wants 20% of the load generator's CPU left idle, so run them from a dedicated load-generator machine near the test environment. On a laptop, use 5–10 VUs for under a minute.",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "old": "```bash\n# k6 — simulate 500 concurrent virtual users for 10 minutes\nk6 run --vus 500 --duration 10m load-test.js\n```",
+    "context": "```bash\n# k6 — simulate 500 concurrent virtual users for 10 minutes\nk6 run --vus 500 --duration 10m load-test.js\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "old": "```javascript\n// load-test.js — minimal k6 script\nimport http from 'k6/http';\nimport { sleep, check } from 'k6';\n\nexport default function () {\n  const res = http.get('https://staging.example.com/api/products');\n  check(res, { 'status is 200': (r) => r.status === 200 });\n  sleep(1);\n}\n```",
+    "context": "```javascript\n// load-test.js — minimal k6 script\nimport http from 'k6/http';\nimport { sleep, check } from 'k6';\n\nexport default function () {\n  const res = http.get('https://staging.example.com/api/products');\n  check(res, { 'status is 200': (r) => r.status === 200 });\n  sleep(1);\n}\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "old": "https://staging.example.com/api/products');",
+    "context": "  const res = http.get('https://staging.example.com/api/products');",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "```javascript\n// load-test.js — ramp to 500 virtual users, hold, ramp down, with pass/fail thresholds\nimport http from 'k6/http';\nimport { sleep, check } from 'k6';\n\n// Your own test environment; never a site you don't own.\nconst BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';\n\nexport const options = {\n  stages: [\n    { duration: '2m', target: 100 },  // ramp up\n    { duration: '3m', target: 500 },  // ramp to the expected peak\n    { duration: '10m', target: 500 }, // hold at the peak\n    { duration: '2m', target: 0 },    // ramp down\n  ],\n  thresholds: {\n    http_req_failed: ['rate<0.01'],   // fewer than 1% of requests may fail\n    http_req_duration: ['p(99)<500'], // 99% of requests within 500 ms (use your SLO)\n  },\n};\n\nexport default function () {\n  const res = http.get(`${BASE_URL}/api/products`);\n  check(res, { 'status is 200': (r) => r.status === 200 });\n  sleep(1);\n}\n```",
+    "context": "```javascript\n// load-test.js — ramp to 500 virtual users, hold, ramp down, with pass/fail thresholds\nimport http from 'k6/http';\nimport { sleep, check } from 'k6';\n\n// Your own test environment; never a site you don't own.\nconst BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';\n\nexport const options = {\n  stages: [\n    { duration: '2m', target: 100 },  // ramp up\n    { duration: '3m', target: 500 },  // ramp to the expected peak\n    { duration: '10m', target: 500 }, // hold at the peak\n    { duration: '2m', target: 0 },    // ramp down\n  ],\n  thresholds: {\n    http_req_failed: ['rate<0.01'],   // fewer than 1% of requests may fail\n    http_req_duration: ['p(99)<500'], // 99% of requests within 500 ms (use your SLO)\n  },\n};\n\nexport default function () {\n  const res = http.get(`${BASE_URL}/api/products`);\n  check(res, { 'status is 200': (r) => r.status === 200 });\n  sleep(1);\n}\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "```bash\n# Smoke run first: the command-line shortcuts replace the stages for a quick check\nk6 run --vus 5 --duration 30s load-test.js\n\n# Then the real run (stages and thresholds come from the script)\nk6 run -e BASE_URL=https://staging.internal.example.com load-test.js\n```",
+    "context": "```bash\n# Smoke run first: the command-line shortcuts replace the stages for a quick check\nk6 run --vus 5 --duration 30s load-test.js\n\n# Then the real run (stages and thresholds come from the script)\nk6 run -e BASE_URL=https://staging.internal.example.com load-test.js\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "`${BASE_URL}/api/products`",
+    "context": "  const res = http.get(`${BASE_URL}/api/products`);",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "`check`",
+    "context": "If any threshold is crossed, k6 marks the run as failed and exits with a non-zero code, so the same script can fail a CI pipeline. A `check` alone only counts passes and failures; it never fails the run.",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "http://localhost:3000';",
+    "context": "const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "https://staging.internal.example.com",
+    "context": "k6 run -e BASE_URL=https://staging.internal.example.com load-test.js",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "3000",
+    "context": "const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "2",
+    "context": "    { duration: '2m', target: 100 },  // ramp up",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "0",
+    "context": "Forecasting future capacity needs is meaningless if the baseline it's built on is wrong — and the most common baseline mistake is measuring average utilization instead of peak utilization. A service averaging 40% CPU across a day can still regularly spike to 85% during a specific hourly window, and average-based planning would miss that entirely:",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "0.01",
+    "context": "    http_req_failed: ['rate<0.01'],   // fewer than 1% of requests may fail",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "1%",
+    "context": "    http_req_failed: ['rate<0.01'],   // fewer than 1% of requests may fail",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "99%",
+    "context": "    http_req_duration: ['p(99)<500'], // 99% of requests within 500 ms (use your SLO)",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "30",
+    "context": "const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "0.5",
+    "context": "**500 virtual users is not a laptop number.** k6's \"Running large tests\" guide puts simple scripts at about 1–5 MB of memory per virtual user (so 500 VUs needs roughly 0.5–2.5 GB) and asks you to leave at least 20% of the load generator's CPU idle. On a laptop, especially over Wi-Fi, the laptop or its network usually runs out first, and then the test measures the laptop rather than your system. Practise with 5–10 VUs for under a minute against a local copy, and run the full numbers from a dedicated load-generator machine close to the test environment.",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "2.5",
+    "context": "**500 virtual users is not a laptop number.** k6's \"Running large tests\" guide puts simple scripts at about 1–5 MB of memory per virtual user (so 500 VUs needs roughly 0.5–2.5 GB) and asks you to leave at least 20% of the load generator's CPU idle. On a laptop, especially over Wi-Fi, the laptop or its network usually runs out first, and then the test measures the laptop rather than your system. Practise with 5–10 VUs for under a minute against a local copy, and run the full numbers from a dedicated load-generator machine close to the test environment.",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/fundamentals.md",
+    "new": "20%",
+    "context": "**500 virtual users is not a laptop number.** k6's \"Running large tests\" guide puts simple scripts at about 1–5 MB of memory per virtual user (so 500 VUs needs roughly 0.5–2.5 GB) and asks you to leave at least 20% of the load generator's CPU idle. On a laptop, especially over Wi-Fi, the laptop or its network usually runs out first, and then the test measures the laptop rather than your system. Practise with 5–10 VUs for under a minute against a local copy, and run the full numbers from a dedicated load-generator machine close to the test environment.",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/overview.md",
+    "old": "```bash\n# Example: simple load test with k6\nk6 run --vus 500 --duration 10m load-test.js\n```",
+    "context": "```bash\n# Example: simple load test with k6\nk6 run --vus 500 --duration 10m load-test.js\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/overview.md",
+    "old": "500",
+    "context": "k6 run --vus 500 --duration 10m load-test.js",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/overview.md",
+    "new": "```bash\n# Example: a short smoke run with k6 (10 virtual users for 30 seconds)\nk6 run --vus 10 --duration 30s load-test.js\n```",
+    "context": "```bash\n# Example: a short smoke run with k6 (10 virtual users for 30 seconds)\nk6 run --vus 10 --duration 30s load-test.js\n```",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/devops/capacity-planning/overview.md",
+    "new": "30",
+    "context": "# Example: a short smoke run with k6 (10 virtual users for 30 seconds)",
+    "source": "Grafana k6 docs, read 2026-12-29: options reference (stages; --vus and --duration are shortcuts), thresholds (a crossed threshold fails the run with a non-zero exit), Running large tests (simple tests about 1-5 MB per VU; leave at least 20% CPU idle). k6 v2.4.0 runs on 127.0.0.1, 2026-12-29: --vus 5 --duration 5s replaced the script stages (vus_max 5); threshold breach exit 99; failing check alone exit 0; --out json writes results.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/intermediate.md",
+    "old": "```groovy\n// Reusable helper functions in Jenkinsfile\ndef deployToEnvironment(String env, String imageTag) {\n    withCredentials([string(credentialsId: \"${env}-kubeconfig\", variable: 'KUBECONFIG_DATA')]) {\n        writeFile file: '/tmp/kubeconfig', text: KUBECONFIG_DATA\n        sh \"\"\"\n            export KUBECONFIG=/tmp/kubeconfig\n            kubectl set image deployment/app app=registry.io/myapp:${imageTag} -n ${env}\n            kubectl rollout status deployment/app -n ${env} --timeout=5m\n        \"\"\"\n    }\n}\n\ndef runTests(String type) {\n    try {\n        sh \"npm run test:${type} -- --reporter junit --reporter-options output=results/${type}.xml\"\n    } finally {\n        junit \"results/${type}.xml\"  // Always publish, even on failure\n    }\n}\n\npipeline {\n    agent { label 'docker' }\n    stages {\n        stage('Test') {\n            parallel {\n                stage('Unit') { steps { script { runTests('unit') } } }\n                stage('Integration') { steps { script { runTests('integration') } } }\n            }\n        }\n        stage('Deploy Dev') {\n            when { branch 'develop' }\n            steps { script { deployToEnvironment('dev', env.BUILD_TAG) } }\n        }\n        stage('Deploy Prod') {\n            when { branch 'main' }\n            input { message 'Deploy to production?'; ok 'Deploy' }\n            steps { script { deployToEnvironment('prod', env.BUILD_TAG) } }\n        }\n    }\n}\n```",
+    "context": "```groovy\n// Reusable helper functions in Jenkinsfile\ndef deployToEnvironment(String env, String imageTag) {\n    withCredentials([string(credentialsId: \"${env}-kubeconfig\", variable: 'KUBECONFIG_DATA')]) {\n        writeFile file: '/tmp/kubeconfig', text: KUBECONFIG_DATA\n        sh \"\"\"\n            export KUBECONFIG=/tmp/kubeconfig\n            kubectl set image deployment/app app=registry.io/myapp:${imageTag} -n ${env}\n            kubectl rollout status deployment/app -n ${env} --timeout=5m\n        \"\"\"\n    }\n}\n\ndef runTests(String type) {\n    try {\n        sh \"npm run test:${type} -- --reporter junit --reporter-options output=results/${type}.xml\"\n    } finally {\n        junit \"results/${type}.xml\"  // Always publish, even on failure\n    }\n}\n\npipeline {\n    agent { label 'docker' }\n    stages {\n        stage('Test') {\n            parallel {\n                stage('Unit') { steps { script { runTests('unit') } } }\n                stage('Integration') { steps { script { runTests('integration') } } }\n            }\n        }\n        stage('Deploy Dev') {\n            when { branch 'develop' }\n            steps { script { deployToEnvironment('dev', env.BUILD_TAG) } }\n        }\n        stage('Deploy Prod') {\n            when { branch 'main' }\n            input { message 'Deploy to production?'; ok 'Deploy' }\n            steps { script { deployToEnvironment('prod', env.BUILD_TAG) } }\n        }\n    }\n}\n```",
+    "source": "mochajs.org reporters and CLI, read 2026-12-29 (built-ins include xunit, no junit; --reporter-option output=<file>); Mocha 12.0.3 run 2026-12-29: --reporter junit fails 'Could not load reporter', npm run test:unit -- --reporter xunit --reporter-option output=results/unit.xml exits 0 and writes the file. vitest.dev reporters, read 2026-12-29 (junit built in, outputFile); Vitest 5.1.2 run: --reporter=junit --outputFile=results/unit.xml writes JUnit XML.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/intermediate.md",
+    "new": "```groovy\n// Reusable helper functions in Jenkinsfile\ndef deployToEnvironment(String env, String imageTag) {\n    withCredentials([string(credentialsId: \"${env}-kubeconfig\", variable: 'KUBECONFIG_DATA')]) {\n        writeFile file: '/tmp/kubeconfig', text: KUBECONFIG_DATA\n        sh \"\"\"\n            export KUBECONFIG=/tmp/kubeconfig\n            kubectl set image deployment/app app=registry.io/myapp:${imageTag} -n ${env}\n            kubectl rollout status deployment/app -n ${env} --timeout=5m\n        \"\"\"\n    }\n}\n\ndef runTests(String type) {\n    try {\n        // test:unit / test:integration run Mocha; its built-in xunit reporter writes JUnit-style XML\n        // (Mocha has no built-in \"junit\" reporter; Vitest: --reporter=junit --outputFile=results/${type}.xml)\n        sh \"npm run test:${type} -- --reporter xunit --reporter-option output=results/${type}.xml\"\n    } finally {\n        junit \"results/${type}.xml\"  // Always publish, even on failure\n    }\n}\n\npipeline {\n    agent { label 'docker' }\n    stages {\n        stage('Test') {\n            parallel {\n                stage('Unit') { steps { script { runTests('unit') } } }\n                stage('Integration') { steps { script { runTests('integration') } } }\n            }\n        }\n        stage('Deploy Dev') {\n            when { branch 'develop' }\n            steps { script { deployToEnvironment('dev', env.BUILD_TAG) } }\n        }\n        stage('Deploy Prod') {\n            when { branch 'main' }\n            input { message 'Deploy to production?'; ok 'Deploy' }\n            steps { script { deployToEnvironment('prod', env.BUILD_TAG) } }\n        }\n    }\n}\n```",
+    "context": "```groovy\n// Reusable helper functions in Jenkinsfile\ndef deployToEnvironment(String env, String imageTag) {\n    withCredentials([string(credentialsId: \"${env}-kubeconfig\", variable: 'KUBECONFIG_DATA')]) {\n        writeFile file: '/tmp/kubeconfig', text: KUBECONFIG_DATA\n        sh \"\"\"\n            export KUBECONFIG=/tmp/kubeconfig\n            kubectl set image deployment/app app=registry.io/myapp:${imageTag} -n ${env}\n            kubectl rollout status deployment/app -n ${env} --timeout=5m\n        \"\"\"\n    }\n}\n\ndef runTests(String type) {\n    try {\n        // test:unit / test:integration run Mocha; its built-in xunit reporter writes JUnit-style XML\n        // (Mocha has no built-in \"junit\" reporter; Vitest: --reporter=junit --outputFile=results/${type}.xml)\n        sh \"npm run test:${type} -- --reporter xunit --reporter-option output=results/${type}.xml\"\n    } finally {\n        junit \"results/${type}.xml\"  // Always publish, even on failure\n    }\n}\n\npipeline {\n    agent { label 'docker' }\n    stages {\n        stage('Test') {\n            parallel {\n                stage('Unit') { steps { script { runTests('unit') } } }\n                stage('Integration') { steps { script { runTests('integration') } } }\n            }\n        }\n        stage('Deploy Dev') {\n            when { branch 'develop' }\n            steps { script { deployToEnvironment('dev', env.BUILD_TAG) } }\n        }\n        stage('Deploy Prod') {\n            when { branch 'main' }\n            input { message 'Deploy to production?'; ok 'Deploy' }\n            steps { script { deployToEnvironment('prod', env.BUILD_TAG) } }\n        }\n    }\n}\n```",
+    "source": "mochajs.org reporters and CLI, read 2026-12-29 (built-ins include xunit, no junit; --reporter-option output=<file>); Mocha 12.0.3 run 2026-12-29: --reporter junit fails 'Could not load reporter', npm run test:unit -- --reporter xunit --reporter-option output=results/unit.xml exits 0 and writes the file. vitest.dev reporters, read 2026-12-29 (junit built in, outputFile); Vitest 5.1.2 run: --reporter=junit --outputFile=results/unit.xml writes JUnit XML.",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "old": "```groovy\npipeline {\n    agent { docker { image \"node:24-alpine\" } }\n    environment {\n        DOCKER_CREDS = credentials(\"dockerhub-creds\")\n        IMAGE        = \"yourdockerhub/nodeapp\"\n        COVERAGE_MIN = 80\n    }\n    stages {\n        stage(\"Install\") { steps { sh \"npm ci\" } }\n        stage(\"Lint\")    { steps { sh \"npm run lint\" } }\n        stage(\"Test + Coverage\") {\n            steps { sh \"npm test -- --coverage\" }\n        }\n        stage(\"Coverage Gate\") {\n            steps {\n                script {\n                    def cov = sh(script: \"cat coverage/coverage-summary.json | python3 -c \\\"import sys,json; print(json.load(sys.stdin)[\\'total\\'][\\'lines\\'][\\'pct\\'])\\\"\",\n                                 returnStdout: true).trim().toFloat()\n                    if (cov < env.COVERAGE_MIN.toFloat()) {\n                        error \"Coverage ${cov}% below ${env.COVERAGE_MIN}%\"\n                    }\n                }\n            }\n        }\n        stage(\"Build & Push\") {\n            when { branch \"main\" }\n            steps {\n                script {\n                    docker.withRegistry(\"\", \"dockerhub-creds\") {\n                        docker.build(\"${IMAGE}:${BUILD_NUMBER}\").push()\n                    }\n                }\n            }\n        }\n    }\n    post {\n        failure { slackSend channel: \"#ci\", color: \"danger\", message: \"FAILED: ${JOB_NAME}\" }\n    }\n}\n```",
+    "context": "```groovy\npipeline {\n    agent { docker { image \"node:24-alpine\" } }\n    environment {\n        DOCKER_CREDS = credentials(\"dockerhub-creds\")\n        IMAGE        = \"yourdockerhub/nodeapp\"\n        COVERAGE_MIN = 80\n    }\n    stages {\n        stage(\"Install\") { steps { sh \"npm ci\" } }\n        stage(\"Lint\")    { steps { sh \"npm run lint\" } }\n        stage(\"Test + Coverage\") {\n            steps { sh \"npm test -- --coverage\" }\n        }\n        stage(\"Coverage Gate\") {\n            steps {\n                script {\n                    def cov = sh(script: \"cat coverage/coverage-summary.json | python3 -c \\\"import sys,json; print(json.load(sys.stdin)[\\'total\\'][\\'lines\\'][\\'pct\\'])\\\"\",\n                                 returnStdout: true).trim().toFloat()\n                    if (cov < env.COVERAGE_MIN.toFloat()) {\n                        error \"Coverage ${cov}% below ${env.COVERAGE_MIN}%\"\n                    }\n                }\n            }\n        }\n        stage(\"Build & Push\") {\n            when { branch \"main\" }\n            steps {\n                script {\n                    docker.withRegistry(\"\", \"dockerhub-creds\") {\n                        docker.build(\"${IMAGE}:${BUILD_NUMBER}\").push()\n                    }\n                }\n            }\n        }\n    }\n    post {\n        failure { slackSend channel: \"#ci\", color: \"danger\", message: \"FAILED: ${JOB_NAME}\" }\n    }\n}\n```",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "```javascript\n// jest.config.js — the coverage gate lives in Jest itself\nmodule.exports = {\n  coverageThreshold: {\n    global: { lines: 80 }, // below 80% line coverage, Jest fails the run (non-zero exit)\n  },\n};\n```",
+    "context": "```javascript\n// jest.config.js — the coverage gate lives in Jest itself\nmodule.exports = {\n  coverageThreshold: {\n    global: { lines: 80 }, // below 80% line coverage, Jest fails the run (non-zero exit)\n  },\n};\n```",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "```groovy\npipeline {\n    agent none\n    environment {\n        IMAGE = \"yourdockerhub/nodeapp\"\n    }\n    stages {\n        stage(\"Install, Lint, Test + Coverage Gate\") {\n            agent { docker { image \"node:24-alpine\" } }\n            steps {\n                sh \"npm ci\"\n                sh \"npm run lint\"\n                // coverageThreshold in jest.config.js makes this step fail below 80%\n                sh \"npm test -- --coverage\"\n            }\n        }\n        stage(\"Build & Push\") {\n            when { branch \"main\" }\n            agent { label \"docker\" } // a node with the Docker CLI; the node:24-alpine container has none\n            steps {\n                script {\n                    docker.withRegistry(\"\", \"dockerhub-creds\") {\n                        docker.build(\"${IMAGE}:${BUILD_NUMBER}\").push()\n                    }\n                }\n            }\n        }\n    }\n    post {\n        failure { slackSend channel: \"#ci\", color: \"danger\", message: \"FAILED: ${JOB_NAME}\" }\n    }\n}\n```",
+    "context": "```groovy\npipeline {\n    agent none\n    environment {\n        IMAGE = \"yourdockerhub/nodeapp\"\n    }\n    stages {\n        stage(\"Install, Lint, Test + Coverage Gate\") {\n            agent { docker { image \"node:24-alpine\" } }\n            steps {\n                sh \"npm ci\"\n                sh \"npm run lint\"\n                // coverageThreshold in jest.config.js makes this step fail below 80%\n                sh \"npm test -- --coverage\"\n            }\n        }\n        stage(\"Build & Push\") {\n            when { branch \"main\" }\n            agent { label \"docker\" } // a node with the Docker CLI; the node:24-alpine container has none\n            steps {\n                script {\n                    docker.withRegistry(\"\", \"dockerhub-creds\") {\n                        docker.build(\"${IMAGE}:${BUILD_NUMBER}\").push()\n                    }\n                }\n            }\n        }\n    }\n    post {\n        failure { slackSend channel: \"#ci\", color: \"danger\", message: \"FAILED: ${JOB_NAME}\" }\n    }\n}\n```",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`coverageThreshold`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`clover`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`json`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`lcov`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`text`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`coverage/coverage-summary.json`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`node:24-alpine`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`python3`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
+  },
+  {
+    "file": "public/content/infrastructure/jenkins/projects.md",
+    "new": "`jest.config.js`",
+    "context": "Why the gate is `coverageThreshold` and not a script that reads a coverage file: Jest's default coverage reporters (`clover`, `json`, `lcov`, `text`) do not write `coverage/coverage-summary.json`, and the official `node:24-alpine` image has no Python, so a `python3` one-liner would fail there. With the threshold in `jest.config.js`, the same gate also runs on every developer's machine.",
+    "source": "jestjs.io configuration, read 2026-12-29: coverageReporters default [clover, json, lcov, text]; coverageThreshold global lines 80 fails Jest when not met. Jest 30.5.2 run 2026-12-29: default --coverage writes clover.xml, coverage-final.json, lcov.info, lcov-report (no coverage-summary.json); this jest.config.js fails at 50% < 80% with exit 1. github.com/nodejs/docker-node 24/alpine3.25/Dockerfile, read 2026-12-29: runtime apk add is libatomic and libstdc++ only (python3 only in a deleted build-deps set on source builds).",
+    "date": "2026-12-29",
+    "note": "LESSON13 (2026-12-29): testing items from the PREP16 deprecation scan (k6 stages and thresholds in the script, permission note and laptop caveat; Jenkins coverage gate via Jest coverageThreshold, no python3 in node:24-alpine, Docker build on a docker agent; Mocha xunit reporter); guarded by check:lesson-facts TESTING_RULES."
   }
 ]

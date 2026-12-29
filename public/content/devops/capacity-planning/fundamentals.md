@@ -16,21 +16,45 @@ Track per-service, per-resource utilization (CPU, memory, disk I/O, network thro
 
 Before capacity planning can forecast anything credibly, you need a real, measured data point for how the system behaves under load — not an assumption:
 
-```bash
-# k6 — simulate 500 concurrent virtual users for 10 minutes
-k6 run --vus 500 --duration 10m load-test.js
-```
+Only ever load-test a system you own or have written permission to test. To the system on the other end, a load test looks the same as an attack.
+
 ```javascript
-// load-test.js — minimal k6 script
+// load-test.js — ramp to 500 virtual users, hold, ramp down, with pass/fail thresholds
 import http from 'k6/http';
 import { sleep, check } from 'k6';
 
+// Your own test environment; never a site you don't own.
+const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';
+
+export const options = {
+  stages: [
+    { duration: '2m', target: 100 },  // ramp up
+    { duration: '3m', target: 500 },  // ramp to the expected peak
+    { duration: '10m', target: 500 }, // hold at the peak
+    { duration: '2m', target: 0 },    // ramp down
+  ],
+  thresholds: {
+    http_req_failed: ['rate<0.01'],   // fewer than 1% of requests may fail
+    http_req_duration: ['p(99)<500'], // 99% of requests within 500 ms (use your SLO)
+  },
+};
+
 export default function () {
-  const res = http.get('https://staging.example.com/api/products');
+  const res = http.get(`${BASE_URL}/api/products`);
   check(res, { 'status is 200': (r) => r.status === 200 });
   sleep(1);
 }
 ```
+```bash
+# Smoke run first: the command-line shortcuts replace the stages for a quick check
+k6 run --vus 5 --duration 30s load-test.js
+
+# Then the real run (stages and thresholds come from the script)
+k6 run -e BASE_URL=https://staging.internal.example.com load-test.js
+```
+If any threshold is crossed, k6 marks the run as failed and exits with a non-zero code, so the same script can fail a CI pipeline. A `check` alone only counts passes and failures; it never fails the run.
+
+**500 virtual users is not a laptop number.** k6's "Running large tests" guide puts simple scripts at about 1–5 MB of memory per virtual user (so 500 VUs needs roughly 0.5–2.5 GB) and asks you to leave at least 20% of the load generator's CPU idle. On a laptop, especially over Wi-Fi, the laptop or its network usually runs out first, and then the test measures the laptop rather than your system. Practise with 5–10 VUs for under a minute against a local copy, and run the full numbers from a dedicated load-generator machine close to the test environment.
 The number to design against isn't "does it work" — it's the specific point where a measured metric (P99 latency, error rate) crosses an unacceptable threshold as load increases. Running the same test at increasing VU counts (100, 250, 500, 1000) until something breaks gives you an actual, measured capacity ceiling to plan headroom against, rather than a guess.
 
 ## The three test types, and when each one is the right one to run

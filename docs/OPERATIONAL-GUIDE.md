@@ -1231,6 +1231,24 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       grade" and "100 USD", and skips arithmetic marked "worked example"
       (built on figures cited with their date elsewhere on the page). 418
       in-memory self-tests.
+    - LESSON13 (2026-12-29) adds `TESTING_RULES` on the same
+      lesson/lab/workbook/mock/blog/interview files: `--reporter junit` unless
+      the line names Vitest, Playwright or a junit reporter package (Mocha
+      has none built in), `coverage-summary.json` unless the line says
+      `json-summary` or that the default reporters don't write it, and
+      `k6 run … --stage`/`-s` (stages belong in the script, next to the
+      thresholds). `testingFileScan` checks the fenced blocks of every lesson
+      `.md`: a file with a k6 example must say to test only systems you own
+      or have written permission to test; a block that imports `k6/http`
+      must set `thresholds`; 100+ virtual users or an hour-plus run needs the
+      laptop caveat; and a block that uses a `node:*-alpine` image and pipes
+      to or runs `python3 -c` fails unless it installs python3 or uses a
+      Python image. Sources read 2026-12-29: mochajs.org, jestjs.io
+      configuration, vitest.dev reporters, Grafana k6 options reference,
+      thresholds and "Running large tests", nodejs/docker-node
+      `24/alpine3.25/Dockerfile`; behaviour confirmed by running Mocha
+      12.0.3, Jest 30.5.2, Vitest 5.1.2 and k6 v2.4.0 locally. 433 in-memory
+      self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -3629,35 +3647,64 @@ writeup.
     `/paths` html 85748 → 100779 (measured 95980, + 5 %), reason "one card
     per new path"; `/prep` and `/interview` stayed within budget,
     unchanged. No other budget changed.
-- **Open (2026-12-29, fix/prep16-node22) — deploy of f685f69 failed in
-  GitHub Actions.** `test:prep-qa-automation` reported build/ap09, td04 and
+- **Closed (2026-12-29, fixed at main 2d1502b) — deploy of f685f69 failed
+  in GitHub Actions.** `test:prep-qa-automation` reported build/ap09, td04 and
   td06 "re-run tests or counts differ from the record": CI runs Node.js 22
   (`.nvmrc`), the records are from Node.js 24, and node:test prints a
   failing `todo` test with ✖ on 22 and ⚠ on 24. Fix: `testLines` maps
   `⚠ … # …` to `✖` (4 new self-test cases, 37 in all). The guard passes on
   Node.js v22.24.0 and v24.16.0; the other 7 run-record guards also pass on
-  v22.24.0. New rule: PREP-WORKBOOK-METHOD §4 rule 6. Not merged, not
-  deployed.
-- **Queued (2026-12-29, from the PREP16 deprecation scan) — LESSON13 on
-  `fix/lesson13-testing`, with `check:lesson-facts` rules.** Not fixed in
-  PREP16:
-  - `public/content/devops/capacity-planning/` (cheatsheets.md lines 3–16,
-    fundamentals.md 20–31, overview.md 48–49): k6 examples without
-    thresholds, no localhost/permission note, 500 virtual users and a 4-hour
-    soak with no laptop caveat, the `--stage` CLI flag, and k6 is now v2.
-  - `infrastructure/jenkins/projects.md` Project 1 (about lines 9–30): a
-    `node:24-alpine` step that pipes to `python3` (needs verification: the
-    image has no Python), and `coverage/coverage-summary.json`, which Jest's
-    default reporters do not write (needs verification).
-  - `jenkins/intermediate.md` line 20: a mocha-style `--reporter junit`
-    flag (needs verification for the runner it is shown with).
-  - The `full-stack-developer` interview-bank answer on test levels:
-    re-read against the workbook's foundations section.
-  - Checked, left as is: SonarQube's 80 % default, azure-devops pytest
-    `--junit-xml`, Java `Thread.sleep` demos (minor; re-read in LESSON13).
-  - None found: Protractor, `DesiredCapabilities`, `find_element_by_*`,
-    `waitForTimeout` used as a fix, `cy.server`/`cy.route`, Appium 1
-    commands, Enzyme, Karma.
+  v22.24.0. New rule: PREP-WORKBOOK-METHOD §4 rule 6. Fast-forwarded to
+  main 2d1502b (owner approved); not deployed. The next deploy carries
+  PREP16 and this fix together.
+- **Open (2026-12-29, LESSON13) — testing lesson fixes from the PREP16
+  scan.** Branch `fix/lesson13-testing` from main 2d1502b; pushed, not
+  merged, not deployed. Every changed fact was read in the official docs on
+  2026-12-29 and, where a tool could run locally, run; all are logged in
+  `data/fact-corrections.json` (notes start "LESSON13", 45 entries).
+  - **T1 capacity-planning (k6):** overview, fundamentals and cheatsheets
+    now keep stages and thresholds in the script (`http_req_failed
+    rate<0.01`, `http_req_duration p(99)<500`), use `--vus`/`--duration`
+    only for a short smoke run, and read the target from `-e BASE_URL`
+    (default localhost). Each page says to load-test only systems you own or
+    have written permission to test. The 500-VU, 1,000-VU and 4-hour
+    examples carry the laptop caveat (k6 "Running large tests": about
+    1-5 MB per VU, leave 20% CPU idle). `--stage` was **not** removed: k6
+    v2.4.0's `k6 run --help` still lists `-s, --stage` and no release
+    note deprecates it; the lessons move it into the script because the CLI
+    form carries no thresholds. Run on k6 v2.4.0 against the PREP16 practice
+    app on 127.0.0.1: the CLI shortcut replaced the stages (vus_max 5), a
+    crossed threshold exited 99, a failing check alone exited 0, and `--out
+    json` wrote results.
+  - **T2 Jenkins Project 1:** confirmed both problems. `node:24-alpine`
+    has no Python (nodejs/docker-node `24/alpine3.25/Dockerfile`: runtime
+    `apk add` is libatomic and libstdc++), and Jest's default
+    `coverageReporters` (clover, json, lcov, text) do not write
+    `coverage-summary.json` (Jest 30.5.2 run: no such file). The gate is
+    now `coverageThreshold` in `jest.config.js` (Jest 30.5.2 run: 50% <
+    80% exits 1). Also fixed: `docker.build` ran inside the node container
+    (no Docker CLI there), so Build & Push now runs on a `docker`-labelled
+    agent, and the unused `DOCKER_CREDS` is gone.
+  - **T3 Jenkins intermediate:** Mocha has no built-in `junit` reporter
+    (mochajs.org; Mocha 12.0.3: "Could not load reporter"). Now `--reporter
+    xunit --reporter-option output=results/<type>.xml` (run through `npm
+    run`: exit 0, file written), with the Vitest form in a comment (Vitest
+    5.1.2 run: JUnit XML written).
+  - **T4 full-stack interview answer:** consistent with ISTQB CTFL v4.0.1
+    (syllabus PDF dated 2024-09-15, §2.2.1 five test levels, §5.1.6 test
+    pyramid). Added the ISTQB names (component, component integration,
+    system testing for end-to-end journeys; plus system integration and
+    acceptance) and "testing pyramid" → "test pyramid".
+  - **Guard:** `check:lesson-facts` TESTING_RULES (3 line rules) and
+    `testingFileScan` (4 block checks on lesson files); 433 self-tests.
+  - **Checked, left as is:** the Java `Thread.sleep` examples
+    (education/java intermediate and interview) pause threads in
+    concurrency demos, not inside tests. SonarQube's 80% default and
+    azure-devops pytest `--junit-xml` stand as in the PREP16 scan.
+  - **Flagged for later (not read today):** Jenkins Blue Ocean appears as a
+    current UI in jenkins installation, roadmap, certification and the
+    projects checklist; check its status on jenkins.io before calling it
+    current.
 - **Open (2026-12-29, later) — gpt-4o-mini shutdown date in the AI lab.**
   `lib/data/labs/ai.ts` says gpt-4o-mini "shuts down Jan 14, 2027"; confirm
   that date against OpenAI's API deprecations page and fix the comment

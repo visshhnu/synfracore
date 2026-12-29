@@ -355,6 +355,47 @@ function aiScan(text) {
   text.split(/\r?\n/).forEach((l, i) => { for (const r of AI_RULES) if (r.re.test(l) && !r.unless.test(l)) out.push({ line: i + 1, why: r.why }); });
   return out;
 }
+// LESSON13 (read 2026-12-29): testing tools. mochajs.org reporters + Mocha
+// 12.0.3 run ("Could not load reporter \"junit\""); jestjs.io configuration
+// (coverageReporters default clover/json/lcov/text) + Jest 30.5.2 run; Grafana
+// k6 options reference, thresholds and "Running large tests" + k6 v2.4.0 runs;
+// nodejs/docker-node 24/alpine3.25 Dockerfile (no python3 in the image).
+const TESTING_RULES = [
+  { re: /--reporter[= ]["']?junit\b/, unless: /vitest|playwright|mocha-junit-reporter|jest-junit/i, why: "Mocha has no built-in junit reporter (mochajs.org, read 2026-12-29; Mocha 12.0.3 fails with \"Could not load reporter\"): use --reporter xunit --reporter-option output=<file>, or name the runner that has one (Vitest, Playwright)" },
+  { re: /coverage-summary\.json/, unless: /json-summary|(do not|don't|doesn't|does not) write/i, why: "Jest's default coverageReporters (clover, json, lcov, text; jestjs.io configuration, read 2026-12-29) do not write coverage-summary.json: add json-summary to coverageReporters, or gate with coverageThreshold" },
+  { re: /\bk6 run\b.*(--stage\b|\s-s\s+\d)/, why: "put k6 stages in the script's options next to its thresholds (Grafana k6 options reference and thresholds, read 2026-12-29); --stage still works in k6 v2.4.0 but carries no pass/fail threshold" },
+];
+/** TESTING_RULES hits, line by line. */
+function testingScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of TESTING_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
+const K6_PERMISSION = /\b(you )?own or have (written )?permission|written permission to test/i;
+const K6_NOTES = {
+  permission: "k6 example without the rule to load-test only systems you own or have written permission to test",
+  thresholds: "k6 script without options.thresholds: a failing check alone never fails the run (k6 v2.4.0 exits 0); a crossed threshold exits non-zero",
+  laptop: "k6 at production scale (100+ virtual users or an hour-plus run) without the laptop caveat (k6 \"Running large tests\": about 1-5 MB per VU, leave 20% of the load generator's CPU idle)",
+  nodePython: "the official node:<version>-alpine image has no Python (nodejs/docker-node 24/alpine3.25 Dockerfile, read 2026-12-29): use node, or install python3 with apk add",
+};
+/** Fenced-block checks for one lesson file: k6 examples and node-alpine + python3. */
+function testingFileScan(text) {
+  const out = [];
+  const L = text.split(/\r?\n/);
+  const blocks = [];
+  let start = -1;
+  L.forEach((l, i) => { if (/^\s*```/.test(l)) { if (start < 0) start = i; else { blocks.push({ line: start + 1, body: L.slice(start + 1, i).join("\n") }); start = -1; } } });
+  const k6Blocks = blocks.filter((b) => /\bk6 run\b|from ['"]k6\/http['"]/.test(b.body));
+  if (k6Blocks.length) {
+    if (!K6_PERMISSION.test(text)) out.push({ line: k6Blocks[0].line, why: K6_NOTES.permission });
+    for (const b of k6Blocks) if (/from ['"]k6\/http['"]/.test(b.body) && !/\bthresholds\s*:/.test(b.body)) out.push({ line: b.line, why: K6_NOTES.thresholds });
+    const big = (b) => [...b.body.matchAll(/--vus\s+(\d+)|\btarget:\s*(\d+)/g)].some((m) => Number(m[1] ?? m[2]) >= 100) || /--duration\s+\d+h\b|duration:\s*['"]\d+h/.test(b.body);
+    const first = k6Blocks.find(big) || blocks.find((b) => /\btarget:\s*\d{3,}/.test(b.body) && /\bstages\b/.test(b.body));
+    if (first && !/laptop/i.test(text)) out.push({ line: first.line, why: K6_NOTES.laptop });
+  }
+  for (const b of blocks) if (/\bnode:\d[\w.]*-alpine\b/.test(b.body) && /\|\s*python3?\b|\bpython3? -c\b/.test(b.body) && !/apk add[^\n]*\bpython3?\b|\bFROM python|image:\s*["']?python/.test(b.body)) out.push({ line: b.line, why: K6_NOTES.nodePython });
+  return out;
+}
 /** LAMBDA_RULES hits, line by line. */
 function lambdaScan(text) {
   const out = [];
@@ -520,6 +561,33 @@ function selfTest() {
     "AWS Certified Machine Learning – Specialty (MLS-C01) is retired", "AI-901 (replaced AI-900 on June 30, 2026)", "(2025-11-25 and earlier used an initialize handshake instead)", "AutoGen (archived 2026-11-20; successor: Microsoft Agent Framework)", "Claude Haiku 4.5: 200K context", "# Temperature: 0=least random (not guaranteed identical)", "from langchain_chroma import Chroma", "the current revision: no initialisation handshake (each request carries its version)", "the model output is non-deterministic", "The TensorFlow Developer Certificate exam is closed", "vllm serve meta-llama/Meta-Llama-3-8B-Instruct", "o3 is a letter-digit pair in prose", "GPT-4 tokenizer", '    return "".join(b.text for b in response.content if b.type == "text")', "read text blocks by type instead of content[0], and leave max_tokens room"];
   for (const s of aiBad) if (aiScan(s).length === 0) fails.push(`self-test: ai not caught: ${s}`);
   for (const s of aiGood) if (aiScan(s).length) fails.push(`self-test: ai false alarm (${aiScan(s)[0].why}): ${s}`);
+  // LESSON13: testing tools (line rules, then fenced-block rules on a whole lesson file).
+  const testBad = ['        sh "npm run test:${type} -- --reporter junit --reporter-options output=results/${type}.xml"', "npx mocha --reporter=junit", "cat coverage/coverage-summary.json | jq .total.lines.pct",
+    "k6 run --stage 2m:100,5m:500,2m:0 load-test.js", "k6 run -s 30s:10 script.js"];
+  const testGood = ["npx mocha --reporter xunit --reporter-option output=results/unit.xml", "npx vitest run --reporter=junit --outputFile=results/unit.xml", "npx playwright test --reporter=junit",
+    "jest --reporters=default --reporters=jest-junit", "// (Mocha has no built-in \"junit\" reporter; Vitest: --reporter=junit --outputFile=x.xml)", "coverageReporters: ['json-summary'] writes coverage/coverage-summary.json",
+    "Jest's default reporters do not write `coverage/coverage-summary.json`", "k6 run --vus 5 --duration 30s load-test.js", "k6 run -e BASE_URL=http://localhost:3000 load-test.js", "stages: [{ duration: '2m', target: 100 }]"];
+  for (const s of testBad) if (testingScan(s).length === 0) fails.push(`self-test: testing not caught: ${s}`);
+  for (const s of testGood) if (testingScan(s).length) fails.push(`self-test: testing false alarm (${testingScan(s)[0].why}): ${s}`);
+  const k6script = (opts) => "```javascript\nimport http from 'k6/http';\n" + opts + "\nexport default function () { http.get('http://localhost:3000/'); }\n```\n";
+  const own = "Only load-test a system you own or have written permission to test.\n";
+  const thr = "export const options = { thresholds: { http_req_failed: ['rate<0.01'] } };";
+  const fileBad = [
+    ["no permission note", k6script(thr), "permission"],
+    ["script without thresholds", own + k6script("export const options = { vus: 5 };"), "thresholds"],
+    ["500 VUs without the laptop caveat", own + "```bash\nk6 run --vus 500 --duration 10m load-test.js\n```\n", "laptop"],
+    ["4h soak without the laptop caveat", own + k6script("export const options = { stages: [{ duration: '4h', target: 20 }], thresholds: { http_req_failed: ['rate<0.01'] } };"), "laptop"],
+    ["node alpine piping to python3", "```groovy\nagent { docker { image 'node:24-alpine' } }\nsh 'cat x.json | python3 -c \"print(1)\"'\n```\n", "Python"],
+  ];
+  for (const [name, text, needle] of fileBad) if (!testingFileScan(text).some((p) => p.why.includes(needle))) fails.push(`self-test: testing file not caught: ${name}`);
+  const fileGood = [
+    ["full example", own + k6script("export const options = { stages: [{ duration: '3m', target: 500 }], thresholds: { http_req_failed: ['rate<0.01'] } };") + "500 VUs is not a laptop number.\n"],
+    ["smoke only", own + "```bash\nk6 run --vus 5 --duration 30s load-test.js\n```\n"],
+    ["no k6 at all", "```bash\nnpm test\n```\n"],
+    ["multi-stage: a python image next to node alpine", "```dockerfile\nFROM python:3.12-slim\nCMD [\"python3\", \"app.py\"]\nFROM node:24-alpine AS builder\n```\n"],
+    ["node alpine that installs python3", "```dockerfile\nFROM node:24-alpine\nRUN apk add --no-cache python3 make g++\n```\n"],
+  ];
+  for (const [name, text] of fileGood) if (testingFileScan(text).length) fails.push(`self-test: testing file false alarm (${testingFileScan(text)[0].why}): ${name}`);
   const secBad = ["| SIEM | Splunk, Azure Sentinel, Elastic SIEM |", "- Threat detection (AWS GuardDuty, Azure Defender, GCP SCC)", "  SigninLogs: Azure AD authentication", "  Microsoft: M365 Defender, Azure Activity",
     "Chronicle (Google):", "Elastic SIEM (on ELK Stack):", "| **Elastic Security Analyst** | Elastic |", "| **SC-200 Sentinel Analyst** | Microsoft |", "DMARC is defined in RFC 7489.",
     "TA0005  Defense Evasion", "T7 — Defense Evasion         ← Hiding from detection", "Defense Evasion     | Log Clearing (T1070.001) |", "Disable cloud logs (T1562.008)",
@@ -591,7 +659,7 @@ function walk(dir) {
   const lambdaFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...["lib/data/labs", "lib/data/prep", "lib/data/practice/sets", "lib/data/interview-bank"].flatMap((d) => walkAll(join(ROOT, d), /\.ts$/)), join(ROOT, "lib/data/blogPosts.ts")].filter((f) => existsSync(f));
   for (const f of lambdaFiles) {
     const text = readFileSync(f, "utf8");
-    for (const p of [...lambdaScan(text), ...aiScan(text), ...securityScan(text), ...dataScan(text, rel(f)), ...dataFileScan(text, rel(f))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+    for (const p of [...lambdaScan(text), ...aiScan(text), ...testingScan(text), ...(f.endsWith(".md") ? testingFileScan(text) : []), ...securityScan(text), ...dataScan(text, rel(f)), ...dataFileScan(text, rel(f))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
   const certFiles = walkAll(join(ROOT, "public/content"), /^certification\.md$/);
   const baseline = JSON.parse(readFileSync(join(ROOT, "data/cert-facts-baseline.json"), "utf8"));
@@ -610,5 +678,5 @@ function walk(dir) {
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert, ${TESTING_RULES.length} testing-tool (+4 k6/node-alpine block checks on lessons) and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
 }

@@ -17,7 +17,9 @@ def deployToEnvironment(String env, String imageTag) {
 
 def runTests(String type) {
     try {
-        sh "npm run test:${type} -- --reporter junit --reporter-options output=results/${type}.xml"
+        // test:unit / test:integration run Mocha; its built-in xunit reporter writes JUnit-style XML
+        // (Mocha has no built-in "junit" reporter; Vitest: --reporter=junit --outputFile=results/${type}.xml)
+        sh "npm run test:${type} -- --reporter xunit --reporter-option output=results/${type}.xml"
     } finally {
         junit "results/${type}.xml"  // Always publish, even on failure
     }
