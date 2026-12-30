@@ -1669,6 +1669,13 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - Every question stem stands alone: none leans on another question
       ("On the same dataset…", "from the previous two questions", "see
       question 4"), since question order moves too.
+    - No question, option or explanation contains `<!--` (added with the
+      PRAC1 marker fix): practice text renders as plain text, so a
+      fixture marker would show to learners. Practice fixture links live in
+      `scripts/fixtures/practice-fixture-links.json` (read by
+      `test:marketing-math` and `test:exam-math` through
+      `scripts/lib/practice-fixture-links.mjs`) and, for statistics, in
+      `scripts/fixtures/stats-practice-examples.json`.
     - Prints every set's numbers and its three worst questions (correct
       option length ÷ average distractor length).
     - Ratchet: `data/practice-quality-baseline.json` holds the sets still
@@ -3891,8 +3898,7 @@ writeup.
     `/daily` get the same after-mount shuffle, scoring still by question
     id. `prep-home-health-mock` gets a full healthcare review with every
     changed question listed before/after.
-  - **C1 (branch `feat/prac1-c1-statistics`, pushed, not merged, not
-    deployed):** `statistics-practice` 25 → 100 original questions in 11
+  - **C1 (merged, main c69e30d, not deployed):** `statistics-practice` 25 → 100 original questions in 11
     domains (Descriptive statistics 18, Distributions and z-scores 10,
     Probability 10, Hypothesis testing 10, A/B testing 10, Sampling 9,
     Regression 9, Confidence intervals 8, Correlation 7, Analyst traps 6,
@@ -3905,12 +3911,17 @@ writeup.
     hide cards; scoring, the saved best and the G0 save still count the
     whole set. The first 25 questions keep their text; only the stored
     option order moved.
-  - **Found in C1, open:** the `<!-- example: id -->` fixture markers in
-    the question text of paid-ads-analytics (11), exam-strategy (11) and
-    rrb-general-science (2) render as visible text on the practice page
-    (React does not treat them as HTML comments). Fix with the same
-    fixture-map approach as C1 (markers out of the text) in the batch
-    that touches each set, or sooner as one small fix.
+  - **Fixed (2026-12-30, `fix/prac1-markers`):** the 24
+    `<!-- example: id -->` markers that rendered as visible text in
+    paid-ads-analytics (11), exam-strategy (11) and rrb-general-science (2)
+    are gone; their question → fixture links are in
+    `scripts/fixtures/practice-fixture-links.json` and still verified by
+    `test:marketing-math` / `test:exam-math`; guard 72 now fails any
+    practice text containing `<!--`. The set page now says the best score
+    of a finished set is kept in this browser and the current attempt
+    resets on reload (it said the score lived in the tab only). Domain
+    chips stay in first-appearance order: no set has a declared domain
+    order besides `officialDomains`, and none with a filter has those.
   - **Not covered:** `/daily` still shows options in stored order (its
     own runner; batch B2).
 - **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,

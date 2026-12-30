@@ -20,7 +20,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-01",
       domain: "Metric calculations",
-      question: "A campaign gets 8,000 impressions and 160 clicks. What is its CTR? <!-- example: paa-ctr-1 -->",
+      question: "A campaign gets 8,000 impressions and 160 clicks. What is its CTR?",
       options: ["2%", "1.6%", "0.5%", "20%"],
       correct: 0,
       explanation: "CTR = clicks ÷ impressions × 100 = 160 ÷ 8,000 × 100 = 2%.",
@@ -28,7 +28,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-02",
       domain: "Metric calculations",
-      question: "A campaign spends ₹900 and gets 300 clicks. What is its CPC? <!-- example: paa-cpc-1 -->",
+      question: "A campaign spends ₹900 and gets 300 clicks. What is its CPC?",
       options: ["₹0.33", "₹3", "₹300", "₹30"],
       correct: 1,
       explanation: "CPC = cost ÷ clicks = ₹900 ÷ 300 = ₹3 per click.",
@@ -36,7 +36,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-03",
       domain: "Metric calculations",
-      question: "A campaign spends ₹800 and receives 20,000 impressions. What is its CPM? <!-- example: paa-cpm-1 -->",
+      question: "A campaign spends ₹800 and receives 20,000 impressions. What is its CPM?",
       options: ["₹4", "₹0.04", "₹40", "₹400"],
       correct: 2,
       explanation: "CPM = (cost ÷ impressions) × 1,000 = (₹800 ÷ 20,000) × 1,000 = ₹40.",
@@ -44,7 +44,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-04",
       domain: "Metric calculations",
-      question: "A campaign gets 300 clicks and 12 conversions. What is its conversion rate? <!-- example: paa-convrate-1 -->",
+      question: "A campaign gets 300 clicks and 12 conversions. What is its conversion rate?",
       options: ["25%", "40%", "12%", "4%"],
       correct: 3,
       explanation: "Conversion rate = conversions ÷ clicks × 100 = 12 ÷ 300 × 100 = 4%.",
@@ -52,7 +52,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-05",
       domain: "Metric calculations",
-      question: "A campaign spends ₹1,200 and gets 12 conversions. What is its CPA? <!-- example: paa-cpa-1 -->",
+      question: "A campaign spends ₹1,200 and gets 12 conversions. What is its CPA?",
       options: ["₹100", "₹10", "₹1,200", "₹144"],
       correct: 0,
       explanation: "CPA = cost ÷ conversions = ₹1,200 ÷ 12 = ₹100 per conversion.",
@@ -60,7 +60,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-06",
       domain: "Metric calculations",
-      question: "A campaign spends ₹1,200 and those conversions generate ₹6,000 in revenue. What is its ROAS? <!-- example: paa-roas-1 -->",
+      question: "A campaign spends ₹1,200 and those conversions generate ₹6,000 in revenue. What is its ROAS?",
       options: ["0.2", "5", "6", "1.2"],
       correct: 1,
       explanation: "ROAS = revenue ÷ cost = ₹6,000 ÷ ₹1,200 = 5 (meaning 5x, or 500%).",
@@ -68,7 +68,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-07",
       domain: "Metric calculations",
-      question: "A business spends ₹60,000 on marketing and acquires 20 new customers. What is its CAC? <!-- example: paa-cac-1 -->",
+      question: "A business spends ₹60,000 on marketing and acquires 20 new customers. What is its CAC?",
       options: ["₹30", "₹1,200,000", "₹3,000", "₹300"],
       correct: 2,
       explanation: "CAC = total spend ÷ customers acquired = ₹60,000 ÷ 20 = ₹3,000 per customer.",
@@ -76,7 +76,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-08",
       domain: "Metric calculations",
-      question: "A customer spends an average of ₹4,000 per year and stays a customer for 3 years. What is their simple LTV? <!-- example: paa-ltv-1 -->",
+      question: "A customer spends an average of ₹4,000 per year and stays a customer for 3 years. What is their simple LTV?",
       options: ["₹1,333", "₹7,000", "₹4,000", "₹12,000"],
       correct: 3,
       explanation: "Simple LTV = average annual revenue × lifespan in years = ₹4,000 × 3 = ₹12,000.",
@@ -84,7 +84,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-09",
       domain: "Metric calculations",
-      question: "A business has a CAC of ₹3,000 and an LTV of ₹12,000. What is its LTV:CAC ratio? <!-- example: paa-ltv-cac-ratio-1 -->",
+      question: "A business has a CAC of ₹3,000 and an LTV of ₹12,000. What is its LTV:CAC ratio?",
       options: ["4", "0.25", "3", "9"],
       correct: 0,
       explanation: "LTV : CAC = ₹12,000 ÷ ₹3,000 = 4, often written as 4:1.",
@@ -164,7 +164,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-19",
       domain: "The funnel",
-      question: "A funnel moves from 20,000 impressions to 1,000 clicks. What is that step's conversion percentage? <!-- example: paa-funnel-step-1 -->",
+      question: "A funnel moves from 20,000 impressions to 1,000 clicks. What is that step's conversion percentage?",
       options: ["20%", "0.5%", "5%", "50%"],
       correct: 2,
       explanation: "1,000 ÷ 20,000 × 100 = 5% — the clicks-from-impressions conversion rate for this step.",
@@ -212,7 +212,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-25",
       domain: "Metric calculations",
-      question: "A campaign gets 50 leads and 15 of them become customers. What is that step's conversion percentage? <!-- example: paa-funnel-step-2 -->",
+      question: "A campaign gets 50 leads and 15 of them become customers. What is that step's conversion percentage?",
       options: ["30%", "15%", "50%", "3.3%"],
       correct: 0,
       explanation: "15 ÷ 50 × 100 = 30% — the leads-to-customers conversion rate for this step.",

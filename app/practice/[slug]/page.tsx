@@ -57,7 +57,7 @@ export default async function PracticeSetPage({ params }: Props) {
       </h1>
 
       <p style={{ color: "var(--text-4)", fontSize: "14px", lineHeight: 1.7, marginBottom: "14px" }}>
-        Original practice questions written by SynfraCore, not real exam questions. {set.questions.length} questions, free, no login required — your score is kept in this browser tab only and resets if you reload.
+        Original practice questions written by SynfraCore, not real exam questions. {set.questions.length} questions, free, no login required. The best score of a finished set is kept in this browser; the current attempt resets if you reload.
       </p>
 
       {set.premiumLabel && <div style={{ marginBottom: "12px" }}><PremiumBadge size="md" /></div>}

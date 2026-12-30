@@ -1,9 +1,9 @@
 // Phase-C5 Part 3: original practice questions, written by SynfraCore — not
 // from any PYQ, coaching material, or exam dump. Every numeric answer here
 // matches a fixture in scripts/fixtures/exam-math-examples.json, recomputed
-// independently by scripts/test-exam-math.mjs (see that script's own
-// content-cross-check pass, which also scans this file for the same
-// example-comment tags used in the lesson content).
+// independently by scripts/test-exam-math.mjs; which question cites which
+// fixture is listed in scripts/fixtures/practice-fixture-links.json (no
+// markers in the question text, which renders as plain text).
 import type { PracticeSet } from "../types";
 
 export const examStrategyPractice: PracticeSet = {
@@ -21,7 +21,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-01",
       domain: "RRB",
-      question: "On RRB's +1 / −1/3 scheme with 4 options, what is the expected value of a totally blind guess? <!-- example: rrb-blind-guess -->",
+      question: "On RRB's +1 / −1/3 scheme with 4 options, what is the expected value of a totally blind guess?",
       options: ["A small loss, on average", "Zero, on average", "A small gain, on average", "A large loss, on average"],
       correct: 1,
       explanation: "1/4 × 1 − 3/4 × 1/3 = 0 — a blind RRB guess is break-even on average, neither a gain nor a loss.",
@@ -29,7 +29,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-02",
       domain: "RRB",
-      question: "On RRB's scheme, you rule out exactly one of 4 options before guessing among the remaining 3. What is the expected value now? <!-- example: rrb-eliminate-1 -->",
+      question: "On RRB's scheme, you rule out exactly one of 4 options before guessing among the remaining 3. What is the expected value now?",
       options: ["Still exactly zero", "About +0.11, on average", "About −0.11, on average", "About +0.33, on average"],
       correct: 1,
       explanation: "With only 3 options left, the maths comes out to about +0.11 on average. Ruling out even one option turns the guess into a small gain.",
@@ -37,7 +37,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-03",
       domain: "RRB",
-      question: "On RRB's scheme, you rule out 2 of the original 4 options, leaving a 50/50 guess. What is the expected value? <!-- example: rrb-eliminate-2 -->",
+      question: "On RRB's scheme, you rule out 2 of the original 4 options, leaving a 50/50 guess. What is the expected value?",
       options: ["About +0.11, on average", "Still exactly zero", "About +0.33, on average", "About −0.33, on average"],
       correct: 2,
       explanation: "A 50/50 guess works out to 1/3, about +0.33. Eliminating a second option roughly triples the gain of eliminating just one.",
@@ -45,7 +45,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-04",
       domain: "SSC GD",
-      question: "SSC GD Constable's CBE rewards a right answer far more than it penalises a wrong one (4 options per question). What does a totally blind guess work out to? <!-- example: sscgd-blind-guess -->",
+      question: "SSC GD Constable's CBE rewards a right answer far more than it penalises a wrong one (4 options per question). What does a totally blind guess work out to?",
       options: ["A small loss, on average", "Exactly zero, on average", "About +0.3125, on average", "About −0.3125, on average"],
       correct: 2,
       explanation: "Working the fractions through gives +0.3125 — unlike RRB, a blind SSC GD guess already gains marks on average.",
@@ -53,7 +53,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-05",
       domain: "Telangana PWT",
-      question: "The Telangana PWT's 2022-cycle marking scheme rewards a right answer more than it costs a wrong guess (4 options per question). What is a blind guess worth on average? <!-- example: tgpwt-blind-guess -->",
+      question: "The Telangana PWT's 2022-cycle marking scheme rewards a right answer more than it costs a wrong guess (4 options per question). What is a blind guess worth on average?",
       options: ["About +0.10, on average", "Exactly zero, on average", "About −0.10, on average", "About +0.3125, on average"],
       correct: 0,
       explanation: "Working through the 2022-cycle numbers gives about +0.10 — a smaller edge than SSC GD's, but still positive.",
@@ -77,7 +77,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-08",
       domain: "RRB NTPC pattern",
-      question: "RRB NTPC CBT 1 has sections worth 40, 30, and 30 marks. What is the exam's total? <!-- example: rrb-ntpc-cbt1-total -->",
+      question: "RRB NTPC CBT 1 has sections worth 40, 30, and 30 marks. What is the exam's total?",
       options: ["90", "110", "120", "100"],
       correct: 3,
       explanation: "40 + 30 + 30 = 100 — matching CBT 1's stated 100 questions for 100 marks.",
@@ -85,7 +85,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-09",
       domain: "RRB NTPC pattern",
-      question: "RRB NTPC CBT 2 has sections worth 50, 35, and 35 marks. What is the exam's total? <!-- example: rrb-ntpc-cbt2-total -->",
+      question: "RRB NTPC CBT 2 has sections worth 50, 35, and 35 marks. What is the exam's total?",
       options: ["100", "130", "110", "120"],
       correct: 3,
       explanation: "50 + 35 + 35 = 120 — matching CBT 2's stated 120 questions for 120 marks, more than CBT 1.",
@@ -93,7 +93,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-10",
       domain: "RRB Group D pattern",
-      question: "RRB Group D's CBT has sections worth 25, 25, 30, and 20 marks. What is the exam's total? <!-- example: rrb-groupd-total -->",
+      question: "RRB Group D's CBT has sections worth 25, 25, 30, and 20 marks. What is the exam's total?",
       options: ["90", "110", "100", "95"],
       correct: 2,
       explanation: "25 + 25 + 30 + 20 = 100 — matching Group D's stated 100 questions for 100 marks.",
@@ -101,7 +101,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-11",
       domain: "CTET pattern",
-      question: "CTET Paper 1 has 5 sections, each worth 30 marks. What is the paper's total? <!-- example: ctet-paper1-total -->",
+      question: "CTET Paper 1 has 5 sections, each worth 30 marks. What is the paper's total?",
       options: ["120", "180", "140", "150"],
       correct: 3,
       explanation: "30 × 5 = 150 — matching Paper 1's stated 150 questions for 150 marks.",
@@ -109,7 +109,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-12",
       domain: "SSC GD pattern",
-      question: "SSC GD Constable's CBE has 80 questions, each worth 2 marks. What is the exam's total marks? <!-- example: sscgd-marks-total -->",
+      question: "SSC GD Constable's CBE has 80 questions, each worth 2 marks. What is the exam's total marks?",
       options: ["80", "200", "180", "160"],
       correct: 3,
       explanation: "80 × 2 = 160 — matching SSC GD's stated 80 questions for 160 marks.",
@@ -117,7 +117,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-13",
       domain: "Telangana PWT pattern",
-      question: "The Telangana PWT has 200 questions, each worth 1 mark. What is the exam's total marks? <!-- example: tgpwt-marks-total -->",
+      question: "The Telangana PWT has 200 questions, each worth 1 mark. What is the exam's total marks?",
       options: ["160", "100", "150", "200"],
       correct: 3,
       explanation: "200 × 1 = 200 — matching the PWT's stated 200 questions for 200 marks.",

@@ -1,0 +1,149 @@
+{
+  "_about": "PRAC1 marker fix (2026-12-30): which practice questions cite which worked-number fixture. Practice text renders as plain text, so an HTML-comment marker would show to learners; this map replaces them. Read by scripts/lib/practice-fixture-links.mjs from test:marketing-math and test:exam-math: each fixture's verified value must appear in the linked question's stem, options or explanation.",
+  "links": {
+    "paa-ctr-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-01"
+      ]
+    },
+    "paa-cpc-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-02"
+      ]
+    },
+    "paa-cpm-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-03"
+      ]
+    },
+    "paa-convrate-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-04"
+      ]
+    },
+    "paa-cpa-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-05"
+      ]
+    },
+    "paa-roas-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-06"
+      ]
+    },
+    "paa-cac-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-07"
+      ]
+    },
+    "paa-ltv-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-08"
+      ]
+    },
+    "paa-ltv-cac-ratio-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-09"
+      ]
+    },
+    "paa-funnel-step-1": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-19"
+      ]
+    },
+    "paa-funnel-step-2": {
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-25"
+      ]
+    },
+    "rrb-blind-guess": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-01"
+      ]
+    },
+    "rrb-eliminate-1": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-02"
+      ]
+    },
+    "rrb-eliminate-2": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-03"
+      ]
+    },
+    "sscgd-blind-guess": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-04"
+      ]
+    },
+    "tgpwt-blind-guess": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-05"
+      ]
+    },
+    "rrb-ntpc-cbt1-total": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-08"
+      ]
+    },
+    "rrb-ntpc-cbt2-total": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-09"
+      ]
+    },
+    "rrb-groupd-total": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-10"
+      ]
+    },
+    "ctet-paper1-total": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-11"
+      ]
+    },
+    "sscgd-marks-total": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-12"
+      ]
+    },
+    "tgpwt-marks-total": {
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-13"
+      ]
+    },
+    "rrbgs-02-car-speed": {
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-02"
+      ]
+    },
+    "rrbgs-07-ohms-law": {
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-07"
+      ]
+    }
+  }
+}

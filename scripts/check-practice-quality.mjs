@@ -98,6 +98,10 @@ export function measure(set) {
         else if (OPTION_REF.some((re) => re.test(o))) problems.push(`${q.id}: option "${o}" points at another option by position — rewrite it (or set fixedOptions: true)`);
       }
     }
+    // PRAC1 marker fix: practice text renders as plain text, so an HTML
+    // comment (e.g. a fixture marker) shows to learners. Link fixtures in
+    // scripts/fixtures/practice-fixture-links.json instead.
+    if ([q.question, ...q.options, q.explanation].some((t) => t.includes("<!--"))) problems.push(`${q.id}: text contains "<!--", which renders visibly on the page — link fixtures in scripts/fixtures/practice-fixture-links.json instead`);
     if (QUESTION_REF.some((re) => re.test(q.question))) problems.push(`${q.id}: question leans on another question; question order moves on every attempt — make the stem stand alone`);
     if (EXPLAIN_REF.some((re) => re.test(q.explanation))) problems.push(`${q.id}: explanation names an option by position; options move on every attempt — name the answer instead`);
   }
@@ -157,6 +161,9 @@ function selfTest() {
   const stem = (text) => set("stem", [{ ...mk("q1", ["aaaa", "bbbb", "cccc", "dddd"], 0), question: text }, ...[1, 2, 3].map(fair)]);
   for (const t of ["The same email gets 10 unsubscribes. Rate?", "On the same dataset, what is the median?", "Using the CAC from the previous two questions, what is the ratio?", "See question 4: which code?"]) cases.push([`stem "${t}" fails`, judge([measure(stem(t))], []).some((e) => e.includes("stands alone") || e.includes("stand alone"))]);
   for (const t of ["An order is sent twice with the same key. Expect?", "Two tests fail in the same suite. Why?", "How many questions does the paper have?"]) cases.push([`stem "${t}" passes`, judge([measure(stem(t))], []).length === 0]);
+  const commentIn = (field) => { const q = mk("c1", ["aaaa", "bbbb", "cccc", "dddd"], 0); if (field === "option") q.options[2] = "cc <!-- x -->"; else q[field] = "Text <!-- example: x-1 -->"; return set("cmt", [q, ...[1, 2, 3].map(fair)]); };
+  for (const field of ["question", "option", "explanation"]) cases.push([`HTML comment in the ${field} fails`, judge([measure(commentIn(field))], []).some((e) => e.includes("<!--"))]);
+  cases.push(["arrow text without a comment passes", judge([measure(stem("Is 3 <- 4 or 4 -> 3 shown?"))], []).length === 0]);
   const bad = cases.filter(([, ok]) => !ok);
   if (bad.length) {
     console.error("check:practice-quality self-tests FAILED:\n" + bad.map(([n]) => "  - " + n).join("\n"));
