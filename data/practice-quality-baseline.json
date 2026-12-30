@@ -5,21 +5,6 @@
     "shortest": 4
   },
   {
-    "slug": "cybersecurity-level-1",
-    "longest": 62,
-    "shortest": 4
-  },
-  {
-    "slug": "cybersecurity-level-2",
-    "longest": 69,
-    "shortest": 3
-  },
-  {
-    "slug": "cybersecurity-level-3",
-    "longest": 78,
-    "shortest": 5
-  },
-  {
     "slug": "home-health-icd10-practice",
     "longest": 75,
     "shortest": 5
@@ -38,61 +23,6 @@
     "slug": "paid-ads-analytics-practice",
     "longest": 48,
     "shortest": 16
-  },
-  {
-    "slug": "prep-ai-devops-mock",
-    "longest": 80,
-    "shortest": 0
-  },
-  {
-    "slug": "prep-cloud-mock",
-    "longest": 45,
-    "shortest": 13
-  },
-  {
-    "slug": "prep-data-engineer-mock",
-    "longest": 85,
-    "shortest": 3
-  },
-  {
-    "slug": "prep-devops-mock",
-    "longest": 65,
-    "shortest": 8
-  },
-  {
-    "slug": "prep-excel-vba-mock",
-    "longest": 70,
-    "shortest": 3
-  },
-  {
-    "slug": "prep-hcc-em-mock",
-    "longest": 60,
-    "shortest": 3
-  },
-  {
-    "slug": "prep-home-health-mock",
-    "longest": 58,
-    "shortest": 5
-  },
-  {
-    "slug": "prep-k8s-openshift-mock",
-    "longest": 65,
-    "shortest": 8
-  },
-  {
-    "slug": "prep-mis-mock",
-    "longest": 68,
-    "shortest": 5
-  },
-  {
-    "slug": "prep-qa-automation-mock",
-    "longest": 83,
-    "shortest": 5
-  },
-  {
-    "slug": "prep-soc-mock",
-    "longest": 88,
-    "shortest": 3
   },
   {
     "slug": "prometheus-pca-practice",

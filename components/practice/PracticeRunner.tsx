@@ -4,6 +4,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/data/practice/types";
 import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 import { writePracticeBest } from "@/lib/progress/practiceLocal";
+import { newSeed, shuffleView } from "@/lib/practice/shuffle";
 
 type Props = {
   questions: PracticeQuestion[];
@@ -40,23 +41,8 @@ type Props = {
 // question sets fixedOptions, its options. `selected` stores the ORIGINAL
 // option index and every result is keyed by question id, never by position,
 // so scoring, practiceLocal and the G0 save are unchanged.
-function rng(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function shuffled(n: number, rand: () => number) {
-  const a = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+// The shuffle itself lives in lib/practice/shuffle.ts (shared with the
+// timed mock exam and /daily).
 
 export default function PracticeRunner({ questions, setSlug, detail, accentColor = "#8B5CF6", domainFilter }: Props) {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
@@ -75,12 +61,7 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
     const id = requestAnimationFrame(() => setSeed(newSeed()));
     return () => cancelAnimationFrame(id);
   }, []);
-  const view = useMemo(() => {
-    const ident = (n: number) => Array.from({ length: n }, (_, i) => i);
-    if (seed === null) return { qOrder: ident(questions.length), opts: questions.map((q) => ident(q.options.length)) };
-    const rand = rng(seed);
-    return { qOrder: shuffled(questions.length, rand), opts: questions.map((q) => (q.fixedOptions ? ident(q.options.length) : shuffled(q.options.length, rand))) };
-  }, [seed, questions]);
+  const view = useMemo(() => shuffleView(questions, seed), [seed, questions]);
   const newOrder = () => {
     setChecked({});
     setSelected({});

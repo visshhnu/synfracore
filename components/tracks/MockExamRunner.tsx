@@ -9,6 +9,10 @@
 //     result (useSaveProgress; clientRef = the attempt's start time, so a
 //     retry or a reload never saves it twice). Signed out: nothing is sent,
 //     and the best score is kept in this browser only.
+//   * PRAC1 B2: question and option order are shuffled per attempt, seeded by
+//     the attempt's start time (already stored with it), so a reload keeps
+//     the same order and the review lists questions as they were shown.
+//     Answers stay keyed by question id and the ORIGINAL option index.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
@@ -16,6 +20,7 @@ import { CheckCircle2, XCircle, Clock } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/data/practice/types";
 import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 import { formatClock, mockResultDetail, scoreMock, type MockModule, type MockScore } from "@/lib/tracks/mockExam";
+import { shuffleView } from "@/lib/practice/shuffle";
 
 type Props = {
   questions: PracticeQuestion[];
@@ -28,7 +33,7 @@ type Props = {
 };
 
 type Attempt = { startedAt: number; answers: Record<string, number> };
-type Finished = { score: MockScore; answers: Record<string, number>; minutesUsed: number; timedOut: boolean };
+type Finished = { score: MockScore; answers: Record<string, number>; minutesUsed: number; timedOut: boolean; startedAt: number };
 
 const attemptKey = (slug: string) => `synfra_mock_attempt_${slug}`;
 const bestKey = (slug: string) => `synfra_mock_best_${slug}`;
@@ -82,7 +87,7 @@ export default function MockExamRunner({ questions, modules, setSlug, trackSlug,
     const minutesUsed = Math.min(minutes, (Date.now() - a.startedAt) / 60_000);
     writeAttempt(setSlug, null);
     setAttempt(null);
-    setFinished({ score, answers: a.answers, minutesUsed, timedOut });
+    setFinished({ score, answers: a.answers, minutesUsed, timedOut, startedAt: a.startedAt });
     if (savedRef.current !== a.startedAt) {
       savedRef.current = a.startedAt;
       saveProgress({
@@ -112,6 +117,9 @@ export default function MockExamRunner({ questions, modules, setSlug, trackSlug,
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, [attempt, limitMs, finish]);
+
+  const seed = attempt?.startedAt ?? finished?.startedAt ?? null;
+  const view = useMemo(() => shuffleView(questions, seed), [questions, seed]);
 
   const answeredCount = useMemo(() => (attempt ? Object.keys(attempt.answers).length : 0), [attempt]);
 
@@ -220,7 +228,8 @@ export default function MockExamRunner({ questions, modules, setSlug, trackSlug,
 
         <h2 style={{ fontSize: "18px", fontWeight: 700, color: "var(--text-1)", margin: "0 0 10px" }}>Review every question</h2>
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          {questions.map((q, qi) => {
+          {view.qOrder.map((qx, qi) => {
+            const q = questions[qx];
             const sel = finished.answers[q.id];
             const right = sel === q.correct;
             return (
@@ -264,13 +273,14 @@ export default function MockExamRunner({ questions, modules, setSlug, trackSlug,
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        {questions.map((q, qi) => (
+        {view.qOrder.map((qx, qi) => { const q = questions[qx]; return (
           <fieldset key={q.id} style={{ ...card, margin: 0 }}>
             <legend style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-1)", lineHeight: 1.5, padding: 0, float: "left", width: "100%", marginBottom: "10px" }}>
               {qi + 1}. {q.question}
             </legend>
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", clear: "both" }}>
-              {q.options.map((opt, oi) => {
+              {view.opts[qx].map((oi) => {
+                const opt = q.options[oi];
                 const picked = a.answers[q.id] === oi;
                 return (
                   <label
@@ -288,7 +298,7 @@ export default function MockExamRunner({ questions, modules, setSlug, trackSlug,
               })}
             </div>
           </fieldset>
-        ))}
+        ); })}
       </div>
 
       <div style={{ marginTop: "20px" }}>

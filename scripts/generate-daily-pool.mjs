@@ -76,6 +76,7 @@ export function buildPool(practiceSets) {
         explanation: q.explanation,
         setSlug: set.slug,
         setTitle: set.title,
+        ...(q.fixedOptions ? { fixedOptions: true } : {}),
       };
       byTrack[track].push(entry);
       byTrack.all.push(entry);

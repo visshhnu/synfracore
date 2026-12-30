@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getISTDateString, getTodaysFive, msUntilNextISTMidnight, recordCompletion, reconcileStreakOnVisit } from "@/lib/daily/engine";
 import { DEFAULT_TRACK, isTrackId, loadDailyPool, TRACKS, type DailyPoolQuestion, type TrackId } from "@/lib/daily/tracks";
+import { newSeed, shuffleView } from "@/lib/practice/shuffle";
 import { completionKey, EMPTY_DAILY_STATE, loadDailyState, pruneCompletions, saveDailyState, type DailyStorageState, type StorageAvailability } from "@/lib/daily/storage";
 import { formatCountdown, getExamsForTrack } from "@/lib/data/examDates";
 import { useSaveProgress } from "@/lib/progress/useSaveProgress";
@@ -46,6 +47,11 @@ export default function DailyClient() {
   const [poolError, setPoolError] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>("loading");
   const [todaysFive, setTodaysFive] = useState<DailyPoolQuestion[]>([]);
+  // PRAC1 B2: today's five stay the same for everyone (seeded by date), but
+  // each visit shows their options in a fresh order. The answer is still the
+  // ORIGINAL option index, so scoring and the stored completion are unchanged.
+  const [optSeed, setOptSeed] = useState<number | null>(null);
+  const optOrder = useMemo(() => shuffleView(todaysFive, optSeed, false).opts, [todaysFive, optSeed]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
@@ -91,6 +97,7 @@ export default function DailyClient() {
         }
         const five = getTodaysFive(loadedPool, track, todayIST);
         setTodaysFive(five);
+        setOptSeed(newSeed());
         setIndex(0);
         setSelected(null);
         setAnswered(false);
@@ -206,6 +213,7 @@ export default function DailyClient() {
         {phase === "quiz" && todaysFive.length > 0 && (
           <QuizCard
             question={todaysFive[index]}
+            order={optOrder[index]}
             index={index}
             total={todaysFive.length}
             selected={selected}
@@ -284,9 +292,10 @@ function StreakSummary({ streak, todayIST }: { streak: DailyStorageState["streak
 }
 
 function QuizCard({
-  question, index, total, selected, answered, onSelect, onNext,
+  question, order, index, total, selected, answered, onSelect, onNext,
 }: {
   question: DailyPoolQuestion;
+  order: number[];
   index: number;
   total: number;
   selected: number | null;
@@ -300,7 +309,8 @@ function QuizCard({
       <div style={{ fontSize: "12px", color: "var(--text-4)", marginBottom: "10px" }}>Question {index + 1} of {total}</div>
       <p style={{ fontSize: "16px", fontWeight: 600, marginBottom: "16px" }}>{question.question}</p>
       <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-        {question.options.map((opt, i) => {
+        {order.map((i) => {
+          const opt = question.options[i];
           const isSelected = selected === i;
           const showCorrect = answered && i === question.correct;
           const showWrong = answered && isSelected && i !== question.correct;

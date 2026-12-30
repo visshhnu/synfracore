@@ -26,6 +26,8 @@ export type DailyPoolQuestion = {
   explanation: string;
   setSlug: string;
   setTitle: string;
+  /** PRAC1 B2: present (true) only when the source question keeps its option order. */
+  fixedOptions?: boolean;
 };
 
 /** scripts/generate-daily-pool.mjs splits the pool into one static JSON

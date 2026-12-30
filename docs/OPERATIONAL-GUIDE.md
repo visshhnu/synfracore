@@ -3881,23 +3881,33 @@ writeup.
     Healthcare: hh-icd10-15 "None of these" replaced with S72.001G
     (FY 2027 billable; before/after in the PRAC1 report).
   - **Open backlog (ratchet):** `data/practice-quality-baseline.json`
-    still lists 21 sets: 11 prep mocks (soc, data-engineer,
-    qa-automation, ai-devops, excel-vba, mis, devops, k8s-openshift,
-    hcc-em, home-health, cloud), the three cybersecurity levels, and
-    ai-at-work, ml-fundamentals, prometheus-pca, home-health-icd10, seo,
-    oasis-poc and paid-ads-analytics. Planned: Part C batches C2, C3 and
-    C5 for the standalone sets, and a batch of their own for the prep
-    mocks (batch B2 below). The list must be `[]` before PRAC1 closes.
+    lists 7 sets after B2 (was 21): ai-at-work, ml-fundamentals,
+    prometheus-pca, home-health-icd10, seo, oasis-poc and
+    paid-ads-analytics. Planned: Part C batches C2, C3 and C5. The list
+    must be `[]` before PRAC1 closes.
   - **Rule for every Part C batch (owner, 2026-12-30):** each set in the
     batch must also leave the baseline, i.e. pass the 35% longest / 35%
     shortest rules, not just get no worse.
-  - **Queued — batch B2, after C1:** the 11 prep mocks, cybersecurity
-    levels 1–3 and the cybersecurity timed mock exam pass the length
-    rules; the timed mock exam page (`MockExamRunner`, which keeps its
-    attempt in sessionStorage, so the seed must be stored with it) and
-    `/daily` get the same after-mount shuffle, scoring still by question
-    id. `prep-home-health-mock` gets a full healthcare review with every
-    changed question listed before/after.
+  - **B2 (2026-12-31, `feat/prac1-b2-mocks`, pushed, awaiting review):**
+    the 11 prep mocks and cybersecurity levels 1–3 now pass the length
+    rules and left the baseline (correct answer strict longest / strict
+    shortest: soc 20/18%, data-engineer 23/28%, qa-automation 28/15%,
+    ai-devops 25/10%, mis 23/15%, devops 25/30%, k8s-openshift 25/15%,
+    excel-vba 30/23%, hcc-em 23/10%, home-health 15/5%, cloud 28/15%,
+    cyb1 28/14%, cyb2 23/13%, cyb3 23/13%); cybersecurity-mock-exam
+    already passed (22/15%). Distractors rewritten to be as specific and
+    as long as the answer; no correct index, stem, explanation or domain
+    changed; 14 answers trimmed without changing meaning (listed in the
+    B2 report). `prep-home-health-mock` had a full healthcare review
+    (keys checked against FY 2027 guidelines, OASIS-E2 and 42 CFR
+    484.55/484.60/424.22; no wrong key; 19 questions changed, listed
+    before/after in the B2 report). Shuffle: the shared
+    `lib/practice/shuffle.ts` (`shuffleView`) now backs `PracticeRunner`,
+    the timed mock exam (`MockExamRunner`, seeded by the attempt's stored
+    `startedAt`, so a reload and the review keep the same order) and
+    `/daily` (options only, after the pool loads; `fixedOptions` now
+    carried into the daily pools). Scoring stays keyed by question id
+    with original option indices.
   - **C1 (merged, main c69e30d, not deployed):** `statistics-practice` 25 → 100 original questions in 11
     domains (Descriptive statistics 18, Distributions and z-scores 10,
     Probability 10, Hypothesis testing 10, A/B testing 10, Sampling 9,
@@ -3911,7 +3921,7 @@ writeup.
     hide cards; scoring, the saved best and the G0 save still count the
     whole set. The first 25 questions keep their text; only the stored
     option order moved.
-  - **Fixed (2026-12-30, `fix/prac1-markers`):** the 24
+  - **Fixed (2026-12-30, `fix/prac1-markers`, merged, main 6bfafef, not deployed):** the 24
     `<!-- example: id -->` markers that rendered as visible text in
     paid-ads-analytics (11), exam-strategy (11) and rrb-general-science (2)
     are gone; their question → fixture links are in
@@ -3922,8 +3932,8 @@ writeup.
     resets on reload (it said the score lived in the tab only). Domain
     chips stay in first-appearance order: no set has a declared domain
     order besides `officialDomains`, and none with a filter has those.
-  - **Not covered:** `/daily` still shows options in stored order (its
-    own runner; batch B2).
+  - **Not covered:** `/daily` keeps question order (today's five are
+    chosen by date and shown one at a time); only its options shuffle.
 - **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,
   from the LESSON15 review): (1) replace the E11.3- etiology/manifestation
   example in `icd-10-cm/overview` with a true pair (e.g. G20.- + F02.8-);
