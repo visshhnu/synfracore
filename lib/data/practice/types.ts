@@ -14,6 +14,10 @@ import type { QuizQuestion } from "@/lib/data/quizzes";
 // since that requires cross-referencing the owning PracticeSet).
 export type PracticeQuestion = QuizQuestion & {
   domain?: string;
+  /** PRAC1: keep this question's options in stored order when the runner
+   * shuffles (only for an option that refers to the others, such as "all of
+   * the above"; rewriting the option is preferred). check:practice-quality. */
+  fixedOptions?: boolean;
 };
 
 export type OfficialDomain = {

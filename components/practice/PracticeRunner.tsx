@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/data/practice/types";
 import { useSaveProgress } from "@/lib/progress/useSaveProgress";
@@ -31,9 +31,51 @@ type Props = {
 // so the question text is there for a crawler before any JS runs; the
 // "use client" boundary only adds the interactive check/reveal behavior
 // on top once hydrated.
+// PRAC1: per-attempt shuffle. The prerendered HTML (and the first client
+// render) keeps the stored order, so hydration matches; only after mount does
+// a random seed (crypto.getRandomValues) reorder the questions and, unless a
+// question sets fixedOptions, its options. `selected` stores the ORIGINAL
+// option index and every result is keyed by question id, never by position,
+// so scoring, practiceLocal and the G0 save are unchanged.
+function rng(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffled(n: number, rand: () => number) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+
 export default function PracticeRunner({ questions, setSlug, detail, accentColor = "#8B5CF6" }: Props) {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [selected, setSelected] = useState<Record<string, number>>({});
+  const [seed, setSeed] = useState<number | null>(null);
+  // First shuffle on the frame after mount (hydration has finished by then).
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setSeed(newSeed()));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  const view = useMemo(() => {
+    const ident = (n: number) => Array.from({ length: n }, (_, i) => i);
+    if (seed === null) return { qOrder: ident(questions.length), opts: questions.map((q) => ident(q.options.length)) };
+    const rand = rng(seed);
+    return { qOrder: shuffled(questions.length, rand), opts: questions.map((q) => (q.fixedOptions ? ident(q.options.length) : shuffled(q.options.length, rand))) };
+  }, [seed, questions]);
+  const newOrder = () => {
+    setChecked({});
+    setSelected({});
+    savedRef.current = false;
+    setSeed(newSeed());
+  };
 
   const checkedCount = Object.keys(checked).length;
   const score = questions.reduce((s, q) => s + (checked[q.id] && selected[q.id] === q.correct ? 1 : 0), 0);
@@ -64,11 +106,17 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
         }}
       >
         <span>Score: {score} / {checkedCount} checked so far</span>
-        <span style={{ color: "var(--text-4)", fontWeight: 400 }}>{questions.length} question{questions.length === 1 ? "" : "s"} total</span>
+        <span style={{ color: "var(--text-4)", fontWeight: 400, display: "flex", gap: "10px", alignItems: "center" }}>
+          {questions.length} question{questions.length === 1 ? "" : "s"} total
+          <button type="button" onClick={newOrder} style={{ padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-2)", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
+            New order
+          </button>
+        </span>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-        {questions.map((q, qi) => {
+        {view.qOrder.map((qx, qi) => {
+          const q = questions[qx];
           const isChecked = !!checked[q.id];
           const sel = selected[q.id];
           return (
@@ -82,7 +130,8 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
                 {qi + 1}. {q.question}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                {q.options.map((opt, oi) => {
+                {view.opts[qx].map((oi) => {
+                  const opt = q.options[oi];
                   const isSelected = sel === oi;
                   const isCorrectOpt = oi === q.correct;
                   let borderColor = "var(--border)";

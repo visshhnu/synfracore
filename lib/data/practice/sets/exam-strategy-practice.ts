@@ -53,7 +53,7 @@ export const examStrategyPractice: PracticeSet = {
     {
       id: "examstrat-05",
       domain: "Telangana PWT",
-      question: "The Telangana PWT's 2022-cycle marking scheme also rewards a right answer more than it costs a wrong guess (4 options per question). What is a blind guess worth on average? <!-- example: tgpwt-blind-guess -->",
+      question: "The Telangana PWT's 2022-cycle marking scheme rewards a right answer more than it costs a wrong guess (4 options per question). What is a blind guess worth on average? <!-- example: tgpwt-blind-guess -->",
       options: ["About +0.10, on average", "Exactly zero, on average", "About −0.10, on average", "About +0.3125, on average"],
       correct: 0,
       explanation: "Working through the 2022-cycle numbers gives about +0.10 — a smaller edge than SSC GD's, but still positive.",

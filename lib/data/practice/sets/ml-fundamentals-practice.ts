@@ -294,7 +294,7 @@ export const mlFundamentalsPractice: PracticeSet = {
     {
       id: "ml-22",
       domain: "Evaluation metrics",
-      question: "Using the same confusion matrix (TP=4, FP=2, FN=1, TN=8, 5 real churners out of 15), what is the model's recall?",
+      question: "A churn model's confusion matrix is TP=4, FP=2, FN=1, TN=8 (5 real churners out of 15). What is the model's recall?",
       options: [
         "4 ÷ 6 ≈ 0.67",
         "12 ÷ 15 = 0.80",

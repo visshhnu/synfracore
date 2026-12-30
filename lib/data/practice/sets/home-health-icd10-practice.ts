@@ -181,10 +181,10 @@ export const homeHealthIcd10Practice: PracticeSet = {
     {
       id: "hh-icd10-15",
       domain: "7th Character",
-      question: "A home health patient is being seen during routine healing of a right femoral neck fracture — no active surgical treatment, just ongoing recovery. Which full code fits: S72.001A, S72.001S, or S72.001D?",
-      options: ["S72.001A", "S72.001S", "S72.001D", "None of these — it needs a different base code entirely"],
+      question: "A home health patient is being seen during routine healing of a right femoral neck fracture — no active surgical treatment, just ongoing recovery. Which full code fits?",
+      options: ["S72.001A", "S72.001S", "S72.001D", "S72.001G"],
       correct: 2,
-      explanation: "'D' (subsequent encounter for closed fracture with routine healing) fits routine recovery once the active-treatment phase is over. 'A' would overstate the encounter as still-active treatment, and 'S' is reserved for a late effect, not ongoing routine healing.",
+      explanation: "'D' (subsequent encounter for closed fracture with routine healing) fits routine recovery once the active-treatment phase is over. 'A' would overstate it as active treatment, 'G' would claim delayed healing that isn't documented, and 'S' is for a sequela.",
     },
     {
       id: "hh-icd10-16",

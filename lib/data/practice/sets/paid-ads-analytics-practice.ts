@@ -84,7 +84,7 @@ export const paidAdsAnalyticsPractice: PracticeSet = {
     {
       id: "paa-09",
       domain: "Metric calculations",
-      question: "Using a CAC of ₹3,000 and the LTV of ₹12,000 from the previous two questions, what is the LTV:CAC ratio? <!-- example: paa-ltv-cac-ratio-1 -->",
+      question: "A business has a CAC of ₹3,000 and an LTV of ₹12,000. What is its LTV:CAC ratio? <!-- example: paa-ltv-cac-ratio-1 -->",
       options: ["4", "0.25", "3", "9"],
       correct: 0,
       explanation: "LTV : CAC = ₹12,000 ÷ ₹3,000 = 4, often written as 4:1.",
