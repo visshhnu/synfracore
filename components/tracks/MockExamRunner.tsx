@@ -20,6 +20,7 @@ import { CheckCircle2, XCircle, Clock } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/data/practice/types";
 import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 import { formatClock, mockResultDetail, scoreMock, type MockModule, type MockScore } from "@/lib/tracks/mockExam";
+import StickyBottomBar from "@/components/practice/StickyBottomBar";
 import { shuffleView } from "@/lib/practice/shuffle";
 
 type Props = {
@@ -257,21 +258,6 @@ export default function MockExamRunner({ questions, modules, setSlug, trackSlug,
   const remaining = limitMs - (now - a.startedAt);
   return (
     <div>
-      <div
-        style={{
-          position: "sticky", top: "60px", zIndex: 5, marginBottom: "20px", background: "var(--bg-2)",
-          border: `1px solid ${remaining < 5 * 60_000 ? "#EF4444" : "var(--border)"}`, borderRadius: "10px",
-          padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap",
-          fontSize: "13px", fontWeight: 600, color: "var(--text-2)",
-        }}
-      >
-        <span role="timer" aria-live="off" style={{ display: "flex", alignItems: "center", gap: "6px", fontVariantNumeric: "tabular-nums" }}>
-          <Clock size={14} /> {formatClock(remaining)} left
-        </span>
-        <span>{answeredCount} of {questions.length} answered</span>
-        <button type="button" onClick={submit} style={{ ...button(), padding: "6px 14px", fontSize: "13px" }}>Submit</button>
-      </div>
-
       <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
         {view.qOrder.map((qx, qi) => { const q = questions[qx]; return (
           <fieldset key={q.id} style={{ ...card, margin: 0 }}>
@@ -304,6 +290,16 @@ export default function MockExamRunner({ questions, modules, setSlug, trackSlug,
       <div style={{ marginTop: "20px" }}>
         <button type="button" onClick={submit} style={button()}>Submit the exam</button>
       </div>
+
+      <StickyBottomBar label="Time and progress" borderColor={remaining < 5 * 60_000 ? "#EF4444" : undefined}>
+        <span style={{ display: "flex", alignItems: "center", gap: "6px", minWidth: 0, overflow: "hidden" }}>
+          <span role="timer" aria-live="off" style={{ display: "flex", alignItems: "center", gap: "6px", fontVariantNumeric: "tabular-nums", color: remaining < 5 * 60_000 ? "#EF4444" : undefined }}>
+            <Clock size={14} /> {formatClock(remaining)} left
+          </span>
+          <span style={{ color: "var(--text-4)", fontWeight: 400, overflow: "hidden", textOverflow: "ellipsis" }}>· {answeredCount} of {questions.length} answered</span>
+        </span>
+        <button type="button" onClick={submit} style={{ ...button(), flexShrink: 0, padding: "6px 14px", fontSize: "13px" }}>Submit</button>
+      </StickyBottomBar>
     </div>
   );
 }

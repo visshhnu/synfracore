@@ -1,7 +1,7 @@
 {
   "icd10cmOrderSubset": {
     "file": "data/hcc-em/icd10cm-order-2027-subset.txt",
-    "sha256": "2c9db81404158e02c1f5064d30a18df7da75d07e43e8dd813b76f3a0d79e7559",
+    "sha256": "b664a2dbfd44efbdcf02bf4c38f1cad413ec67d37ffe7be3341ce7c38b8bc3e8",
     "cutFrom": "icd10cm-order-2027.txt (in icd10cm-code-descriptions-2027.zip; file dated 2026-06-03)",
     "fullFileSha256": "38981fb2c1226e2b92393cef7d921d2293494dd184b5ad039dde08e4b364265f",
     "fullFileBytes": 14724229,
@@ -10,7 +10,8 @@
     "zipBytes": 2192779,
     "zipLastModified": "2026-06-16T13:20:11Z",
     "fetchedOn": "2026-12-29",
-    "note": "CDC/NCHS mirror of the FY 2027 files; cms.gov refused automated download."
+    "note": "CDC/NCHS mirror of the FY 2027 files; cms.gov refused automated download.",
+    "extendedFor": "PRAC1 C2 (2026-12-31): also every code and category named in lib/data/practice/sets/home-health-icd10-practice.ts and oasis-poc-practice.ts (scripts/check-practice-icd-subset.mjs)."
   },
   "guidelines": {
     "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf",

@@ -3881,14 +3881,13 @@ writeup.
     Healthcare: hh-icd10-15 "None of these" replaced with S72.001G
     (FY 2027 billable; before/after in the PRAC1 report).
   - **Open backlog (ratchet):** `data/practice-quality-baseline.json`
-    lists 7 sets after B2 (was 21): ai-at-work, ml-fundamentals,
-    prometheus-pca, home-health-icd10, seo, oasis-poc and
-    paid-ads-analytics. Planned: Part C batches C2, C3 and C5. The list
-    must be `[]` before PRAC1 closes.
+    lists 5 sets after C2 (21 before B2, 7 after it): ai-at-work,
+    ml-fundamentals, prometheus-pca, seo and paid-ads-analytics. Planned:
+    Part C batches C3 and C5. The list must be `[]` before PRAC1 closes.
   - **Rule for every Part C batch (owner, 2026-12-30):** each set in the
     batch must also leave the baseline, i.e. pass the 35% longest / 35%
     shortest rules, not just get no worse.
-  - **B2 (2026-12-31, `feat/prac1-b2-mocks`, pushed, awaiting review):**
+  - **B2 (merged, main 509d81a, not deployed):**
     the 11 prep mocks and cybersecurity levels 1–3 now pass the length
     rules and left the baseline (correct answer strict longest / strict
     shortest: soc 20/18%, data-engineer 23/28%, qa-automation 28/15%,
@@ -3932,6 +3931,50 @@ writeup.
     resets on reload (it said the score lived in the tab only). Domain
     chips stay in first-appearance order: no set has a declared domain
     order besides `officialDomains`, and none with a filter has those.
+  - **C2 (2026-12-31, `feat/prac1-c2-healthcare`, pushed, awaiting review):**
+    - **Score bar:** the sticky score bar sat at the top (`top: 60px`)
+      and covered question text while scrolling. It is now one shared
+      `components/practice/StickyBottomBar.tsx`: sticky `bottom: 0`
+      plus `env(safe-area-inset-bottom)`, solid `var(--bg-2)`, top
+      border and shadow, one line on 390 px. It is used by
+      `PracticeRunner` (score, question count, "New order") and by
+      `MockExamRunner` (timer, answered count, Submit; the border turns
+      red under 5 minutes). `/daily` has no sticky bar. Checked in a
+      production build at 390 and 1280 px, dark and light.
+    - **Healthcare sets:** `home-health-icd10-practice` and
+      `oasis-poc-practice` went from 20 to 100 original questions each,
+      with `domainFilter` on. Both left the baseline: correct answer
+      strict longest / strict shortest is 30/11% (ICD) and 29/27%
+      (OASIS), and answers sit 25/25/25/25 by position. The existing 20
+      keep their answers. Two existing questions changed: oasis-poc-12
+      (the stem is now a nurse's note, because an aide may not take
+      verbal orders under 484.60(b)(3)) and oasis-poc-04 (the
+      explanation adds the 2-day discharge window).
+    - **Sources (read 2026-12-31):**
+      - ICD: the FY 2027 Official Guidelines and the order file.
+      - OASIS: the OASIS-E2 manual and All Items set (Internet Archive
+        copies); 42 CFR 424.22, 484.55, 484.60, 484.205 and 484.230
+        (eCFR as of 2026-12-28).
+      - PDGM: the CY 2027 HH PPS final rule, 91 FR 72022.
+    - **New guard `check:practice-icd-subset`
+      (`scripts/check-practice-icd-subset.mjs`, in predeploy):**
+      - the subset's SHA-256 must match `provenance.json`;
+      - every dotted code in the two sets must be billable, and every
+        bare category must be in `data/hcc-em/icd10cm-order-2027-subset.txt`;
+      - each set must have 100 questions;
+      - 9 in-memory self-tests.
+
+      The subset now has 261 verbatim order-file lines (was 72); its new
+      SHA-256 is in `provenance.json`, and `test:prep-hcc-em` still
+      passes.
+    - **Flagged:**
+      - The only complete archive copy of the OASIS-E2 manual is at the
+        draft-named URL (`oasis-e2-draft-508-11-14-25.pdf`). Its cover says
+        "Effective April 1, 2026", but parity with the final-named file is
+        not confirmed (needs verification).
+      - The PDGM point tables are images in the rule, so no point values
+        are quoted except the M1860 response 3 change, which the rule
+        states in text.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
 - **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,

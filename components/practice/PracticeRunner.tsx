@@ -4,6 +4,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import type { PracticeQuestion } from "@/lib/data/practice/types";
 import { useSaveProgress } from "@/lib/progress/useSaveProgress";
 import { writePracticeBest } from "@/lib/progress/practiceLocal";
+import StickyBottomBar from "./StickyBottomBar";
 import { newSeed, shuffleView } from "@/lib/practice/shuffle";
 
 type Props = {
@@ -91,23 +92,6 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
 
   return (
     <div>
-      <div
-        style={{
-          position: "sticky", top: "60px", zIndex: 5, marginBottom: "20px",
-          background: "var(--bg-2)", border: "1px solid var(--border)", borderRadius: "10px",
-          padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center",
-          fontSize: "13px", fontWeight: 600, color: "var(--text-2)",
-        }}
-      >
-        <span>Score: {score} / {checkedCount} checked so far</span>
-        <span style={{ color: "var(--text-4)", fontWeight: 400, display: "flex", gap: "10px", alignItems: "center" }}>
-          {domain ? `${visible.length} of ${questions.length} shown` : `${questions.length} question${questions.length === 1 ? "" : "s"} total`}
-          <button type="button" onClick={newOrder} style={{ padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-2)", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
-            New order
-          </button>
-        </span>
-      </div>
-
       {domains.length > 1 && (
         <div role="group" aria-label="Filter by domain" style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "18px" }}>
           <button type="button" aria-pressed={domain === null} onClick={() => setDomain(null)} style={chip(domain === null)}>All ({questions.length})</button>
@@ -189,6 +173,18 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
           );
         })}
       </div>
+
+      <StickyBottomBar label="Score">
+        <span style={{ overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
+          Score {score} / {checkedCount} checked
+          <span style={{ color: "var(--text-4)", fontWeight: 400 }}>
+            {" · "}{domain ? `${visible.length} of ${questions.length} shown` : `${questions.length} question${questions.length === 1 ? "" : "s"}`}
+          </span>
+        </span>
+        <button type="button" onClick={newOrder} style={{ flexShrink: 0, padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-2)", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
+          New order
+        </button>
+      </StickyBottomBar>
     </div>
   );
 }

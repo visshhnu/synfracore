@@ -5,19 +5,9 @@
     "shortest": 4
   },
   {
-    "slug": "home-health-icd10-practice",
-    "longest": 75,
-    "shortest": 5
-  },
-  {
     "slug": "ml-fundamentals-practice",
     "longest": 80,
     "shortest": 8
-  },
-  {
-    "slug": "oasis-poc-practice",
-    "longest": 60,
-    "shortest": 10
   },
   {
     "slug": "paid-ads-analytics-practice",

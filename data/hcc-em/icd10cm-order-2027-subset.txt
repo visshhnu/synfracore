@@ -1,9 +1,30 @@
+01251 B95     0 Strep as the cause of diseases classified elsewhere          Streptococcus, Staphylococcus, and Enterococcus as the cause of diseases classified elsewhere
+01263 B96     0 Oth bacterial agents as the cause of diseases classd elswhr  Other bacterial agents as the cause of diseases classified elsewhere
+01267 B9620   1 Unsp Escherichia coli as the cause of diseases classd elswhr Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere
+01282 B97     0 Viral agents as the cause of diseases classified elsewhere   Viral agents as the cause of diseases classified elsewhere
+01816 C50     0 Malignant neoplasm of breast                                 Malignant neoplasm of breast
+01891 C50911  1 Malignant neoplasm of unsp site of right female breast       Malignant neoplasm of unspecified site of right female breast
 01952 C61     1 Malignant neoplasm of prostate                               Malignant neoplasm of prostate
+03650 D68     0 Other coagulation defects                                    Other coagulation defects
+03670 D6832   1 Hemorrhagic disord d/t extrinsic circulating anticoagulants  Hemorrhagic disorder due to extrinsic circulating anticoagulants
+04189 E10     0 Type 1 diabetes mellitus                                     Type 1 diabetes mellitus
+04301 E109    1 Type 1 diabetes mellitus without complications               Type 1 diabetes mellitus without complications
+04306 E11     0 Type 2 diabetes mellitus                                     Type 2 diabetes mellitus
 04315 E1122   1 Type 2 diabetes mellitus w diabetic chronic kidney disease   Type 2 diabetes mellitus with diabetic chronic kidney disease
+04393 E1140   1 Type 2 diabetes mellitus with diabetic neuropathy, unsp      Type 2 diabetes mellitus with diabetic neuropathy, unspecified
 04395 E1142   1 Type 2 diabetes mellitus with diabetic polyneuropathy        Type 2 diabetes mellitus with diabetic polyneuropathy
+04400 E1151   1 Type 2 diabetes w diabetic peripheral angiopath w/o gangrene Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene
+04401 E1152   1 Type 2 diabetes w diabetic peripheral angiopathy w gangrene  Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene
 04409 E11621  1 Type 2 diabetes mellitus with foot ulcer                     Type 2 diabetes mellitus with foot ulcer
+04416 E11641  1 Type 2 diabetes mellitus with hypoglycemia with coma         Type 2 diabetes mellitus with hypoglycemia with coma
+04417 E11649  1 Type 2 diabetes mellitus with hypoglycemia without coma      Type 2 diabetes mellitus with hypoglycemia without coma
 04418 E1165   1 Type 2 diabetes mellitus with hyperglycemia                  Type 2 diabetes mellitus with hyperglycemia
 04421 E119    1 Type 2 diabetes mellitus without complications               Type 2 diabetes mellitus without complications
+04422 E11A    1 Type 2 diabetes mellitus without complications in remission  Type 2 diabetes mellitus without complications in remission
+04423 E13     0 Other specified diabetes mellitus                            Other specified diabetes mellitus
+04538 E139    1 Other specified diabetes mellitus without complications      Other specified diabetes mellitus without complications
+04540 E16     0 Other disorders of pancreatic internal secretion             Other disorders of pancreatic internal secretion
+04543 E162    1 Hypoglycemia, unspecified                                    Hypoglycemia, unspecified
 04688 E43     1 Unspecified severe protein-calorie malnutrition              Unspecified severe protein-calorie malnutrition
 04690 E440    1 Moderate protein-calorie malnutrition                        Moderate protein-calorie malnutrition
 04691 E441    1 Mild protein-calorie malnutrition                            Mild protein-calorie malnutrition
@@ -13,6 +34,12 @@
 04765 E66813  1 Obesity, class 3                                             Obesity, class 3
 04767 E669    1 Obesity, unspecified                                         Obesity, unspecified
 05000 E785    1 Hyperlipidemia, unspecified                                  Hyperlipidemia, unspecified
+05090 E86     0 Volume depletion                                             Volume depletion
+05091 E860    1 Dehydration                                                  Dehydration
+05197 F02     0 Dementia in other diseases classified elsewhere              Dementia in other diseases classified elsewhere
+05199 F0280   1 Dem in oth dis classd elswhr,unsp sev,w/o beh/psych/mood/anx Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+05207 F02A0   1 Dem in other dis classd elswhr, mild, w/o beh/psych/mood/anx Dementia in other diseases classified elsewhere, mild, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+05230 F03     0 Unspecified dementia                                         Unspecified dementia
 05232 F0390   1 Unsp dementia, unsp severity, without beh/psych/mood/anx     Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
 05240 F03A0   1 Unspecified dementia, mild, without beh/psych/mood/anx       Unspecified dementia, mild, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
 05311 F102    0 Alcohol dependence                                           Alcohol dependence
@@ -22,51 +49,213 @@
 05956 F330    1 Major depressive disorder, recurrent, mild                   Major depressive disorder, recurrent, mild
 05957 F331    1 Major depressive disorder, recurrent, moderate               Major depressive disorder, recurrent, moderate
 05958 F332    1 Major depressv disorder, recurrent severe w/o psych features Major depressive disorder, recurrent severe without psychotic features
+06354 G20     0 Parkinson's disease                                          Parkinson's disease
+06356 G20A1   1 Parkinson's dis w/o dyskinesia, w/o mention of fluctuations  Parkinson's disease without dyskinesia, without mention of fluctuations
+06357 G20A2   1 Parkinson's disease without dyskinesia, with fluctuations    Parkinson's disease without dyskinesia, with fluctuations
+06359 G20B1   1 Parkinson's dis with dyskinesia, w/o mention of fluctuations Parkinson's disease with dyskinesia, without mention of fluctuations
+06360 G20B2   1 Parkinson's disease with dyskinesia, with fluctuations       Parkinson's disease with dyskinesia, with fluctuations
+06361 G20C    1 Parkinsonism, unspecified                                    Parkinsonism, unspecified
+06412 G30     0 Alzheimer's disease                                          Alzheimer's disease
+06416 G309    1 Alzheimer's disease, unspecified                             Alzheimer's disease, unspecified
+06919 G62     0 Other and unspecified polyneuropathies                       Other and unspecified polyneuropathies
+06927 G629    1 Polyneuropathy, unspecified                                  Polyneuropathy, unspecified
+07004 G81     0 Hemiplegia and hemiparesis                                   Hemiplegia and hemiparesis
+07022 G8194   1 Hemiplegia, unspecified affecting left nondominant side      Hemiplegia, unspecified affecting left nondominant side
 11589 I10     1 Essential (primary) hypertension                             Essential (primary) hypertension
+11590 I11     0 Hypertensive heart disease                                   Hypertensive heart disease
 11591 I110    1 Hypertensive heart disease with heart failure                Hypertensive heart disease with heart failure
+11592 I119    1 Hypertensive heart disease without heart failure             Hypertensive heart disease without heart failure
+11593 I12     0 Hypertensive chronic kidney disease                          Hypertensive chronic kidney disease
+11594 I120    1 Hyp chr kidney disease w stage 5 chr kidney disease or ESRD  Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease
 11595 I129    1 Hypertensive chronic kidney disease w stg 1-4/unsp chr kdny  Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+11596 I13     0 Hypertensive heart and chronic kidney disease                Hypertensive heart and chronic kidney disease
 11597 I130    1 Hyp hrt & chr kdny dis w hrt fail and stg 1-4/unsp chr kdny  Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+11599 I1310   1 Hyp hrt & chr kdny dis w/o hrt fail, w stg 1-4/unsp chr kdny Hypertensive heart and chronic kidney disease without heart failure, with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
 11621 I209    1 Angina pectoris, unspecified                                 Angina pectoris, unspecified
 11665 I2510   1 Athscl heart disease of native coronary artery w/o ang pctrs Atherosclerotic heart disease of native coronary artery without angina pectoris
 11671 I25119  1 Athscl heart disease of native cor art w unsp ang pctrs      Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris
 11672 I252    1 Old myocardial infarction                                    Old myocardial infarction
+11887 I48     0 Atrial fibrillation and flutter                              Atrial fibrillation and flutter
+11888 I480    1 Paroxysmal atrial fibrillation                               Paroxysmal atrial fibrillation
 11898 I4891   1 Unspecified atrial fibrillation                              Unspecified atrial fibrillation
 11916 I50     0 Heart failure                                                Heart failure
+11921 I5022   1 Chronic systolic (congestive) heart failure                  Chronic systolic (congestive) heart failure
 11926 I5032   1 Chronic diastolic (congestive) heart failure                 Chronic diastolic (congestive) heart failure
 11927 I5033   1 Acute on chronic diastolic (congestive) heart failure        Acute on chronic diastolic (congestive) heart failure
 11944 I509    1 Heart failure, unspecified                                   Heart failure, unspecified
+11945 I51     0 Complications and ill-defined descriptions of heart disease  Complications and ill-defined descriptions of heart disease
+11952 I517    1 Cardiomegaly                                                 Cardiomegaly
 12000 I63     0 Cerebral infarction                                          Cerebral infarction
 12116 I639    1 Cerebral infarction, unspecified                             Cerebral infarction, unspecified
 12175 I69     0 Sequelae of cerebrovascular disease                          Sequelae of cerebrovascular disease
 12321 I6930   1 Unspecified sequelae of cerebral infarction                  Unspecified sequelae of cerebral infarction
+12332 I69320  1 Aphasia following cerebral infarction                        Aphasia following cerebral infarction
 12350 I69351  1 Hemiplga following cerebral infrc aff right dominant side    Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side
+12351 I69352  1 Hemiplga following cerebral infrc aff left dominant side     Hemiplegia and hemiparesis following cerebral infarction affecting left dominant side
+12353 I69354  1 Hemiplga following cerebral infrc affecting left nondom side Hemiplegia and hemiparesis following cerebral infarction affecting left non-dominant side
+12354 I69359  1 Hemiplga following cerebral infarction affecting unsp side   Hemiplegia and hemiparesis following cerebral infarction affecting unspecified side
+12364 I69391  1 Dysphagia following cerebral infarction                      Dysphagia following cerebral infarction
+12810 I73     0 Other peripheral vascular diseases                           Other peripheral vascular diseases
+12818 I739    1 Peripheral vascular disease, unspecified                     Peripheral vascular disease, unspecified
+13129 I83     0 Varicose veins of lower extremities                          Varicose veins of lower extremities
+13149 I83022  1 Varicose veins of left lower extremity with ulcer of calf    Varicose veins of left lower extremity with ulcer of calf
+13214 I87     0 Other disorders of veins                                     Other disorders of veins
+13242 I872    1 Venous insufficiency (chronic) (peripheral)                  Venous insufficiency (chronic) (peripheral)
+13470 J18     0 Pneumonia, unspecified organism                              Pneumonia, unspecified organism
+13475 J189    1 Pneumonia, unspecified organism                              Pneumonia, unspecified organism
+13476 J20     0 Acute bronchitis                                             Acute bronchitis
+13486 J209    1 Acute bronchitis, unspecified                                Acute bronchitis, unspecified
+13583 J43     0 Emphysema                                                    Emphysema
+13588 J439    1 Emphysema, unspecified                                       Emphysema, unspecified
+13589 J44     0 Other chronic obstructive pulmonary disease                  Other chronic obstructive pulmonary disease
+13590 J440    1 Chr obstructive pulmon disease with (acute) lower resp infct Chronic obstructive pulmonary disease with (acute) lower respiratory infection
 13591 J441    1 Chronic obstructive pulmonary disease w (acute) exacerbation Chronic obstructive pulmonary disease with (acute) exacerbation
 13595 J449    1 Chronic obstructive pulmonary disease, unspecified           Chronic obstructive pulmonary disease, unspecified
+13601 J45     0 Asthma                                                       Asthma
+13607 J4530   1 Mild persistent asthma, uncomplicated                        Mild persistent asthma, uncomplicated
+13611 J4540   1 Moderate persistent asthma, uncomplicated                    Moderate persistent asthma, uncomplicated
+13612 J4541   1 Moderate persistent asthma with (acute) exacerbation         Moderate persistent asthma with (acute) exacerbation
+13622 J45909  1 Unspecified asthma, uncomplicated                            Unspecified asthma, uncomplicated
+13797 J96     0 Respiratory failure, not elsewhere classified                Respiratory failure, not elsewhere classified
+13800 J9601   1 Acute respiratory failure with hypoxia                       Acute respiratory failure with hypoxia
 13804 J9611   1 Chronic respiratory failure with hypoxia                     Chronic respiratory failure with hypoxia
+14916 K94     0 Complications of artificial openings of the digestive system Complications of artificial openings of the digestive system
+14922 K9409   1 Other complications of colostomy                             Other complications of colostomy
+14933 K9423   1 Gastrostomy malfunction                                      Gastrostomy malfunction
+15541 L89     0 Pressure ulcer                                               Pressure ulcer
+15609 L89150  1 Pressure ulcer of sacral region, unstageable                 Pressure ulcer of sacral region, unstageable
+15610 L89151  1 Pressure ulcer of sacral region, stage 1                     Pressure ulcer of sacral region, stage 1
+15611 L89152  1 Pressure ulcer of sacral region, stage 2                     Pressure ulcer of sacral region, stage 2
+15612 L89153  1 Pressure ulcer of sacral region, stage 3                     Pressure ulcer of sacral region, stage 3
+15613 L89154  1 Pressure ulcer of sacral region, stage 4                     Pressure ulcer of sacral region, stage 4
+15614 L89156  1 Pressure-induced deep tissue damage of sacral region         Pressure-induced deep tissue damage of sacral region
+15615 L89159  1 Pressure ulcer of sacral region, unspecified stage           Pressure ulcer of sacral region, unspecified stage
+15636 L89222  1 Pressure ulcer of left hip, stage 2                          Pressure ulcer of left hip, stage 2
+15653 L89312  1 Pressure ulcer of right buttock, stage 2                     Pressure ulcer of right buttock, stage 2
+15661 L89322  1 Pressure ulcer of left buttock, stage 2                      Pressure ulcer of left buttock, stage 2
+15709 L89610  1 Pressure ulcer of right heel, unstageable                    Pressure ulcer of right heel, unstageable
+15710 L89611  1 Pressure ulcer of right heel, stage 1                        Pressure ulcer of right heel, stage 1
+15713 L89614  1 Pressure ulcer of right heel, stage 4                        Pressure ulcer of right heel, stage 4
+15714 L89616  1 Pressure-induced deep tissue damage of right heel            Pressure-induced deep tissue damage of right heel
+15715 L89619  1 Pressure ulcer of right heel, unspecified stage              Pressure ulcer of right heel, unspecified stage
+15789 L97     0 Non-pressure chronic ulcer of lower limb, NEC                Non-pressure chronic ulcer of lower limb, not elsewhere classified
+15839 L97222  1 Non-pressure chronic ulcer of left calf w fat layer exposed  Non-pressure chronic ulcer of left calf with fat layer exposed
+15885 L97411  1 Non-prs chr ulcer of right heel and midft lmt to brkdwn skin Non-pressure chronic ulcer of right heel and midfoot limited to breakdown of skin
 15914 L97512  1 Non-prs chronic ulcer oth prt right foot w fat layer exposed Non-pressure chronic ulcer of other part of right foot with fat layer exposed
 16903 M069    1 Rheumatoid arthritis, unspecified                            Rheumatoid arthritis, unspecified
+18181 M17     0 Osteoarthritis of knee                                       Osteoarthritis of knee
+18182 M170    1 Bilateral primary osteoarthritis of knee                     Bilateral primary osteoarthritis of knee
+18184 M1710   1 Unilateral primary osteoarthritis, unspecified knee          Unilateral primary osteoarthritis, unspecified knee
+18185 M1711   1 Unilateral primary osteoarthritis, right knee                Unilateral primary osteoarthritis, right knee
+18186 M1712   1 Unilateral primary osteoarthritis, left knee                 Unilateral primary osteoarthritis, left knee
+18194 M179    1 Osteoarthritis of knee, unspecified                          Osteoarthritis of knee, unspecified
+21668 M80     0 Osteoporosis with current pathological fracture              Osteoporosis with current pathological fracture
+21832 M8008XA 1 Age-rel osteopor w current path fracture, vertebra(e), init  Age-related osteoporosis with current pathological fracture, vertebra(e), initial encounter for fracture
+21833 M8008XD 1 Age-rel osteopor w crnt path fx, verteb, 7thD                Age-related osteoporosis with current pathological fracture, vertebra(e), subsequent encounter for fracture with routine healing
+22065 M81     0 Osteoporosis without current pathological fracture           Osteoporosis without current pathological fracture
+22066 M810    1 Age-related osteoporosis w/o current pathological fracture   Age-related osteoporosis without current pathological fracture
 25032 N18     0 Chronic kidney disease (CKD)                                 Chronic kidney disease (CKD)
 25035 N183    0 Chronic kidney disease, stage 3 (moderate)                   Chronic kidney disease, stage 3 (moderate)
 25036 N1830   1 Chronic kidney disease, stage 3 unspecified                  Chronic kidney disease, stage 3 unspecified
 25037 N1831   1 Chronic kidney disease, stage 3a                             Chronic kidney disease, stage 3a
 25038 N1832   1 Chronic kidney disease, stage 3b                             Chronic kidney disease, stage 3b
 25039 N184    1 Chronic kidney disease, stage 4 (severe)                     Chronic kidney disease, stage 4 (severe)
+25040 N185    1 Chronic kidney disease, stage 5                              Chronic kidney disease, stage 5
+25041 N186    1 End stage renal disease                                      End stage renal disease
+25042 N189    1 Chronic kidney disease, unspecified                          Chronic kidney disease, unspecified
+25179 N39     0 Other disorders of urinary system                            Other disorders of urinary system
+25180 N390    1 Urinary tract infection, site not specified                  Urinary tract infection, site not specified
+30676 R06     0 Abnormalities of breathing                                   Abnormalities of breathing
+30680 R0602   1 Shortness of breath                                          Shortness of breath
+30784 R13     0 Aphagia and dysphagia                                        Aphagia and dysphagia
+30789 R1312   1 Dysphagia, oropharyngeal phase                               Dysphagia, oropharyngeal phase
+30959 R30     0 Pain associated with micturition                             Pain associated with micturition
+30960 R300    1 Dysuria                                                      Dysuria
+31205 R47     0 Speech disturbances, not elsewhere classified                Speech disturbances, not elsewhere classified
+31207 R4701   1 Aphasia                                                      Aphasia
+31230 R50     0 Fever of other and unknown origin                            Fever of other and unknown origin
+31237 R509    1 Fever, unspecified                                           Fever, unspecified
+31324 R73     0 Elevated blood glucose level                                 Elevated blood glucose level
+31330 R739    1 Hyperglycemia, unspecified                                   Hyperglycemia, unspecified
 31607 R9720   1 Elevated prostate specific antigen [PSA]                     Elevated prostate specific antigen [PSA]
+39080 S32     0 Fracture of lumbar spine and pelvis                          Fracture of lumbar spine and pelvis
+39114 S32009D 1 Unsp fracture of unsp lum vertebra, subs for fx w routn heal Unspecified fracture of unspecified lumbar vertebra, subsequent encounter for fracture with routine healing
+45391 S51     0 Open wound of elbow and forearm                              Open wound of elbow and forearm
+45491 S51812A 1 Laceration without foreign body of left forearm, init encntr Laceration without foreign body of left forearm, initial encounter
+45492 S51812D 1 Laceration without foreign body of left forearm, subs encntr Laceration without foreign body of left forearm, subsequent encounter
+45493 S51812S 1 Laceration without foreign body of left forearm, sequela     Laceration without foreign body of left forearm, sequela
+57555 S72     0 Fracture of femur                                            Fracture of femur
+57559 S72001A 1 Fracture of unsp part of neck of right femur, init           Fracture of unspecified part of neck of right femur, initial encounter for closed fracture
+57562 S72001D 1 Fx unsp part of nk of r femr, subs for clos fx w routn heal  Fracture of unspecified part of neck of right femur, subsequent encounter for closed fracture with routine healing
+57565 S72001G 1 Fx unsp part of nk of r femr, subs for clos fx w delay heal  Fracture of unspecified part of neck of right femur, subsequent encounter for closed fracture with delayed healing
+57568 S72001K 1 Fx unsp part of neck of r femur, subs for clos fx w nonunion Fracture of unspecified part of neck of right femur, subsequent encounter for closed fracture with nonunion
+57571 S72001P 1 Fx unsp part of neck of r femur, subs for clos fx w malunion Fracture of unspecified part of neck of right femur, subsequent encounter for closed fracture with malunion
+57574 S72001S 1 Fracture of unspecified part of neck of right femur, sequela Fracture of unspecified part of neck of right femur, sequela
+58541 S72141A 1 Displaced intertrochanteric fracture of right femur, init    Displaced intertrochanteric fracture of right femur, initial encounter for closed fracture
+58544 S72141D 1 Displ intertroch fx r femur, subs for clos fx w routn heal   Displaced intertrochanteric fracture of right femur, subsequent encounter for closed fracture with routine healing
+58556 S72141S 1 Displaced intertrochanteric fracture of right femur, sequela Displaced intertrochanteric fracture of right femur, sequela
+66430 S88     0 Traumatic amputation of lower leg                            Traumatic amputation of lower leg
+66461 S88111A 1 Complete traum amp at lev betw kn and ankl, r low leg, init  Complete traumatic amputation at level between knee and ankle, right lower leg, initial encounter
+92228 W19     0 Unspecified fall                                             Unspecified fall
+92229 W19XXXA 1 Unspecified fall, initial encounter                          Unspecified fall, initial encounter
+97130 Z43     0 Encounter for attention to artificial openings               Encounter for attention to artificial openings
+97132 Z431    1 Encounter for attention to gastrostomy                       Encounter for attention to gastrostomy
+97134 Z433    1 Encounter for attention to colostomy                         Encounter for attention to colostomy
+97220 Z47     0 Orthopedic aftercare                                         Orthopedic aftercare
+97221 Z471    1 Aftercare following joint replacement surgery                Aftercare following joint replacement surgery
+97230 Z4789   1 Encounter for other orthopedic aftercare                     Encounter for other orthopedic aftercare
+97231 Z48     0 Encounter for other postprocedural aftercare                 Encounter for other postprocedural aftercare
+97233 Z4800   1 Encounter for change or removal of nonsurg wound dressing    Encounter for change or removal of nonsurgical wound dressing
+97235 Z4802   1 Encounter for removal of sutures                             Encounter for removal of sutures
+97239 Z4821   1 Encounter for aftercare following heart transplant           Encounter for aftercare following heart transplant
+97254 Z48812  1 Encntr for surgical aftcr following surgery on the circ sys  Encounter for surgical aftercare following surgery on the circulatory system
+97257 Z48815  1 Encntr for surgical aftcr following surgery on the dgstv sys Encounter for surgical aftercare following surgery on the digestive system
+97260 Z4889   1 Encounter for other specified surgical aftercare             Encounter for other specified surgical aftercare
+97268 Z51     0 Encounter for other aftercare and medical care               Encounter for other aftercare and medical care
+97271 Z5111   1 Encounter for antineoplastic chemotherapy                    Encounter for antineoplastic chemotherapy
+97404 Z60     0 Problems related to social environment                       Problems related to social environment
+97406 Z602    1 Problems related to living alone                             Problems related to living alone
 97524 Z6841   1 Body mass index [BMI] 40.0-44.9, adult                       Body mass index [BMI] 40.0-44.9, adult
+97691 Z79     0 Long term (current) drug therapy                             Long term (current) drug therapy
 97693 Z7901   1 Long term (current) use of anticoagulants                    Long term (current) use of anticoagulants
+97694 Z7902   1 Long term (current) use of antithrombotics/antiplatelets     Long term (current) use of antithrombotics/antiplatelets
 97698 Z794    1 Long term (current) use of insulin                           Long term (current) use of insulin
 97713 Z79631  1 Long term (current) use of antimetabolite agent              Long term (current) use of antimetabolite agent
 97726 Z7984   1 Long term (current) use of oral hypoglycemic drugs           Long term (current) use of oral hypoglycemic drugs
 97727 Z7985   1 Lng trm (crnt) use injectable non-insulin antidiabetic drugs Long-term (current) use of injectable non-insulin antidiabetic drugs
+97731 Z79899  1 Other long term (current) drug therapy                       Other long term (current) drug therapy
 97732 Z80     0 Family history of primary malignant neoplasm                 Family history of primary malignant neoplasm
+97736 Z803    1 Family history of malignant neoplasm of breast               Family history of malignant neoplasm of breast
 97739 Z8042   1 Family history of malignant neoplasm of prostate             Family history of malignant neoplasm of prostate
 97813 Z85     0 Personal history of malignant neoplasm                       Personal history of malignant neoplasm
+97845 Z853    1 Personal history of malignant neoplasm of breast             Personal history of malignant neoplasm of breast
 97853 Z8546   1 Personal history of malignant neoplasm of prostate           Personal history of malignant neoplasm of prostate
 97893 Z86     0 Personal history of certain other diseases                   Personal history of certain other diseases
+97929 Z8639   1 Personal history of endo, nutritional and metabolic disease  Personal history of other endocrine, nutritional and metabolic disease
 97941 Z8673   1 Prsnl hx of TIA (TIA), and cereb infrc w/o resid deficits    Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits
 97944 Z87     0 Personal history of other diseases and conditions            Personal history of other diseases and conditions
+97946 Z8701   1 Personal history of pneumonia (recurrent)                    Personal history of pneumonia (recurrent)
+98003 Z8781   1 Personal history of (healed) traumatic fracture              Personal history of (healed) traumatic fracture
 98015 Z87891  1 Personal history of nicotine dependence                      Personal history of nicotine dependence
+98030 Z89     0 Acquired absence of limb                                     Acquired absence of limb
 98085 Z89511  1 Acquired absence of right leg below knee                     Acquired absence of right leg below knee
+98086 Z89512  1 Acquired absence of left leg below knee                      Acquired absence of left leg below knee
+98094 Z89611  1 Acquired absence of right leg above knee                     Acquired absence of right leg above knee
+98133 Z91     0 Personal risk factors, not elsewhere classified              Personal risk factors, not elsewhere classified
+98209 Z9181   1 History of falling                                           History of falling
+98244 Z93     0 Artificial opening status                                    Artificial opening status
+98246 Z931    1 Gastrostomy status                                           Gastrostomy status
+98248 Z933    1 Colostomy status                                             Colostomy status
 98260 Z941    1 Heart transplant status                                      Heart transplant status
+98274 Z95     0 Presence of cardiac and vascular implants and grafts         Presence of cardiac and vascular implants and grafts
+98276 Z951    1 Presence of aortocoronary bypass graft                       Presence of aortocoronary bypass graft
+98277 Z952    1 Presence of prosthetic heart valve                           Presence of prosthetic heart valve
+98291 Z96     0 Presence of other functional implants                        Presence of other functional implants
+98319 Z96641  1 Presence of right artificial hip joint                       Presence of right artificial hip joint
+98320 Z96642  1 Presence of left artificial hip joint                        Presence of left artificial hip joint
+98324 Z96651  1 Presence of right artificial knee joint                      Presence of right artificial knee joint
+98325 Z96652  1 Presence of left artificial knee joint                       Presence of left artificial knee joint
+98389 Z99     0 Dependence on enabling machines and devices, NEC             Dependence on enabling machines and devices, not elsewhere classified
+98392 Z9911   1 Dependence on respirator [ventilator] status                 Dependence on respirator [ventilator] status
 98394 Z992    1 Dependence on renal dialysis                                 Dependence on renal dialysis
 98397 Z9981   1 Dependence on supplemental oxygen                            Dependence on supplemental oxygen
