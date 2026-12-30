@@ -3897,7 +3897,7 @@ writeup.
     cyb1 28/14%, cyb2 23/13%, cyb3 23/13%); cybersecurity-mock-exam
     already passed (22/15%). Distractors rewritten to be as specific and
     as long as the answer; no correct index, stem, explanation or domain
-    changed; 14 answers trimmed without changing meaning (listed in the
+    changed; 12 answers trimmed without changing meaning (listed in the
     B2 report). `prep-home-health-mock` had a full healthcare review
     (keys checked against FY 2027 guidelines, OASIS-E2 and 42 CFR
     484.55/484.60/424.22; no wrong key; 19 questions changed, listed
