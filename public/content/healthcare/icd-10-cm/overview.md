@@ -1,4 +1,4 @@
-# ICD-10-CM — Complete Coding Guide (FY2026)
+# ICD-10-CM — Complete Coding Guide (FY 2027)
 
 **Analogy** — ICD-10-CM works like a very detailed postal address system for diagnoses. A letter addressed just to "Springfield" won't reliably get delivered — you need the street, the house number, sometimes the apartment number too. A diagnosis code is the same: the first character gets you to the right "city" (the chapter — e.g. "I" for circulatory conditions), but you need the full string of characters — etiology, site, laterality, severity — to reach one specific, deliverable "address." A vague or incomplete code doesn't get rejected outright any more than an incomplete address does, but it doesn't reliably communicate the right information either.
 
@@ -57,9 +57,9 @@ ICD-10-CM (International Classification of Diseases, 10th Revision, Clinical Mod
 
 ---
 
-## Recent Guideline Changes (FY 2026)
+## Recent Guideline Changes (FY 2027 and FY 2026)
 
-This course targets the FY2026 guideline cycle (effective October 1, 2025, updated again April 1, 2026). The most consequential changes since FY2023: a substantially revised HIV coding/sequencing guideline (Section I.C.1.a.2), a revised BMI (Z68) coding rule requiring an associated reportable diagnosis, expanded Social Determinants of Health Z-codes, a new diabetes-remission code (E11.A), and a significant expansion of abdominal/pelvic pain codes (R10 category, including new flank-pain and multi-site-pain codes). See this course's Coding Guidelines module for the full breakdown. Always verify against the current-year official guidelines (cms.gov / cdc.gov) rather than an older PDF or study guide.
+This course targets the FY 2027 guideline cycle (October 1, 2026 – September 30, 2027). New in FY 2027: a QA1 category for genetic disorders associated with neoplasms (for example QA1.71, Lynch syndrome) and the split of Z68.1 into Z68.18 and Z68.19. Carried from FY 2026 (effective October 1, 2025, updated April 1, 2026), the most consequential changes since FY2023: a substantially revised HIV coding/sequencing guideline (Section I.C.1.a.2), a revised BMI (Z68) coding rule requiring an associated reportable diagnosis, expanded Social Determinants of Health Z-codes, a new diabetes-remission code (E11.A), and a significant expansion of abdominal/pelvic pain codes (R10 category, including new flank-pain and multi-site-pain codes). See this course's Coding Guidelines module for the full breakdown. Always verify against the current-year official guidelines (cms.gov / cdc.gov) rather than an older PDF or study guide.
 
 ## Coding Conventions — Must Know
 

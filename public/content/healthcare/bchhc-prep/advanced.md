@@ -1,6 +1,6 @@
 # BCHHC Advanced — Complex Coding Scenarios
 
-*Codes below reflect the FY2026 ICD-10-CM code set (see this course's Coding Guidelines and ICD-10-CM modules for the FY2026 guideline changes — HIV sequencing, BMI/Z68, SDoH codes, expanded R10 pain codes). Always verify against the current-year ICD-10-CM code set before using in practice.*
+*Codes below are checked against the FY 2027 ICD-10-CM code set (see this course's Coding Guidelines and ICD-10-CM modules for the FY 2027 changes and the FY 2026 changes still in force — HIV sequencing, BMI/Z68, SDoH codes, expanded R10 pain codes). Always verify against the current-year ICD-10-CM code set before using in practice.*
 
 ## HTN Combination Codes
 

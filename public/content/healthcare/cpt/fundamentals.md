@@ -60,17 +60,18 @@ APPENDICES:
 ```
 E&M (99202-99499): Most commonly billed codes
 
-  Historical (pre-2021):
-    New patient needed all 3 key components (history, exam, MDM)
-    Established patient needed 2 of 3 key components
-    Superseded for office/outpatient E&M by the 2021 rule below —
-    still relevant for reading older documentation and some
-    non-office E&M categories that weren't part of the 2021 change
+  Historical (office visits before 2021; most other categories before 2023):
+    Before 2021, a new patient needed all 3 key components (history, exam, MDM)
+    Before 2021, an established patient needed 2 of 3 key components
+    Replaced for office/outpatient E&M on January 1, 2021, and for
+    hospital (inpatient and observation) care, consults, the ED,
+    nursing facility visits and home visits on
+    January 1, 2023 — now relevant only for reading older documentation
 
-  Current (2021+), office/outpatient E&M specifically:
-    Level is based on EITHER total time OR MDM alone — not the
-    3-key-component count above
-    This is the rule to apply for office/outpatient visits today
+  Current: office/outpatient (2021+) and those other categories (2023+):
+    Level is based on EITHER total time OR MDM — not the 3-key-component
+    count above
+    Emergency department: MDM only (time does not set the ED level)
 
 ANESTHESIA (00100-01999):
   Reported in units: base units + time units

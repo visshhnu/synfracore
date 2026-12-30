@@ -1257,6 +1257,21 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       business term) is skipped. The self-test total now also counts the
       LESSON13 testing cases, which ran but were left out of the sum: 465
       in-memory self-tests.
+    - LESSON15 (2026-12-30) adds `HEALTH_RULES` (7 line rules) and
+      `healthFileScan` on the healthcare lessons (`public/content/healthcare`,
+      not `mock-exams`), the Home Health and HCC & E/M workbooks and the
+      interview banks: "3 key components" unless the line says pre-2021/
+      pre-2023 or replaced (AMA CPT E/M changes effective 2023-01-01);
+      "more HCCs = more payment"; FY 2026 as the current ICD-10-CM year
+      (revisit when FY 2028 starts on 2027-10-01); an unsourced N–M
+      charts/day benchmark; the 2021 office time ranges as current
+      (current descriptors give minimums, CY 2027 PFS final rule); "2 stable
+      chronic" as Low MDM; history codes said to feed risk adjustment. File
+      checks: 99417 needs G2212 (CY 2021 PFS final rule), and a lesson page
+      naming HCC three or more times must name V28 (CY 2027 Rate
+      Announcement). Checked against origin/main: the rules flag every
+      D1–D5, D8, D9 and D10 line the PREP17 scan reported. 498 in-memory
+      self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -3771,8 +3786,8 @@ writeup.
     (proposed: a new `risk-adjustment-coder` roadmap, since check:paths
     allows one path per roadmap and `healthcare-coder` already has
     `home-health-coder`); run predeploy.
-  - **Deprecation scan (reported, fixes in LESSON15
-    `fix/lesson15-healthcare`):** D1 inpatient E/M "3 key components"
+  - **Deprecation scan (fixed in LESSON15 `fix/lesson15-healthcare`,
+    in review):** D1 inpatient E/M "3 key components"
     (coding-guidelines advanced); D2 non-office E/M categories said
     unchanged since 2021 (cpt fundamentals); D3 99417 with no G2212 note
     (cpt intermediate); D4 HCC section with no V28 and "more HCCs = more
@@ -3804,6 +3819,42 @@ writeup.
     same date and replacement). `lib/data/labs/ai.ts` already says this,
     so nothing changed and no fact-correction entry was needed.
   - **Guard:** the Blue Ocean rule above; 465 self-tests.
+- **Open (2026-12-30, LESSON15) — healthcare deprecations (PREP17 scan
+  D1–D10).** Branch `fix/lesson15-healthcare` from main e0d2a8d; pushed,
+  not merged, not deployed. 16 files, every changed sentence listed
+  before/after in the LESSON15 report for coder review.
+  - **E/M (D1, D2, D3, D6, D7):** hospital inpatient/observation,
+    consultations, ED, nursing facility and home E/M levelled by MDM or
+    total time since 2023-01-01 (ED by MDM only), the 3-key-component
+    method kept only as pre-2021/pre-2023 history (coding-guidelines
+    advanced, cpt fundamentals/intermediate); 99417 with Medicare's G2212
+    (99215 + G2212 from 69 min, 99205 + G2212 from 89 min); office times as
+    minimums (99202 15 … 99215 40), replacing the 2021 ranges and a block
+    that gave established visits the new-patient times (coding-guidelines
+    advanced, cpt intermediate and overview); MDM examples rebuilt so each
+    one levels by 2 of 3 (recomputed with `lib/data/prep/hcc-em/em.ts`),
+    and the MDM tables (patient-documentation cheatsheets, cpt overview
+    and intermediate) carry the AMA Table 1 data categories.
+  - **HCC (D4, D8):** V28 and the PY2027 model from the CY 2027
+    Rate Announcement; hierarchies; "more HCCs = more payment" removed;
+    V28 numbers from the PREP17 checked claims.
+  - **FY (D5):** FY 2027 as the current year, with the FY 2027 changes
+    (QA1, Z68.18/Z68.19, I42.00–I42.09, Z86.17) from the CDC FY 2027
+    tabular addenda; FY 2026 changes kept as history, checked against the
+    FY 2026 addenda.
+  - **D9:** home-health-coder-fdn-005 rewritten from FY 2027 Official
+    Guidelines I.C.21.c.4; history codes carry no V28 HCC (Z85.3, Z91.81
+    absent from the CMS 2027 mapping).
+  - **D10:** the 60–100 charts/day lines removed (no named, dated source).
+  - 156 entries in `data/fact-corrections.json` (notes start "LESSON15").
+    Guard 59 `HEALTH_RULES`; 498 self-tests.
+  - **Open backlog (found here, not fixed):** (1) icd-10-cm overview gives
+    diabetic retinopathy (E11.3-) as an etiology/manifestation example, but
+    E11.3- are combination codes; (2) unsourced salary ranges and "95%+
+    accuracy" lines on the same interview pages as D10 (coding-guidelines,
+    cpt and patient-documentation interview); (3) the FY 2026 SDoH and
+    "multi-site pain code" bullets were kept as written, not re-read
+    against the FY 2026 addenda.
 - **Merged (2026-12-28, main 7b1ed1c, PREP14) — Data Engineer workbook.** Branch
   `feat/prep14-data-engineer`: 17 sections, 204 items, a
   40-question mock (`/practice/prep-data-engineer-mock`) and the path

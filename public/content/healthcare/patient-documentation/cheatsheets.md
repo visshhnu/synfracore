@@ -42,12 +42,14 @@ TOP MODIFIERS:
 
 ## MDM Quick Reference Table
 
-| Level | Problems | Data | Risk | Code (New/Est) |
+| Level | Problems (any one) | Data | Risk | Code (New/Est) |
 |-------|----------|------|------|----------------|
-| Straightforward | 1 self-limited | Min/none | Minimal | 99202/99212 |
-| Low | 2 self-limited or 1 stable chronic | Limited | Low | 99203/99213 |
-| Moderate | 1 chronic + exacerbation | Moderate | Moderate | 99204/99214 |
-| High | 1 chronic severe / acute threat | Extensive | High | 99205/99215 |
+| Straightforward | 1 self-limited or minor problem | Minimal or none | Minimal | 99202/99212 |
+| Low | 2+ self-limited or minor; 1 stable chronic illness; 1 acute uncomplicated illness or injury; or 1 stable acute illness | Limited: 1 of 2 categories (any 2 of: unique external note, unique test result, unique test ordered; or an independent historian) | Low | 99203/99213 |
+| Moderate | 1+ chronic illness with exacerbation, progression or side effects; 2+ stable chronic illnesses; 1 undiagnosed new problem with uncertain prognosis; 1 acute illness with systemic symptoms; or 1 acute complicated injury | Moderate: 1 of 3 categories (any 3 of: notes, results, tests ordered, independent historian; independent interpretation of a test not separately reported; discussion of management with an external physician/QHP/appropriate source) | Moderate (e.g., prescription drug management) | 99204/99214 |
+| High | 1+ chronic illness with severe exacerbation, progression or side effects; or 1 acute or chronic illness or injury that poses a threat to life or bodily function | Extensive: 2 of the 3 moderate categories | High (e.g., drug therapy requiring intensive monitoring for toxicity; decision regarding hospitalization) | 99205/99215 |
+
+Pick the level that 2 of the 3 elements meet or exceed. Each unique test counts once: ordering a test and reviewing its result at the same visit is one test (AMA, CPT E/M code and guideline changes effective January 1, 2023).
 
 ## ICD-10-CM Coding Rules Quick Reference
 

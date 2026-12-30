@@ -47,7 +47,7 @@ Work through 10+ inpatient scenarios assigning present-on-admission (POA) indica
 
 ### Note
 
-**Verify current HCC model version and category mappings against current CMS guidance** — HCC models are updated periodically (e.g., version changes affecting which codes map to which categories), and this project should be framed as demonstrating the *concept*, not a memorized, unchanging mapping.
+**Use the payment-year model and the current CMS mapping file.** For payment year 2027, CMS uses the 2024 CMS-HCC model (V28) for Medicare Advantage outside PACE (CY 2027 Rate Announcement, CMS, 2026-04-06). Map each code with the CMS 2027 Midyear/Final ICD-10-CM mapping file (cms.gov, Medicare Advantage risk adjustment), and apply the V28 hierarchies (for example, HCC 37 drops HCC 38). CMS publishes a new mapping every year, so frame the project as practice with that file, not a memorized mapping.
 
 ---
 

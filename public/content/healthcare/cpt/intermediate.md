@@ -10,44 +10,51 @@ OFFICE/OUTPATIENT E&M (99202-99215):
     Straightforward (99202/99212):
       Problems: 1 self-limited or minor
       Data: minimal or none
-      Risk: minimal (OTC meds, minor procedure no RF)
+      Risk: minimal
 
     Low complexity (99203/99213):
       Problems: 2+ self-limited, OR 1 stable chronic, OR 1 acute uncomplicated
-      Data: limited (review/order tests, review external notes)
-      Risk: low (Rx drug, minor procedure with RF)
+      Data: limited, 1 of 2 categories: any 2 of (unique test ordered,
+        unique test result reviewed, unique external note reviewed),
+        or an assessment needing an independent historian
+      Risk: low (the AMA table gives no examples at this level)
 
     Moderate complexity (99204/99214):
-      Problems: 1+ chronic illness with exacerbation/progression, OR undiagnosed new problem
-      Data: moderate (review and summarize external records, independent interpretation)
-      Risk: moderate (new Rx requiring monitoring, minor surgery with risk factors)
+      Problems: 1+ chronic illness with exacerbation/progression, OR 2+ stable chronic,
+        OR undiagnosed new problem with uncertain prognosis, OR acute illness with
+        systemic symptoms, OR acute complicated injury
+      Data: moderate, 1 of 3 categories: (1) any 3 of tests ordered, results
+        reviewed, external notes reviewed, independent historian; (2) independent
+        interpretation of a test (not separately reported); (3) discussion of
+        management with an external physician/QHP/appropriate source
+      Risk: moderate (e.g., managing prescription drugs, or deciding on
+        minor surgery when the patient has risk factors)
 
     High complexity (99205/99215):
       Problems: 1+ chronic illness with severe exacerbation, OR acute/chronic illness posing threat
-      Data: extensive (independent interpretation + discussion with external physician)
-      Risk: high (drug requiring intensive monitoring, elective major surgery with risk factors)
+      Data: extensive, 2 of the 3 moderate categories
+      Risk: high (e.g., drug therapy requiring intensive monitoring for toxicity;
+        decision regarding hospitalization)
 
-  TIME-BASED CODING (total time on date of service):
-    99202/99212: 15-29 minutes
-    99203/99213: 30-44 minutes
-    99204/99214: 45-59 minutes
-    99205/99215: 60-74 minutes
+  TIME-BASED CODING (total time on date of service; minimums, must be met or exceeded):
+    New: 99202 15 | 99203 30 | 99204 45 | 99205 60 minutes
+    Established: 99212 10 | 99213 20 | 99214 30 | 99215 40 minutes
     Count: face-to-face + prep, documentation, coordination of care
     Do NOT count time for separately billable services
 
 NEW vs ESTABLISHED:
   New: not seen by this physician OR same group/same specialty in 3 years
   Established: seen within 3 years
-  When in doubt: code as new patient (higher work, need all components)
+  When in doubt: check the record for a service in the past 3 years; never default to new
 ```
 
 ## Emergency Department and Critical Care
 
 ```
 ED E&M (99281-99285):
-  Always use new patient-equivalent documentation
+  Level by MDM only (since January 1, 2023)
   No new vs established distinction in ED
-  Time does not drive level in ED (MDM only — pre-2021 3-component method)
+  Time is not used to select ED levels (AMA: ED care is given at variable intensity)
   99285: high complexity (psychiatric crisis, multi-system trauma)
 
 CRITICAL CARE (99291-99292):
@@ -57,9 +64,13 @@ CRITICAL CARE (99291-99292):
   Cannot bill E&M on same day as critical care for same condition
   Time must be documented (start/stop or total minutes)
 
-PROLONGED SERVICES (99417):
-  For office E&M when time exceeds maximum of highest level
-  99417: each additional 15 minutes beyond 99205/99215 time
+PROLONGED SERVICES (99417 / G2212):
+  For office E&M selected by time, when time goes past the highest level
+  CPT 99417: each additional 15 minutes beyond the 99205/99215 minimum
+    99205 + 99417 from 75 minutes; 99215 + 99417 from 55 minutes
+  Medicare: report HCPCS G2212 instead of 99417 (CMS, since 2021)
+    99205 + G2212 from 89 minutes; 99215 + G2212 from 69 minutes
+    one more unit for each further full 15 minutes
   Must already be at highest level to add prolonged service
 ```
 

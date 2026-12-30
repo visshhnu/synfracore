@@ -38,7 +38,7 @@ A: A new patient has not received any professional service from the physician, o
 
 ## Skills Employers Value
 ```
-PRODUCTIVITY: outpatient coders expected to code 60-100 charts/day
+PRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar
 ACCURACY: aim for 95%+ accuracy rate (tracked by QA auditors)
 SPECIALTIES: E&M + surgery + specialty-specific knowledge
 SOFTWARE: Epic, Cerner, 3M 360 Encompass, Optum360, SuperCoder

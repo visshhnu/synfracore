@@ -37,33 +37,39 @@ STARK LAW and ANTI-KICKBACK:
   Civil Monetary Penalties: up to $10,000 per false claim + treble damages
 ```
 
-## Advanced E&M Coding (2021+ Guidelines)
+## Advanced E&M Coding (Current CPT Guidelines)
 
 ```
-NEW 2021 E&M RULES (Office/Outpatient):
+OFFICE/OUTPATIENT E&M (since 2021; 99202-99215):
   Level determined by EITHER:
-    Medical Decision Making (MDM) complexity, OR
-    Total time on date of encounter
+    Medical Decision Making (MDM) level, OR
+    Total time on the date of the encounter
 
-  MDM COMPONENTS (need 2 of 3):
-    Number and complexity of problems
-    Amount/complexity of data reviewed
-    Risk of complications/morbidity
+  MDM ELEMENTS (2 of 3 must be met or exceeded):
+    Number and complexity of problems addressed
+    Amount and/or complexity of data reviewed and analyzed
+    Risk of complications and/or morbidity or mortality of management
 
-  LEVELS (99202-99215):
-    99202/99212: Straightforward MDM or 15-29 min
-    99203/99213: Low MDM or 30-44 min
-    99204/99214: Moderate MDM or 45-59 min
-    99205/99215: High MDM or 60-74 min
+  LEVELS (MDM | minimum total time, must be met or exceeded):
+    99202: Straightforward | 15 min    99212: Straightforward | 10 min
+    99203: Low             | 30 min    99213: Low             | 20 min
+    99204: Moderate        | 45 min    99214: Moderate        | 30 min
+    99205: High            | 60 min    99215: High            | 40 min
 
   NEW vs ESTABLISHED:
     New: not seen by physician (or same group/specialty) in 3 years
     Established: seen within 3 years
 
-INPATIENT E&M (99221-99223 admission, 99231-99233 subsequent):
-  Still uses 3-key-component method (history, exam, MDM)
-  All 3 required for initial hospital (99221-99223)
-  2 of 3 required for subsequent (99231-99233)
+HOSPITAL INPATIENT AND OBSERVATION E&M (since January 1, 2023):
+  Initial 99221-99223, subsequent 99231-99233, same-day 99234-99236
+  Level by MDM OR total time, the same method as office visits
+  History and exam: "medically appropriate"; not an element in level selection
+  Initial time minimums: 99221 40 | 99222 55 | 99223 75 minutes
+  Subsequent time minimums: 99231 25 | 99232 35 | 99233 50 minutes
+  Observation codes 99217-99220 were deleted; observation uses 99221-99236
+  The 3-key-component method (history, exam, MDM) applies only to
+  documentation of services before 2023
+  Source: AMA, CPT E/M code and guideline changes effective January 1, 2023
 ```
 
 ## Study Resources

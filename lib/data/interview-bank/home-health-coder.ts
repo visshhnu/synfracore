@@ -1214,12 +1214,12 @@ export const questions: InterviewQuestion[] = [
     topic: "falls-dementia-neoplasms",
     level: "senior",
     question:
-      "How would you explain to a new coder why 'history of' codes matter for reimbursement and risk adjustment, when the condition itself is, by definition, no longer active?",
+      "How would you explain to a new coder why 'history of' codes still matter, and why they are never coded as current conditions?",
     answer:
-      "A 'history of' code does not claim the condition is active. It documents that a resolved condition is still relevant to the patient's current risk and care planning. That's exactly why it still feeds into comorbidity and risk-adjustment logic, even though it is not driving today's active treatment. A patient with a history of falling, or a history of cancer, carries different risk than a patient with no such history. That's true even once it has fully resolved. Payment and risk models are built to account for that lingering risk. They do not treat a resolved history as clinically irrelevant. The mistake to correct in a new coder is not using history codes at all. It is one of two things instead. Either dropping a relevant history code because the condition is resolved, or treating an old history code as if the condition is still active today.",
+      "A 'history of' code does not claim the condition is active. The FY 2027 Official Guidelines (Section I.C.21.c.4) say a personal history code records a past condition that no longer exists and is not being treated. It could come back, so it may need monitoring. History codes are acceptable on any record, whatever the reason for the visit, because a past illness can change the treatment ordered. That is why they matter: they tell the next reader why the patient is monitored and why the care plan looks the way it does. They do not carry the payment weight of the active condition. In the CMS-HCC model for payment year 2027 (V28), Z85.3 and Z91.81 map to no HCC. An active breast cancer code such as C50.911 does (CMS 2027 mapping file). The two mistakes to avoid: dropping a documented history code because the condition resolved, and coding a resolved condition as active, which overstates risk.",
     lookFor: [
       "explains history codes capture lingering risk relevance, not current active status",
-      "connects this correctly to comorbidity/risk-adjustment logic",
+      "knows history codes carry no HCC weight: risk adjustment counts only current, supported conditions",
       "names both failure modes: omitting relevant history, and treating history as current activity",
     ],
     lesson: { academy: "healthcare", technology: "coding-guidelines", section: "advanced" },

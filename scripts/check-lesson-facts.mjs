@@ -100,6 +100,23 @@
 // and arithmetic marked "worked example" (built on figures cited elsewhere
 // on the page with their date).
 //
+// HEALTH_RULES (LESSON15, 2026-12-30; the PREP17 deprecation scan D1-D10),
+// line by line on the healthcare lessons (public/content/healthcare, not
+// mock-exams), the Home Health and HCC & E/M workbooks and the interview
+// banks: the "3 key components" method unless the line says it is pre-2021/
+// pre-2023 or replaced (AMA CPT E/M changes effective 2023-01-01: hospital
+// inpatient/observation, consultations, ED, nursing facility and home E/M
+// are levelled by MDM or total time; ED by MDM only); "more HCCs = more
+// payment"; FY 2026 named as the current ICD-10-CM year (FY 2027 runs
+// 2026-10-01 to 2027-09-30: revisit this rule when FY 2028 starts); an
+// unsourced "60-100 charts/day" style benchmark; the 2021 office time
+// ranges (10-19 … 60-74 min) as current; "2 stable chronic" as Low MDM;
+// history codes said to feed risk adjustment (D9).
+// healthFileScan: a file naming 99417 must name G2212 (Medicare's code
+// since 2021, CY 2021 PFS final rule), and a file naming HCC three or more
+// times must name V28 (the 2024 CMS-HCC model used for PY 2027, CY 2027
+// Rate Announcement).
+//
 // Sources (checked 2026-12-22) are in docs/OPERATIONAL-GUIDE.md, guard 59.
 // To change a rule, update the version or source there too.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
@@ -373,6 +390,33 @@ function testingScan(text) {
   text.split(/\r?\n/).forEach((l, i) => { for (const r of TESTING_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
   return out;
 }
+// LESSON15 (read 2026-12-29/30): AMA CPT E/M code and guideline changes
+// effective 2023-01-01; CY 2021/2027 PFS final rules; CY 2027 Rate
+// Announcement; CDC/NCHS FY 2027 Official Guidelines and tabular addenda.
+const HEALTH_RULES = [
+  { re: /\b(3|three)[- ]key[- ]components?\b|\bkey components\b|\b3-component method\b/i, unless: /\b(before|pre-?)\s?20(21|23)\b|\b(from|since) \*{0,2}20(21|23)\b|historical|replaced|no longer|not the|older|only to\b/i, why: "E/M levels are chosen by MDM or total time (office since 2021; hospital inpatient/observation, consultations, ED, nursing facility and home since 2023-01-01; ED by MDM only), not the 3 key components (AMA CPT E/M changes effective 2023-01-01): say the old method is pre-2021/pre-2023" },
+  { re: /\bmore HCCs?\b[^\n]{0,60}\b(more|higher)\b[^\n]{0,30}\b(payment|reimbursement|revenue)\b|\bhigher RAF\b[^\n]{0,30}\bhigher payment\b/i, unless: /\b(not|never|don't|doesn't)\b/i, why: "more HCCs do not mean more payment: hierarchies drop the lower HCC in a family and only supported conditions count (2024 CMS-HCC model, V28; CY 2027 Rate Announcement)" },
+  { re: /\bcurrent (version|cycle|year|code set)\b[^\n]{0,30}\bFY ?2026\b|\btargets the FY ?2026\b|\breflects? the FY ?2026\b|\bthe current FY ?2026\b|Coding Guide \(FY ?2026\)/i, why: "FY 2027 is the current ICD-10-CM year (October 1, 2026 – September 30, 2027; CDC/NCHS FY 2027 Official Guidelines): name FY 2026 only as the year a change came in" },
+  { re: /\b\d{2,3}\s?[-–]\s?\d{2,3}\s*(charts|records|encounters)\s*(\/|per|a)\s*day\b/i, unless: /\bread 20\d\d\b|\(source:/i, why: "a charts-per-day benchmark needs a named, dated source on the line; otherwise say targets vary by employer, setting and chart type" },
+  { re: /\b(10-19|20-29|30-39|40-54|15-29|30-44|45-59|60-74) ?min(utes)?\b/, unless: /\b2021 descriptors?\b|\btime range for\b|\bFR doc\b|\bPFS (final|proposed) rule\b|\bwas\b|\bwere\b/i, why: "current CPT office E/M times are minimums that must be met or exceeded (99202 15, 99203 30, 99204 45, 99205 60; 99212 10, 99213 20, 99214 30, 99215 40; CY 2027 PFS final rule), not the 2021 ranges" },
+  { re: /\bhistory\b[^\n]{0,160}\b(feeds?|counts?|adds?) (in)?to\b[^\n]{0,40}\brisk[- ]adjustment\b|\bhistory of'? codes matter for reimbursement\b/i, unless: /\b(no|not|never)\b[^\n]{0,20}\b(HCC|payment|weight)/i, why: "a personal history code records a past condition that is no longer present or treated (FY 2027 Official Guidelines I.C.21.c.4); Z85.3 and Z91.81 map to no V28 HCC (CMS 2027 mapping): do not say history codes feed risk adjustment" },
+  { re: /\bLow\b[^\n]{0,40}\b2 stable chronic\b/i, unless: /moderate/i, why: "2 or more stable chronic illnesses are Moderate problems in the AMA MDM table (Table 1), not Low" },
+];
+/** HEALTH_RULES hits, line by line. */
+function healthScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { for (const r of HEALTH_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
+  return out;
+}
+/** File-level: 99417 needs G2212; in a lesson page (.md), three or more HCC mentions need V28. */
+function healthFileScan(text, isLesson = true) {
+  const out = [];
+  const L = text.split(/\r?\n/);
+  const first = (re) => L.findIndex((l) => re.test(l)) + 1;
+  if (/\b99417\b/.test(text) && !/\bG2212\b/.test(text)) out.push({ line: first(/\b99417\b/), why: "names 99417 without G2212: Medicare uses HCPCS G2212 instead of 99417 since 2021 (99215 + G2212 from 69 min, 99205 + G2212 from 89 min; CY 2021 PFS final rule)" });
+  if (isLesson && (text.match(/\bHCCs?\b/g) || []).length >= 3 && !/\bV28\b/.test(text)) out.push({ line: first(/\bHCCs?\b/), why: "an HCC section must name the model: V28, the 2024 CMS-HCC model CMS uses for payment year 2027 (CY 2027 Rate Announcement)" });
+  return out;
+}
 const K6_PERMISSION = /\b(you )?own or have (written )?permission|written permission to test/i;
 const K6_NOTES = {
   permission: "k6 example without the rule to load-test only systems you own or have written permission to test",
@@ -631,11 +675,21 @@ function selfTest() {
   if (certFactScan("_Last verified: 3 Dec 2026 against official sources._\nPassing score: 700/1000", cp).length) fails.push("self-test: cert-fact false alarm on a Last-verified page");
   if (certFactScan("| Security+ | $425 |", "public/content/security/soc/certification.md").length) fails.push("self-test: cert-fact false alarm: security fee (check:cert-facts owns it)");
   if (certFactScan("| Security+ | 75% to pass |", "public/content/security/soc/certification.md").length === 0) fails.push("self-test: cert-fact not caught: security pass mark");
+  const hBad = ["  Still uses 3-key-component method (history, exam, MDM)", "New patient needed all 3 key components (history, exam, MDM)", "  Time does not drive level in ED (MDM only — pre-2021 3-component method)".replace("pre-2021 ", ""), "More HCCs documented = higher risk score = more Medicare payment.", "Higher RAF = Higher payment to health plan", "The current version is FY 2026 (effective October 1, 2025).", "*Note: this course targets the FY2026 guideline cycle.*", "# ICD-10-CM — Complete Coding Guide (FY2026)", "PRODUCTIVITY: outpatient 60-100 charts/day", "| 99215 | Established | High complexity | 40-54 min |", "    99202/99212: 15-29 minutes", "| **Low** | 2 stable chronic | Limited | Low |", "A 'history of' code documents a resolved condition. That's exactly why it still feeds into comorbidity and risk-adjustment logic.", "How would you explain why 'history of' codes matter for reimbursement and risk adjustment?"];
+  const hGood = ["Before 2021, a new patient needed all 3 key components (history, exam, MDM)", "  The 3-key-component method (history, exam, MDM) applies only to", "More codes do not mean more payment: a code with no HCC adds nothing.", "E11.A was added in FY 2026; it did not exist in earlier fiscal years.", "The current version is FY 2027 (October 1, 2026 – September 30, 2027).", "PRODUCTIVITY: targets vary by employer, setting and chart type", "'I've been averaging around 20 charts a day at my current accuracy level.'", "| 99215 | Established | High | 40 min |", "says \"the time range for CPT code 99215 is 40-54 minutes\"", "the 2021 descriptors gave ranges such as 40-54 min", "| **Moderate** | 2 stable chronic illnesses | Moderate | Moderate |", "Z85.3 and Z91.81 map to no HCC, so a history code adds nothing to risk adjustment."];
+  for (const s of hBad) if (healthScan(s).length === 0) fails.push(`self-test: health not caught: ${s}`);
+  for (const s of hGood) if (healthScan(s).length) fails.push(`self-test: health false alarm (${healthScan(s)[0].why}): ${s}`);
+  const hfBad = ["PROLONGED SERVICES (99417): each additional 15 minutes", "HCC one\nHCC two\nHCCs three"];
+  const hfGood = ["99417 for other payers; Medicare uses G2212", "HCC one\nHCC two\nHCCs three (V28)", "one HCC mention"];
+  if (healthFileScan("HCC one\nHCC two\nHCCs three", false).length) fails.push("self-test: health file false alarm: HCC/V28 rule on a workbook .ts file");
+  if (healthScan("From **2023**, hospital care also levels by MDM or time; any lesson that still teaches 3 key components is out of date").length) fails.push("self-test: health false alarm: from 2023");
+  for (const s of hfBad) if (healthFileScan(s).length === 0) fails.push(`self-test: health file not caught: ${s}`);
+  for (const s of hfGood) if (healthFileScan(s).length) fails.push(`self-test: health file false alarm: ${s}`);
   const kbBad = ["Kubenet: overlay, limited scale", "az aks create ... --network-plugin kubenet"];
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length + testBad.length + testGood.length + fileBad.length + fileGood.length };
+  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + hBad.length + hGood.length + hfBad.length + hfGood.length + 2 + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length + testBad.length + testGood.length + fileBad.length + fileGood.length };
 }
 
 function walk(dir) {
@@ -665,6 +719,11 @@ function walk(dir) {
     const text = readFileSync(f, "utf8");
     for (const p of [...lambdaScan(text), ...aiScan(text), ...testingScan(text), ...(f.endsWith(".md") ? testingFileScan(text) : []), ...securityScan(text), ...dataScan(text, rel(f)), ...dataFileScan(text, rel(f))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
+  const healthFiles = [...walkAll(join(ROOT, "public/content/healthcare"), /\.md$/).filter((f) => !/[\\/]mock-exams[\\/]/.test(f)), ...["lib/data/prep/home-health", "lib/data/prep/hcc-em", "lib/data/interview-bank"].flatMap((d) => walkAll(join(ROOT, d), /\.ts$/))];
+  for (const f of healthFiles) {
+    const text = readFileSync(f, "utf8");
+    for (const p of [...healthScan(text), ...healthFileScan(text, f.endsWith(".md"))]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  }
   const certFiles = walkAll(join(ROOT, "public/content"), /^certification\.md$/);
   const baseline = JSON.parse(readFileSync(join(ROOT, "data/cert-facts-baseline.json"), "utf8"));
   const baseKey = new Set(baseline.map((e) => `${e.file}#${e.sha256}`));
@@ -682,5 +741,5 @@ function walk(dir) {
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert, ${TESTING_RULES.length} testing-tool (+4 k6/node-alpine block checks on lessons) and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert, ${TESTING_RULES.length} testing-tool (+4 k6/node-alpine block checks on lessons) and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${HEALTH_RULES.length} healthcare E/M/HCC/FY checks + the 99417/G2212 and HCC/V28 file checks on ${healthFiles.length} healthcare lesson/workbook/interview files (LESSON15); unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
 }

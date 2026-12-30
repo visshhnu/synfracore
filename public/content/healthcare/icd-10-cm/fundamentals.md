@@ -2,7 +2,7 @@
 
 **Analogy** — Looking up a code is like using a store directory then walking to the actual aisle. The Alphabetic Index is the directory board at the entrance — fast, but only a pointer ("Diabetes → aisle 4"). It doesn't show you what's actually on the shelf. The Tabular List is the aisle itself, where the real product details live (instructional notes, required extra characters, exclusions). Checking the directory and stopping there — never walking to the aisle — is exactly how a coder ends up confidently wrong.
 
-*Note: this course targets the FY2026 guideline cycle. See the Overview section's "Recent Guideline Changes (FY 2026)" for substantive revisions (HIV sequencing, BMI/Z68, SDoH codes, new diabetes-remission code, expanded R10 pain codes) since older FY2023-era material.*
+*Note: this course targets the FY 2027 guideline cycle (October 1, 2026 – September 30, 2027). See the Overview section's "Recent Guideline Changes (FY 2027 and FY 2026)" for what changed: new in FY 2027, the QA1 genetic-neoplasm codes and the Z68.1 BMI split; from FY 2026, HIV sequencing, BMI/Z68, SDoH codes, the diabetes-remission code and expanded R10 pain codes.*
 
 ## How to Look Up a Code
 

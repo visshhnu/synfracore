@@ -29,7 +29,8 @@ The "Cooperating Parties" (four organizations, jointly):
 
 Updated annually, effective October 1 (federal fiscal year), with a
 mid-year update option each April 1 — see Overview's "Recent
-Guideline Changes" for the current FY2026 substantive changes.
+Guideline Changes" for the current FY 2027 changes and the FY 2026
+changes still in force.
 
 Regulatory standing: compliance with the current-year OGCR is
 required when reporting ICD-10-CM diagnoses on HIPAA-covered claim

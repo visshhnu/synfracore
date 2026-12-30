@@ -14,19 +14,37 @@
     Time documentation: total time on date of service (including all non-face-to-face work)
 
 MDM DOCUMENTATION EXAMPLES:
-  STRAIGHTFORWARD (99202/99212):
-    "Patient here for BP check. BP 128/82 on lisinopril. Continue current regimen."
-    One self-limited problem | Minimal data | Minimal risk
+  Rule: the level is the highest one that at least 2 of the 3 elements meet or exceed.
+  Each unique test counts once: ordering a test and reviewing its result is one test.
 
-  LOW COMPLEXITY (99203/99213):
-    "Patient with stable hypertension and type 2 DM for routine follow-up. 
-     HbA1c results reviewed (7.2%). BP controlled. Refill metformin and lisinopril."
-    Two stable chronic conditions | Reviewed test result | Low risk (prescription management)
+  STRAIGHTFORWARD (99202/99212):
+    "Insect bite on the left forearm, 1 day. No spreading redness, no fever.
+     Reassured. No tests, no medication."
+    1 self-limited problem (minimal) | No data (minimal) | Minimal risk
+
+  LOW (99203/99213):
+    "Cough and runny nose for 3 days, no fever. Rapid flu test ordered and resulted
+     (negative). Urgent-care note from another clinic reviewed. Rest and fluids advised."
+    1 acute uncomplicated illness (low) | 1 unique test + 1 external note = 2 in
+    Category 1 (limited) | Low risk (self-care advice, no prescription)
 
   MODERATE (99204/99214):
-    "New complaint of chest pain. Ordered EKG, troponin, CBC. Reviewed prior cardiology notes.
-     Risk of NSTEMI cannot be excluded. Prescribing aspirin, admit for observation."
-    New undiagnosed problem with uncertain prognosis | Independent interpretation | High risk
+    "Type 2 DM, A1c 9.1% today, up from 7.4% in June. A1c (point of care), BMP and
+     lipid panel ordered. Metformin dose increased."
+    1 chronic illness with progression (moderate) | 3 unique tests ordered (moderate,
+    Category 1) | Prescription drug management (moderate)
+
+  HIGH (99205/99215):
+    "New chest pain at rest today. Troponin, CBC and BMP ordered. Cardiology note from
+     another practice reviewed. ECG tracing from urgent care reviewed and interpreted
+     by me (not billed separately). NSTEMI cannot be excluded. Aspirin given; sent to
+     the ED for admission."
+    Acute illness that poses a threat to bodily function (high) | Category 1
+    (3 tests + 1 external note) and Category 2 (independent interpretation) =
+    extensive (high) | Decision regarding hospitalization (high)
+
+  Mixed example: problems moderate, data limited, risk low → the visit is Low
+  (only one element reaches moderate).
 
 TIME-BASED DOCUMENTATION:
   "Total time spent on this encounter including pre- and post-work: 45 minutes"

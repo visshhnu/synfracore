@@ -25,14 +25,23 @@ Knowing a code's meaning        Knowing the guideline
 }
 ```
 
-## Recent Guideline Changes — FY 2026
+## Recent Guideline Changes — FY 2027 and FY 2026
 
-The Official Guidelines are revised on the federal fiscal-year cycle (effective October 1, with a mid-year update each April 1). The current version is FY 2026 (effective October 1, 2025, with an April 1, 2026 update). If you're studying from an older PDF or course material, these are the substantive changes to check for — a rule learned from an FY2023-or-earlier source may no longer be current:
+The Official Guidelines are revised on the federal fiscal-year cycle (effective October 1; some years also bring an April 1 update). The current version is FY 2027 (October 1, 2026 – September 30, 2027); the last FY 2026 version was the April 2026 update. If you're studying from an older PDF or course material, these are the substantive changes to check for — a rule learned from an FY2023-or-earlier source may no longer be current.
+
+**New in FY 2027** (CDC/NCHS FY 2027 tabular addenda and Official Guidelines):
+
+- **Genetic disorders associated with neoplasms (QA1)** — a new category, for example QA1.71 (Lynch syndrome), QA1.790 and QA1.791 (familial cancer syndrome with pathogenic BRCA1 or BRCA2 mutation) and QA1.792 (Li Fraumeni syndrome). Chapter 17 is now "Congenital malformations, deformations, chromosomal abnormalities, and genetic disorders (Q00-QA1)".
+- **BMI 19.9 or less split** — Z68.1 became Z68.18 (BMI 18.4 or less, adult) and Z68.19 (BMI 18.5-19.9, adult). The BMI rule below is unchanged.
+- **Dilated cardiomyopathy expanded** — I42.0 became I42.00 (unspecified), I42.01 (familial-genetic) and I42.09 (other).
+- **New personal history code** — Z86.17, personal history of Clostridioides difficile infection.
+
+**Introduced in FY 2026 and still current in FY 2027:**
 
 - **HIV coding/sequencing (Section I.C.1.a.2)** — the guideline for selecting and sequencing HIV-related codes was significantly revised. Notably: assign Z21 (asymptomatic HIV infection status) when a patient on antiretroviral treatment has no additional documentation of HIV disease, HIV-related illness, or AIDS; for pregnancy, O98.7 (HIV complicating pregnancy) is assigned only with documented *symptomatic* HIV disease or an HIV-related illness — an asymptomatic HIV-positive pregnant patient is coded Z21, not O98.7.
 - **BMI coding** — Z68 (BMI) codes should now only be assigned when there is an associated, reportable diagnosis (such as obesity or anorexia) documented by the provider — BMI alone, without a linked reportable condition, is not sufficient. When documentation reflects a fluctuating BMI during the same encounter for the associated condition, code the most severe value.
 - **Social Determinants of Health (SDoH) Z-codes** — expanded emphasis and code options for reporting SDoH factors such as homelessness (Z59.0-) and lack of access to health services (Z75.3), reflecting broader use of these Z-code categories.
-- **New diabetes code** — E11.A (Type 2 diabetes mellitus without complications, in remission) was added; it did not exist in earlier fiscal years.
+- **New diabetes code** — E11.A (Type 2 diabetes mellitus without complications, in remission) was added in FY 2026; it did not exist in earlier fiscal years.
 - **Expanded abdominal/pelvic pain codes (R10 category)** — significantly expanded for FY2026, including new flank pain codes (R10.A0–R10.A3), an expanded R10.2 (pelvic and perineal pain) requiring a laterality character, and a new multi-site pain code for pain in two or more distinct abdominal/pelvic locations.
 
 **This list reflects verified, sourced changes as of this course's last update — it is not a substitute for the current official guidelines document.** Always confirm against the current-year ICD-10-CM Official Guidelines for Coding and Reporting (published jointly by CMS/CDC/NCHS, freely available on cms.gov and cdc.gov) before relying on a specific rule in practice.
@@ -258,7 +267,7 @@ Chest pain, no diagnosis established → Code R07.9 (chest pain)
 2. Pressure ulcers — stage documentation required
 3. Malnutrition — must be documented by physician
 4. Respiratory failure — when to add code
-5. BMI/Obesity — Z68 requires an associated, reportable diagnosis (e.g. obesity, anorexia) documented by the provider; BMI value alone is not sufficient (FY2026 guideline)
+5. BMI/Obesity — Z68 requires an associated, reportable diagnosis (e.g. obesity, anorexia) documented by the provider; BMI value alone is not sufficient (FY 2027 Official Guidelines; rule unchanged since FY 2026)
 6. POA indicators — incorrect assignment
 7. CC/MCC capture — documentation doesn't support the code
 8. Unspecified codes — when specific codes available
@@ -270,23 +279,31 @@ Chest pain, no diagnosis established → Code R07.9 (chest pain)
 
 ```
 HCC = Hierarchical Condition Category
-Used by Medicare Advantage plans for risk adjustment.
-More HCCs documented = higher risk score = more Medicare payment.
+Used by CMS to risk-adjust Medicare Advantage payments.
+RAF score = Risk Adjustment Factor (the member's risk score)
 
-High-value HCC diagnoses:
-- Diabetes with complications (better than without)
-- Chronic kidney disease (stage matters)
-- Congestive heart failure (specify type)
-- COPD (specify severity)
-- Major depressive disorder (specify type)
-- Ischemic heart disease
+Payment year 2027 (CY 2027 Rate Announcement, CMS, 2026-04-06):
+  MA outside PACE: risk scores come from the 2024 CMS-HCC model (V28)
+  alone, with no blend
+  PACE: 50% 2024 CMS-HCC model + 50% 2017 CMS-HCC model
+  ESRD: 2023 ESRD models (PACE: 50% 2023 + 50% 2019 ESRD models)
 
-RAF score = Risk Adjustment Factor
-Higher RAF = Higher payment to health plan = Better care resources
+Hierarchies: within a family only the most severe HCC counts.
+  Diabetes: HCC 37 (chronic complications) drops HCC 38, and in V28
+  HCCs 36, 37 and 38 carry the same payment weight.
+  More codes do not mean more payment: a code with no HCC, or an HCC
+  dropped by a hierarchy, adds nothing to the score.
 
-Key principle: Code the highest specificity DOCUMENTED.
-"Diabetes" vs "Type 2 DM with stage 3 CKD and neuropathy"
-— dramatically different RAF scores, dramatically different payment
+Specificity that changes the V28 category (CMS 2027 mapping file):
+  CKD stage 3a N18.31 → HCC 329; stage 3b N18.32 → HCC 328
+  Heart failure unspecified I50.9 → HCC 226; acute on chronic
+  diastolic I50.33 → HCC 224, which drops HCC 226
+  Depression unspecified F32.A → no HCC
+  Diabetic foot ulcer E11.621 → HCC 37 and HCC 383
+
+Key principle: code only what the provider documents and the record
+supports. Never add or upgrade a code to raise the score: unsupported
+HCCs are what risk adjustment data validation (RADV) audits recover.
 ```
 
 ## Interview Questions

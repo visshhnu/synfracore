@@ -50,17 +50,19 @@ E/M codes represent office visits, hospital visits, consultations. They are the 
 
 ### Office/Outpatient Visit Codes (2021 Guidelines)
 
-| Code | New Patient | Level | Typical Time |
+| Code | New Patient | MDM level | Minimum total time |
 |------|-------------|-------|-------------|
-| 99202 | New | Low complexity | 15-29 min |
-| 99203 | New | Low complexity | 30-44 min |
-| 99204 | New | Moderate complexity | 45-59 min |
-| 99205 | New | High complexity | 60-74 min |
+| 99202 | New | Straightforward | 15 min |
+| 99203 | New | Low | 30 min |
+| 99204 | New | Moderate | 45 min |
+| 99205 | New | High | 60 min |
 | 99211 | Established | Minimal | May not need MD |
-| 99212 | Established | Low complexity | 10-19 min |
-| 99213 | Established | Low complexity | 20-29 min |
-| 99214 | Established | Moderate complexity | 30-39 min |
-| 99215 | Established | High complexity | 40-54 min |
+| 99212 | Established | Straightforward | 10 min |
+| 99213 | Established | Low | 20 min |
+| 99214 | Established | Moderate | 30 min |
+| 99215 | Established | High | 40 min |
+
+Times are minimums that must be met or exceeded (current CPT descriptors, quoted in the CY 2027 Physician Fee Schedule final rule); the 2021 descriptors gave ranges.
 
 **New vs Established Patient:**
 - **New patient** — has not received professional services from the physician (or physician of same specialty in same group practice) within the past **3 years**
@@ -88,11 +90,12 @@ Since 2021, E/M level is based on either **MDM** OR **total time**:
 2. **Amount and/or complexity of data reviewed**
 3. **Risk of complications and/or morbidity or mortality**
 
-| Level | Problems | Data | Risk |
+| Level | Problems (one example) | Data | Risk |
 |-------|---------|------|------|
-| **Low** | 2 stable chronic | Limited | Low (OTC drugs, minor surgery) |
-| **Moderate** | 1 undiagnosed new problem | Moderate | Moderate (Rx drugs, minor surgery with risk) |
-| **High** | 1 chronic with severe exacerbation | Extensive | High (drug therapy requiring monitoring) |
+| **Straightforward** | 1 self-limited or minor problem | Minimal or none | Minimal |
+| **Low** | 1 stable chronic illness | Limited (1 of 2 categories) | Low |
+| **Moderate** | 2 stable chronic illnesses, or 1 undiagnosed new problem with uncertain prognosis | Moderate (1 of 3 categories) | Moderate (e.g., prescription drug management) |
+| **High** | 1 chronic illness with severe exacerbation | Extensive (2 of 3 categories) | High (e.g., drug therapy requiring intensive monitoring for toxicity) |
 
 ## Surgery Section — Key Concepts
 
