@@ -88,7 +88,7 @@ export default async function PracticeSetPage({ params }: Props) {
         {" · "}Last verified {set.lastVerified}
       </div>
 
-      <PracticeRunner questions={set.questions} setSlug={set.slug} accentColor={accentColor} />
+      <PracticeRunner questions={set.questions} setSlug={set.slug} accentColor={accentColor} domainFilter={set.domainFilter} />
     </div>
   );
 }

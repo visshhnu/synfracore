@@ -190,3 +190,34 @@ export function mae(actual, predicted) {
 export function rmse(actual, predicted) {
   return Math.sqrt(mean(actual.map((a, i) => (a - predicted[i]) ** 2)));
 }
+
+// ── PRAC1 C1: small closed-form helpers for the practice-set fixtures ──
+export function zScore(x, mu, sigma) {
+  return (x - mu) / sigma;
+}
+
+// P(condition | positive test) by Bayes' rule.
+export function bayesPosterior(prior, sensitivity, falsePositiveRate) {
+  const tp = prior * sensitivity;
+  const fp = (1 - prior) * falsePositiveRate;
+  return tp / (tp + fp);
+}
+
+// P(at least one event in n independent trials, each with probability p).
+export function atLeastOne(p, n) {
+  return 1 - (1 - p) ** n;
+}
+
+export function expectedValue(values, probs) {
+  return values.reduce((s, v, i) => s + v * probs[i], 0);
+}
+
+export function proportionSE(p, n) {
+  return Math.sqrt((p * (1 - p)) / n);
+}
+
+// Pooled two-proportion z statistic (group 2 minus group 1).
+export function twoProportionZ(x1, n1, x2, n2) {
+  const p1 = x1 / n1, p2 = x2 / n2, pooled = (x1 + x2) / (n1 + n2);
+  return (p2 - p1) / Math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2));
+}

@@ -13,6 +13,9 @@ type Props = {
    * track module page shows only that module's questions from the set. */
   detail?: Record<string, number>;
   accentColor?: string;
+  /** PRAC1 C1: domain chips that hide the other domains' cards. Scoring,
+   * the saved best and the G0 save still count the whole set. */
+  domainFilter?: boolean;
 };
 
 // Phase-B2 Part 1.3: the ONLY client-side piece of /practice/[slug] — no
@@ -55,10 +58,18 @@ function shuffled(n: number, rand: () => number) {
 }
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
-export default function PracticeRunner({ questions, setSlug, detail, accentColor = "#8B5CF6" }: Props) {
+export default function PracticeRunner({ questions, setSlug, detail, accentColor = "#8B5CF6", domainFilter }: Props) {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [seed, setSeed] = useState<number | null>(null);
+  const [domain, setDomain] = useState<string | null>(null);
+  // Domains in stored order, with counts: the same on server and client.
+  const domains = useMemo(() => {
+    if (!domainFilter) return [];
+    const m = new Map<string, number>();
+    for (const q of questions) if (q.domain) m.set(q.domain, (m.get(q.domain) ?? 0) + 1);
+    return [...m];
+  }, [domainFilter, questions]);
   // First shuffle on the frame after mount (hydration has finished by then).
   useEffect(() => {
     const id = requestAnimationFrame(() => setSeed(newSeed()));
@@ -78,6 +89,8 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
   };
 
   const checkedCount = Object.keys(checked).length;
+  const visible = domain ? view.qOrder.filter((qx) => questions[qx].domain === domain) : view.qOrder;
+  const chip = (on: boolean) => ({ padding: "4px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", border: `1px solid ${on ? accentColor : "var(--border)"}`, background: on ? `${accentColor}14` : "var(--bg-1)", color: on ? accentColor : "var(--text-3)" });
   const score = questions.reduce((s, q) => s + (checked[q.id] && selected[q.id] === q.correct ? 1 : 0), 0);
 
   // G0: when the last question is checked, a signed-in user's score is
@@ -107,15 +120,24 @@ export default function PracticeRunner({ questions, setSlug, detail, accentColor
       >
         <span>Score: {score} / {checkedCount} checked so far</span>
         <span style={{ color: "var(--text-4)", fontWeight: 400, display: "flex", gap: "10px", alignItems: "center" }}>
-          {questions.length} question{questions.length === 1 ? "" : "s"} total
+          {domain ? `${visible.length} of ${questions.length} shown` : `${questions.length} question${questions.length === 1 ? "" : "s"} total`}
           <button type="button" onClick={newOrder} style={{ padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--border)", background: "var(--bg-1)", color: "var(--text-2)", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
             New order
           </button>
         </span>
       </div>
 
+      {domains.length > 1 && (
+        <div role="group" aria-label="Filter by domain" style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "18px" }}>
+          <button type="button" aria-pressed={domain === null} onClick={() => setDomain(null)} style={chip(domain === null)}>All ({questions.length})</button>
+          {domains.map(([d, n]) => (
+            <button key={d} type="button" aria-pressed={domain === d} onClick={() => setDomain(d)} style={chip(domain === d)}>{d} ({n})</button>
+          ))}
+        </div>
+      )}
+
       <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-        {view.qOrder.map((qx, qi) => {
+        {visible.map((qx, qi) => {
           const q = questions[qx];
           const isChecked = !!checked[q.id];
           const sel = selected[q.id];

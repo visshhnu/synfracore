@@ -51,4 +51,8 @@ export type PracticeSet = {
   /** PREP17: "review" while its workbook is in expert review: the page
    * builds (noindex) but /practice, the sitemap and the Daily pool skip it. */
   status?: "review";
+  /** PRAC1 C1: show domain chips above the questions so a learner can
+   * practise one domain at a time (filtering only hides cards; scoring,
+   * the saved best and the G0 save still count the whole set). */
+  domainFilter?: boolean;
 };

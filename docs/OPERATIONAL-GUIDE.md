@@ -574,6 +574,12 @@ gate every branch must pass before it can be fast-forwarded to `main`.
 24. **`test:stats-ml`** — recomputes every worked number in the Statistics
     and Machine Learning content independently, via its own from-scratch
     math implementation (Phase-C4 Part 3).
+    PRAC1 C1 (2026-12-30): also every computed number in the
+    `statistics-practice` set — fixtures in
+    `scripts/fixtures/stats-practice-examples.json` name the questions
+    that use them; each value must appear in those questions, and any
+    number in an answer or explanation must be a stem input, a listed
+    convention (0.05, 1.96, 68, 95 …) or a linked fixture.
 25. **`test:exam-math`** — recomputes every worked number in the Railway/
     Teaching/Police exam-prep content (now including the `*.hi.md` Hindi
     twins, which the file-walk's `.endsWith(".md")` filter already
@@ -3843,8 +3849,7 @@ writeup.
     so nothing changed and no fact-correction entry was needed.
   - **Guard:** the Blue Ocean rule above; 465 self-tests.
 - **Open (2026-12-30, PRAC1) — practice sets: shuffle and fair answers.**
-  Branch `feat/prac1-practice-quality` from main 0a48507; Parts A and B,
-  pushed, not merged, not deployed. Task:
+  Parts A and B merged (main 42b6a31, not deployed). Task:
   `docs/tasks/CC-TASK-PRAC1-practice-shuffle-and-more-questions.md`.
   - **Part A:** `PracticeRunner` keeps the stored order in the
     prerendered HTML and the first client render, then shuffles question
@@ -3875,9 +3880,39 @@ writeup.
     ai-at-work, ml-fundamentals, prometheus-pca, home-health-icd10, seo,
     oasis-poc and paid-ads-analytics. Planned: Part C batches C2, C3 and
     C5 for the standalone sets, and a batch of their own for the prep
-    mocks (owner to schedule). The list must be `[]` before PRAC1 closes.
-  - **Not covered:** `/daily` still shows options in stored order (it has
-    its own runner; not in PRAC1's scope).
+    mocks (batch B2 below). The list must be `[]` before PRAC1 closes.
+  - **Rule for every Part C batch (owner, 2026-12-30):** each set in the
+    batch must also leave the baseline, i.e. pass the 35% longest / 35%
+    shortest rules, not just get no worse.
+  - **Queued — batch B2, after C1:** the 11 prep mocks, cybersecurity
+    levels 1–3 and the cybersecurity timed mock exam pass the length
+    rules; the timed mock exam page (`MockExamRunner`, which keeps its
+    attempt in sessionStorage, so the seed must be stored with it) and
+    `/daily` get the same after-mount shuffle, scoring still by question
+    id. `prep-home-health-mock` gets a full healthcare review with every
+    changed question listed before/after.
+  - **C1 (branch `feat/prac1-c1-statistics`, pushed, not merged, not
+    deployed):** `statistics-practice` 25 → 100 original questions in 11
+    domains (Descriptive statistics 18, Distributions and z-scores 10,
+    Probability 10, Hypothesis testing 10, A/B testing 10, Sampling 9,
+    Regression 9, Confidence intervals 8, Correlation 7, Analyst traps 6,
+    Simpson's paradox 3); RAW with the answer first, exported through
+    `balanceAnswerPositions` (25/25/25/25). Every computed number links
+    to a fixture in `scripts/fixtures/stats-practice-examples.json` (96
+    practice fixtures plus 8 links to lesson fixtures), checked by
+    guard 24 `test:stats-ml` with no marker in the visible text. New
+    `PracticeSet.domainFilter`: domain chips on the set page that only
+    hide cards; scoring, the saved best and the G0 save still count the
+    whole set. The first 25 questions keep their text; only the stored
+    option order moved.
+  - **Found in C1, open:** the `<!-- example: id -->` fixture markers in
+    the question text of paid-ads-analytics (11), exam-strategy (11) and
+    rrb-general-science (2) render as visible text on the practice page
+    (React does not treat them as HTML comments). Fix with the same
+    fixture-map approach as C1 (markers out of the text) in the batch
+    that touches each set, or sooner as one small fix.
+  - **Not covered:** `/daily` still shows options in stored order (its
+    own runner; batch B2).
 - **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,
   from the LESSON15 review): (1) replace the E11.3- etiology/manifestation
   example in `icd-10-cm/overview` with a true pair (e.g. G20.- + F02.8-);
