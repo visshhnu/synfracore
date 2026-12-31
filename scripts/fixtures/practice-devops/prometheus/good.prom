@@ -1,0 +1,3 @@
+# HELP jobs_done_total Jobs finished.
+# TYPE jobs_done_total counter
+jobs_done_total{queue="email"} 42

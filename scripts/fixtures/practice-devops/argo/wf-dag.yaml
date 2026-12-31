@@ -1,0 +1,69 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: etl-
+spec:
+  entrypoint: main
+  onExit: notify
+  parallelism: 2
+  arguments:
+    parameters:
+      - name: day
+        value: "2026-12-30"
+  templates:
+    - name: main
+      dag:
+        tasks:
+          - name: extract
+            template: list-files
+          - name: transform
+            template: process
+            depends: extract
+            arguments:
+              parameters:
+                - name: file
+                  value: "{{item}}"
+            withParam: "{{tasks.extract.outputs.result}}"
+          - name: report
+            template: echo
+            depends: transform
+            arguments:
+              parameters:
+                - name: msg
+                  value: "done for {{workflow.parameters.day}}"
+          - name: cleanup
+            template: echo
+            depends: transform.Failed
+            arguments:
+              parameters:
+                - name: msg
+                  value: "transform failed"
+    - name: list-files
+      script:
+        image: python:3.13-alpine
+        command: [python]
+        source: |
+          import json
+          print(json.dumps(["a.csv", "b.csv", "c.csv"]))
+    - name: process
+      inputs:
+        parameters:
+          - name: file
+      retryStrategy:
+        limit: "3"
+        retryPolicy: OnFailure
+      container:
+        image: alpine:3.21
+        command: [sh, -c]
+        args: ["echo processing {{inputs.parameters.file}}"]
+    - name: echo
+      inputs:
+        parameters:
+          - name: msg
+      container:
+        image: alpine:3.21
+        command: [echo, "{{inputs.parameters.msg}}"]
+    - name: notify
+      container:
+        image: alpine:3.21
+        command: [sh, -c, "echo status {{workflow.status}}"]

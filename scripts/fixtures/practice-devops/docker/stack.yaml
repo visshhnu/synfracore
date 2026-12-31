@@ -1,0 +1,53 @@
+services:
+  web:
+    image: registry.example.com/shop/web:1.5.0
+    ports:
+      - target: 80
+        published: 8080
+        protocol: tcp
+        mode: ingress
+    networks: [front, back]
+    deploy:
+      replicas: 4
+      placement:
+        constraints:
+          - node.labels.zone == eu
+      update_config:
+        parallelism: 2
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      restart_policy:
+        condition: on-failure
+  agent:
+    image: registry.example.com/ops/agent:2.1
+    deploy:
+      mode: global
+    ports:
+      - target: 9100
+        published: 9100
+        mode: host
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    networks: [back]
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+networks:
+  front:
+    driver: overlay
+  back:
+    driver: overlay
+    driver_opts:
+      encrypted: "true"
+    attachable: true
+volumes:
+  dbdata:
+secrets:
+  db_password:
+    file: ./db_password.txt

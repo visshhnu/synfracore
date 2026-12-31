@@ -1,0 +1,3 @@
+p, role:ci, applications, sync, team-a/*, allow
+p, role:ci, applications, get, team-a/*, allow
+g, ci-bot, role:ci

@@ -1,0 +1,69 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: team-a
+  source:
+    repoURL: https://git.example.com/shop.git
+    targetRevision: main
+    path: deploy/overlays/prod
+    kustomize:
+      images:
+        - registry.example.com/shop:1.5.0
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: shop-per-cluster
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - cluster: eu
+            url: https://eu.k8s.example.com
+          - cluster: us
+            url: https://us.k8s.example.com
+  template:
+    metadata:
+      name: "shop-{{cluster}}"
+    spec:
+      project: team-a
+      source:
+        repoURL: https://git.example.com/shop.git
+        targetRevision: main
+        path: deploy/overlays/prod
+      destination:
+        server: "{{url}}"
+        namespace: shop
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-a
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://git.example.com/*
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: shop

@@ -1,0 +1,58 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: coin-
+spec:
+  entrypoint: main
+  activeDeadlineSeconds: 600
+  ttlStrategy:
+    secondsAfterCompletion: 3600
+  podGC:
+    strategy: OnPodSuccess
+  templates:
+    - name: main
+      steps:
+        - - name: gen
+            template: gen
+        - - name: flip
+            template: flip
+        - - name: heads
+            template: say
+            when: "{{steps.flip.outputs.result}} == heads"
+            arguments:
+              parameters: [{name: msg, value: "{{steps.gen.outputs.parameters.version}}"}]
+          - name: tails
+            template: say
+            when: "{{steps.flip.outputs.result}} == tails"
+            arguments:
+              parameters: [{name: msg, value: "tails"}]
+        - - name: fan
+            template: say
+            arguments:
+              parameters: [{name: msg, value: "{{item}}"}]
+            withItems: [eu, us, ap]
+    - name: gen
+      container:
+        image: alpine:3.21
+        command: [sh, -c, "echo 1.4.2 > /tmp/version.txt"]
+      outputs:
+        parameters:
+          - name: version
+            valueFrom:
+              path: /tmp/version.txt
+        artifacts:
+          - name: report
+            path: /tmp/version.txt
+    - name: flip
+      script:
+        image: python:3.13-alpine
+        command: [python]
+        source: |
+          import random
+          print(random.choice(["heads", "tails"]))
+    - name: say
+      inputs:
+        parameters: [{name: msg}]
+      container:
+        image: alpine:3.21
+        command: [echo, "{{inputs.parameters.msg}}"]

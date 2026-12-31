@@ -3881,9 +3881,9 @@ writeup.
     Healthcare: hh-icd10-15 "None of these" replaced with S72.001G
     (FY 2027 billable; before/after in the PRAC1 report).
   - **Open backlog (ratchet):** `data/practice-quality-baseline.json`
-    lists 5 sets after C2 (21 before B2, 7 after it): ai-at-work,
-    ml-fundamentals, prometheus-pca, seo and paid-ads-analytics. Planned:
-    Part C batches C3 and C5. The list must be `[]` before PRAC1 closes.
+    lists 4 sets after C3 (21 before B2, 7 after it, 5 after C2):
+    ai-at-work, ml-fundamentals, seo and paid-ads-analytics. Planned:
+    Part C batch C5. The list must be `[]` before PRAC1 closes.
   - **Rule for every Part C batch (owner, 2026-12-30):** each set in the
     batch must also leave the baseline, i.e. pass the 35% longest / 35%
     shortest rules, not just get no worse.
@@ -3931,7 +3931,7 @@ writeup.
     resets on reload (it said the score lived in the tab only). Domain
     chips stay in first-appearance order: no set has a declared domain
     order besides `officialDomains`, and none with a filter has those.
-  - **C2 (2026-12-31, `feat/prac1-c2-healthcare`, pushed, awaiting review):**
+  - **C2 (merged, main b6051c2, not deployed):**
     - **Score bar:** the sticky score bar sat at the top (`top: 60px`)
       and covered question text while scrolling. It is now one shared
       `components/practice/StickyBottomBar.tsx`: sticky `bottom: 0`
@@ -3984,6 +3984,43 @@ writeup.
       - The PDGM point tables are images in the rule, so no point values
         are quoted except the M1860 response 3 change, which the rule
         states in text.
+  - **C3 (2026-12-31, `feat/prac1-c3-devops`, pushed, awaiting review):**
+    - **Sets:** docker-dca 20 → 100, rhcsa-ex200 20 → 100,
+      prometheus-pca 25 → 100, argo-capa 22 → 60. All original, mostly
+      scenarios, `domainFilter` on, `lastVerified` 2026-12-31, and
+      answers 25/25/25/25 by position. The existing answers are unchanged.
+      Correct answer strict longest / strict shortest: docker 18/15%,
+      rhcsa 9/6%, prometheus 28/17%, argo 17/18%. prometheus-pca left
+      the baseline.
+    - **docker-dca:** now has `officialDomains`, from the Mirantis DCA
+      Study Guide v1.5 (Jan 2025): Orchestration 25, Image Creation,
+      Management, and Registry 20, Installation and Configuration 15,
+      Networking 15, Security 15, Storage and Volumes 10. The old domain
+      tags were renamed to these names. Two explanations were corrected:
+      - dca-09: `image prune -a` also keeps images that stopped
+        containers use.
+      - dca-17: Engine 29.0 removed Docker Content Trust from the CLI;
+        `docker trust` is now an unknown command.
+    - **Sources:** each question names its dated source (read
+      2026-12-31):
+      - Docker: docker/docs @ 5103ce13 (2026-12-23), the Dockerfile
+        reference, the moby deprecation list and Kubernetes docs.
+      - RHCSA: the EX200 page (exam based on RHEL 10) and man pages from
+        the AlmaLinux 10.3 packages. docs.redhat.com returned HTTP 403 to
+        automated fetches; this was not worked around.
+      - Prometheus v3.17.0 and Alertmanager v0.35.1 docs.
+      - Argo docs: Workflows v4.1.8, CD v3.6.7, Rollouts v1.11.0 and
+        Events v1.9.14.
+    - **Fixtures:** in `scripts/fixtures/practice-devops/`, with a
+      README of tool versions; not in predeploy.
+      - Prometheus: promtool, amtool and a live Prometheus 3.17.0.
+      - Argo: `argo lint`, `rollouts lint`, `argocd rbac can` and
+        kubeconform.
+      - Docker: the docker CLI 29.10.2 help, `compose config` and
+        kubeconform. No engine was available, so runtime answers are
+        "reviewed".
+      - RHCSA: an AlmaLinux 10.3 rootfs in a user namespace. Booted-system
+        steps (LVM, SELinux relabel, GRUB, NFS/autofs) are "reviewed".
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
 - **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,

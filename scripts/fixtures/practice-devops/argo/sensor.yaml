@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: build-on-push
+spec:
+  dependencies:
+    - name: push
+      eventSourceName: git-webhook
+      eventName: push
+      filters:
+        data:
+          - path: body.ref
+            type: string
+            value:
+              - refs/heads/main
+  triggers:
+    - template:
+        name: run-build
+        argoWorkflow:
+          operation: submit
+          source:
+            resource:
+              apiVersion: argoproj.io/v1alpha1
+              kind: Workflow
+              metadata:
+                generateName: build-
+              spec:
+                entrypoint: main
+                arguments:
+                  parameters:
+                    - name: commit
+                      value: placeholder
+                templates:
+                  - name: main
+                    container:
+                      image: alpine:3.21
+                      command: [echo]
+          parameters:
+            - src:
+                dependencyName: push
+                dataKey: body.after
+              dest: spec.arguments.parameters.0.value

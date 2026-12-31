@@ -1,0 +1,15 @@
+groups:
+  - name: c3
+    rules:
+      - alert: HighErrorRatio
+        expr: job:errors:ratio > 0.05
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $labels.job }} error ratio is {{ $value }}"
+      - alert: FlappingTarget
+        expr: probe_success == 0
+        keep_firing_for: 10m
+      - record: job:http_requests:rate5m
+        expr: sum by (job) (rate(http_requests_total[5m]))

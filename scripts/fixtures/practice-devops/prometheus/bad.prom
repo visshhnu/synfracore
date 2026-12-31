@@ -1,0 +1,3 @@
+# HELP jobsDone Jobs finished.
+# TYPE jobsDone counter
+jobsDone{queue="email"} 42

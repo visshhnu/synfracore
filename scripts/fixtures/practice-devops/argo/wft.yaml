@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: shared-steps
+spec:
+  templates:
+    - name: lint
+      container:
+        image: alpine:3.21
+        command: [echo, lint]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ClusterWorkflowTemplate
+metadata:
+  name: org-steps
+spec:
+  templates:
+    - name: scan
+      container:
+        image: alpine:3.21
+        command: [echo, scan]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: uses-refs-
+spec:
+  entrypoint: main
+  templates:
+    - name: main
+      steps:
+        - - name: lint
+            templateRef:
+              name: shared-steps
+              template: lint
+          - name: scan
+            templateRef:
+              name: org-steps
+              template: scan
+              clusterScope: true

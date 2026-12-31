@@ -1,0 +1,20 @@
+route:
+  receiver: team-email
+  group_by: [alertname, cluster]
+  routes:
+    - matchers: [severity="page"]
+      receiver: oncall-pager
+      continue: true
+    - matchers: [severity="page"]
+      receiver: incident-chat
+    - matchers: [team="db"]
+      receiver: db-team
+receivers:
+  - name: team-email
+  - name: oncall-pager
+  - name: incident-chat
+  - name: db-team
+inhibit_rules:
+  - source_matchers: [severity="page"]
+    target_matchers: [severity="warning"]
+    equal: [alertname, cluster]
