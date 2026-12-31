@@ -1,0 +1,1 @@
+import { createInterface } from "node:readline"; import { Readable } from "node:stream"; let lines = 0; for await (const l of createInterface({ input: Readable.from(["a\nb\n", "c"]) })) lines++; console.log(lines);

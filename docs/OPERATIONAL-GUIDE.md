@@ -1683,6 +1683,28 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       worse, and an entry for a set that now passes (or no longer exists) is
       stale and fails. It must be `[]` by the end of PRAC1 (§9).
     - 42 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
+73. **`check:practice-code`** (PRAC1 C4, 2026-12-31): output fixtures for
+    the code questions in `typescript-practice` and `nodejs-practice`
+    (`scripts/check-practice-code.mjs`, fixtures and README in
+    `scripts/fixtures/practice-code/`).
+    - Every question whose answer is a compiler result or program output
+      has a snippet and a `manifest.json` entry. On every build:
+      - TypeScript snippets are type-checked or emitted with the pinned
+        `typescript` package (5.9.3).
+      - Node snippets are run on the current Node and compared with that
+        major's stored output. Node 22 (`.nvmrc`) and Node 24 both have
+        stored outputs; on any other major the run step is skipped and
+        reported.
+    - It fails when:
+      - an output differs from its fixture;
+      - the correct option is no longer the manifest's `answer`;
+      - a fixture is missing, or a file there is not listed in the
+        manifest.
+    - `--write` regenerates the fixtures for the current major. It runs
+      each snippet three times and refuses output that is not
+      deterministic.
+    - 10 in-memory self-tests. Passes on Windows and on native Linux, on
+      both Node 22.24.0 and Node 24.16.0.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -3984,7 +4006,8 @@ writeup.
       - The PDGM point tables are images in the rule, so no point values
         are quoted except the M1860 response 3 change, which the rule
         states in text.
-  - **C3 (2026-12-31, `feat/prac1-c3-devops`, pushed, awaiting review):**
+  - **C3 (merged, main add0217, not deployed; question record in
+    `docs/review/PRAC1-C3-new-questions.md`):**
     - **Sets:** docker-dca 20 → 100, rhcsa-ex200 20 → 100,
       prometheus-pca 25 → 100, argo-capa 22 → 60. All original, mostly
       scenarios, `domainFilter` on, `lastVerified` 2026-12-31, and
@@ -4021,6 +4044,32 @@ writeup.
         "reviewed".
       - RHCSA: an AlmaLinux 10.3 rootfs in a user namespace. Booted-system
         steps (LVM, SELinux relabel, GRUB, NFS/autofs) are "reviewed".
+  - **C4 (2026-12-31, `feat/prac1-c4-code`, pushed, awaiting review):**
+    - **Sets:** typescript-practice 20 → 100, nodejs-practice 20 → 100.
+      - All original and mostly debugging scenarios, with `domainFilter`
+        on and `lastVerified` 2026-12-31.
+      - Answers sit 25/25/25/25 by position. The existing 40 questions are
+        byte-for-byte unchanged.
+      - Correct answer strict longest / strict shortest: TypeScript 24/9%,
+        Node.js 17/10%.
+      - New domains: TypeScript adds Modules & Declarations and Classes &
+        Enums; Node.js adds Async & Promises, Process & Runtime, and
+        Testing & Debugging.
+    - **Fixtures:** 155 of the 160 new questions, plus ts-16, ts-18,
+      node-02, node-12 and node-14, are re-run on every build by the new
+      guard `check:practice-code` (§ guard 73). The other five rest on
+      dated sources:
+      - four TypeScript 6.0/7.0 facts (the repo pins 5.9.3);
+      - the `kill -USR1` inspector question.
+    - **Version facts:** each cites a dated source, read 2026-12-31:
+      - typescriptlang.org release notes for 5.3, 5.4, 5.5, 5.8, 5.9 and
+        6.0, and the TypeScript 7.0 announcement (2026-07-08);
+      - nodejs.org v22.24.0 and v24.24.0 API docs.
+      Node 22 and 24 differ in two answers:
+      - URLPattern is a global only on 24;
+      - MockTimers prints an ExperimentalWarning on 22.
+    - **Record:** `docs/review/PRAC1-C4-new-questions.md` lists every
+      new question with its answer, source, check and fixture output.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
 - **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,

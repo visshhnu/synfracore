@@ -1,0 +1,1 @@
+line 1 TS2430: Interface 'B' incorrectly extends interface 'A'. Types of property 'id' are incompatible. Type 'number' is not assignable to type 'string'.

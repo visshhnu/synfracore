@@ -1,0 +1,1 @@
+line 1 TS2420: Class 'X' incorrectly implements interface 'Named'. Property 'name' is missing in type 'X' but required in type 'Named'.

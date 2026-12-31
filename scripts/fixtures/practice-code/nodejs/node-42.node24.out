@@ -1,0 +1,2 @@
+ReferenceError: require is not defined in ES module scope, you can use import instead
+exit 1

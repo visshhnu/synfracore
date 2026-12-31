@@ -40,6 +40,7 @@
     "node_modules",
     "public/downloads",
     "lib/data/prep/qa-automation/practice-app",
-    "lib/data/prep/qa-automation/runs"
+    "lib/data/prep/qa-automation/runs",
+    "scripts/fixtures/practice-code"
   ]
 }

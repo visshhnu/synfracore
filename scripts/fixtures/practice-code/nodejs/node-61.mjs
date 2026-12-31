@@ -1,0 +1,10 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const dir = mkdtempSync(join(tmpdir(), "prac-"));
+process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
+import { writeFile, readFile } from "node:fs/promises";
+const f = join(dir, "a.txt");
+await writeFile(f, "hi");
+console.log(await readFile(f));
+console.log(await readFile(f, "utf8"));

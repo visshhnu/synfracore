@@ -1,0 +1,1 @@
+import { mock } from "node:test"; mock.timers.enable({ apis: ["setTimeout"] }); setTimeout(() => console.log("fired"), 60000); console.log("before"); mock.timers.tick(60000); console.log("after"); mock.timers.reset();

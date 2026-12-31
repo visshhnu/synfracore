@@ -1,0 +1,2 @@
+SyntaxError: Named export 'start' not found. The requested module './lib.cjs' is a CommonJS module, which may not support all module.exports as named exports.
+exit 1

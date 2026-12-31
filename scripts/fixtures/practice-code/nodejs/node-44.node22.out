@@ -1,0 +1,2 @@
+TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module "file:///<dir>/config.json" needs an import attribute of "type: json"
+exit 1

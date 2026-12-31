@@ -1,0 +1,376 @@
+{
+  "ts-16": {
+    "check": "ts-16.ts",
+    "answer": "number"
+  },
+  "ts-18": {
+    "check": "ts-18.ts",
+    "answer": "\"onClick\""
+  },
+  "ts-21": {
+    "check": "ts-21.ts",
+    "answer": "An object literal may not add a property the type lacks"
+  },
+  "ts-22": {
+    "check": "ts-22.ts",
+    "answer": "The excess-property check applies only to fresh object literals"
+  },
+  "ts-23": {
+    "check": "ts-23.ts",
+    "answer": "let widens a to string; only const keeps the literal \"hi\""
+  },
+  "ts-24": {
+    "check": "ts-24.ts",
+    "answer": "\"up\" | \"down\""
+  },
+  "ts-25": {
+    "check": "ts-25.ts",
+    "answer": "The switch has no case for \"triangle\" yet"
+  },
+  "ts-26": {
+    "check": "ts-26.ts",
+    "answer": "The tuple allows two elements, so the third is an error"
+  },
+  "ts-27": {
+    "check": "ts-27.ts",
+    "answer": "Check x first, or give it a default such as x = 0"
+  },
+  "ts-28": {
+    "check": "ts-28.ts",
+    "answer": "Only b: the object type excludes primitives like 0"
+  },
+  "ts-29": {
+    "check": "ts-29.ts",
+    "answer": "Yes: a function may accept fewer parameters than the type"
+  },
+  "ts-30": {
+    "check": "ts-30.ts",
+    "answer": "A void return type in a function type accepts any return"
+  },
+  "ts-31": {
+    "check": "ts-31.ts",
+    "answer": "port must be a number, as the C type was taken from config"
+  },
+  "ts-32": {
+    "check": "ts-32.ts",
+    "answer": "\"a\" | \"b\""
+  },
+  "ts-33": {
+    "check": "ts-33.ts",
+    "answer": "satisfies checks the value but keeps its narrower own type"
+  },
+  "ts-34": {
+    "run": "ts-34.ts",
+    "answer": "JSON.parse returns any, so the annotation is never checked"
+  },
+  "ts-35": {
+    "run": "ts-35.ts",
+    "answer": "NaN"
+  },
+  "ts-36": {
+    "run": "ts-36.ts",
+    "answer": "3000 0"
+  },
+  "ts-37": {
+    "check": "ts-37.ts",
+    "answer": "B incorrectly extends A, since id changes to a new type"
+  },
+  "ts-38": {
+    "check": "ts-38.ts",
+    "answer": "id must be a string and a number at once, which is never"
+  },
+  "ts-39": {
+    "check": "ts-39.ts",
+    "answer": "id cannot be assigned, because it is read-only"
+  },
+  "ts-40": {
+    "run": "ts-40.ts",
+    "answer": "2"
+  },
+  "ts-41": {
+    "check": "ts-41.ts",
+    "answer": "Every named property must fit the number index signature"
+  },
+  "ts-42": {
+    "check": "ts-42.ts",
+    "answer": "The two W declarations merge, so b is required too"
+  },
+  "ts-43": {
+    "check": "ts-43.ts",
+    "answer": "Duplicate identifier: type aliases do not merge"
+  },
+  "ts-44": {
+    "check": "ts-44.ts",
+    "answer": "Yes: types are compared by their shape, not their names"
+  },
+  "ts-45": {
+    "check": "ts-45.ts",
+    "answer": "Constrain it: <T extends { length: number }>"
+  },
+  "ts-46": {
+    "check": "ts-46.ts",
+    "answer": "T is inferred as number from the first argument"
+  },
+  "ts-47": {
+    "check": "ts-47.ts",
+    "answer": "\"b\" is not a key of { a: number }, so the call fails"
+  },
+  "ts-48": {
+    "check": "ts-48.ts",
+    "answer": "Record needs every listed key, and b is missing"
+  },
+  "ts-49": {
+    "check": "ts-49.ts",
+    "answer": "{ id: number; ok: boolean }, and ok is missing"
+  },
+  "ts-50": {
+    "check": "ts-50.ts",
+    "answer": "string"
+  },
+  "ts-51": {
+    "check": "ts-51.ts",
+    "answer": "Box with no argument uses the default, so v must be a string"
+  },
+  "ts-52": {
+    "check": "ts-52.ts",
+    "answer": "string[] | number[]"
+  },
+  "ts-53": {
+    "check": "ts-53.ts",
+    "answer": "Wrapping T in [T] stops the type distributing over the union"
+  },
+  "ts-54": {
+    "check": "ts-54.ts",
+    "answer": "\"b\" | \"c\""
+  },
+  "ts-55": {
+    "check": "ts-55.ts",
+    "answer": "P is a tuple whose first element, a, is required"
+  },
+  "ts-56": {
+    "check": "ts-56.ts",
+    "answer": "typeof null is \"object\", so null stays in the type"
+  },
+  "ts-57": {
+    "run": "ts-57.ts",
+    "answer": "unset"
+  },
+  "ts-58": {
+    "run": "ts-58.ts",
+    "answer": "boom 42"
+  },
+  "ts-59": {
+    "check": "ts-59.ts",
+    "answer": "x is reassigned later, so narrowing is not kept in the closure"
+  },
+  "ts-60": {
+    "check": "ts-60.ts",
+    "answer": "Yes: the callback is inferred as a type predicate"
+  },
+  "ts-61": {
+    "check": "ts-61.ts",
+    "answer": "The asserts signature narrows v once the call returns"
+  },
+  "ts-62": {
+    "check": "ts-62.ts",
+    "answer": "string, the only type a and b share"
+  },
+  "ts-63": {
+    "check": "ts-63.ts",
+    "answer": "The in operator narrows p to Fish in that branch"
+  },
+  "ts-64": {
+    "check": "ts-64.ts",
+    "answer": "Yes: each case of switch (true) narrows x"
+  },
+  "ts-65": {
+    "check": "ts-65.ts",
+    "answer": "length does not exist on number in the last line"
+  },
+  "ts-66": {
+    "check": "ts-66.ts",
+    "options": {
+      "noUncheckedIndexedAccess": true
+    },
+    "answer": "Indexing gives string | undefined under that flag"
+  },
+  "ts-67": {
+    "check": "ts-67.ts",
+    "options": {
+      "exactOptionalPropertyTypes": true
+    },
+    "answer": "a? means the key may be absent, not that it may be undefined"
+  },
+  "ts-68": {
+    "init": true,
+    "answer": "\"module\": \"nodenext\""
+  },
+  "ts-69": {
+    "init": true,
+    "answer": "noUncheckedIndexedAccess and exactOptionalPropertyTypes"
+  },
+  "ts-70": {
+    "check": "ts-70.ts",
+    "answer": "x implicitly has an any type"
+  },
+  "ts-71": {
+    "check": "ts-71.ts",
+    "answer": "For n <= 0 it ends without returning, and string has no undefined"
+  },
+  "ts-72": {
+    "check": "ts-72.ts",
+    "answer": "name is never initialised in the class or its constructor"
+  },
+  "ts-73": {
+    "check": "ts-73.ts",
+    "answer": "The catch variable is unknown, so narrow it before use"
+  },
+  "ts-74": {
+    "check": "ts-74.ts",
+    "options": {
+      "noUnusedLocals": true
+    },
+    "answer": "unused is declared but its value is never read"
+  },
+  "ts-75": {
+    "check": "ts-75.ts",
+    "answer": "The function cannot handle numbers that the type may pass"
+  },
+  "ts-76": {
+    "check": "ts-76.ts",
+    "options": {
+      "lib": [
+        "es2020"
+      ]
+    },
+    "answer": "Raise lib to es2022 or later, where at() is declared"
+  },
+  "ts-79": {
+    "emit": "ts-79.ts",
+    "answer": "tsc emits JavaScript despite type errors unless told not to"
+  },
+  "ts-80": {
+    "emit": "ts-80.ts",
+    "options": {
+      "noEmitOnError": true
+    },
+    "answer": "noEmitOnError"
+  },
+  "ts-81": {
+    "emit": "ts-81.ts",
+    "answer": "The same function with the type annotations removed"
+  },
+  "ts-82": {
+    "emit": "ts-82.ts",
+    "options": {
+      "target": "es2019"
+    },
+    "answer": "A rewrite that checks for null and undefined explicitly"
+  },
+  "ts-83": {
+    "check": "ts-83.ts",
+    "options": {
+      "erasableSyntaxOnly": true
+    },
+    "answer": "enum emits run-time code, which type stripping cannot erase"
+  },
+  "ts-84": {
+    "run": "ts-84.ts",
+    "answer": "ReferenceError: declare only informs the checker"
+  },
+  "ts-87": {
+    "check": [
+      "ts-87/main.ts",
+      "ts-87/types.ts"
+    ],
+    "options": {
+      "verbatimModuleSyntax": true
+    },
+    "answer": "Use import type { User } from \"./types\""
+  },
+  "ts-88": {
+    "check": [
+      "ts-88/index.ts",
+      "ts-88/types.ts"
+    ],
+    "options": {
+      "isolatedModules": true
+    },
+    "answer": "A per-file compiler cannot tell it is a type, so use export type"
+  },
+  "ts-89": {
+    "check": [
+      "ts-89/main.ts",
+      "ts-89/shims.d.ts"
+    ],
+    "answer": "A .d.ts file with declare module \"left-pad-lite\";"
+  },
+  "ts-90": {
+    "check": [
+      "ts-90/main.ts"
+    ],
+    "options": {
+      "lib": [
+        "es2022",
+        "dom"
+      ]
+    },
+    "answer": "declare global { interface Window { appVersion: string } }"
+  },
+  "ts-91": {
+    "check": [
+      "ts-91/main.mts",
+      "ts-91/a.mts"
+    ],
+    "options": {
+      "module": "nodenext",
+      "moduleResolution": "nodenext"
+    },
+    "answer": "Node's ESM needs the extension, so write \"./a.mjs\""
+  },
+  "ts-92": {
+    "emit": [
+      "ts-92/main.ts",
+      "ts-92/t.ts"
+    ],
+    "answer": "It is removed completely"
+  },
+  "ts-93": {
+    "run": "ts-93.ts",
+    "answer": "Red 1"
+  },
+  "ts-94": {
+    "run": "ts-94.ts",
+    "answer": "[ '0', 'A' ] [ 'A' ]"
+  },
+  "ts-95": {
+    "run": "ts-95.ts",
+    "answer": "1 undefined"
+  },
+  "ts-96": {
+    "check": "ts-96.ts",
+    "answer": "An abstract class cannot be instantiated directly"
+  },
+  "ts-97": {
+    "run": "ts-97.ts",
+    "answer": "TypeError"
+  },
+  "ts-98": {
+    "check": "ts-98.ts",
+    "answer": "X lacks name, which the Named interface requires"
+  },
+  "ts-99": {
+    "check": "ts-99.ts",
+    "options": {
+      "noImplicitOverride": true
+    },
+    "answer": "B's run must be marked with the override modifier"
+  },
+  "ts-100": {
+    "check": "ts-100.ts",
+    "options": {
+      "erasableSyntaxOnly": true
+    },
+    "answer": "Declare name as a field and assign it in the constructor"
+  }
+}

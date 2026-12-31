@@ -1,0 +1,5 @@
+const n = "x";
+console.log(n);
+export {};
+// diagnostics:
+line 1 TS2322: Type 'string' is not assignable to type 'number'.

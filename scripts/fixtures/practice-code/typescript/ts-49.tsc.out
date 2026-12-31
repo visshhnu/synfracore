@@ -1,0 +1,1 @@
+line 1 TS2741: Property 'ok' is missing in type '{ id: number; }' but required in type '{ id: number; ok: boolean; }'.

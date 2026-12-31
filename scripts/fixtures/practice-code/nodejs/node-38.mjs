@@ -1,0 +1,1 @@
+const ac = new AbortController(); setTimeout(() => ac.abort(), 10); try { await new Promise((_, rej) => ac.signal.addEventListener("abort", () => rej(ac.signal.reason))); } catch (e) { console.log(e.name); }

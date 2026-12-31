@@ -1,0 +1,1 @@
+let done = 0; const slow = new Promise((r) => setTimeout(() => { done++; r(); }, 20)); try { await Promise.all([slow, Promise.reject(new Error("fast fail"))]); } catch (e) { console.log(e.message, done); } await slow; console.log(done);

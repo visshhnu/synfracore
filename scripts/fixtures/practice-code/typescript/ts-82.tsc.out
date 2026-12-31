@@ -1,0 +1,1 @@
+export const v = (a) => a !== null && a !== void 0 ? a : "none";

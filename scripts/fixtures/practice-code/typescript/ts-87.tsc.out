@@ -1,0 +1,1 @@
+main.ts:1 TS1484: 'User' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.

@@ -1,0 +1,1 @@
+line 1 TS2741: Property 'b' is missing in type '{ a: number; }' but required in type 'R'.

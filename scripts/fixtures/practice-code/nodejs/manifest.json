@@ -1,0 +1,338 @@
+{
+  "node-02": {
+    "run": "node-02.cjs",
+    "answer": "`nextTick` runs before the loop moves on; `setTimeout(fn, 0)` waits for timers"
+  },
+  "node-12": {
+    "run": "node-12.mjs",
+    "answer": "The call returns a Promise at once; the error rejects it after the try/catch has ended"
+  },
+  "node-14": {
+    "run": "node-14.mjs",
+    "answer": "The callback runs later, outside the try/catch, so the error is uncaught"
+  },
+  "node-21": {
+    "run": "node-21.mjs",
+    "answer": "sync, promise, tick"
+  },
+  "node-22": {
+    "run": "node-22.cjs",
+    "answer": "sync, tick, promise"
+  },
+  "node-23": {
+    "run": "node-23.mjs",
+    "answer": "immediate, then timeout"
+  },
+  "node-24": {
+    "run": "node-24.mjs",
+    "answer": "1, 2, 3"
+  },
+  "node-25": {
+    "run": "node-25.mjs",
+    "answer": "loop done, then timer: the busy loop blocks timers"
+  },
+  "node-26": {
+    "run": "node-26.mjs",
+    "answer": "unref() lets the process exit when only that timer is left"
+  },
+  "node-27": {
+    "run": "node-27.mjs",
+    "answer": "a, then b: emit calls listeners synchronously"
+  },
+  "node-28": {
+    "run": "node-28.mjs",
+    "answer": "A likely memory leak: 11 listeners for one event"
+  },
+  "node-29": {
+    "run": "node-29.cjs",
+    "answer": "tick, then, micro"
+  },
+  "node-30": {
+    "run": "node-30.mjs",
+    "answer": "It exits with code 13 and an unsettled-await warning"
+  },
+  "node-31": {
+    "run": "node-31.mjs",
+    "answer": "0"
+  },
+  "node-32": {
+    "run": "node-32.mjs",
+    "answer": "fulfilled rejected"
+  },
+  "node-33": {
+    "run": "node-33.mjs",
+    "answer": "fast fail 0, then 1"
+  },
+  "node-34": {
+    "run": "node-34.mjs",
+    "answer": "AggregateError 2"
+  },
+  "node-35": {
+    "run": "node-35.mjs",
+    "answer": "first"
+  },
+  "node-36": {
+    "run": "node-36.mjs",
+    "answer": "undefined: user is a Promise, so it needs await"
+  },
+  "node-37": {
+    "run": "node-37.mjs",
+    "answer": "30,10,20"
+  },
+  "node-38": {
+    "run": "node-38.mjs",
+    "answer": "AbortError"
+  },
+  "node-39": {
+    "run": "node-39.mjs",
+    "answer": "done"
+  },
+  "node-40": {
+    "run": "node-40.mjs",
+    "answer": "finally, then try"
+  },
+  "node-41": {
+    "run": "node-41.mjs",
+    "answer": "undefined"
+  },
+  "node-42": {
+    "run": "node-42/index.js",
+    "answer": "require is not defined in ES module scope"
+  },
+  "node-43": {
+    "run": "node-43.mjs",
+    "answer": "function"
+  },
+  "node-44": {
+    "run": "node-44/main.mjs",
+    "answer": "It fails: JSON imports need with { type: \"json\" }"
+  },
+  "node-45": {
+    "run": "node-45/main.mjs",
+    "answer": "8080"
+  },
+  "node-46": {
+    "run": "node-46/main.mjs",
+    "answer": "SyntaxError: Named export 'start' not found"
+  },
+  "node-47": {
+    "run": "node-47/main.cjs",
+    "answer": "1"
+  },
+  "node-48": {
+    "run": "node-48/main.cjs",
+    "answer": "It throws ERR_REQUIRE_ASYNC_MODULE"
+  },
+  "node-49": {
+    "run": "node-49/main.cjs",
+    "answer": "1"
+  },
+  "node-50": {
+    "run": "node-50/a.cjs",
+    "answer": "undefined: b gets a's unfinished exports"
+  },
+  "node-51": {
+    "run": "node-51/main.mjs",
+    "answer": "ERR_PACKAGE_PATH_NOT_EXPORTED: that subpath is not exported"
+  },
+  "node-52": {
+    "run": "node-52.mjs",
+    "answer": "1"
+  },
+  "node-53": {
+    "run": "node-53.mjs",
+    "answer": "6"
+  },
+  "node-54": {
+    "run": "node-54.mjs",
+    "answer": "true false"
+  },
+  "node-55": {
+    "run": "node-55.mjs",
+    "answer": "The bad chunk error, and every stream is destroyed"
+  },
+  "node-56": {
+    "run": "node-56.mjs",
+    "answer": "hello"
+  },
+  "node-57": {
+    "run": "node-57.mjs",
+    "answer": "3"
+  },
+  "node-58": {
+    "run": "node-58.mjs",
+    "answer": "ENOENT"
+  },
+  "node-59": {
+    "run": "node-59.mjs",
+    "answer": "EEXIST first; the recursive call succeeds"
+  },
+  "node-60": {
+    "run": "node-60.mjs",
+    "answer": "It fails with EEXIST and leaves the file alone"
+  },
+  "node-61": {
+    "run": "node-61.mjs",
+    "answer": "An encoding such as \"utf8\""
+  },
+  "node-62": {
+    "run": "node-62.mjs",
+    "answer": "6 5"
+  },
+  "node-63": {
+    "run": "node-63.mjs",
+    "answer": "YWJj abc"
+  },
+  "node-64": {
+    "run": "node-64.mjs",
+    "answer": "/srv/logs/a.log /tmp/x"
+  },
+  "node-65": {
+    "run": "node-65/main.mjs",
+    "answer": "Build the path from import.meta.url, not the working directory"
+  },
+  "node-66": {
+    "run": "node-66.mjs",
+    "answer": "A TimeoutError: the response never finishes"
+  },
+  "node-67": {
+    "run": "node-67.mjs",
+    "answer": "It throws ERR_HTTP_HEADERS_SENT"
+  },
+  "node-68": {
+    "run": "node-68.mjs",
+    "answer": "undefined: header names are lower-cased"
+  },
+  "node-69": {
+    "run": "node-69.mjs",
+    "answer": "No exception: r.ok is false and r.status is 404"
+  },
+  "node-70": {
+    "run": "node-70.mjs",
+    "answer": "\"a b\""
+  },
+  "node-71": {
+    "run": "node-71.mjs",
+    "answer": "5000, 60000 and 300000"
+  },
+  "node-72": {
+    "run": "node-72.mjs",
+    "answer": "It rejects with a SyntaxError"
+  },
+  "node-73": {
+    "run": "node-73.mjs",
+    "answer": "With no error listener, the error is thrown and the process exits"
+  },
+  "node-74": {
+    "run": "node-74.mjs",
+    "answer": "save failed <- ECONNRESET"
+  },
+  "node-75": {
+    "run": "node-75.mjs",
+    "answer": "false undefined"
+  },
+  "node-76": {
+    "run": "node-76.mjs",
+    "answer": "It prints the error and exits with code 1"
+  },
+  "node-77": {
+    "run": "node-77.mjs",
+    "answer": "logged: boom, then still running"
+  },
+  "node-78": {
+    "run": "node-78.mjs",
+    "answer": "AssertionError ERR_ASSERTION"
+  },
+  "node-79": {
+    "run": "node-79.mjs",
+    "answer": "A SyntaxError is thrown and crashes the process"
+  },
+  "node-80": {
+    "run": "node-80.mjs",
+    "answer": "A rejection skips the catch, as it is not awaited"
+  },
+  "node-81": {
+    "run": "node-81.mjs",
+    "answer": "string false"
+  },
+  "node-82": {
+    "run": "node-82.mjs",
+    "answer": "2, after the log line is printed"
+  },
+  "node-83": {
+    "run": "node-83.mjs",
+    "answer": "string 80801"
+  },
+  "node-84": {
+    "run": "node-84/main.mjs",
+    "nodeArgs": [
+      "--env-file=app.env"
+    ],
+    "answer": "4000"
+  },
+  "node-85": {
+    "run": "node-85.mjs",
+    "answer": "undefined on 22, function on 24"
+  },
+  "node-86": {
+    "run": "node-86.ts",
+    "raw": true,
+    "answer": "3000: Node strips the type annotations"
+  },
+  "node-87": {
+    "run": "node-87.ts",
+    "raw": true,
+    "answer": "enum needs code generation, which type stripping does not do"
+  },
+  "node-88": {
+    "run": "node-88.mjs",
+    "answer": "{\"m\":{},\"s\":{}}"
+  },
+  "node-89": {
+    "run": "node-89.mjs",
+    "answer": "true string"
+  },
+  "node-90": {
+    "run": "node-90.mjs",
+    "answer": "DataCloneError"
+  },
+  "node-91": {
+    "run": "node-91.mjs",
+    "answer": "https://example.com/a/c?q=a+b a b"
+  },
+  "node-92": {
+    "run": "node-92/main.mjs",
+    "nodeArgs": [
+      "--permission"
+    ],
+    "answer": "The read fails with ERR_ACCESS_DENIED"
+  },
+  "node-93": {
+    "run": "node-93.mjs",
+    "answer": "2 3 6"
+  },
+  "node-94": {
+    "run": "node-94.mjs",
+    "answer": "loose ok, then ERR_ASSERTION"
+  },
+  "node-95": {
+    "run": "node-95.mjs",
+    "answer": "{ a: { b: { c: [Object] } } }"
+  },
+  "node-96": {
+    "run": "node-96.mjs",
+    "answer": "before, fired, after"
+  },
+  "node-97": {
+    "run": "node-97.mjs",
+    "answer": "false true"
+  },
+  "node-98": {
+    "run": "node-98/main.mjs",
+    "answer": "1"
+  },
+  "node-99": {
+    "run": "node-99.mjs",
+    "answer": "Missing expected exception (Error)."
+  }
+}

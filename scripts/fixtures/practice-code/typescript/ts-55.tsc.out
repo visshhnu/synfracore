@@ -1,0 +1,1 @@
+line 1 TS2322: Type '[]' is not assignable to type '[a: string, b?: number | undefined]'. Source has 0 element(s) but target requires 1.
