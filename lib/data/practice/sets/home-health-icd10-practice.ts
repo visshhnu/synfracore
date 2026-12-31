@@ -26,6 +26,7 @@ export const homeHealthIcd10Practice: PracticeSet = {
     { label: "ICD-10-CM Guidelines I.C.9.a — hypertension with heart disease and/or chronic kidney disease", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes" },
     { label: "This platform's own FY2027 billable-code dataset", url: "https://www.cms.gov/files/document/fy-2027-icd-10-cm-code-tables-and-index.zip" },
     { label: "ICD-10-CM Official Guidelines for Coding and Reporting FY 2027 (CDC, read 2026-12-31)", url: "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf" },
+    { label: "ICD-10-CM Guidelines FY 2027 IV.H — uncertain diagnosis, outpatient: code signs and symptoms (hh-icd10-37)", url: "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf" },
     { label: "ICD-10-CM FY 2027 code descriptions and order file (CDC, read 2026-12-31)", url: "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip" },
   ],
   questions: [
@@ -465,7 +466,7 @@ export const homeHealthIcd10Practice: PracticeSet = {
         "Either may be sequenced first, unless an instruction says otherwise",
       ],
       correct: 3,
-      explanation: "Section II.C allows either diagnosis to be listed first when two equally meet the criteria, unless the circumstances or an instruction say otherwise. Section II applies to home health agencies.",
+      explanation: "Section II.C allows either diagnosis to be listed first when two equally meet the criteria, unless the circumstances or an instruction say otherwise. The Section II introduction extends its principal-diagnosis definitions to home health agencies.",
     },
     {
       id: "hh-icd10-37",
@@ -478,7 +479,7 @@ export const homeHealthIcd10Practice: PracticeSet = {
         "Nothing, until the culture result is back",
       ],
       correct: 0,
-      explanation: "Coding an uncertain diagnosis as confirmed is allowed only for inpatient hospital admissions (Section II.H note). Here the documented signs, such as R50.9 and R30.0, are coded.",
+      explanation: "Coding an uncertain diagnosis as confirmed is allowed only for inpatient hospital admissions (Section II.H note). Section IV.H says to code to the highest degree of certainty instead, such as signs and symptoms. Here R50.9 and R30.0 are coded.",
     },
     {
       id: "hh-icd10-38",

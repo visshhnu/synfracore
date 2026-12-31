@@ -3952,8 +3952,9 @@ writeup.
       explanation adds the 2-day discharge window).
     - **Sources (read 2026-12-31):**
       - ICD: the FY 2027 Official Guidelines and the order file.
-      - OASIS: the OASIS-E2 manual and All Items set (Internet Archive
-        copies); 42 CFR 424.22, 484.55, 484.60, 484.205 and 484.230
+      - OASIS: the final OASIS-E2 Manual (cms.gov, owner download
+        2026-12-31, SHA-256 in `data/hcc-em/provenance.json`) and the All
+        Items set (Internet Archive copy); 42 CFR 424.22, 484.55, 484.60, 484.205 and 484.230
         (eCFR as of 2026-12-28).
       - PDGM: the CY 2027 HH PPS final rule, 91 FR 72022.
     - **New guard `check:practice-icd-subset`
@@ -3967,11 +3968,19 @@ writeup.
       The subset now has 261 verbatim order-file lines (was 72); its new
       SHA-256 is in `provenance.json`, and `test:prep-hcc-em` still
       passes.
+    - **Review fixes (2026-12-31, before merge):**
+      - Every question citing the manual (oasis-poc 04, 21-28, 51-58, 69,
+        70, 91-100; hh-icd10 28-31, 38) was re-checked against the final
+        manual. No answer changed. Section numbers hold, except that the
+        24-hour, non-diagnostic inpatient-stay trigger (oasis-poc 22, 24)
+        is in the M0100 guidance, not 1.5.5; 1.5.5 Table 1.2 gives only
+        the timing.
+      - hh-icd10-36 now says the Section II introduction extends the
+        principal-diagnosis definitions to home health, not that all of
+        Section II applies.
+      - hh-icd10-37 also cites Guidelines IV.H (uncertain diagnosis,
+        outpatient).
     - **Flagged:**
-      - The only complete archive copy of the OASIS-E2 manual is at the
-        draft-named URL (`oasis-e2-draft-508-11-14-25.pdf`). Its cover says
-        "Effective April 1, 2026", but parity with the final-named file is
-        not confirmed (needs verification).
       - The PDGM point tables are images in the rule, so no point values
         are quoted except the M1860 response 3 change, which the rule
         states in text.

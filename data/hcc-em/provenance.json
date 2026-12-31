@@ -117,5 +117,16 @@
     "bytes": 1778699,
     "fetchedBy": "Claude Code from the Internet Archive capture; digest matched the archive index",
     "readOn": "2026-12-29"
+  },
+  "oasisE2ManualFinal": {
+    "source": "CMS file, downloaded by the owner",
+    "title": "Final Outcome and Assessment Information Set OASIS-E2 Manual (cover: Final, Effective April 1, 2026)",
+    "originalUrl": "https://www.cms.gov/files/document/final-oasis-e2-manual-04-01-2026.pdf",
+    "downloadedOn": "2026-12-31",
+    "fetchedBy": "Owner, directly from cms.gov on a phone, then copied to the laptop (saved as final-oasis-e2-manual_04_01_2026.pdf)",
+    "sha256": "daee6dbfb0cd7458a3ff71860799b9f74fe875f4b2f408b480e91beee16dea7c",
+    "bytes": 21087284,
+    "readOn": "2026-12-31",
+    "usedFor": "lib/data/practice/sets/oasis-poc-practice.ts and home-health-icd10-practice.ts: every question citing the manual was re-checked against this file (PRAC1 C2 review fixes); it replaces the Internet Archive copy at the draft-named URL."
   }
 }

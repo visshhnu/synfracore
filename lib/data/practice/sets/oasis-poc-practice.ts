@@ -6,7 +6,8 @@
 // Phrasing and scenarios here are written fresh, not copied from either —
 // see scripts/validate-practice.mjs's overlap check.
 // PRAC1 C2 (2026-12-31): oasis-poc-21..100 added. Each fact was read on
-// 2026-12-31 from the OASIS-E2 Guidance Manual (effective 1 Apr 2026),
+// 2026-12-31 from the final OASIS-E2 Manual (effective 1 Apr 2026; SHA-256
+// in data/hcc-em/provenance.json),
 // the OASIS-E2 All Items set, 42 CFR 424.22 / 484.55 / 484.60 / 484.205 /
 // 484.230 (eCFR, up to date as of 2026-12-28) and the CY 2027 HH PPS final
 // rule (CMS-1844-F, 91 FR 72022). PDGM point values are not quoted: the
@@ -28,7 +29,7 @@ export const oasisPocPractice: PracticeSet = {
     { label: "CMS OASIS Q&A, Category 2 (Comprehensive Assessment/OASIS Items) — SOC/ROC discipline rules", url: "https://www.cms.gov/medicare/quality/home-health/outcome-assessment-information-set-oasis" },
     { label: "CY2022 Home Health PPS Final Rule — OT initial/comprehensive assessment condition", url: "https://www.cms.gov/medicare/payment/prospective-payment-systems/home-health" },
     { label: "42 CFR 424.22 — face-to-face encounter requirements, including telehealth", url: "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-C/section-424.22" },
-    { label: "OASIS-E2 Guidance Manual, effective 1 Apr 2026 (Internet Archive copy, read 2026-12-31)", url: "https://web.archive.org/web/20260831064051/https://www.cms.gov/files/document/oasis-e2-draft-508-11-14-25.pdf" },
+    { label: "Final OASIS-E2 Manual, effective 1 Apr 2026 (CMS, read 2026-12-31; SHA-256 in data/hcc-em/provenance.json)", url: "https://www.cms.gov/files/document/final-oasis-e2-manual-04-01-2026.pdf" },
     { label: "OASIS-E2 All Items, effective 1 Apr 2026 (Internet Archive copy, read 2026-12-31)", url: "https://web.archive.org/web/20260418095639/https://www.cms.gov/files/document/oasis-e2-all-item-12-11-2025-508c.pdf" },
     { label: "42 CFR 484.60 — plan of care, verbal orders, review (eCFR as of 2026-12-28, read 2026-12-31)", url: "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.60" },
     { label: "42 CFR 484.205 and 484.230 — 30-day unit of payment, LUPA (eCFR as of 2026-12-28, read 2026-12-31)", url: "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-E" },
