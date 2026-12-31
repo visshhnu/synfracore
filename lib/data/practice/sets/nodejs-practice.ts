@@ -380,15 +380,15 @@ export const nodejsPractice: PracticeSet = {
     {
       id: "node-28",
       domain: "Event Loop",
-      question: "A long-running service logs a warning after a reconnect loop runs `import { EventEmitter } from \"node:events\"; const e = new EventEmitter(); for (let i = 0; i < 11; i++) e.on(\"data\", () => {});`. What is Node warning about?",
+      question: "A reconnect loop adds a listener on every retry. What does `import { EventEmitter } from \"node:events\"; const e = new EventEmitter(); for (let i = 0; i < 11; i++) e.on(\"data\", () => {}); console.log(e.listenerCount(\"data\"), e.getMaxListeners());` print?",
       options: [
-        "The emitter has crashed and must be recreated",
-        "Listeners are limited to 10 and the 11th is ignored",
-        "A likely memory leak: 11 listeners for one event",
-        "Arrow functions cannot be used as listeners",
+        "10 10: the 11th listener is dropped",
+        "11 11: the limit grows to fit them",
+        "11 10: all 11 listeners stay registered",
+        "An error is thrown by the 11th e.on call",
       ],
       correct: 2,
-      explanation: "By default an emitter warns once more than 10 listeners are added for one event, a common sign of re-adding a listener on every reconnect. Remove old listeners, or raise the limit if it is intended.",
+      explanation: "The default limit of 10 is a leak-warning threshold, not a cap. Every listener stays registered and the limit stays 10. Re-adding a listener on each reconnect is a leak: remove the old one, or call setMaxListeners if many are intended.",
     },
     {
       id: "node-29",
@@ -409,7 +409,7 @@ export const nodejsPractice: PracticeSet = {
       question: "An ES module ends with `await new Promise(() => {});`, and the promise never settles. How does the process end?",
       options: [
         "It hangs forever, waiting for the promise",
-        "It exits with code 13 and an unsettled-await warning",
+        "It exits with code 13 when the event loop empties",
         "It exits with code 0 and prints nothing",
         "It throws a TimeoutError after 30 seconds",
       ],
@@ -674,7 +674,7 @@ export const nodejsPractice: PracticeSet = {
         "undefined: b gets a's unfinished exports",
       ],
       correct: 3,
-      explanation: "In a require cycle, Node hands b the exports object of a as it is so far. ready has not been set yet, so b sees undefined, and Node warns about the cycle. Break it or read the value later.",
+      explanation: "In a require cycle, Node hands b the exports object of a as it is so far. ready has not been set yet, so b sees undefined. Break the cycle or read the value later.",
     },
     {
       id: "node-51",

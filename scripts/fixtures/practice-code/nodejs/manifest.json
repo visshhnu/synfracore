@@ -41,7 +41,7 @@
   },
   "node-28": {
     "run": "node-28.mjs",
-    "answer": "A likely memory leak: 11 listeners for one event"
+    "answer": "11 10: all 11 listeners stay registered"
   },
   "node-29": {
     "run": "node-29.cjs",
@@ -49,7 +49,7 @@
   },
   "node-30": {
     "run": "node-30.mjs",
-    "answer": "It exits with code 13 and an unsettled-await warning"
+    "answer": "It exits with code 13 when the event loop empties"
   },
   "node-31": {
     "run": "node-31.mjs",

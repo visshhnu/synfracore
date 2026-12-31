@@ -38,8 +38,13 @@ root `tsconfig.json` and from `eslint.config.mjs`.
   (or `file:N` when the snippet has several files), or `no errors`.
 - **Run output:**
   - stdout;
-  - then any Error or Warning lines from stderr, with paths shown as
-    `<dir>`, pids removed and stack frames dropped;
+  - then any Error lines from stderr, with paths shown as `<dir>`, pids
+    removed and stack frames dropped. Node runtime warning lines
+    (`ExperimentalWarning`, `DeprecationWarning`,
+    `MaxListenersExceededWarning`, `Warning: …` and the
+    `(Use \`node --trace-warnings ...\`)` hint) are dropped, because
+    whether they print differs between Node versions; no answer may
+    depend on one;
   - then `exit N` when the exit code is not zero.
 
 ## Regenerate

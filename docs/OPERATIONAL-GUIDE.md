@@ -1703,8 +1703,15 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - `--write` regenerates the fixtures for the current major. It runs
       each snippet three times and refuses output that is not
       deterministic.
-    - 10 in-memory self-tests. Passes on Windows and on native Linux, on
-      both Node 22.24.0 and Node 24.16.0.
+    - Node runtime warning lines (`ExperimentalWarning`,
+      `DeprecationWarning`, `MaxListenersExceededWarning`, `Warning: …`
+      and the `(Use \`node --trace-warnings ...\`)` hint) are dropped
+      before comparing, as in PREP-WORKBOOK-METHOD §4 rule 6: whether
+      they print differs between Node versions. No answer may depend on
+      one.
+    - 12 in-memory self-tests, including a run with and without a
+      warning. Passes on Windows and on native Linux, on both Node
+      22.24.0 and Node 24.16.0.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -4044,7 +4051,8 @@ writeup.
         "reviewed".
       - RHCSA: an AlmaLinux 10.3 rootfs in a user namespace. Booted-system
         steps (LVM, SELinux relabel, GRUB, NFS/autofs) are "reviewed".
-  - **C4 (2026-12-31, `feat/prac1-c4-code`, pushed, awaiting review):**
+  - **C4 (2026-12-31, `feat/prac1-c4-code`, approved after a review fix,
+    fast-forwarded to main, not deployed):**
     - **Sets:** typescript-practice 20 → 100, nodejs-practice 20 → 100.
       - All original and mostly debugging scenarios, with `domainFilter`
         on and `lastVerified` 2026-12-31.
@@ -4065,9 +4073,15 @@ writeup.
       - typescriptlang.org release notes for 5.3, 5.4, 5.5, 5.8, 5.9 and
         6.0, and the TypeScript 7.0 announcement (2026-07-08);
       - nodejs.org v22.24.0 and v24.24.0 API docs.
-      Node 22 and 24 differ in two answers:
-      - URLPattern is a global only on 24;
-      - MockTimers prints an ExperimentalWarning on 22.
+      Node 22 and 24 differ in one stored output: URLPattern is a global
+      only on 24.
+    - **Review fix (2026-12-31):** the guard drops Node runtime warning
+      lines (§ guard 73). node-28 was rewritten to ask what
+      `listenerCount`/`getMaxListeners` print (`11 10`) instead of what
+      the MaxListeners warning says. node-30's answer no longer mentions
+      the unsettled-await warning, and node-50's explanation no longer
+      mentions the cycle warning. `typescript` is pinned to exactly
+      5.9.3 in package.json.
     - **Record:** `docs/review/PRAC1-C4-new-questions.md` lists every
       new question with its answer, source, check and fixture output.
   - **Not covered:** `/daily` keeps question order (today's five are

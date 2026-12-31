@@ -1,2 +1,1 @@
 undefined
-(node) Warning: Accessing non-existent property 'ready' of module exports inside circular dependency

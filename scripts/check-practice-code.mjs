@@ -21,8 +21,10 @@
 //   init   the tsconfig.json that `tsc --init` writes (comments removed).
 //                                                      -> <id>.tsc.out
 //   run    (.ts: transpile first) run with the current Node; output =
-//          stdout, then Error/Warning message lines from stderr (paths,
-//          pids and stack frames removed), then "exit N" if non-zero.
+//          stdout, then Error message lines from stderr (paths, pids and
+//          stack frames removed; Node runtime warning lines such as
+//          ExperimentalWarning and the "(Use `node --trace-warnings ...`)"
+//          hint dropped), then "exit N" if non-zero.
 //          "raw": true runs a .ts file as-is (Node's own type stripping).
 //                                                      -> <id>.node22.out
 //                                                         <id>.node24.out
@@ -142,16 +144,40 @@ function tscOutput(dir, e) {
   return out.join("\n");
 }
 
+// Node runtime warnings are not part of a snippet's output: whether one
+// prints, and its wording, differs between Node versions (MockTimers'
+// ExperimentalWarning prints on 22, not on 24). Same rule as
+// PREP-WORKBOOK-METHOD §4 rule 6: normalise only what the runtime prints
+// differently. No answer may depend on a warning line.
+const RUNTIME_WARNING = [
+  /^\(node(:\d+)?\) (\[\w+\] )?\w*Warning\b/, // (node:123) ExperimentalWarning: …, (node:1) [DEP0005] DeprecationWarning: …
+  /^\w*Warning: /, // Warning: Detected unsettled top-level await …
+  /^\(Use `node --trace-(warnings|deprecation) /,
+];
+function isRuntimeWarning(line) {
+  return RUNTIME_WARNING.some((re) => re.test(line));
+}
+
 function normalizeStderr(text, dirs) {
   const keep = [];
   for (let line of text.split(/\r?\n/)) {
+    if (isRuntimeWarning(line)) continue;
     // file URLs first (file:///C:/x on Windows, file:///home/x on Linux), then bare paths
     for (const d of dirs) line = line.split(pathToFileURL(d).href).join("file:///<dir>").split(d).join("<dir>").split(d.replace(/\\/g, "/")).join("<dir>");
     line = line.replace(/\(node:\d+\)/, "(node)");
     if (/^\s+at /.test(line)) continue;
-    if (/^(\w*Error|\w*Exception)\b.*:|^\(node\) \w*Warning/.test(line) || /^\w*Error \[\w+\]/.test(line)) keep.push(line.trimEnd());
+    if (/^(\w*Error|\w*Exception)\b.*:/.test(line) || /^\w*Error \[\w+\]/.test(line)) keep.push(line.trimEnd());
   }
   return keep.join("\n");
+}
+
+// stdout, then the kept stderr lines, then "exit N" when non-zero.
+function runOutput(stdout, stderr, status, dirs) {
+  const parts = [stdout.replace(/\r\n/g, "\n").trimEnd()];
+  const err = normalizeStderr(stderr, dirs);
+  if (err) parts.push(err);
+  if (status !== 0) parts.push(`exit ${status}`);
+  return parts.filter((p) => p !== "").join("\n");
 }
 
 function runOnce(dir, e) {
@@ -174,11 +200,7 @@ function runOnce(dir, e) {
       env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, TEMP: process.env.TEMP, TMP: process.env.TMP, NO_COLOR: "1", ...(e.env ?? {}) },
     });
     if (r.error) throw r.error;
-    const parts = [r.stdout.replace(/\r\n/g, "\n").trimEnd()];
-    const err = normalizeStderr(r.stderr, [dirname(file), dir, ROOT, tmpdir()]);
-    if (err) parts.push(err);
-    if (r.status !== 0) parts.push(`exit ${r.status}`);
-    return parts.filter((p) => p !== "").join("\n");
+    return runOutput(r.stdout, r.stderr, r.status, [dirname(file), dir, ROOT, tmpdir()]);
   } finally {
     if (tmp) rmSync(tmp, { recursive: true, force: true });
   }
@@ -212,8 +234,15 @@ function selfTest() {
     ["orphan file found", orphans(["manifest.json", "a.out", "stray.txt"], new Set(["manifest.json", "a.out"])).join() === "stray.txt"],
     ["stderr: stack frames and Node trailer dropped, message kept",
       normalizeStderr("file:///X/a.mjs:1\nthrow e;\n^\n\nError: boom\n    at f (file:///X/a.mjs:1:7)\n\nNode.js v24.0.0", ["X"]) === "Error: boom"],
-    ["stderr: pid and path normalised in warnings",
-      normalizeStderr("(node:4242) Warning: at /srv/app/x.js", ["/srv/app"]) === "(node) Warning: at <dir>/x.js"],
+    ["stderr: pid and path normalised in errors",
+      normalizeStderr("Error: (node:4242) at /srv/app/x.js", ["/srv/app"]) === "Error: (node) at <dir>/x.js"],
+    ["run with a runtime warning equals the run without it",
+      runOutput("before\nfired\nafter\n", "(node:5150) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n", 0, [])
+        === runOutput("before\nfired\nafter\n", "", 0, [])
+        && runOutput("before\nfired\nafter\n", "", 0, []) === "before\nfired\nafter"],
+    ["warnings dropped, error line and exit code kept",
+      runOutput("", "(node:7) MaxListenersExceededWarning: Possible EventEmitter memory leak detected.\n(node:7) [DEP0005] DeprecationWarning: Buffer() is deprecated\n(Use `node --trace-deprecation ...` to show where the warning was created)\nWarning: Detected unsettled top-level await at file:///x.mjs:1\nTypeError: boom\n    at f (x.mjs:1:1)\n", 13, [])
+        === "TypeError: boom\nexit 13"],
     ["stderr: file URL normalised", normalizeStderr("TypeError [ERR_X]: Module \"" + pathToFileURL(join(tmpdir(), "q")).href + "/c.json\" bad", [join(tmpdir(), "q")]) === "TypeError [ERR_X]: Module \"file:///<dir>/c.json\" bad"],
   ];
   const bad = cases.filter(([, ok]) => !ok).map(([n]) => n);
