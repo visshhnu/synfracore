@@ -1,0 +1,80 @@
+# Prometheus rules for the practice service's payments API (SynfraCore SRE
+# workbook). SLO: 99.9% of POST /api/pay requests succeed (not 5xx) over a
+# 30-day window, so the error budget is 0.1% (0.001) of requests.
+#
+# Multi-window, multi-burn-rate alerts (the pattern in the Google SRE
+# Workbook, "Alerting on SLOs"): each alert needs a long window AND a short
+# window over the threshold, so it fires fast on a real burn and stops soon
+# after the burn ends.
+#   fast burn: 14.4x over 1h and 5m   (2% of the 30-day budget in 1 hour)   -> page
+#   slow burn: 6x over 6h and 30m     (5% of the budget in 6 hours)         -> page
+#   budget:    1x over 3d and 6h      (10% of the budget in 3 days)         -> ticket
+# Check:  promtool check rules slo-rules.yml
+groups:
+  - name: payments-sli
+    rules:
+      # Recording rules: level:metric:operations (Prometheus naming practice).
+      - record: route:http_requests_errors:ratio_rate5m
+        expr: |
+          sum by (route) (rate(http_requests_total{route="/api/pay",code=~"5.."}[5m]))
+          /
+          sum by (route) (rate(http_requests_total{route="/api/pay"}[5m]))
+      - record: route:http_requests_errors:ratio_rate30m
+        expr: |
+          sum by (route) (rate(http_requests_total{route="/api/pay",code=~"5.."}[30m]))
+          /
+          sum by (route) (rate(http_requests_total{route="/api/pay"}[30m]))
+      - record: route:http_requests_errors:ratio_rate1h
+        expr: |
+          sum by (route) (rate(http_requests_total{route="/api/pay",code=~"5.."}[1h]))
+          /
+          sum by (route) (rate(http_requests_total{route="/api/pay"}[1h]))
+      - record: route:http_requests_errors:ratio_rate6h
+        expr: |
+          sum by (route) (rate(http_requests_total{route="/api/pay",code=~"5.."}[6h]))
+          /
+          sum by (route) (rate(http_requests_total{route="/api/pay"}[6h]))
+      - record: route:http_requests_errors:ratio_rate3d
+        expr: |
+          sum by (route) (rate(http_requests_total{route="/api/pay",code=~"5.."}[3d]))
+          /
+          sum by (route) (rate(http_requests_total{route="/api/pay"}[3d]))
+
+  - name: payments-slo-alerts
+    rules:
+      - alert: PaymentsFastBurn
+        expr: |
+          route:http_requests_errors:ratio_rate1h > (14.4 * 0.001)
+          and
+          route:http_requests_errors:ratio_rate5m > (14.4 * 0.001)
+        labels:
+          severity: page
+          service: payments
+          slo: payments-availability
+        annotations:
+          summary: "Payments API is burning its 30-day error budget at 14.4x or faster"
+          runbook_url: "https://runbooks.example.com/payments/error-budget-burn"
+      - alert: PaymentsSlowBurn
+        expr: |
+          route:http_requests_errors:ratio_rate6h > (6 * 0.001)
+          and
+          route:http_requests_errors:ratio_rate30m > (6 * 0.001)
+        labels:
+          severity: page
+          service: payments
+          slo: payments-availability
+        annotations:
+          summary: "Payments API is burning its 30-day error budget at 6x or faster"
+          runbook_url: "https://runbooks.example.com/payments/error-budget-burn"
+      - alert: PaymentsBudgetBurn
+        expr: |
+          route:http_requests_errors:ratio_rate3d > (1 * 0.001)
+          and
+          route:http_requests_errors:ratio_rate6h > (1 * 0.001)
+        labels:
+          severity: ticket
+          service: payments
+          slo: payments-availability
+        annotations:
+          summary: "Payments API has spent its error budget faster than 1x for 3 days"
+          runbook_url: "https://runbooks.example.com/payments/error-budget-burn"

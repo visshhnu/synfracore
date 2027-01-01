@@ -31,7 +31,7 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/devops/github-actions": "devops",
   "/academies/devops/terraform": "devops",
   "/academies/devops/argocd": "devops",
-  "/academies/devops/prometheus": "devops",
+  "/academies/devops/prometheus": ["devops", "sre"], // PREP18: the reliability side
   // PREP11 (2026-12-23): the cloud workbook, on the cloud academy pages and the cloud roadmap.
   "/roadmaps/cloud-architect": "cloud",
   "/academies/cloud/cloud-fundamentals": "cloud",
@@ -77,7 +77,7 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/security/network-security": "soc",
   "/academies/security/cloud-security": "soc",
   "/academies/devops/splunk": "soc",
-  "/academies/devops/elk-stack": "soc",
+  "/academies/devops/elk-stack": ["soc", "sre"], // PREP18
   // PREP14 (2026-12-27): the data engineer workbook, on the data academy pages and the data engineer roadmap.
   "/roadmaps/data-engineer": "data-engineer",
   "/academies/data/sql": "data-engineer",
@@ -91,6 +91,12 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   // PREP16 (2026-12-29): the QA & Test Automation workbook, on its new roadmap and the REST API design lessons.
   "/roadmaps/qa-automation-engineer": "qa-automation",
   "/academies/web-dev/rest-api-design": "qa-automation",
+  // PREP18 (2027-01-02): the SRE workbook, on the SRE roadmap and the observability and reliability lessons.
+  "/roadmaps/sre-engineer": "sre",
+  "/academies/devops/slo-error-budgets": "sre",
+  "/academies/devops/incident": "sre",
+  "/academies/devops/ha-dr": "sre",
+  "/academies/devops/loki": "sre",
 };
 
 export type PrepCard = { slug: string; title: string; tagline: string; items: number; color: string };
@@ -111,7 +117,7 @@ export function prepCardsForPath(path: string): PrepCard[] {
 /** Phase 7: the workbooks /interview shows first, most relevant first
  * (owner-curated). check:prep fails on an unknown slug. The strip is
  * topped up from the registry order when this lists fewer than asked. */
-export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "ai-engineer", "qa-automation", "soc", "data-engineer", "home-health", "hcc-em", "excel-vba"];
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "ai-engineer", "qa-automation", "sre", "soc", "data-engineer", "home-health", "hcc-em", "excel-vba"];
 
 export function featuredPrepCards(n = 3): PrepCard[] {
   const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];

@@ -38,6 +38,7 @@ export const k8sOpenshift: PrepWorkbook = {
     { label: "Kubernetes labs", href: "/academies/devops/kubernetes/labs" },
     { label: "DevOps workbook (the basics)", href: "/prep/devops" },
     { label: "Kubernetes & OpenShift learning path", href: "/paths/kubernetes-openshift-engineer" },
+    { label: "SRE workbook (the reliability side)", href: "/prep/sre" },
   ],
   mockTest: { setSlug: "prep-k8s-openshift-mock", title: "Mock test: 40 questions from pods to OpenShift" },
   downloads: [

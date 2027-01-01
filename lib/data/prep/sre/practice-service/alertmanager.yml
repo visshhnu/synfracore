@@ -1,0 +1,50 @@
+# Alertmanager config for the practice service (SynfraCore SRE workbook).
+# Receivers are local webhooks on 127.0.0.1 (nothing real is paged). Written
+# with `matchers`, the current syntax; `match` / `match_re` are deprecated.
+# Check:  amtool check-config alertmanager.yml
+# Test a route:  amtool config routes test --config.file=alertmanager.yml severity=page service=payments
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: sre-default
+  group_by: [alertname, service]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    # Pages go to the on-call pager for the owning team.
+    - matchers: ['severity="page"', 'service="payments"']
+      receiver: payments-pager
+    - matchers: ['severity="page"', 'service="alarm-pipeline"']
+      receiver: telecom-pager
+    # Tickets never page anyone: they go to the team's queue.
+    - matchers: ['severity="ticket"']
+      receiver: ticket-queue
+      group_by: [service, slo]
+      repeat_interval: 24h
+
+inhibit_rules:
+  # A fast burn already pages: mute the slow-burn page for the same SLO.
+  - source_matchers: ['alertname="PaymentsFastBurn"']
+    target_matchers: ['alertname="PaymentsSlowBurn"']
+    equal: [slo]
+  # When the ledger (the dependency) is down, mute payments symptom pages;
+  # the ledger page says what is wrong.
+  - source_matchers: ['alertname="LedgerDown"']
+    target_matchers: ['service="payments"', 'severity="page"']
+    equal: [env]
+
+receivers:
+  - name: sre-default
+    webhook_configs:
+      - url: "http://127.0.0.1:9099/default"
+  - name: payments-pager
+    webhook_configs:
+      - url: "http://127.0.0.1:9099/payments-pager"
+  - name: telecom-pager
+    webhook_configs:
+      - url: "http://127.0.0.1:9099/telecom-pager"
+  - name: ticket-queue
+    webhook_configs:
+      - url: "http://127.0.0.1:9099/tickets"

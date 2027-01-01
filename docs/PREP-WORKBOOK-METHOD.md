@@ -24,6 +24,7 @@ Live today:
 | Data Engineer | `data-engineer` | 17 | 204 | 40 MCQ | no | 12 files | 8 |
 | Agentic & Applied AI Engineer | `ai-engineer` | 17 | 206 | 40 MCQ | no | 8 files | 7 |
 | QA & Test Automation | `qa-automation` | 20 | 221 | 40 MCQ | no | 6 files | 7 |
+| SRE | `sre` | 20 | 248 | 40 MCQ | no | 7 files | 9 |
 
 The DevOps workbook (Phase 9) has no founder guide: its source is this
 site's own DevOps content, selected and rewritten, with changing facts read
@@ -57,7 +58,18 @@ TypeScript first; Selenium, API, unit, k6 and axe-core tasks run locally.
 Cloud grids, Appium, Cypress Cloud and CI workflows are reviewed against
 the docs, not executed, and the practice workflow never goes in this
 repository's `.github/workflows`. Security testing stays at definition level
-(links to the SOC workbook and DevSecOps).
+(links to the SOC workbook and DevSecOps). The SRE workbook (PREP18) is
+reliability as a discipline and links to the DevOps, K8s & OpenShift and
+AI-DevOps workbooks for tool basics. Every task runs against "the practice
+service", a fictional payments API and telecom alarm pipeline in Node.js
+with no dependencies, served on 127.0.0.1 only. Alerting rules are
+unit-tested with promtool and routed with amtool and a real Alertmanager on
+127.0.0.1; the SLO maths lives in one pure module whose node:test files
+supply every number the answers quote (`NUMBER_CLAIMS` in the gate). Chaos
+and load tests only target 127.0.0.1 (a stdlib fault proxy that refuses
+other targets; k6 at most 20 s and 10 virtual users) and every such task
+says so. Kubernetes/OpenShift YAML, Litmus, Chaos Mesh, paging tools and
+vendor APMs are reviewed against the docs, not executed.
 
 ---
 
@@ -216,6 +228,7 @@ Rules:
   | `data-engineer` | 1 of 204 | – | – | 5 (4 Spark: no full Java runtime; 1 Kafka: no broker) | 46 (40 every build, 6 once) + 3 `validated` (Airflow DAGs: parsed and imported, never run) |
   | `ai-engineer` | 2 of 206 | – | – | 9 (hosted-model and agent-SDK code: no paid API calls) | 30 (27 every build, 3 once; 9 of them with a scripted model) |
   | `qa-automation` | 6 of 221 | – | – | 8 (cloud grid, Appium, Jest, CI workflows, Locust, AI test generation: not executed) | 33 (9 every build, 5 pytest when the versions match, 19 once) |
+  | `sre` | 2 of 248 | – | – | 7 (Kubernetes YAML, etcd snapshot, Litmus, Chaos Mesh, vendor APM export: not executed) | 42 (14 every build; 8 promtool/amtool, 15 pytest and 2 chaos when the versions match; 3 once) |
 
 ## 4. Run-verified: who, what, when
 
@@ -242,6 +255,10 @@ A page never shows an output that was not produced by a real run.
 | 9 QA-workbook node:test tasks | Claude Code | Node.js v24.16.0 (node:test and the built-in fetch) against the practice app on 127.0.0.1 | every predeploy (byte for byte on the same Node.js version; otherwise exit code and every test and count line) | `lib/data/prep/qa-automation/runs/build-records.json` | `test:prep-qa-automation` re-runs them, checks each script's SHA-256 and that the downloads equal `generate()` |
 | 5 QA-workbook pytest tasks | Claude Code | Python 3.14.6 with pytest 9.2.0, httpx 0.29.0, jsonschema 4.26.0 | every predeploy when `PREP_QA_PYTHON` has the recorded versions, otherwise skipped with a note | `lib/data/prep/qa-automation/runs/py-records.json` | Same, byte for byte |
 | 19 QA-workbook once tasks (Playwright, Vitest, Selenium, k6) | Claude Code | @playwright/test 1.66.1 with Chromium 161.0.8219.4 (headless shell), @axe-core/playwright 4.14.1, Vitest 5.1.2, Selenium 4.55.0 with Selenium Manager and Microsoft Edge 159.0.4402.78 (headless), k6 v2.4.0 (≤ 30 s, ≤ 10 VUs, localhost) | once, 2026-12-29 | `lib/data/prep/qa-automation/runs/once-records.json` + `app-hash.json` | SHA-256 of each script and of the practice app (server, pricing, Playwright config) |
+| 14 SRE-workbook node:test tasks | Claude Code | Node.js v24.16.0 (node:test) on `slo-math.mjs` and the practice service on 127.0.0.1 | every predeploy (byte for byte on the same Node.js version; otherwise exit code and every test and count line) | `lib/data/prep/sre/runs/build-records.json` + `practice-hash.json` | `test:prep-sre` re-runs them, checks each script's SHA-256, the practice-file hashes and that the downloads equal `generate()` |
+| 8 SRE-workbook promtool/amtool tasks | Claude Code | promtool 3.17.0 (Prometheus 3.17.0); amtool and Alertmanager 0.35.1 (Alertmanager on 127.0.0.1, no cluster) | every predeploy when `PREP_SRE_TOOLS` has the recorded versions, otherwise SHA-256 only with a note | `lib/data/prep/sre/runs/tool-records.json` | Same, byte for byte |
+| 15 SRE-workbook coding-round files + 2 chaos scripts | Claude Code | Python 3.14.6 with pytest 9.2.0; chaos scripts on the standard library against the fault proxy on 127.0.0.1 | every predeploy when `PREP_SRE_PYTHON` has the recorded versions, otherwise SHA-256 only with a note | `lib/data/prep/sre/runs/py-records.json`, `chaos-records.json` | Same, byte for byte |
+| 3 SRE-workbook once tasks (OpenTelemetry, k6) | Claude Code | OpenTelemetry Python SDK 1.46.2 (OTLP/HTTP exporter 1.46.2) → otelcol-contrib 0.167.0 (file exporter); k6 v2.4.0 (≤ 20 s, ≤ 10 VUs, 127.0.0.1) | once, 2027-01-02 | `lib/data/prep/sre/runs/once-records.json` | SHA-256 of each script and of the practice files |
 | 3 Data-Engineer Airflow DAGs | Claude Code | apache-airflow 3.4.1 (task SDK 1.4.1, standard provider 1.23.0): `ast.parse`, then import and list the DAG | once, 2026-12-27 | `lib/data/prep/data-engineer/runs/airflow-records.json` (records carry `check`) | DAG text equal to the zip's file; status `validated` with "Never scheduled or run", never `run-verified` |
 | 4 SOC-workbook Sigma rules | Claude Code | sigma-cli 3.1.0 (pySigma 1.5.1, Splunk backend 2.1.0, Kusto backend 1.0.1) | once, 2026-12-25 | `lib/data/prep/soc/runs/sigma-records.json` (records carry `check`) | SHA-256 of each rule; status `validated` with a headline naming only the conversions that ran (sq09 SPL + KQL, sq10–sq12 SPL only), never `run-verified` |
 | 25 YAML blocks in the same workbook | Claude Code | `kubectl apply --dry-run=server` on the same kind cluster | once, 2026-12-22 | `lib/data/prep/k8s-openshift/runs/dry-run-records.json` | SHA-256 of each block compared |
@@ -334,6 +351,17 @@ Rules:
      <date>, not executed"; the gate fails if the practice workflow ever
      appears in `.github/workflows`. Load tests stay on localhost (≤ 30 s,
      ≤ 10 virtual users) with a note never to load-test a site you don't own.
+   - SRE (PREP18): node:test tasks are `run-verified` from build records;
+     promtool/amtool/Alertmanager, pytest and chaos tasks from records
+     re-run when the recorded versions are configured; the OpenTelemetry
+     and k6 tasks from once records. Every number an answer quotes (budget
+     minutes, burn rates, percentiles, retry counts, the k6 totals) is
+     listed in the gate's `NUMBER_CLAIMS`/`MOCK_CLAIMS` and must appear in
+     the named record's test or output. Chaos and load scripts carry a
+     localhost-only guard the gate checks, and every URL in the practice
+     files, downloads, records and shown code is 127.0.0.1, localhost or
+     example.com. OpenShift items the Red Hat docs would not serve to an
+     automated read stay `needs-verification`.
 6. **Every run-record guard passes on the `.nvmrc` Node.js version before
    push (owner rule, 2026-12-29).** CI (GitHub Actions) runs the Node.js
    major in `.nvmrc` (today 22); records may be made on a newer local
@@ -457,6 +485,7 @@ Applies to a workbook with `healthcare: true` (today: `home-health`, and
 | `npm run test:prep-cloud` (+ self-test) | A LocalStack/moto script edited without a new run (SHA-256), or its record missing, failed, empty, carrying a `check`, or showing unexpected error text; a Terraform/Bicep file edited without a new validation, or its record missing, failed or naming the wrong validator; `bash -n` fails; a recorded task not shown as `run-verified`/`validated`, or such a claim without a script/file |
 | `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
 | `npm run test:prep-hcc-em` (+ self-test) | PREP17: section and mock counts; the committed FY 2027 order-file subset (SHA-256, billable, description equals `codeDescriptions.ts`); every HCC claim against the committed CMS 2027 Midyear/Final mapping subset, and HCC labels and hierarchies against the 2024 model tables; the E/M teaching aid (all 64 MDM combinations, data and time thresholds, 99417 and G2212 units) and every chart's stored level; chart findings labels; every CPT/HCPCS number listed in `data/hcc-em/pfs2027-codes.json` with a source; the review gate (§5 rule 8), or after launch the launched state; the reviewer pack lists every item. Must pass on Node 22 (`.nvmrc`) and 24 |
+| `npm run test:prep-sre` (+ self-test) | PREP18: downloads and `practice-text.ts` equal the practice files; al02/al11/ob07 show those files; build records re-run (cross-version: tests and counts); tool/pytest/chaos records re-run when the versions match, else SHA-256; once records' SHA-256; practice-file hashes; every `NUMBER_CLAIMS`/`MOCK_CLAIMS` number in its record; every URL local or example.com; chaos/k6 scripts keep their localhost guard and every chaos/load task says 127.0.0.1; e-mail only @example.com; no local path; the page claims exactly the records; 248 items. Must pass on Node 22 (`.nvmrc`) and 24 |
 | `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
 | `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |
 

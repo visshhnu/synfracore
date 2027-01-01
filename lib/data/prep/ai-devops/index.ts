@@ -42,6 +42,7 @@ export const aiDevops: PrepWorkbook = {
     { label: "Kubernetes & OpenShift workbook", href: "/prep/k8s-openshift" },
     { label: "DevOps workbook", href: "/prep/devops" },
     { label: "Build side: AI Engineer workbook", href: "/prep/ai-engineer" },
+    { label: "SRE workbook (the reliability side)", href: "/prep/sre" },
   ],
   mockTest: { setSlug: "prep-ai-devops-mock", title: "Mock test: 40 questions across MLOps, LLMOps and AIOps" },
   downloads: [

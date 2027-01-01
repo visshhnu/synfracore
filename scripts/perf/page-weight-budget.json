@@ -1473,5 +1473,170 @@
     "html": 89203,
     "inlineRsc": 37921,
     "rsc": 33371
+  },
+  "/prep/sre": {
+    "html": 114707,
+    "inlineRsc": 49280,
+    "rsc": 43482
+  },
+  "/prep/sre/one-hour-plan": {
+    "html": 101958,
+    "inlineRsc": 47324,
+    "rsc": 42221
+  },
+  "/prep/sre/doubts": {
+    "html": 116361,
+    "inlineRsc": 52734,
+    "rsc": 47401
+  },
+  "/prep/sre/slis-slos": {
+    "html": 194224,
+    "inlineRsc": 97915,
+    "rsc": 88024
+  },
+  "/prep/sre/error-budgets": {
+    "html": 154665,
+    "inlineRsc": 74135,
+    "rsc": 66631
+  },
+  "/prep/sre/alerting": {
+    "html": 225427,
+    "inlineRsc": 114788,
+    "rsc": 104335
+  },
+  "/prep/sre/observability": {
+    "html": 194693,
+    "inlineRsc": 98804,
+    "rsc": 89086
+  },
+  "/prep/sre/incident-response": {
+    "html": 152437,
+    "inlineRsc": 73705,
+    "rsc": 66327
+  },
+  "/prep/sre/postmortems": {
+    "html": 135210,
+    "inlineRsc": 64305,
+    "rsc": 57574
+  },
+  "/prep/sre/debugging": {
+    "html": 181649,
+    "inlineRsc": 89018,
+    "rsc": 80578
+  },
+  "/prep/sre/reliability-design": {
+    "html": 167040,
+    "inlineRsc": 81564,
+    "rsc": 73484
+  },
+  "/prep/sre/capacity": {
+    "html": 157768,
+    "inlineRsc": 75258,
+    "rsc": 67719
+  },
+  "/prep/sre/toil-automation": {
+    "html": 136333,
+    "inlineRsc": 63789,
+    "rsc": 57059
+  },
+  "/prep/sre/chaos": {
+    "html": 141723,
+    "inlineRsc": 66087,
+    "rsc": 59453
+  },
+  "/prep/sre/k8s-reliability": {
+    "html": 152782,
+    "inlineRsc": 73395,
+    "rsc": 66004
+  },
+  "/prep/sre/ai-in-sre": {
+    "html": 109778,
+    "inlineRsc": 49287,
+    "rsc": 44052
+  },
+  "/prep/sre/coding-round": {
+    "html": 224902,
+    "inlineRsc": 107508,
+    "rsc": 97264
+  },
+  "/prep/sre/interview-questions": {
+    "html": 177297,
+    "inlineRsc": 78807,
+    "rsc": 71008
+  },
+  "/prep/sre/system-design": {
+    "html": 115980,
+    "inlineRsc": 54316,
+    "rsc": 48784
+  },
+  "/prep/sre/hr-round": {
+    "html": 108985,
+    "inlineRsc": 47498,
+    "rsc": 42353
+  },
+  "/prep/sre/study-plan": {
+    "html": 107833,
+    "inlineRsc": 50025,
+    "rsc": 44062
+  },
+  "/prep/sre/print": {
+    "html": 91968,
+    "inlineRsc": 40119,
+    "rsc": 35709
+  },
+  "/prep/sre/print/slos": {
+    "html": 211890,
+    "inlineRsc": 113770,
+    "rsc": 100954
+  },
+  "/prep/sre/print/budgets-incidents": {
+    "html": 231555,
+    "inlineRsc": 126802,
+    "rsc": 112327
+  },
+  "/prep/sre/print/alerting": {
+    "html": 202637,
+    "inlineRsc": 104736,
+    "rsc": 94027
+  },
+  "/prep/sre/print/observability": {
+    "html": 217850,
+    "inlineRsc": 117995,
+    "rsc": 104654
+  },
+  "/prep/sre/print/debugging-chaos": {
+    "html": 207292,
+    "inlineRsc": 109526,
+    "rsc": 97704
+  },
+  "/prep/sre/print/design-capacity": {
+    "html": 207968,
+    "inlineRsc": 111320,
+    "rsc": 98872
+  },
+  "/prep/sre/print/toil-k8s": {
+    "html": 181830,
+    "inlineRsc": 96358,
+    "rsc": 85404
+  },
+  "/prep/sre/print/coding": {
+    "html": 208165,
+    "inlineRsc": 103495,
+    "rsc": 93593
+  },
+  "/prep/sre/print/interview": {
+    "html": 189866,
+    "inlineRsc": 103180,
+    "rsc": 90660
+  },
+  "/practice/prep-sre-mock": {
+    "html": 188508,
+    "inlineRsc": 58258,
+    "rsc": 52869
+  },
+  "/roadmaps/sre-engineer": {
+    "html": 125238,
+    "inlineRsc": 60242,
+    "rsc": 52490
   }
 }

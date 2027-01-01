@@ -14,10 +14,11 @@ import { dataEngineer } from "./data-engineer";
 import { aiEngineer } from "./ai-engineer";
 import { qaAutomation } from "./qa-automation";
 import { hccEm } from "./hcc-em";
+import { sre } from "./sre";
 
 /** Every workbook, including any in expert review (status "review"): the
  * /prep/<wb> pages build from this, and getWorkbook reads it. */
-export const allPrepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops, k8sOpenshift, cloud, aiDevops, soc, dataEngineer, aiEngineer, qaAutomation, hccEm];
+export const allPrepWorkbooks: PrepWorkbook[] = [homeHealth, mis, excelVba, devops, k8sOpenshift, cloud, aiDevops, soc, dataEngineer, aiEngineer, qaAutomation, hccEm, sre];
 
 /** Listed workbooks only (no status): every hub, card, sitemap and
  * dashboard list reads this, so a review workbook appears nowhere. */

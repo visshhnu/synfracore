@@ -72,6 +72,15 @@ opentelemetry/cheatsheets.md:3 and opentelemetry/overview.md:81.
 
 One cosmetic issue: opentelemetry/overview.md:80 puts the Collector YAML in a `bash` fence. It should be `yaml`.
 
+**Deprecated filter-processor syntax:** opentelemetry/overview.md:91-94 uses
+`filter: traces: span: [...]`. In the v0.167.0 filterprocessor README
+(https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/v0.167.0/processor/filterprocessor/README.md,
+read 2027-01-02), `traces.span` is listed as deprecated and due for removal.
+Migrate it to `trace_conditions` with a `span.` prefix, for example
+`span.attributes["http.route"] == "/healthz"`. `otelcol-contrib validate`
+still accepts the old form without a warning, so this was found by reading
+the docs, not by the validator.
+
 ## 5. "Five nines everywhere" style claims
 
 None found. ha-dr/notes.md:57 and ha-dr/overview.md:42 only give the
@@ -104,7 +113,7 @@ the current API groups. Gremlin is still current.
 | 1 Alertmanager `match*` | 15 |
 | 2 invalid Alertmanager blocks | 5 blocks |
 | 3 recording-rule names | 5 |
-| 4 OTel renames | 0 (1 fence language) |
+| 4 OTel renames | 0 renames; 1 deprecated filter block + 1 fence language |
 | 5 nines claims | 0 |
 | 6 chaos names/URLs | 8 FIS/Chaos Monkey lines + 2 URLs |
 | 7 extra | 3 Opsgenie lines, 11 `:latest` tags |

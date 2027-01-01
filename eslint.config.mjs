@@ -17,7 +17,7 @@ import nextTypescript from "eslint-config-next/typescript";
 // double-wrapping an already-flat config and throwing "Converting circular
 // structure to JSON" from eslint-config-next@16.4.6 onward.
 const eslintConfig = [
-  { ignores: [".next/**", ".vercel/**", ".wrangler/**", "node_modules/**", "public/**", "next-env.d.ts", "lib/data/prep/qa-automation/practice-app/**", "lib/data/prep/qa-automation/runs/**", "scripts/fixtures/practice-code/**"] },
+  { ignores: [".next/**", ".vercel/**", ".wrangler/**", "node_modules/**", "public/**", "next-env.d.ts", "lib/data/prep/qa-automation/practice-app/**", "lib/data/prep/qa-automation/runs/**", "lib/data/prep/sre/practice-service/**", "lib/data/prep/sre/runs/**", "scripts/fixtures/practice-code/**"] },
   ...nextCoreWebVitals,
   ...nextTypescript,
   // eslint-config-next@16 bundles eslint-plugin-react-hooks@7's new React

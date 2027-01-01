@@ -1760,6 +1760,40 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       fixture value of -0.25.
     - 12 in-memory self-tests (`--self-test`). Passes on Node 22
       (`.nvmrc`) and Node 24.
+75. **`test:prep-sre`** (Prep workbooks PREP18, 2027-01-02) — the SRE
+    workbook's honesty gate. Every task runs against "the practice service"
+    (`lib/data/prep/sre/practice-service/`: a fictional payments API and
+    telecom alarm pipeline, Node.js 22+, no dependencies, 127.0.0.1:3400
+    only; a stdlib fault proxy on 127.0.0.1:3410 that refuses other
+    targets). Records live in `lib/data/prep/sre/runs/`, written by
+    `scripts/prep/sre-runs.mjs`; the downloads are the practice files
+    (`scripts/prep/sre-data.mjs --write`, which also writes
+    `practice-text.ts`, the three files shown in full on the page):
+    - The 7 files in `public/downloads/prep/sre/` and `practice-text.ts`
+      must equal the practice files; al02, al11 and ob07 must show
+      `slo-rules.yml`, `alertmanager.yml` and `otelcol.yml` exactly.
+    - `build-records.json`: 14 node:test tasks (Node.js v24.16.0),
+      **re-run on every predeploy** against `slo-math.mjs` and the service.
+      Same Node.js version: byte for byte; another: exit code and every
+      test and count line.
+    - `tool-records.json` (8: promtool 3.17.0 unit tests of the burn-rate
+      rules; amtool 0.35.1 check-config and route tests; inhibition on a
+      real Alertmanager 0.35.1 on 127.0.0.1), `py-records.json` (15
+      coding-round files, Python 3.14.6 + pytest 9.2.0) and
+      `chaos-records.json` (2): re-run byte for byte when
+      `PREP_SRE_TOOLS` / `PREP_SRE_PYTHON` have the recorded versions,
+      otherwise SHA-256 only with a note.
+    - `once-records.json` (3, 2027-01-02): OpenTelemetry Python SDK 1.46.2
+      → otelcol-contrib 0.167.0 (file exporter) and two k6 v2.4.0 runs
+      (≤ 20 s, ≤ 10 VUs, 127.0.0.1): script SHA-256 only.
+      `practice-hash.json` holds the practice files' hashes at the runs.
+    - Numbers: 38 claims (`NUMBER_CLAIMS`, `MOCK_CLAIMS`) tie every number
+      an answer or mock question quotes to a record's test or output.
+    - Safety: every URL in the practice files, downloads, records and the
+      page's code is 127.0.0.1, localhost or example.com; chaos and k6
+      scripts keep their localhost-only guard; every chaos/load task and
+      the chaos and capacity intros say 127.0.0.1.
+    - 46 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -4237,6 +4271,38 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
+- **Open (2027-01-02) — PREP18, SRE workbook** on `feat/prep18-sre` from
+  main 2ecfdef (owner task `docs/tasks/CC-TASK-PREP18-sre-workbook.md`).
+  Pushed, not merged, not deployed: waits for tech-lead review.
+  - Deprecation scan first: `docs/review/PREP18-deprecation-scan.md`
+    (Alertmanager `match*` keys, configs that fail amtool, recording-rule
+    names, the OTel `traces: span:` filter, the AWS FIS rename, Opsgenie
+    end of support, `:latest` tags). Fixes go in `fix/lesson19-sre`
+    after the workbook.
+  - 20 sections, 248 items (the task's table; "about 200" in its prose is
+    superseded by the table, as in PREP16), a 40-question mock
+    (`/practice/prep-sre-mock`, premium label). Verification: 142
+    author-reviewed, 55 source-checked, 42 run-verified, 7 code-reviewed
+    (not executed), 2 needs verification (OpenShift etcd backup, EX280
+    version: the Red Hat docs refused automated reads). Guard 75
+    `test:prep-sre`.
+  - Entry points: `/interview`, `/prep`, `/roadmaps/sre-engineer`,
+    `/academies/devops/{prometheus, elk-stack}` (second card),
+    `/academies/devops/{slo-error-budgets, incident, ha-dr, loki}`, and a
+    "reliability side" link in the DevOps, K8s & OpenShift and AI-DevOps
+    workbooks.
+  - **Open, owner decision: roadmap/path.** `/roadmaps/sre-engineer`
+    already carries the AI-DevOps path (`ai-devops-mlops-engineer`;
+    check:paths allows one path per roadmap). No SRE path was added and
+    check:paths is unchanged.
+  - Pay label: the LESSON18 label ("Approx. ranges as of Jan 2027; varies
+    by city, company and experience.") is itself a 10-word run that
+    check:prep's copying rule finds in the lessons, so the workbook uses
+    "(Approx. as of Jan 2027, from one published guide: real offers depend
+    on the company, the city and your own experience.)".
+  - Market signals: the task's "3,500+ open SRE roles" has no named, dated
+    source we could read, so it is not on the page; the 15–25% premium is
+    shown once, from one named guide, with the Approx. label.
 - **Open (2027-01-01) — LESSON18, approximate figures** on
   `fix/lesson18-figures` from main 0013c25 (owner decision 2027-01-01:
   approximate pay, productivity and benchmark figures allowed with one

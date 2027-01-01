@@ -34,6 +34,7 @@ export const devops: PrepWorkbook = {
     { label: "DevOps engineer roadmap", href: "/roadmaps/devops-engineer" },
     { label: "DevOps interview questions", href: "/interview/devops-engineer" },
     { label: "DevOps learning path", href: "/paths/devops-engineer" },
+    { label: "SRE workbook (the reliability side)", href: "/prep/sre" },
   ],
   mockTest: { setSlug: "prep-devops-mock", title: "Mock test: 40 questions from Linux to monitoring" },
   downloads: [

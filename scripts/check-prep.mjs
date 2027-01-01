@@ -341,6 +341,28 @@ export const EXPECTED = {
     "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
     "study-plan": { items: 4 },
   },
+  sre: {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 8, prefixed: { prefix: "w", count: 8 } },
+    "slis-slos": { items: 16, prefixed: { prefix: "sl", count: 16 } },
+    "error-budgets": { items: 12, prefixed: { prefix: "eb", count: 12 } },
+    alerting: { items: 16, prefixed: { prefix: "al", count: 16 } },
+    observability: { items: 16, prefixed: { prefix: "ob", count: 16 } },
+    "incident-response": { items: 14, prefixed: { prefix: "ir", count: 14 } },
+    postmortems: { items: 10, prefixed: { prefix: "pm", count: 10 } },
+    debugging: { items: 20, prefixed: { prefix: "db", count: 20 } },
+    "reliability-design": { items: 18, prefixed: { prefix: "rd", count: 18 } },
+    capacity: { items: 12, prefixed: { prefix: "cp", count: 12 } },
+    "toil-automation": { items: 12, prefixed: { prefix: "ta", count: 12 } },
+    chaos: { items: 8, prefixed: { prefix: "ch", count: 8 } },
+    "k8s-reliability": { items: 12, prefixed: { prefix: "kr", count: 12 } },
+    "ai-in-sre": { items: 6, prefixed: { prefix: "ai", count: 6 } },
+    "coding-round": { items: 15, prefixed: { prefix: "cr", count: 15 } },
+    "interview-questions": { items: 35, prefixed: { prefix: "q", count: 35 } },
+    "system-design": { items: 5, prefixed: { prefix: "sd", count: 5 } },
+    "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
+    "study-plan": { items: 4 },
+  },
 };
 /** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
  * RECORDS { sha, command, output, exit, engine, date } (written by
@@ -370,6 +392,9 @@ export const RUN_RECORDS = {
   // PREP16: every-build node:test records, pytest records (re-run when the
   // versions match), and once-run Playwright/Vitest/Selenium/k6 records.
   "qa-automation": ["lib/data/prep/qa-automation/runs/build-records.json", "lib/data/prep/qa-automation/runs/py-records.json", "lib/data/prep/qa-automation/runs/once-records.json"],
+  // PREP18: every-build node:test records, promtool/amtool/Alertmanager, pytest
+  // and chaos records (re-run when the versions match), once-run OTel and k6.
+  sre: ["lib/data/prep/sre/runs/build-records.json", "lib/data/prep/sre/runs/tool-records.json", "lib/data/prep/sre/runs/py-records.json", "lib/data/prep/sre/runs/chaos-records.json", "lib/data/prep/sre/runs/once-records.json"],
 };
 /** Pure: problems with run claims in one workbook against its records. */
 export function runRecordProblems(w, records) {
@@ -408,7 +433,7 @@ export const RESULT_COPIES = [
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
 const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl|py|mjs|ts|yml)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40, "qa-automation": 40, "hcc-em": 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40, "qa-automation": 40, "hcc-em": 40, sre: 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

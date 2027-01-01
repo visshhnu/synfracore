@@ -1,0 +1,114 @@
+{
+ "al03": {
+  "sha": "84736003a14ef2c89b8641e984182d571edad855cc8eeba71aede456b047a8e4",
+  "command": "// Where 14.4x, 6x and 1x come from.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { burnThreshold, detectionMinutes } from \"./slo-math.mjs\";\n\ntest(\"burn rate that spends a share of a 30-day budget in a window\", () => {\n  const rows = [[\"page (fast)\", 0.02, 1], [\"page (slow)\", 0.05, 6], [\"ticket\", 0.1, 72]];\n  for (const [kind, spent, hours] of rows) console.log(`${kind}: ${spent * 100}% of the budget in ${hours}h -> ${burnThreshold(spent, 30, hours)}x`);\n  assert.equal(burnThreshold(0.02, 30, 1), 14.4);\n  assert.equal(burnThreshold(0.05, 30, 6), 6);\n  assert.equal(burnThreshold(0.1, 30, 72), 1);\n});\n\ntest(\"a 28-day window changes the numbers\", () => {\n  const b = burnThreshold(0.02, 28, 1);\n  console.log(`28 days, 2% in 1h -> ${b}x`);\n  assert.equal(b, 13.44);\n});\n\ntest(\"how long a steady burn takes to trip the fast-burn page\", () => {\n  for (const burn of [1000, 100, 20]) console.log(`${burn}x burn: the 1h window crosses 14.4x after ${detectionMinutes(14.4, burn, 1)} minutes`);\n  assert.equal(detectionMinutes(14.4, 1000, 1), 0.864); // a full outage (100% errors at a 0.1% budget)\n  assert.equal(detectionMinutes(14.4, 20, 1), 43.2); // 2% errors\n});",
+  "output": "page (fast): 2% of the budget in 1h -> 14.4x\npage (slow): 5% of the budget in 6h -> 6x\nticket: 10% of the budget in 72h -> 1x\n28 days, 2% in 1h -> 13.44x\n1000x burn: the 1h window crosses 14.4x after 0.864 minutes\n100x burn: the 1h window crosses 14.4x after 8.64 minutes\n20x burn: the 1h window crosses 14.4x after 43.2 minutes\n✔ burn rate that spends a share of a 30-day budget in a window\n✔ a 28-day window changes the numbers\n✔ how long a steady burn takes to trip the fast-burn page\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "cp04": {
+  "sha": "6301489874788aa79a4e2d27828ad9fb44c77076aa252f5d3a50d38cf159f6ee",
+  "command": "// Little's law and utilisation for the alarm pipeline.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { littlesLaw, serversFor, utilisation } from \"./slo-math.mjs\";\n\ntest(\"items in the system = arrival rate x time in the system\", () => {\n  const inFlight = littlesLaw(400, 0.25); // 400 requests/s, 250 ms each\n  console.log(`400 req/s x 0.25 s = ${inFlight} requests in flight`);\n  assert.equal(inFlight, 100);\n});\n\ntest(\"utilisation of the alarm consumers\", () => {\n  const u = utilisation(1_200, 0.004, 6); // 1,200 alarms/s, 4 ms each, 6 consumers\n  console.log(`utilisation = 1200 x 0.004 / 6 = ${u}`);\n  assert.equal(u, 0.8);\n});\n\ntest(\"consumers needed to stay at or under 60%\", () => {\n  const n = serversFor(1_200, 0.004, 0.6);\n  console.log(`consumers for <= 60%: ${n}`);\n  assert.equal(n, 8);\n});",
+  "output": "400 req/s x 0.25 s = 100 requests in flight\nutilisation = 1200 x 0.004 / 6 = 0.8\nconsumers for <= 60%: 8\n✔ items in the system = arrival rate x time in the system\n✔ utilisation of the alarm consumers\n✔ consumers needed to stay at or under 60%\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "cp05": {
+  "sha": "09afc0a19d61c4a819098a25e488da80c6ba10a8faa711747e1d246a94380670",
+  "command": "// A simple growth forecast and the headroom it leaves.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { compound, round } from \"./slo-math.mjs\";\n\ntest(\"peak traffic in 6 months at 8% growth a month\", () => {\n  const peak = compound(2_000, 0.08, 6); // today's peak: 2,000 req/s\n  console.log(`peak in 6 months: ${Math.round(peak)} req/s`);\n  assert.equal(Math.round(peak), 3174);\n});\n\ntest(\"headroom against a tested capacity of 4,000 req/s\", () => {\n  const headroom = round(1 - compound(2_000, 0.08, 6) / 4_000, 4);\n  console.log(`headroom left: ${(headroom * 100).toFixed(1)}%`);\n  assert.equal(headroom, 0.2066);\n});",
+  "output": "peak in 6 months: 3174 req/s\nheadroom left: 20.7%\n✔ peak traffic in 6 months at 8% growth a month\n✔ headroom against a tested capacity of 4,000 req/s\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "db02": {
+  "sha": "af8cf665159e04069bd8863b31a340af1cfa78b766e299e8f96dadf5492fa1cb",
+  "command": "// Partial outage: the ledger (a dependency) goes down. What do the health\n// endpoints and the metrics say? The practice service runs on 127.0.0.1.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nconst BASE = process.env.BASE_URL ?? \"http://127.0.0.1:3400\";\nconst post = (path, body) => fetch(BASE + path, { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify(body) });\nconst status = async (path) => (await fetch(BASE + path)).status;\n\ntest(\"ledger down: liveness stays 200, readiness and payments fail\", async () => {\n  assert.equal((await post(\"/api/pay\", { amount: 49900, currency: \"INR\" })).status, 201);\n  await post(\"/admin/ledger\", { up: false });\n  const live = await status(\"/healthz\"), ready = await status(\"/readyz\");\n  const pay = (await post(\"/api/pay\", { amount: 49900, currency: \"INR\" })).status;\n  console.log(`/healthz ${live}, /readyz ${ready}, POST /api/pay ${pay}`);\n  assert.equal(live, 200); // restarting the pod would not fix a dependency\n  assert.equal(ready, 503); // take it out of the load balancer instead\n  assert.equal(pay, 503);\n  await post(\"/admin/ledger\", { up: true });\n  assert.equal(await status(\"/readyz\"), 200);\n});\n\ntest(\"the 503s show up in /metrics by route and code\", async () => {\n  const text = await (await fetch(BASE + \"/metrics\")).text();\n  const lines = text.split(\"\\n\").filter((l) => l.startsWith('http_requests_total{route=\"/api/pay\"'));\n  for (const l of lines) console.log(l);\n  assert.ok(lines.some((l) => l.includes('code=\"503\"} 1')));\n  assert.ok(lines.some((l) => l.includes('code=\"201\"} 1')));\n});",
+  "output": "/healthz 200, /readyz 503, POST /api/pay 503\n✔ ledger down: liveness stays 200, readiness and payments fail\nhttp_requests_total{route=\"/api/pay\",code=\"201\"} 1\nhttp_requests_total{route=\"/api/pay\",code=\"503\"} 1\n✔ the 503s show up in /metrics by route and code\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "db11": {
+  "sha": "d5a99a9f2cc6375c7aabe38b6f23f7d9293680a86319b1b9c618909036c932ec",
+  "command": "// Consumer lag: alarms arrive faster than the consumer handles them.\n// The runner starts the practice service with CONSUMER_RATE=50 (alarms/s).\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nconst BASE = process.env.BASE_URL ?? \"http://127.0.0.1:3400\";\nconst alarm = (i) => fetch(BASE + \"/api/alarms\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ site: `site-${i % 40}`, severity: i % 10 === 0 ? \"critical\" : \"minor\" }) });\n\ntest(\"a burst of 500 alarms builds a backlog that drains at the consumer's rate\", async () => {\n  await Promise.all(Array.from({ length: 500 }, (_, i) => alarm(i)));\n  const a = await (await fetch(BASE + \"/api/alarms/lag\")).json();\n  console.log(`right after the burst: produced ${a.produced}, lag > 100: ${a.lag > 100}`);\n  assert.equal(a.produced, 500);\n  assert.ok(a.lag > 100);\n  await new Promise((r) => setTimeout(r, 2_000));\n  const b = await (await fetch(BASE + \"/api/alarms/lag\")).json();\n  console.log(`2 s later: lag went down: ${b.lag < a.lag}; consumed grew by about 50 a second: ${b.consumed - a.consumed >= 80}`);\n  assert.ok(b.lag < a.lag);\n  assert.ok(b.consumed - a.consumed >= 80);\n});",
+  "output": "right after the burst: produced 500, lag > 100: true\n2 s later: lag went down: true; consumed grew by about 50 a second: true\n✔ a burst of 500 alarms builds a backlog that drains at the consumer's rate\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "eb02": {
+  "sha": "569fd3823d012f8b4a5c48e4d8df6003b39662533351324e6a99202542a5002a",
+  "command": "// Error budget in minutes for common targets and windows.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { budgetMinutes } from \"./slo-math.mjs\";\n\nconst rows = [[0.99, 30], [0.995, 30], [0.999, 30], [0.999, 28], [0.9995, 30], [0.9999, 30], [0.99999, 30]];\n\ntest(\"budget minutes per window\", () => {\n  for (const [slo, days] of rows) console.log(`${(slo * 100).toFixed(3).replace(/0+$/, \"\").replace(/\\.$/, \"\")}% over ${days} days: ${budgetMinutes(slo, days)} minutes`);\n  assert.equal(budgetMinutes(0.999, 30), 43.2);\n  assert.equal(budgetMinutes(0.999, 28), 40.32);\n  assert.equal(budgetMinutes(0.9999, 30), 4.32);\n  assert.equal(budgetMinutes(0.99999, 30), 0.432);\n});",
+  "output": "99% over 30 days: 432 minutes\n99.5% over 30 days: 216 minutes\n99.9% over 30 days: 43.2 minutes\n99.9% over 28 days: 40.32 minutes\n99.95% over 30 days: 21.6 minutes\n99.99% over 30 days: 4.32 minutes\n99.999% over 30 days: 0.432 minutes\n✔ budget minutes per window\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "eb03": {
+  "sha": "4881d5f4b59b86da48de4b2f59fbc76ab6778c01f955ba745d3126013e2584df",
+  "command": "// Request-based error budget: count failures, not minutes.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { budgetRequests } from \"./slo-math.mjs\";\n\ntest(\"99.9% of 2,592,000 requests a month\", () => {\n  const n = budgetRequests(0.999, 2_592_000);\n  console.log(`allowed failures: ${n}`);\n  assert.equal(n, 2592);\n});\n\ntest(\"the same SLO at 10x the traffic allows 10x the failures\", () => {\n  const n = budgetRequests(0.999, 25_920_000);\n  console.log(`allowed failures at 25,920,000 requests: ${n}`);\n  assert.equal(n, 25920);\n});",
+  "output": "allowed failures: 2592\nallowed failures at 25,920,000 requests: 25920\n✔ 99.9% of 2,592,000 requests a month\n✔ the same SLO at 10x the traffic allows 10x the failures\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "eb04": {
+  "sha": "97d66ba2f1df52db4764b5f46fbe55440865170fcd417ab8012e5b69d602beca",
+  "command": "// Burn rate and time to exhaustion for a 99.9%, 30-day SLO.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { burnRate, hoursToExhaust } from \"./slo-math.mjs\";\n\ntest(\"1% errors against a 0.1% budget\", () => {\n  const b = burnRate(0.01, 0.999);\n  console.log(`burn rate = 0.01 / 0.001 = ${b}x; a full 30-day budget lasts ${hoursToExhaust(b, 30)} hours`);\n  assert.equal(b, 10);\n  assert.equal(hoursToExhaust(b, 30), 72);\n});\n\ntest(\"the two paging thresholds\", () => {\n  console.log(`14.4x empties it in ${hoursToExhaust(14.4, 30)} hours; 6x in ${hoursToExhaust(6, 30)} hours; 1x in ${hoursToExhaust(1, 30)} hours`);\n  assert.equal(hoursToExhaust(14.4, 30), 50);\n  assert.equal(hoursToExhaust(6, 30), 120);\n  assert.equal(hoursToExhaust(1, 30), 720);\n});",
+  "output": "burn rate = 0.01 / 0.001 = 10x; a full 30-day budget lasts 72 hours\n14.4x empties it in 50 hours; 6x in 120 hours; 1x in 720 hours\n✔ 1% errors against a 0.1% budget\n✔ the two paging thresholds\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "eb05": {
+  "sha": "8b9a6f155ed9b3ff66699534ee0fe1cd7019df2527414efa04e7b0acaa116e47",
+  "command": "// Budget left after this month's incidents, and what the policy says.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { budgetRemaining } from \"./slo-math.mjs\";\n\nconst slo = 0.999, total = 3_000_000; // budget: 3000 failed requests\nconst incidents = [[\"bad deploy, rolled back\", 1_200], [\"ledger timeout\", 900], [\"cert expiry on one region\", 1_500]];\n\ntest(\"budget left after each incident\", () => {\n  let bad = 0;\n  for (const [what, n] of incidents) {\n    bad += n;\n    console.log(`after \"${what}\": ${bad} failed, budget left ${(budgetRemaining(slo, bad, total) * 100).toFixed(0)}%`);\n  }\n  assert.equal(budgetRemaining(slo, 2_100, total), 0.3);\n  assert.equal(budgetRemaining(slo, 3_600, total), -0.2);\n});\n\ntest(\"policy: under 0% left means feature releases stop\", () => {\n  const left = budgetRemaining(slo, 3_600, total);\n  const decision = left < 0 ? \"freeze feature releases; reliability work only\" : left < 0.25 ? \"extra review for risky changes\" : \"ship normally\";\n  console.log(`decision: ${decision}`);\n  assert.equal(decision, \"freeze feature releases; reliability work only\");\n});",
+  "output": "after \"bad deploy, rolled back\": 1200 failed, budget left 60%\nafter \"ledger timeout\": 2100 failed, budget left 30%\nafter \"cert expiry on one region\": 3600 failed, budget left -20%\ndecision: freeze feature releases; reliability work only\n✔ budget left after each incident\n✔ policy: under 0% left means feature releases stop\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "rd05": {
+  "sha": "535eccadf1049d4e254ecd2c2aace999ab3c90cf8f4e8adab17182887ea98c36",
+  "command": "// Retry amplification: retries at every layer multiply.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { retryAmplification } from \"./slo-math.mjs\";\n\ntest(\"3 retries at each of 3 layers, with the bottom failing\", () => {\n  for (const layers of [1, 2, 3]) console.log(`${layers} layer(s): ${retryAmplification(3, layers)} attempts per user request`);\n  assert.equal(retryAmplification(3, 1), 4);\n  assert.equal(retryAmplification(3, 2), 16);\n  assert.equal(retryAmplification(3, 3), 64);\n});\n\ntest(\"retry at one layer only\", () => {\n  console.log(`only the edge retries: ${retryAmplification(3, 1)} attempts`);\n  assert.equal(retryAmplification(3, 1), 4);\n});",
+  "output": "1 layer(s): 4 attempts per user request\n2 layer(s): 16 attempts per user request\n3 layer(s): 64 attempts per user request\nonly the edge retries: 4 attempts\n✔ 3 retries at each of 3 layers, with the bottom failing\n✔ retry at one layer only\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "sl05": {
+  "sha": "5f8b68cb8846d3454a9908b1c43d66070a1db1a7c29af118ecf6c190f622e7fa",
+  "command": "// Availability SLI from request counts: good / valid, per window.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { availability } from \"./slo-math.mjs\";\n\n// One day of the payments API, from /metrics (synthetic numbers).\nconst day = { total: 1_200_000, fiveXX: 840, fourXX: 9_600 };\n\ntest(\"4xx are the caller's fault: they count as valid and good\", () => {\n  const good = day.total - day.fiveXX;\n  const a = availability(good, day.total);\n  console.log(`availability = ${good} / ${day.total} = ${(a * 100).toFixed(3)}%`);\n  assert.equal(a, 0.9993);\n});\n\ntest(\"counting 4xx as bad would page the team for users' typos\", () => {\n  const a = availability(day.total - day.fiveXX - day.fourXX, day.total);\n  console.log(`with 4xx counted as bad: ${(a * 100).toFixed(3)}%`);\n  assert.equal(a, 0.9913);\n});\n\ntest(\"health checks are not user traffic: leave them out of the SLI\", () => {\n  const probes = 86_400; // one probe a second, all 200\n  const a = availability(day.total - day.fiveXX + probes, day.total + probes);\n  console.log(`with health checks mixed in: ${(a * 100).toFixed(3)}% (looks better than users saw)`);\n  assert.ok(a > 0.9993);\n});",
+  "output": "availability = 1199160 / 1200000 = 99.930%\nwith 4xx counted as bad: 99.130%\nwith health checks mixed in: 99.935% (looks better than users saw)\n✔ 4xx are the caller's fault: they count as valid and good\n✔ counting 4xx as bad would page the team for users' typos\n✔ health checks are not user traffic: leave them out of the SLI\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "sl09": {
+  "sha": "e8b08c6b0686e08d7d34d253da2bdf0a8198351872852f439ffddc836b2a8c36",
+  "command": "// Latency SLI: percentiles, not the mean.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { mean, percentile } from \"./slo-math.mjs\";\n\n// 20 response times in ms: 18 fast ones and 2 slow ones.\nconst ms = [42, 45, 47, 48, 50, 51, 52, 53, 55, 56, 58, 60, 61, 63, 65, 68, 70, 72, 950, 1800];\n\ntest(\"the mean hides the slow tail\", () => {\n  console.log(`mean = ${mean(ms)} ms`);\n  console.log(`p50 = ${percentile(ms, 50)} ms, p90 = ${percentile(ms, 90)} ms, p95 = ${percentile(ms, 95)} ms, p99 = ${percentile(ms, 99)} ms`);\n  assert.equal(mean(ms), 188.3);\n  assert.equal(percentile(ms, 50), 56);\n  assert.equal(percentile(ms, 95), 950);\n  assert.equal(percentile(ms, 99), 1800);\n});\n\ntest(\"a latency SLI as a ratio: share of requests under 300 ms\", () => {\n  const under = ms.filter((x) => x < 300).length;\n  console.log(`${under} of ${ms.length} under 300 ms = ${(under / ms.length) * 100}%`);\n  assert.equal(under / ms.length, 0.9);\n});",
+  "output": "mean = 188.3 ms\np50 = 56 ms, p90 = 72 ms, p95 = 950 ms, p99 = 1800 ms\n18 of 20 under 300 ms = 90%\n✔ the mean hides the slow tail\n✔ a latency SLI as a ratio: share of requests under 300 ms\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "sl12": {
+  "sha": "1916e6804f638115948b101ee39062df0c0eca7261457fe87db185267b219d69",
+  "command": "// Availability of a whole user journey: parts in series and copies in parallel.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { parallel, serial } from \"./slo-math.mjs\";\n\ntest(\"a journey through four 99.9% services in series\", () => {\n  const a = serial(0.999, 0.999, 0.999, 0.999);\n  console.log(`serial: ${(a * 100).toFixed(4)}%`);\n  assert.equal(a, 0.996005996);\n});\n\ntest(\"two independent 99% copies behind a load balancer\", () => {\n  const a = parallel(0.99, 2);\n  console.log(`parallel x2: ${(a * 100).toFixed(2)}%`);\n  assert.equal(a, 0.9999);\n});\n\ntest(\"you cannot promise more than your weakest hard dependency\", () => {\n  const a = serial(0.9999, 0.995); // your service, then a 99.5% vendor API\n  console.log(`with a 99.5% dependency: ${(a * 100).toFixed(4)}%`);\n  assert.ok(a < 0.995);\n});",
+  "output": "serial: 99.6006%\nparallel x2: 99.99%\nwith a 99.5% dependency: 99.4900%\n✔ a journey through four 99.9% services in series\n✔ two independent 99% copies behind a load balancer\n✔ you cannot promise more than your weakest hard dependency\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ },
+ "ta03": {
+  "sha": "f46d4e2f649e0ef70a51e75a60f45b2d226ef17a9caa954d2d23ec0266363912",
+  "command": "// Toil share and when an automation pays back.\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { paybackMonths, toilShare } from \"./slo-math.mjs\";\n\ntest(\"toil share of a 40-hour week\", () => {\n  const s = toilShare(22, 40);\n  console.log(`22 of 40 hours = ${(s * 100).toFixed(0)}% toil`);\n  assert.equal(s, 0.55);\n});\n\ntest(\"payback of a 30-hour automation that saves 6 hours a month\", () => {\n  const m = paybackMonths(30, 6);\n  console.log(`payback: ${m} months`);\n  assert.equal(m, 5);\n});",
+  "output": "22 of 40 hours = 55% toil\npayback: 5 months\n✔ toil share of a 40-hour week\n✔ payback of a 30-hour automation that saves 6 hours a month\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0",
+  "exit": 0,
+  "engine": "Node.js v24.16.0 (node:test), with the practice service on 127.0.0.1",
+  "date": "2027-01-02"
+ }
+}
