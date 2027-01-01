@@ -45,7 +45,7 @@ ROLES USING HCPCS:
   Medicare Advantage coding specialist
   Hospice billing coordinator
 
-SALARY: $38,000-$58,000 typical | senior/supervisor roles $65,000-$75,000
+SALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings
 CERTIFICATIONS: CPC (AAPC) or CCS (AHIMA) with DME specialty training
 ```
 

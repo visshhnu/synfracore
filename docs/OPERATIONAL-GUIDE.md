@@ -618,7 +618,13 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (P1):** `app/about/page.tsx` and `app/terms/page.tsx` may say
     "everything … is free" only together with the launch-period sentence
     ("free for signed-in users during our launch period and may need a
-    paid plan later").
+    paid plan later"). **Growth-rate claims (LESSON16, 2027-01-01):** a
+    growth word within 40 characters of "N%/year" (per year, annually,
+    YoY, CAGR), or CAGR next to market/industry/sector, fails in the ts/tsx
+    files and in every `public/content` markdown file unless the same line
+    names a source and a year ("Source: NASSCOM, 2025"). Interest-rate
+    arithmetic ("10% per annum") is not caught. `--self-test` runs 9
+    in-memory cases.
 36. **`check:page-trust`** — guards `data/page-trust.json`, the data
     behind the "Sources · Last checked · Expert review" line
     (`components/trust/TrustLine.tsx`): every path is a real route, every
@@ -4218,11 +4224,32 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
-- **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,
-  from the LESSON15 review): (1) replace the E11.3- etiology/manifestation
-  example in `icd-10-cm/overview` with a true pair (e.g. G20.- + F02.8-);
-  (2) remove or source the salary ranges and "95%+ accuracy" lines;
-  (3) the D6 Low example says "minimal or low risk" (the level stays Low).
+- **Open (2027-01-01) — LESSON16, small healthcare follow-up** on
+  `fix/lesson16-small` from main 0a441fb, not merged (owner, from the
+  LESSON15 review). Every changed sentence is listed before/after in the
+  LESSON16 report.
+  - (1) `icd-10-cm/overview`: the E11.3- example (a combination code, not
+    an etiology/manifestation pair) replaced by dementia due to
+    Parkinson's: G20.- (e.g. G20.A1) first, then F02.8- (e.g. F02.80).
+    Checked against `data/icd10cm/` FY 2027: both codes billable; F02.8's
+    code-first note names "Parkinson's disease (G20.-)". E11.3- kept as a
+    "not an example" line.
+  - (2) Salary ranges removed, not sourced (no dated source read): cpt,
+    hcpcs, coding-guidelines, healthcare-admin and patient-documentation
+    interview tabs now say salaries vary and point to a current AAPC/AHIMA
+    survey or live listings. "95%+ accuracy" lines became "each employer
+    sets its own accuracy target … ask what it is"; the cpt and icd-10-cm
+    roadmap resume examples say "X% … (your own measured figure)".
+  - (3) D6 (`patient-documentation/intermediate`, LOW example): "Minimal or
+    low risk"; the level stays Low (problems low + data limited = 2 of 3).
+  - (4) `app/career/CareerPageClient.tsx`: the unsourced "grows 8%/year"
+    line removed; `check:overclaims` now guards growth-rate claims (guard
+    35).
+  - **Not changed (flagged):** `healthcare/mock-exams/interview.md` has the
+    same "ACCURACY: 95%+" lines (lines 37, 59) but is in the permanent
+    BCHHC exclusion; the career page's salary column (₹/$ ranges) and the
+    healthcare-admin clean-claim/collection "> 95%" benchmarks are
+    unsourced and out of this scope.
 - **Merged (2026-12-30, main 0a48507) — LESSON15 healthcare deprecations (PREP17 scan
   D1–D10).** Branch `fix/lesson15-healthcare` from main e0d2a8d; approved
   after a full healthcare review, fast-forwarded, not deployed. 16 files, every changed sentence listed

@@ -47,6 +47,6 @@
 
 1. **Portfolio:** the 3 projects in this course's Projects section, each showing coded work with written rationale — the reasoning is what employers actually screen for
 2. **Certification:** the CPC (Certified Professional Coder, AAPC) is the standard entry credential most employers screen for in outpatient/professional-fee CPT coding roles — see this course's own Certification Guide for current exam format and eligibility
-3. **Resume:** be specific and honest — "achieved 95%+ coding accuracy across N self-audited practice cases" is stronger and more verifiable than a generic claim of CPT experience
+3. **Resume:** be specific and honest — "achieved X% coding accuracy across N self-audited practice cases" (your own measured figure) is stronger and more verifiable than a generic claim of CPT experience
 4. **Community:** AAPC local chapters and coding-specific forums are where real practicing coders discuss edge cases — more relevant here than general tech communities
 5. **Interview prep:** expect to be asked to code a sample note live or walk through your reasoning on a past project — practice narrating your decision process, not just producing the final code

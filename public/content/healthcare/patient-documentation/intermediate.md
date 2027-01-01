@@ -26,7 +26,7 @@ MDM DOCUMENTATION EXAMPLES:
     "Cough and runny nose for 3 days, no fever. Rapid flu test ordered and resulted
      (negative). Urgent-care note from another clinic reviewed. Rest and fluids advised."
     1 acute uncomplicated illness (low) | 1 unique test + 1 external note = 2 in
-    Category 1 (limited) | Low risk (self-care advice, no prescription)
+    Category 1 (limited) | Minimal or low risk (self-care advice, no prescription)
 
   MODERATE (99204/99214):
     "Type 2 DM, A1c 9.1% today, up from 7.4% in June. A1c (point of care), BMP and

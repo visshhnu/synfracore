@@ -44,7 +44,7 @@ const CAREER_CLUSTERS = [
   },
   {
     cluster: "Healthcare", color: "#F43F5E", icon: "🏥",
-    description: "Medical coding, hospital administration, health IT — India's healthcare outsourcing industry grows 8%/year",
+    description: "Medical coding, hospital administration, health IT",
     careers: [
       { title: "Medical Coder (CPC)", icon: "🏥", salary: "₹3L–₹12L (India) | $45K–$85K (remote)", demand: "Very High", roadmap: "/roadmaps/healthcare-coder", academy: "/academies/healthcare", skills: ["ICD-10-CM", "CPT", "HCPCS", "Medical terminology"], entry: "Any graduate + CPC certification" },
     ],

@@ -44,6 +44,6 @@ TECHNICAL: EHR proficiency (Epic preferred), Excel, data analytics
 REGULATORY: HIPAA, CMS conditions of participation, Joint Commission
 COMMUNICATION: physician relations, board presentations, staff communication
 CERTIFICATION: FACHE for senior roles | CMPE for practice management
-SALARY: $65,000-$90,000 mid-level manager | $120,000-$250,000+ executive
+SALARY: varies widely by organisation size, country and level; check a current salary survey or live job listings
 ```
 

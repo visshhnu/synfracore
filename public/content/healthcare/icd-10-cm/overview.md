@@ -72,7 +72,8 @@ This course targets the FY 2027 guideline cycle (October 1, 2026 – September 3
 **Etiology/Manifestation (E/M) Convention:**
 - When a disease causes another condition, code the **underlying disease first**, then the manifestation
 - Manifestation codes are in **[brackets]** in the index
-- Example: Diabetic retinopathy — code diabetes first (E11.3-), then retinopathy
+- Example: Dementia due to Parkinson's disease — code the Parkinson's disease first (G20.-, e.g. G20.A1), then the dementia (F02.8-, e.g. F02.80). F02.8- is a manifestation code: its "code first the underlying physiological condition" note names Parkinson's disease (G20.-), and it is never sequenced first.
+- Not an example: diabetic retinopathy. E11.3- is a combination code: one code carries both the diabetes and the retinopathy, so no separate retinopathy code is added.
 
 **Code first (CF):** Instructional note at manifestation code — sequence this code after the underlying condition
 

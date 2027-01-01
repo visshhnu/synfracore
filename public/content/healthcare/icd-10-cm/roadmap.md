@@ -43,6 +43,6 @@
 
 1. **Portfolio:** the 3 projects in this course's Projects section, each with written rationale citing the specific convention or guideline applied
 2. **Certification:** the CPC (AAPC) and CCA/CCS (AHIMA) are the most widely recognized credentials that test ICD-10-CM proficiency directly — see this course's own Certification Guide for current exam scope
-3. **Resume:** be specific — "achieved 95%+ diagnosis-coding accuracy across N self-audited practice cases spanning M chapters" is stronger and more verifiable than a general ICD-10-CM claim
+3. **Resume:** be specific — "achieved X% diagnosis-coding accuracy across N self-audited practice cases spanning M chapters" (your own measured figure) is stronger and more verifiable than a general ICD-10-CM claim
 4. **Community:** AAPC/AHIMA local chapters and coding-specific forums are where practicing coders debate genuinely ambiguous sequencing calls
 5. **Interview prep:** expect to code a sample note live or defend a sequencing decision from a past project — practice narrating your reasoning, not just producing the final code

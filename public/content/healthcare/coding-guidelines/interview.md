@@ -48,6 +48,6 @@ REQUIRED: ICD-10-CM + CPT proficiency | E&M coding | anatomy knowledge
 SOFTWARE: Epic, Cerner, Meditech, 3M, Optum360, SuperCoder
 SOFT SKILLS: attention to detail | accuracy | productivity (lines per hour)
 PRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar
-TYPICAL SALARY: $40,000-$65,000 (remote roles available nationwide)
+SALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings
 ```
 

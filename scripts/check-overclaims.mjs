@@ -20,8 +20,15 @@
 // is allowed only when both match, so a new overclaim in an allow-listed
 // file still fails.
 //
+// LESSON16 (2027-01-01): unsourced growth-rate claims ("grows 8%/year",
+// "rising 12% annually", "the market's CAGR") fail anywhere in the same
+// ts/tsx files and in EVERY public/content markdown file, not just
+// overview.md, unless the same line names a source and a year ("Source:
+// NASSCOM, 2025", "according to the BLS (2024)"). Interest-rate arithmetic
+// ("10% per annum") has no growth word next to it and is not caught.
+//
 // Branch-independent: reads only the current working tree.
-// Run with: npm run check:overclaims
+// Run with: npm run check:overclaims (self-test: --self-test, in memory only)
 
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -70,6 +77,37 @@ const ALLOW = [
   { file: "public/content/databases/performance-tuning/overview.md", contains: "#1 cause of application latency", why: "ranks a cause of latency, not SynfraCore" },
   { file: "public/content/infrastructure/postgresql/overview.md", contains: "#1 choice for serious backend development", why: "opinion about PostgreSQL, not SynfraCore" },
 ];
+
+// Growth word within 40 characters before "N% per year", or CAGR next to
+// market/industry/sector. A line that names a source with a year passes.
+const GROWTH_RE = /\b(?:grow\w*|growth|expand\w*|ris(?:e|es|ing)|increas\w*)\b[^.\n]{0,40}?\d+(?:\.\d+)?\s?%\s?(?:\/\s?(?:year|yr|annum)|per (?:year|annum)|a year|annually|year[- ]on[- ]year|YoY|CAGR)|\b(?:market|industry|sector)\b[^.\n]{0,60}?\bCAGR\b|\bCAGR\b[^.\n]{0,60}?\b(?:market|industry|sector)\b/gi;
+const SOURCED_RE = /\b(?:source[ds]?|according to|as per|per the|reported by)\b[^\n]{0,120}?\b(?:19|20)\d{2}\b/i;
+export function growthClaims(text) {
+  const out = [];
+  text.split("\n").forEach((line, i) => {
+    if (SOURCED_RE.test(line)) return;
+    for (const m of line.matchAll(GROWTH_RE)) out.push({ line: i + 1, match: m[0] });
+  });
+  return out;
+}
+
+if (process.argv.includes("--self-test")) {
+  const cases = [
+    ["India's healthcare outsourcing industry grows 8%/year", 1],
+    ["US healthcare outsourcing grows 8%/year.", 1],
+    ["The market is rising 12.5% annually", 1],
+    ["Demand increased by 20% year-on-year", 1],
+    ["The analytics market will see a 25% CAGR", 1],
+    ["Growth of 9% per year (Source: NASSCOM, 2025)", 0],
+    ["Rs 10,000 at 10% per year for 3 years", 0],
+    ["R = 10% per annum.", 0],
+    ["At age 60 (@12% CAGR): 2.89 crore", 0],
+  ];
+  let bad = 0;
+  for (const [t, want] of cases) { const got = growthClaims(t).length; if (got !== want) { bad++; console.log(`  FAIL: "${t}" — ${got} hit(s), want ${want}`); } }
+  console.log(bad ? `check:overclaims self-test — ${bad} failed` : `check:overclaims self-test — ${cases.length} cases passed.`);
+  process.exit(bad ? 1 : 0);
+}
 
 const allowUsed = new Set();
 
@@ -137,6 +175,18 @@ for (const filePath of files) {
       failures.push(`${relPath}:${lineNo}: "${m[0]}" (${label}) — …${snippet}…`);
     }
   }
+}
+
+// LESSON16: growth-rate claims need a source on the same line.
+const growthFiles = [
+  ...files.filter((p) => isTs(p)),
+  ...walk(join(ROOT, "public/content"), (p) => p.endsWith(".md")),
+];
+for (const filePath of growthFiles) {
+  const relPath = rel(filePath);
+  const raw = readFileSync(filePath, "utf8");
+  const text = relPath.endsWith(".md") ? stripMdCode(raw) : stripTsComments(raw);
+  for (const h of growthClaims(text)) failures.push(`${relPath}:${h.line}: "${h.match}" (growth rate with no named, dated source on the line)`);
 }
 
 // CC-TASK-P1 Part 4: pricing wording. About and Terms may say that

@@ -39,10 +39,10 @@ A: A new patient has not received any professional service from the physician, o
 ## Skills Employers Value
 ```
 PRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar
-ACCURACY: aim for 95%+ accuracy rate (tracked by QA auditors)
+ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
 SPECIALTIES: E&M + surgery + specialty-specific knowledge
 SOFTWARE: Epic, Cerner, 3M 360 Encompass, Optum360, SuperCoder
 CERTIFICATIONS: CPC most recognized for outpatient | CCS for hospital
-SALARY: $40,000-$65,000; senior coders and auditors earn $70,000-$85,000
+SALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings
 ```
 

@@ -80,7 +80,7 @@
     "test:emr-input": "node scripts/test-emr-input.mjs",
     "test:emr-v3": "node scripts/test-emr-v3.mjs",
     "check:exam-dates": "node scripts/check-exam-dates.mjs",
-    "check:overclaims": "node scripts/check-overclaims.mjs",
+    "check:overclaims": "node scripts/check-overclaims.mjs && node scripts/check-overclaims.mjs --self-test",
     "check:security-safety": "node scripts/check-security-safety.mjs",
     "check:db-drift": "bash scripts/db/check-db-drift.sh",
     "check:migrations": "node scripts/db/check-migrations.mjs",

@@ -36902,5 +36902,317 @@
     "source": "No named, dated source found for a 60-100 charts/day (or 15-25 inpatient) benchmark; removed per the PREP17 deprecation scan (D10). Replaced with advice to ask the employer for its target.",
     "date": "2026-12-30",
     "note": "LESSON15 (2026-12-30): PREP17 deprecation scan D1-D10 fixed in the healthcare lessons; guarded by check:lesson-facts HEALTH_RULES."
+  },
+  {
+    "file": "public/content/healthcare/coding-guidelines/interview.md",
+    "old": "```\nREQUIRED: ICD-10-CM + CPT proficiency | E&M coding | anatomy knowledge\nSOFTWARE: Epic, Cerner, Meditech, 3M, Optum360, SuperCoder\nSOFT SKILLS: attention to detail | accuracy | productivity (lines per hour)\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nTYPICAL SALARY: $40,000-$65,000 (remote roles available nationwide)\n```",
+    "context": "```\nREQUIRED: ICD-10-CM + CPT proficiency | E&M coding | anatomy knowledge\nSOFTWARE: Epic, Cerner, Meditech, 3M, Optum360, SuperCoder\nSOFT SKILLS: attention to detail | accuracy | productivity (lines per hour)\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nTYPICAL SALARY: $40,000-$65,000 (remote roles available nationwide)\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/coding-guidelines/interview.md",
+    "old": "$40,000",
+    "context": "TYPICAL SALARY: $40,000-$65,000 (remote roles available nationwide)",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/coding-guidelines/interview.md",
+    "old": "$65,000",
+    "context": "TYPICAL SALARY: $40,000-$65,000 (remote roles available nationwide)",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/coding-guidelines/interview.md",
+    "new": "```\nREQUIRED: ICD-10-CM + CPT proficiency | E&M coding | anatomy knowledge\nSOFTWARE: Epic, Cerner, Meditech, 3M, Optum360, SuperCoder\nSOFT SKILLS: attention to detail | accuracy | productivity (lines per hour)\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\n```",
+    "context": "```\nREQUIRED: ICD-10-CM + CPT proficiency | E&M coding | anatomy knowledge\nSOFTWARE: Epic, Cerner, Meditech, 3M, Optum360, SuperCoder\nSOFT SKILLS: attention to detail | accuracy | productivity (lines per hour)\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/interview.md",
+    "old": "```\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: aim for 95%+ accuracy rate (tracked by QA auditors)\nSPECIALTIES: E&M + surgery + specialty-specific knowledge\nSOFTWARE: Epic, Cerner, 3M 360 Encompass, Optum360, SuperCoder\nCERTIFICATIONS: CPC most recognized for outpatient | CCS for hospital\nSALARY: $40,000-$65,000; senior coders and auditors earn $70,000-$85,000\n```",
+    "context": "```\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: aim for 95%+ accuracy rate (tracked by QA auditors)\nSPECIALTIES: E&M + surgery + specialty-specific knowledge\nSOFTWARE: Epic, Cerner, 3M 360 Encompass, Optum360, SuperCoder\nCERTIFICATIONS: CPC most recognized for outpatient | CCS for hospital\nSALARY: $40,000-$65,000; senior coders and auditors earn $70,000-$85,000\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/interview.md",
+    "old": "95%",
+    "context": "ACCURACY: aim for 95%+ accuracy rate (tracked by QA auditors)",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/interview.md",
+    "old": "$40,000",
+    "context": "SALARY: $40,000-$65,000; senior coders and auditors earn $70,000-$85,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/interview.md",
+    "old": "$65,000",
+    "context": "SALARY: $40,000-$65,000; senior coders and auditors earn $70,000-$85,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/interview.md",
+    "old": "$70,000",
+    "context": "SALARY: $40,000-$65,000; senior coders and auditors earn $70,000-$85,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/interview.md",
+    "old": "$85,000",
+    "context": "SALARY: $40,000-$65,000; senior coders and auditors earn $70,000-$85,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/interview.md",
+    "new": "```\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nSPECIALTIES: E&M + surgery + specialty-specific knowledge\nSOFTWARE: Epic, Cerner, 3M 360 Encompass, Optum360, SuperCoder\nCERTIFICATIONS: CPC most recognized for outpatient | CCS for hospital\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\n```",
+    "context": "```\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nSPECIALTIES: E&M + surgery + specialty-specific knowledge\nSOFTWARE: Epic, Cerner, 3M 360 Encompass, Optum360, SuperCoder\nCERTIFICATIONS: CPC most recognized for outpatient | CCS for hospital\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/cpt/roadmap.md",
+    "old": "95%",
+    "context": "3. **Resume:** be specific and honest — \"achieved 95%+ coding accuracy across N self-audited practice cases\" is stronger and more verifiable than a generic claim of CPT experience",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/hcpcs/interview.md",
+    "old": "```\nROLES USING HCPCS:\n  DME billing specialist (supply companies)\n  Home health billing coordinator\n  Prosthetics and orthotics billing specialist\n  Medicare Advantage coding specialist\n  Hospice billing coordinator\n\nSALARY: $38,000-$58,000 typical | senior/supervisor roles $65,000-$75,000\nCERTIFICATIONS: CPC (AAPC) or CCS (AHIMA) with DME specialty training\n```",
+    "context": "```\nROLES USING HCPCS:\n  DME billing specialist (supply companies)\n  Home health billing coordinator\n  Prosthetics and orthotics billing specialist\n  Medicare Advantage coding specialist\n  Hospice billing coordinator\n\nSALARY: $38,000-$58,000 typical | senior/supervisor roles $65,000-$75,000\nCERTIFICATIONS: CPC (AAPC) or CCS (AHIMA) with DME specialty training\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/hcpcs/interview.md",
+    "old": "$38,000",
+    "context": "SALARY: $38,000-$58,000 typical | senior/supervisor roles $65,000-$75,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/hcpcs/interview.md",
+    "old": "$58,000",
+    "context": "SALARY: $38,000-$58,000 typical | senior/supervisor roles $65,000-$75,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/hcpcs/interview.md",
+    "old": "$65,000",
+    "context": "SALARY: $38,000-$58,000 typical | senior/supervisor roles $65,000-$75,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/hcpcs/interview.md",
+    "old": "$75,000",
+    "context": "SALARY: $38,000-$58,000 typical | senior/supervisor roles $65,000-$75,000",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/hcpcs/interview.md",
+    "new": "```\nROLES USING HCPCS:\n  DME billing specialist (supply companies)\n  Home health billing coordinator\n  Prosthetics and orthotics billing specialist\n  Medicare Advantage coding specialist\n  Hospice billing coordinator\n\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\nCERTIFICATIONS: CPC (AAPC) or CCS (AHIMA) with DME specialty training\n```",
+    "context": "```\nROLES USING HCPCS:\n  DME billing specialist (supply companies)\n  Home health billing coordinator\n  Prosthetics and orthotics billing specialist\n  Medicare Advantage coding specialist\n  Hospice billing coordinator\n\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\nCERTIFICATIONS: CPC (AAPC) or CCS (AHIMA) with DME specialty training\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/interview.md",
+    "old": "```\nANALYTICAL: revenue cycle analysis, quality metrics, budget variance\nLEADERSHIP: team management, change management, conflict resolution  \nTECHNICAL: EHR proficiency (Epic preferred), Excel, data analytics\nREGULATORY: HIPAA, CMS conditions of participation, Joint Commission\nCOMMUNICATION: physician relations, board presentations, staff communication\nCERTIFICATION: FACHE for senior roles | CMPE for practice management\nSALARY: $65,000-$90,000 mid-level manager | $120,000-$250,000+ executive\n```",
+    "context": "```\nANALYTICAL: revenue cycle analysis, quality metrics, budget variance\nLEADERSHIP: team management, change management, conflict resolution  \nTECHNICAL: EHR proficiency (Epic preferred), Excel, data analytics\nREGULATORY: HIPAA, CMS conditions of participation, Joint Commission\nCOMMUNICATION: physician relations, board presentations, staff communication\nCERTIFICATION: FACHE for senior roles | CMPE for practice management\nSALARY: $65,000-$90,000 mid-level manager | $120,000-$250,000+ executive\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/interview.md",
+    "old": "$65,000",
+    "context": "SALARY: $65,000-$90,000 mid-level manager | $120,000-$250,000+ executive",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/interview.md",
+    "old": "$90,000",
+    "context": "SALARY: $65,000-$90,000 mid-level manager | $120,000-$250,000+ executive",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/interview.md",
+    "old": "$120,000",
+    "context": "SALARY: $65,000-$90,000 mid-level manager | $120,000-$250,000+ executive",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/interview.md",
+    "old": "$250,000",
+    "context": "SALARY: $65,000-$90,000 mid-level manager | $120,000-$250,000+ executive",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/interview.md",
+    "new": "```\nANALYTICAL: revenue cycle analysis, quality metrics, budget variance\nLEADERSHIP: team management, change management, conflict resolution  \nTECHNICAL: EHR proficiency (Epic preferred), Excel, data analytics\nREGULATORY: HIPAA, CMS conditions of participation, Joint Commission\nCOMMUNICATION: physician relations, board presentations, staff communication\nCERTIFICATION: FACHE for senior roles | CMPE for practice management\nSALARY: varies widely by organisation size, country and level; check a current salary survey or live job listings\n```",
+    "context": "```\nANALYTICAL: revenue cycle analysis, quality metrics, budget variance\nLEADERSHIP: team management, change management, conflict resolution  \nTECHNICAL: EHR proficiency (Epic preferred), Excel, data analytics\nREGULATORY: HIPAA, CMS conditions of participation, Joint Commission\nCOMMUNICATION: physician relations, board presentations, staff communication\nCERTIFICATION: FACHE for senior roles | CMPE for practice management\nSALARY: varies widely by organisation size, country and level; check a current salary survey or live job listings\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/icd-10-cm/overview.md",
+    "new": "G20.A1",
+    "context": "- Example: Dementia due to Parkinson's disease — code the Parkinson's disease first (G20.-, e.g. G20.A1), then the dementia (F02.8-, e.g. F02.80). F02.8- is a manifestation code: its \"code first the underlying physiological condition\" note names Parkinson's disease (G20.-), and it is never sequenced first.",
+    "source": "CMS FY 2027 ICD-10-CM Tabular List (order file and instructional notes, data/icd10cm/): F02.8- carries \"Code first the underlying physiological condition, such as ... Parkinson's disease (G20.-)\"; G20.A1 and F02.80 are FY 2027 billable codes; E11.3- is a combination code, not an etiology/manifestation pair.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/icd-10-cm/overview.md",
+    "new": "F02.8",
+    "context": "- Example: Dementia due to Parkinson's disease — code the Parkinson's disease first (G20.-, e.g. G20.A1), then the dementia (F02.8-, e.g. F02.80). F02.8- is a manifestation code: its \"code first the underlying physiological condition\" note names Parkinson's disease (G20.-), and it is never sequenced first.",
+    "source": "CMS FY 2027 ICD-10-CM Tabular List (order file and instructional notes, data/icd10cm/): F02.8- carries \"Code first the underlying physiological condition, such as ... Parkinson's disease (G20.-)\"; G20.A1 and F02.80 are FY 2027 billable codes; E11.3- is a combination code, not an etiology/manifestation pair.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/icd-10-cm/overview.md",
+    "new": "F02.80",
+    "context": "- Example: Dementia due to Parkinson's disease — code the Parkinson's disease first (G20.-, e.g. G20.A1), then the dementia (F02.8-, e.g. F02.80). F02.8- is a manifestation code: its \"code first the underlying physiological condition\" note names Parkinson's disease (G20.-), and it is never sequenced first.",
+    "source": "CMS FY 2027 ICD-10-CM Tabular List (order file and instructional notes, data/icd10cm/): F02.8- carries \"Code first the underlying physiological condition, such as ... Parkinson's disease (G20.-)\"; G20.A1 and F02.80 are FY 2027 billable codes; E11.3- is a combination code, not an etiology/manifestation pair.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/icd-10-cm/overview.md",
+    "new": "02.8",
+    "context": "- Example: Dementia due to Parkinson's disease — code the Parkinson's disease first (G20.-, e.g. G20.A1), then the dementia (F02.8-, e.g. F02.80). F02.8- is a manifestation code: its \"code first the underlying physiological condition\" note names Parkinson's disease (G20.-), and it is never sequenced first.",
+    "source": "CMS FY 2027 ICD-10-CM Tabular List (order file and instructional notes, data/icd10cm/): F02.8- carries \"Code first the underlying physiological condition, such as ... Parkinson's disease (G20.-)\"; G20.A1 and F02.80 are FY 2027 billable codes; E11.3- is a combination code, not an etiology/manifestation pair.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/icd-10-cm/overview.md",
+    "new": "02.80",
+    "context": "- Example: Dementia due to Parkinson's disease — code the Parkinson's disease first (G20.-, e.g. G20.A1), then the dementia (F02.8-, e.g. F02.80). F02.8- is a manifestation code: its \"code first the underlying physiological condition\" note names Parkinson's disease (G20.-), and it is never sequenced first.",
+    "source": "CMS FY 2027 ICD-10-CM Tabular List (order file and instructional notes, data/icd10cm/): F02.8- carries \"Code first the underlying physiological condition, such as ... Parkinson's disease (G20.-)\"; G20.A1 and F02.80 are FY 2027 billable codes; E11.3- is a combination code, not an etiology/manifestation pair.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/icd-10-cm/roadmap.md",
+    "old": "95%",
+    "context": "3. **Resume:** be specific — \"achieved 95%+ diagnosis-coding accuracy across N self-audited practice cases spanning M chapters\" is stronger and more verifiable than a general ICD-10-CM claim",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/intermediate.md",
+    "old": "```\n2021 E&M CHANGES IMPACT ON DOCUMENTATION:\n  Old (pre-2021): required history, exam, and MDM documented to specific level\n  New (2021+): MDM OR total time determines level (history/exam no longer drive level)\n  \n  What this means for documentation:\n    Physicians no longer need to document extensive review of systems to hit 99215\n    BUT documentation still must support medical necessity for any service billed\n    MDM documentation needs: problems addressed, data reviewed/ordered, risk of treatment\n    Time documentation: total time on date of service (including all non-face-to-face work)\n\nMDM DOCUMENTATION EXAMPLES:\n  Rule: the level is the highest one that at least 2 of the 3 elements meet or exceed.\n  Each unique test counts once: ordering a test and reviewing its result is one test.\n\n  STRAIGHTFORWARD (99202/99212):\n    \"Insect bite on the left forearm, 1 day. No spreading redness, no fever.\n     Reassured. No tests, no medication.\"\n    1 self-limited problem (minimal) | No data (minimal) | Minimal risk\n\n  LOW (99203/99213):\n    \"Cough and runny nose for 3 days, no fever. Rapid flu test ordered and resulted\n     (negative). Urgent-care note from another clinic reviewed. Rest and fluids advised.\"\n    1 acute uncomplicated illness (low) | 1 unique test + 1 external note = 2 in\n    Category 1 (limited) | Low risk (self-care advice, no prescription)\n\n  MODERATE (99204/99214):\n    \"Type 2 DM, A1c 9.1% today, up from 7.4% in June. A1c (point of care), BMP and\n     lipid panel ordered. Metformin dose increased.\"\n    1 chronic illness with progression (moderate) | 3 unique tests ordered (moderate,\n    Category 1) | Prescription drug management (moderate)\n\n  HIGH (99205/99215):\n    \"New chest pain at rest today. Troponin, CBC and BMP ordered. Cardiology note from\n     another practice reviewed. ECG tracing from urgent care reviewed and interpreted\n     by me (not billed separately). NSTEMI cannot be excluded. Aspirin given; sent to\n     the ED for admission.\"\n    Acute illness that poses a threat to bodily function (high) | Category 1\n    (3 tests + 1 external note) and Category 2 (independent interpretation) =\n    extensive (high) | Decision regarding hospitalization (high)\n\n  Mixed example: problems moderate, data limited, risk low → the visit is Low\n  (only one element reaches moderate).\n\nTIME-BASED DOCUMENTATION:\n  \"Total time spent on this encounter including pre- and post-work: 45 minutes\"\n  Include: chart prep, face-to-face, ordering, documentation, care coordination\n  Do NOT include: time for services billed separately (procedures, tests)\n```",
+    "context": "```\n2021 E&M CHANGES IMPACT ON DOCUMENTATION:\n  Old (pre-2021): required history, exam, and MDM documented to specific level\n  New (2021+): MDM OR total time determines level (history/exam no longer drive level)\n  \n  What this means for documentation:\n    Physicians no longer need to document extensive review of systems to hit 99215\n    BUT documentation still must support medical necessity for any service billed\n    MDM documentation needs: problems addressed, data reviewed/ordered, risk of treatment\n    Time documentation: total time on date of service (including all non-face-to-face work)\n\nMDM DOCUMENTATION EXAMPLES:\n  Rule: the level is the highest one that at least 2 of the 3 elements meet or exceed.\n  Each unique test counts once: ordering a test and reviewing its result is one test.\n\n  STRAIGHTFORWARD (99202/99212):\n    \"Insect bite on the left forearm, 1 day. No spreading redness, no fever.\n     Reassured. No tests, no medication.\"\n    1 self-limited problem (minimal) | No data (minimal) | Minimal risk\n\n  LOW (99203/99213):\n    \"Cough and runny nose for 3 days, no fever. Rapid flu test ordered and resulted\n     (negative). Urgent-care note from another clinic reviewed. Rest and fluids advised.\"\n    1 acute uncomplicated illness (low) | 1 unique test + 1 external note = 2 in\n    Category 1 (limited) | Low risk (self-care advice, no prescription)\n\n  MODERATE (99204/99214):\n    \"Type 2 DM, A1c 9.1% today, up from 7.4% in June. A1c (point of care), BMP and\n     lipid panel ordered. Metformin dose increased.\"\n    1 chronic illness with progression (moderate) | 3 unique tests ordered (moderate,\n    Category 1) | Prescription drug management (moderate)\n\n  HIGH (99205/99215):\n    \"New chest pain at rest today. Troponin, CBC and BMP ordered. Cardiology note from\n     another practice reviewed. ECG tracing from urgent care reviewed and interpreted\n     by me (not billed separately). NSTEMI cannot be excluded. Aspirin given; sent to\n     the ED for admission.\"\n    Acute illness that poses a threat to bodily function (high) | Category 1\n    (3 tests + 1 external note) and Category 2 (independent interpretation) =\n    extensive (high) | Decision regarding hospitalization (high)\n\n  Mixed example: problems moderate, data limited, risk low → the visit is Low\n  (only one element reaches moderate).\n\nTIME-BASED DOCUMENTATION:\n  \"Total time spent on this encounter including pre- and post-work: 45 minutes\"\n  Include: chart prep, face-to-face, ordering, documentation, care coordination\n  Do NOT include: time for services billed separately (procedures, tests)\n```",
+    "source": "AMA CPT Evaluation and Management (E/M) Services Guidelines (2023 and later), Table of Risk: self-care advice with no prescription is minimal-to-low risk; the example still levels Low by 2 of 3 elements (problem low, data limited). LESSON15 review item D6.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/intermediate.md",
+    "new": "```\n2021 E&M CHANGES IMPACT ON DOCUMENTATION:\n  Old (pre-2021): required history, exam, and MDM documented to specific level\n  New (2021+): MDM OR total time determines level (history/exam no longer drive level)\n  \n  What this means for documentation:\n    Physicians no longer need to document extensive review of systems to hit 99215\n    BUT documentation still must support medical necessity for any service billed\n    MDM documentation needs: problems addressed, data reviewed/ordered, risk of treatment\n    Time documentation: total time on date of service (including all non-face-to-face work)\n\nMDM DOCUMENTATION EXAMPLES:\n  Rule: the level is the highest one that at least 2 of the 3 elements meet or exceed.\n  Each unique test counts once: ordering a test and reviewing its result is one test.\n\n  STRAIGHTFORWARD (99202/99212):\n    \"Insect bite on the left forearm, 1 day. No spreading redness, no fever.\n     Reassured. No tests, no medication.\"\n    1 self-limited problem (minimal) | No data (minimal) | Minimal risk\n\n  LOW (99203/99213):\n    \"Cough and runny nose for 3 days, no fever. Rapid flu test ordered and resulted\n     (negative). Urgent-care note from another clinic reviewed. Rest and fluids advised.\"\n    1 acute uncomplicated illness (low) | 1 unique test + 1 external note = 2 in\n    Category 1 (limited) | Minimal or low risk (self-care advice, no prescription)\n\n  MODERATE (99204/99214):\n    \"Type 2 DM, A1c 9.1% today, up from 7.4% in June. A1c (point of care), BMP and\n     lipid panel ordered. Metformin dose increased.\"\n    1 chronic illness with progression (moderate) | 3 unique tests ordered (moderate,\n    Category 1) | Prescription drug management (moderate)\n\n  HIGH (99205/99215):\n    \"New chest pain at rest today. Troponin, CBC and BMP ordered. Cardiology note from\n     another practice reviewed. ECG tracing from urgent care reviewed and interpreted\n     by me (not billed separately). NSTEMI cannot be excluded. Aspirin given; sent to\n     the ED for admission.\"\n    Acute illness that poses a threat to bodily function (high) | Category 1\n    (3 tests + 1 external note) and Category 2 (independent interpretation) =\n    extensive (high) | Decision regarding hospitalization (high)\n\n  Mixed example: problems moderate, data limited, risk low → the visit is Low\n  (only one element reaches moderate).\n\nTIME-BASED DOCUMENTATION:\n  \"Total time spent on this encounter including pre- and post-work: 45 minutes\"\n  Include: chart prep, face-to-face, ordering, documentation, care coordination\n  Do NOT include: time for services billed separately (procedures, tests)\n```",
+    "context": "```\n2021 E&M CHANGES IMPACT ON DOCUMENTATION:\n  Old (pre-2021): required history, exam, and MDM documented to specific level\n  New (2021+): MDM OR total time determines level (history/exam no longer drive level)\n  \n  What this means for documentation:\n    Physicians no longer need to document extensive review of systems to hit 99215\n    BUT documentation still must support medical necessity for any service billed\n    MDM documentation needs: problems addressed, data reviewed/ordered, risk of treatment\n    Time documentation: total time on date of service (including all non-face-to-face work)\n\nMDM DOCUMENTATION EXAMPLES:\n  Rule: the level is the highest one that at least 2 of the 3 elements meet or exceed.\n  Each unique test counts once: ordering a test and reviewing its result is one test.\n\n  STRAIGHTFORWARD (99202/99212):\n    \"Insect bite on the left forearm, 1 day. No spreading redness, no fever.\n     Reassured. No tests, no medication.\"\n    1 self-limited problem (minimal) | No data (minimal) | Minimal risk\n\n  LOW (99203/99213):\n    \"Cough and runny nose for 3 days, no fever. Rapid flu test ordered and resulted\n     (negative). Urgent-care note from another clinic reviewed. Rest and fluids advised.\"\n    1 acute uncomplicated illness (low) | 1 unique test + 1 external note = 2 in\n    Category 1 (limited) | Minimal or low risk (self-care advice, no prescription)\n\n  MODERATE (99204/99214):\n    \"Type 2 DM, A1c 9.1% today, up from 7.4% in June. A1c (point of care), BMP and\n     lipid panel ordered. Metformin dose increased.\"\n    1 chronic illness with progression (moderate) | 3 unique tests ordered (moderate,\n    Category 1) | Prescription drug management (moderate)\n\n  HIGH (99205/99215):\n    \"New chest pain at rest today. Troponin, CBC and BMP ordered. Cardiology note from\n     another practice reviewed. ECG tracing from urgent care reviewed and interpreted\n     by me (not billed separately). NSTEMI cannot be excluded. Aspirin given; sent to\n     the ED for admission.\"\n    Acute illness that poses a threat to bodily function (high) | Category 1\n    (3 tests + 1 external note) and Category 2 (independent interpretation) =\n    extensive (high) | Decision regarding hospitalization (high)\n\n  Mixed example: problems moderate, data limited, risk low → the visit is Low\n  (only one element reaches moderate).\n\nTIME-BASED DOCUMENTATION:\n  \"Total time spent on this encounter including pre- and post-work: 45 minutes\"\n  Include: chart prep, face-to-face, ordering, documentation, care coordination\n  Do NOT include: time for services billed separately (procedures, tests)\n```",
+    "source": "AMA CPT Evaluation and Management (E/M) Services Guidelines (2023 and later), Table of Risk: self-care advice with no prescription is minimal-to-low risk; the example still levels Low by 2 of 3 elements (problem low, data limited). LESSON15 review item D6.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/interview.md",
+    "old": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: 95%+ required | monitored through QA audits\nSALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "context": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: 95%+ required | monitored through QA audits\nSALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/interview.md",
+    "old": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: 95%+ | tracked by QA auditors monthly\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "context": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: 95%+ | tracked by QA auditors monthly\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/interview.md",
+    "old": "$40,000",
+    "context": "SALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/interview.md",
+    "old": "$65,000",
+    "context": "SALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/interview.md",
+    "old": "$85,000",
+    "context": "SALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/interview.md",
+    "new": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "context": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/patient-documentation/interview.md",
+    "new": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "context": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
   }
 ]
