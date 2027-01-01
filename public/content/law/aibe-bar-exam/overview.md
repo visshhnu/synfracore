@@ -143,6 +143,6 @@ Since the exam is open book, the skill is **navigation speed** — knowing exact
 - **Legal aid:** DLSA/SLSA/NALSA — government-funded free legal services
 
 **Realistic timeline:**
-- Year 1–3: Junior to a senior, learning court practice, ₹5,000–₹15,000/month stipend
+- Year 1–3: Junior to a senior, learning court practice, about ₹5,000–₹15,000/month stipend (Approx. ranges as of Jan 2027; varies by city, company and experience.)
 - Year 3–7: Building own practice or joining a firm
 - Year 7+: Established practice or Senior designation eligibility (20 years required for Senior Advocate)

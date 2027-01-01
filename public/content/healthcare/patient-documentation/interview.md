@@ -33,10 +33,11 @@ A: ICD-10-CM updates take effect October 1 each year; CPT updates take effect Ja
 ## Quick Skills Assessment
 ```
 TOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules
-PRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar
-ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
-SALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings
+PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day (varies by chart type and specialty)
+ACCURACY: 95%+ is a common target (tracked by QA auditors)
+SALARY (US): $45,000-$67,000 entry/certified | $70,000-$85,000 auditor/senior level
 CERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health
+NOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.
 ```
 
 ---
@@ -55,9 +56,10 @@ A: In a strong answer, describe discovering an upcoded E&M, a bundled procedure 
 ```
 TECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge
 SOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro
-PRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar
-ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
+PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day (varies by chart type and specialty)
+ACCURACY: 95%+ is a common target (tracked by QA auditors)
 CERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials
-SALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings
+SALARY (US): $45,000-$67,000 entry/certified | $70,000-$85,000 auditor/senior level
 REMOTE WORK: coding is one of the most remote-friendly healthcare careers
+NOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.
 ```

@@ -35,10 +35,10 @@ ced Accounting (100 marks)**
 ## Articleship (3 Years)
 
 Mandatory practical training under a practising CA:
-- Duration: 3 years
+- Duration: 2 years (Chartered Accountants (Amendment) Regulations, 2023; students registered earlier keep 3 years)
 - Exposure: Auditing, taxation, accounting, GST returns, company law compliance
-- Stipend: ₹2,000–₹15,000/month (varies by city and firm size)
-- Big 4 CA firms (Deloitte, EY, KPMG, PwC) offer ₹12,000–₹20,000/month stipend
+- Stipend: the minimum is set by city population under Regulation 48 of the Chartered Accountants Regulations, 1988 (as amended in 2023), from ₹2,000/month in the smallest towns; a 2026 draft amendment proposes higher minimums (needs verification — recheck against current source)
+- Firms often pay more: Big 4 firms (Deloitte, EY, KPMG, PwC) about ₹12,000–₹20,000/month stipend (Approx. ranges as of Jan 2027; varies by city, company and experience.)
 - Article transfer allowed in certain circumstances
 
 ---

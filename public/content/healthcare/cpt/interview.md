@@ -38,11 +38,12 @@ A: A new patient has not received any professional service from the physician, o
 
 ## Skills Employers Value
 ```
-PRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar
-ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
+PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day (varies by chart type and specialty)
+ACCURACY: 95%+ is a common target (tracked by QA auditors)
 SPECIALTIES: E&M + surgery + specialty-specific knowledge
 SOFTWARE: Epic, Cerner, 3M 360 Encompass, Optum360, SuperCoder
 CERTIFICATIONS: CPC most recognized for outpatient | CCS for hospital
-SALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings
+SALARY (US): $45,000-$67,000; senior coders and auditors $70,000-$85,000
+NOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.
 ```
 

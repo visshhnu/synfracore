@@ -30,7 +30,7 @@
 | Subjects | ECE/CSE | ECE + Telecom specific |
 | Difficulty | Higher | Moderate |
 | Frequency | Annual (February) | As per vacancies |
-| Salary after selection | Same (₹60,000+/month) | Same |
+| Salary after selection | E-1 IDA scale ₹16,400–₹40,500 basic + IDA (2nd PRC scale, 2007; BSNL JTO notification 2026) | Same |
 | Preference | More predictable | Depends on BSNL policy |
 
 ---

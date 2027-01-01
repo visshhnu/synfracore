@@ -27,11 +27,13 @@
 // NASSCOM, 2025", "according to the BLS (2024)"). Interest-rate arithmetic
 // ("10% per annum") has no growth word next to it and is not caught.
 //
-// LESSON17 (2027-01-01): salary figures in shorthand (₹8L, ₹1.5L, ₹56K,
-// ₹1Cr, $45K) on a line about pay (salary, CTC, stipend, package,
-// compensation, earn…, wage, /mo, per month, LPA) fail in the same files
-// unless the line names a source and a year. "₹30L crore" (market size)
-// and amounts with no pay word (fines, tax limits) are not caught.
+// LESSON17/18 (2027-01-01): pay figures (₹8L, ₹56K, ₹1Cr, $45K, ₹48,480,
+// $45,000) on a line about pay fail unless their block carries the label
+// "Approx. … as of <Month> <year>" (owner decision: approximate pay and
+// benchmark figures are allowed with a dated label), or the line names a
+// pay rule or source with a year. Market-size claims ("₹30L crore
+// agriculture sector") need a named, dated source like growth rates.
+// Amounts with no pay word (fines, tax limits) are not caught.
 //
 // Branch-independent: reads only the current working tree.
 // Run with: npm run check:overclaims (self-test: --self-test, in memory only)
@@ -87,28 +89,61 @@ const ALLOW = [
 // Growth word within 40 characters before "N% per year", or CAGR next to
 // market/industry/sector. A line that names a source with a year passes.
 const GROWTH_RE = /\b(?:grow\w*|growth|expand\w*|ris(?:e|es|ing)|increas\w*)\b[^.\n]{0,40}?\d+(?:\.\d+)?\s?%\s?(?:\/\s?(?:year|yr|annum)|per (?:year|annum)|a year|annually|year[- ]on[- ]year|YoY|CAGR)|\b(?:market|industry|sector)\b[^.\n]{0,60}?\bCAGR\b|\bCAGR\b[^.\n]{0,60}?\b(?:market|industry|sector)\b/gi;
+// Market size: a crore/billion/trillion amount next to market/industry/
+// sector/economy (LESSON18). Same source rule as growth.
+const MARKET_RE = /(?:₹|\$|Rs\.?\s?)\s?\d[\d,.]*\s?(?:L\s?crore|lakh crore|crore|billion|trillion|bn|tn)\b[^.\n)(]{0,25}?\b(?:market|industry|sector|economy)\b|\b(?:market|industry|sector)\b[^.\n]{0,40}?(?:₹|\$|Rs\.?\s?)\s?\d[\d,.]*\s?(?:L\s?crore|lakh crore|crore|billion|trillion|bn|tn)\b/gi;
 const SOURCED_RE = /\b(?:source[ds]?|according to|as per|per the|reported by)\b[^\n]{0,120}?\b(?:19|20)\d{2}\b/i;
 export function growthClaims(text) {
   const out = [];
   text.split("\n").forEach((line, i) => {
     if (SOURCED_RE.test(line)) return;
-    for (const m of line.matchAll(GROWTH_RE)) out.push({ line: i + 1, match: m[0] });
+    for (const m of line.matchAll(GROWTH_RE)) out.push({ line: i + 1, match: m[0], kind: "growth rate" });
+    for (const m of line.matchAll(MARKET_RE)) out.push({ line: i + 1, match: m[0], kind: "market size" });
   });
   return out;
 }
 
-const SALARY_FIG_RE = /₹\s?\d+(?:[.,]\d+)?\s?(?:L|K|Cr)\b(?!\s?crore)|\$\s?\d+(?:\.\d+)?\s?K\b/g;
-const PAY_WORD_RE = /\b(?:salary|salaries|CTC|stipend|package|compensation|earn\w*|wages?)\b|\/mo\b|per month|\bLPA\b/i;
+// Pay figures (LESSON17, relaxed LESSON18 by owner decision 2027-01-01):
+// shorthand (₹8L, ₹56K, ₹1Cr, $45K) or full amounts (₹48,480, $45,000) on
+// a line about pay. One passes when (a) its block — the fenced code block
+// or blank-line paragraph it sits in — carries the label "Approx. … as of
+// <Month> <year>", (b) the line names a pay rule with a year (Pay
+// Commission, CPC, SNJPC, PRC, Bipartite Settlement, notification,
+// Regulations, Rules, Act), or (c) the line names a source with a year.
+const SALARY_FIG_RE = /₹\s?\d+(?:[.,]\d+)?\s?(?:L|K|Cr)\b(?!\s?crore)|\$\s?\d+(?:\.\d+)?\s?K\b|[₹$]\s?\d{1,3}(?:,\d{2,3})+(?=\s?(?:\+|[-–—]|to\b)\s?(?:[₹$]|\/|month|mo\b|per\b|$))|(?<=(?:[-–—]|to)\s?)[₹$]\s?\d{1,3}(?:,\d{2,3})+/g;
+const PAY_WORD_RE = /\b(?:salary|salaries|CTC|stipend|package|compensation|earn\w*|wages?|basic pay|emoluments|pay scale|pay level)\b|\/mo\b|per month|\bLPA\b|^\s*SALARY\b/i;
+export const APPROX_LABEL_RE = /\bApprox\.[^\n]{0,60}?\bas of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (?:19|20)\d{2}\b/;
+const PAY_RULE_RE = /\b(?:Pay Commission|CPC|SNJPC|PRC|Bipartite Settlement|notification|Regulations?|Rules|Act)\b[^\n]{0,80}?\b(?:19|20)\d{2}\b/i;
+// Blocks: a fenced code block is one block; otherwise blank lines split.
+function blocksOf(text) {
+  const lines = text.split("\n"), out = [];
+  let cur = [], start = 0, fence = false;
+  const flush = (i) => { if (cur.length) out.push({ start, lines: cur }); cur = []; start = i + 1; };
+  lines.forEach((l, i) => {
+    const isFence = /^\s*(```|~~~)/.test(l);
+    if (!fence && isFence) { flush(i - 1); start = i; cur.push(l); fence = true; return; }
+    if (fence) { cur.push(l); if (isFence && cur.length > 1) { fence = false; flush(i); } return; }
+    if (l.trim() === "") { flush(i); return; }
+    if (!cur.length) start = i;
+    cur.push(l);
+  });
+  flush(lines.length);
+  return out;
+}
 export function salaryClaims(text) {
   const out = [];
-  text.split("\n").forEach((line, i) => {
-    if (!PAY_WORD_RE.test(line) || SOURCED_RE.test(line)) return;
-    for (const m of line.matchAll(SALARY_FIG_RE)) out.push({ line: i + 1, match: m[0] });
-  });
+  for (const b of blocksOf(text)) {
+    if (APPROX_LABEL_RE.test(b.lines.join("\n"))) continue;
+    b.lines.forEach((line, k) => {
+      if (!PAY_WORD_RE.test(line) || SOURCED_RE.test(line) || PAY_RULE_RE.test(line)) return;
+      for (const m of line.matchAll(SALARY_FIG_RE)) out.push({ line: b.start + k + 1, match: m[0] });
+    });
+  }
   return out;
 }
 
 if (process.argv.includes("--self-test")) {
+  const L = "Approx. ranges as of Jan 2027; varies by city, company and experience.";
   const cases = [
     ["India's healthcare outsourcing industry grows 8%/year", 1],
     ["US healthcare outsourcing grows 8%/year.", 1],
@@ -119,22 +154,36 @@ if (process.argv.includes("--self-test")) {
     ["Rs 10,000 at 10% per year for 3 years", 0],
     ["R = 10% per annum.", 0],
     ["At age 60 (@12% CAGR): 2.89 crore", 0],
+    ["India's ₹30L crore agriculture sector", 1],
+    ["the $250 billion IT industry", 1],
+    ["growth of 8%/year\n" + L, 1],
+    ["the ₹30L crore agriculture sector (Source: MoSPI, 2025)", 0],
   ];
   const salaryCases = [
     ['salary: "₹8L–₹35L", demand: "Very High"', 2],
     ["Medical coder salary ₹3L–₹12L (India) | $45K–$85K (remote)", 4],
     ["Stipend ₹56K–₹2.5L/mo + perks", 2],
     ["Freshers earn about ₹1Cr+ at top firms", 1],
+    ["SALARY: $40,000-$65,000 entry", 2],
+    ["Salary after selection: ₹60,000+/month", 1],
     ["Median salary ₹6L (Source: AmbitionBox, 2026)", 0],
     ["Tax deduction up to ₹1.5L under 80C", 0],
     ["India's ₹30L crore agriculture sector", 0],
     ["False Claims Act: $10K-$50K per false claim", 0],
+    ["```\nSALARY: $45,000-$67,000 certified\nNOTE: " + L + "\n```", 0],
+    ['const PAY_LABEL = "' + L + '";\nconst X = [\n  { salary: "₹4L–₹30L" },\n];', 0],
+    ["NOTE: " + L + "\n\nSALARY: $45,000-$67,000", 2],
+    ["Salaries: ₹25,000, ₹38,000, ₹1,20,000 (mean vs median example)", 0],
+    ["₹29,610 crore outlay) scheme specifically for this sector", 0],
+    ["SALARY: $45,000-$60,000 (Approx. ranges, no date)", 2],
+    ["Basic pay ₹48,480/month (12th Bipartite Settlement, 2024)", 0],
+    ["Starting basic pay ₹77,840 (SNJPC, implemented 2023)", 0],
   ];
   let bad = 0;
   for (const [t, want] of cases) { const got = growthClaims(t).length; if (got !== want) { bad++; console.log(`  FAIL: "${t}" — ${got} hit(s), want ${want}`); } }
   for (const [t, want] of salaryCases) { const got = salaryClaims(t).length; if (got !== want) { bad++; console.log(`  FAIL: "${t}" — ${got} hit(s), want ${want}`); } }
-  cases.push(...salaryCases);
-  console.log(bad ? `check:overclaims self-test — ${bad} failed` : `check:overclaims self-test — ${cases.length} cases passed.`);
+  const n = cases.length + salaryCases.length;
+  console.log(bad ? `check:overclaims self-test — ${bad} failed` : `check:overclaims self-test — ${n} cases passed.`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -206,7 +255,19 @@ for (const filePath of files) {
   }
 }
 
-// LESSON16: growth-rate claims need a source on the same line.
+// Pay figures that are made-up worked-example data, not claims about real
+// pay. { file, contains, why } — a hit passes only when both match.
+const PAY_ALLOW = [
+  { file: "public/content/data/statistics/fundamentals.md", contains: "If six people in a room earn", why: "made-up numbers in a mean-vs-median example" },
+  { file: "public/content/data/statistics/fundamentals.md", contains: "Worked example (same salary data)", why: "made-up numbers in a mean-vs-median example" },
+];
+const payAllowUsed = new Set();
+
+// LESSON16-18: growth-rate and market-size claims need a named, dated
+// source on the line; pay figures need the dated "Approx." label in their
+// block, a pay rule with a year, or a source. Markdown is scanned with its
+// fenced blocks kept (they hold this content's salary/benchmark boxes);
+// only HTML comments and inline code are blanked.
 const growthFiles = [
   ...files.filter((p) => isTs(p)),
   ...walk(join(ROOT, "public/content"), (p) => p.endsWith(".md")),
@@ -214,9 +275,14 @@ const growthFiles = [
 for (const filePath of growthFiles) {
   const relPath = rel(filePath);
   const raw = readFileSync(filePath, "utf8");
-  const text = relPath.endsWith(".md") ? stripMdCode(raw) : stripTsComments(raw);
-  for (const h of growthClaims(text)) failures.push(`${relPath}:${h.line}: "${h.match}" (growth rate with no named, dated source on the line)`);
-  for (const h of salaryClaims(text)) failures.push(`${relPath}:${h.line}: "${h.match}" (salary figure with no named, dated source on the line)`);
+  const text = relPath.endsWith(".md") ? raw.replace(/<!--[\s\S]*?-->/g, blank).replace(/`[^`\n]*`/g, blank) : stripTsComments(raw);
+  for (const h of growthClaims(text)) failures.push(`${relPath}:${h.line}: "${h.match}" (${h.kind} with no named, dated source on the line)`);
+  const lines = text.split("\n");
+  for (const h of salaryClaims(text)) {
+    const allow = PAY_ALLOW.find((a) => a.file === relPath && (lines[h.line - 1] ?? "").includes(a.contains));
+    if (allow) { payAllowUsed.add(allow); continue; }
+    failures.push(`${relPath}:${h.line}: "${h.match}" (pay figure with no "Approx. … as of <Month> <year>" label in its block, no pay rule + year, no source)`);
+  }
 }
 
 // CC-TASK-P1 Part 4: pricing wording. About and Terms may say that
@@ -240,7 +306,7 @@ for (const relPath of PRICING_PAGES) {
 
 // A stale allow-list entry hides nothing today but would silently allow a
 // future overclaim on a line that happens to contain the same words.
-const stale = ALLOW.filter((a) => !allowUsed.has(a));
+const stale = [...ALLOW.filter((a) => !allowUsed.has(a)), ...PAY_ALLOW.filter((a) => !payAllowUsed.has(a))];
 
 if (failures.length > 0 || stale.length > 0) {
   if (failures.length > 0) {

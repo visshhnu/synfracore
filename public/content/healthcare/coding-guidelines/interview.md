@@ -47,7 +47,8 @@ A: ICD-10-CM updates effective October 1 each year; CPT updates effective Januar
 REQUIRED: ICD-10-CM + CPT proficiency | E&M coding | anatomy knowledge
 SOFTWARE: Epic, Cerner, Meditech, 3M, Optum360, SuperCoder
 SOFT SKILLS: attention to detail | accuracy | productivity (lines per hour)
-PRODUCTIVITY: targets vary by employer, setting and chart type; ask for the target and its accuracy bar
-SALARY: varies by country, setting, credential and experience; check a current AAPC or AHIMA salary survey, or live job listings
+PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day (varies by chart type and specialty)
+TYPICAL SALARY (US): $45,000-$67,000 (remote roles common)
+NOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.
 ```
 

@@ -33,10 +33,11 @@ A: ICD-10-CM updates take effect October 1 each year; CPT updates take effect Ja
 ## Quick Skills Assessment
 ```
 TOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules
-PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day
-ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
-SALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level
+PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day (varies by chart type and specialty)
+ACCURACY: 95%+ is a common target (tracked by QA auditors)
+SALARY (US): $45,000-$67,000 entry/certified | $70,000-$85,000 auditor/senior level
 CERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health
+NOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.
 ```
 
 ---
@@ -55,9 +56,10 @@ A: In a strong answer, describe discovering an upcoded E&M, a bundled procedure 
 ```
 TECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge
 SOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro
-PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day
-ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
+PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day (varies by chart type and specialty)
+ACCURACY: 95%+ is a common target (tracked by QA auditors)
 CERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials
-SALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles
+SALARY (US): $45,000-$67,000 entry/certified | $70,000-$85,000 senior/auditor roles
 REMOTE WORK: coding is one of the most remote-friendly healthcare careers
+NOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.
 ```

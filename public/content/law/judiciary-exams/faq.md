@@ -22,7 +22,7 @@ A: Selected candidates undergo training at the State Judicial Academy for 1–2 
 A: UP PCS J is considered among the most competitive, due to the sheer number of applicants (2–4 lakh applications for roughly 300–500 posts). Delhi and Maharashtra exams are also highly competitive. Syllabus and difficulty are broadly similar across states — competition level is what actually varies.
 
 **Q: What is the salary after joining?**
-A: Civil Judge (Jr Division): approximately ₹77,840 basic + DA/HRA, totaling roughly ₹1.1–1.5 lakh/month all-in, plus official residence, vehicle allowance, and security. Pension on retirement, annual increments, and promotion to Additional District Judge after DPC (Departmental Promotion Committee review).
+A: Civil Judge (Jr Division): ₹77,840 starting basic pay (Second National Judicial Pay Commission scale, implemented 2023) + DA/HRA, totaling roughly ₹1.1–1.5 lakh/month all-in (Approx. ranges as of Jan 2027; varies by city, company and experience.), plus official residence, vehicle allowance, and security. Pension on retirement, annual increments, and promotion to Additional District Judge after DPC (Departmental Promotion Committee review).
 
 **Q: Can judiciary officers be transferred to other states?**
 A: No — state judicial service officers serve within their state's cadre. An All India Judicial Service (AIJS) has been proposed but not implemented. High Court and Supreme Court judges can be transferred between courts by collegium recommendation, which is a separate process.

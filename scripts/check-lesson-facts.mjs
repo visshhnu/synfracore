@@ -397,15 +397,34 @@ const HEALTH_RULES = [
   { re: /\b(3|three)[- ]key[- ]components?\b|\bkey components\b|\b3-component method\b/i, unless: /\b(before|pre-?)\s?20(21|23)\b|\b(from|since) \*{0,2}20(21|23)\b|historical|replaced|no longer|not the|older|only to\b/i, why: "E/M levels are chosen by MDM or total time (office since 2021; hospital inpatient/observation, consultations, ED, nursing facility and home since 2023-01-01; ED by MDM only), not the 3 key components (AMA CPT E/M changes effective 2023-01-01): say the old method is pre-2021/pre-2023" },
   { re: /\bmore HCCs?\b[^\n]{0,60}\b(more|higher)\b[^\n]{0,30}\b(payment|reimbursement|revenue)\b|\bhigher RAF\b[^\n]{0,30}\bhigher payment\b/i, unless: /\b(not|never|don't|doesn't)\b/i, why: "more HCCs do not mean more payment: hierarchies drop the lower HCC in a family and only supported conditions count (2024 CMS-HCC model, V28; CY 2027 Rate Announcement)" },
   { re: /\bcurrent (version|cycle|year|code set)\b[^\n]{0,30}\bFY ?2026\b|\btargets the FY ?2026\b|\breflects? the FY ?2026\b|\bthe current FY ?2026\b|Coding Guide \(FY ?2026\)/i, why: "FY 2027 is the current ICD-10-CM year (October 1, 2026 – September 30, 2027; CDC/NCHS FY 2027 Official Guidelines): name FY 2026 only as the year a change came in" },
-  { re: /\b\d{2,3}\s?[-–]\s?\d{2,3}\s*(charts|records|encounters)\s*(\/|per|a)\s*day\b/i, unless: /\bread 20\d\d\b|\(source:/i, why: "a charts-per-day benchmark needs a named, dated source on the line; otherwise say targets vary by employer, setting and chart type" },
+  { re: /\b\d{2,3}\s?[-–]\s?\d{2,3}\s*(charts|records|encounters)\s*(\/|per|a)\s*day\b/i, unless: /\bread 20\d\d\b|\(source:/i, approxOk: true, why: "a charts-per-day benchmark needs a named, dated source on the line, or the block's dated label (\"Approx. ranges as of <Mon YYYY>; …\", owner decision 2027-01-01); otherwise say targets vary by employer, setting and chart type" },
   { re: /\b(10-19|20-29|30-39|40-54|15-29|30-44|45-59|60-74) ?min(utes)?\b/, unless: /\b2021 descriptors?\b|\btime range for\b|\bFR doc\b|\bPFS (final|proposed) rule\b|\bwas\b|\bwere\b/i, why: "current CPT office E/M times are minimums that must be met or exceeded (99202 15, 99203 30, 99204 45, 99205 60; 99212 10, 99213 20, 99214 30, 99215 40; CY 2027 PFS final rule), not the 2021 ranges" },
   { re: /\bhistory\b[^\n]{0,160}\b(feeds?|counts?|adds?) (in)?to\b[^\n]{0,40}\brisk[- ]adjustment\b|\bhistory of'? codes matter for reimbursement\b/i, unless: /\b(no|not|never)\b[^\n]{0,20}\b(HCC|payment|weight)/i, why: "a personal history code records a past condition that is no longer present or treated (FY 2027 Official Guidelines I.C.21.c.4); Z85.3 and Z91.81 map to no V28 HCC (CMS 2027 mapping): do not say history codes feed risk adjustment" },
   { re: /\bLow\b[^\n]{0,40}\b2 stable chronic\b/i, unless: /moderate/i, why: "2 or more stable chronic illnesses are Moderate problems in the AMA MDM table (Table 1), not Low" },
 ];
+// LESSON18 (owner decision 2027-01-01): approximate benchmark figures are
+// allowed when their block (fenced box or blank-line paragraph) carries the
+// dated label "Approx. … as of <Month> <year>" — same label check:overclaims
+// reads for pay figures.
+const APPROX_LABEL_RE = /\bApprox\.[^\n]{0,60}?\bas of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (?:19|20)\d{2}\b/;
+function labelledLines(lines) {
+  const out = new Set(); let blk = [], fence = false;
+  const flush = () => { if (blk.length && blk.some((i) => APPROX_LABEL_RE.test(lines[i]))) for (const i of blk) out.add(i); blk = []; };
+  lines.forEach((l, i) => {
+    const isFence = /^\s*(```|~~~)/.test(l);
+    if (!fence && isFence) { flush(); fence = true; blk.push(i); return; }
+    if (fence) { blk.push(i); if (isFence && blk.length > 1) { fence = false; flush(); } return; }
+    if (l.trim() === "") { flush(); return; }
+    blk.push(i);
+  });
+  flush();
+  return out;
+}
 /** HEALTH_RULES hits, line by line. */
 function healthScan(text) {
   const out = [];
-  text.split(/\r?\n/).forEach((l, i) => { for (const r of HEALTH_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why }); });
+  const lines = text.split(/\r?\n/), ok = labelledLines(lines);
+  lines.forEach((l, i) => { for (const r of HEALTH_RULES) if (r.re.test(l) && !(r.unless && r.unless.test(l)) && !(r.approxOk && ok.has(i))) out.push({ line: i + 1, why: r.why }); });
   return out;
 }
 /** File-level: 99417 needs G2212; in a lesson page (.md), three or more HCC mentions need V28. */
@@ -677,6 +696,8 @@ function selfTest() {
   if (certFactScan("| Security+ | 75% to pass |", "public/content/security/soc/certification.md").length === 0) fails.push("self-test: cert-fact not caught: security pass mark");
   const hBad = ["  Still uses 3-key-component method (history, exam, MDM)", "New patient needed all 3 key components (history, exam, MDM)", "  Time does not drive level in ED (MDM only — pre-2021 3-component method)".replace("pre-2021 ", ""), "More HCCs documented = higher risk score = more Medicare payment.", "Higher RAF = Higher payment to health plan", "The current version is FY 2026 (effective October 1, 2025).", "*Note: this course targets the FY2026 guideline cycle.*", "# ICD-10-CM — Complete Coding Guide (FY2026)", "PRODUCTIVITY: outpatient 60-100 charts/day", "| 99215 | Established | High complexity | 40-54 min |", "    99202/99212: 15-29 minutes", "| **Low** | 2 stable chronic | Limited | Low |", "A 'history of' code documents a resolved condition. That's exactly why it still feeds into comorbidity and risk-adjustment logic.", "How would you explain why 'history of' codes matter for reimbursement and risk adjustment?"];
   const hGood = ["Before 2021, a new patient needed all 3 key components (history, exam, MDM)", "  The 3-key-component method (history, exam, MDM) applies only to", "More codes do not mean more payment: a code with no HCC adds nothing.", "E11.A was added in FY 2026; it did not exist in earlier fiscal years.", "The current version is FY 2027 (October 1, 2026 – September 30, 2027).", "PRODUCTIVITY: targets vary by employer, setting and chart type", "'I've been averaging around 20 charts a day at my current accuracy level.'", "| 99215 | Established | High | 40 min |", "says \"the time range for CPT code 99215 is 40-54 minutes\"", "the 2021 descriptors gave ranges such as 40-54 min", "| **Moderate** | 2 stable chronic illnesses | Moderate | Moderate |", "Z85.3 and Z91.81 map to no HCC, so a history code adds nothing to risk adjustment."];
+  hBad.push("PRODUCTIVITY: outpatient 60-100 charts/day\n\nNOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.", "```\nPRODUCTIVITY: outpatient 60-100 charts/day\nNOTE: Approx. ranges, undated\n```");
+  hGood.push("```\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nNOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.\n```");
   for (const s of hBad) if (healthScan(s).length === 0) fails.push(`self-test: health not caught: ${s}`);
   for (const s of hGood) if (healthScan(s).length) fails.push(`self-test: health false alarm (${healthScan(s)[0].why}): ${s}`);
   const hfBad = ["PROLONGED SERVICES (99417): each additional 15 minutes", "HCC one\nHCC two\nHCCs three"];

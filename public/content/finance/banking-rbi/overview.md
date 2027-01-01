@@ -152,4 +152,4 @@ Banks must direct 40% of Adjusted Net Bank Credit (ANBC) to priority sectors:
 
 **Key topics for ESI paper:** RBI monetary policy, banking regulation, government schemes (PM Jan Dhan, MUDRA, PMJJBY), inclusive finance, fintech regulation, inflation targeting.
 
-**Salary:** RBI Grade B officer — ₹1,08,000–₹1,36,000/month (all-in, 2024)
+**Salary:** RBI Grade B officer — starting basic pay ₹78,450/month (RBI Officers in Grade 'B' recruitment notification, 2025), plus DA, HRA and other allowances (needs verification — recheck against current source)

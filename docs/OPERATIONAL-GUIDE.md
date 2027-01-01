@@ -618,17 +618,26 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     (P1):** `app/about/page.tsx` and `app/terms/page.tsx` may say
     "everything … is free" only together with the launch-period sentence
     ("free for signed-in users during our launch period and may need a
-    paid plan later"). **Growth-rate claims (LESSON16, 2027-01-01):** a
-    growth word within 40 characters of "N%/year" (per year, annually,
-    YoY, CAGR), or CAGR next to market/industry/sector, fails in the ts/tsx
-    files and in every `public/content` markdown file unless the same line
-    names a source and a year ("Source: NASSCOM, 2025"). Interest-rate
-    arithmetic ("10% per annum") is not caught. **Salary figures
-    (LESSON17):** shorthand ₹…L / ₹…K / ₹…Cr / $…K on a line with a pay
-    word (salary, CTC, stipend, package, compensation, earn…, wage, /mo,
-    per month, LPA) fails unless the line names a source and a year;
-    market sizes ("₹30L crore") and fines or tax limits are not caught.
-    `--self-test` runs 17 in-memory cases.
+    paid plan later"). **Figures (LESSON16–18, owner decision 2027-01-01):**
+    (1) *Growth and market size* — a growth word within 40 characters of
+    "N%/year" (per year, annually, YoY, CAGR), CAGR next to
+    market/industry/sector, or a crore/billion/trillion amount next to
+    market/industry/sector/economy fails unless the same line names a
+    source and a year ("Source: NASSCOM, 2025"); no label makes these
+    pass. (2) *Pay* — shorthand (₹8L, ₹56K, ₹1Cr, $45K) or full-amount
+    ranges (₹48,480+, $45,000-$67,000) on a pay line (salary, CTC,
+    stipend, package, compensation, earn…, wage, basic pay, emoluments,
+    pay scale/level, /mo, per month, LPA) pass only when their block — the
+    fenced code box or blank-line paragraph — carries "Approx. … as of
+    <Month> <year>" (house label: "Approx. ranges as of Jan 2027; varies
+    by city, company and experience."), or the line names a pay rule with
+    a year (Pay Commission/CPC, SNJPC, PRC, Bipartite Settlement,
+    notification, Regulations, Rules, Act) or a source with a year.
+    Government pay uses the pay-rule form. Productivity and benchmark
+    figures (charts/day, clean-claim %, days in AR) carry the same label
+    by convention; the check does not detect them. Worked-example amounts
+    go in `PAY_ALLOW` with a reason. Fenced blocks are scanned for these
+    two rules. `--self-test` runs 31 in-memory cases.
 36. **`check:page-trust`** — guards `data/page-trust.json`, the data
     behind the "Sources · Last checked · Expert review" line
     (`components/trust/TrustLine.tsx`): every path is a real route, every
@@ -4228,7 +4237,38 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
-- **Open (2027-01-01) — LESSON17, unsourced claims** on
+- **Open (2027-01-01) — LESSON18, approximate figures** on
+  `fix/lesson18-figures` from main 0013c25 (owner decision 2027-01-01:
+  approximate pay, productivity and benchmark figures allowed with one
+  dated label; government pay with its pay level/notification and year;
+  market statistics still need a named, dated source or no number).
+  Before/after for every changed line in the LESSON18 report; 139
+  `data/fact-corrections.json` entries.
+  - Restored with "Approx. ranges as of Jan 2027; varies by city, company
+    and experience.": `/career` salary column (26 cards; private ranges
+    adjusted after an AmbitionBox/Glassdoor/Payscale check, e.g. DevOps
+    ₹8L–₹35L → ₹4L–₹30L, medical coder India ₹3L–₹12L → ₹2L–₹7L); the
+    healthcare interview tabs' SALARY (US, from the AAPC 2026 report and
+    BLS), PRODUCTIVITY (60–100 outpatient / 15–25 inpatient per day) and
+    ACCURACY (95%+) lines; healthcare-admin benchmarks (clean claim and
+    collection > 95%; cost to collect now 2–4%, operating margin 1–5%);
+    the DevOps blog salary tiers (adjusted down).
+  - Government pay: RBI Grade B (₹78,450 basic, 2025 notification — needs
+    verification, notification not read), judiciary (SNJPC ₹77,840 /
+    ₹1,44,840; HC ₹2,50,000 under the 2018 Act), BSNL JTO (E-1 IDA
+    ₹16,400–₹40,500, 2nd PRC 2007), SSC CGL (7th CPC Levels 4–8,
+    ₹25,500–₹47,600), IAS (Levels 10–18), bank PO/AFO (₹48,480, 12th
+    Bipartite Settlement 2024), NABARD (₹44,500, 2025), CA stipend
+    (Regulation 48, 2023 amendment; articleship "3 years" fixed to 2),
+    AIBE junior stipends (state schemes named).
+  - Market size: "₹30L crore agriculture sector" removed from `/career`.
+  - `check:lesson-facts` (LESSON15 HEALTH_RULES): the charts-per-day rule
+    now also passes a line whose block carries the dated "Approx." label
+    (2 new self-tests).
+  - **Flagged:** the ASG "₹6.25 lakh per hearing" line (aibe faq) and the
+    blog's "₹2-5 LPA in negotiation power" line are unsourced and not
+    caught by the rule; benchmark figures are labelled by convention only.
+- **Merged (2027-01-01, main 0013c25) — LESSON17, unsourced claims** on
   `fix/lesson17-claims` from main 793ae26 (owner). Every changed sentence
   listed before/after in the LESSON17 report; every removed value logged
   in `data/fact-corrections.json` (32 entries, including the 23 career

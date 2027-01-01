@@ -1,6 +1,6 @@
 # SSC CGL — Complete Preparation Guide
 
-SSC CGL (Combined Graduate Level) is one of India's most competitive government exams with over 30 lakh applicants competing for roughly 8,000-14,000 posts across Group B and C positions in central government departments. Salaries range from ₹25,000 to ₹1,50,000 per month with excellent job security.
+SSC CGL (Combined Graduate Level) is one of India's most competitive government exams with over 30 lakh applicants competing for roughly 8,000-14,000 posts across Group B and C positions in central government departments. Posts sit at 7th CPC Pay Levels 4–8 (2016): starting basic pay ₹25,500–₹47,600 per month plus DA and HRA, with strong job security.
 
 ## Posts and Departments
 

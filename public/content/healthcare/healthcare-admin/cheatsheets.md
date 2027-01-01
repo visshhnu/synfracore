@@ -46,13 +46,13 @@ OPERATIONS:
 ```
 REVENUE CYCLE:
   Days in AR: < 40 days (excellent < 30 days)
-  Clean claim rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)
+  Clean claim rate: > 95%
   Denial rate: < 5% (excellent < 2%)
-  Net collection rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)
-  Cost to collect: < 3% of net revenue
+  Net collection rate: > 95%
+  Cost to collect: 2-4% of net revenue
 
 HOSPITAL OPERATIONS:
-  Operating margin: 3-5% (nonprofit community hospital)
+  Operating margin: 1-5% (nonprofit community hospital; varies year to year)
   Occupancy rate: 75-85% (optimal efficiency)
   ALOS: 4-5 days (national average acute care)
   CMI: compare to peers — higher CMI = more complex patients = more revenue
@@ -60,9 +60,10 @@ HOSPITAL OPERATIONS:
 
 PHYSICIAN PRACTICE:
   Revenue per physician FTE: $400,000-$800,000 (varies by specialty)
-  Collection rate (of net charges): higher is better; benchmark to current MGMA survey data
+  Collection rate: > 95% of net charges
   Days in AR: < 30 days
   Cost per RVU: benchmark to MGMA survey data
+NOTE: Approx. ranges as of Jan 2027; varies by city, company and experience.
 ```
 
 ## Regulatory Quick Reference

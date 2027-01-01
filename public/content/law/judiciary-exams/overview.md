@@ -171,7 +171,7 @@ JUDGMENT
 | Eligibility | LLB, no experience | 7 years advocacy |
 | Syllabus depth | Moderate | Advanced + Local laws |
 | Interview weight | Lower | Higher |
-| Starting salary | ~₹70,000/month (7th PC) | ~₹1,20,000/month |
+| Starting basic pay | ₹77,840/month (SNJPC, implemented 2023) | ₹1,44,840/month (SNJPC, implemented 2023) |
 | Promotion | To Additional/District Judge | To HC (through elevation) |
 | States with direct DJ | UP, Bihar, MP, Raj, others | Most states |
 
@@ -180,20 +180,20 @@ JUDGMENT
 ## Salary & Perks — Judicial Officers
 
 **Civil Judge (Jr Division) — Entry Level:**
-- Basic pay: ₹77,840 (7th Pay Commission)
-- Total emoluments with DA/HRA: ₹1,10,000–₹1,50,000/month
+- Basic pay: ₹77,840 (Second National Judicial Pay Commission scale, implemented 2023)
+- Total emoluments with DA/HRA: about ₹1,10,000–₹1,50,000/month (Approx. ranges as of Jan 2027; varies by city, company and experience.)
 - Government accommodation (bungalow)
 - Vehicle + fuel allowance
 - Security personnel
 - Pension on retirement
 
 **District and Sessions Judge:**
-- Basic pay: ₹1,44,200
-- Total: ₹2,20,000–₹2,80,000/month
+- Basic pay: ₹1,44,840 at entry (SNJPC scale, implemented 2023) (needs verification — recheck against current source)
+- Total: about ₹2,20,000–₹2,80,000/month (Approx. ranges as of Jan 2027; varies by city, company and experience.)
 - Official residence, vehicle, court staff
 
 **High Court Judge (elevation from services):**
-- Salary: ₹2,50,000/month
+- Salary: ₹2,50,000/month (High Court and Supreme Court Judges (Salaries and Conditions of Service) Amendment Act, 2018)
 - Official bungalow, multiple support staff, Z-category security
 
 ---

@@ -200,7 +200,7 @@ export const articles: Record<string, { title: string; tag: string; date: string
       "## What to Build to Get Hired",
       "Projects matter more than certificates. Build these three:\n1. A Dockerized web app deployed on AWS EC2 with a CI/CD pipeline\n2. A Kubernetes cluster on EKS with Helm charts\n3. A Terraform module that provisions a complete AWS environment\n\nPut all three on GitHub with good READMEs. This is what interviewers actually look at.",
       "## Salary Expectations in 2026 (India)",
-      "Fresher: ₹4-8 LPA. 2-3 years: ₹12-20 LPA. 5+ years: ₹25-45 LPA. Senior/Architect: ₹50-80 LPA. Remote roles for foreign companies: $40,000-$100,000+ USD. OpenShift skills add ₹5-10 LPA premium in telecom and enterprise.",
+      "Fresher: ₹4-8 LPA. 2-3 years: ₹6-15 LPA. 5+ years: ₹15-35 LPA. Senior/Architect: ₹35-60 LPA. Remote roles for foreign companies: $40,000-$100,000+ USD. OpenShift skills can add a premium in telecom and enterprise. Approx. ranges as of Jan 2027; varies by city, company and experience.",
       "## Start Today",
       "Do not wait until you know everything. Deploy your first Docker container today. The rest will follow. Check out the [SynfraCore DevOps Academy](/academies/devops) for the complete structured learning path.",
     ]
