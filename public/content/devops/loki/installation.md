@@ -210,7 +210,7 @@ services:
         done
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     ports: ["3000:3000"]
 ```
 

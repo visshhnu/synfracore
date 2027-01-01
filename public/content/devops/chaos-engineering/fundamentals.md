@@ -58,7 +58,7 @@ Blast radius is the actual scope of what an experiment can affect if it goes wro
 |---|---|---|
 | LitmusChaos | Kubernetes-native, CNCF project | Deep native integration via CRDs (ChaosEngine, ChaosExperiment); the most common starting point for teams already fully on Kubernetes |
 | Chaos Mesh | Kubernetes, especially network-heavy experiments | Purpose-built network chaos (latency, packet loss, partition) beyond what LitmusChaos covers as thoroughly |
-| AWS Fault Injection Simulator | AWS-native workloads (EC2, ECS, EKS, RDS) | Managed service, no cluster-side tooling to install, integrates directly with AWS's own IAM/CloudWatch |
+| AWS Fault Injection Service (FIS) | AWS-native workloads (EC2, ECS, EKS, RDS) | Managed service, no cluster-side tooling to install, integrates directly with AWS's own IAM/CloudWatch |
 | Gremlin | Enterprise, mixed/hybrid infrastructure | SaaS platform with a polished UI and built-in safety controls, at real license cost — the tradeoff is convenience and governance vs. the open-source tools' zero licensing cost |
 | Toxiproxy | Application-level network fault injection in tests | Lightweight proxy for simulating latency/failures in integration tests, not a full production chaos platform |
 

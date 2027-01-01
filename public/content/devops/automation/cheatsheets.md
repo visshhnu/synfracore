@@ -76,5 +76,5 @@ continuous reconciliation (reverts manual drift automatically)
 | System config / deployment automation | Ansible |
 | Custom auto-remediation scripts | Python + Kubernetes API client |
 | Event-driven autoscaling beyond CPU/mem | KEDA |
-| Alert-to-automation trigger | PagerDuty/Opsgenie webhooks |
+| Alert-to-automation trigger | PagerDuty / Jira Service Management webhooks |
 | Validating automation under real failure | AWS FIS, LitmusChaos, Chaos Mesh |

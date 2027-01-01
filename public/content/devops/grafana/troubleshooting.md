@@ -58,7 +58,7 @@ sum(rate(http_requests_total{environment="production"}[5m])) by (service)
 groups:
   - name: recording_rules
     rules:
-      - record: job:http_requests_total:rate5m
+      - record: job:http_requests:rate5m
         expr: sum(rate(http_requests_total[5m])) by (job)
 ```
 

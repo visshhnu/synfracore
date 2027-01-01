@@ -154,8 +154,8 @@ metadata:
 stringData:
   alertmanager.yaml: |
     global:
-      smtp_smarthost: 'smtp.gmail.com:587'
-      smtp_from: 'alerts@company.com'
+      smtp_smarthost: 'smtp.example.com:587'
+      smtp_from: 'alerts@example.com'
     route:
       group_by: ['alertname', 'namespace']
       group_wait: 30s
@@ -163,19 +163,19 @@ stringData:
       repeat_interval: 4h
       receiver: default
       routes:
-      - match:
-          severity: critical
+      - matchers:
+        - severity="critical"
         receiver: pagerduty
-      - match:
-          severity: warning
+      - matchers:
+        - severity="warning"
         receiver: slack
     receivers:
     - name: default
       email_configs:
-      - to: 'ops@company.com'
+      - to: 'ops@example.com'
     - name: pagerduty
       pagerduty_configs:
-      - service_key: '<pagerduty-key>'
+      - routing_key: '<events-api-v2-routing-key>'
     - name: slack
       slack_configs:
       - api_url: 'https://hooks.slack.com/services/xxx/yyy/zzz'

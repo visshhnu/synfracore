@@ -59,7 +59,7 @@ allow_loading_unsigned_plugins = grafana-piechart-panel
 
 services:
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     environment:
       GF_DATABASE_TYPE: postgres
       GF_DATABASE_HOST: postgres:5432

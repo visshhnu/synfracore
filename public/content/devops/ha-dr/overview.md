@@ -202,7 +202,7 @@ Four DR strategies in order of cost and speed. Choose based on your RTO/RPO targ
 ### Module 04 — DR Runbook
 *Failover procedures and testing*
 
-DR only works if you test it. Teams that never test their DR find it does not work in real incidents. Run GameDay exercises quarterly — simulate a region failure in non-prod and practice the runbook. Chaos engineering (Chaos Monkey, LitmusChaos) deliberately kills infrastructure to find weaknesses before real failures do.
+DR only works if you test it. Teams that never test their DR find it does not work in real incidents. Run GameDay exercises quarterly — simulate a region failure in non-prod and practice the runbook. Chaos engineering (LitmusChaos, Gremlin, or Netflix's Chaos Monkey if you deploy with Spinnaker) deliberately kills infrastructure to find weaknesses before real failures do.
 
 **Topics covered:**
 
@@ -258,8 +258,9 @@ curl -s https://myapp.example.com/health
 # Confirm requests hitting DR region in logs
 
 # DR TESTING — run quarterly
-# LitmusChaos for Kubernetes fault injection:
-kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator.yaml
+# LitmusChaos for Kubernetes fault injection (3.x installs with Helm):
+helm repo add litmuschaos https://litmuschaos.github.io/litmus-helm/
+helm install chaos litmuschaos/litmus --namespace=litmus --create-namespace
 # Experiments: pod-delete, node-drain, network-loss, disk-fill
 ```
 

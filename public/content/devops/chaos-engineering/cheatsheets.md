@@ -3,8 +3,10 @@
 ## LitmusChaos — core commands
 
 ```bash
-# Install LitmusChaos (Kubernetes)
-kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator-v3.0.0.yaml
+# Install LitmusChaos 3.x (ChaosCenter) with Helm — LitmusChaos docs, installation (3.33.0), read 2027-01-02
+helm repo add litmuschaos https://litmuschaos.github.io/litmus-helm/
+kubectl create ns litmus
+helm install chaos litmuschaos/litmus --namespace=litmus --set portal.frontend.service.type=NodePort
 
 # List available chaos experiments in the hub
 kubectl get chaosexperiments -n litmus
@@ -48,7 +50,7 @@ kubectl port-forward -n chaos-mesh svc/chaos-dashboard 2333:2333
 | Disk fill | `disk-fill` | N/A (use `PodChaos` + custom) | Disk-full failure paths |
 | Kill a node | `node-drain` | N/A (use cloud-provider tooling) | Node-level failover, pod rescheduling |
 
-## AWS Fault Injection Simulator — quick reference
+## AWS Fault Injection Service (FIS) — quick reference
 
 ```bash
 # List available FIS actions

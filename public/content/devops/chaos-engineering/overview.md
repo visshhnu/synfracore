@@ -70,7 +70,7 @@ Chaos Engineering is the practice of deliberately injecting failures into a syst
 |------|---------|
 | LitmusChaos | Kubernetes-native experiments |
 | Chaos Mesh | Kubernetes plus rich network experiments |
-| AWS Fault Injection Simulator | EC2, ECS, EKS, RDS on AWS |
+| AWS Fault Injection Service (FIS) | EC2, ECS, EKS, RDS on AWS |
 | Gremlin | Enterprise SaaS platform |
 | Toxiproxy | Network latency and failure injection |
 

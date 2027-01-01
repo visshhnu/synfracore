@@ -73,7 +73,7 @@ groups:
   - name: performance
     interval: 1m
     rules:
-      - record: job:http_requests_total:rate5m
+      - record: job:http_requests:rate5m
         expr: sum by (job)(rate(http_requests_total[5m]))
 ```
 
@@ -119,7 +119,7 @@ Prometheus server (TSDB - time series database)
     ↓ evaluate alert rules
 Alertmanager (route → silence → inhibit → notify)
     ↓
-Receivers: Slack / PagerDuty / Email / OpsGenie
+Receivers: Slack / PagerDuty / Email / Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management)
 
 Service discovery (K8s, EC2, Consul, file-based)
 Pushgateway: for batch jobs (push instead of pull)

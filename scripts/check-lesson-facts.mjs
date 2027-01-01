@@ -502,6 +502,66 @@ function k8sScan(text) {
   return out;
 }
 
+// LESSON19 (2027-01-02; the PREP18 deprecation scan, docs/review/PREP18-deprecation-scan.md).
+// Sources read 2027-01-02: Alertmanager configuration docs (match/match_re/
+// source_match/target_match deprecated for matchers; no environment-variable
+// expansion; *_file secrets), PagerDuty Events API v2 (routing_key), Prometheus
+// recording-rule practices (level:metric:operations, _total stripped after
+// rate()), the v0.167.0 filterprocessor README (traces.span etc. deprecated for
+// trace_conditions), the AWS FIS document history (renamed 2023-11-15), the
+// LitmusChaos 3.33.0 installation docs (Helm), the Netflix chaosmonkey README
+// (requires Spinnaker), Atlassian's Opsgenie licensing and migration pages (no
+// sales since 2025-06-04; users move to Jira Service Management), and the
+// Prometheus, Alertmanager, node_exporter and Grafana releases (pin a version).
+// Every fixed block was re-run through amtool 0.35.1, promtool 3.17.0 or
+// otelcol-contrib 0.167.0 (OPS-GUIDE guard 59, LESSON19).
+const SRE_RULES = [
+  { re: /^\s*-?\s*(source_|target_)match(_re)?:/, code: true, why: "Alertmanager source_match/target_match(_re) are deprecated: use source_matchers / target_matchers (Alertmanager configuration docs, read 2027-01-02)" },
+  { re: /^\s*-?\s*service_key:/, code: true, why: "service_key is the PagerDuty Events API v1 field: use routing_key (or routing_key_file) for Events API v2" },
+  { re: /^\s*-?\s*(slack_)?api_url:\s*["']?\$/, code: true, why: "Alertmanager does not expand environment variables in its config: use api_url_file (slack_api_url_file) with the secret in a file" },
+  { re: /^\s*-?\s*record:\s*[\w:]*_total:/, code: true, why: "recording-rule name keeps _total after rate(): strip it (level:metric:operations, Prometheus recording-rule practices)" },
+  { re: /^\s*-?\s*record:\s*[\w:]*_duration:/, code: true, why: "recording-rule name dropped the metric's unit (keep _seconds, e.g. job:http_request_duration_seconds:p95_rate5m)" },
+  { re: /Fault Injection Simulator/, unless: /renamed|formerly|was called/i, why: "AWS renamed Fault Injection Simulator to AWS Fault Injection Service (FIS) on 2023-11-15 (FIS document history)" },
+  { re: /litmus-operator[\w.-]*\.ya?ml/, why: "LitmusChaos 3.x installs ChaosCenter with Helm (litmuschaos/litmus chart); the old operator manifest URLs are gone or out of date" },
+  { re: /opsgenie/i, unless: /no new (opsgenie )?sales|end of (sale|support)|replaces opsgenie|moving users to jira service management/i, why: "Atlassian stopped selling Opsgenie on 2025-06-04 and is moving users to Jira Service Management: say so, or name Jira Service Management" },
+  { re: /\b(prom|grafana)\/[a-z-]+:latest\b/, why: "pin a tested image version instead of :latest (e.g. prom/prometheus:v3.17.0, grafana/grafana:13.4.1)" },
+  { re: /Chaos Monkey/, unless: /Spinnaker/, why: "Netflix's Chaos Monkey requires Spinnaker (chaosmonkey README): say so, or name LitmusChaos / Chaos Mesh / Gremlin / AWS FIS" },
+];
+/** SRE_RULES hits, line by line. allCode: every line counts as code (TS lab files). */
+function sreScan(text, allCode = false) {
+  const out = [];
+  let inCode = false;
+  text.split(/\r?\n/).forEach((l, i) => {
+    if (/^\s*```/.test(l)) { inCode = !inCode; return; }
+    for (const r of SRE_RULES) {
+      if (r.code && !inCode && !allCode) continue;
+      if (r.re.test(l) && !(r.unless && r.unless.test(l))) out.push({ line: i + 1, why: r.why });
+    }
+  });
+  return out;
+}
+const SRE_NOTES = {
+  match: "Alertmanager match/match_re are deprecated: use matchers (Alertmanager configuration docs, read 2027-01-02)",
+  otelFilter: "filter processor traces.span / metrics.metric / logs.log_record is deprecated (v0.167.0 README): use trace_conditions / metric_conditions / log_conditions with a span./metric./log. prefix",
+  otelFence: "an OpenTelemetry Collector config in a bash fence: label it yaml",
+};
+/** Fenced-block checks: match/match_re in an Alertmanager config, the old filter-processor form, a Collector config in a bash fence. */
+function sreFileScan(text) {
+  const out = [];
+  const L = text.split(/\r?\n/);
+  let start = -1;
+  L.forEach((l, i) => {
+    if (!/^\s*```/.test(l)) return;
+    if (start < 0) { start = i; return; }
+    const body = L.slice(start + 1, i), lang = L[start].trim().slice(3).trim(), joined = body.join("\n");
+    if (/^\s*route:/m.test(joined) && /receiver:/.test(joined)) body.forEach((b, k) => { if (/^\s*-?\s*match(_re)?:/.test(b)) out.push({ line: start + 2 + k, why: SRE_NOTES.match }); });
+    if (/^\s*filter(\/[\w-]+)?:\s*$/m.test(joined)) body.forEach((b, k) => { if (/^\s*(traces|metrics|logs):\s*$/.test(b) && /^\s*(span|spanevent|metric|datapoint|log_record):\s*$/.test(body[k + 1] ?? "")) out.push({ line: start + 2 + k, why: SRE_NOTES.otelFilter }); });
+    if (/^(bash|sh|shell)$/.test(lang) && /^receivers:/m.test(joined) && /^exporters:/m.test(joined) && /^service:/m.test(joined)) out.push({ line: start + 1, why: SRE_NOTES.otelFence });
+    start = -1;
+  });
+  return out;
+}
+
 function scan(text) {
   const out = [];
   let inCode = false;
@@ -545,6 +605,25 @@ function selfTest() {
     '  absent_over_time({app="x"}[5m])', 'quantile_over_time(0.99, {app="api"} | json | unwrap duration [5m]) by (endpoint)',
   ];
   const fails = [];
+  // LESSON19: SRE line rules and block checks.
+  const sreBad = [fence("  - source_match: { alertname: ServiceDown }"), fence("    target_match_re:"), fence("      - service_key: '<key>'"), fence('      - api_url: "$SLACK_WEBHOOK"'), fence("  slack_api_url: $SLACK_WEBHOOK"),
+    fence("      - record: job:http_requests_total:rate5m"), fence("      - record: job:http_request_duration:p95_5m"), "| AWS Fault Injection Simulator | EC2 |",
+    "kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator.yaml", "Alerting: PagerDuty / OpsGenie", "    image: grafana/grafana:latest", "docker run prom/prometheus:latest", "tools (Chaos Monkey, Gremlin)"];
+  const sreGood = [fence("  - source_matchers: ['alertname=\"ServiceDown\"']"), fence("      - routing_key_file: /etc/alertmanager/secrets/pd"), fence("      - api_url_file: /etc/alertmanager/secrets/slack"),
+    fence("      - record: job:http_requests:rate5m"), fence("      - record: job:http_request_duration_seconds:p95_rate5m"), "AWS Fault Injection Service (FIS), renamed from Fault Injection Simulator",
+    "helm install chaos litmuschaos/litmus --namespace=litmus", "Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management)", "Jira Service Management (which replaces Opsgenie)",
+    "    image: grafana/grafana:13.4.1", "image: busybox:latest", "Netflix's Chaos Monkey needs Spinnaker", "source_match is deprecated: use source_matchers"];
+  for (const s of sreBad) if (sreScan(s).length === 0) fails.push(`self-test: sre not caught: ${s}`);
+  for (const s of sreGood) if (sreScan(s).length) fails.push(`self-test: sre false alarm (${sreScan(s)[0].why}): ${s}`);
+  if (sreScan("    service_key: x", true).length !== 1) fails.push("self-test: sre allCode (lab) service_key not caught");
+  const amBlock = (m) => "```yaml\nroute:\n  receiver: a\n  routes:\n    - " + m + "\n      receiver: b\n```";
+  const otel = (f) => "```yaml\nprocessors:\n  filter/x:\n" + f + "\n```";
+  const sreBlockBad = [amBlock("match: { severity: critical }"), amBlock("match_re:"), otel("    traces:\n      span:\n        - 'attributes[\"a\"] == 1'"), otel("    metrics:\n      metric:\n        - 'name == \"x\"'"),
+    "```bash\nreceivers:\n  otlp: {}\nexporters:\n  debug: {}\nservice:\n  pipelines: {}\n```"];
+  const sreBlockGood = [amBlock("matchers: ['severity=\"critical\"']"), "```yaml\nhttp:\n  - match:\n    - uri: { prefix: /a }\n    route:\n      - destination: { host: a }\n```", otel("    trace_conditions:\n      - 'span.attributes[\"a\"] == 1'"),
+    "```yaml\nreceivers:\n  otlp: {}\nexporters:\n  debug: {}\nservice:\n  pipelines: {}\n```", "```yaml\nservice:\n  pipelines:\n    traces:\n      span: x\n```"];
+  for (const s of sreBlockBad) if (sreFileScan(s).length === 0) fails.push(`self-test: sre block not caught: ${s.slice(0, 60)}`);
+  for (const s of sreBlockGood) if (sreFileScan(s).length) fails.push(`self-test: sre block false alarm (${sreFileScan(s)[0].why}): ${s.slice(0, 60)}`);
   for (const s of bad) if (scan(s).length === 0) fails.push(`self-test: not caught: ${s}`);
   for (const s of good) if (scan(s).length) fails.push(`self-test: false alarm (${scan(s)[0].why}): ${s}`);
   const ingBad = ["helm install x ingress-nginx/ingress-nginx", "    nginx.ingress.kubernetes.io/limit-rps: \"10\"", "  ingressClassName: nginx", "NGINX Ingress  — canary annotations", "minikube addons enable ingress"];
@@ -710,7 +789,7 @@ function selfTest() {
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + hBad.length + hGood.length + hfBad.length + hfGood.length + 2 + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length + testBad.length + testGood.length + fileBad.length + fileGood.length };
+  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + hBad.length + hGood.length + hfBad.length + hfGood.length + 2 + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length + testBad.length + testGood.length + fileBad.length + fileGood.length + sreBad.length + sreGood.length + 1 + sreBlockBad.length + sreBlockGood.length };
 }
 
 function walk(dir) {
@@ -723,7 +802,7 @@ function walk(dir) {
   const files = DIRS.flatMap(walk);
   const problems = [...fails];
   const rel = (f) => relative(ROOT, f).replace(/\\/g, "/");
-  for (const f of files) for (const p of scan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
+  for (const f of files) { const t = readFileSync(f, "utf8"); for (const p of [...scan(t), ...sreScan(t), ...sreFileScan(t)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`); }
   const walkAll = (dir, ext) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walkAll(join(dir, d.name), ext) : ext.test(d.name) ? [join(dir, d.name)] : []);
   const ingressFiles = [...walkAll(join(ROOT, "public/content"), /\.md$/), ...walkAll(join(ROOT, "lib/data/labs"), /\.ts$/), ...walkAll(join(ROOT, "lib/data/prep"), /\.ts$/)];
   for (const f of ingressFiles) {
@@ -762,5 +841,5 @@ function walk(dir) {
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules; ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert, ${TESTING_RULES.length} testing-tool (+4 k6/node-alpine block checks on lessons) and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${HEALTH_RULES.length} healthcare E/M/HCC/FY checks + the 99417/G2212 and HCC/V28 file checks on ${healthFiles.length} healthcare lesson/workbook/interview files (LESSON15); unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules + ${SRE_RULES.length} SRE/observability rules and 3 block checks (LESSON19); ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert, ${TESTING_RULES.length} testing-tool (+4 k6/node-alpine block checks on lessons) and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${HEALTH_RULES.length} healthcare E/M/HCC/FY checks + the 99417/G2212 and HCC/V28 file checks on ${healthFiles.length} healthcare lesson/workbook/interview files (LESSON15); unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
 }

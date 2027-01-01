@@ -1,8 +1,13 @@
 # PREP18 deprecation scan: SLO, incident, HA/DR, Prometheus and observability lessons
 
 Scanned 2027-01-02 on branch `feat/prep18-sre` (from main `2ecfdef`), before
-the SRE workbook was written. **Nothing here is fixed on this branch.** The
-fixes go in `fix/lesson19-sre`, after the workbook (task PREP18, "Also").
+the SRE workbook was written. **Status (2027-01-02): fixed in LESSON19 on
+`fix/lesson19-sre`** (from main `e06d793`), guarded by `check:lesson-facts`
+`SRE_RULES` and `sreFileScan`. Every fixed config was re-run through
+amtool 0.35.1, promtool 3.17.0 or otelcol-contrib 0.167.0. The new rules
+also found more of the same outside this report's folders; those were fixed
+too (see OPS-GUIDE §9, LESSON19). Line numbers below are from before the
+fix.
 
 Scope: `public/content/devops/{slo-error-budgets,incident,ha-dr,prometheus,
 opentelemetry,chaos-engineering,grafana,loki,elk-stack}` and the served

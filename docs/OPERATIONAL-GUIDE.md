@@ -1297,6 +1297,24 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       Announcement). Checked against origin/main: the rules flag every
       D1–D5, D8, D9 and D10 line the PREP17 scan reported. 498 in-memory
       self-tests.
+    - LESSON19 (2027-01-02) adds `SRE_RULES` (10 line rules) and
+      `sreFileScan` (3 fenced-block checks) on the DevOps lesson pages
+      (`public/content/{devops,infrastructure}`), from the PREP18 scan
+      (`docs/review/PREP18-deprecation-scan.md`). Line rules (code only
+      where marked): `source_match`/`target_match(_re)` (code), PagerDuty
+      `service_key` (code), `api_url`/`slack_api_url` set from `$VAR`
+      (code), a recording-rule name that keeps `_total` or drops the
+      `_seconds` unit (code), "Fault Injection Simulator" unless the line
+      says renamed/formerly, a `litmus-operator*.yaml` URL, Opsgenie without
+      its end-of-sale note or Jira Service Management, `prom/*` or
+      `grafana/*` images on `:latest`, and Chaos Monkey without Spinnaker.
+      Block checks: `match`/`match_re` inside an Alertmanager config (a
+      fence with `route:` and `receiver:`, so Istio/Traefik `match:` is not
+      flagged), the deprecated filter-processor form (`traces: span:`
+      etc.), and a Collector config in a bash fence. Checked against
+      origin/main: the rules report 69 problems on the old files, covering
+      every group in the scan. 538 in-memory self-tests. The labs are not
+      scanned: `grafana-lab-1` has a stored run record (see §9, LESSON19).
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -4271,6 +4289,55 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
+- **Open (2027-01-02) — LESSON19, SRE/observability lesson deprecations**
+  on `fix/lesson19-sre` from main e06d793. Fixes everything in
+  `docs/review/PREP18-deprecation-scan.md`, plus the same problems the new
+  rules found outside the scan's folders. Pushed, not merged, not
+  deployed. 35 lesson files.
+  - **Alertmanager:** every `match`/`match_re`/`source_match`/
+    `target_match(_re)` moved to `matchers`/`source_matchers`/
+    `target_matchers` (17 lines, incl. the OpenShift `alertmanager-main`
+    secret in openshift/advanced.md). The 5 blocks that failed
+    `amtool check-config` are complete now (missing receivers defined;
+    secrets read with `api_url_file`/`slack_api_url_file`/
+    `routing_key_file`, because Alertmanager does not expand environment
+    variables; PagerDuty `service_key` → `routing_key`; a
+    `.Labels.severity` template at notification level → `.CommonLabels`;
+    e-mail and SMTP hosts on example.com). devops/prometheus/overview.md's
+    mixed `bash` fence is split into a PrometheusRule `yaml` block and an
+    Alertmanager `yaml` block. All 6 configs pass amtool 0.35.1.
+  - **Recording rules:** 5 names fixed (`job:http_requests:rate5m`,
+    `job:http_request_failures_per_requests:ratio_rate5m`,
+    `job:http_request_duration_seconds:p95_rate5m`,
+    `namespace:container_cpu_usage_seconds:sum_rate5m`); the 4 rule
+    blocks pass promtool 3.17.0 (7 rules).
+  - **OpenTelemetry:** the filter processor uses `trace_conditions` with a
+    `span.` prefix (v0.167.0 README); opentelemetry/overview.md and
+    loki/overview.md Collector configs are in `yaml` fences; both pass
+    `otelcol-contrib validate` 0.167.0.
+  - **Chaos:** AWS Fault Injection Service (renamed 2023-11-15) in 5
+    places, with the rename stated once; Chaos Monkey named only with its
+    Spinnaker requirement (3 lines); both Litmus operator URLs (the
+    unversioned one returns 404) replaced by the Helm install from the
+    3.33.0 docs.
+  - **Opsgenie:** 12 lines (the scan listed 3) now say Atlassian stopped
+    selling it on 2025-06-04 and moves users to Jira Service Management,
+    or name Jira Service Management. No end-of-support date is given:
+    Atlassian's licensing page says 2027-04-05 and its migration page says
+    2027-12-15.
+  - **Images:** 15 `:latest` tags pinned (the scan listed 11):
+    prom/prometheus:v3.17.0, prom/alertmanager:v0.35.1,
+    prom/node-exporter:v1.13.1, grafana/grafana:13.4.1 (GitHub releases
+    and Docker Hub tags, checked 2027-01-02).
+  - 102 entries in `data/fact-corrections.json` (notes start "LESSON19").
+    Guard 59 `SRE_RULES` + `sreFileScan`; 538 self-tests.
+  - **Open backlog (found here, not fixed):** (1) `lib/data/labs/devops.ts`
+    grafana-lab-1 still uses `prom/prometheus`, `grafana/grafana` and
+    `prom/node-exporter` on `:latest`; it has a stored run record, so
+    pinning needs a re-run with Docker (owner) and `--write-hashes`. (2)
+    The SRE workbook's al15 gives Opsgenie end of support as 2027-04-05
+    (licensing page); the migration page says 2027-12-15, so the date
+    needs a recheck.
 - **Merged (2027-01-02, PREP18, fast-forward) — SRE workbook** from
   `feat/prep18-sre`, cut from main 2ecfdef (owner task
   `docs/tasks/CC-TASK-PREP18-sre-workbook.md`). Approved by the owner

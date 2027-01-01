@@ -22,7 +22,7 @@ The fastest path to a working stack is the two-container Docker Compose setup be
 # compose.yaml
 services:
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     ports:
       - "3000:3000"
     environment:
@@ -33,7 +33,7 @@ services:
       - ./provisioning:/etc/grafana/provisioning
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.17.0
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
 ```

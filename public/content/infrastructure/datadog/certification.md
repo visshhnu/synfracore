@@ -175,5 +175,5 @@ LOG PIPELINE: parse (Grok) → enrich → filter → index/archive
 FACETS: indexed log attributes for filtering
 
 DASHBOARDS: drag-drop, templating with template variables (same as Grafana concept)
-ALERTING: monitors → notify Slack/PD/email/OpsGenie/webhook
+ALERTING: monitors → notify Slack/PD/email/Jira Service Management/webhook (Opsgenie: no new sales since June 2025)
 ```

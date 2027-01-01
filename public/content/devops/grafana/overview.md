@@ -49,7 +49,7 @@ Collection of panels arranged in rows. Key features:
 ### Alerting
 Grafana Unified Alerting (since v8):
 - Define alert rules per panel using PromQL/LogQL queries
-- Contact points: Slack, PagerDuty, OpsGenie, email, webhook
+- Contact points: Slack, PagerDuty, Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management), email, webhook
 - Notification policies: route alerts to right contact point based on labels
 - Silences: suppress alerts during maintenance
 
@@ -59,7 +59,7 @@ Grafana Unified Alerting (since v8):
 
 ### Docker (Development)
 ```bash
-docker run -d -p 3000:3000 --name grafana grafana/grafana:latest
+docker run -d -p 3000:3000 --name grafana grafana/grafana:13.4.1
 # Access: http://localhost:3000 (admin/admin default)
 ```
 

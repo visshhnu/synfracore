@@ -23,7 +23,7 @@ Since a large share of real incidents correlate with recent deployments, underst
 ### 5. What you do *not* need yet
 
 - Prior on-call or incident-response experience — this course is designed to build that foundation, not assume it already exists
-- Deep expertise in any specific monitoring/alerting/incident-tooling product (PagerDuty, OpsGenie, Datadog) — the concepts transfer across tools, and this course focuses on the underlying practice rather than any one vendor's interface
+- Deep expertise in any specific monitoring/alerting/incident-tooling product (PagerDuty, Jira Service Management, Datadog) — the concepts transfer across tools, and this course focuses on the underlying practice rather than any one vendor's interface
 - A formal ITSM/ITIL background — ITIL Foundation (covered in this course's own PYQ material) is one path to formalize this knowledge, but it's not a prerequisite to start learning the practical skill here
 
 ### Quick self-check

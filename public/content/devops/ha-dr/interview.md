@@ -13,7 +13,7 @@ Primary cluster in region A, replica in region B. Global load balancer (AWS Rout
 HA (High Availability): keeps the system running through component failures — redundancy within a region, no planned downtime. DR (Disaster Recovery): recovers from catastrophic failure (data center loss, ransomware) — restores from backup or failover to another region. HA prevents outages; DR recovers from them.
 
 **Q: How do you test DR without causing an actual outage?**
-Chaos engineering: controlled, planned failure injection (Chaos Monkey, Gremlin, AWS Fault Injection Simulator). Game days: scheduled DR tests where team simulates failover. The key is testing before you need it — discover gaps in the runbook while there is no pressure.
+Chaos engineering: controlled, planned failure injection (Gremlin, LitmusChaos, AWS Fault Injection Service; Netflix's Chaos Monkey only if you deploy with Spinnaker, which it requires). Game days: scheduled DR tests where team simulates failover. The key is testing before you need it — discover gaps in the runbook while there is no pressure.
 
 **Q: What is an RPO of zero and how do you achieve it?**
 RPO=0 means zero data loss — any transaction committed before failure must be preserved. Achieved with: synchronous database replication (writes are confirmed only after secondary acknowledges), multi-region active-active writes, distributed consensus databases (CockroachDB, Spanner). Expensive in latency — every write waits for remote acknowledgment.

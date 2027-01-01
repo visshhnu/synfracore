@@ -33,7 +33,9 @@ A game day is a deliberately scheduled event where a team runs one or more chaos
 3. **Time-to-detect and time-to-mitigate are the actual metrics that matter** — not just whether the system technically survived, but how long it took the team to notice and respond, which is exactly the gap that matters in a real outage
 4. **A blameless retro afterward** captures what the monitoring/alerting/runbook gaps actually were — a game day's real output is the list of gaps found, not a pass/fail grade
 
-## AWS Fault Injection Simulator: managed chaos for AWS-native workloads
+## AWS Fault Injection Service (FIS): managed chaos for AWS-native workloads
+
+AWS renamed the service from Fault Injection Simulator to Fault Injection Service in November 2023; the FIS short name and the `aws fis` CLI did not change.
 
 For teams running primarily on AWS-managed services (RDS, ECS, EKS-on-Fargate) where self-hosting a Kubernetes-native chaos tool doesn't fit cleanly, FIS provides the same core capability as a managed AWS service:
 

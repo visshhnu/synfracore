@@ -124,26 +124,33 @@ route:
   group_interval: 5m
   repeat_interval: 4h
   routes:
-    - match: { severity: critical }
+    - matchers: ['severity="critical"']
       receiver: pagerduty
       continue: true
-    - match: { severity: critical }
+    - matchers: ['severity="critical"']
       receiver: slack-critical
 
 receivers:
+  - name: default-slack
+    slack_configs:
+      # Alertmanager does not expand environment variables in this file:
+      # keep the webhook URL in a file it can read instead.
+      - api_url_file: /etc/alertmanager/secrets/slack-webhook-url
+        channel: "#alerts"
   - name: slack-critical
     slack_configs:
-      - api_url: "$SLACK_WEBHOOK"
+      - api_url_file: /etc/alertmanager/secrets/slack-webhook-url
         channel: "#alerts-critical"
   - name: pagerduty
     pagerduty_configs:
-      - service_key: "$PAGERDUTY_KEY"
+      # PagerDuty Events API v2 takes a routing key (service_key is the old v1 field)
+      - routing_key_file: /etc/alertmanager/secrets/pagerduty-routing-key
 
 inhibit_rules:
   # if a whole service is down, suppress the more specific
   # "high latency" alert for that same service — it's a symptom
-  - source_match: { alertname: ServiceDown }
-    target_match: { alertname: HighLatency }
+  - source_matchers: ['alertname="ServiceDown"']
+    target_matchers: ['alertname="HighLatency"']
     equal: [service]
 ```
 

@@ -233,7 +233,7 @@ OpenTelemetry (OTel) is the CNCF standard for instrumentation. Instead of separa
 - Auto-instrumentation — 🟡 Intermediate
 - Migrate from Jaeger/Zipkin to OTel — 🔴 Advanced
 
-```bash
+```yaml
 # OTel Collector — the routing hub
 # collectors/otel-config.yaml
 receivers:

@@ -25,7 +25,7 @@ EOF
 cat > compose.yaml << 'EOF'
 services:
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.17.0
     ports: ["9090:9090"]
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
@@ -35,7 +35,7 @@ services:
       - --storage.tsdb.retention.time=15d
 
   node-exporter:
-    image: prom/node-exporter:latest
+    image: prom/node-exporter:v1.13.1
     ports: ["9100:9100"]
     volumes:
       - /proc:/host/proc:ro
@@ -45,7 +45,7 @@ services:
       - --path.sysfs=/host/sys
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     ports: ["3000:3000"]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: admin123

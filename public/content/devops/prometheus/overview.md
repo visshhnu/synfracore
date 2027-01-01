@@ -127,7 +127,7 @@ AlertManager handles deduplication, grouping, silencing and routing of alerts. R
 - Silences and inhibition rules — 🟡 Intermediate
 - Debugging firing alerts — 🔴 Advanced
 
-```bash
+```yaml
 # PrometheusRule — define alerts (on OCP/K8s)
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
@@ -148,8 +148,12 @@ spec:
         team: platform
       annotations:
         summary: "Error rate above 1% SLO"
-        runbook: "https://wiki/runbooks/high-error-rate"
+        runbook_url: "https://runbooks.example.com/high-error-rate"
+```
 
+Alertmanager then routes the alert by its labels. This file passes `amtool check-config` (Alertmanager 0.35.1):
+
+```yaml
 # alertmanager.yml — route critical to PagerDuty
 route:
   receiver: slack-general
@@ -158,29 +162,33 @@ route:
   group_interval: 5m
   repeat_interval: 4h
   routes:
-  - match:
-      severity: critical
+  - matchers:
+    - severity="critical"
     receiver: pagerduty
-  - match:
-      team: platform
+  - matchers:
+    - team="platform"
     receiver: slack-platform
 
 receivers:
+- name: slack-general
+  slack_configs:
+  - api_url_file: /etc/alertmanager/secrets/slack-webhook-url
+    channel: '#alerts'
 - name: pagerduty
   pagerduty_configs:
-  - routing_key: <PAGERDUTY_KEY>
+  - routing_key_file: /etc/alertmanager/secrets/pagerduty-routing-key
 - name: slack-platform
   slack_configs:
-  - api_url: <WEBHOOK>
+  - api_url_file: /etc/alertmanager/secrets/slack-webhook-url
     channel: '#platform-alerts'
     title: '{{ .CommonAnnotations.summary }}'
 
-# Inhibition — suppress app alerts when node is down
+# Inhibition — suppress app alerts on a node while NodeDown fires for it
 inhibit_rules:
-- source_match:
-    alertname: NodeDown
-  target_match_re:
-    alertname: .*
+- source_matchers:
+  - alertname="NodeDown"
+  target_matchers:
+  - alertname!="NodeDown"
   equal: [node]
 ```
 

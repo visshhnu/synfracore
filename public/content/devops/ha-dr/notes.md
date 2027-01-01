@@ -172,8 +172,8 @@ blocking one type of DDL change, an outdated credential in the runbook)
 that ONLY surfaces during an actual promotion attempt — "well-designed
 on paper" ≠ "verified to actually work."
 
-Chaos engineering (Chaos Monkey, Gremlin, LitmusChaos, AWS Fault
-  Injection Simulator): controlled, deliberate failure injection —
+Chaos engineering (Gremlin, LitmusChaos, AWS Fault Injection
+  Service; Netflix's Chaos Monkey needs Spinnaker): controlled, deliberate failure injection —
   pod-delete, node-drain, network-loss, disk-fill — finds gaps under
   controlled conditions, on your schedule, rather than during a real,
   uncontrolled incident.

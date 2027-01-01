@@ -174,17 +174,17 @@ groups:
 ```yaml
 # alertmanager.yml
 route:
-  receiver: 'default'
+  receiver: 'slack'      # the default: anything no child route matches
   group_by: ['alertname', 'namespace']
   group_wait: 30s       # Wait before sending first notification
   group_interval: 5m    # Wait between group notifications
   repeat_interval: 4h   # Repeat if still firing
   routes:
-    - match:
-        severity: critical
+    - matchers:
+        - severity="critical"
       receiver: 'pagerduty'
-    - match:
-        severity: warning
+    - matchers:
+        - severity="warning"
       receiver: 'slack'
 
 receivers:
@@ -193,10 +193,10 @@ receivers:
       - api_url: 'https://hooks.slack.com/services/...'
         channel: '#alerts'
         title: '{{ .CommonAnnotations.summary }}'
-        
+
   - name: 'pagerduty'
     pagerduty_configs:
-      - service_key: '<key>'
+      - routing_key: '<events-api-v2-routing-key>'
 ```
 
 ---
@@ -229,14 +229,14 @@ groups:
     interval: 30s
     rules:
       # Pre-compute 5-minute error rate
-      - record: job:http_requests_total:error_rate5m
+      - record: job:http_request_failures_per_requests:ratio_rate5m
         expr: |
           sum by (job) (rate(http_requests_total{status=~"5.."}[5m]))
           /
           sum by (job) (rate(http_requests_total[5m]))
           
       # Pre-compute P95 latency per job
-      - record: job:http_request_duration:p95_5m
+      - record: job:http_request_duration_seconds:p95_rate5m
         expr: |
           histogram_quantile(0.95,
             sum by (job, le) (rate(http_request_duration_seconds_bucket[5m]))

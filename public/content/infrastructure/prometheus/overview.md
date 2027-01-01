@@ -317,9 +317,15 @@ receivers:
     text: '{{ .CommonAnnotations.description }}'
     send_resolved: true
 
+- name: slack-warnings
+  slack_configs:
+  - api_url: https://hooks.slack.com/services/...
+    channel: '#alerts-warnings'
+    send_resolved: true
+
 - name: pagerduty-critical
   pagerduty_configs:
-  - service_key: YOUR_PD_SERVICE_KEY
+  - routing_key: YOUR_PD_ROUTING_KEY
     description: '{{ .CommonAnnotations.summary }}'
 ```
 

@@ -77,7 +77,7 @@ A trace spanning five services only stays one trace if each hop passes the curre
 - Processors — batching, filtering, enriching in flight — 🔴 Advanced
 - Exporters — where processed telemetry goes next — 🟡 Intermediate
 
-```bash
+```yaml
 # collector-config.yaml — a minimal pipeline for one service's traces and metrics
 
 receivers:
@@ -89,9 +89,8 @@ receivers:
 processors:
   batch: {}
   filter/drop_health_checks:
-    traces:
-      span:
-        - 'attributes["http.route"] == "/healthz"'
+    trace_conditions:          # the older traces: span: form is deprecated
+      - 'span.attributes["http.route"] == "/healthz"'
 
 exporters:
   otlphttp/tempo:

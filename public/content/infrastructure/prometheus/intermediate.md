@@ -52,7 +52,7 @@ groups:
     interval: 30s
     rules:
       # Pre-compute per-namespace CPU
-      - record: namespace:container_cpu_usage_seconds_total:sum_rate
+      - record: namespace:container_cpu_usage_seconds:sum_rate5m
         expr: |
           sum by (namespace) (
             rate(container_cpu_usage_seconds_total{
@@ -76,7 +76,7 @@ groups:
           )
 
 # Dashboards then query the pre-computed metric:
-# namespace:container_cpu_usage_seconds_total:sum_rate
+# namespace:container_cpu_usage_seconds:sum_rate5m
 # Instead of the expensive raw query
 ```
 

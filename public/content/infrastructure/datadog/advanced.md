@@ -76,5 +76,5 @@ Key integrations:
   PagerDuty → escalation policies
   Slack → #incidents channel with runbook links
   JIRA → auto-create tickets for incidents
-  OpsGenie → on-call scheduling
+  Jira Service Management (replaces Opsgenie) → on-call scheduling
 ```

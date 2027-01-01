@@ -8,7 +8,7 @@ docker run -d \
   -p 3000:3000 \
   -e GF_SECURITY_ADMIN_PASSWORD=admin123 \
   -v grafana-storage:/var/lib/grafana \
-  grafana/grafana:latest
+  grafana/grafana:13.4.1
 
 # Open http://localhost:3000
 # Login: admin / admin123
@@ -20,13 +20,13 @@ docker run -d \
 # compose.yaml
 services:
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.17.0
     ports: ["9090:9090"]
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     ports: ["3000:3000"]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: admin123

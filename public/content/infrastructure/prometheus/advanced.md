@@ -92,7 +92,10 @@ if __name__ == '__main__':
 # alertmanager.yml
 global:
   resolve_timeout: 5m
-  slack_api_url: $SLACK_WEBHOOK
+  # Alertmanager does not expand environment variables: read secrets from files
+  slack_api_url_file: /etc/alertmanager/secrets/slack-webhook-url
+  smtp_smarthost: 'smtp.example.com:587'
+  smtp_from: 'alertmanager@example.com'
 
 route:
   group_by: [alertname, cluster, service]
@@ -103,34 +106,38 @@ route:
 
   routes:
     # Critical → PagerDuty
-    - match:
-        severity: critical
+    - matchers:
+        - severity="critical"
       receiver: pagerduty
       continue: false       # Stop routing once matched
 
     # Warning → Slack #alerts channel
-    - match:
-        severity: warning
+    - matchers:
+        - severity="warning"
       receiver: slack-warnings
 
     # Database alerts → DBA team
-    - match_re:
-        alertname: "^(Postgres|MySQL|Redis).*"
+    - matchers:
+        - alertname=~"(Postgres|MySQL|Redis).*"
       receiver: dba-team
 
 inhibit_rules:
   # Suppress warning if critical already firing for same service
-  - source_match:
-      severity: critical
-    target_match:
-      severity: warning
+  - source_matchers:
+      - severity="critical"
+    target_matchers:
+      - severity="warning"
     equal: [alertname, cluster, service]
 
 receivers:
+  - name: default
+    slack_configs:
+      - channel: '#alerts-default'
+
   - name: pagerduty
     pagerduty_configs:
-      - service_key: $PAGERDUTY_KEY
-        severity: '{{ if eq .Labels.severity "critical" }}critical{{ else }}warning{{ end }}'
+      - routing_key_file: /etc/alertmanager/secrets/pagerduty-routing-key
+        severity: '{{ if eq .CommonLabels.severity "critical" }}critical{{ else }}warning{{ end }}'
 
   - name: slack-warnings
     slack_configs:
@@ -145,6 +152,6 @@ receivers:
 
   - name: dba-team
     email_configs:
-      - to: 'dba-team@company.com'
+      - to: 'dba-team@example.com'
         send_resolved: true
 ```
