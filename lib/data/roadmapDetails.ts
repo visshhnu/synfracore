@@ -573,7 +573,8 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
   },
   "sre-engineer": {
     description: "Keep production systems reliable, scalable, and fast. SREs combine software engineering with operational excellence.",
-    whyChoose: "Premium role at senior level — SREs earn SDE3-equivalent salaries.",
+    // PREP18 (2027-01-02): the unsourced salary comparison was removed.
+    whyChoose: "You write software to keep production inside its reliability targets: SLOs, alerts that matter, calm incident response and designs that expect failure. It suits engineers who enjoy debugging live systems.",
     skills: ["Linux production", "Kubernetes production", "Prometheus & SLOs", "Incident management", "Chaos engineering", "Capacity planning"],
     techLinks: [
       { name: "Linux Deep Dive", academy: "devops", slug: "linux" },
@@ -596,6 +597,8 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
     nextSteps: {
       practice: [{ label: "Prometheus PCA Practice", href: "/practice/prometheus-pca-practice" }],
       interview: { label: "SRE Interview Prep", href: "/interview/sre-engineer" },
+      // PREP18 (2027-01-02): the AI-DevOps path moved to its own roadmap.
+      learn: [{ label: "AI for DevOps (AIOps & MLOps) roadmap", href: "/roadmaps/ai-devops-engineer" }],
       resume: true,
     },
     interviewQuestions: [
@@ -607,6 +610,52 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
     salaryRange: "Scales heavily with how much the hiring company's business depends on uptime — fintech/infra/high-scale consumer companies typically pay SREs a premium over general product companies for the same nominal seniority. Check current listings for companies in that category rather than a fixed figure.", jobTitles: ["SRE", "Reliability Engineer", "Production Engineer"],
     topEmployers: ["Google", "Meta", "Razorpay", "Meesho", "Swiggy", "Zomato", "PhonePe"],
     timelineNote: "Not entry-level. Build DevOps + Kubernetes skills first (2–4 years), then transition.", color: "#EC4899",
+  },
+  // PREP18 (2027-01-02, owner decision, Option A): the ai-devops-mlops-engineer
+  // path's own roadmap. Steps link only to existing lessons; the workbook is
+  // linked from nextSteps and the prep card. No salary, market or growth figures.
+  "ai-devops-engineer": {
+    description: "Run AI systems in production: serve and observe models and LLM apps, evaluate them, automate operations with agents safely, and keep GPU and token costs in check.",
+    whyChoose: "Builds on DevOps or Kubernetes skills you already have and adds the operations side of AI: LLMOps, evals, AI observability and AI security. Check current tool versions before you rely on any command: this field changes fast.",
+    skills: ["ML and LLM basics", "Python for AI", "LLMOps and model serving", "AI evals", "Agents and MCP", "AI observability (OpenTelemetry, Prometheus)", "AI security"],
+    techLinks: [
+      { name: "AI Fundamentals", academy: "ai", slug: "ai-fundamentals" },
+      { name: "Machine Learning", academy: "ai", slug: "machine-learning" },
+      { name: "Python for AI", academy: "ai", slug: "python-for-ai" },
+      { name: "LLM Engineering", academy: "ai", slug: "llm-engineering" },
+      { name: "LLMOps", academy: "ai", slug: "llmops" },
+      { name: "AI Evals", academy: "ai", slug: "ai-evals" },
+      { name: "AI Agents", academy: "ai", slug: "ai-agents" },
+      { name: "MCP", academy: "ai", slug: "mcp" },
+      { name: "OpenTelemetry", academy: "devops", slug: "opentelemetry" },
+      { name: "Prometheus", academy: "devops", slug: "prometheus" },
+      { name: "AI Security", academy: "security", slug: "ai-security" },
+    ],
+    steps: [
+      { label: "AI Fundamentals", techLink: { name: "AI Fundamentals", academy: "ai", slug: "ai-fundamentals" } },
+      { label: "Machine Learning", techLink: { name: "Machine Learning", academy: "ai", slug: "machine-learning" } },
+      { label: "Python for AI", techLink: { name: "Python for AI", academy: "ai", slug: "python-for-ai" } },
+      { label: "LLM Engineering", techLink: { name: "LLM Engineering", academy: "ai", slug: "llm-engineering" } },
+      { label: "LLMOps", techLink: { name: "LLMOps", academy: "ai", slug: "llmops" } },
+      { label: "AI Evals", techLink: { name: "AI Evals", academy: "ai", slug: "ai-evals" } },
+      { label: "AI Agents", techLink: { name: "AI Agents", academy: "ai", slug: "ai-agents" } },
+      { label: "MCP", techLink: { name: "MCP", academy: "ai", slug: "mcp" } },
+      { label: "OpenTelemetry", techLink: { name: "OpenTelemetry", academy: "devops", slug: "opentelemetry" } },
+      { label: "Prometheus", techLink: { name: "Prometheus", academy: "devops", slug: "prometheus" } },
+      { label: "AI Security", techLink: { name: "AI Security", academy: "security", slug: "ai-security" } },
+    ],
+    nextSteps: {
+      learn: [
+        { label: "AI for DevOps workbook", href: "/prep/ai-devops" },
+        { label: "SRE roadmap", href: "/roadmaps/sre-engineer" },
+        { label: "DevOps Engineer roadmap", href: "/roadmaps/devops-engineer" },
+      ],
+      practice: [{ label: "AI for DevOps Mock Test", href: "/practice/prep-ai-devops-mock" }],
+      resume: true,
+    },
+    salaryRange: "Pay depends on the company, the city and how much of the role is platform work versus ML work. Check current listings for the role you are targeting rather than a fixed figure.", jobTitles: ["MLOps Engineer", "AIOps Engineer", "LLMOps Engineer", "ML Platform Engineer"],
+    topEmployers: ["Product companies running LLM features", "Cloud and platform teams", "AI infrastructure vendors"],
+    timelineNote: "Not entry-level. Start after the DevOps or Kubernetes path; the AI lessons come first, then the workbook.", color: "#7C3AED",
   },
   "healthcare-coder": {
     description: "Convert clinical documentation into medical codes for billing and insurance. A specialised, globally portable skill.",

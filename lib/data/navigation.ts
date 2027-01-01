@@ -220,6 +220,11 @@ export const roadmaps = [
     steps: ["Python & Pandas", "SQL Advanced", "Apache Kafka", "dbt", "Airflow", "Spark Basics", "Cloud Data Warehouses"] },
   { slug: "sre-engineer", title: "SRE / Reliability Engineer", icon: "📡", color: "#EC4899", category: "tech", duration: "7 months",
     steps: ["Linux Deep Dive", "Kubernetes Production", "Prometheus & SLOs", "Incident Management", "Chaos Engineering", "Capacity Planning", "Automation"] },
+  // PREP18 (2027-01-02, owner decision, Option A): its own roadmap for the
+  // ai-devops-mlops-engineer path, so sre-engineer can carry the SRE path
+  // (check:paths allows one path per roadmap; rule unchanged).
+  { slug: "ai-devops-engineer", title: "AI for DevOps (AIOps & MLOps) Engineer", icon: "🤖", color: "#7C3AED", category: "tech", duration: "Self-paced",
+    steps: ["AI Fundamentals", "Machine Learning", "Python for AI", "LLM Engineering", "LLMOps", "AI Evals", "AI Agents", "MCP", "OpenTelemetry", "Prometheus", "AI Security"] },
   { slug: "healthcare-coder", title: "Medical Coder (CPC/BCHHC)", icon: "🏥", color: "#14B8A6", category: "professional", duration: "6 months",
     // 8 steps, not the previous 9 — CPC/BCHHC merged into one
     // "Certification Track" fork step. See roadmapDetails.ts's comment.

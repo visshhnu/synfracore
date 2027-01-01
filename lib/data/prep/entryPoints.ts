@@ -93,6 +93,8 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/web-dev/rest-api-design": "qa-automation",
   // PREP18 (2027-01-02): the SRE workbook, on the SRE roadmap and the observability and reliability lessons.
   "/roadmaps/sre-engineer": "sre",
+  // PREP18 (2027-01-02): the AI-DevOps path's own roadmap.
+  "/roadmaps/ai-devops-engineer": "ai-devops",
   "/academies/devops/slo-error-budgets": "sre",
   "/academies/devops/incident": "sre",
   "/academies/devops/ha-dr": "sre",

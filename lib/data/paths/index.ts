@@ -129,7 +129,9 @@ export const allLearningPaths: LearningPath[] = [
     color: "#7C3AED",
     // PREP15 (2026-12-28): moved from "ai-engineer" (now the AI Engineer path's
     // roadmap; check:paths allows one path per roadmap) to the SRE roadmap.
-    roadmap: "sre-engineer",
+    // PREP18 (2027-01-02, owner decision, Option A): moved again to its own
+    // roadmap, so sre-engineer carries the SRE path.
+    roadmap: "ai-devops-engineer",
     steps: [
       { kind: "lessons", title: "AI fundamentals", academy: "ai", technology: "ai-fundamentals", sections: ["overview", "fundamentals"] },
       { kind: "lessons", title: "Machine learning", academy: "ai", technology: "machine-learning", sections: ["fundamentals", "intermediate"] },
@@ -149,6 +151,38 @@ export const allLearningPaths: LearningPath[] = [
       { kind: "prep", title: "Workbook: troubleshooting and architecture", workbook: "ai-devops", part: "operate" },
       { kind: "prep", title: "Workbook: interview questions, HR round and study plan", workbook: "ai-devops", part: "interview" },
       { kind: "mock", title: "AI for DevOps mock test", set: "prep-ai-devops-mock" },
+    ],
+  },
+  // PREP18 (2027-01-02): SRE, on the sre-engineer roadmap (owner decision,
+  // Option A). Start after the DevOps or Kubernetes path.
+  {
+    slug: "sre",
+    role: "Site Reliability Engineer (SRE)",
+    summary: "For engineers who already know DevOps or Kubernetes: Prometheus, SLOs, OpenTelemetry, incident, HA/DR, chaos and capacity lessons, then the SRE workbook, with tasks run against a local practice service, and its mock test.",
+    color: "#EC4899",
+    roadmap: "sre-engineer",
+    steps: [
+      { kind: "lessons", title: "Linux", academy: "devops", technology: "linux", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Kubernetes", academy: "devops", technology: "kubernetes", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Prometheus", academy: "devops", technology: "prometheus", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "SLOs and error budgets", academy: "devops", technology: "slo-error-budgets", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "OpenTelemetry", academy: "devops", technology: "opentelemetry", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Logs with Loki", academy: "devops", technology: "loki", sections: ["fundamentals"] },
+      { kind: "lessons", title: "Incident management", academy: "devops", technology: "incident", sections: ["fundamentals"] },
+      { kind: "lessons", title: "High availability and DR", academy: "devops", technology: "ha-dr", sections: ["fundamentals"] },
+      { kind: "lessons", title: "Chaos engineering", academy: "devops", technology: "chaos-engineering", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Capacity planning", academy: "devops", technology: "capacity-planning", sections: ["fundamentals", "intermediate"] },
+      { kind: "lessons", title: "Automation", academy: "devops", technology: "automation", sections: ["fundamentals"] },
+      { kind: "prep", title: "Workbook: plan, doubts, SLIs and SLOs", workbook: "sre", part: "slos" },
+      { kind: "prep", title: "Workbook: error budgets, incidents and postmortems", workbook: "sre", part: "budgets-incidents" },
+      { kind: "prep", title: "Workbook: alerting", workbook: "sre", part: "alerting" },
+      { kind: "prep", title: "Workbook: observability, AI in SRE and system design", workbook: "sre", part: "observability" },
+      { kind: "prep", title: "Workbook: debugging and chaos", workbook: "sre", part: "debugging-chaos" },
+      { kind: "prep", title: "Workbook: reliability design and capacity", workbook: "sre", part: "design-capacity" },
+      { kind: "prep", title: "Workbook: toil and Kubernetes reliability", workbook: "sre", part: "toil-k8s" },
+      { kind: "prep", title: "Workbook: coding round", workbook: "sre", part: "coding" },
+      { kind: "prep", title: "Workbook: interview questions, HR round and study plan", workbook: "sre", part: "interview" },
+      { kind: "mock", title: "SRE mock test", set: "prep-sre-mock" },
     ],
   },
   // PREP13 (2026-12-25): blue team only.

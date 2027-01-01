@@ -1638,5 +1638,15 @@
     "html": 125238,
     "inlineRsc": 60242,
     "rsc": 52490
+  },
+  "/roadmaps/ai-devops-engineer": {
+    "html": 131785,
+    "inlineRsc": 64067,
+    "rsc": 55824
+  },
+  "/paths/sre": {
+    "html": 96106,
+    "inlineRsc": 41070,
+    "rsc": 36156
   }
 }

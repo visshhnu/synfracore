@@ -4271,9 +4271,10 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
-- **Open (2027-01-02) — PREP18, SRE workbook** on `feat/prep18-sre` from
-  main 2ecfdef (owner task `docs/tasks/CC-TASK-PREP18-sre-workbook.md`).
-  Pushed, not merged, not deployed: waits for tech-lead review.
+- **Merged (2027-01-02, PREP18, fast-forward) — SRE workbook** from
+  `feat/prep18-sre`, cut from main 2ecfdef (owner task
+  `docs/tasks/CC-TASK-PREP18-sre-workbook.md`). Approved by the owner
+  2027-01-02. Not deployed.
   - Deprecation scan first: `docs/review/PREP18-deprecation-scan.md`
     (Alertmanager `match*` keys, configs that fail amtool, recording-rule
     names, the OTel `traces: span:` filter, the AWS FIS rename, Opsgenie
@@ -4282,19 +4283,26 @@ writeup.
   - 20 sections, 248 items (the task's table; "about 200" in its prose is
     superseded by the table, as in PREP16), a 40-question mock
     (`/practice/prep-sre-mock`, premium label). Verification: 142
-    author-reviewed, 55 source-checked, 42 run-verified, 7 code-reviewed
-    (not executed), 2 needs verification (OpenShift etcd backup, EX280
-    version: the Red Hat docs refused automated reads). Guard 75
+    author-reviewed, 56 source-checked, 42 run-verified, 7 code-reviewed
+    (not executed), 1 needs verification (kr09, OpenShift etcd backup: the
+    Red Hat docs refused automated reads). kr12 (EX280 is based on
+    OpenShift Container Platform 4.18) is source-checked from the Red Hat
+    EX280 exam page, read 2027-01-02 by the tech lead. Guard 75
     `test:prep-sre`.
   - Entry points: `/interview`, `/prep`, `/roadmaps/sre-engineer`,
+    `/paths/sre`,
     `/academies/devops/{prometheus, elk-stack}` (second card),
     `/academies/devops/{slo-error-budgets, incident, ha-dr, loki}`, and a
     "reliability side" link in the DevOps, K8s & OpenShift and AI-DevOps
     workbooks.
-  - **Open, owner decision: roadmap/path.** `/roadmaps/sre-engineer`
-    already carries the AI-DevOps path (`ai-devops-mlops-engineer`;
-    check:paths allows one path per roadmap). No SRE path was added and
-    check:paths is unchanged.
+  - **Roadmap/path (owner decision 2027-01-02, Option A).** New additive
+    roadmap `/roadmaps/ai-devops-engineer` (steps link only to existing
+    AI, DevOps and security lessons; the AI-DevOps workbook and mock from
+    nextSteps and its prep card). The `ai-devops-mlops-engineer` path moved
+    to it, and the new `/paths/sre` (11 lesson steps, the 9 workbook parts,
+    the mock) sits on `sre-engineer`. check:paths rule unchanged (one path
+    per roadmap). The unsourced "SREs earn SDE3-equivalent salaries" line
+    was removed from the sre-engineer roadmap.
   - Pay label: the LESSON18 label ("Approx. ranges as of Jan 2027; varies
     by city, company and experience.") is itself a 10-word run that
     check:prep's copying rule finds in the lessons, so the workbook uses
@@ -4303,7 +4311,7 @@ writeup.
   - Market signals: the task's "3,500+ open SRE roles" has no named, dated
     source we could read, so it is not on the page; the 15–25% premium is
     shown once, from one named guide, with the Approx. label.
-- **Open (2027-01-01) — LESSON18, approximate figures** on
+- **Merged (2027-01-01, main 2ecfdef, LESSON18) — approximate figures** on
   `fix/lesson18-figures` from main 0013c25 (owner decision 2027-01-01:
   approximate pay, productivity and benchmark figures allowed with one
   dated label; government pay with its pay level/notification and year;

@@ -362,6 +362,8 @@ export const PAGES = {
   "/interview": "interview",
   "/roadmaps/healthcare-coder": "roadmaps/healthcare-coder",
   "/roadmaps/risk-adjustment-coder": "roadmaps/risk-adjustment-coder", // PREP17 launch (2027-01-01)
+  "/roadmaps/ai-devops-engineer": "roadmaps/ai-devops-engineer", // PREP18 Option A (2027-01-02)
+  "/paths/sre": "paths/sre", // PREP18 Option A (2027-01-02)
   "/roadmaps/data-analyst": "roadmaps/data-analyst",
   "/roadmaps/mis-executive": "roadmaps/mis-executive",
   "/academies/healthcare/home-health-coding": "academies/healthcare/home-health-coding",
