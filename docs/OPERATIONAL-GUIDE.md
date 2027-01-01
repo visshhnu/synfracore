@@ -1681,8 +1681,9 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - Ratchet: `data/practice-quality-baseline.json` holds the sets still
       over 35% with their measured percentages. A baselined set may not get
       worse, and an entry for a set that now passes (or no longer exists) is
-      stale and fails. It must be `[]` by the end of PRAC1 (§9).
-    - 42 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
+      stale and fails. Since PRAC1 C5 (2027-01-01) it is `[]`: every set
+      passes the rules strictly, and a new entry needs owner approval.
+    - 46 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
 73. **`check:practice-code`** (PRAC1 C4, 2026-12-31): output fixtures for
     the code questions in `typescript-practice` and `nodejs-practice`
     (`scripts/check-practice-code.mjs`, fixtures and README in
@@ -1712,6 +1713,27 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     - 12 in-memory self-tests, including a run with and without a
       warning. Passes on Windows and on native Linux, on both Node
       22.24.0 and Node 24.16.0.
+74. **`test:practice-numbers`** (PRAC1 C5, 2027-01-01): proof for every
+    number in the practice questions added from C5 on
+    (`scripts/test-practice-numbers.mjs`, data in
+    `scripts/fixtures/practice-numbers.json`).
+    - `newFrom` names, per set, the first question the guard covers
+      (older questions keep their own guards: `test:marketing-math`,
+      `test:exam-math`, `test:stats-ml`).
+    - `fixtures`: each entry names its questions, an operation (sum,
+      ratio, percent change, expected value of a guess, precision,
+      recall, F1, RMSE, cosine, MRR, nearest-rank percentile, chunk
+      count, and others) and its inputs. The guard recomputes it, rounds
+      it, and the value must appear in the linked question.
+    - `sourced`: a value taken from an official page, with the https URL
+      and the date it was read (YYYY-MM-DD).
+    - For every covered question, each number in the correct option and
+      the explanation must come from the stem, a small set of constants
+      (0–5, 10, 100, 1000), a linked fixture's value or inputs, or a
+      sourced value. Signs are ignored, so "−0.25" in text matches a
+      fixture value of -0.25.
+    - 12 in-memory self-tests (`--self-test`). Passes on Node 22
+      (`.nvmrc`) and Node 24.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -1928,9 +1950,10 @@ covered by the architecture overview above.
     as a fully static page with `dynamicParams = false`. The page shows the
     scope line, the TrustLine, the lesson (through
     `components/tracks/TrackLesson.tsx`, the same renderer as the academy
-    pages) and the module's 10 practice questions. Those questions are the
-    level's practice set (`cybersecurity-level-1`, 50 questions;
-    `cybersecurity-level-2`, 80 questions; `cybersecurity-level-3`, 40 questions) filtered by `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
+    pages) and the module's practice questions. Those questions are the
+    level's practice set (`cybersecurity-level-1`, 60 questions;
+    `cybersecurity-level-2`, 80 questions; `cybersecurity-level-3`, 60 questions
+    since PRAC1 C5) filtered by `domain`. Lessons load through `lib/tracks/loadLesson.ts` and are not
     in `lib/content/index.ts`.
   - **Roadmap steps:** each step has an optional `href` to its module page.
     `techLink` stays required and names the topic page the module builds
@@ -2026,7 +2049,7 @@ covered by the architecture overview above.
       new original questions in
       `lib/data/practice/sets/cybersecurity-mock-exam.ts` (15 from
       Level 1, 32 from Level 2, 13 from Level 3; no question text is shared
-      with the 170 module questions). The time limit is 90 minutes. The
+      with the 200 module questions, 170 before PRAC1 C5). The time limit is 90 minutes. The
       exam is scored by level and by module, with an explanation for every
       question.
       - The set is listed in `mockExamSets`, NOT `practiceSets`. So
@@ -3909,10 +3932,10 @@ writeup.
     prep-qa-automation-mock-25 no longer opens with "The same".
     Healthcare: hh-icd10-15 "None of these" replaced with S72.001G
     (FY 2027 billable; before/after in the PRAC1 report).
-  - **Open backlog (ratchet):** `data/practice-quality-baseline.json`
-    lists 4 sets after C3 (21 before B2, 7 after it, 5 after C2):
-    ai-at-work, ml-fundamentals, seo and paid-ads-analytics. Planned:
-    Part C batch C5. The list must be `[]` before PRAC1 closes.
+  - **Ratchet closed (C5, 2027-01-01):** `data/practice-quality-baseline.json`
+    is `[]` (21 sets before B2, 7 after it, 5 after C2, 4 after C3). The
+    last four, ai-at-work, ml-fundamentals, seo and paid-ads-analytics,
+    left it in C5.
   - **Rule for every Part C batch (owner, 2026-12-30):** each set in the
     batch must also leave the baseline, i.e. pass the 35% longest / 35%
     shortest rules, not just get no worse.
@@ -4052,7 +4075,7 @@ writeup.
       - RHCSA: an AlmaLinux 10.3 rootfs in a user namespace. Booted-system
         steps (LVM, SELinux relabel, GRUB, NFS/autofs) are "reviewed".
   - **C4 (2026-12-31, `feat/prac1-c4-code`, approved after a review fix,
-    fast-forwarded to main, not deployed):**
+    fast-forwarded to main 93e596b, not deployed):**
     - **Sets:** typescript-practice 20 → 100, nodejs-practice 20 → 100.
       - All original and mostly debugging scenarios, with `domainFilter`
         on and `lastVerified` 2026-12-31.
@@ -4084,6 +4107,37 @@ writeup.
       5.9.3 in package.json.
     - **Record:** `docs/review/PRAC1-C4-new-questions.md` lists every
       new question with its answer, source, check and fixture output.
+  - **C5 (2027-01-01, `feat/prac1-c5-rest` from main 93e596b, pushed for
+    review, not merged, not deployed):**
+    - **Sets to 60:** seo, paid-ads-analytics, content-email, ai-at-work,
+      ml-fundamentals, rrb-general-science, exam-strategy, ai-rag-agents,
+      ai-evals-llmops and ctet-cdp, 25 → 60 each; cybersecurity-level-1
+      50 → 60 (2 per module) and cybersecurity-level-3 40 → 60 (5 per
+      module), blue team only. 380 new questions, all original and mostly
+      scenarios. Every standalone set now has at least 60; the prep mocks
+      keep their workbook counts.
+    - **Baseline:** ai-at-work, ml-fundamentals, seo and paid-ads-analytics
+      pass the 35%/35% rules, and the baseline is `[]`. Distractors only
+      were rewritten in 33 old questions (seo 12, ai-at-work 11,
+      ml-fundamentals 10); no stem, correct text, answer index or
+      explanation changed. Before/after pairs are in the record.
+    - **Numbers:** new guard 74 `test:practice-numbers`: 130 fixtures and
+      20 dated sources cover every number in the new answers and
+      explanations.
+    - **Dated sources, read 2027-01-01:** Google Search Central and
+      Search Console Help, web.dev Web Vitals, Google Ads Help, Google
+      Analytics Help, Gmail and Yahoo sender guidelines, RFC 8058, the MCP
+      specification 2026-07-28 and the Anthropic tool-use docs. The DPDP
+      pages (PIB, MeitY, India Code) refused automated fetches (403), so
+      the content-email consent questions cite the Act without a fresh
+      read.
+    - **Fixed, wrong answer keys:** rrb-general-science-practice had 11
+      wrong stored keys since it was created (rrbgs-01, 03, 07, 12, 13,
+      14, 15, 16, 18, 23 and 24); each explanation named the right
+      option, but `correct` pointed at another. Fixed, with the
+      before/after in the record. A scan of every other set found no
+      other mismatch.
+    - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
 - **Queued (2026-12-30) — LESSON16, small healthcare follow-up** (owner,

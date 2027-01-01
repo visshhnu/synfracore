@@ -2,7 +2,8 @@
 //   * the mock set's shape: 60 questions, every domain is a real module of
 //     the track, every level and module is covered, none is in the
 //     practiceSets index (no untimed /practice page, no Daily pool) and
-//     none shares question text with the 170 module questions;
+//     none shares question text with the 200 module questions (170 until
+//     PRAC1 C5 added 30 to Levels 1 and 3);
 //   * scoring by level and by module, unanswered = wrong;
 //   * the result body the page sends passes the real /api/progress
 //     validator (kind practice-set, detail keys, clientRef);
@@ -70,7 +71,7 @@ check("all 17 modules covered", new Set(mock.questions.map((q) => q.domain)).siz
 check("not in the practiceSets index (no /practice page, no Daily pool)", !practiceSets.some((s) => s.slug === mock.slug) && !getPracticeSet(mock.slug));
 check("listed in mockExamSets", mockExamSets.some((s) => s.slug === mock.slug));
 const moduleSetQuestions = new Set(Object.values(track.practiceSetByLevel).flatMap((slug) => getPracticeSet(slug).questions.map((q) => q.question.trim().toLowerCase())));
-check(`no question text reused from the ${moduleSetQuestions.size} module questions`, moduleSetQuestions.size === 170 && mock.questions.every((q) => !moduleSetQuestions.has(q.question.trim().toLowerCase())), String(moduleSetQuestions.size));
+check(`no question text reused from the ${moduleSetQuestions.size} module questions`, moduleSetQuestions.size === 200 && mock.questions.every((q) => !moduleSetQuestions.has(q.question.trim().toLowerCase())), String(moduleSetQuestions.size));
 check("levels are mixed through the exam (first 17 = one per module)", new Set(mock.questions.slice(0, 17).map((q) => q.domain)).size === 17);
 const ids = new Set(mock.questions.map((q) => q.id));
 check("question ids unique", ids.size === mock.questions.length);

@@ -2,11 +2,14 @@
 // the Cybersecurity & Ethical Hacking track (/roadmaps/cybersecurity-
 // ethical-hacking). Written by SynfraCore — not from any vendor course,
 // exam dump or the lesson text (validate:practice checks for 10-word
-// overlaps with every lesson). Ten questions per module; each module page
+// overlaps with every lesson). Twelve questions per module (60 in total since PRAC1 C5); each module page
 // shows the questions whose `domain` matches its practiceDomain in
 // lib/data/tracks/cybersecurity.ts. No question is a real exam question.
 // IT Act facts: India Code, The Information Technology Act, 2000 (updated
 // PDF), Sections 43 and 66 — see `sources`.
+// PRAC1 C5 (2027-01-01): questions 51–60 added as original scenario questions;
+// every number in them is proven in scripts/fixtures/practice-numbers.json
+// (recomputed by test:practice-numbers) or by a dated source listed below.
 import type { PracticeSet } from "../types";
 
 const M1 = "Module 1 — Networks for security";
@@ -21,7 +24,7 @@ export const cybersecurityLevel1Practice: PracticeSet = {
   academy: "security",
   technology: "ethical-hacking",
   level: "Beginner",
-  lastVerified: "2026-12-13",
+  lastVerified: "2027-01-01",
   sources: [
     { label: "India Code — The Information Technology Act, 2000 (updated text, PDF)", url: "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf" },
     { label: "RFC 1918 — Address Allocation for Private Internets", url: "https://www.rfc-editor.org/rfc/rfc1918" },
@@ -513,6 +516,136 @@ export const cybersecurityLevel1Practice: PracticeSet = {
       ],
       correct: 2,
       explanation: "Lab machines should reach each other and nothing else. Any route from the target to the internet or home network needs fixing.",
+    },
+    {
+      id: "cyb1-51",
+      domain: "Module 1 — Networks for security",
+      question: "On one office laptop only, a well-known site's name now resolves to an unfamiliar address. What should an analyst check first?",
+      options: [
+        "The website's own source code and all of its images",
+        "The office printer's list of queued jobs",
+        "That laptop's hosts file and DNS settings",
+        "Every other laptop's screen brightness",
+      ],
+      correct: 2,
+      explanation: "A change on one machine points to a local cause. A tampered hosts file or a changed DNS server can redirect a name, so check those before anything wider.",
+    },
+    {
+      id: "cyb1-52",
+      domain: "Module 1 — Networks for security",
+      question: "How many IPv4 addresses does the network 10.10.20.0/26 contain in total?",
+      options: [
+        "26",
+        "128",
+        "256",
+        "64",
+      ],
+      correct: 3,
+      explanation: "An IPv4 address has 32 bits. A /26 leaves 32 − 26 = 6 host bits, and two to the power of six is 64 addresses.",
+    },
+    {
+      id: "cyb1-53",
+      domain: "Module 2 — Linux and Windows basics",
+      question: "A Linux server's log shows a new user account created at 03:00, but accounts are only added through change tickets. What is the first triage step?",
+      options: [
+        "Delete the logs so the alert stops firing",
+        "Ignore it, since new accounts are routine",
+        "Look for a matching ticket and see which account made the change",
+        "Reboot the server, then wait a few days to see what happens next",
+      ],
+      correct: 2,
+      explanation: "Confirm whether the change was approved. If no ticket matches, treat it as a possible intrusion and escalate with the log lines as evidence.",
+    },
+    {
+      id: "cyb1-54",
+      domain: "Module 2 — Linux and Windows basics",
+      question: "Why should staff do daily work with a standard account and use a separate admin account only when needed?",
+      options: [
+        "Malware started by the standard account gets fewer rights",
+        "Standard accounts make the computer run much faster every day",
+        "Admin accounts cannot open email or browse the web at all",
+        "It means that no password is needed for the standard account",
+      ],
+      correct: 0,
+      explanation: "Least privilege limits damage. A harmful attachment opened from a standard account cannot change system settings without an admin prompt.",
+    },
+    {
+      id: "cyb1-55",
+      domain: "Module 3 — Security fundamentals",
+      question: "An employee reports an email urging an \"urgent password reset\" through a link. What should the security team do first?",
+      options: [
+        "Click the link from a normal work laptop to see where it really goes",
+        "Check the sender and link safely, then warn staff if it is phishing",
+        "Tell the employee to reply and ask whether it is genuine",
+        "Delete the report, since one email is never a real risk",
+      ],
+      correct: 1,
+      explanation: "Inspect headers and the link's real destination without visiting it from a normal machine. If it is phishing, block it and warn others quickly.",
+    },
+    {
+      id: "cyb1-56",
+      domain: "Module 3 — Security fundamentals",
+      question: "Which backup practice best protects a business against ransomware?",
+      options: [
+        "Keep one copy on the same shared drive as the files",
+        "Back up only once, when the computer is first set up",
+        "Rely on the recycle bin to bring back deleted files",
+        "Keep an offline or immutable copy and test restores",
+      ],
+      correct: 3,
+      explanation: "Ransomware often encrypts every drive it can reach. A copy it cannot reach, plus regular restore tests, means recovery actually works.",
+    },
+    {
+      id: "cyb1-57",
+      domain: "Module 4 — Law, ethics and scope",
+      question: "While reviewing logs for an approved investigation, you see a colleague's private messages that have nothing to do with the case. What should you do?",
+      options: [
+        "Share them with the team, since you found them fairly",
+        "Save a copy for yourself in case they matter later on",
+        "Leave them out and stay within the investigation's purpose",
+        "Forward them to the colleague's line manager straight away by email",
+      ],
+      correct: 2,
+      explanation: "Access for a purpose is not access for everything. Professional ethics and privacy law expect you to use data only for the approved task.",
+    },
+    {
+      id: "cyb1-58",
+      domain: "Module 4 — Law, ethics and scope",
+      question: "While browsing a company's site normally, you notice a page that seems to expose customer details. What is the responsible action?",
+      options: [
+        "Download all of the records so that you have proof of the whole problem",
+        "Report it to the company's security contact without probing further",
+        "Post about it online so the company is pushed to fix it",
+        "Test other pages to see how much more data is exposed",
+      ],
+      correct: 1,
+      explanation: "Stop at what you saw. Use the company's security.txt or contact page to report it, and do not access more data than you already saw.",
+    },
+    {
+      id: "cyb1-59",
+      domain: "Module 5 — Safe home lab",
+      question: "Before installing a lab operating system from a downloaded image, why compare its hash with the one on the official site?",
+      options: [
+        "To confirm the file was not corrupted or tampered with",
+        "To make the download finish much faster",
+        "To unlock extra features in the system",
+        "To register the downloaded image for a free product licence",
+      ],
+      correct: 0,
+      explanation: "A matching hash shows the file is exactly what the publisher released. A mismatch means a bad download or a modified file, so do not use it.",
+    },
+    {
+      id: "cyb1-60",
+      domain: "Module 5 — Safe home lab",
+      question: "A learner sets the lab target's password to the same one used for a personal email account. What is the risk?",
+      options: [
+        "Lab VMs refuse any password longer than a word",
+        "The lab will run faster than it should",
+        "There is no risk, since the lab is isolated",
+        "The real password could leak through lab notes or files",
+      ],
+      correct: 3,
+      explanation: "Lab passwords end up in notes, screenshots and reports. Use unique, throwaway passwords in the lab and never reuse a real one.",
     },
   ],
 };

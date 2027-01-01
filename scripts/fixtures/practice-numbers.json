@@ -1,0 +1,2249 @@
+{
+  "_about": "PRAC1 C5: proofs for every number in the answers of the C5 questions; read by scripts/test-practice-numbers.mjs.",
+  "newFrom": {
+    "seo-practice": 26,
+    "paid-ads-analytics-practice": 26,
+    "content-email-practice": 26,
+    "ai-at-work-practice": 26,
+    "ml-fundamentals-practice": 26,
+    "ai-rag-agents-practice": 26,
+    "ai-evals-llmops-practice": 26,
+    "exam-strategy-practice": 26,
+    "rrb-general-science-practice": 26,
+    "ctet-cdp-practice": 26,
+    "cybersecurity-level-1": 51,
+    "cybersecurity-level-3": 41
+  },
+  "fixtures": [
+    {
+      "id": "seo-51",
+      "set": "seo-practice",
+      "questions": [
+        "seo-51"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 240,
+        "den": 12000,
+        "scale": 100
+      },
+      "expected": 2,
+      "round": 0
+    },
+    {
+      "id": "seo-52-1",
+      "set": "seo-practice",
+      "questions": [
+        "seo-52"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          20000,
+          0.03
+        ]
+      },
+      "expected": 600,
+      "round": 0
+    },
+    {
+      "id": "seo-52-2",
+      "set": "seo-practice",
+      "questions": [
+        "seo-52"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          20000,
+          0.015
+        ]
+      },
+      "expected": 300,
+      "round": 0
+    },
+    {
+      "id": "paa-26-1",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-26"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 4500,
+        "den": 45,
+        "scale": 1
+      },
+      "expected": 100,
+      "round": 0
+    },
+    {
+      "id": "paa-26-2",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-26"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 4500,
+        "den": 1500,
+        "scale": 1
+      },
+      "expected": 3,
+      "round": 0
+    },
+    {
+      "id": "paa-27",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-27"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 9000,
+        "den": 2000,
+        "scale": 1
+      },
+      "expected": 4.5,
+      "round": 1
+    },
+    {
+      "id": "paa-28",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-28"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 15000,
+        "den": 50000,
+        "scale": 1000
+      },
+      "expected": 300,
+      "round": 0
+    },
+    {
+      "id": "paa-29-1",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-29"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 6000,
+        "den": 15,
+        "scale": 1
+      },
+      "expected": 400,
+      "round": 0
+    },
+    {
+      "id": "paa-29-2",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-29"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 6000,
+        "den": 12,
+        "scale": 1
+      },
+      "expected": 500,
+      "round": 0
+    },
+    {
+      "id": "paa-30",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-30"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          1000,
+          2
+        ]
+      },
+      "expected": 2000,
+      "round": 0
+    },
+    {
+      "id": "paa-31",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-31"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          1000,
+          30.4
+        ]
+      },
+      "expected": 30400,
+      "round": 0
+    },
+    {
+      "id": "paa-41",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-41"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          30,
+          20
+        ]
+      },
+      "expected": 50,
+      "round": 0
+    },
+    {
+      "id": "paa-45-1",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-45"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 2800,
+        "den": 8000,
+        "scale": 100
+      },
+      "expected": 35,
+      "round": 0
+    },
+    {
+      "id": "paa-45-2",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-45"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 5200,
+        "den": 8000,
+        "scale": 100
+      },
+      "expected": 65,
+      "round": 0
+    },
+    {
+      "id": "paa-53",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-53"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 1,
+        "den": 0.25,
+        "scale": 1
+      },
+      "expected": 4,
+      "round": 0
+    },
+    {
+      "id": "paa-54-1",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-54"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 1,
+        "den": 0.25,
+        "scale": 1
+      },
+      "expected": 4,
+      "round": 0
+    },
+    {
+      "id": "paa-54-2",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-54"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          3,
+          0.25
+        ]
+      },
+      "expected": 0.75,
+      "round": 2
+    },
+    {
+      "id": "paa-54-3",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-54"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 1,
+        "b": 0.75
+      },
+      "expected": 0.25,
+      "round": 2
+    },
+    {
+      "id": "paa-55-1",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-55"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          500,
+          18
+        ]
+      },
+      "expected": 9000,
+      "round": 0
+    },
+    {
+      "id": "paa-55-2",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-55"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 9000,
+        "den": 3000,
+        "scale": 1
+      },
+      "expected": 3,
+      "round": 0
+    },
+    {
+      "id": "paa-56",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-56"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 6000,
+        "den": 500,
+        "scale": 1
+      },
+      "expected": 12,
+      "round": 0
+    },
+    {
+      "id": "paa-57-1",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-57"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 800,
+        "den": 40000,
+        "scale": 100
+      },
+      "expected": 2,
+      "round": 0
+    },
+    {
+      "id": "paa-57-2",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-57"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 40,
+        "den": 800,
+        "scale": 100
+      },
+      "expected": 5,
+      "round": 0
+    },
+    {
+      "id": "paa-57-3",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-57"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 8,
+        "den": 40,
+        "scale": 100
+      },
+      "expected": 20,
+      "round": 0
+    },
+    {
+      "id": "paa-58-1",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-58"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          800,
+          0.1
+        ]
+      },
+      "expected": 80,
+      "round": 0
+    },
+    {
+      "id": "paa-58-2",
+      "set": "paid-ads-analytics-practice",
+      "questions": [
+        "paa-58"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 40,
+        "den": 800,
+        "scale": 100
+      },
+      "expected": 5,
+      "round": 0
+    },
+    {
+      "id": "cep-34",
+      "set": "content-email-practice",
+      "questions": [
+        "cep-34"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 375,
+        "den": 25000,
+        "scale": 100
+      },
+      "expected": 1.5,
+      "round": 1
+    },
+    {
+      "id": "cep-35",
+      "set": "content-email-practice",
+      "questions": [
+        "cep-35"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 50,
+        "den": 25000,
+        "scale": 100
+      },
+      "expected": 0.2,
+      "round": 1
+    },
+    {
+      "id": "cep-36-1",
+      "set": "content-email-practice",
+      "questions": [
+        "cep-36"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 400,
+        "den": 40000,
+        "scale": 100
+      },
+      "expected": 1,
+      "round": 0
+    },
+    {
+      "id": "cep-36-2",
+      "set": "content-email-practice",
+      "questions": [
+        "cep-36"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 450,
+        "den": 50000,
+        "scale": 100
+      },
+      "expected": 0.9,
+      "round": 1
+    },
+    {
+      "id": "cep-37",
+      "set": "content-email-practice",
+      "questions": [
+        "cep-37"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 60000,
+        "den": 20000,
+        "scale": 1
+      },
+      "expected": 3,
+      "round": 0
+    },
+    {
+      "id": "cep-40",
+      "set": "content-email-practice",
+      "questions": [
+        "cep-40"
+      ],
+      "op": "percentChange",
+      "params": {
+        "from": 300,
+        "to": 330
+      },
+      "expected": 10,
+      "round": 0
+    },
+    {
+      "id": "ml-26",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-26"
+      ],
+      "op": "precision",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890
+      },
+      "expected": 0.3,
+      "round": 2
+    },
+    {
+      "id": "ml-27-1",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-27"
+      ],
+      "op": "recall",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890
+      },
+      "expected": 0.75,
+      "round": 2
+    },
+    {
+      "id": "ml-27-2",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-27"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          30,
+          10
+        ]
+      },
+      "expected": 40,
+      "round": 0
+    },
+    {
+      "id": "ml-28-1",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-28"
+      ],
+      "op": "f1",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890
+      },
+      "expected": 0.43,
+      "round": 2
+    },
+    {
+      "id": "ml-28-2",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-28"
+      ],
+      "op": "precision",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890
+      },
+      "expected": 0.3,
+      "round": 2
+    },
+    {
+      "id": "ml-28-3",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-28"
+      ],
+      "op": "recall",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890
+      },
+      "expected": 0.75,
+      "round": 2
+    },
+    {
+      "id": "ml-29-1",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-29"
+      ],
+      "op": "accuracy",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890,
+        "scale": 100
+      },
+      "expected": 92,
+      "round": 0
+    },
+    {
+      "id": "ml-29-2",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-29"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          30,
+          890
+        ]
+      },
+      "expected": 920,
+      "round": 0
+    },
+    {
+      "id": "ml-29-3",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-29"
+      ],
+      "op": "precision",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890
+      },
+      "expected": 0.3,
+      "round": 2
+    },
+    {
+      "id": "ml-30-1",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-30"
+      ],
+      "op": "specificity",
+      "params": {
+        "tp": 30,
+        "fp": 70,
+        "fn": 10,
+        "tn": 890
+      },
+      "expected": 0.93,
+      "round": 2
+    },
+    {
+      "id": "ml-30-2",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-30"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          890,
+          70
+        ]
+      },
+      "expected": 960,
+      "round": 0
+    },
+    {
+      "id": "ml-31-1",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-31"
+      ],
+      "op": "mae",
+      "params": {
+        "errors": [
+          1,
+          -1,
+          1,
+          -1,
+          8
+        ]
+      },
+      "expected": 2.4,
+      "round": 1
+    },
+    {
+      "id": "ml-31-2",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-31"
+      ],
+      "op": "rmse",
+      "params": {
+        "errors": [
+          1,
+          -1,
+          1,
+          -1,
+          8
+        ]
+      },
+      "expected": 3.69,
+      "round": 2
+    },
+    {
+      "id": "ml-31-3",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-31"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          8
+        ]
+      },
+      "expected": 12,
+      "round": 0
+    },
+    {
+      "id": "ml-31-4",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-31"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          8,
+          8
+        ]
+      },
+      "expected": 64,
+      "round": 0
+    },
+    {
+      "id": "ml-35",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-35"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 20,
+        "den": 50
+      },
+      "expected": 0.4,
+      "round": 1
+    },
+    {
+      "id": "ml-40-1",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-40"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 1000,
+        "den": 5
+      },
+      "expected": 200,
+      "round": 0
+    },
+    {
+      "id": "ml-40-2",
+      "set": "ml-fundamentals-practice",
+      "questions": [
+        "ml-40"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 1000,
+        "b": 200
+      },
+      "expected": 800,
+      "round": 0
+    },
+    {
+      "id": "raga-26-1",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-26"
+      ],
+      "op": "chunkCount",
+      "params": {
+        "length": 1000,
+        "size": 300,
+        "overlap": 50
+      },
+      "expected": 4,
+      "round": 0
+    },
+    {
+      "id": "raga-26-2",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-26"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 300,
+        "b": 50
+      },
+      "expected": 250,
+      "round": 0
+    },
+    {
+      "id": "raga-26-3",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-26"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 1000,
+        "b": 300
+      },
+      "expected": 700,
+      "round": 0
+    },
+    {
+      "id": "raga-29-1",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-29"
+      ],
+      "op": "cosine",
+      "params": {
+        "a": [
+          1,
+          0
+        ],
+        "b": [
+          1,
+          1
+        ]
+      },
+      "expected": 0.71,
+      "round": 2
+    },
+    {
+      "id": "raga-29-2",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-29"
+      ],
+      "op": "dot",
+      "params": {
+        "a": [
+          1,
+          0
+        ],
+        "b": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "round": 0
+    },
+    {
+      "id": "raga-44-1",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-44"
+      ],
+      "op": "reciprocalRankMean",
+      "params": {
+        "ranks": [
+          1,
+          2,
+          4,
+          1
+        ]
+      },
+      "expected": 0.69,
+      "round": 2
+    },
+    {
+      "id": "raga-44-2",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-44"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          1,
+          0.5,
+          0.25,
+          1
+        ]
+      },
+      "expected": 2.75,
+      "round": 2
+    },
+    {
+      "id": "raga-45-1",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-45"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 2,
+        "den": 5
+      },
+      "expected": 0.4,
+      "round": 1
+    },
+    {
+      "id": "raga-45-2",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-45"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 2,
+        "den": 3
+      },
+      "expected": 0.67,
+      "round": 2
+    },
+    {
+      "id": "raga-48-1",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-48"
+      ],
+      "op": "percentileNearestRank",
+      "params": {
+        "p": 95,
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "expected": 19,
+      "round": 0
+    },
+    {
+      "id": "raga-48-2",
+      "set": "ai-rag-agents-practice",
+      "questions": [
+        "raga-48"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          0.95,
+          20
+        ]
+      },
+      "expected": 19,
+      "round": 0
+    },
+    {
+      "id": "evalops-26-1",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-26"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 150,
+        "den": 200,
+        "scale": 100
+      },
+      "expected": 75,
+      "round": 0
+    },
+    {
+      "id": "evalops-26-2",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-26"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 170,
+        "den": 200,
+        "scale": 100
+      },
+      "expected": 85,
+      "round": 0
+    },
+    {
+      "id": "evalops-26-3",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-26"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 85,
+        "b": 75
+      },
+      "expected": 10,
+      "round": 0
+    },
+    {
+      "id": "evalops-26-4",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-26"
+      ],
+      "op": "percentChange",
+      "params": {
+        "from": 75,
+        "to": 85
+      },
+      "expected": 13,
+      "round": 0
+    },
+    {
+      "id": "evalops-33-1",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-33"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 34,
+        "den": 40,
+        "scale": 100
+      },
+      "expected": 85,
+      "round": 0
+    },
+    {
+      "id": "evalops-33-2",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-33"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 40,
+        "b": 34
+      },
+      "expected": 6,
+      "round": 0
+    },
+    {
+      "id": "evalops-40-1",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-40"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 45,
+        "den": 50,
+        "scale": 100
+      },
+      "expected": 90,
+      "round": 0
+    },
+    {
+      "id": "evalops-40-2",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-40"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 5,
+        "den": 50,
+        "scale": 100
+      },
+      "expected": 10,
+      "round": 0
+    },
+    {
+      "id": "evalops-41",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-41"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          2,
+          3
+        ]
+      },
+      "expected": 6,
+      "round": 0
+    },
+    {
+      "id": "evalops-42-1",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-42"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 40,
+        "den": 100,
+        "scale": 1000
+      },
+      "expected": 400,
+      "round": 0
+    },
+    {
+      "id": "evalops-42-2",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-42"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 1000,
+        "b": 400
+      },
+      "expected": 600,
+      "round": 0
+    },
+    {
+      "id": "evalops-43-1",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-43"
+      ],
+      "op": "percentChange",
+      "params": {
+        "from": 4000,
+        "to": 3000
+      },
+      "expected": -25,
+      "round": 0
+    },
+    {
+      "id": "evalops-43-2",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-43"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 4000,
+        "b": 3000
+      },
+      "expected": 1000,
+      "round": 0
+    },
+    {
+      "id": "evalops-46",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-46"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 100,
+        "den": 5
+      },
+      "expected": 20,
+      "round": 0
+    },
+    {
+      "id": "evalops-47",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-47"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 96,
+        "b": 88
+      },
+      "expected": 8,
+      "round": 0
+    },
+    {
+      "id": "evalops-48",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-48"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          0.5,
+          1.5,
+          4
+        ]
+      },
+      "expected": 6,
+      "round": 0
+    },
+    {
+      "id": "evalops-50-1",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-50"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 4,
+        "den": 1
+      },
+      "expected": 4,
+      "round": 0
+    },
+    {
+      "id": "evalops-50-2",
+      "set": "ai-evals-llmops-practice",
+      "questions": [
+        "evalops-50"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 4,
+        "b": 1
+      },
+      "expected": 3,
+      "round": 0
+    },
+    {
+      "id": "examstrat-26-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-26"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 4,
+        "right": 3,
+        "wrong": 1
+      },
+      "expected": 0,
+      "round": 2
+    },
+    {
+      "id": "examstrat-26-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-26"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          0.25,
+          3
+        ]
+      },
+      "expected": 0.75,
+      "round": 2
+    },
+    {
+      "id": "examstrat-27-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-27"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 3,
+        "right": 3,
+        "wrong": 1
+      },
+      "expected": 0.33,
+      "round": 2
+    },
+    {
+      "id": "examstrat-27-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-27"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 2,
+        "den": 3
+      },
+      "expected": 0.67,
+      "round": 2
+    },
+    {
+      "id": "examstrat-28-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-28"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 4,
+        "right": 4,
+        "wrong": 1
+      },
+      "expected": 0.25,
+      "round": 2
+    },
+    {
+      "id": "examstrat-28-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-28"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 3,
+        "den": 4
+      },
+      "expected": 0.75,
+      "round": 2
+    },
+    {
+      "id": "examstrat-29-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-29"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 4,
+        "right": 2,
+        "wrong": 1
+      },
+      "expected": -0.25,
+      "round": 2
+    },
+    {
+      "id": "examstrat-29-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-29"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          0.25,
+          2
+        ]
+      },
+      "expected": 0.5,
+      "round": 1
+    },
+    {
+      "id": "examstrat-29-3",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-29"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 3,
+        "den": 4
+      },
+      "expected": 0.75,
+      "round": 2
+    },
+    {
+      "id": "examstrat-30",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-30"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 2,
+        "right": 2,
+        "wrong": 1
+      },
+      "expected": 0.5,
+      "round": 1
+    },
+    {
+      "id": "examstrat-31-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-31"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 5,
+        "right": 1,
+        "wrong": 0.25
+      },
+      "expected": 0,
+      "round": 2
+    },
+    {
+      "id": "examstrat-31-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-31"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 1,
+        "den": 5
+      },
+      "expected": 0.2,
+      "round": 1
+    },
+    {
+      "id": "examstrat-32-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-32"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 3,
+        "right": 1,
+        "wrong": 0.3333333333333333
+      },
+      "expected": 0.11,
+      "round": 2
+    },
+    {
+      "id": "examstrat-32-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-32"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          30,
+          0.1111111111111111
+        ]
+      },
+      "expected": 3.3,
+      "round": 1
+    },
+    {
+      "id": "examstrat-32-3",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-32"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 1,
+        "den": 9
+      },
+      "expected": 0.11,
+      "round": 2
+    },
+    {
+      "id": "examstrat-34-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-34"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          0.4,
+          0.25
+        ]
+      },
+      "expected": 0.1,
+      "round": 1
+    },
+    {
+      "id": "examstrat-34-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-34"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 0.6,
+        "b": 0.1
+      },
+      "expected": 0.5,
+      "round": 1
+    },
+    {
+      "id": "examstrat-36-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-36"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          90,
+          60
+        ]
+      },
+      "expected": 5400,
+      "round": 0
+    },
+    {
+      "id": "examstrat-36-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-36"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 5400,
+        "den": 120
+      },
+      "expected": 45,
+      "round": 0
+    },
+    {
+      "id": "examstrat-37-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-37"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 110,
+        "b": 10
+      },
+      "expected": 100,
+      "round": 0
+    },
+    {
+      "id": "examstrat-37-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-37"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 100,
+        "den": 100
+      },
+      "expected": 1,
+      "round": 0
+    },
+    {
+      "id": "examstrat-44-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-44"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          10,
+          0.3333333333333333
+        ]
+      },
+      "expected": 3.33,
+      "round": 2
+    },
+    {
+      "id": "examstrat-44-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-44"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 70,
+        "b": 3.3333333333333335
+      },
+      "expected": 66.67,
+      "round": 2
+    },
+    {
+      "id": "examstrat-45-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-45"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 210,
+        "den": 4
+      },
+      "expected": 52.5,
+      "round": 1
+    },
+    {
+      "id": "examstrat-45-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-45"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          52.5,
+          0.5
+        ]
+      },
+      "expected": 53,
+      "round": 0
+    },
+    {
+      "id": "examstrat-46-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-46"
+      ],
+      "op": "guessEV",
+      "params": {
+        "remaining": 4,
+        "right": 2,
+        "wrong": 1
+      },
+      "expected": -0.25,
+      "round": 2
+    },
+    {
+      "id": "examstrat-46-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-46"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          20,
+          0.25
+        ]
+      },
+      "expected": 5,
+      "round": 0
+    },
+    {
+      "id": "examstrat-47-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-47"
+      ],
+      "op": "mean",
+      "params": {
+        "values": [
+          62,
+          65,
+          61,
+          70,
+          67
+        ]
+      },
+      "expected": 65,
+      "round": 0
+    },
+    {
+      "id": "examstrat-47-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-47"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          62,
+          65,
+          61,
+          70,
+          67
+        ]
+      },
+      "expected": 325,
+      "round": 0
+    },
+    {
+      "id": "examstrat-48-1",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-48"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          40,
+          0.5
+        ]
+      },
+      "expected": 20,
+      "round": 0
+    },
+    {
+      "id": "examstrat-48-2",
+      "set": "exam-strategy-practice",
+      "questions": [
+        "examstrat-48"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          20,
+          0.2
+        ]
+      },
+      "expected": 4,
+      "round": 1
+    },
+    {
+      "id": "rrbgs-26",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-26"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 90000,
+        "den": 3600
+      },
+      "expected": 25,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-27",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-27"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 20,
+        "den": 5
+      },
+      "expected": 4,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-28",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-28"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          1200,
+          2
+        ]
+      },
+      "expected": 2400,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-29",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-29"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          50,
+          9.8
+        ]
+      },
+      "expected": 490,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-30",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-30"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          200,
+          15
+        ]
+      },
+      "expected": 3000,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-31",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-31"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 3000,
+        "den": 60
+      },
+      "expected": 50,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-32-1",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-32"
+      ],
+      "op": "kineticEnergy",
+      "params": {
+        "mass": 2,
+        "velocity": 3
+      },
+      "expected": 9,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-32-2",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-32"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          3,
+          3
+        ]
+      },
+      "expected": 9,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-33",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-33"
+      ],
+      "op": "potentialEnergy",
+      "params": {
+        "mass": 20,
+        "g": 9.8,
+        "height": 3
+      },
+      "expected": 588,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-34-1",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-34"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          4,
+          6
+        ]
+      },
+      "expected": 10,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-34-2",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-34"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 12,
+        "den": 10
+      },
+      "expected": 1.2,
+      "round": 1
+    },
+    {
+      "id": "rrbgs-35",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-35"
+      ],
+      "op": "parallelResistance",
+      "params": {
+        "values": [
+          6,
+          3
+        ]
+      },
+      "expected": 2,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-36",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-36"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          230,
+          5
+        ]
+      },
+      "expected": 1150,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-37-1",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-37"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          1.5,
+          4
+        ]
+      },
+      "expected": 6,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-37-2",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-37"
+      ],
+      "op": "ratio",
+      "params": {
+        "num": 1500,
+        "den": 1000
+      },
+      "expected": 1.5,
+      "round": 1
+    },
+    {
+      "id": "rrbgs-48",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-48"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 23,
+        "b": 11
+      },
+      "expected": 12,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-49",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-49"
+      ],
+      "op": "sum",
+      "params": {
+        "values": [
+          1,
+          1,
+          16
+        ]
+      },
+      "expected": 18,
+      "round": 0
+    },
+    {
+      "id": "rrbgs-59",
+      "set": "rrb-general-science-practice",
+      "questions": [
+        "rrbgs-59"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          10000,
+          0.1
+        ]
+      },
+      "expected": 1000,
+      "round": 0
+    },
+    {
+      "id": "cyb1-52-1",
+      "set": "cybersecurity-level-1",
+      "questions": [
+        "cyb1-52"
+      ],
+      "op": "product",
+      "params": {
+        "values": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 64,
+      "round": 0
+    },
+    {
+      "id": "cyb1-52-2",
+      "set": "cybersecurity-level-1",
+      "questions": [
+        "cyb1-52"
+      ],
+      "op": "difference",
+      "params": {
+        "a": 32,
+        "b": 26
+      },
+      "expected": 6,
+      "round": 0
+    }
+  ],
+  "sourced": [
+    {
+      "set": "seo-practice",
+      "question": "seo-30",
+      "values": [
+        50000,
+        50
+      ],
+      "source": "Google Search Central, Build and submit a sitemap (developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap, read 2027-01-01)",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "seo-practice",
+      "question": "seo-31",
+      "values": [
+        301,
+        302
+      ],
+      "source": "Google Search Central, Redirects and Google Search (developers.google.com/search/docs/crawling-indexing/301-redirects, read 2027-01-01)",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/301-redirects",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "seo-practice",
+      "question": "seo-41",
+      "values": [
+        200,
+        75
+      ],
+      "source": "web.dev, Web Vitals (web.dev/articles/vitals, updated 2024-10-31, read 2027-01-01)",
+      "url": "https://web.dev/articles/vitals",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "seo-practice",
+      "question": "seo-42",
+      "values": [
+        0.1
+      ],
+      "source": "web.dev, Web Vitals (web.dev/articles/vitals, updated 2024-10-31, read 2027-01-01)",
+      "url": "https://web.dev/articles/vitals",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "seo-practice",
+      "question": "seo-44",
+      "values": [
+        75
+      ],
+      "source": "web.dev, Web Vitals (web.dev/articles/vitals, updated 2024-10-31, read 2027-01-01)",
+      "url": "https://web.dev/articles/vitals",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-30",
+      "values": [
+        2
+      ],
+      "source": "Google Ads Help, About Target ROAS bidding (support.google.com/google-ads/answer/6268637, read 2027-01-01)",
+      "url": "https://support.google.com/google-ads/answer/6268637",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-31",
+      "values": [
+        30.4
+      ],
+      "source": "Google Ads Help, About Target ROAS bidding (support.google.com/google-ads/answer/6268637, read 2027-01-01)",
+      "url": "https://support.google.com/google-ads/answer/6268637",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-34",
+      "values": [
+        6
+      ],
+      "source": "Google Ads Help, About Ad Rank (support.google.com/google-ads/answer/1722122, read 2027-01-01)",
+      "url": "https://support.google.com/google-ads/answer/1722122",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-40",
+      "values": [
+        2023
+      ],
+      "source": "Google Analytics Help, Select attribution settings (support.google.com/analytics/answer/10596866, read 2027-01-01)",
+      "url": "https://support.google.com/analytics/answer/10596866",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-41",
+      "values": [
+        30,
+        1,
+        90
+      ],
+      "source": "Google Ads Help, About conversion windows (support.google.com/google-ads/answer/3123169, read 2027-01-01)",
+      "url": "https://support.google.com/google-ads/answer/3123169",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-42",
+      "values": [
+        14,
+        2,
+        360
+      ],
+      "source": "Google Analytics Help, Data retention (support.google.com/analytics/answer/7667196, read 2027-01-01)",
+      "url": "https://support.google.com/analytics/answer/7667196",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-43",
+      "values": [
+        10,
+        2
+      ],
+      "source": "Google Analytics Help, Engagement rate and bounce rate (support.google.com/analytics/answer/12195621, read 2027-01-01)",
+      "url": "https://support.google.com/analytics/answer/12195621",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-44",
+      "values": [
+        10
+      ],
+      "source": "Google Analytics Help, Engagement rate and bounce rate (support.google.com/analytics/answer/12195621, read 2027-01-01)",
+      "url": "https://support.google.com/analytics/answer/12195621",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "paid-ads-analytics-practice",
+      "question": "paa-46",
+      "values": [
+        30
+      ],
+      "source": "Google Analytics Help, About Analytics sessions (support.google.com/analytics/answer/9191807, read 2027-01-01)",
+      "url": "https://support.google.com/analytics/answer/9191807",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "content-email-practice",
+      "question": "cep-26",
+      "values": [
+        5000
+      ],
+      "source": "Google Workspace Admin Help, Email sender guidelines (support.google.com/a/answer/81126, read 2027-01-01)",
+      "url": "https://support.google.com/a/answer/81126",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "content-email-practice",
+      "question": "cep-27",
+      "values": [
+        8058
+      ],
+      "source": "RFC 8058, Signaling One-Click Functionality for List Email Headers (rfc-editor.org, January 2017, read 2027-01-01)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8058",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "content-email-practice",
+      "question": "cep-28",
+      "values": [
+        0.1,
+        0.3
+      ],
+      "source": "Google Workspace Admin Help, Email sender guidelines (support.google.com/a/answer/81126, read 2027-01-01)",
+      "url": "https://support.google.com/a/answer/81126",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "content-email-practice",
+      "question": "cep-29",
+      "values": [
+        48
+      ],
+      "source": "Google Workspace Admin Help, Email sender guidelines FAQ (support.google.com/a/answer/14229414, read 2027-01-01)",
+      "url": "https://support.google.com/a/answer/14229414",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "content-email-practice",
+      "question": "cep-29",
+      "values": [
+        2
+      ],
+      "source": "Yahoo Sender Hub, Sender best practices (senders.yahooinc.com/best-practices, read 2027-01-01)",
+      "url": "https://senders.yahooinc.com/best-practices/",
+      "read": "2027-01-01"
+    },
+    {
+      "set": "ml-fundamentals-practice",
+      "question": "ml-48",
+      "values": [
+        0.5
+      ],
+      "source": "scikit-learn user guide, linear models, logistic regression (scikit-learn.org/stable, read 2027-01-01)",
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+      "read": "2027-01-01"
+    }
+  ]
+}

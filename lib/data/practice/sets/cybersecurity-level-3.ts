@@ -2,12 +2,15 @@
 // Cybersecurity & Ethical Hacking track (/roadmaps/cybersecurity-ethical-
 // hacking). Written by SynfraCore — not from any vendor course, exam dump or
 // the lesson text (validate:practice checks for 10-word overlaps with every
-// lesson). Ten questions per module (14–17, 40 in total); each module page
+// lesson). Fifteen questions per module (14–17, 60 in total since PRAC1 C5); each module page
 // shows the questions whose `domain` matches its practiceDomain in
 // lib/data/tracks/cybersecurity.ts. No question is a real exam question.
 // Cloud facts: AWS, Microsoft and Google Cloud official pages. ATT&CK facts:
 // attack.mitre.org (content v20.1). Windows event IDs: Microsoft Learn, as
 // verified for Levels 1–2. No salary figures anywhere — see Module 17.
+// PRAC1 C5 (2027-01-01): questions 41–60 added as original scenario questions;
+// every number in them is proven in scripts/fixtures/practice-numbers.json
+// (recomputed by test:practice-numbers) or by a dated source listed below.
 import type { PracticeSet } from "../types";
 
 const M14 = "Module 14 — Cloud security testing concepts";
@@ -21,7 +24,7 @@ export const cybersecurityLevel3Practice: PracticeSet = {
   academy: "security",
   technology: "ethical-hacking",
   level: "Advanced",
-  lastVerified: "2026-12-14",
+  lastVerified: "2027-01-01",
   sources: [
     { label: "AWS — Shared Responsibility Model", url: "https://aws.amazon.com/compliance/shared-responsibility-model/" },
     { label: "AWS — Penetration Testing policy", url: "https://aws.amazon.com/security/penetration-testing/" },
@@ -505,6 +508,266 @@ export const cybersecurityLevel3Practice: PracticeSet = {
       ],
       correct: 3,
       explanation: "Real adverts show which skills and certifications employers in your area actually ask for. A gap analysis turns that into a focused plan instead of scattered effort.",
+    },
+    {
+      id: "cyb3-41",
+      domain: "Module 14 — Cloud security testing concepts",
+      question: "A storage bucket holding customer invoices turns out to be readable by anyone on the internet. What should happen first?",
+      options: [
+        "Block public access, then review the access logs for downloads",
+        "Rename the bucket so that it is much harder for outsiders to find",
+        "Post a notice inside the bucket asking people not to read it",
+        "Wait until the next quarterly review before making changes",
+      ],
+      correct: 0,
+      explanation: "Contain first by removing public access. Then check the logs to learn what was read and by whom, which decides whether customers must be told.",
+    },
+    {
+      id: "cyb3-42",
+      domain: "Module 14 — Cloud security testing concepts",
+      question: "A cloud access key is found committed to a public code repository. What is the right order of actions?",
+      options: [
+        "Delete the commit and assume nobody saw the key in time",
+        "Keep the key in use, but make the whole repository private from now on",
+        "Disable the key, issue a new one, then review what it did",
+        "Email the key's owner and wait for them to reply first",
+      ],
+      correct: 2,
+      explanation: "Public keys can be copied within minutes. Disable it first, replace it, then read the audit logs for any use you do not recognise.",
+    },
+    {
+      id: "cyb3-43",
+      domain: "Module 14 — Cloud security testing concepts",
+      question: "A small company uses its cloud root account for everyday admin work. What is the best recommendation?",
+      options: [
+        "Share the root password with the whole team to save time",
+        "Protect root with MFA and use named admin accounts daily",
+        "Remove every other account so root is the only one left",
+        "Write the root password in the project's README file",
+      ],
+      correct: 1,
+      explanation: "The root account can do anything and is hard to limit. Lock it away with strong MFA, and give each admin their own traceable account.",
+    },
+    {
+      id: "cyb3-44",
+      domain: "Module 14 — Cloud security testing concepts",
+      question: "A cloud firewall rule allows SSH from 0.0.0.0/0 to every server. What is the recommended fix?",
+      options: [
+        "Leave it open, since SSH always needs a password anyway",
+        "Change SSH to a different port and keep it open to all",
+        "Open every other port to everyone too, so the rules stay consistent",
+        "Limit SSH to known admin addresses or a managed access service",
+      ],
+      correct: 3,
+      explanation: "Open to all means anyone on the internet can try to log in. Restricting the source, or using a managed session service, shrinks that exposure.",
+    },
+    {
+      id: "cyb3-45",
+      domain: "Module 14 — Cloud security testing concepts",
+      question: "Why do many organisations send cloud audit logs to a separate, locked-down account?",
+      options: [
+        "An intruder in production cannot easily delete them",
+        "Logs cost nothing at all when stored in another account",
+        "It makes the logs easier for the public to read",
+        "Cloud providers forbid keeping logs in production",
+      ],
+      correct: 0,
+      explanation: "Attackers often try to erase their tracks. Logs held in an account they do not control survive, so investigators can still see what happened.",
+    },
+    {
+      id: "cyb3-46",
+      domain: "Module 15 — The blue-team view",
+      question: "An infected laptop has been isolated from the network. In a standard incident-response process, what comes next?",
+      options: [
+        "Reconnect it straight away so the user can keep working",
+        "Close the ticket, since isolation ends the incident",
+        "Wipe the logs so the incident does not spread further",
+        "Remove the cause, restore safely and keep monitoring",
+      ],
+      correct: 3,
+      explanation: "Containment is followed by eradication and recovery. Watch the restored system closely, then hold a lessons-learned review.",
+    },
+    {
+      id: "cyb3-47",
+      domain: "Module 15 — The blue-team view",
+      question: "A responder must collect evidence from a running, compromised server. What should usually be captured first?",
+      options: [
+        "Printed copies of the server's manual",
+        "Memory, since it is lost at shutdown",
+        "The server's disk, after powering off",
+        "Nothing until the server is rebuilt",
+      ],
+      correct: 1,
+      explanation: "Collect the most volatile evidence first. Running processes and network connections in memory vanish at power-off, while disk data stays.",
+    },
+    {
+      id: "cyb3-48",
+      domain: "Module 15 — The blue-team view",
+      question: "Why does a responder record a hash of each evidence file at the time it is collected?",
+      options: [
+        "To make the evidence files smaller to store",
+        "To hide the evidence from the other analysts",
+        "To show later that the files were not changed",
+        "To make the files open faster in later reviews",
+      ],
+      correct: 2,
+      explanation: "A matching hash later proves integrity. With a chain-of-custody record, it lets the evidence be trusted in a report or in court.",
+    },
+    {
+      id: "cyb3-49",
+      domain: "Module 15 — The blue-team view",
+      question: "Endpoint telemetry shows a word-processor document starting a script interpreter on a user's PC. How should the analyst treat this?",
+      options: [
+        "As suspicious: isolate the PC and investigate",
+        "As normal: documents often launch scripts",
+        "As a printer fault that needs a new driver",
+        "As user error, so close the alert at once",
+      ],
+      correct: 0,
+      explanation: "Office documents rarely need to start script interpreters. That parent-child process pattern is a common sign of a malicious attachment.",
+    },
+    {
+      id: "cyb3-50",
+      domain: "Module 15 — The blue-team view",
+      question: "A threat-intelligence feed shares a domain used by a current phishing campaign. What is the most useful response?",
+      options: [
+        "Visit the domain to see what it looks like",
+        "Search past DNS and proxy logs for it, and block it",
+        "Ignore it unless a user reports an email",
+        "Post the domain on social media, with a warning for everyone",
+      ],
+      correct: 1,
+      explanation: "Searching history finds anyone who already contacted it, and blocking stops new contact. Use indicators to hunt as well as to prevent.",
+    },
+    {
+      id: "cyb3-51",
+      domain: "Module 16 — Capstone assessment",
+      question: "Who is the executive summary of a capstone assessment report mainly written for?",
+      options: [
+        "Attackers who want a list of targets",
+        "Students who want a walkthrough",
+        "Managers who need the risks and actions",
+        "Only the person who ran the tests",
+      ],
+      correct: 2,
+      explanation: "The summary states overall risk, the most serious findings and the actions needed, in plain language. Technical detail belongs in the findings section.",
+    },
+    {
+      id: "cyb3-52",
+      domain: "Module 16 — Capstone assessment",
+      question: "A capstone finding says \"the service is insecure\" with no evidence attached. What is wrong with it?",
+      options: [
+        "It is too long for a report finding",
+        "It uses too much technical detail",
+        "Nothing, since readers always take the tester's word for it",
+        "Readers cannot verify it or repeat the check",
+      ],
+      correct: 3,
+      explanation: "Each finding needs evidence, such as a screenshot or log line with the time, plus clear steps to confirm it, without exposing secrets.",
+    },
+    {
+      id: "cyb3-53",
+      domain: "Module 16 — Capstone assessment",
+      question: "During your own lab assessment, a check unexpectedly crashes the target VM. What should you do?",
+      options: [
+        "Stop, note what happened, restore the snapshot and report it",
+        "Keep going with the plan and leave the crash out of the report entirely",
+        "Run the same check again many times to be sure of it",
+        "Blame the virtual machine software and say nothing",
+      ],
+      correct: 0,
+      explanation: "Follow your stop rule. An unplanned outage is itself a finding about stability, and recording it keeps the report honest.",
+    },
+    {
+      id: "cyb3-54",
+      domain: "Module 16 — Capstone assessment",
+      question: "Which recommendation in a report is most useful to the system owner?",
+      options: [
+        "\"Improve security generally across every system\"",
+        "\"Buy the most expensive security product available\"",
+        "A specific fix, with an owner and a way to check it",
+        "\"Consider looking into this at some point in future\"",
+      ],
+      correct: 2,
+      explanation: "A good recommendation says exactly what to change and who should do it. It also says how to confirm that the fix worked.",
+    },
+    {
+      id: "cyb3-55",
+      domain: "Module 16 — Capstone assessment",
+      question: "How should a finished capstone report that holds lab findings be stored and shared?",
+      options: [
+        "Posted publicly so anyone can learn from every detail",
+        "Encrypted, and shared only with people who need it",
+        "Emailed to every contact in your address book at once",
+        "Printed and left on a shared desk for anyone to read",
+      ],
+      correct: 1,
+      explanation: "Reports describe weaknesses. Even for a lab, practise the professional habit of handling them as confidential documents.",
+    },
+    {
+      id: "cyb3-56",
+      domain: "Module 17 — Security careers",
+      question: "In an interview, you are asked about a tool you have only read about. What is the best answer?",
+      options: [
+        "Claim years of hands-on experience with the tool",
+        "Refuse to answer and move to another topic",
+        "Change the subject to a tool you prefer",
+        "Say so honestly and explain how you would learn it",
+      ],
+      correct: 3,
+      explanation: "Interviewers value honesty and a learning plan. Overstated skills are usually exposed by a follow-up question or in the first weeks of the job.",
+    },
+    {
+      id: "cyb3-57",
+      domain: "Module 17 — Security careers",
+      question: "Which home-lab evidence would most impress a hiring manager for a SOC analyst role?",
+      options: [
+        "A write-up of detections you built and tested",
+        "A list of every tool you have downloaded",
+        "A screenshot of a very large monitor",
+        "A certificate of attendance for one short online webinar",
+      ],
+      correct: 0,
+      explanation: "SOC work is about spotting and explaining activity. Showing a rule, the test that triggered it and how you tuned it proves the actual skill.",
+    },
+    {
+      id: "cyb3-58",
+      domain: "Module 17 — Security careers",
+      question: "How can a security professional in India keep up with current threats and advisories?",
+      options: [
+        "Rely only on what they learned in college",
+        "Read old forum posts from a decade ago",
+        "Wait for friends to mention new threats",
+        "Follow CERT-In and vendor security advisories",
+      ],
+      correct: 3,
+      explanation: "CERT-In is India's national computer emergency response team. Its advisories, with vendor bulletins, flag threats and patches that matter now.",
+    },
+    {
+      id: "cyb3-59",
+      domain: "Module 17 — Security careers",
+      question: "A recruiter asks you to bring logs from your current employer to prove your skills. What should you do?",
+      options: [
+        "Bring the logs, but hide the company's name",
+        "Decline, and use your own lab data instead",
+        "Send a few logs, as long as they are short",
+        "Agree, since the recruiter will keep them safe",
+      ],
+      correct: 1,
+      explanation: "Employer data belongs to the employer, and sharing it can break contracts and law. Your own lab work shows the same skills without that risk.",
+    },
+    {
+      id: "cyb3-60",
+      domain: "Module 17 — Security careers",
+      question: "An L1 SOC analyst escalates an alert. What makes the escalation note most useful to the next tier?",
+      options: [
+        "A single word such as \"suspicious\"",
+        "The analyst's own guess about it, with no evidence attached at all",
+        "What was seen, when, the evidence and the checks already done",
+        "A request to look at it sometime",
+      ],
+      correct: 2,
+      explanation: "Clear notes save the next analyst from repeating work. Include times, hosts, users, log references and what has already been ruled out.",
     },
   ],
 };

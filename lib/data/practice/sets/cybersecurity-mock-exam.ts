@@ -1,7 +1,8 @@
 // SEC1 Stage 3: the timed mock exam for the Cybersecurity & Ethical Hacking
 // career track (/roadmaps/cybersecurity-ethical-hacking/mock-exam). 60 NEW
 // original questions written by SynfraCore — none is copied or reworded
-// from the 170 questions in cybersecurity-level-1/2/3, from the lesson text
+// from the 170 questions then in cybersecurity-level-1/2/3 (the 30 added in
+// PRAC1 C5 were checked against this exam in turn), from the lesson text
 // (validate:practice checks 10-word overlaps with every lesson and rejects
 // duplicate question text across all sets), from a vendor course or from
 // any exam dump. No question is a real exam question.

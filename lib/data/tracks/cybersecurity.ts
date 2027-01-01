@@ -3,8 +3,9 @@
 // page at /roadmaps/<track>/<module>, rendered by
 // app/roadmaps/[slug]/[module]/page.tsx from a markdown file under its
 // home topic's content folder (public/content/<contentPath>.md). The
-// module's 10 practice questions are the questions in the level's practice
-// set whose `domain` equals the module's `practiceDomain`.
+// module's practice questions are the questions in the level's practice
+// set whose `domain` equals the module's `practiceDomain` (12 per module in
+// Level 1, 10 in Level 2, 15 in Level 3, since PRAC1 C5).
 //
 // Level 1 (modules 1–5), Level 2 (modules 6–13) and Level 3 (modules
 // 14–17) are written (see docs/OPERATIONAL-GUIDE.md, "Cybersecurity track").

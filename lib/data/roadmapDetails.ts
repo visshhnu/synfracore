@@ -501,7 +501,7 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
     ],
     nextSteps: {
       learn: [{ label: "Security Engineer roadmap", href: "/roadmaps/security-engineer" }],
-      practice: [{ label: "Cybersecurity Level 1 Practice (50 questions)", href: "/practice/cybersecurity-level-1" }, { label: "Cybersecurity Level 2 Practice (80 questions)", href: "/practice/cybersecurity-level-2" }, { label: "Cybersecurity Level 3 Practice (40 questions)", href: "/practice/cybersecurity-level-3" }],
+      practice: [{ label: "Cybersecurity Level 1 Practice (60 questions)", href: "/practice/cybersecurity-level-1" }, { label: "Cybersecurity Level 2 Practice (80 questions)", href: "/practice/cybersecurity-level-2" }, { label: "Cybersecurity Level 3 Practice (60 questions)", href: "/practice/cybersecurity-level-3" }],
       interview: { label: "Security Engineer Interview Prep", href: "/interview/security-engineer" },
       resume: true,
     },
