@@ -77,7 +77,7 @@ BACK END (billing and collections):
 
 KEY METRICS:
   Days in AR: lower is better (< 40 days target)
-  Clean claim rate: claims paid without correction on first submission (> 95%)
+  Clean claim rate: claims paid without correction on first submission (higher is better)
   Denial rate: percentage denied (< 5% target)
   Net collection rate: actual collections vs net collectible
   DNFB (discharged not final billed): tracks coding backlog

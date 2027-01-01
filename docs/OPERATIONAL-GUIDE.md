@@ -623,8 +623,12 @@ gate every branch must pass before it can be fast-forwarded to `main`.
     YoY, CAGR), or CAGR next to market/industry/sector, fails in the ts/tsx
     files and in every `public/content` markdown file unless the same line
     names a source and a year ("Source: NASSCOM, 2025"). Interest-rate
-    arithmetic ("10% per annum") is not caught. `--self-test` runs 9
-    in-memory cases.
+    arithmetic ("10% per annum") is not caught. **Salary figures
+    (LESSON17):** shorthand ₹…L / ₹…K / ₹…Cr / $…K on a line with a pay
+    word (salary, CTC, stipend, package, compensation, earn…, wage, /mo,
+    per month, LPA) fails unless the line names a source and a year;
+    market sizes ("₹30L crore") and fines or tax limits are not caught.
+    `--self-test` runs 17 in-memory cases.
 36. **`check:page-trust`** — guards `data/page-trust.json`, the data
     behind the "Sources · Last checked · Expert review" line
     (`components/trust/TrustLine.tsx`): every path is a real route, every
@@ -4224,8 +4228,33 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
-- **Open (2027-01-01) — LESSON16, small healthcare follow-up** on
-  `fix/lesson16-small` from main 0a441fb, not merged (owner, from the
+- **Open (2027-01-01) — LESSON17, unsourced claims** on
+  `fix/lesson17-claims` from main 793ae26 (owner). Every changed sentence
+  listed before/after in the LESSON17 report; every removed value logged
+  in `data/fact-corrections.json` (32 entries, including the 23 career
+  salary values).
+  - (1) `healthcare/mock-exams/interview.md` (a lesson page; the BCHHC
+    question-bank tables and PDF untouched): both "ACCURACY: 95%+" lines
+    now use the employer-target line.
+  - (2) `/career`: all 26 salary values removed (none had a named, dated
+    source); every card says "Pay varies by city, company and experience;
+    check current job listings".
+  - (3) `healthcare-admin` cheatsheets (clean claim, net collection,
+    practice collection rate) and certification (clean claim): the
+    "> 95%" benchmarks removed; readers set targets from a current, dated
+    MGMA/HFMA benchmark.
+  - (4) `check:overclaims` flags salary figures (guard 35).
+  - **Flagged, not changed:** full-rupee monthly salaries with no named
+    source (RBI Grade B "(all-in, 2024)", CA/AIBE stipends, judiciary,
+    BSNL JTO) in 8 finance/law/telecom lessons, not caught by the
+    shorthand-only rule; mock-exams/interview.md still has
+    "PRODUCTIVITY: 60-100 charts/day" and "SALARY: $40,000-…" lines;
+    other healthcare-admin benchmarks (days in AR, denial rate, margins,
+    ALOS, revenue per FTE) are unsourced; `/career` "demand" badges and
+    cluster descriptions ("highest-paying", "₹30L crore agriculture
+    sector") are unsourced.
+- **Merged (2027-01-01, main 793ae26) — LESSON16, small healthcare follow-up** on
+  `fix/lesson16-small` from main 0a441fb, fast-forwarded (owner, from the
   LESSON15 review). Every changed sentence is listed before/after in the
   LESSON16 report.
   - (1) `icd-10-cm/overview`: the E11.3- example (a combination code, not

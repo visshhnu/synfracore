@@ -46,9 +46,9 @@ OPERATIONS:
 ```
 REVENUE CYCLE:
   Days in AR: < 40 days (excellent < 30 days)
-  Clean claim rate: > 95%
+  Clean claim rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)
   Denial rate: < 5% (excellent < 2%)
-  Net collection rate: > 95%
+  Net collection rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)
   Cost to collect: < 3% of net revenue
 
 HOSPITAL OPERATIONS:
@@ -60,7 +60,7 @@ HOSPITAL OPERATIONS:
 
 PHYSICIAN PRACTICE:
   Revenue per physician FTE: $400,000-$800,000 (varies by specialty)
-  Collection rate: > 95% of net charges
+  Collection rate (of net charges): higher is better; benchmark to current MGMA survey data
   Days in AR: < 30 days
   Cost per RVU: benchmark to MGMA survey data
 ```

@@ -27,6 +27,12 @@
 // NASSCOM, 2025", "according to the BLS (2024)"). Interest-rate arithmetic
 // ("10% per annum") has no growth word next to it and is not caught.
 //
+// LESSON17 (2027-01-01): salary figures in shorthand (₹8L, ₹1.5L, ₹56K,
+// ₹1Cr, $45K) on a line about pay (salary, CTC, stipend, package,
+// compensation, earn…, wage, /mo, per month, LPA) fail in the same files
+// unless the line names a source and a year. "₹30L crore" (market size)
+// and amounts with no pay word (fines, tax limits) are not caught.
+//
 // Branch-independent: reads only the current working tree.
 // Run with: npm run check:overclaims (self-test: --self-test, in memory only)
 
@@ -91,6 +97,17 @@ export function growthClaims(text) {
   return out;
 }
 
+const SALARY_FIG_RE = /₹\s?\d+(?:[.,]\d+)?\s?(?:L|K|Cr)\b(?!\s?crore)|\$\s?\d+(?:\.\d+)?\s?K\b/g;
+const PAY_WORD_RE = /\b(?:salary|salaries|CTC|stipend|package|compensation|earn\w*|wages?)\b|\/mo\b|per month|\bLPA\b/i;
+export function salaryClaims(text) {
+  const out = [];
+  text.split("\n").forEach((line, i) => {
+    if (!PAY_WORD_RE.test(line) || SOURCED_RE.test(line)) return;
+    for (const m of line.matchAll(SALARY_FIG_RE)) out.push({ line: i + 1, match: m[0] });
+  });
+  return out;
+}
+
 if (process.argv.includes("--self-test")) {
   const cases = [
     ["India's healthcare outsourcing industry grows 8%/year", 1],
@@ -103,8 +120,20 @@ if (process.argv.includes("--self-test")) {
     ["R = 10% per annum.", 0],
     ["At age 60 (@12% CAGR): 2.89 crore", 0],
   ];
+  const salaryCases = [
+    ['salary: "₹8L–₹35L", demand: "Very High"', 2],
+    ["Medical coder salary ₹3L–₹12L (India) | $45K–$85K (remote)", 4],
+    ["Stipend ₹56K–₹2.5L/mo + perks", 2],
+    ["Freshers earn about ₹1Cr+ at top firms", 1],
+    ["Median salary ₹6L (Source: AmbitionBox, 2026)", 0],
+    ["Tax deduction up to ₹1.5L under 80C", 0],
+    ["India's ₹30L crore agriculture sector", 0],
+    ["False Claims Act: $10K-$50K per false claim", 0],
+  ];
   let bad = 0;
   for (const [t, want] of cases) { const got = growthClaims(t).length; if (got !== want) { bad++; console.log(`  FAIL: "${t}" — ${got} hit(s), want ${want}`); } }
+  for (const [t, want] of salaryCases) { const got = salaryClaims(t).length; if (got !== want) { bad++; console.log(`  FAIL: "${t}" — ${got} hit(s), want ${want}`); } }
+  cases.push(...salaryCases);
   console.log(bad ? `check:overclaims self-test — ${bad} failed` : `check:overclaims self-test — ${cases.length} cases passed.`);
   process.exit(bad ? 1 : 0);
 }
@@ -187,6 +216,7 @@ for (const filePath of growthFiles) {
   const raw = readFileSync(filePath, "utf8");
   const text = relPath.endsWith(".md") ? stripMdCode(raw) : stripTsComments(raw);
   for (const h of growthClaims(text)) failures.push(`${relPath}:${h.line}: "${h.match}" (growth rate with no named, dated source on the line)`);
+  for (const h of salaryClaims(text)) failures.push(`${relPath}:${h.line}: "${h.match}" (salary figure with no named, dated source on the line)`);
 }
 
 // CC-TASK-P1 Part 4: pricing wording. About and Terms may say that

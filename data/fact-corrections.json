@@ -37214,5 +37214,261 @@
     "source": "No named, dated salary or accuracy-benchmark source was read; salary ranges and the 95% accuracy figure removed per the LESSON15 coder review (LESSON16). Readers are pointed to a current AAPC/AHIMA salary survey or live listings, and told to ask the employer for its accuracy target.",
     "date": "2027-01-01",
     "note": "LESSON16 (2027-01-01): small healthcare follow-up from the LESSON15 review; before/after listed in the LESSON16 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/certification.md",
+    "old": "```\nFRONT END (access management):\n  Scheduling, registration, insurance verification\n  Pre-authorization for procedures\n  Financial counseling and payment plans\n  Point-of-service collections\n\nMIDDLE (clinical and coding):\n  Medical documentation by providers\n  Clinical documentation improvement (CDI)\n  Medical coding (ICD-10-CM, CPT, DRGs)\n  Charge capture — ensure all billable services recorded\n\nBACK END (billing and collections):\n  Claim submission (electronic 837 transaction)\n  Remittance processing (835 ERA)\n  Denial management and appeals\n  Bad debt and charity care write-offs\n  Outsourced vs in-house billing decisions\n\nKEY METRICS:\n  Days in AR: lower is better (< 40 days target)\n  Clean claim rate: claims paid without correction on first submission (> 95%)\n  Denial rate: percentage denied (< 5% target)\n  Net collection rate: actual collections vs net collectible\n  DNFB (discharged not final billed): tracks coding backlog\n```",
+    "context": "```\nFRONT END (access management):\n  Scheduling, registration, insurance verification\n  Pre-authorization for procedures\n  Financial counseling and payment plans\n  Point-of-service collections\n\nMIDDLE (clinical and coding):\n  Medical documentation by providers\n  Clinical documentation improvement (CDI)\n  Medical coding (ICD-10-CM, CPT, DRGs)\n  Charge capture — ensure all billable services recorded\n\nBACK END (billing and collections):\n  Claim submission (electronic 837 transaction)\n  Remittance processing (835 ERA)\n  Denial management and appeals\n  Bad debt and charity care write-offs\n  Outsourced vs in-house billing decisions\n\nKEY METRICS:\n  Days in AR: lower is better (< 40 days target)\n  Clean claim rate: claims paid without correction on first submission (> 95%)\n  Denial rate: percentage denied (< 5% target)\n  Net collection rate: actual collections vs net collectible\n  DNFB (discharged not final billed): tracks coding backlog\n```",
+    "source": "No named, dated source for the > 95% clean-claim / collection-rate benchmarks; removed per the LESSON16 review (LESSON17). Readers set targets from a current, dated benchmark (MGMA or HFMA).",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/certification.md",
+    "old": "95%",
+    "context": "  Clean claim rate: claims paid without correction on first submission (> 95%)",
+    "source": "No named, dated source for the > 95% clean-claim / collection-rate benchmarks; removed per the LESSON16 review (LESSON17). Readers set targets from a current, dated benchmark (MGMA or HFMA).",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/certification.md",
+    "new": "```\nFRONT END (access management):\n  Scheduling, registration, insurance verification\n  Pre-authorization for procedures\n  Financial counseling and payment plans\n  Point-of-service collections\n\nMIDDLE (clinical and coding):\n  Medical documentation by providers\n  Clinical documentation improvement (CDI)\n  Medical coding (ICD-10-CM, CPT, DRGs)\n  Charge capture — ensure all billable services recorded\n\nBACK END (billing and collections):\n  Claim submission (electronic 837 transaction)\n  Remittance processing (835 ERA)\n  Denial management and appeals\n  Bad debt and charity care write-offs\n  Outsourced vs in-house billing decisions\n\nKEY METRICS:\n  Days in AR: lower is better (< 40 days target)\n  Clean claim rate: claims paid without correction on first submission (higher is better)\n  Denial rate: percentage denied (< 5% target)\n  Net collection rate: actual collections vs net collectible\n  DNFB (discharged not final billed): tracks coding backlog\n```",
+    "context": "```\nFRONT END (access management):\n  Scheduling, registration, insurance verification\n  Pre-authorization for procedures\n  Financial counseling and payment plans\n  Point-of-service collections\n\nMIDDLE (clinical and coding):\n  Medical documentation by providers\n  Clinical documentation improvement (CDI)\n  Medical coding (ICD-10-CM, CPT, DRGs)\n  Charge capture — ensure all billable services recorded\n\nBACK END (billing and collections):\n  Claim submission (electronic 837 transaction)\n  Remittance processing (835 ERA)\n  Denial management and appeals\n  Bad debt and charity care write-offs\n  Outsourced vs in-house billing decisions\n\nKEY METRICS:\n  Days in AR: lower is better (< 40 days target)\n  Clean claim rate: claims paid without correction on first submission (higher is better)\n  Denial rate: percentage denied (< 5% target)\n  Net collection rate: actual collections vs net collectible\n  DNFB (discharged not final billed): tracks coding backlog\n```",
+    "source": "No named, dated source for the > 95% clean-claim / collection-rate benchmarks; removed per the LESSON16 review (LESSON17). Readers set targets from a current, dated benchmark (MGMA or HFMA).",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/cheatsheets.md",
+    "old": "```\nREVENUE CYCLE:\n  Days in AR: < 40 days (excellent < 30 days)\n  Clean claim rate: > 95%\n  Denial rate: < 5% (excellent < 2%)\n  Net collection rate: > 95%\n  Cost to collect: < 3% of net revenue\n\nHOSPITAL OPERATIONS:\n  Operating margin: 3-5% (nonprofit community hospital)\n  Occupancy rate: 75-85% (optimal efficiency)\n  ALOS: 4-5 days (national average acute care)\n  CMI: compare to peers — higher CMI = more complex patients = more revenue\n  Nurse-to-patient ratio: 1:5 med/surg | 1:2 ICU\n\nPHYSICIAN PRACTICE:\n  Revenue per physician FTE: $400,000-$800,000 (varies by specialty)\n  Collection rate: > 95% of net charges\n  Days in AR: < 30 days\n  Cost per RVU: benchmark to MGMA survey data\n```",
+    "context": "```\nREVENUE CYCLE:\n  Days in AR: < 40 days (excellent < 30 days)\n  Clean claim rate: > 95%\n  Denial rate: < 5% (excellent < 2%)\n  Net collection rate: > 95%\n  Cost to collect: < 3% of net revenue\n\nHOSPITAL OPERATIONS:\n  Operating margin: 3-5% (nonprofit community hospital)\n  Occupancy rate: 75-85% (optimal efficiency)\n  ALOS: 4-5 days (national average acute care)\n  CMI: compare to peers — higher CMI = more complex patients = more revenue\n  Nurse-to-patient ratio: 1:5 med/surg | 1:2 ICU\n\nPHYSICIAN PRACTICE:\n  Revenue per physician FTE: $400,000-$800,000 (varies by specialty)\n  Collection rate: > 95% of net charges\n  Days in AR: < 30 days\n  Cost per RVU: benchmark to MGMA survey data\n```",
+    "source": "No named, dated source for the > 95% clean-claim / collection-rate benchmarks; removed per the LESSON16 review (LESSON17). Readers set targets from a current, dated benchmark (MGMA or HFMA).",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/cheatsheets.md",
+    "old": "95%",
+    "context": "  Clean claim rate: > 95%",
+    "source": "No named, dated source for the > 95% clean-claim / collection-rate benchmarks; removed per the LESSON16 review (LESSON17). Readers set targets from a current, dated benchmark (MGMA or HFMA).",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/healthcare-admin/cheatsheets.md",
+    "new": "```\nREVENUE CYCLE:\n  Days in AR: < 40 days (excellent < 30 days)\n  Clean claim rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)\n  Denial rate: < 5% (excellent < 2%)\n  Net collection rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)\n  Cost to collect: < 3% of net revenue\n\nHOSPITAL OPERATIONS:\n  Operating margin: 3-5% (nonprofit community hospital)\n  Occupancy rate: 75-85% (optimal efficiency)\n  ALOS: 4-5 days (national average acute care)\n  CMI: compare to peers — higher CMI = more complex patients = more revenue\n  Nurse-to-patient ratio: 1:5 med/surg | 1:2 ICU\n\nPHYSICIAN PRACTICE:\n  Revenue per physician FTE: $400,000-$800,000 (varies by specialty)\n  Collection rate (of net charges): higher is better; benchmark to current MGMA survey data\n  Days in AR: < 30 days\n  Cost per RVU: benchmark to MGMA survey data\n```",
+    "context": "```\nREVENUE CYCLE:\n  Days in AR: < 40 days (excellent < 30 days)\n  Clean claim rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)\n  Denial rate: < 5% (excellent < 2%)\n  Net collection rate: higher is better; set the target from a current, dated benchmark (e.g. MGMA or HFMA)\n  Cost to collect: < 3% of net revenue\n\nHOSPITAL OPERATIONS:\n  Operating margin: 3-5% (nonprofit community hospital)\n  Occupancy rate: 75-85% (optimal efficiency)\n  ALOS: 4-5 days (national average acute care)\n  CMI: compare to peers — higher CMI = more complex patients = more revenue\n  Nurse-to-patient ratio: 1:5 med/surg | 1:2 ICU\n\nPHYSICIAN PRACTICE:\n  Revenue per physician FTE: $400,000-$800,000 (varies by specialty)\n  Collection rate (of net charges): higher is better; benchmark to current MGMA survey data\n  Days in AR: < 30 days\n  Cost per RVU: benchmark to MGMA survey data\n```",
+    "source": "No named, dated source for the > 95% clean-claim / collection-rate benchmarks; removed per the LESSON16 review (LESSON17). Readers set targets from a current, dated benchmark (MGMA or HFMA).",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/mock-exams/interview.md",
+    "old": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: 95%+ required | monitored through QA audits\nSALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "context": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: 95%+ required | monitored through QA audits\nSALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "source": "No named, dated source for a 95% coder-accuracy benchmark; removed per the LESSON16 review (LESSON17), same wording as the other healthcare interview tabs: ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/mock-exams/interview.md",
+    "old": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: 95%+ | tracked by QA auditors monthly\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "context": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: 95%+ | tracked by QA auditors monthly\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "source": "No named, dated source for a 95% coder-accuracy benchmark; removed per the LESSON16 review (LESSON17), same wording as the other healthcare interview tabs: ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/mock-exams/interview.md",
+    "new": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nSALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "context": "```\nTOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nSALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level\nCERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health\n```",
+    "source": "No named, dated source for a 95% coder-accuracy benchmark; removed per the LESSON16 review (LESSON17), same wording as the other healthcare interview tabs: ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "public/content/healthcare/mock-exams/interview.md",
+    "new": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "context": "```\nTECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge\nSOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro\nPRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day\nACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored\nCERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials\nSALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles\nREMOTE WORK: coding is one of the most remote-friendly healthcare careers\n```",
+    "source": "No named, dated source for a 95% coder-accuracy benchmark; removed per the LESSON16 review (LESSON17), same wording as the other healthcare interview tabs: ask the employer for its accuracy target.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): unsourced accuracy, benchmark and salary claims removed; before/after listed in the LESSON17 report."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹8L–₹35L",
+    "context": "      { title: \"DevOps Engineer\", icon: \"⚙️\", salary: \"₹8L–₹35L\", demand: \"Very High\", roadmap: \"/roadmaps/devops-engineer\", academy: \"/academies/devops\", skills: [\"Linux\", \"Docker\", \"Kubernetes\", \"CI/CD\", \"Cloud\"], entry: \"B.Tech/BSc + self-learning\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹15L–₹60L",
+    "context": "      { title: \"Cloud Architect\", icon: \"☁️\", salary: \"₹15L–₹60L\", demand: \"Very High\", roadmap: \"/roadmaps/cloud-architect\", academy: \"/academies/cloud\", skills: [\"AWS/Azure/GCP\", \"Terraform\", \"Security\", \"Cost Opt.\"], entry: \"3+ yrs cloud experience\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹18L–₹80L",
+    "context": "      { title: \"AI Engineer\", icon: \"🤖\", salary: \"₹18L–₹80L\", demand: \"Extremely High\", roadmap: \"/roadmaps/ai-engineer\", academy: \"/academies/ai\", skills: [\"Python\", \"LLMs\", \"RAG\", \"LangChain\"], entry: \"Software/Data background\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹5L–₹25L",
+    "context": "      { title: \"Data Analyst\", icon: \"📊\", salary: \"₹5L–₹25L\", demand: \"High\", roadmap: \"/roadmaps/data-analyst\", academy: \"/academies/data\", skills: [\"SQL\", \"Python\", \"Power BI\", \"Excel\"], entry: \"Any degree + SQL/Python\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹10L–₹45L",
+    "context": "      { title: \"Security Engineer\", icon: \"🛡️\", salary: \"₹10L–₹45L\", demand: \"High\", roadmap: \"/roadmaps/security-engineer\", academy: \"/academies/security\", skills: [\"Network Security\", \"SIEM\", \"Pen Testing\"], entry: \"IT background + CEH/OSCP\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹20L–₹90L",
+    "context": "      { title: \"SRE / Platform Engineer\", icon: \"📡\", salary: \"₹20L–₹90L\", demand: \"Very High\", roadmap: \"/roadmaps/sre-engineer\", academy: \"/academies/devops\", skills: [\"Kubernetes\", \"SLOs\", \"Incident Mgmt\"], entry: \"3+ yrs DevOps/Cloud\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹3L–₹50L+ (variable)",
+    "context": "      { title: \"Advocate / Litigator\", icon: \"⚖️\", salary: \"₹3L–₹50L+ (variable)\", demand: \"Stable\", roadmap: \"/roadmaps/advocate-career\", academy: \"/academies/law\", skills: [\"Court procedure\", \"Drafting\", \"AIBE\"], entry: \"LLB + Bar Council enrollment\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹13L–₹25L (govt)",
+    "context": "      { title: \"Civil Judge / Judicial Officer\", icon: \"🏛️\", salary: \"₹13L–₹25L (govt)\", demand: \"Competitive exam\", roadmap: \"/roadmaps/judiciary-civil-judge\", academy: \"/academies/law\", skills: [\"Constitutional law\", \"CPC\", \"Criminal law\"], entry: \"LLB + State PSC exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹8L–₹35L",
+    "context": "      { title: \"Corporate Counsel\", icon: \"💼\", salary: \"₹8L–₹35L\", demand: \"Growing\", roadmap: \"/roadmaps/advocate-career\", academy: \"/academies/law\", skills: [\"Company law\", \"Contract drafting\", \"M&A\"], entry: \"LLB + 2–5 yrs litigation\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹56K–₹2.5L/mo + perks",
+    "context": "      { title: \"IAS / IPS / IFS (UPSC)\", icon: \"🏛️\", salary: \"₹56K–₹2.5L/mo + perks\", demand: \"Extremely Competitive\", roadmap: \"/roadmaps/upsc-ias\", academy: \"/academies/exams\", skills: [\"General Studies I–IV\", \"Optional subject\", \"Essay\"], entry: \"Any graduation + UPSC exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹35K–₹1.5L/mo",
+    "context": "      { title: \"State PSC Officer\", icon: \"🏛️\", salary: \"₹35K–₹1.5L/mo\", demand: \"Competitive\", roadmap: \"/roadmaps/state-psc-officer\", academy: \"/academies/state-psc\", skills: [\"State GK\", \"Polity\", \"Economy\"], entry: \"Graduation + State PSC exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹52K–₹95K/mo",
+    "context": "      { title: \"Banking PO (SBI/IBPS)\", icon: \"🏦\", salary: \"₹52K–₹95K/mo\", demand: \"High (annual exam)\", roadmap: \"/roadmaps/banking-po\", academy: \"/academies/exams\", skills: [\"Quant aptitude\", \"Reasoning\", \"Banking awareness\"], entry: \"Graduation + IBPS/SBI exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹7L–₹50L+",
+    "context": "      { title: \"Chartered Accountant (CA)\", icon: \"📒\", salary: \"₹7L–₹50L+\", demand: \"Always High\", roadmap: \"/roadmaps/ca-journey\", academy: \"/academies/finance\", skills: [\"Audit\", \"Taxation\", \"Ind AS\", \"Corporate law\"], entry: \"CA Foundation → Intermediate → Final + Articleship\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹5L–₹25L",
+    "context": "      { title: \"Banking Analyst / RM\", icon: \"🏦\", salary: \"₹5L–₹25L\", demand: \"High\", roadmap: \"/roadmaps/banking-finance-analyst\", academy: \"/academies/finance\", skills: [\"Credit analysis\", \"Financial modelling\", \"Banking regulation\"], entry: \"B.Com/MBA Finance + NISM certs\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹4L–₹25L",
+    "context": "      { title: \"Tax Consultant / GST Expert\", icon: \"🧾\", salary: \"₹4L–₹25L\", demand: \"High\", roadmap: \"/roadmaps/ca-journey\", academy: \"/academies/finance\", skills: [\"Income Tax\", \"GST\", \"TDS\", \"ITR filing\"], entry: \"CA / CS / B.Com + experience\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹3L–₹12L (India) | $45K–$85K (remote)",
+    "context": "      { title: \"Medical Coder (CPC)\", icon: \"🏥\", salary: \"₹3L–₹12L (India) | $45K–$85K (remote)\", demand: \"Very High\", roadmap: \"/roadmaps/healthcare-coder\", academy: \"/academies/healthcare\", skills: [\"ICD-10-CM\", \"CPT\", \"HCPCS\", \"Medical terminology\"], entry: \"Any graduate + CPC certification\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹36K–₹64K/mo (bank)",
+    "context": "      { title: \"Agricultural Field Officer (IBPS AFO)\", icon: \"🌾\", salary: \"₹36K–₹64K/mo (bank)\", demand: \"Good (annual exam)\", roadmap: \"/roadmaps/agricultural-officer\", academy: \"/academies/agriculture\", skills: [\"Agronomy\", \"Crop science\", \"Agri economics\"], entry: \"B.Sc Agriculture + IBPS AFO exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹44,500+/mo (Grade A)",
+    "context": "      { title: \"NABARD Development Manager\", icon: \"🌱\", salary: \"₹44,500+/mo (Grade A)\", demand: \"Competitive\", roadmap: \"/roadmaps/agricultural-officer\", academy: \"/academies/agriculture\", skills: [\"Agricultural finance\", \"Rural development\", \"NABARD schemes\"], entry: \"Agriculture/Finance degree + NABARD exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹60,000+/mo (govt)",
+    "context": "      { title: \"BSNL JTO / JE\", icon: \"📡\", salary: \"₹60,000+/mo (govt)\", demand: \"Good (GATE/Direct)\", roadmap: \"/roadmaps/telecom-engineer\", academy: \"/academies/telecom\", skills: [\"Electronics\", \"4G/5G\", \"Transmission\"], entry: \"B.Tech ECE + GATE/BSNL JTO exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹6L–₹25L",
+    "context": "      { title: \"Network Engineer (Private Telco)\", icon: \"🌐\", salary: \"₹6L–₹25L\", demand: \"High\", roadmap: \"/roadmaps/telecom-engineer\", academy: \"/academies/telecom\", skills: [\"Routing/Switching\", \"5G NR\", \"MPLS\"], entry: \"B.Tech ECE/CSE + CCNA/CCNP\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹1.5L–₹2.5L/mo (resident) | ₹15L–₹1Cr+ (specialist)",
+    "context": "      { title: \"NEET → MBBS Doctor\", icon: \"🧬\", salary: \"₹1.5L–₹2.5L/mo (resident) | ₹15L–₹1Cr+ (specialist)\", demand: \"Always High\", roadmap: \"/roadmaps/neet-medical\", academy: \"/academies/exams\", skills: [\"Biology\", \"Physics\", \"Chemistry\"], entry: \"Class 12 PCB + NEET exam\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
+  },
+  {
+    "file": "app/career/CareerPageClient.tsx",
+    "old": "₹10L–₹1.5Cr+ (placement)",
+    "context": "      { title: \"JEE → Engineering (IIT/NIT)\", icon: \"🔬\", salary: \"₹10L–₹1.5Cr+ (placement)\", demand: \"Always High\", roadmap: \"/roadmaps/jee-engineering\", academy: \"/academies/exams\", skills: [\"Maths\", \"Physics\", \"Chemistry\"], entry: \"Class 12 PCM + JEE Main + Advanced\" },",
+    "source": "No named, dated salary source on the page or read for LESSON17; every salary figure removed, cards now say pay varies by city, company and experience and to check current job listings.",
+    "date": "2027-01-01",
+    "note": "LESSON17 (2027-01-01): career-page salary column removed; guarded by check:overclaims (salary figures need a named, dated source)."
   }
 ]

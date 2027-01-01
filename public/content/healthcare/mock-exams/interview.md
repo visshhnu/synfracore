@@ -34,7 +34,7 @@ A: ICD-10-CM updates take effect October 1 each year; CPT updates take effect Ja
 ```
 TOOLS: EncoderPro | 3M 360 Encompass | Optum CAC | Epic/Cerner coding modules
 PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day
-ACCURACY: 95%+ required | monitored through QA audits
+ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
 SALARY: $40,000-$65,000 entry | $65,000-$85,000 auditor/senior level
 CERTIFICATIONS: CPC most recognised | CCS for hospital | HCS-D for home health
 ```
@@ -56,7 +56,7 @@ A: In a strong answer, describe discovering an upcoded E&M, a bundled procedure 
 TECHNICAL: ICD-10-CM | CPT | HCPCS | E&M guidelines | compliance knowledge
 SOFTWARE: Epic | Cerner | Meditech | 3M | Optum360 | EncoderPro
 PRODUCTIVITY: outpatient 60-100 charts/day | inpatient 15-25 records/day
-ACCURACY: 95%+ | tracked by QA auditors monthly
+ACCURACY: each employer sets its own accuracy target, checked by QA audits; ask what it is and how it is scored
 CERTIFICATIONS: CPC (AAPC) | CCS (AHIMA) | specialty-specific credentials
 SALARY: $40,000-$65,000 entry-level | $65,000-$85,000 senior/auditor roles
 REMOTE WORK: coding is one of the most remote-friendly healthcare careers
