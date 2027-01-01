@@ -4,6 +4,9 @@
 // PRAC1 C5 (2027-01-01): questions 26–60 added as original scenario questions;
 // every number in them is proven in scripts/fixtures/practice-numbers.json
 // (recomputed by test:practice-numbers) or by a dated source listed below.
+// lastVerified 2027-01-01 does NOT cover DPDP: the official pages refused
+// automated reads (403), so cep-09, cep-10, cep-46, cep-47, cep-48 and
+// cep-60 are marked "needs verification" until the Act text is re-read.
 import type { PracticeSet } from "../types";
 
 export const contentEmailPractice: PracticeSet = {
@@ -15,7 +18,7 @@ export const contentEmailPractice: PracticeSet = {
   lastVerified: "2027-01-01",
   sources: [
     { label: "Apple Support — Mail Privacy Protection", url: "https://support.apple.com" },
-    { label: "India's DPDP Act, 2023 (Act text)", url: "https://www.meity.gov.in" },
+    { label: "India's DPDP Act, 2023 (Act text) — needs verification: the official pages (MeitY, PIB, India Code) could not be read on 2027-01-01", url: "https://www.meity.gov.in" },
     { label: "Google Workspace Admin Help, Email sender guidelines (read 2027-01-01)", url: "https://support.google.com/a/answer/81126" },
     { label: "RFC 8058, Signaling One-Click Functionality for List Email Headers (read 2027-01-01)", url: "https://www.rfc-editor.org/rfc/rfc8058" },
     { label: "Google Workspace Admin Help, Email sender guidelines FAQ (read 2027-01-01)", url: "https://support.google.com/a/answer/14229414" },
@@ -92,7 +95,7 @@ export const contentEmailPractice: PracticeSet = {
       question: "Under India's DPDP Act 2023, which describes valid consent for marketing emails?",
       options: ["Free, specific, informed, unconditional, unambiguous, by a clear affirmative act", "Fast, broad and anonymous, so it can be collected at signup in bulk", "Verbal, implied or assumed, as long as the customer bought something", "Optional and bundled, accepted automatically with the terms of use"],
       correct: 0,
-      explanation: "DPDP section 6(1) names five qualities for consent, plus a clear affirmative action. None of that can be implied, assumed, or bundled into another action.",
+      explanation: "DPDP section 6(1) names five qualities for consent, plus a clear affirmative action. None of that can be implied, assumed, or bundled into another action. (DPDP Act detail: needs verification — recheck against current source.)",
     },
     {
       id: "cep-10",
@@ -100,7 +103,7 @@ export const contentEmailPractice: PracticeSet = {
       question: "A customer makes a purchase, and the business automatically adds their email to a marketing list. Does this satisfy DPDP-standard consent?",
       options: ["Yes: a purchase always implies consent to marketing emails", "No: a purchase alone is not specific, informed consent to marketing", "Yes, but only when the purchase is above a set amount", "No: the DPDP Act bans email marketing in every form"],
       correct: 1,
-      explanation: "A purchase alone doesn't meet the free, specific, informed, unconditional and unambiguous standard required for marketing consent.",
+      explanation: "A purchase alone doesn't meet the free, specific, informed, unconditional and unambiguous standard required for marketing consent. (DPDP Act detail: needs verification — recheck against current source.)",
     },
     {
       id: "cep-11",
@@ -493,7 +496,7 @@ export const contentEmailPractice: PracticeSet = {
         "Only if the person later opens one of the emails",
       ],
       correct: 2,
-      explanation: "Valid consent is a clear affirmative act. A box the person never ticked shows no decision by them. Leave the box empty and let them tick it.",
+      explanation: "Valid consent is a clear affirmative act. A box the person never ticked shows no decision by them. Leave the box empty and let them tick it. (DPDP Act detail: needs verification — recheck against current source.)",
     },
     {
       id: "cep-47",
@@ -506,7 +509,7 @@ export const contentEmailPractice: PracticeSet = {
         "Customers may only withdraw consent by sending a letter",
       ],
       correct: 1,
-      explanation: "The DPDP Act expects withdrawing consent to be comparable in ease to giving it. A one-click unsubscribe matches a one-click sign-up; a maze does not.",
+      explanation: "The DPDP Act expects withdrawing consent to be comparable in ease to giving it. A one-click unsubscribe matches a one-click sign-up; a maze does not. (DPDP Act detail: needs verification — recheck against current source.)",
     },
     {
       id: "cep-48",
@@ -519,7 +522,7 @@ export const contentEmailPractice: PracticeSet = {
         "Only if the promotions are sent after midnight",
       ],
       correct: 0,
-      explanation: "Consent is specific to its purpose. Order updates and marketing are different purposes, so ask separately for marketing, with a clear choice.",
+      explanation: "Consent is specific to its purpose. Order updates and marketing are different purposes, so ask separately for marketing, with a clear choice. (DPDP Act detail: needs verification — recheck against current source.)",
     },
     {
       id: "cep-49",
@@ -675,7 +678,7 @@ export const contentEmailPractice: PracticeSet = {
         "Consent is only needed for text messages",
       ],
       correct: 0,
-      explanation: "Visiting a site is not consent to marketing emails, and the marketer has no address lawfully given for it. Invite visitors to sign up with a clear choice instead.",
+      explanation: "Visiting a site is not consent to marketing emails, and the marketer has no address lawfully given for it. Invite visitors to sign up with a clear choice instead. (DPDP Act detail: needs verification — recheck against current source.)",
     },
   ],
 };

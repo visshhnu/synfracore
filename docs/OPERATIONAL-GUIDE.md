@@ -4107,8 +4107,9 @@ writeup.
       5.9.3 in package.json.
     - **Record:** `docs/review/PRAC1-C4-new-questions.md` lists every
       new question with its answer, source, check and fixture output.
-  - **C5 (2027-01-01, `feat/prac1-c5-rest` from main 93e596b, pushed for
-    review, not merged, not deployed):**
+  - **C5 (2027-01-01, `feat/prac1-c5-rest` from main 93e596b, approved
+    with the rrb key fixes and a DPDP marking fix, fast-forwarded to main,
+    not deployed):**
     - **Sets to 60:** seo, paid-ads-analytics, content-email, ai-at-work,
       ml-fundamentals, rrb-general-science, exam-strategy, ai-rag-agents,
       ai-evals-llmops and ctet-cdp, 25 → 60 each; cybersecurity-level-1
@@ -4130,7 +4131,10 @@ writeup.
       specification 2026-07-28 and the Anthropic tool-use docs. The DPDP
       pages (PIB, MeitY, India Code) refused automated fetches (403), so
       the content-email consent questions cite the Act without a fresh
-      read.
+      read. Review fix: cep-09, cep-10, cep-46, cep-47, cep-48 and cep-60
+      end with "(DPDP Act detail: needs verification — recheck against
+      current source.)", and the set's DPDP source label says the pages
+      could not be read, so `lastVerified` 2027-01-01 does not cover DPDP.
     - **Fixed, wrong answer keys:** rrb-general-science-practice had 11
       wrong stored keys since it was created (rrbgs-01, 03, 07, 12, 13,
       14, 15, 16, 18, 23 and 24); each explanation named the right
