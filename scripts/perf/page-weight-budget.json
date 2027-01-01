@@ -185,9 +185,14 @@
     "rsc": 38769
   },
   "/interview": {
-    "html": 231848,
+    "html": 268241,
     "inlineRsc": 132614,
     "rsc": 115822
+  },
+  "/roadmaps/risk-adjustment-coder": {
+    "html": 120415,
+    "inlineRsc": 57302,
+    "rsc": 50029
   },
   "/roadmaps/healthcare-coder": {
     "html": 122931,

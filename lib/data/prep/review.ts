@@ -24,6 +24,19 @@ export function itemReview(w: PrepWorkbook, itemId: string): ExpertReview | unde
     .sort((a, b) => b.date.localeCompare(a.date))[0];
 }
 
+/** PREP17 launch (2027-01-01): the review to print on ONE item of a page
+ * showing `pageItemIds`. When every item on the page is covered, the banner
+ * already carries the reviewed sentence, so only needs-verification items
+ * repeat it (next to their "Needs verification" note); otherwise every
+ * covered item shows its own line. Keeps page weight down on a page whose
+ * whole section was reviewed. */
+export function itemReviewLine(w: PrepWorkbook, item: { id: string; verification: { status: string } }, pageItemIds: string[]): ExpertReview | undefined {
+  const r = itemReview(w, item.id);
+  if (!r || item.verification.status === "needs-verification") return r;
+  const bannerCovers = w.banner.includes(REVIEW_PLACEHOLDER) && pageItemIds.length > 0 && pageItemIds.every((id) => itemReview(w, id));
+  return bannerCovers ? undefined : r;
+}
+
 /** The banner for a page showing `itemIds`: {review} becomes the reviewed
  * sentence(s) only when EVERY item on the page is covered; otherwise the
  * workbook's reviewPending sentence. Items keep their own reviewed line. */

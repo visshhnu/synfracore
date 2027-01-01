@@ -4,8 +4,8 @@
 // follow the workbook's checked sections (FY 2027 ICD-10-CM Guidelines, the
 // AMA's public 2023 E/M guidelines, the CY 2027 PFS final rule, 31 U.S.C.
 // 3729). Questions avoid V28 HCC numbers until the CMS 2027 mapping file is
-// checked in. STATUS "review": hidden (no /practice card, no sitemap, no
-// Daily pool, noindex) until the workbook's coder sign-off.
+// checked in. Was STATUS "review" (hidden) until the workbook's coder
+// review; launched with the workbook 2027-01-01 (PREP17 launch).
 // Premium option B: labelled "Premium · Free during launch"; label only.
 import type { PracticeQuestion, PracticeSet } from "../types";
 import { balanceAnswerPositions } from "../balanceAnswerPositions";
@@ -63,7 +63,6 @@ export const prepHccEmMock: PracticeSet = {
   technology: "coding-guidelines",
   level: "Intermediate",
   premiumLabel: true,
-  status: "review",
   lastVerified: "2026-12-29",
   sources: [
     { label: "ICD-10-CM Official Guidelines FY 2027 (CDC/NCHS, read 2026-12-29)", url: "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf" },

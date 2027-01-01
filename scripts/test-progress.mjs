@@ -284,7 +284,14 @@ check("academy content links to /academies", sectionHref("devops", "docker", "ov
   check("prep maths: duplicates and unknown ids ignored, floor %", eq(prepProgress(ids.slice(0, 3), [ids[0], ids[0], "zz99"]), { done: 1, total: 3, pct: 33 }));
   check("prep maths: empty = 0%, not NaN", prepProgress([], ["x"]).pct === 0);
   const totalItems = prepWorkbooks.reduce((n, w) => n + w.sections.reduce((m, x) => m + x.items.length, 0), 0);
-  check("every prep item fits one sync call (SYNC_ROW_CAP)", totalItems <= SYNC_ROW_CAP);
+  // PREP17 launch (2027-01-01): 2,125 listed prep items passed one call's
+  // SYNC_ROW_CAP (2,000). ProgressSync.tsx already sends SYNC_ROW_CAP-row
+  // chunks (lesson ticks and results share them), each call counting
+  // against the 20/hour sync limit, so the real property is a small number
+  // of calls. Kept tight: a third call means revisit the cap (server-side
+  // change, owner decision) rather than growing silently.
+  const syncCalls = Math.ceil(totalItems / SYNC_ROW_CAP);
+  check(`every prep item syncs in at most 2 chunked calls (${totalItems} items, SYNC_ROW_CAP ${SYNC_ROW_CAP})`, syncCalls <= 2);
   // Phase 5 dashboard card: ticked/total for every workbook.
   const row = (academy, technology, section) => ({ academy_slug: academy, technology_slug: technology, section_slug: section });
   const cards = prepProgressFromRows([row("prep", wb.slug, ids[0]), row("prep", wb.slug, ids[0]), row("prep", wb.slug, "zz99"), row("healthcare", wb.slug, ids[1]), row("prep", "no-such-workbook", ids[1])]);

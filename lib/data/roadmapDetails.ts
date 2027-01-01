@@ -651,7 +651,11 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
       },
     ],
     nextSteps: {
-      learn: [{ label: "Home Health Coding", href: "/academies/healthcare/home-health-coding/overview" }],
+      learn: [
+        { label: "Home Health Coding", href: "/academies/healthcare/home-health-coding/overview" },
+        // PREP17 launch (2027-01-01): the risk adjustment & E/M specialisation.
+        { label: "Risk Adjustment & E/M Coder roadmap", href: "/roadmaps/risk-adjustment-coder" },
+      ],
       practice: [
         { label: "Home Health ICD-10-CM Practice", href: "/practice/home-health-icd10-practice" },
         { label: "OASIS & PDGM Practice", href: "/practice/oasis-poc-practice" },
@@ -663,6 +667,42 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
     salaryRange: "Two genuinely different pay structures, not one scale — US-remote roles (common for BCHHC/CPC-certified coders) are typically hourly or per-encounter contract work, while India-based hospital/BPO roles are salaried. Check current listings for the specific employment model you're targeting rather than a blended figure.", jobTitles: ["Medical Coder", "HIM Specialist", "Coding Auditor"],
     topEmployers: ["Omega Healthcare", "Accenture Health", "Cognizant Health", "Gebbs Healthcare"],
     timelineNote: "CPC exam from AAPC after ~6 months study; BCHHC adds home-health specialisation. Remote work available from Day 1 post-certification.", color: "#14B8A6",
+  },
+  // PREP17 launch (2027-01-01, owner decision): the hcc-em-coder path's own
+  // roadmap. No salary, market or growth figures (no named, dated source).
+  "risk-adjustment-coder": {
+    description: "Code diagnoses for risk adjustment (CMS-HCC V28) and level office E/M visits: the ICD-10-CM rules that change a risk score, MEAT documentation support, compliant queries and audits.",
+    whyChoose: "Builds on the same ICD-10-CM skills as general and home health coding, and adds the rules health plans and providers are audited on. Check the current CMS model and payment rules before you rely on any fact: they change every year.",
+    skills: ["Medical terminology", "Anatomy & physiology", "ICD-10-CM diagnosis coding", "CMS-HCC V28 and MEAT", "Compliant queries and audits", "Office E/M levels (MDM and time)"],
+    techLinks: [
+      { name: "Medical Terminology", academy: "healthcare", slug: "medical-terminology" },
+      { name: "Anatomy & Physiology", academy: "healthcare", slug: "anatomy-physiology" },
+      { name: "ICD-10-CM Fundamentals", academy: "healthcare", slug: "icd-10-cm" },
+      { name: "Coding Guidelines", academy: "healthcare", slug: "coding-guidelines" },
+      { name: "Documentation & Queries", academy: "healthcare", slug: "patient-documentation" },
+      { name: "CPT & E/M Levels", academy: "healthcare", slug: "cpt" },
+      { name: "CPC Exam Prep", academy: "healthcare", slug: "mock-exams" },
+    ],
+    steps: [
+      { label: "Medical Terminology", techLink: { name: "Medical Terminology", academy: "healthcare", slug: "medical-terminology" } },
+      { label: "Anatomy & Physiology", techLink: { name: "Anatomy & Physiology", academy: "healthcare", slug: "anatomy-physiology" } },
+      { label: "ICD-10-CM Fundamentals", techLink: { name: "ICD-10-CM Fundamentals", academy: "healthcare", slug: "icd-10-cm" } },
+      { label: "Coding Guidelines", techLink: { name: "Coding Guidelines", academy: "healthcare", slug: "coding-guidelines" } },
+      { label: "Documentation & Queries", techLink: { name: "Documentation & Queries", academy: "healthcare", slug: "patient-documentation" } },
+      { label: "CPT & E/M Levels", techLink: { name: "CPT & E/M Levels", academy: "healthcare", slug: "cpt" } },
+      { label: "Certification Prep", techLink: { name: "CPC Exam Prep", academy: "healthcare", slug: "mock-exams" } },
+    ],
+    nextSteps: {
+      learn: [{ label: "Medical Coder (CPC/BCHHC) roadmap", href: "/roadmaps/healthcare-coder" }],
+      practice: [
+        { label: "Risk Adjustment & E/M Mock Test", href: "/practice/prep-hcc-em-mock" },
+        { label: "Home Health ICD-10-CM Practice", href: "/practice/home-health-icd10-practice" },
+      ],
+      resume: true,
+    },
+    salaryRange: "Pay depends on the employer type (health plan, provider group, coding vendor), the country and whether the role is salaried or paid per chart. Check current listings for the role you are targeting rather than a fixed figure.", jobTitles: ["Risk Adjustment Coder", "HCC Coder", "E/M Coder", "Coding Auditor"],
+    topEmployers: ["Medicare Advantage health plans", "Provider groups and health systems", "Risk adjustment and coding vendors"],
+    timelineNote: "Start from general ICD-10-CM coding; risk adjustment and E/M build on it. Certification requirements vary by employer: check each job listing.", color: "#F43F5E",
   },
   "advocate-career": {
     description: "Build a career in legal practice — from enrollment to independent practice, law firms, or corporate legal roles.",

@@ -250,20 +250,16 @@ export const allLearningPaths: LearningPath[] = [
       { kind: "mock", title: "QA & Test Automation mock test", set: "prep-qa-automation-mock" },
     ],
   },
-  // PREP17 (2026-12-29): prepared, HIDDEN while the hcc-em workbook is in
-  // coder review (status "review": page builds noindex; no hub, roadmap,
-  // sitemap or dashboard entry). check:paths allows one path per roadmap and
-  // healthcare-coder already has home-health-coder, so `roadmap` below is a
-  // placeholder that no roadmap page reads while this is in review. Proposed
-  // for launch (owner decision, check:paths unchanged): a new roadmap
-  // "risk-adjustment-coder" in lib/data/navigation.ts, then set roadmap to it.
+  // PREP17 (2026-12-29), launched 2027-01-01 with the hcc-em workbook.
+  // check:paths allows one path per roadmap and healthcare-coder already has
+  // home-health-coder, so this path has its own roadmap,
+  // risk-adjustment-coder (owner decision, 2027-01-01; check:paths unchanged).
   {
     slug: "hcc-em-coder",
-    status: "review",
     role: "Risk Adjustment & E/M Coder",
     summary: "From the ICD-10-CM, coding guidelines and CPT lessons to the Risk Adjustment (HCC) & E/M workbook — V28, documentation, audits, E/M levels and 15 practice charts — and its mock test.",
     color: "#F43F5E",
-    roadmap: "healthcare-coder",
+    roadmap: "risk-adjustment-coder",
     steps: [
       { kind: "lessons", title: "ICD-10-CM", academy: "healthcare", technology: "icd-10-cm", sections: ["overview", "fundamentals", "intermediate"] },
       { kind: "lessons", title: "Coding guidelines", academy: "healthcare", technology: "coding-guidelines", sections: ["fundamentals", "intermediate"] },

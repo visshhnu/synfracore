@@ -327,6 +327,7 @@ export const PAGES = {
   // Phase 5 (2026-12-19): pages that gained a prep-workbook entry point.
   "/interview": "interview",
   "/roadmaps/healthcare-coder": "roadmaps/healthcare-coder",
+  "/roadmaps/risk-adjustment-coder": "roadmaps/risk-adjustment-coder", // PREP17 launch (2027-01-01)
   "/roadmaps/data-analyst": "roadmaps/data-analyst",
   "/roadmaps/mis-executive": "roadmaps/mis-executive",
   "/academies/healthcare/home-health-coding": "academies/healthcare/home-health-coding",

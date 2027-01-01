@@ -432,8 +432,16 @@ Applies to a workbook with `healthcare: true` (today: `home-health`, and
    - **Launch = delete the `status` line** in the workbook's `index.ts`,
      its mock set and its path (three one-line deletions in one commit), add
      it to `PREP_INTERVIEW_FEATURED`, record the review in `reviews`, add
-     hub budgets if the hubs grow, and run predeploy. For PREP17 also pick
-     the path's roadmap (OPS-GUIDE §9).
+     hub budgets if the hubs grow, and run predeploy. PREP17 launched
+     2027-01-01 this way, with its path on a new roadmap,
+     `risk-adjustment-coder` (OPS-GUIDE §9). After launch the workbook's
+     guard checks the launched state instead (all three launched together,
+     listed, the review record present, the cards and links shown); keep
+     its review-state checks for an in-memory review copy.
+   - **A review record is not a source check.** An item that stays
+     `needs-verification` keeps that status and its "could not be read"
+     note when a review covers it; only a read of the primary source makes
+     it source-checked.
    - **check:paths:** a path in review is checked alone ("(in review)"); the
      one-path-per-roadmap rule counts only listed paths.
 
@@ -448,7 +456,7 @@ Applies to a workbook with `healthcare: true` (today: `home-health`, and
 | `npm run test:prep-k8s-openshift` (+ self-test) | A snapshot task's output differs from its record; a kind script edited without a new run (SHA-256), or its record missing, failed, empty, or showing unexpected error text; a YAML block that does not parse or has no passing `kubectl apply --dry-run=server` record; `bash -n` fails; a recorded task not shown as run, or a run shown without a script |
 | `npm run test:prep-cloud` (+ self-test) | A LocalStack/moto script edited without a new run (SHA-256), or its record missing, failed, empty, carrying a `check`, or showing unexpected error text; a Terraform/Bicep file edited without a new validation, or its record missing, failed or naming the wrong validator; `bash -n` fails; a recorded task not shown as `run-verified`/`validated`, or such a claim without a script/file |
 | `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
-| `npm run test:prep-hcc-em` (+ self-test) | PREP17: section and mock counts; the committed FY 2027 order-file subset (SHA-256, billable, description equals `codeDescriptions.ts`); every HCC claim against the committed CMS 2027 Midyear/Final mapping subset, and HCC labels and hierarchies against the 2024 model tables; the E/M teaching aid (all 64 MDM combinations, data and time thresholds, 99417 and G2212 units) and every chart's stored level; chart findings labels; every CPT/HCPCS number listed in `data/hcc-em/pfs2027-codes.json` with a source; the review gate (§5 rule 8); the reviewer pack lists every item. Must pass on Node 22 (`.nvmrc`) and 24 |
+| `npm run test:prep-hcc-em` (+ self-test) | PREP17: section and mock counts; the committed FY 2027 order-file subset (SHA-256, billable, description equals `codeDescriptions.ts`); every HCC claim against the committed CMS 2027 Midyear/Final mapping subset, and HCC labels and hierarchies against the 2024 model tables; the E/M teaching aid (all 64 MDM combinations, data and time thresholds, 99417 and G2212 units) and every chart's stored level; chart findings labels; every CPT/HCPCS number listed in `data/hcc-em/pfs2027-codes.json` with a source; the review gate (§5 rule 8), or after launch the launched state; the reviewer pack lists every item. Must pass on Node 22 (`.nvmrc`) and 24 |
 | `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
 | `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |
 

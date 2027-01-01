@@ -224,6 +224,10 @@ export const roadmaps = [
     // 8 steps, not the previous 9 — CPC/BCHHC merged into one
     // "Certification Track" fork step. See roadmapDetails.ts's comment.
     steps: ["Anatomy & Physiology", "Medical Terminology", "ICD-10-CM Fundamentals", "CPT Procedure Codes", "HCPCS Level II", "Coding Guidelines", "OASIS & PDGM", "Certification Track"] },
+  // PREP17 launch (2027-01-01, owner decision): its own roadmap for the
+  // hcc-em-coder path (check:paths allows one path per roadmap).
+  { slug: "risk-adjustment-coder", title: "Risk Adjustment & E/M Coder", icon: "📊", color: "#F43F5E", category: "professional", duration: "Self-paced",
+    steps: ["Medical Terminology", "Anatomy & Physiology", "ICD-10-CM Fundamentals", "Coding Guidelines", "Documentation & Queries", "CPT & E/M Levels", "Certification Prep"] },
   { slug: "professional-certifications", title: "Professional Certifications (PMP/ITIL/Scrum/Six Sigma)", icon: "🏅", color: "#14B8A6", category: "professional", duration: "Varies by cert",
     steps: ["PMP — Overview", "PMP — Fundamentals", "Scrum & Agile — Overview", "Scrum & Agile — Fundamentals", "ITIL 4 — Overview", "ITIL 4 — Fundamentals", "Six Sigma — Overview", "Six Sigma — Fundamentals"] },
   { slug: "aerospace-engineer", title: "Aerospace Engineer", icon: "🚀", color: "#1D4ED8", category: "tech", duration: "9 months",

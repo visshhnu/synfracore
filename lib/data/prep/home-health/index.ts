@@ -27,7 +27,21 @@ export const homeHealth: PrepWorkbook = {
   banner: "Fictional patients. {review} Rules, forms and codes change: check the current CMS and ICD-10-CM sources before you rely on a fact.",
   // Shown in place of {review} until an expert review covers the page (Phase 7).
   reviewPending: "Not yet reviewed by a certified coder.",
-  reviews: [], // none yet: the owner keeps reviewer names and consent outside the repo
+  // Role + credential + date + scope only; the owner keeps the reviewer's
+  // name and consent outside the repo. Owner record (2027-01-01): working
+  // home health coder, BCHH-C; scope: the 40 items marked needs-verification
+  // (listed below); a general review, not an item-by-item sign-off. Those
+  // items keep needs-verification and their "could not be read" note: the
+  // review does not stand in for the primary source (PREP17 launch). The rest of the workbook is not covered, so its pages keep
+  // the reviewPending sentence.
+  reviews: [
+    {
+      role: "home health coder",
+      credential: "BCHH-C",
+      date: "2027-01-01",
+      items: ["db05", "db07", "gl-process", "oasis-sections", "oasis-e2-changes", "pdgm-one-page", "poc-locators", "r01", "r14", "sdoh-item-table", "oi01", "oi02", "oi03", "oi04", "oi05", "oi06", "oi07", "oi08", "oi09", "oi10", "op04", "op05", "op06", "op07", "op08", "op09", "op10", "op11", "op13", "op14", "op20", "iv02", "iv03", "iv04", "iv05", "iv06", "iv14", "iv15", "iv16", "company-basics"],
+    },
+  ],
   color: "#F43F5E",
   domains: ["Healthcare"],
   roles: ["Home Health Coder", "Medical Coder"],
@@ -38,8 +52,9 @@ export const homeHealth: PrepWorkbook = {
     { label: "Healthcare coder roadmap", href: "/roadmaps/healthcare-coder" },
     { label: "EMR practice cases", href: "/emr-practice" },
     { label: "Interview questions", href: "/interview/home-health-coder" },
-    // PREP17: hidden by visibleLinks() while hcc-em is in coder review.
+    // PREP17: shown since the hcc-em launch (2027-01-01).
     { label: "Risk adjustment & E/M workbook", href: "/prep/hcc-em" },
+    { label: "Risk adjustment coder roadmap", href: "/roadmaps/risk-adjustment-coder" },
   ],
   mockTest: { setSlug: "prep-home-health-mock", title: "Mock test: 40 questions on OASIS, POC, SDOH, coding and PDGM" },
   // Print view split by part (2026-12-19): the one-page print was 599 KB,

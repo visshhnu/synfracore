@@ -7,7 +7,7 @@ import { itemLabel, itemSearchText } from "@/lib/data/prep/present";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Banner, Crumbs, PrepHeading } from "@/components/prep/PrepChrome";
 import PrepItemBody from "@/components/prep/PrepItemBody";
-import { bannerText, itemReview } from "@/lib/data/prep/review";
+import { bannerText, itemReviewLine } from "@/lib/data/prep/review";
 import PrepSectionList from "@/components/prep/PrepSectionList";
 import ReactMarkdown from "react-markdown";
 
@@ -38,7 +38,8 @@ export default async function SectionPage({ params }: Props) {
   const prev = w.sections[idx - 1], next = w.sections[idx + 1];
 
   const items = s.items.map((i) => ({ id: i.id, level: i.level, title: i.title, label: itemLabel(i), searchText: itemSearchText(i), read: i.type === "note" }));
-  const bodies = Object.fromEntries(s.items.map((i) => [i.id, <PrepItemBody key={i.id} item={i} review={itemReview(w, i.id)} />]));
+  const pageIds = s.items.map((i) => i.id);
+  const bodies = Object.fromEntries(s.items.map((i) => [i.id, <PrepItemBody key={i.id} item={i} review={itemReviewLine(w, i, pageIds)} />]));
 
   return (
     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 20px 80px" }}>

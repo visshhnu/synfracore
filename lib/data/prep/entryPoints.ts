@@ -6,8 +6,10 @@ import { getWorkbook, isListedWorkbook, prepWorkbooks, workbookItemIds } from ".
 /** Site page → the workbook(s) its callout cards link to (a list shows
  * one card per workbook, in that order). */
 export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
-  // PREP17: hcc-em is prepared here but prepCard() shows no card while it is in review.
+  // PREP17: hcc-em cards since its launch (2027-01-01); it has its own roadmap too.
   "/roadmaps/healthcare-coder": ["home-health", "hcc-em"],
+  "/roadmaps/risk-adjustment-coder": "hcc-em",
+  "/academies/healthcare/icd-10-cm": "hcc-em",
   "/academies/healthcare/home-health-coding": "home-health",
   "/academies/healthcare/coding-guidelines": "hcc-em",
   "/academies/healthcare/cpt": "hcc-em",
@@ -109,7 +111,7 @@ export function prepCardsForPath(path: string): PrepCard[] {
 /** Phase 7: the workbooks /interview shows first, most relevant first
  * (owner-curated). check:prep fails on an unknown slug. The strip is
  * topped up from the registry order when this lists fewer than asked. */
-export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "ai-engineer", "qa-automation", "soc", "data-engineer", "home-health", "excel-vba"];
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "ai-engineer", "qa-automation", "soc", "data-engineer", "home-health", "hcc-em", "excel-vba"];
 
 export function featuredPrepCards(n = 3): PrepCard[] {
   const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];

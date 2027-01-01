@@ -44,7 +44,12 @@ out.push("For the working coder's sign-off (credential BCHH-C). Generated from t
 out.push("**How to review:** for each row, tick **OK**, **change** (write the change in Notes) or **remove**. Check every code against the FY 2027 code set and Guidelines, every HCC against the CMS 2027 mapping file (V28), and every E/M level against the CPT code book. Rows marked `needs-verification` depend on CMS files not yet read.", "");
 out.push("**Recording the sign-off (no names in the repo):** the owner adds to `reviews` in `lib/data/prep/hcc-em/index.ts`: `{ role: \"…\", credential: \"BCHH-C\", date: \"YYYY-MM-DD\", sections: [...] }` — role, credential, date and scope only. Launch is then a one-line change per file (delete `status: \"review\"`).", "");
 out.push(`Items: ${wb.sections.reduce((n, s) => n + s.items.length, 0)} in ${wb.sections.length} sections; mock: ${mock.questions.length} questions.`, "");
-out.push("Reviewer: ____________________  Credential: ________  Date: ____________  (keep this page outside the repo once signed)", "");
+// PREP17 launch (2027-01-01): the recorded review(s), from `reviews` (no names).
+for (const r of wb.reviews ?? []) {
+  const scope = r.sections?.length === wb.sections.length ? "the whole workbook" : [r.sections?.length ? `${r.sections.length} section(s)` : "", r.items?.length ? `${r.items.length} item(s)` : ""].filter(Boolean).join(" and ");
+  out.push(`**Review recorded (${r.date}):** ${r.role}, ${r.credential}; scope: ${scope}. A general review: the reviewer read the material and approved it; not an item-by-item sign-off. Rows still marked \`needs-verification\` keep that status: the official source was not read.`, "");
+}
+if (!(wb.reviews ?? []).length) out.push("Reviewer: ____________________  Credential: ________  Date: ____________  (keep this page outside the repo once signed)", "");
 for (const s of wb.sections) {
   out.push(`## ${s.title} (\`${s.slug}\`, ${s.items.length} items)`, "");
   out.push("| ID | Claim | Source · status | OK / change / remove | Notes |", "|---|---|---|---|---|");

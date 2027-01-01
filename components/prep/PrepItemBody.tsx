@@ -201,7 +201,12 @@ export function VerificationNote({ item, review }: { item: PrepItem; review?: Ex
   const dataChecked = v.status === "data-checked";
   const reviewed = v.status === "code-reviewed";
   const validated = v.status === "validated";
-  if (!checked && !needs && !notRun && !dataChecked && !reviewed && !validated && !item.volatile && !review) return null;
+  const hasNote = checked || needs || notRun || dataChecked || reviewed || validated || !!item.volatile;
+  if (!hasNote && !review) return null;
+  // PREP17 launch: an item with no note of its own (author-reviewed, not
+  // volatile) shows only the expert-review line, not its method text, which
+  // it never showed before (page weight: the review covers whole sections).
+  if (!hasNote) return <div className="prep-meta"><strong>{reviewSentence(review!)}</strong></div>;
   return (
     <div className={needs ? "prep-meta prep-needs" : "prep-meta"}>
       {needs && <strong>Needs verification — recheck against current source. </strong>}

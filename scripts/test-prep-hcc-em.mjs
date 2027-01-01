@@ -34,6 +34,13 @@
 //    card, the sitemap or a roadmap's path; the Home Health workbook's link
 //    to it is dropped by visibleLinks; its pages set REVIEW_ROBOTS (noindex);
 //    no listed page's source links to it.
+//    Launched (PREP17 launch, 2027-01-01): once the workbook has no status,
+//    the mock and the path must have none either (all three launch in one
+//    commit); all three are in the listed registries; the path's roadmap is
+//    risk-adjustment-coder (and that roadmap shows it); a review record
+//    (role + credential + date, no name) covers every section; the
+//    /interview strip, the entry-point cards on both coder roadmaps and the
+//    Home Health workbook's link show it; no review prefix covers it.
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -43,7 +50,7 @@ import { buildSync } from "esbuild";
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
-const WB = "hcc-em", MOCK = "prep-hcc-em-mock", PATH = "hcc-em-coder";
+const WB = "hcc-em", MOCK = "prep-hcc-em-mock", PATH = "hcc-em-coder", ROADMAP = "risk-adjustment-coder";
 
 function loadModule(entryPoint) {
   const dir = mkdtempSync(join(tmpdir(), "synfracore-hcc-em-"));
@@ -131,7 +138,7 @@ export function parseLabels(text) {
 export function check(d) {
   const P = [], N = [];
   const p = (m) => P.push(m);
-  const { wb, listed, mock, listedSets, paths, listedPaths, em, charts, hcc, order, orderSha, prov, billableTsv, codeDescriptions, cptList, v28, v28Sha, labelsFile, labelsSha, hidden } = d;
+  const { wb, listed, mock, listedSets, paths, listedPaths, em, charts, hcc, order, orderSha, prov, billableTsv, codeDescriptions, cptList, v28, v28Sha, labelsFile, labelsSha, hidden, launch } = d;
 
   // 1. Counts
   if (!wb) { p(`workbook "${WB}" is not registered`); return { problems: P, notes: N }; }
@@ -229,9 +236,23 @@ export function check(d) {
   // 7. Reviewer pack lists every item (regenerate: node scripts/prep/hcc-em-review-pack.mjs).
   for (const i of items) if (!d.pack.includes(`| ${i.id} |`)) p(`review pack: item ${i.id} is missing from docs/review/PREP17-coder-review.md (regenerate it)`);
 
-  // 6. Hidden while in review
-  if (wb.status !== "review") N.push(`review gate: workbook status is "${wb.status ?? "none"}" — LAUNCHED (hidden checks skipped)`);
-  else {
+  // 6. Hidden while in review, or launched (all three together)
+  if (wb.status !== "review") {
+    N.push("review gate: LAUNCHED (workbook, mock and path listed; launch checks run, hidden checks skipped)");
+    if (mock?.status) p(`launch: the mock still has status "${mock.status}" (launch all three together)`);
+    const path = paths.find((x) => x.slug === PATH);
+    if (!path) p(`launch: path ${PATH} is missing`);
+    else {
+      if (path.status) p(`launch: the path still has status "${path.status}" (launch all three together)`);
+      if (path.roadmap !== ROADMAP) p(`launch: the path's roadmap is "${path.roadmap}", expected "${ROADMAP}"`);
+    }
+    if (!listed.some((w) => w.slug === WB)) p("launch: workbook is not in prepWorkbooks (listed)");
+    if (!listedSets.some((s) => s.slug === MOCK)) p("launch: mock is not in practiceSets (listed)");
+    if (!listedPaths.some((x) => x.slug === PATH)) p("launch: path is not in learningPaths (listed)");
+    const covered = new Set((wb.reviews ?? []).flatMap((r) => r.sections ?? []));
+    for (const s of wb.sections) if (!covered.has(s.slug)) p(`launch: section ${s.slug} is not covered by a review record`);
+    for (const m of launch.problems) p(`launch: ${m}`);
+  } else {
     if (mock?.status !== "review") p("hidden: the mock is not status \"review\"");
     const path = paths.find((x) => x.slug === PATH);
     if (!path) p(`hidden: path ${PATH} is not prepared`);
@@ -242,6 +263,28 @@ export function check(d) {
     for (const m of hidden.problems) p(`hidden: ${m}`);
   }
   return { problems: P, notes: N };
+}
+
+/** The launched-state checks that need the real site modules (PREP17 launch). */
+function launchChecks(mods) {
+  const out = [];
+  const { entry, vis, pathsMod, hh, nav, rev, wb } = mods;
+  // The reviewed line: on every needs-verification item of both workbooks
+  // (16 hcc-em, 40 Home Health), which keep that status.
+  for (const w of [wb, hh]) for (const s of w.sections) {
+    const ids = s.items.map((i) => i.id);
+    for (const i of s.items) if (i.verification.status === "needs-verification" && !rev.itemReviewLine(w, i, ids)) out.push(`${w.slug} ${i.id} (needs-verification) shows no reviewed line`);
+  }
+  const nvCount = [wb, hh].map((w) => w.sections.flatMap((s) => s.items).filter((i) => i.verification.status === "needs-verification").length);
+  if (nvCount[0] !== 16 || nvCount[1] !== 40) out.push(`needs-verification counts are ${nvCount[0]} (hcc-em) and ${nvCount[1]} (home-health), expected 16 and 40 from the review record: a relabel needs a real source check and an update here`);
+  if (!entry.PREP_INTERVIEW_FEATURED.includes(WB)) out.push("PREP_INTERVIEW_FEATURED does not list the workbook");
+  if (!entry.featuredPrepCards(1000).some((c) => c.slug === WB)) out.push("the /interview strip does not show the workbook");
+  for (const page of ["/roadmaps/healthcare-coder", `/roadmaps/${ROADMAP}`]) if (!entry.prepCardsForPath(page).some((c) => c.slug === WB)) out.push(`no entry-point card on ${page}`);
+  if (!vis.visibleLinks(hh.links).some((l) => l.href === `/prep/${WB}`)) out.push("the Home Health workbook page does not show the link");
+  if (!nav.roadmaps.some((r) => r.slug === ROADMAP)) out.push(`roadmap ${ROADMAP} is not in lib/data/navigation.ts`);
+  if (pathsMod.pathForRoadmap(ROADMAP)?.slug !== PATH) out.push(`roadmap ${ROADMAP} does not show the path`);
+  if (vis.isReviewHref(`/prep/${WB}/charts`) || vis.isReviewHref(`/practice/${MOCK}`) || vis.isReviewHref(`/paths/${PATH}`)) out.push("a review prefix still covers the workbook, mock or path");
+  return { problems: out };
 }
 
 /** The hidden-while-review checks that need the real site modules. */
@@ -300,6 +343,9 @@ function load() {
   const v28Buf = readFileSync(join(ROOT, "data/hcc-em/v28-2027-midyear-final-subset.csv"));
   const labelsBuf = readFileSync(join(ROOT, "data/hcc-em/v28-labels-2024.tsv"));
   const hh = prep.getWorkbook("home-health");
+  const nav = loadModule(join(ROOT, "lib/data/navigation.ts"));
+  const rev = loadModule(join(ROOT, "lib/data/prep/review.ts"));
+  const wbLive = prep.getWorkbook(WB);
   return {
     wb: prep.getWorkbook(WB), listed: prep.prepWorkbooks,
     mock: practice.getPracticeSet(MOCK), listedSets: practice.practiceSets,
@@ -312,7 +358,8 @@ function load() {
     v28: parseV28(v28Buf.toString("latin1")), v28Sha: sha256(v28Buf),
     labelsFile: parseLabels(labelsBuf.toString("utf8")), labelsSha: sha256(labelsBuf),
     hidden: hiddenChecks({ prep, entry, vis, pathsMod, hh }),
-    mods: { prep, entry, vis, pathsMod, hh },
+    launch: launchChecks({ entry, vis, pathsMod, hh, nav, rev, wb: wbLive }),
+    mods: { prep, entry, vis, pathsMod, hh, nav, rev, wb: wbLive },
     pack: existsSync(join(ROOT, "docs/review/PREP17-coder-review.md")) ? readFileSync(join(ROOT, "docs/review/PREP17-coder-review.md"), "utf8") : "",
   };
 }
@@ -320,7 +367,7 @@ function load() {
 function selfTest(d) {
   let fail = 0;
   const clone = () => {
-    const c = { ...d, wb: JSON.parse(JSON.stringify(d.wb)), mock: JSON.parse(JSON.stringify(d.mock)), charts: JSON.parse(JSON.stringify(d.charts)), hcc: { ...d.hcc, HCC_CLAIMS: d.hcc.HCC_CLAIMS.map((x) => ({ ...x, v28: [...x.v28] })), V28_LABELS: { ...d.hcc.V28_LABELS }, V28_DROPS: { ...d.hcc.V28_DROPS } }, listed: [...d.listed], listedSets: [...d.listedSets], listedPaths: [...d.listedPaths], paths: d.paths.map((x) => ({ ...x })), hidden: { problems: [] } };
+    const c = { ...d, wb: JSON.parse(JSON.stringify(d.wb)), mock: JSON.parse(JSON.stringify(d.mock)), charts: JSON.parse(JSON.stringify(d.charts)), hcc: { ...d.hcc, HCC_CLAIMS: d.hcc.HCC_CLAIMS.map((x) => ({ ...x, v28: [...x.v28] })), V28_LABELS: { ...d.hcc.V28_LABELS }, V28_DROPS: { ...d.hcc.V28_DROPS } }, listed: [...d.listed], listedSets: [...d.listedSets], listedPaths: [...d.listedPaths], paths: d.paths.map((x) => ({ ...x })), hidden: { problems: [] }, launch: { problems: [] } };
     return c;
   };
   const expect = (name, mutate, re) => {
@@ -350,23 +397,41 @@ function selfTest(d) {
   expect("mdmLevel broken", (c) => { c.em = { ...c.em, mdmLevel: () => "high" }; }, /mdmLevel\(/);
   expect("time threshold drift", (c) => { c.em = { ...c.em, OFFICE_TIME_MIN: { ...c.em.OFFICE_TIME_MIN, "99214": 25 } }; }, /e01 row 99214/);
   expect("unknown CPT code", (c) => { c.wb.sections[0].items[0].body.push({ md: "code 99499 here" }); }, /99499 is not in/);
-  expect("workbook listed while in review", (c) => { c.listed.push(c.wb); }, /in prepWorkbooks/);
-  expect("mock listed while in review", (c) => { c.listedSets.push(c.mock); }, /in practiceSets/);
-  expect("mock status dropped", (c) => { delete c.mock.status; }, /mock is not status/);
-  expect("path status dropped", (c) => { c.paths.find((x) => x.slug === PATH).status = undefined; }, /path is not status/);
   expect("review pack out of date", (c) => { c.pack = c.pack.replace("| d02 |", "| d0x |"); }, /item d02 is missing/);
-  expect("a hidden-check finding is reported", (c) => { c.hidden = { problems: ["entry-point card on /x"] }; }, /hidden: entry-point card/);
-  // The real hidden-page checks, with one module stubbed to leak (in memory only).
-  const leak = (name, mods, re) => {
-    const hit = hiddenChecks({ ...d.mods, ...mods }).problems.some((m) => re.test(m));
+  // Launched state (PREP17 launch, 2027-01-01): half-launches and a missing record.
+  expect("mock left in review", (c) => { c.mock.status = "review"; }, /launch: the mock still has status/);
+  expect("path left in review", (c) => { c.paths.find((x) => x.slug === PATH).status = "review"; }, /launch: the path still has status/);
+  expect("path on the wrong roadmap", (c) => { c.paths.find((x) => x.slug === PATH).roadmap = "healthcare-coder"; }, /roadmap is "healthcare-coder"/);
+  expect("workbook not listed", (c) => { c.listed = c.listed.filter((w) => w.slug !== WB); }, /workbook is not in prepWorkbooks/);
+  expect("mock not listed", (c) => { c.listedSets = c.listedSets.filter((s) => s.slug !== MOCK); }, /mock is not in practiceSets/);
+  expect("review record dropped", (c) => { c.wb.reviews = []; }, /section one-hour-plan is not covered/);
+  expect("a launch-check finding is reported", (c) => { c.launch = { problems: ["no entry-point card on /x"] }; }, /launch: no entry-point card/);
+  // Review state, in memory: the hidden branch still catches a listing.
+  expect("review state: workbook listed", (c) => { c.wb.status = "review"; c.mock.status = "review"; c.paths.find((x) => x.slug === PATH).status = "review"; c.listed.push(c.wb); }, /hidden: workbook is in prepWorkbooks/);
+  expect("review state: mock launched alone", (c) => { c.wb.status = "review"; c.paths.find((x) => x.slug === PATH).status = "review"; }, /mock is not status/);
+  expect("review state: a hidden-check finding is reported", (c) => { c.wb.status = "review"; c.mock.status = "review"; c.paths.find((x) => x.slug === PATH).status = "review"; c.hidden = { problems: ["entry-point card on /x"] }; }, /hidden: entry-point card/);
+  // The real launch checks, with one module stubbed to hide it (in memory only).
+  const hide = (name, mods, re) => {
+    const hit = launchChecks({ ...d.mods, ...mods }).problems.some((m) => re.test(m));
     console.log(`  ${hit ? "ok" : "FAIL"} - ${name}`);
     if (!hit) fail++;
   };
-  if (hiddenChecks(d.mods).problems.length) { fail++; console.log("  FAIL - real hidden checks are not clean"); }
-  leak("entry card shown for a review workbook", { entry: { ...d.mods.entry, prepCardsForPath: () => [{ slug: WB }] } }, /entry-point card/);
-  leak("/interview strip shows it", { entry: { ...d.mods.entry, featuredPrepCards: () => [{ slug: WB }] } }, /interview strip/);
-  leak("link filter removed", { vis: { ...d.mods.vis, visibleLinks: (l) => l } }, /Home Health workbook page would show/);
-  leak("roadmap shows the path", { pathsMod: { ...d.mods.pathsMod, pathForRoadmap: () => ({ slug: PATH }) } }, /would show the path/);
+  if (launchChecks(d.mods).problems.length) { fail++; console.log("  FAIL - real launch checks are not clean"); }
+  hide("/interview strip drops it", { entry: { ...d.mods.entry, featuredPrepCards: () => [] } }, /interview strip does not show/);
+  hide("no roadmap card", { entry: { ...d.mods.entry, prepCardsForPath: () => [] } }, /no entry-point card on \/roadmaps\/risk-adjustment-coder/);
+  hide("link filter drops it", { vis: { ...d.mods.vis, visibleLinks: () => [] } }, /Home Health workbook page does not show/);
+  hide("roadmap removed", { nav: { roadmaps: [] } }, /not in lib\/data\/navigation\.ts/);
+  hide("roadmap does not show the path", { pathsMod: { ...d.mods.pathsMod, pathForRoadmap: () => undefined } }, /does not show the path/);
+  hide("reviewed line dropped", { rev: { ...d.mods.rev, itemReviewLine: () => undefined } }, /r05 \(needs-verification\) shows no reviewed line/);
+  hide("a needs-verification item relabelled", { hh: { ...d.mods.hh, sections: d.mods.hh.sections.map((s) => ({ ...s, items: s.items.map((i) => (i.id === "db05" ? { ...i, verification: { ...i.verification, status: "source-checked" } } : i)) })) } }, /expected 16 and 40/);
+  hide("still under a review prefix", { vis: { ...d.mods.vis, isReviewHref: () => true } }, /review prefix still covers/);
+  // The real hidden checks still see it (they run again if it ever goes back into review).
+  const seen = hiddenChecks(d.mods).problems;
+  for (const [name, re] of [["hidden checks see the /interview card", /interview strip/], ["hidden checks see the roadmap card", /entry-point card/], ["hidden checks see the Home Health link", /Home Health workbook page would show/]]) {
+    const hit = seen.some((m) => re.test(m));
+    console.log(`  ${hit ? "ok" : "FAIL"} - ${name}`);
+    if (!hit) fail++;
+  }
   console.log(fail ? `\ntest:prep-hcc-em self-test — ${fail} FAILED` : "\ntest:prep-hcc-em self-test — all checks passed.");
   return fail;
 }
