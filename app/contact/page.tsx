@@ -1,6 +1,7 @@
 import { Mail, ExternalLink } from "lucide-react";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { socialLinks } from "@/lib/data/socialLinks";
+import CorrectionRequest from "@/components/contact/CorrectionRequest";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -61,6 +62,8 @@ export default function ContactPage() {
           We read every message. Choose the right channel below and we&apos;ll get back to you.
         </p>
       </div>
+
+      <CorrectionRequest />
 
       {/* Email channels */}
       <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "12px", marginBottom: "16px", color: "var(--text-4)", letterSpacing: "0.06em", textTransform: "uppercase" }}>

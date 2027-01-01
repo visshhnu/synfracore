@@ -10,6 +10,7 @@ import PrepWorkbookProgress from "@/components/prep/PrepWorkbookProgress";
 import PremiumBadge from "@/components/question-bank/PremiumBadge";
 import { getPracticeSet } from "@/lib/data/practice";
 import { bannerText } from "@/lib/data/prep/review";
+import SuggestCorrection from "@/components/prep/SuggestCorrection";
 
 type Props = { params: Promise<{ workbook: string }> };
 
@@ -78,6 +79,7 @@ export default async function WorkbookPage({ params }: Props) {
           ))}
         </div>
       </div>
+      <SuggestCorrection path={`/prep/${w.slug}`} />
     </div>
   );
 }

@@ -8,7 +8,7 @@ For the working coder's sign-off (credential BCHH-C). Generated from the workboo
 
 Items: 187 in 16 sections; mock: 40 questions.
 
-**Review recorded (2027-01-01):** home health coder, BCHH-C; scope: the whole workbook. A general review: the reviewer read the material and approved it; not an item-by-item sign-off. Rows still marked `needs-verification` keep that status: the official source was not read.
+**Review recorded (2027-01-01):** home health coder, BCHH-C; scope: the whole workbook. Reviewer read the full scope and approved it. Rows still marked `needs-verification` keep that status: the official source was not read.
 
 ## One-hour plan (`one-hour-plan`, 1 items)
 

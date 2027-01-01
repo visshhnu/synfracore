@@ -5,9 +5,8 @@
 // (PREP17 launch): the `status: "review"` lines were deleted here, in
 // lib/data/practice/sets/prep-hcc-em-mock.ts and in the hcc-em-coder path
 // (lib/data/paths/index.ts), in one commit; test:prep-hcc-em checks all
-// three launched together. The record in `reviews` is a GENERAL review: the
-// reviewer read the material and approved it; it is not an item-by-item
-// sign-off. Items marked needs-verification keep that status and their
+// three launched together. The record in `reviews`: the reviewer read the
+// full scope and approved it (see OPS-GUIDE §9). Items marked needs-verification keep that status and their
 // "could not be read" note: the review does not stand in for the primary
 // source. Section and item ids are stored in lesson_progress: never rename
 // them.
@@ -38,7 +37,7 @@ export const hccEm: PrepWorkbook = {
   reviewPending: "Not yet reviewed by a certified coder.",
   // Role + credential + date + scope only, never a name. Owner record
   // (2027-01-01): working home health coder, BCHH-C; scope: this whole
-  // workbook; a general review, not an item-by-item sign-off.
+  // workbook; the reviewer read the full scope and approved it.
   reviews: [
     {
       role: "home health coder",

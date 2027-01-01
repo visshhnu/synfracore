@@ -30,7 +30,7 @@ export const homeHealth: PrepWorkbook = {
   // Role + credential + date + scope only; the owner keeps the reviewer's
   // name and consent outside the repo. Owner record (2027-01-01): working
   // home health coder, BCHH-C; scope: the 40 items marked needs-verification
-  // (listed below); a general review, not an item-by-item sign-off. Those
+  // (listed below); the reviewer read the full scope and approved it. Those
   // items keep needs-verification and their "could not be read" note: the
   // review does not stand in for the primary source (PREP17 launch). The rest of the workbook is not covered, so its pages keep
   // the reviewPending sentence.

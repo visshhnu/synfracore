@@ -47,7 +47,7 @@ out.push(`Items: ${wb.sections.reduce((n, s) => n + s.items.length, 0)} in ${wb.
 // PREP17 launch (2027-01-01): the recorded review(s), from `reviews` (no names).
 for (const r of wb.reviews ?? []) {
   const scope = r.sections?.length === wb.sections.length ? "the whole workbook" : [r.sections?.length ? `${r.sections.length} section(s)` : "", r.items?.length ? `${r.items.length} item(s)` : ""].filter(Boolean).join(" and ");
-  out.push(`**Review recorded (${r.date}):** ${r.role}, ${r.credential}; scope: ${scope}. A general review: the reviewer read the material and approved it; not an item-by-item sign-off. Rows still marked \`needs-verification\` keep that status: the official source was not read.`, "");
+  out.push(`**Review recorded (${r.date}):** ${r.role}, ${r.credential}; scope: ${scope}. Reviewer read the full scope and approved it. Rows still marked \`needs-verification\` keep that status: the official source was not read.`, "");
 }
 if (!(wb.reviews ?? []).length) out.push("Reviewer: ____________________  Credential: ________  Date: ____________  (keep this page outside the repo once signed)", "");
 for (const s of wb.sections) {

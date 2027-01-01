@@ -610,7 +610,7 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
   },
   "healthcare-coder": {
     description: "Convert clinical documentation into medical codes for billing and insurance. A specialised, globally portable skill.",
-    whyChoose: "Work-from-home friendly. US healthcare outsourcing grows 8%/year. CPC and BCHHC certifications open international opportunities.",
+    whyChoose: "Work-from-home friendly. CPC and BCHHC certifications open international opportunities.",
     skills: ["Anatomy & physiology", "Medical terminology", "ICD-10-CM diagnosis coding", "CPT procedure codes", "HCPCS Level II", "OASIS & PDGM", "CPC/BCHHC exam prep"],
     techLinks: [
       { name: "Anatomy & Physiology", academy: "healthcare", slug: "anatomy-physiology" },

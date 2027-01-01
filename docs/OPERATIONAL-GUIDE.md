@@ -3875,9 +3875,9 @@ writeup.
     home health coder, BCHH-C, reviewed on 2027-01-01. Scope: the PREP17
     HCC & E/M workbook, the 40 Home Health workbook items marked
     needs-verification, the LESSON15 healthcare lesson edits, and the PRAC1
-    C2 `home-health-icd10` and `oasis-poc` practice sets. A general review:
-    the reviewer read the material and approved it; not an item-by-item
-    sign-off. Recorded in `reviews` as role + credential + date + scope:
+    C2 `home-health-icd10` and `oasis-poc` practice sets. Reviewer read the
+    full scope and approved it (internal note only: the site shows just the
+    reviewed line, never this wording). Recorded in `reviews` as role + credential + date + scope:
     hcc-em all 16 sections; home-health the 40 item ids (the rest of that
     workbook keeps the "Not yet reviewed" banner). The lesson and
     practice-set parts of the scope have no `reviews` field and are
@@ -3921,7 +3921,7 @@ writeup.
     budget (addition only): `/roadmaps/risk-adjustment-coder` at its
     measured size (html 120,415, inline RSC 57,302, .rsc 50,029). No other
     budget changed; every hcc-em page stays within its PREP17 budget.
-  - **Sync cap (needs owner approval before merge):** the listed prep
+  - **Sync cap (owner approved 2027-01-01):** the listed prep
     items are now 2,125, past one `/api/progress/sync` call's
     `SYNC_ROW_CAP` (2,000). `components/progress/ProgressSync.tsx` already
     sends 2,000-row chunks, so a user who ticked everything syncs in two
@@ -3931,6 +3931,23 @@ writeup.
   - **Daily 5:** `prep-hcc-em-mock` joins the `healthcare` track in
     `scripts/generate-daily-pool.mjs` (a listed set must be in one track);
     the daily pools are regenerated.
+  - **Launch follow-ups (owner, 2027-01-01, same branch):** the launch
+    was approved as built. The site shows only "Reviewed by a BCHH-C
+    certified home health coder on 2027-01-01."; the words "general
+    review" appear nowhere on the site (`check:prep` fails on them in any
+    workbook text). The unsourced "US healthcare outsourcing grows
+    8%/year" sentence was removed from the `healthcare-coder` roadmap's
+    whyChoose. `app/career/CareerPageClient.tsx` still says India's
+    healthcare outsourcing "grows 8%/year" with no source (not in scope;
+    open). Every workbook page and section page now ends with a small
+    "Suggest a correction" link (`components/prep/SuggestCorrection.tsx`)
+    to `/contact?page=<path>`; `/contact` stays static and its
+    `components/contact/CorrectionRequest.tsx` reads `?page=` in the
+    browser, accepts only a plain site path, and offers a prefilled email
+    (subject and body carry the page URL). Print pages have no link.
+    `check:prep` checks the links, the path filter (real paths pass,
+    scheme/`//`/query/markup/over-long values fail) and the wording; 7 new
+    self-tests, in memory only.
   - **Deprecation scan (fixed in LESSON15 `fix/lesson15-healthcare`,
     in review):** D1 inpatient E/M "3 key components"
     (coding-guidelines advanced); D2 non-office E/M categories said

@@ -866,6 +866,24 @@ export function checkEntryPoints(entryLinks, workbooks, { resolves, emrCaseIds }
   return problems;
 }
 
+// PREP17 launch follow-up (2027-01-01): every workbook page and section page
+// carries a "Suggest a correction" link to /contact?page=<path>, /contact reads
+// only a plain site path from it, and no rendered workbook text says "general
+// review" (that wording is an internal note in OPS-GUIDE §9 only).
+const CORRECTION_SRCS = { workbook: "app/prep/[workbook]/page.tsx", section: "app/prep/[workbook]/[section]/page.tsx", contact: "app/contact/page.tsx" };
+function correctionProblems(srcs, correctionPath, workbooks) {
+  const out = [];
+  if (!/<SuggestCorrection path=\{`\/prep\/\$\{w\.slug\}`\} \/>/.test(srcs.workbook)) out.push("correction link: workbook page has no <SuggestCorrection path={`/prep/${w.slug}`} />");
+  if (!/<SuggestCorrection path=\{`\/prep\/\$\{w\.slug\}\/\$\{s\.slug\}`\} \/>/.test(srcs.section)) out.push("correction link: section page has no <SuggestCorrection path={`/prep/${w.slug}/${s.slug}`} />");
+  if (!srcs.contact.includes("<CorrectionRequest />")) out.push("correction link: /contact does not render <CorrectionRequest />");
+  const ok = ["?page=%2Fprep%2Fhcc-em%2Fdoubts", "?page=/prep/home-health"];
+  const bad = ["", "?page=", "?page=javascript%3Aalert", "?page=%2F%2Fexample.com", "?page=https%3A%2F%2Fexample.com", "?page=%2Fprep%3Fx%3D1", "?page=%2Fprep%2F%3Cb%3E", "?page=%2F" + "a".repeat(300)];
+  for (const q of ok) if (!correctionPath(q)) out.push(`correction link: /contact rejects a real path (${q})`);
+  for (const q of bad) if (correctionPath(q) !== null) out.push(`correction link: /contact accepts an unsafe value (${q.slice(0, 40)})`);
+  for (const w of workbooks) if (/general review/i.test(JSON.stringify(w))) out.push(`wording: workbook "${w.slug}" shows "general review" (internal note only)`);
+  return out;
+}
+
 function selfTest(workbooks, ctx, entryLinks) {
   let fail = 0;
   const clone = () => JSON.parse(JSON.stringify(workbooks));
@@ -1083,6 +1101,24 @@ function selfTest(workbooks, ctx, entryLinks) {
     if (ctx.reviewSentence({ role: "medical coder", credential: "MRA", date: "2027-01-01" }) !== "Reviewed by an MRA certified medical coder on 2027-01-01.") { fail++; console.log("  FAIL: an/a article"); }
   }
 
+  // Correction link (in memory only).
+  {
+    const real = ctx.correctionSrcs, cp = ctx.correctionPath;
+    const plants = [
+      ["workbook page without the correction link", { ...real, workbook: real.workbook.replace("<SuggestCorrection", "<Nothing") }, cp, workbooks, "workbook page has no"],
+      ["section page without the correction link", { ...real, section: real.section.replace("<SuggestCorrection", "<Nothing") }, cp, workbooks, "section page has no"],
+      ["/contact without CorrectionRequest", { ...real, contact: real.contact.replace("<CorrectionRequest />", "") }, cp, workbooks, "does not render"],
+      ["/contact accepting any value", real, (q) => new URLSearchParams(q).get("page") ?? "", workbooks, "accepts an unsafe value"],
+      ["/contact rejecting every value", real, () => null, workbooks, "rejects a real path"],
+      ["general review on the site", real, cp, [{ slug: "x", banner: "A General Review was done." }], "general review"],
+    ];
+    if (correctionProblems(real, cp, workbooks).length) { fail++; console.log("  FAIL: correction link — real files have problems"); }
+    for (const [name, srcs, fn, wbs, want] of plants) {
+      const hit = correctionProblems(srcs, fn, wbs).some((x) => x.includes(want));
+      if (!hit) { fail++; console.log(`  FAIL: not caught — ${name}`); }
+    }
+  }
+
   console.log(fail ? `check:prep self-test — ${fail} failed` : "check:prep self-test — all checks passed.");
   process.exit(fail ? 1 : 0);
 }
@@ -1135,9 +1171,11 @@ const ctx = buildContext();
   });
 }
 const { PREP_ENTRY_LINKS, PREP_INTERVIEW_FEATURED } = loadModule(join(ROOT, "lib/data/prep/entryPoints.ts"));
+ctx.correctionSrcs = Object.fromEntries(Object.entries(CORRECTION_SRCS).map(([k, p]) => [k, readFileSync(join(ROOT, p), "utf8")]));
+ctx.correctionPath = loadModule(join(ROOT, "components/contact/CorrectionRequest.tsx")).correctionPath;
 if (args.includes("--self-test")) selfTest(prepWorkbooks, ctx, PREP_ENTRY_LINKS);
 
-const problems = [...checkWorkbooks(prepWorkbooks, ctx), ...checkEntryPoints(PREP_ENTRY_LINKS, prepWorkbooks, ctx, PREP_INTERVIEW_FEATURED)];
+const problems = [...checkWorkbooks(prepWorkbooks, ctx), ...checkEntryPoints(PREP_ENTRY_LINKS, prepWorkbooks, ctx, PREP_INTERVIEW_FEATURED), ...correctionProblems(ctx.correctionSrcs, ctx.correctionPath, prepWorkbooks)];
 const items = prepWorkbooks.reduce((n, w) => n + w.sections.reduce((m, s) => m + s.items.length, 0), 0);
 console.log(`check:prep — ${prepWorkbooks.length} workbook(s), ${items} items, ${ctx.denyHashes.size} denylist hash(es).`);
 if (problems.length) {

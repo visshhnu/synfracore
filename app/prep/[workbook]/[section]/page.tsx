@@ -10,6 +10,7 @@ import PrepItemBody from "@/components/prep/PrepItemBody";
 import { bannerText, itemReviewLine } from "@/lib/data/prep/review";
 import PrepSectionList from "@/components/prep/PrepSectionList";
 import ReactMarkdown from "react-markdown";
+import SuggestCorrection from "@/components/prep/SuggestCorrection";
 
 type Props = { params: Promise<{ workbook: string; section: string }> };
 
@@ -52,6 +53,7 @@ export default async function SectionPage({ params }: Props) {
         {prev ? <Link href={`/prep/${w.slug}/${prev.slug}`} style={{ color: w.color }}>← {prev.title}</Link> : <Link href={`/prep/${w.slug}`} style={{ color: w.color }}>← {w.title}</Link>}
         {next ? <Link href={`/prep/${w.slug}/${next.slug}`} style={{ color: w.color }}>{next.title} →</Link> : <Link href={`/prep/${w.slug}`} style={{ color: w.color }}>Workbook home →</Link>}
       </div>
+      <SuggestCorrection path={`/prep/${w.slug}/${s.slug}`} />
     </div>
   );
 }
