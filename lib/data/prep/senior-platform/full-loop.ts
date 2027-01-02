@@ -2,7 +2,7 @@
 // coding task with tests (py record fl01), two design prompts, three resume
 // probes and a self-scoring rubric. No AI, no login: you score yourself.
 import type { PrepSection } from "../types";
-import { L, pyTask } from "./sources";
+import { DL, L, pyTask } from "./sources";
 
 const RUBRIC = [
   { md: "**Score yourself (no AI, no one watching: be strict).** Write each score down with the date." },
@@ -31,7 +31,7 @@ export const fullLoop: PrepSection = {
         "**Part 2: design B (35 minutes).** \"A payment service must keep working if one cloud region fails. Design it.\" Ask for the numbers you need before you draw.",
         "**Part 3: resume probes (5 minutes each).** Pick the three strongest lines on your own resume and answer these aloud: (1) \"How exactly was that measured, and which part was yours?\" (2) \"What did you consider and reject?\" (3) \"Have you done this at a larger scale?\" (answer honestly if not).",
       ].join("\n\n"),
-      tryIn: "Close everything else. Timer on. Say everything aloud; record yourself if you can. Open the solution only after all three parts.",
+      tryIn: `Download the [starter file](${DL}/py/fl01.py) for part 1 ([all files](${DL}/README.md)). Close everything else. Timer on. Say everything aloud; record yourself if you can. Open the solution only after all three parts.`,
       after: RUBRIC }),
   ],
 };

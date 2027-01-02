@@ -25,8 +25,9 @@
 //    text in a record; the page claims exactly the records; 196 items; the
 //    mock has 40 questions.
 // 8. Starter links (PREP19c): every link into the downloads folder points at
-//    a file that exists there, and each coding task (py01-py30, sh01-sh15)
-//    links its own starter, py/<id>.py or sh/<id>.sh.
+//    a file that exists there, and every task with its own download file
+//    (<folder>/<id>.<ext>: py/, sh/, read-code/) links that file in "Try in"
+//    (PREP19d).
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { delimiter, join } from "node:path";
@@ -151,16 +152,15 @@ export function workbookProblems(wb, runIds, mockCount, expectedItems = EXPECTED
 
 const DL_LINK_RE = /\]\(\/downloads\/prep\/senior-platform\/([^)#?\s]+)\)/g;
 
-/** Pure: links into the downloads folder that point at no file, and coding tasks that do not link their own starter. */
+/** Pure: links into the downloads folder that point at no file, and tasks with their own download file that do not link it. */
 export function starterLinkProblems(wb, files) {
   const have = new Set(files);
   const out = [];
   for (const i of wb.sections.flatMap((s) => s.items)) {
     for (const m of JSON.stringify(i).matchAll(DL_LINK_RE)) if (!have.has(m[1])) out.push(`${i.id}: links a download that does not exist: ${m[1]}`);
-    const k = /^(py|sh)\d+$/.exec(i.id);
-    if (i.type === "task" && k) {
-      const own = `${k[1]}/${i.id}.${k[1]}`;
-      if (!(i.tryIn ?? "").includes(`/downloads/prep/senior-platform/${own})`)) out.push(`${i.id}: "Try in" does not link its own starter ${own}`);
+    if (i.type !== "task") continue;
+    for (const own of files.filter((f) => f.split("/").pop().replace(/\.[^.]+$/, "") === i.id)) {
+      if (!(i.tryIn ?? "").includes(`/downloads/prep/senior-platform/${own})`)) out.push(`${i.id}: "Try in" does not link its own file ${own}`);
     }
   }
   return out;
@@ -235,7 +235,7 @@ async function main() {
   if (problems.length) { console.log(`test:prep-senior-platform — FAIL, ${problems.length} problem(s):`); for (const p of problems) console.log(`  - ${p}`); process.exit(1); }
   for (const n of notes) console.log(`  note: ${n}`);
   const n = (k) => Object.keys(recs[k]).length, m = (k) => Object.keys(fresh[k]).length;
-  console.log(`test:prep-senior-platform — OK: ${Object.keys(disk).length} downloads identical to the run scripts; ${n("py")} pytest record(s) (${m("py")} re-run) and ${n("sh")} bash record(s) (${m("sh")} re-run) match their scripts; ${Object.keys(recs.py).filter((k) => k.startsWith("rc")).length} read-code records show the bug failing and the fix passing; design numbers all from the fixture; ${LAB_IDS.length} labs reviewed, not executed; the page claims exactly these records; every starter link points at a file in the downloads.`);
+  console.log(`test:prep-senior-platform — OK: ${Object.keys(disk).length} downloads identical to the run scripts; ${n("py")} pytest record(s) (${m("py")} re-run) and ${n("sh")} bash record(s) (${m("sh")} re-run) match their scripts; ${Object.keys(recs.py).filter((k) => k.startsWith("rc")).length} read-code records show the bug failing and the fix passing; design numbers all from the fixture; ${LAB_IDS.length} labs reviewed, not executed; the page claims exactly these records; every starter link points at a file in the downloads and every task with a download file links its own.`);
 }
 
 function selfTest() {
@@ -301,14 +301,17 @@ function selfTest() {
   H("real e-mail on the page", workbookProblems(wb({ id: "js01", type: "qa", answer: "write to hr@corp.invalid", verification: { status: "author-reviewed", method: "m" } }), [], 40, labs.length + 1), "outside example.com");
   const sw = (...items) => ({ sections: [{ slug: "x", items }] });
   const starter = (id, tryIn) => ({ id, type: "task", tryIn });
-  const FILES = ["README.md", "py/py01.py", "sh/sh01.sh"];
+  const FILES = ["README.md", "py/py01.py", "sh/sh01.sh", "read-code/rc03.py", "py/fl01.py"];
   const L = (f) => `[starter](/downloads/prep/senior-platform/${f})`;
   C("own starter links", starterLinkProblems(sw(starter("py01", `${L("py/py01.py")} ${L("README.md")}`), starter("sh01", L("sh/sh01.sh"))), FILES));
   H("link to a missing file", starterLinkProblems(sw(starter("py01", `${L("py/py01.py")} ${L("py/py99.py")}`)), FILES), "does not exist: py/py99.py");
-  H("task links only the README", starterLinkProblems(sw(starter("py01", L("README.md"))), FILES), "does not link its own starter py/py01.py");
-  H("task links another task's starter", starterLinkProblems(sw(starter("sh01", L("py/py01.py"))), FILES), "does not link its own starter sh/sh01.sh");
+  H("task links only the README", starterLinkProblems(sw(starter("py01", L("README.md"))), FILES), "does not link its own file py/py01.py");
+  H("task links another task's starter", starterLinkProblems(sw(starter("sh01", L("py/py01.py"))), FILES), "does not link its own file sh/sh01.sh");
   H("missing link in a note", starterLinkProblems(sw({ id: "w01", type: "note", body: [{ md: L("sh/sh02.sh") }] }), FILES), "w01: links a download that does not exist");
-  C("read-code and lab tasks need no own starter", starterLinkProblems(sw(starter("rc03", L("README.md")), starter("ol02", "Sandbox")), FILES));
+  H("read-code task links only the README", starterLinkProblems(sw(starter("rc03", L("README.md"))), FILES), "does not link its own file read-code/rc03.py");
+  H("mock B task without its starter", starterLinkProblems(sw(starter("fl01", "Timer on.")), FILES), "does not link its own file py/fl01.py");
+  C("read-code and mock B tasks link their own files", starterLinkProblems(sw(starter("rc03", L("read-code/rc03.py")), starter("fl01", L("py/fl01.py"))), FILES));
+  C("a task with no download file (lab) needs no link", starterLinkProblems(sw(starter("ol02", "Sandbox")), FILES));
   console.log(fail ? `test:prep-senior-platform self-test — ${fail} FAIL` : `test:prep-senior-platform self-test — OK (${cases} cases)`);
   if (fail) process.exit(1);
 }
