@@ -39,6 +39,7 @@ import { prepAiEngineerMock } from "./sets/prep-ai-engineer-mock";
 import { prepQaAutomationMock } from "./sets/prep-qa-automation-mock";
 import { prepHccEmMock } from "./sets/prep-hcc-em-mock";
 import { prepSreMock } from "./sets/prep-sre-mock";
+import { prepSeniorPlatformMock } from "./sets/prep-senior-platform-mock";
 
 /** Every set, including any in expert review (status "review"): the
  * /practice/<slug> pages build from this. The hub, sitemap and Daily pool
@@ -80,6 +81,7 @@ export const allPracticeSets: PracticeSet[] = [
   prepQaAutomationMock,
   prepHccEmMock, // PREP17: status "review" (hidden until coder sign-off)
   prepSreMock, // PREP18
+  prepSeniorPlatformMock, // PREP19
 ];
 
 /** Listed sets only (no status). */

@@ -225,6 +225,11 @@ export const roadmaps = [
   // (check:paths allows one path per roadmap; rule unchanged).
   { slug: "ai-devops-engineer", title: "AI for DevOps (AIOps & MLOps) Engineer", icon: "🤖", color: "#7C3AED", category: "tech", duration: "Self-paced",
     steps: ["AI Fundamentals", "Machine Learning", "Python for AI", "LLM Engineering", "LLMOps", "AI Evals", "AI Agents", "MCP", "OpenTelemetry", "Prometheus", "AI Security"] },
+  // PREP19 (2027-01-02): additive roadmap for the senior platform path. Its
+  // steps link the DevOps, K8s & OpenShift, Cloud and SRE workbooks and the
+  // senior workbook (step href); techLinks name the topic each builds on.
+  { slug: "senior-platform-engineer", title: "Senior DevOps & Platform Engineer", icon: "🧭", color: "#0F766E", category: "tech", duration: "6 weeks (experienced engineers)",
+    steps: ["DevOps Interview Prep", "Kubernetes & OpenShift Interview Prep", "Cloud Engineer Interview Prep", "SRE Interview Prep", "Senior Platform Interview Mastery"] },
   { slug: "healthcare-coder", title: "Medical Coder (CPC/BCHHC)", icon: "🏥", color: "#14B8A6", category: "professional", duration: "6 months",
     // 8 steps, not the previous 9 — CPC/BCHHC merged into one
     // "Certification Track" fork step. See roadmapDetails.ts's comment.

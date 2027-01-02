@@ -19,13 +19,13 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/data/mis-executive": "mis",
   "/academies/data/excel": "excel-vba",
   "/roadmaps/devops-engineer": "devops",
-  "/roadmaps/platform-engineer": ["devops", "k8s-openshift"], // Phase 10: both (owner review, 2026-12-23)
+  "/roadmaps/platform-engineer": ["devops", "k8s-openshift", "senior-platform"], // Phase 10: both (owner review, 2026-12-23); PREP19: the senior workbook as the next level
   "/academies/devops/linux": "devops",
   "/academies/devops/shell-scripting": "devops",
   "/academies/devops/git": "devops",
   "/academies/devops/docker": "devops",
   "/academies/devops/kubernetes": "k8s-openshift", // Phase 10: was devops (its basics stay linked from the workbook)
-  "/academies/devops/openshift": "k8s-openshift",
+  "/academies/devops/openshift": ["k8s-openshift", "senior-platform"], // PREP19: the senior workbook as the next level
   "/academies/devops/helm": "k8s-openshift",
   "/academies/devops/jenkins": "devops",
   "/academies/devops/github-actions": "devops",
@@ -99,6 +99,8 @@ export const PREP_ENTRY_LINKS: Record<string, string | string[]> = {
   "/academies/devops/incident": "sre",
   "/academies/devops/ha-dr": "sre",
   "/academies/devops/loki": "sre",
+  // PREP19 (2027-01-02): the senior platform workbook, on its own roadmap.
+  "/roadmaps/senior-platform-engineer": "senior-platform",
 };
 
 export type PrepCard = { slug: string; title: string; tagline: string; items: number; color: string };
@@ -119,7 +121,7 @@ export function prepCardsForPath(path: string): PrepCard[] {
 /** Phase 7: the workbooks /interview shows first, most relevant first
  * (owner-curated). check:prep fails on an unknown slug. The strip is
  * topped up from the registry order when this lists fewer than asked. */
-export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "ai-engineer", "qa-automation", "sre", "soc", "data-engineer", "home-health", "hcc-em", "excel-vba"];
+export const PREP_INTERVIEW_FEATURED: string[] = ["mis", "devops", "cloud", "k8s-openshift", "ai-devops", "ai-engineer", "qa-automation", "sre", "senior-platform", "soc", "data-engineer", "home-health", "hcc-em", "excel-vba"];
 
 export function featuredPrepCards(n = 3): PrepCard[] {
   const order = [...new Set([...PREP_INTERVIEW_FEATURED, ...prepWorkbooks.map((w) => w.slug)])];

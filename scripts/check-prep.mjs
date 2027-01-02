@@ -363,6 +363,26 @@ export const EXPECTED = {
     "hr-round": { items: 8, prefixed: { prefix: "h", count: 8 } },
     "study-plan": { items: 4 },
   },
+  // PREP19 (2027-01-02): the task table (about 230 items plus two mocks).
+  "senior-platform": {
+    "one-hour-plan": { items: 1 },
+    doubts: { items: 10, prefixed: { prefix: "w", count: 10 } },
+    "senior-loop": { items: 10, prefixed: { prefix: "lp", count: 10 } },
+    "how-to-speak": { items: 12, prefixed: { prefix: "sp", count: 12 } },
+    "coding-python": { items: 15, ids: Array.from({ length: 15 }, (_, i) => `py${String(i + 1).padStart(2, "0")}`) },
+    "coding-python-advanced": { items: 15, ids: Array.from({ length: 15 }, (_, i) => `py${String(i + 16).padStart(2, "0")}`) },
+    "coding-bash": { items: 15, prefixed: { prefix: "sh", count: 15 } },
+    "read-code": { items: 10, prefixed: { prefix: "rc", count: 10 } },
+    design: { items: 30, prefixed: { prefix: "ds", count: 30 } },
+    resume: { items: 20, prefixed: { prefix: "rs", count: 20 } },
+    "openshift-labs": { items: 15, prefixed: { prefix: "ol", count: 15 } },
+    "cloud-mapping": { items: 8, prefixed: { prefix: "cm", count: 8 } },
+    "ai-ops": { items: 8, prefixed: { prefix: "ai", count: 8 } },
+    behavioural: { items: 12, prefixed: { prefix: "bh", count: 12 } },
+    "job-search": { items: 8, prefixed: { prefix: "js", count: 8 } },
+    "full-loop": { items: 1, ids: ["fl01"] },
+    "six-week-plan": { items: 6 },
+  },
 };
 /** Phase 10 (owner rule, 2026-12-22): workbooks whose runs are stored as RUN
  * RECORDS { sha, command, output, exit, engine, date } (written by
@@ -395,6 +415,8 @@ export const RUN_RECORDS = {
   // PREP18: every-build node:test records, promtool/amtool/Alertmanager, pytest
   // and chaos records (re-run when the versions match), once-run OTel and k6.
   sre: ["lib/data/prep/sre/runs/build-records.json", "lib/data/prep/sre/runs/tool-records.json", "lib/data/prep/sre/runs/py-records.json", "lib/data/prep/sre/runs/chaos-records.json", "lib/data/prep/sre/runs/once-records.json"],
+  // PREP19: pytest records (re-run when the versions match) and bash records made on Linux (re-run on Linux).
+  "senior-platform": ["lib/data/prep/senior-platform/runs/py-records.json", "lib/data/prep/senior-platform/runs/sh-records.json"],
 };
 /** Pure: problems with run claims in one workbook against its records. */
 export function runRecordProblems(w, records) {
@@ -433,7 +455,7 @@ export const RESULT_COPIES = [
 const MAX_ASSET_BYTES = 25 * 1024 * 1024; // Cloudflare static asset limit
 const TEXT_DOWNLOAD_RE = /\.(csv|sql|md|txt|bas|sh|log|json|jsonl|py|mjs|ts|yml)$/i;
 /** Mock-test question counts (README: 40 MCQ). */
-export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40, "qa-automation": 40, "hcc-em": 40, sre: 40 };
+export const EXPECTED_MOCK = { "home-health": 40, mis: 40, "excel-vba": 30, devops: 40, "k8s-openshift": 40, cloud: 40, "ai-devops": 40, soc: 40, "data-engineer": 40, "ai-engineer": 40, "qa-automation": 40, "hcc-em": 40, sre: 40, "senior-platform": 40 };
 const INTERNAL_LINK_RE = /\]\((\/[^)\s]*)\)/g;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -455,6 +477,7 @@ export function itemTexts(item) {
   if (item.type === "task") {
     out.push(["task", item.task ?? ""]);
     if (item.tryIn) out.push(["tryIn", item.tryIn]);
+    (item.hints ?? []).forEach((x, i) => out.push([`hints[${i}]`, x]));
     (item.steps ?? []).forEach((x, i) => out.push([`steps[${i}]`, x]));
     (item.solution ?? []).forEach((c, i) => out.push([`solution[${i}].code`, `${c.label}\n${c.code}`]));
     (item.output?.sets ?? []).forEach((st, i) => out.push([`output.sets[${i}].code`, [st.cols.join(" | "), ...st.rows.map((r) => r.join(" | "))].join("\n")]));
@@ -606,6 +629,7 @@ export function checkWorkbooks(workbooks, ctx) {
           }
           for (const b of item.after ?? []) checkBlock(b, I, p);
           if (item.steps && item.steps.some((x) => !x?.trim())) p(I, "an empty step");
+          if (item.hints && (!item.hints.length || item.hints.some((x) => !x?.trim()))) p(I, "hints must be a non-empty list of non-empty hints");
           if (item.sqlite && !("same" in item.sqlite ? item.sqlite.same === true : "code" in item.sqlite ? item.sqlite.code?.trim() : item.sqlite.none?.trim())) p(I, "sqlite must be { code }, { same: true } or { none: why }");
         }
         if (item.type === "chart") {

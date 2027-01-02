@@ -657,6 +657,39 @@ export const roadmapDetails: Record<string, RoadmapDetail> = {
     topEmployers: ["Product companies running LLM features", "Cloud and platform teams", "AI infrastructure vendors"],
     timelineNote: "Not entry-level. Start after the DevOps or Kubernetes path; the AI lessons come first, then the workbook.", color: "#7C3AED",
   },
+  // PREP19 (2027-01-02): for 8-15 years of experience. Each step opens a
+  // workbook (href); techLink names the topic page the workbook builds on.
+  "senior-platform-engineer": {
+    description: "For experienced DevOps, platform and OpenShift engineers preparing for senior, lead or staff-level loops: refresh the core workbooks, then train live coding, design rounds and resume deep dives.",
+    whyChoose: "Experienced engineers most often fail senior loops on live coding, design and resume deep dives, not on tool knowledge. This roadmap skips the basics you already know and trains those rounds directly.",
+    skills: ["Live coding in Python and shell", "Reading code for bugs and risks", "Platform design with trade-offs", "Defending your resume honestly", "OpenShift troubleshooting", "Cloud mapping across AWS, Azure and OpenShift", "Behavioural answers"],
+    techLinks: [
+      { name: "Linux", academy: "devops", slug: "linux" },
+      { name: "OpenShift", academy: "devops", slug: "openshift" },
+      { name: "Cloud Fundamentals", academy: "cloud", slug: "cloud-fundamentals" },
+      { name: "SLOs & Error Budgets", academy: "devops", slug: "slo-error-budgets" },
+      { name: "Kubernetes", academy: "devops", slug: "kubernetes" },
+    ],
+    steps: [
+      { label: "DevOps Interview Prep", techLink: { name: "Linux", academy: "devops", slug: "linux" }, href: "/prep/devops" },
+      { label: "Kubernetes & OpenShift Interview Prep", techLink: { name: "OpenShift", academy: "devops", slug: "openshift" }, href: "/prep/k8s-openshift" },
+      { label: "Cloud Engineer Interview Prep", techLink: { name: "Cloud Fundamentals", academy: "cloud", slug: "cloud-fundamentals" }, href: "/prep/cloud" },
+      { label: "SRE Interview Prep", techLink: { name: "SLOs & Error Budgets", academy: "devops", slug: "slo-error-budgets" }, href: "/prep/sre" },
+      { label: "Senior Platform Interview Mastery", techLink: { name: "Kubernetes", academy: "devops", slug: "kubernetes" }, href: "/prep/senior-platform" },
+    ],
+    nextSteps: {
+      learn: [
+        { label: "Senior DevOps & Platform workbook", href: "/prep/senior-platform" },
+        { label: "Platform Engineer roadmap", href: "/roadmaps/platform-engineer" },
+        { label: "SRE roadmap", href: "/roadmaps/sre-engineer" },
+      ],
+      practice: [{ label: "Senior Platform Mock Test", href: "/practice/prep-senior-platform-mock" }],
+      resume: true,
+    },
+    salaryRange: "Pay depends on the company type, the city and the scope of the role (senior, lead or staff). Check current listings for the role you are targeting, and label any figure you quote with its source and date.", jobTitles: ["Senior DevOps Engineer", "Platform Engineer", "OpenShift Platform Engineer", "Staff Platform Engineer"],
+    topEmployers: ["Product companies with internal platforms", "Global capability centres", "Banks and telecom operators running OpenShift"],
+    timelineNote: "Not for beginners. Start here with several years of DevOps or platform work; the earlier workbooks are refreshers, not prerequisites to finish in full.", color: "#0F766E",
+  },
   "healthcare-coder": {
     description: "Convert clinical documentation into medical codes for billing and insurance. A specialised, globally portable skill.",
     whyChoose: "Work-from-home friendly. CPC and BCHHC certifications open international opportunities.",

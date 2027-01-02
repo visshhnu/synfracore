@@ -33,6 +33,7 @@ export const k8sOpenshift: PrepWorkbook = {
   roles: ["Kubernetes Engineer", "OpenShift Administrator", "Platform Engineer"],
   level: "Intermediate", // the level to START at (hub filter)
   links: [
+    { label: "Next level: Senior DevOps & Platform Engineer workbook", href: "/prep/senior-platform" },
     { label: "Kubernetes lessons", href: "/academies/devops/kubernetes" },
     { label: "OpenShift lessons", href: "/academies/devops/openshift" },
     { label: "Kubernetes labs", href: "/academies/devops/kubernetes/labs" },

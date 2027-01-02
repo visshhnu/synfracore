@@ -1,0 +1,138 @@
+{
+ "rc01": {
+  "sha": "9e946d4e06ce6abb942c0ece82092cac89fae3de2d3a4d913eae692cf862c70b",
+  "command": "#!/usr/bin/env bash\n# rc01: a cleanup script with an unquoted variable. A folder name with a space breaks it.\nset -uo pipefail\nmkdir -p \"build output/cache\" keep\ntouch \"build output/cache/a.tmp\" keep/important.txt\ndir=\"build output\"\necho \"--- buggy: rm -rf \\$dir/cache (unquoted, and the echo shows what rm would receive)\"\nprintf 'arg: [%s]\\n' $dir/cache\necho \"--- fixed: quote it, and refuse an empty value before deleting anything\"\n# >>> answer\n: \"${dir:?dir must be set}\"\nprintf 'arg: [%s]\\n' \"$dir/cache\"\nrm -rf -- \"$dir/cache\"\nls \"build output\" | wc -l\nls keep\n# <<< answer",
+  "output": "--- buggy: rm -rf $dir/cache (unquoted, and the echo shows what rm would receive)\narg: [build]\narg: [output/cache]\n--- fixed: quote it, and refuse an empty value before deleting anything\narg: [build output/cache]\n0\nimportant.txt",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "rc02": {
+  "sha": "964bb94aef29c36e399b3d6f38e61512f3013a0c18b40dfc74b5cc39987094a8",
+  "command": "#!/usr/bin/env bash\n# rc02: a backup step pipes into gzip. Without pipefail the pipeline \"succeeds\" when the dump fails.\nset -u\ndump() { echo \"partial data\"; return 1; }   # stands in for a dump command that fails part way\necho \"--- buggy: no pipefail\"\ndump | gzip > backup.gz\necho \"exit status: $?\"\necho \"--- fixed: set -o pipefail (and check the status)\"\n# >>> answer\nset -o pipefail\nif dump | gzip > backup.gz; then\n  echo \"backup ok\"\nelse\n  echo \"backup FAILED (status $?), not uploading\"\nfi\n# <<< answer",
+  "output": "--- buggy: no pipefail\nexit status: 0\n--- fixed: set -o pipefail (and check the status)\nbackup FAILED (status 1), not uploading",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh01": {
+  "sha": "c1566918f36af771a97c8bc4d60dd168f22760e03e79223eff389394ffa0f4f2",
+  "command": "#!/usr/bin/env bash\n# sh01: count HTTP status codes in an access log. Edge case: malformed lines must not be counted.\nset -euo pipefail\ncat > access.log <<'DATA'\n10.0.0.5 - - [02/Jan/2027:10:00:01 +0000] \"GET /api/pay HTTP/1.1\" 200 512\n10.0.0.6 - - [02/Jan/2027:10:00:02 +0000] \"GET /api/pay HTTP/1.1\" 503 90\n10.0.0.5 - - [02/Jan/2027:10:00:03 +0000] \"POST /api/pay HTTP/1.1\" 200 64\ntruncated line from a log rotation\n10.0.0.7 - - [02/Jan/2027:10:00:04 +0000] \"GET /healthz HTTP/1.1\" 200 2\n10.0.0.8 - - [02/Jan/2027:10:00:05 +0000] \"GET /api/search HTTP/1.1\" 404 0\nDATA\n# >>> answer\n# Field 9 is the status only on well-formed lines; check it is 3 digits before counting.\nawk '$9 ~ /^[0-9][0-9][0-9]$/ { n[$9]++ } END { for (s in n) print s, n[s] }' access.log | sort\n# <<< answer",
+  "output": "200 3\n404 1\n503 1",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh02": {
+  "sha": "527c88a6c11fe62926ee8c28e7a2f1e577aa1d997608e407f5e52b99597e2113",
+  "command": "#!/usr/bin/env bash\n# sh02: top 3 client IPs by request count. Edge case: ties must come out in a stable order.\nset -euo pipefail\ncat > access.log <<'DATA'\n10.0.0.9 GET /a\n10.0.0.2 GET /a\n10.0.0.9 GET /b\n10.0.0.10 GET /a\n10.0.0.2 GET /c\n10.0.0.10 GET /b\n10.0.0.3 GET /a\nDATA\n# >>> answer\n# Sort by count (numeric, descending), then by IP so ties do not depend on input order.\nawk '{ print $1 }' access.log | sort | uniq -c | sort -k1,1nr -k2,2 | head -n 3\n# <<< answer",
+  "output": "      2 10.0.0.10\n      2 10.0.0.2\n      2 10.0.0.9",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh03": {
+  "sha": "05817c67404a93969c5207995cfff7c85e663df95ffddd5ff2a333199a49bb05",
+  "command": "#!/usr/bin/env bash\n# sh03: total bytes sent. Edge case: the bytes field is \"-\" when nothing was sent.\nset -euo pipefail\ncat > access.log <<'DATA'\n10.0.0.5 \"GET /a\" 200 1500\n10.0.0.6 \"GET /b\" 304 -\n10.0.0.5 \"GET /c\" 200 2500\n10.0.0.7 \"HEAD /d\" 200 -\nDATA\n# >>> answer\n# awk treats \"-\" as 0 anyway, but say so on purpose and print an integer, not 4e+03.\nawk '$NF != \"-\" { total += $NF } END { printf \"%d\\n\", total }' access.log\n# <<< answer",
+  "output": "4000",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh04": {
+  "sha": "7d8c0c6d6cca0dc3a392de3d2c1858553c237cd5c25f8a1e639ddf0719323163",
+  "command": "#!/usr/bin/env bash\n# sh04: change `timeout` only inside the [database] section of an INI file.\n# Edge case: the same key exists in other sections and must not change.\nset -euo pipefail\ncat > app.ini <<'DATA'\n[server]\ntimeout = 30\n[database]\nhost = db-1\ntimeout = 5\n[cache]\ntimeout = 2\nDATA\n# >>> answer\n# Address range: from the [database] header to the next header; replace only within it.\nsed '/^\\[database\\]$/,/^\\[/ s/^timeout = .*/timeout = 15/' app.ini\n# <<< answer",
+  "output": "[server]\ntimeout = 30\n[database]\nhost = db-1\ntimeout = 15\n[cache]\ntimeout = 2",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh05": {
+  "sha": "62da4b7655f5a253b63f78cdd1b7ba67d25047bf61a79c8a967b94ade987c1f1",
+  "command": "#!/usr/bin/env bash\n# sh05: print log lines between two ISO timestamps (inclusive).\n# Edge case: the exact start time may not appear in the file, so a sed /start/,/end/ range prints nothing.\nset -euo pipefail\ncat > app.log <<'DATA'\n2027-01-02T09:58:00Z INFO start\n2027-01-02T09:59:30Z WARN slow query\n2027-01-02T10:01:10Z ERROR timeout calling payments\n2027-01-02T10:04:59Z ERROR timeout calling payments\n2027-01-02T10:05:01Z INFO recovered\nDATA\n# >>> answer\n# ISO-8601 in one zone sorts as text, so a string compare works and does not need a match.\nawk -v from=\"2027-01-02T10:00:00Z\" -v to=\"2027-01-02T10:05:00Z\" '$1 >= from && $1 <= to' app.log\n# <<< answer",
+  "output": "2027-01-02T10:01:10Z ERROR timeout calling payments\n2027-01-02T10:04:59Z ERROR timeout calling payments",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh06": {
+  "sha": "460d0958d09b06ef95dd4ba55481475c10d53b924e43fe8107b9205b37ea04ea",
+  "command": "#!/usr/bin/env bash\n# sh06: count lines in every .log file under a folder. Edge case: file names with spaces.\nset -euo pipefail\nmkdir -p logs/\"node a\" logs/b\nprintf 'x\\ny\\n' > logs/\"node a\"/\"app 1.log\"\nprintf 'z\\n' > logs/b/app2.log\nprintf 'ignored\\n' > logs/b/notes.txt\n# >>> answer\n# -print0 / -0 pass names with NUL separators, so spaces and newlines in names are safe.\nfind logs -type f -name '*.log' -print0 | sort -z | xargs -0 wc -l\n# <<< answer",
+  "output": "1 logs/b/app2.log\n2 logs/node a/app 1.log\n3 total",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh07": {
+  "sha": "b70b32e0562a37ec3c368e09ee24e3882042d19c8c20d2189544661668322f01",
+  "command": "#!/usr/bin/env bash\n# sh07: list pods that are not Running from `kubectl get pods -o json` output.\n# Edge case: a pod that was just created has no status.phase yet.\nset -euo pipefail\ncat > pods.json <<'DATA'\n{\"items\":[\n {\"metadata\":{\"name\":\"api-1\"},\"status\":{\"phase\":\"Running\"}},\n {\"metadata\":{\"name\":\"api-2\"},\"status\":{\"phase\":\"Pending\"}},\n {\"metadata\":{\"name\":\"job-7\"},\"status\":{\"phase\":\"Failed\"}},\n {\"metadata\":{\"name\":\"new-0\"},\"status\":{}}\n]}\nDATA\n# >>> answer\n# `// \"Unknown\"` gives missing phases a value instead of silently dropping the pod.\njq -r '.items[] | {n: .metadata.name, p: (.status.phase // \"Unknown\")} | select(.p != \"Running\") | \"\\(.n)\\t\\(.p)\"' pods.json\n# <<< answer",
+  "output": "api-2\tPending\njob-7\tFailed\nnew-0\tUnknown",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh08": {
+  "sha": "18ce987348131825f86e6e6c36a161672ecc761790631ec2b3e17f2a05f85047",
+  "command": "#!/usr/bin/env bash\n# sh08: every distinct image a set of pods uses. Edge case: init containers count too.\nset -euo pipefail\ncat > pods.json <<'DATA'\n{\"items\":[\n {\"spec\":{\"initContainers\":[{\"image\":\"registry.example.com/migrate:2.1.0\"}],\n          \"containers\":[{\"image\":\"registry.example.com/api:1.4.2\"},{\"image\":\"registry.example.com/proxy:0.9\"}]}},\n {\"spec\":{\"containers\":[{\"image\":\"registry.example.com/api:1.4.2\"}]}}\n]}\nDATA\n# >>> answer\n# `[]?` skips pods that have no initContainers instead of erroring on null.\njq -r '[.items[].spec | (.initContainers[]?, .containers[]?) | .image] | unique[]' pods.json\n# <<< answer",
+  "output": "registry.example.com/api:1.4.2\nregistry.example.com/migrate:2.1.0\nregistry.example.com/proxy:0.9",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh09": {
+  "sha": "3c77dc8fe56050f940fd0f7216121bf0b9c66a331b6ad80e3c2c35d13e17b7a8",
+  "command": "#!/usr/bin/env bash\n# sh09: export a JSON list of alerts to CSV. Edge case: a summary contains commas and quotes.\nset -euo pipefail\ncat > alerts.json <<'DATA'\n[{\"name\":\"HighErrorRate\",\"severity\":\"page\",\"summary\":\"5xx > 2%, route /api/pay\"},\n {\"name\":\"DiskFilling\",\"severity\":\"ticket\",\"summary\":\"disk \\\"data\\\" at 91%\"}]\nDATA\n# >>> answer\n# @csv quotes every string and doubles inner quotes; hand-joined commas would break the columns.\njq -r '[\"name\",\"severity\",\"summary\"], (.[] | [.name, .severity, .summary]) | @csv' alerts.json\n# <<< answer",
+  "output": "\"name\",\"severity\",\"summary\"\n\"HighErrorRate\",\"page\",\"5xx > 2%, route /api/pay\"\n\"DiskFilling\",\"ticket\",\"disk \"\"data\"\" at 91%\"",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh10": {
+  "sha": "7557a031b25eeb94597999798e09aa94a47fa65a34108b8cd3c3876c322364f6",
+  "command": "#!/usr/bin/env bash\n# sh10: join service owners onto an inventory. Edge case: a service with no owner must still show.\nset -euo pipefail\ncat > owners.txt <<'DATA'\napi payments-team\nweb frontend-team\nDATA\ncat > inventory.txt <<'DATA'\napi 6\nworker 3\nweb 4\nDATA\n# >>> answer\n# NR==FNR is true only while reading the first file: load owners, then print every inventory row.\nawk 'NR==FNR { owner[$1] = $2; next } { print $1, $2, (($1 in owner) ? owner[$1] : \"NO-OWNER\") }' owners.txt inventory.txt\n# <<< answer",
+  "output": "api 6 payments-team\nworker 3 NO-OWNER\nweb 4 frontend-team",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh11": {
+  "sha": "c4be7f280f4a7eaf33ebe18cf58f0c4c666d1a948d779f040003fa900acaf3ff",
+  "command": "#!/usr/bin/env bash\n# sh11: report filesystems at 85% or more from `df -P`. Edge case: columns are separated by\n# several spaces, so `cut -d' '` gives empty fields.\nset -euo pipefail\ncat > df.txt <<'DATA'\nFilesystem     1024-blocks      Used Available Capacity Mounted on\n/dev/sda1         41152736  37037462   4115274      91% /\ntmpfs              8192000         0   8192000       0% /dev/shm\n/dev/sdb1        103081248  87619060  15462188      85% /var/lib/data\nDATA\n# >>> answer\n# awk splits on runs of blanks; +0 turns \"91%\" into 91.\nawk 'NR > 1 && $5+0 >= 85 { print $6, $5 }' df.txt\n# <<< answer",
+  "output": "/ 91%\n/var/lib/data 85%",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh12": {
+  "sha": "1671a812a11cc1683814c82903ffca3ebdf8a44002118f83577d343ef2821136",
+  "command": "#!/usr/bin/env bash\n# sh12: run a check for many hosts in parallel with xargs -P.\n# Edge case: passing the host into `bash -c` safely; splicing {} into the script text is unsafe.\nset -euo pipefail\nprintf '%s\\n' web-1 web-2 \"db 1\" > hosts.txt\n# >>> answer\n# The host arrives as \"$1\" (the `_` fills $0), so a value with spaces or symbols stays one argument.\n# Parallel output order is not fixed, so sort it for a stable report.\ntr '\\n' '\\0' < hosts.txt | xargs -0 -P 3 -I{} bash -c 'printf \"checked [%s]\\n\" \"$1\"' _ {} | sort\n# <<< answer",
+  "output": "checked [db 1]\nchecked [web-1]\nchecked [web-2]",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh13": {
+  "sha": "ead4d6880db5391a5d01ebdf704a6b132095b72abd95606718d938ed04defecd",
+  "command": "#!/usr/bin/env bash\n# sh13: strip ANSI colour codes from CI output before grepping it.\n# Edge case: codes with several parameters, like ESC[1;31m.\nset -euo pipefail\nprintf '\\033[32mPASS\\033[0m unit\\n\\033[1;31mFAIL\\033[0m e2e: timeout\\n' > ci.log\n# >>> answer\nsed -E 's/\\x1B\\[[0-9;]*[A-Za-z]//g' ci.log | grep -c '^FAIL'\nsed -E 's/\\x1B\\[[0-9;]*[A-Za-z]//g' ci.log\n# <<< answer",
+  "output": "1\nPASS unit\nFAIL e2e: timeout",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh14": {
+  "sha": "e3ac22606188ee75f73c76a15eeeb0552cf2e78884fa730df68dd85e3f53d3b1",
+  "command": "#!/usr/bin/env bash\n# sh14: read a host list line by line. Edge cases: the last line has no newline, a line has\n# leading spaces, and one contains a backslash.\nset -euo pipefail\nprintf 'web-1\\n  web-2\\nC:\\\\temp\\nlast-host' > hosts.txt\n# >>> answer\n# IFS= keeps spaces, -r keeps backslashes, and `|| [ -n \"$line\" ]` reads the final unterminated line.\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  printf '[%s]\\n' \"$line\"\ndone < hosts.txt\n# <<< answer",
+  "output": "[web-1]\n[  web-2]\n[C:\\temp]\n[last-host]",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ },
+ "sh15": {
+  "sha": "0b50d37354cd3415a65c57a98b11dd323d853203b7c1005bf74ad559552038d1",
+  "command": "#!/usr/bin/env bash\n# sh15: merge an environment override file onto base config. Edge case: arrays are replaced,\n# not appended, and nested keys are merged, not overwritten.\nset -euo pipefail\ncat > base.json <<'DATA'\n{\"replicas\":2,\"resources\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"allowedOrigins\":[\"https://a.example.com\",\"https://b.example.com\"]}\nDATA\ncat > prod.json <<'DATA'\n{\"replicas\":6,\"resources\":{\"memory\":\"1Gi\"},\"allowedOrigins\":[\"https://shop.example.com\"]}\nDATA\n# >>> answer\n# `*` merges objects recursively; arrays and scalars on the right win as a whole.\njq -c -s '.[0] * .[1]' base.json prod.json\n# <<< answer",
+  "output": "{\"replicas\":6,\"resources\":{\"cpu\":\"250m\",\"memory\":\"1Gi\"},\"allowedOrigins\":[\"https://shop.example.com\"]}",
+  "exit": 0,
+  "engine": "GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04.4 LTS",
+  "date": "2027-01-02"
+ }
+}

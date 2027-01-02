@@ -79,6 +79,12 @@ function ResultTable({ set }: { set: ResultSet }) {
   );
 }
 
+/** PREP19: the hints ladder. On screen each hint is its own reveal; in print all are listed. */
+function Hints({ hints, expanded }: { hints: string[]; expanded: boolean }) {
+  if (expanded) return (<><div className="prep-label">Hints</div><ol className="prep-steps">{hints.map((h, i) => <li key={i}>{inline(h)}</li>)}</ol></>);
+  return (<>{hints.map((h, i) => (<details key={i} className="prep-reveal prep-hint-step"><summary>Hint {i + 1}</summary><div>{inline(h)}</div></details>))}</>);
+}
+
 function TaskSolution({ item }: { item: TaskItem }) {
   const sets = item.output?.sets ?? [];
   return (
@@ -130,10 +136,14 @@ function TaskBody({ item, expanded }: { item: TaskItem; expanded: boolean }) {
     <div>
       {md(item.task)}
       {expanded ? (
-        <TaskSolution item={item} />
+        <>
+          {item.hints && <Hints hints={item.hints} expanded />}
+          <TaskSolution item={item} />
+        </>
       ) : (
         <>
           {item.tryIn && <p className="prep-hint">{inline(item.tryIn)}</p>}
+          {item.hints && <Hints hints={item.hints} expanded={false} />}
           <details className="prep-reveal">
             <summary>Show solution</summary>
             <div><TaskSolution item={item} /></div>

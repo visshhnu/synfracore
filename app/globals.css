@@ -1213,6 +1213,8 @@ html.light input[type="time"] {
 .prep-reveal { border: 1px solid var(--border); border-radius: 10px; padding: 0 12px; }
 .prep-reveal > summary { cursor: pointer; padding: 10px 0; font-weight: 600; font-size: 14px; color: var(--text-1); }
 .prep-reveal > div { padding-bottom: 12px; }
+.prep-hint-step { margin-bottom: 6px; }
+.prep-hint-step > summary { font-weight: 500; font-size: 13px; color: var(--text-2); padding: 6px 0; }
 .prep-steps { margin: 4px 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--text-2); }
 /* Phase 7 (2026-12-19): /prep hub (app/prep/page.tsx, components/prep/PrepHub.tsx). */
 .ph-continue{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--bg-2);margin-bottom:22px}

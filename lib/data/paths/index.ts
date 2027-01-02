@@ -306,6 +306,35 @@ export const allLearningPaths: LearningPath[] = [
       { kind: "mock", title: "Risk Adjustment & E/M mock test", set: "prep-hcc-em-mock" },
     ],
   },
+  // PREP19 (2027-01-02): Senior DevOps & Platform Engineer, on its own
+  // roadmap (additive; check:paths allows one path per roadmap). For
+  // experienced engineers: a refresher from the earlier workbooks, then the
+  // senior workbook and its mock.
+  {
+    slug: "senior-platform-engineer",
+    role: "Senior DevOps & Platform Engineer (8-15 years)",
+    summary: "For experienced DevOps, platform and OpenShift engineers: a short refresher from the DevOps, Kubernetes & OpenShift, Cloud and SRE workbooks, then the senior workbook (live coding, design rounds, resume deep dives, OpenShift labs) and its mock test.",
+    color: "#0F766E",
+    roadmap: "senior-platform-engineer",
+    steps: [
+      { kind: "prep", title: "Refresher: CI/CD and Terraform (DevOps workbook)", workbook: "devops", part: "pipelines" },
+      { kind: "prep", title: "Refresher: GitOps, monitoring and troubleshooting (DevOps workbook)", workbook: "devops", part: "operate" },
+      { kind: "prep", title: "Refresher: OpenShift, Helm and GitOps (Kubernetes & OpenShift workbook)", workbook: "k8s-openshift", part: "openshift" },
+      { kind: "prep", title: "Refresher: scenarios (Kubernetes & OpenShift workbook)", workbook: "k8s-openshift", part: "scenarios" },
+      { kind: "prep", title: "Refresher: IaC, security and cost (Cloud workbook)", workbook: "cloud", part: "iac-security" },
+      { kind: "prep", title: "Refresher: reliability design and capacity (SRE workbook)", workbook: "sre", part: "design-capacity" },
+      { kind: "prep", title: "Senior workbook: plan, doubts, the senior loop and how to speak", workbook: "senior-platform", part: "loop" },
+      { kind: "prep", title: "Senior workbook: Python coding, tasks 1–15", workbook: "senior-platform", part: "python" },
+      { kind: "prep", title: "Senior workbook: Python coding, tasks 16–30", workbook: "senior-platform", part: "python-advanced" },
+      { kind: "prep", title: "Senior workbook: shell one-liners", workbook: "senior-platform", part: "shell" },
+      { kind: "prep", title: "Senior workbook: read this code", workbook: "senior-platform", part: "review" },
+      { kind: "prep", title: "Senior workbook: design rounds", workbook: "senior-platform", part: "design" },
+      { kind: "prep", title: "Senior workbook: resume deep dive and behavioural", workbook: "senior-platform", part: "resume-behavioural" },
+      { kind: "prep", title: "Senior workbook: OpenShift labs", workbook: "senior-platform", part: "labs" },
+      { kind: "prep", title: "Senior workbook: cloud mapping, AI-assisted ops, job search, Mock B and the plan", workbook: "senior-platform", part: "mapping-ai-search" },
+      { kind: "mock", title: "Senior platform mock test (Mock A)", set: "prep-senior-platform-mock" },
+    ],
+  },
 ];
 
 /** Listed paths only (no status): what every hub and link reads. */

@@ -69,7 +69,18 @@ supply every number the answers quote (`NUMBER_CLAIMS` in the gate). Chaos
 and load tests only target 127.0.0.1 (a stdlib fault proxy that refuses
 other targets; k6 at most 20 s and 10 virtual users) and every such task
 says so. Kubernetes/OpenShift YAML, Litmus, Chaos Mesh, paging tools and
-vendor APMs are reviewed against the docs, not executed.
+vendor APMs are reviewed against the docs, not executed. The Senior DevOps
+& Platform Engineer workbook (PREP19) is for 8–15 years of experience and
+links to the DevOps, K8s & OpenShift, Cloud and SRE workbooks for
+definitions instead of repeating them. Its Python tasks are pytest files
+with a hints ladder; its Bash tasks are self-contained scripts with their
+data in heredocs, recorded on Linux; the "Read this code" tasks show the
+buggy version failing (a strict `xfail`) and the fix passing. Design
+numbers come only from one fixture (`design-fixture.ts`). The OpenShift
+labs target the free Red Hat Developer Sandbox and are reviewed against the
+OpenShift 4.18 docs, not executed, with the output labelled "Example
+output". Fictional companies only; interview processes are "a common
+pattern" unless an official, dated page says otherwise.
 
 ---
 
@@ -151,7 +162,7 @@ Workbook  (lib/data/prep/<wb>/index.ts, registered in lib/data/prep/index.ts)
   | `glossary` | a group of terms | definition list |
   | `note` | reading content: markdown, `table` and `code` blocks | open |
   | `chart` | fictional practice chart: excerpt, task, answer-key codes, findings, scoring, linked Practice EMR case | try-first |
-  | `task` | practice: question, `tryIn`, `steps`, solution code, stored `output` **or** `expected`, `after`, `sqlite` | try-first |
+  | `task` | practice: question, `tryIn`, `hints` (PREP19: a ladder, each hint its own collapsed step before the solution; all shown in print), `steps`, solution code, stored `output` **or** `expected`, `after`, `sqlite` | try-first |
 
 - **Ids are permanent.** `PrepItem.id` is stored as
   `lesson_progress.section_slug` and the workbook slug as `technology_slug`.
@@ -362,6 +373,20 @@ Rules:
      files, downloads, records and shown code is 127.0.0.1, localhost or
      example.com. OpenShift items the Red Hat docs would not serve to an
      automated read stay `needs-verification`.
+   - Senior Platform (PREP19): pytest tasks (`runs/py/`, Python 3.14.6 +
+     pytest 9.2.0) and bash tasks (`runs/sh/`, GNU bash 5.2.21, GNU Awk
+     5.2.1, GNU sed 4.9, GNU grep 3.11 and jq 1.8.1 on Ubuntu 24.04) are
+     `run-verified` from records. The gate re-runs pytest when
+     `PREP_SP_PYTHON` has the recorded versions and bash on Linux/macOS
+     when bash and jq are on PATH (same engine: byte for byte; another:
+     exit 0, changed output is a note); otherwise SHA-256. Python
+     read-code records must show `XFAIL` for the buggy version and
+     `PASSED` for the fix. **Fixture-numbers rule:** every number in the
+     design section's prose is a value in `design-fixture.ts` (inputs and
+     values derived from them) or a counting number 0–6 (steps, scores);
+     ids such as ds07 or p95 are ignored. Developer Sandbox labs are
+     `code-reviewed`: "Reviewed against <OpenShift 4.18 docs>, read
+     <date>, not executed", with an "Example output".
 6. **Every run-record guard passes on the `.nvmrc` Node.js version before
    push (owner rule, 2026-12-29).** CI (GitHub Actions) runs the Node.js
    major in `.nvmrc` (today 22); records may be made on a newer local
@@ -486,6 +511,7 @@ Applies to a workbook with `healthcare: true` (today: `home-health`, and
 | `npm run validate:practice` | Each mock-test set (`lib/data/practice/sets/prep-<wb>-mock.ts`): 4 options, valid `correct`, no duplicate question across all sets, explanation ≤ 80 words, no sentence over 25 words, answer-position balance ≤ 40%, domain weights when `officialDomains` is set, ICD-10-CM validity for healthcare sets, and no 10-word run shared with `public/content/**/*.md` or the interview banks |
 | `npm run test:prep-hcc-em` (+ self-test) | PREP17: section and mock counts; the committed FY 2027 order-file subset (SHA-256, billable, description equals `codeDescriptions.ts`); every HCC claim against the committed CMS 2027 Midyear/Final mapping subset, and HCC labels and hierarchies against the 2024 model tables; the E/M teaching aid (all 64 MDM combinations, data and time thresholds, 99417 and G2212 units) and every chart's stored level; chart findings labels; every CPT/HCPCS number listed in `data/hcc-em/pfs2027-codes.json` with a source; the review gate (§5 rule 8), or after launch the launched state; the reviewer pack lists every item. Must pass on Node 22 (`.nvmrc`) and 24 |
 | `npm run test:prep-sre` (+ self-test) | PREP18: downloads and `practice-text.ts` equal the practice files; al02/al11/ob07 show those files; build records re-run (cross-version: tests and counts); tool/pytest/chaos records re-run when the versions match, else SHA-256; once records' SHA-256; practice-file hashes; every `NUMBER_CLAIMS`/`MOCK_CLAIMS` number in its record; every URL local or example.com; chaos/k6 scripts keep their localhost guard and every chaos/load task says 127.0.0.1; e-mail only @example.com; no local path; the page claims exactly the records; 248 items. Must pass on Node 22 (`.nvmrc`) and 24 |
+| `npm run test:prep-senior-platform` (+ self-test) | PREP19: the 57 downloads equal `senior-platform-data.mjs`'s `generate()`; pytest records re-run when `PREP_SP_PYTHON` matches, bash records on Linux/macOS with bash and jq, else SHA-256; read-code records show XFAIL then PASSED; every design number from `design-fixture.ts` or 0–6; the 14 labs code-reviewed, "not executed", "Example output"; e-mail only @example.com; no local path or error text; the page claims exactly the records; 196 items; 40 mock questions. Must pass on Node 22 (`.nvmrc`) and 24 |
 | `check:page-weight` | Any budgeted page above its budget + 10% (§7) |
 | `test:progress`, `test:dashboard-speed`, `test:dashboard-insights` | Prep ticks, the dashboard "Prep workbooks" card and the prep 7-day trend |
 
@@ -504,7 +530,10 @@ its budget + 10%.
    - Measure with `node scripts/check-page-weight.mjs --measure` after a
      build.
 2. **Split heavy sections (practice, not enforced).**
-   - Today's largest section page is 212.5 KB HTML (`/prep/mis/sql-tasks`).
+   - Today's largest section page is 273.3 KB HTML
+     (`/prep/senior-platform/coding-python`, PREP19, after splitting the 30
+     Python tasks into two pages: one page was 447 KB); before it, 212.5 KB
+     (`/prep/mis/sql-tasks`).
      When a section grows past that range, split it by level, as with
      `sql-tasks` / `sql-tasks-advanced` and `vba-labs` /
      `vba-labs-advanced`.

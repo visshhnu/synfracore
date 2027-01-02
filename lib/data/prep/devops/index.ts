@@ -30,6 +30,7 @@ export const devops: PrepWorkbook = {
   roles: ["DevOps Engineer", "Platform Engineer"],
   level: "Intermediate", // the level to START at (hub filter)
   links: [
+    { label: "Next level: Senior DevOps & Platform Engineer workbook", href: "/prep/senior-platform" },
     { label: "DevOps lessons", href: "/academies/devops" },
     { label: "DevOps engineer roadmap", href: "/roadmaps/devops-engineer" },
     { label: "DevOps interview questions", href: "/interview/devops-engineer" },

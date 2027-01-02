@@ -1820,6 +1820,33 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       scripts keep their localhost-only guard; every chaos/load task and
       the chaos and capacity intros say 127.0.0.1.
     - 46 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
+76. **`test:prep-senior-platform`** (Prep workbooks PREP19, 2027-01-02) —
+    the Senior DevOps & Platform Engineer workbook's honesty gate. Records
+    live in `lib/data/prep/senior-platform/runs/`, written by
+    `scripts/prep/senior-platform-runs.mjs`; the downloads are generated
+    from the same files by `scripts/prep/senior-platform-data.mjs --write`
+    (starters with the answer removed, read-code files unchanged, a
+    README). No Docker, no network, no paid service.
+    - The 57 files in `public/downloads/prep/senior-platform/` must equal
+      `generate()` byte for byte.
+    - `py-records.json` (39: py01–py30, rc03–rc10, fl01; Python 3.14.6 +
+      pytest 9.2.0): re-run byte for byte when `PREP_SP_PYTHON` has the
+      recorded versions, otherwise SHA-256 only with a note. rc03–rc10
+      must show the buggy version as `XFAIL` (strict) and the fix as
+      `PASSED`.
+    - `sh-records.json` (17: sh01–sh15, rc01–rc02; recorded on Ubuntu
+      24.04 with GNU bash 5.2.21, GNU Awk 5.2.1, GNU sed 4.9, GNU grep 3.11
+      and jq 1.8.1; outputs also checked identical under mawk): re-run on
+      Linux/macOS when bash and jq are on PATH (`PREP_SP_TOOLS` first).
+      Same engine: byte for byte; another: exit 0 required, a changed
+      output is a note. On Windows: SHA-256 only.
+    - Design: every number in the design section is a value in
+      `lib/data/prep/senior-platform/design-fixture.ts` or 0–6.
+    - Labs ol02–ol15 (Red Hat Developer Sandbox): `code-reviewed`,
+      "not executed", against the OpenShift 4.18 docs, "Example output".
+    - E-mail only @example.com, no local path or error text in a record,
+      the page claims exactly the records, 196 items, a 40-question mock.
+    - 39 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns
@@ -4297,6 +4324,31 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
+- **Open (2027-01-02, PREP19, in review) — Senior DevOps & Platform
+  Engineer workbook** on `feat/prep19-senior-platform`, cut from main
+  a979d4a (owner task
+  `docs/tasks/CC-TASK-PREP19-senior-devops-platform-workbook.md`).
+  Pushed, not merged, not deployed.
+  - 17 section pages (Python is split into tasks 1–15 and 16–30 for page
+    weight; ids unchanged), 9 print parts, 196 items, plus Mock A (`/practice/prep-senior-platform-mock`,
+    40 questions, premium label) and Mock B (the "full loop" task fl01).
+    Verification: 116 author-reviewed (design, resume, behavioural and the
+    speaking drills against their rubrics), 56 run-verified (30 pytest,
+    15 bash, 10 read-code, fl01), 14 code-reviewed (Developer Sandbox labs,
+    not executed), 10 source-checked (EX280/CKA facts, the Sandbox terms,
+    cloud mapping). Guard 76 `test:prep-senior-platform`.
+  - New optional task field `hints` (a hints ladder, rendered before the
+    solution; `check:prep` checks it is a non-empty list).
+  - Roadmap/path: new additive roadmap `/roadmaps/senior-platform-engineer`
+    (steps link the DevOps, K8s & OpenShift, Cloud, SRE and this workbook)
+    and `/paths/senior-platform-engineer` on it. check:paths rule
+    unchanged.
+  - Entry points: `/interview`, `/prep`, `/roadmaps/platform-engineer`,
+    `/roadmaps/senior-platform-engineer`, `/academies/devops/openshift`
+    (second card), and a "Next level" link in the DevOps and K8s &
+    OpenShift workbooks.
+  - Pay: no figures; js06 gives the Approx. label rule. js07 treats
+    pay-for-interview offers as fraud (warning signs only, no how-to).
 - **Open (2027-01-02) — backlog: remaining `:latest` images (small, later;
   owner request).** (1) Pin the 4 vendor tool images still on `:latest` to
   checked versions: the GitHub Actions runner

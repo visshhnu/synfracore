@@ -128,6 +128,9 @@ export type TaskItem = ItemBase & {
   task: string;
   /** Where to try it first (one line, markdown). */
   tryIn?: string;
+  /** PREP19: a hints ladder, shown before the solution, each hint behind its
+   * own "Hint n" reveal (markdown, one line each, weakest first). */
+  hints?: string[];
   /** Click path, one markdown line per step (Power Query labs, Excel). */
   steps?: string[];
   /** Heading for `steps` (default "Click path"; "Steps" for VBA build steps). */

@@ -32,6 +32,7 @@ export const PRACTICE_SET_TITLES: Record<string, string> = {
   "prep-k8s-openshift-mock": "Kubernetes & OpenShift Interview Mock Test (Prep Workbook)",
   "prep-mis-mock": "MIS Interview Mock Test (Prep Workbook)",
   "prep-qa-automation-mock": "QA & Test Automation Interview Mock Test (Prep Workbook)",
+  "prep-senior-platform-mock": "Senior DevOps & Platform Engineer Mock Test (Prep Workbook)",
   "prep-soc-mock": "SOC Analyst & Blue Team Interview Mock Test (Prep Workbook)",
   "prep-sre-mock": "SRE Interview Mock Test (Prep Workbook)",
   "prometheus-pca-practice": "Prometheus PCA Practice Questions",

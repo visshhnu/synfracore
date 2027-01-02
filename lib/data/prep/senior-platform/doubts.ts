@@ -1,0 +1,36 @@
+// Senior platform workbook: the doubts experienced engineers bring to a job
+// search. Interview-process claims are "a common pattern" unless a named,
+// dated source says otherwise; no company is named.
+import type { PrepSection } from "../types";
+import { L, S, checked, qa } from "./sources";
+
+const T = ["doubts"];
+
+export const doubts: PrepSection = {
+  slug: "doubts",
+  title: "Common doubts",
+  intro: "Ten worries almost every senior platform engineer has before a job search, with straight answers. Where an answer describes how interviews usually run, it is a common pattern, not a promise about any one company.",
+  items: [
+    qa("w01", { level: "Basic", title: "\"I can read code but I can't write it from scratch\"", tags: [...T, "coding"],
+      answer: `This is the most common gap after years of editing other people's scripts, and it closes with reps, not with theory. Writing from a blank file needs three habits: say the plan in one sentence, write the smallest version that runs, then add the edge cases. Do one task a day from ${L("coding-python", "the 30 Python tasks")} with the timer, starting at py01, and the ${L("read-code", "read-this-code")} tasks on days you are tired. In about three weeks most people stop freezing. In the interview, say what you are doing as you type; silence reads as being stuck.` }),
+    qa("w02", { level: "Basic", title: "\"I'm not an architect. Can I pass a design round?\"", tags: [...T, "design"],
+      answer: `Yes. Platform design rounds do not test whether you have the title; they test whether you ask before you build, start simple, and can name what breaks and what you gave up. That is a repeatable method (${L("design", "the six steps")}), not a talent. Use your own operations experience: "I have been paged for exactly this failure" is worth more than a textbook diagram.` }),
+    qa("w03", { level: "Basic", title: "\"My background is support or sysadmin, not pure DevOps\"", tags: [...T, "career"],
+      answer: "Many good platform engineers came from operations, and interviewers know it. Your advantage is production judgment: what fails at night, what a safe change looks like. The gap is usually code and automation. Close it in the coding sections, and in your resume turn operations work into outcomes: \"wrote the runbook and the script that cut the restart procedure from manual steps to one command\" beats \"handled L2 support\"." }),
+    qa("w04", { level: "Intermediate", title: "\"I've only worked at a services company. Can I move to a product company or a global capability centre?\"", tags: [...T, "career"],
+      answer: "Yes, and the loop changes in a predictable way. A common pattern: services-company interviews focus on tools and certifications for a client; product companies and global capability centres (GCCs) focus more on coding, design and ownership of outcomes. Prepare by (1) picking two projects you can explain end to end, including what you would do differently, (2) practising live coding, and (3) reframing client work as ownership: \"I owned the pipeline for a bank's payments team\", not \"I was deployed to a client\". Never name a real client your contract forbids naming; \"a large bank\" is enough." }),
+    qa("w05", { level: "Intermediate", title: "\"Are interviews for roles in the UAE different from India?\"", tags: [...T, "regions"],
+      answer: "Patterns differ more by company type than by country, so treat these as common patterns, not rules. Roles advertised from the Gulf region more often ask early about visa status, notice period and hands-on years with a named product (OpenShift, a given cloud), and some list a certification in the job description. Product companies in either country more often run coding and design rounds. Ask the recruiter for the rounds in writing before you start; most will tell you. Check any visa, contract or salary claim against the official source for that country, never a forum post." }),
+    qa("w06", { level: "Intermediate", title: "\"Is a certification worth it at 10+ years?\"", tags: [...T, "certification"], volatile: true,
+      answer: `Rarely decisive for a senior hire, sometimes useful. It helps when you are switching into a stack you have not used at work, or when a job description lists it. Two are worth knowing because they are hands-on, not multiple choice. **EX280** (Red Hat OpenShift administration): Red Hat's exam page says it is a hands-on, practical exam on a live system with a 3-hour time limit, and it is based on OpenShift 4.18; its objectives include deploying applications, quotas and limit ranges, network policies, RBAC and security context constraints, and operators. **CKA** (Certified Kubernetes Administrator): the Linux Foundation page says it is an online, proctored, performance-based exam of 2 hours, valid for 2 years, with one retake; the CNCF curriculum (v1.37) weights troubleshooting at 30%. If you sit one, the ${L("openshift-labs", "OpenShift labs")} here map to most EX280 objectives. Prices and versions change: check the pages before you book.`,
+      sources: [S.ex280, S.cka, S.cncfCurriculum], v: checked("Read against the Red Hat EX280 page, the Linux Foundation CKA page and the CNCF curriculum README on 2027-01-02.") }),
+    qa("w07", { level: "Basic", title: "\"I've only used one cloud\"", tags: [...T, "cloud"],
+      answer: `Say so and show you can map: the ideas (identity, networks, managed Kubernetes, object storage, budgets) are the same, and the names differ. ${L("cloud-mapping", "The mapping section")} gives the names. An honest line works: \"I ran production on Azure; I have built the same pattern on AWS in a lab, and here is what differed.\"` }),
+    qa("w08", { level: "Intermediate", title: "\"My Kubernetes is all on-premises OpenShift, not managed clusters\"", tags: [...T, "openshift"],
+      answer: "That is an asset: you have seen what a managed service hides (control plane, upgrades, certificates, storage). Show you know what changes on a managed cluster: the provider runs the control plane, identity is tied to the cloud's IAM, load balancers and storage come from the cloud. Practise one managed-cluster design answer so the move sounds natural." }),
+    qa("w09", { level: "Basic", title: "\"I've been at one company a long time, or had a break\"", tags: [...T, "career"],
+      answer: "Neither is a problem if you say it first and plainly. For a long tenure, show growth inside it: different systems, more scope, what you changed. For a break, one sentence on why, one on what you did to stay current (these labs count), then move on. Do not over-explain: the interviewer follows your lead." }),
+    qa("w10", { level: "Intermediate", title: "\"Should I claim AI skills? Will AI replace this role?\"", tags: [...T, "ai"],
+      answer: `Claim only what you have done. Using an assistant to draft scripts is normal now; the senior skill is checking its output, keeping secrets out of prompts, and deciding what may run without a human. ${L("ai-ops", "The AI-assisted ops section")} gives honest ways to talk about it. Platform roles are changing, not going away: someone still owns reliability, security and cost when more code is written by tools.` }),
+  ],
+};

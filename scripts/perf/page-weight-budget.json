@@ -1648,5 +1648,160 @@
     "html": 96106,
     "inlineRsc": 41070,
     "rsc": 36156
+  },
+  "/prep/senior-platform": {
+    "html": 136649,
+    "inlineRsc": 62881,
+    "rsc": 55367
+  },
+  "/prep/senior-platform/one-hour-plan": {
+    "html": 96708,
+    "inlineRsc": 43507,
+    "rsc": 38718
+  },
+  "/prep/senior-platform/doubts": {
+    "html": 119378,
+    "inlineRsc": 53082,
+    "rsc": 47915
+  },
+  "/prep/senior-platform/senior-loop": {
+    "html": 127155,
+    "inlineRsc": 59180,
+    "rsc": 52949
+  },
+  "/prep/senior-platform/how-to-speak": {
+    "html": 143641,
+    "inlineRsc": 69455,
+    "rsc": 61664
+  },
+  "/prep/senior-platform/coding-python": {
+    "html": 279874,
+    "inlineRsc": 143189,
+    "rsc": 127705
+  },
+  "/prep/senior-platform/coding-python-advanced": {
+    "html": 266960,
+    "inlineRsc": 134611,
+    "rsc": 120031
+  },
+  "/prep/senior-platform/coding-bash": {
+    "html": 227667,
+    "inlineRsc": 116274,
+    "rsc": 101688
+  },
+  "/prep/senior-platform/read-code": {
+    "html": 203969,
+    "inlineRsc": 100729,
+    "rsc": 90216
+  },
+  "/prep/senior-platform/design": {
+    "html": 238075,
+    "inlineRsc": 123708,
+    "rsc": 113406
+  },
+  "/prep/senior-platform/resume": {
+    "html": 168039,
+    "inlineRsc": 82015,
+    "rsc": 73540
+  },
+  "/prep/senior-platform/openshift-labs": {
+    "html": 231463,
+    "inlineRsc": 117211,
+    "rsc": 105456
+  },
+  "/prep/senior-platform/cloud-mapping": {
+    "html": 147170,
+    "inlineRsc": 73032,
+    "rsc": 65107
+  },
+  "/prep/senior-platform/ai-ops": {
+    "html": 108398,
+    "inlineRsc": 46726,
+    "rsc": 41983
+  },
+  "/prep/senior-platform/behavioural": {
+    "html": 132063,
+    "inlineRsc": 61255,
+    "rsc": 55024
+  },
+  "/prep/senior-platform/job-search": {
+    "html": 111106,
+    "inlineRsc": 48873,
+    "rsc": 43757
+  },
+  "/prep/senior-platform/full-loop": {
+    "html": 107339,
+    "inlineRsc": 48736,
+    "rsc": 43179
+  },
+  "/prep/senior-platform/six-week-plan": {
+    "html": 112383,
+    "inlineRsc": 51791,
+    "rsc": 45756
+  },
+  "/prep/senior-platform/print": {
+    "html": 92319,
+    "inlineRsc": 40313,
+    "rsc": 35867
+  },
+  "/prep/senior-platform/print/loop": {
+    "html": 195386,
+    "inlineRsc": 105622,
+    "rsc": 92787
+  },
+  "/prep/senior-platform/print/python": {
+    "html": 247106,
+    "inlineRsc": 130120,
+    "rsc": 115758
+  },
+  "/prep/senior-platform/print/python-advanced": {
+    "html": 237680,
+    "inlineRsc": 123606,
+    "rsc": 110065
+  },
+  "/prep/senior-platform/print/shell": {
+    "html": 195665,
+    "inlineRsc": 104113,
+    "rsc": 91265
+  },
+  "/prep/senior-platform/print/review": {
+    "html": 186652,
+    "inlineRsc": 95380,
+    "rsc": 85149
+  },
+  "/prep/senior-platform/print/design": {
+    "html": 198949,
+    "inlineRsc": 106132,
+    "rsc": 94651
+  },
+  "/prep/senior-platform/print/resume-behavioural": {
+    "html": 180662,
+    "inlineRsc": 96721,
+    "rsc": 84930
+  },
+  "/prep/senior-platform/print/labs": {
+    "html": 211461,
+    "inlineRsc": 111505,
+    "rsc": 99964
+  },
+  "/prep/senior-platform/print/mapping-ai-search": {
+    "html": 210440,
+    "inlineRsc": 115423,
+    "rsc": 101424
+  },
+  "/practice/prep-senior-platform-mock": {
+    "html": 190149,
+    "inlineRsc": 58863,
+    "rsc": 53294
+  },
+  "/paths/senior-platform-engineer": {
+    "html": 95815,
+    "inlineRsc": 41640,
+    "rsc": 36580
+  },
+  "/roadmaps/senior-platform-engineer": {
+    "html": 115181,
+    "inlineRsc": 54242,
+    "rsc": 47446
   }
 }
