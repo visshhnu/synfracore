@@ -99,6 +99,7 @@ export const S = {
   awsFis: s("AWS Fault Injection Service: document history", "https://docs.aws.amazon.com/fis/latest/userguide/doc-history.html"),
   // Paging tools (reviewed, not executed).
   opsgenieEol: s("Atlassian: Opsgenie licensing (end of sale and support)", "https://www.atlassian.com/licensing/opsgenie"),
+  opsgenieMigration: s("Atlassian: moving from Opsgenie to Jira Service Management", "https://www.atlassian.com/software/opsgenie/migration"),
   pagerDutyEvents: s("PagerDuty developer docs: Events API v2", "https://developer.pagerduty.com/docs/events-api-v2-overview"),
   // Pay (approximate label only).
   sreSalaryGuide: s("Futurense: site reliability engineer salary in India", "https://futurense.com/blog/site-reliability-engineer-salary-in-india"),

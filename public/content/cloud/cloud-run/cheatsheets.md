@@ -11,7 +11,7 @@ gcloud run deploy my-service \
 
 # Deploy from container image
 gcloud run deploy my-service \
-  --image gcr.io/my-project/my-app:latest \
+  --image gcr.io/my-project/my-app:1.4.2 \
   --region us-central1 \
   --port 8080 \
   --memory 512Mi --cpu 1 \
@@ -76,7 +76,7 @@ gcloud run deploy my-service \
 ```bash
 # Create and run a job
 gcloud run jobs create my-job \
-  --image gcr.io/my-project/batch-app:latest \
+  --image gcr.io/my-project/batch-app:1.4.2 \
   --region us-central1 \
   --tasks 10 --task-timeout 600 \
   --parallelism 5

@@ -244,7 +244,7 @@ Post-mortems are the most valuable part of incident management — they prevent 
 # Trend: MTTR improving or worsening over time?
 
 # TOOL STACK:
-# Alerting:     PagerDuty / Jira Service Management (replaces Opsgenie; no new Opsgenie sales since June 2025)
+# Alerting:     PagerDuty / Jira Service Management (replaces Opsgenie; no new Opsgenie sales since June 2025, support ends April 5, 2027)
 # Channels:     Slack #incidents
 # Status page:  Statuspage.io / Atlassian
 # Post-mortems: Confluence / GitHub wiki
@@ -303,7 +303,7 @@ Post-mortems are the most valuable part of incident management — they prevent 
 
 **Q8. How does Incident Management compare to alternatives?**
 
-**A:** There isn't really a competing approach — the alternative to structured incident management is ad-hoc firefighting, which reliably produces worse outcomes: unclear ownership, inconsistent communication, no severity triage (P4s treated like P1s or vice versa), and no post-mortem, so the same failure mode recurs. The frameworks differ mainly in formality and tooling (PagerDuty vs. Jira Service Management, which replaces Opsgenie, for alerting, Statuspage vs. Atlassian for status pages) — the 6-phase detect-assess-communicate-mitigate-monitor-post-mortem shape is close to universal across mature SRE organizations.
+**A:** There isn't really a competing approach — the alternative to structured incident management is ad-hoc firefighting, which reliably produces worse outcomes: unclear ownership, inconsistent communication, no severity triage (P4s treated like P1s or vice versa), and no post-mortem, so the same failure mode recurs. The frameworks differ mainly in formality and tooling (PagerDuty vs. Jira Service Management, which replaces Opsgenie (support ends April 5, 2027), for alerting, Statuspage vs. Atlassian for status pages) — the 6-phase detect-assess-communicate-mitigate-monitor-post-mortem shape is close to universal across mature SRE organizations.
 
 ---
 

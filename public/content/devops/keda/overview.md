@@ -176,7 +176,7 @@ spec:
       spec:
         containers:
         - name: report
-          image: myreport:latest
+          image: myreport:1.4.2
   triggers:
   - type: rabbitmq
     metadata:

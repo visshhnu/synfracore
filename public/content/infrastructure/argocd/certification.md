@@ -148,7 +148,7 @@ spec:
     spec:
       containers:
         - name: migrate
-          image: myapp:latest
+          image: myapp:1.4.2
           command: ["python", "manage.py", "migrate"]
       restartPolicy: Never
 ```

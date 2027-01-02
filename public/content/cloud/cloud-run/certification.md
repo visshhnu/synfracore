@@ -23,10 +23,10 @@
 ## Must-Know CLI Commands
 
 ```bash
-gcloud run deploy myservice --image gcr.io/PROJECT/myapp:latest --platform managed --region us-central1 --allow-unauthenticated
+gcloud run deploy myservice --image gcr.io/PROJECT/myapp:1.4.2 --platform managed --region us-central1 --allow-unauthenticated
 gcloud run services update-traffic myservice --to-revisions REVISION=50,LATEST=50
 gcloud run services describe myservice --format="value(status.url)"
-gcloud run jobs create my-job --image gcr.io/PROJECT/batch:latest --tasks 100 --max-retries 3
+gcloud run jobs create my-job --image gcr.io/PROJECT/batch:1.4.2 --tasks 100 --max-retries 3
 gcloud run jobs execute my-job --wait
 ```
 

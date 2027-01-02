@@ -53,7 +53,7 @@ gcloud run services describe myapp --region asia-south1 --format='yaml(spec.traf
 ```bash
 # Cloud Run Jobs: run-to-completion tasks (batch processing, migrations)
 gcloud run jobs create data-processor \
-  --image gcr.io/$PROJECT/processor:latest \
+  --image gcr.io/$PROJECT/processor:1.4.2 \
   --region asia-south1 \
   --tasks 10 \             # Run 10 parallel task instances
   --max-retries 3 \

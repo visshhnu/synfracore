@@ -119,7 +119,7 @@ Prometheus server (TSDB - time series database)
     ↓ evaluate alert rules
 Alertmanager (route → silence → inhibit → notify)
     ↓
-Receivers: Slack / PagerDuty / Email / Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management)
+Receivers: Slack / PagerDuty / Email / Opsgenie (no new sales since June 2025, support ends April 5, 2027; Atlassian is moving users to Jira Service Management)
 
 Service discovery (K8s, EC2, Consul, file-based)
 Pushgateway: for batch jobs (push instead of pull)

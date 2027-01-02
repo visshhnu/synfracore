@@ -113,7 +113,7 @@ Alert rule = Query + Condition (threshold/no-data/error) + Pending
 
 Notification policies: tree structure, root = default/fallback, child
   policies match on labels (severity, team), MOST-SPECIFIC MATCH WINS.
-Contact points: Slack, PagerDuty, Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management), email, webhook, Teams
+Contact points: Slack, PagerDuty, Opsgenie (no new sales since June 2025, support ends April 5, 2027; Atlassian is moving users to Jira Service Management), email, webhook, Teams
 Silences: suppress alerts during planned maintenance windows
 Inhibition rules: suppress lower-severity alerts when a higher-severity
   one is already firing for the same service (don't page for pod-level

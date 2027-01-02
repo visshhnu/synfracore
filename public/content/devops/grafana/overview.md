@@ -49,7 +49,7 @@ Collection of panels arranged in rows. Key features:
 ### Alerting
 Grafana Unified Alerting (since v8):
 - Define alert rules per panel using PromQL/LogQL queries
-- Contact points: Slack, PagerDuty, Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management), email, webhook
+- Contact points: Slack, PagerDuty, Opsgenie (no new sales since June 2025, support ends April 5, 2027; Atlassian is moving users to Jira Service Management), email, webhook
 - Notification policies: route alerts to right contact point based on labels
 - Silences: suppress alerts during maintenance
 

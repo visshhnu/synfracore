@@ -1306,15 +1306,23 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       (code), a recording-rule name that keeps `_total` or drops the
       `_seconds` unit (code), "Fault Injection Simulator" unless the line
       says renamed/formerly, a `litmus-operator*.yaml` URL, Opsgenie without
-      its end-of-sale note or Jira Service Management, `prom/*` or
+      its April 5, 2027 end-of-support date (LESSON19b), `prom/*` or
       `grafana/*` images on `:latest`, and Chaos Monkey without Spinnaker.
       Block checks: `match`/`match_re` inside an Alertmanager config (a
       fence with `route:` and `receiver:`, so Istio/Traefik `match:` is not
       flagged), the deprecated filter-processor form (`traces: span:`
       etc.), and a Collector config in a bash fence. Checked against
       origin/main: the rules report 69 problems on the old files, covering
-      every group in the scan. 538 in-memory self-tests. The labs are not
-      scanned: `grafana-lab-1` has a stored run record (see §9, LESSON19).
+      every group in the scan. The labs are not scanned: `grafana-lab-1`
+      has a stored run record (see §9, LESSON19). LESSON19b (2027-01-02)
+      adds `appImageScan` on every lesson page (`public/content/**`): an
+      example app image (myapp, my-app, myreport, batch, batch-app,
+      my-batch-job, processor, private-api, migrate) deployed on `:latest`
+      in an `image:` field or an `--image` flag (Kubernetes docs, Images:
+      avoid `:latest` when deploying). Vendor tool images and
+      scan/tag/history commands are not matched. On the LESSON19 commit it
+      reports the 19 lines fixed in LESSON19b, and the Opsgenie rule the 10
+      lines without the date. 550 in-memory self-tests.
 60. **`test:prep-k8s-openshift`** (Prep workbooks Phase 10, 2026-12-22) —
     the Kubernetes & OpenShift workbook's honesty gate (owner rule: runs
     come first; a "Run by the SynfraCore team on … (date)" label exists only
@@ -4289,11 +4297,11 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
-- **Open (2027-01-02) — LESSON19, SRE/observability lesson deprecations**
-  on `fix/lesson19-sre` from main e06d793. Fixes everything in
+- **Merged (2027-01-02, LESSON19, fast-forward) — SRE/observability lesson
+  deprecations** from `fix/lesson19-sre`, cut from main e06d793. Approved
+  by the owner 2027-01-02. Not deployed. Fixes everything in
   `docs/review/PREP18-deprecation-scan.md`, plus the same problems the new
-  rules found outside the scan's folders. Pushed, not merged, not
-  deployed. 35 lesson files.
+  rules found outside the scan's folders. 48 lesson files.
   - **Alertmanager:** every `match`/`match_re`/`source_match`/
     `target_match(_re)` moved to `matchers`/`source_matchers`/
     `target_matchers` (17 lines, incl. the OpenShift `alertmanager-main`
@@ -4320,24 +4328,34 @@ writeup.
     Spinnaker requirement (3 lines); both Litmus operator URLs (the
     unversioned one returns 404) replaced by the Helm install from the
     3.33.0 docs.
-  - **Opsgenie:** 12 lines (the scan listed 3) now say Atlassian stopped
-    selling it on 2025-06-04 and moves users to Jira Service Management,
-    or name Jira Service Management. No end-of-support date is given:
-    Atlassian's licensing page says 2027-04-05 and its migration page says
-    2027-12-15.
+  - **Opsgenie:** 12 lines (the scan listed 3) say Atlassian stopped
+    selling it on 2025-06-04 and moves users to Jira Service Management, or
+    name Jira Service Management. LESSON19b: the 10 lines that mention
+    Opsgenie give its end of support, April 5, 2027 (Atlassian licensing
+    and migration pages, confirmed by the tech lead 2027-01-02); workbook
+    al15 (already source-checked, 5 April 2027) records that check and
+    cites both pages.
   - **Images:** 15 `:latest` tags pinned (the scan listed 11):
     prom/prometheus:v3.17.0, prom/alertmanager:v0.35.1,
     prom/node-exporter:v1.13.1, grafana/grafana:13.4.1 (GitHub releases
     and Docker Hub tags, checked 2027-01-02).
-  - 102 entries in `data/fact-corrections.json` (notes start "LESSON19").
-    Guard 59 `SRE_RULES` + `sreFileScan`; 538 self-tests.
+  - **App images (LESSON19b):** 19 example app images deployed on
+    `:latest` (`image:` fields and `--image` flags in aws-eks, azure-aks,
+    cloud-run, argocd, keda, docker and kubernetes lessons) now use the
+    example version tag `1.4.2`; the Jenkins pipeline in
+    infrastructure/docker/advanced.md builds and pushes the same tag it
+    deploys. Scan, tag and history commands (`trivy image myapp:latest`
+    etc.) and vendor tool images are unchanged.
+  - 162 entries in `data/fact-corrections.json` (notes start "LESSON19").
+    Guard 59 `SRE_RULES` + `sreFileScan` + `appImageScan`; 550 self-tests.
   - **Open backlog (found here, not fixed):** (1) `lib/data/labs/devops.ts`
     grafana-lab-1 still uses `prom/prometheus`, `grafana/grafana` and
     `prom/node-exporter` on `:latest`; it has a stored run record, so
     pinning needs a re-run with Docker (owner) and `--write-hashes`. (2)
-    The SRE workbook's al15 gives Opsgenie end of support as 2027-04-05
-    (licensing page); the migration page says 2027-12-15, so the date
-    needs a recheck.
+    `lib/data/labs/cloud.ts` builds, pushes and deploys `myapp:latest` to
+    Cloud Run (labs are not scanned by `appImageScan`). (3) Vendor tool
+    images still on `:latest` (actions-runner, ubi9 nginx-120,
+    ose-network-tools, sonar-scanner-cli) need checked versions.
 - **Merged (2027-01-02, PREP18, fast-forward) — SRE workbook** from
   `feat/prep18-sre`, cut from main 2ecfdef (owner task
   `docs/tasks/CC-TASK-PREP18-sre-workbook.md`). Approved by the owner

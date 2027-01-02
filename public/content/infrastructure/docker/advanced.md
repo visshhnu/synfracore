@@ -79,7 +79,7 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql  # bind mount
 
   app:
-    image: myapp:latest
+    image: myapp:1.4.2
     volumes:
       - ./src:/app/src          # bind mount for development (hot reload)
       - logs:/app/logs          # named volume for logs
@@ -319,7 +319,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t myregistry/myapp:latest .'
+                sh 'docker build -t myregistry/myapp:1.4.2 .'
             }
         }
 
@@ -332,7 +332,7 @@ pipeline {
                 )]) {
                     sh '''
                         docker login -u $DOCKER_USER -p $DOCKER_PASS
-                        docker push myregistry/myapp:latest
+                        docker push myregistry/myapp:1.4.2
                     '''
                 }
             }
@@ -374,7 +374,7 @@ spec:
     spec:
       containers:
       - name: myapp
-        image: myregistry/myapp:latest
+        image: myregistry/myapp:1.4.2
         ports:
         - containerPort: 8080
 

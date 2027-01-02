@@ -91,7 +91,7 @@ spec:
     spec:
       containers:
         - name: migrate
-          image: myapp/migrate:latest
+          image: myapp/migrate:1.4.2
           command: ["./migrate", "up"]
       restartPolicy: Never
 ---

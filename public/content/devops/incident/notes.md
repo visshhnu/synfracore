@@ -222,7 +222,7 @@ Most real assessment of this SKILL happens via scenario-based SRE/
 ## Tool Stack Reference
 
 ```
-Alerting: PagerDuty / Jira Service Management (which replaces Opsgenie: no new Opsgenie sales since June 2025)
+Alerting: PagerDuty / Jira Service Management (which replaces Opsgenie: no new Opsgenie sales since June 2025, support ends April 5, 2027)
 Channels: Slack #incidents
 Status page: Statuspage.io / Atlassian
 Post-mortems: Confluence / GitHub wiki

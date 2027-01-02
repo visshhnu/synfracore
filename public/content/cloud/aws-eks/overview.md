@@ -199,7 +199,7 @@ spec:
       serviceAccountName: myapp-sa    # This SA has AWS S3 access via IRSA
       containers:
       - name: myapp
-        image: myapp:latest
+        image: myapp:1.4.2
         # boto3 / AWS SDK automatically picks up credentials via IRSA
         # No secrets needed!
 ```

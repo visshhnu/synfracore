@@ -64,7 +64,7 @@ ALERT RULE COMPONENTS:
   3. Pending period: how long before alerting
   4. Labels: route to correct contact point
 
-CONTACT POINTS: Slack, PagerDuty, Email, Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management), Webhook, Teams
+CONTACT POINTS: Slack, PagerDuty, Email, Opsgenie (no new sales since June 2025, support ends April 5, 2027; Atlassian is moving users to Jira Service Management), Webhook, Teams
 NOTIFICATION POLICIES: label-based routing
   Default policy → specific policies by label
   matchers: [severity=critical] → PagerDuty

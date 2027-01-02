@@ -14,14 +14,14 @@ gcloud compute networks vpc-access connectors create prod-connector \
 
 # Deploy with VPC connector
 gcloud run deploy myapp \
-  --image gcr.io/$PROJECT/myapp:latest \
+  --image gcr.io/$PROJECT/myapp:1.4.2 \
   --region asia-south1 \
   --vpc-connector prod-connector \
   --vpc-egress all-traffic   # Route all traffic through VPC (or 'private-ranges-only')
 
 # Direct VPC egress (newer, no connector needed)
 gcloud run deploy myapp \
-  --image gcr.io/$PROJECT/myapp:latest \
+  --image gcr.io/$PROJECT/myapp:1.4.2 \
   --network prod-vpc \
   --subnet prod-subnet \
   --region asia-south1
@@ -32,7 +32,7 @@ gcloud run deploy myapp \
 ```bash
 # Authenticated Cloud Run service (only specific identities can call)
 gcloud run deploy private-api \
-  --image gcr.io/$PROJECT/private-api:latest \
+  --image gcr.io/$PROJECT/private-api:1.4.2 \
   --region asia-south1 \
   --no-allow-unauthenticated
 

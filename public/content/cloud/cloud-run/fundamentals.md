@@ -42,7 +42,7 @@ Cloud Run = Serverless containers on GCP
 ```bash
 # Deploy from container registry
 gcloud run deploy my-service \
-    --image us-central1-docker.pkg.dev/PROJECT/repo/myapp:latest \
+    --image us-central1-docker.pkg.dev/PROJECT/repo/myapp:1.4.2 \
     --platform managed \
     --region us-central1 \
     --allow-unauthenticated \
@@ -124,7 +124,7 @@ Rule: Start with Cloud Run, move to GKE only when you need it.
 # Example: DB migration, report generation, data processing
 
 gcloud run jobs create process-data \
-    --image my-batch-job:latest \
+    --image my-batch-job:1.4.2 \
     --tasks 10 \              # Run 10 parallel tasks
     --max-retries 3 \
     --memory 2Gi \

@@ -523,10 +523,21 @@ const SRE_RULES = [
   { re: /^\s*-?\s*record:\s*[\w:]*_duration:/, code: true, why: "recording-rule name dropped the metric's unit (keep _seconds, e.g. job:http_request_duration_seconds:p95_rate5m)" },
   { re: /Fault Injection Simulator/, unless: /renamed|formerly|was called/i, why: "AWS renamed Fault Injection Simulator to AWS Fault Injection Service (FIS) on 2023-11-15 (FIS document history)" },
   { re: /litmus-operator[\w.-]*\.ya?ml/, why: "LitmusChaos 3.x installs ChaosCenter with Helm (litmuschaos/litmus chart); the old operator manifest URLs are gone or out of date" },
-  { re: /opsgenie/i, unless: /no new (opsgenie )?sales|end of (sale|support)|replaces opsgenie|moving users to jira service management/i, why: "Atlassian stopped selling Opsgenie on 2025-06-04 and is moving users to Jira Service Management: say so, or name Jira Service Management" },
+  { re: /opsgenie/i, unless: /April 5, 2027|5 April 2027|2027-04-05/, why: "Opsgenie: no new sales since 2025-06-04 and support ends April 5, 2027 (Atlassian licensing and migration pages, read 2027-01-02): give the date, or name Jira Service Management" },
   { re: /\b(prom|grafana)\/[a-z-]+:latest\b/, why: "pin a tested image version instead of :latest (e.g. prom/prometheus:v3.17.0, grafana/grafana:13.4.1)" },
   { re: /Chaos Monkey/, unless: /Spinnaker/, why: "Netflix's Chaos Monkey requires Spinnaker (chaosmonkey README): say so, or name LitmusChaos / Chaos Mesh / Gremlin / AWS FIS" },
 ];
+// LESSON19b (2027-01-02): an example app image deployed on :latest (an image:
+// field or an --image flag). Kubernetes docs, Images (read 2027-01-02): "avoid
+// using the :latest tag when deploying containers in production". Runs on every
+// lesson page; vendor tool images and scan/tag commands are not matched.
+const APP_IMAGE_RE = /(^\s*-?\s*image:\s*["']?|--image[ =]\s*)([^\s"']*\/)?(myapp|my-app|myreport|batch|batch-app|my-batch-job|processor|private-api|migrate):latest\b/;
+const APP_IMAGE_WHY = "example app image deployed on :latest: use a version tag such as myapp:1.4.2 (Kubernetes docs, Images: avoid :latest when deploying)";
+function appImageScan(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((l, i) => { if (APP_IMAGE_RE.test(l)) out.push({ line: i + 1, why: APP_IMAGE_WHY }); });
+  return out;
+}
 /** SRE_RULES hits, line by line. allCode: every line counts as code (TS lab files). */
 function sreScan(text, allCode = false) {
   const out = [];
@@ -608,11 +619,15 @@ function selfTest() {
   // LESSON19: SRE line rules and block checks.
   const sreBad = [fence("  - source_match: { alertname: ServiceDown }"), fence("    target_match_re:"), fence("      - service_key: '<key>'"), fence('      - api_url: "$SLACK_WEBHOOK"'), fence("  slack_api_url: $SLACK_WEBHOOK"),
     fence("      - record: job:http_requests_total:rate5m"), fence("      - record: job:http_request_duration:p95_5m"), "| AWS Fault Injection Simulator | EC2 |",
-    "kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator.yaml", "Alerting: PagerDuty / OpsGenie", "    image: grafana/grafana:latest", "docker run prom/prometheus:latest", "tools (Chaos Monkey, Gremlin)"];
+    "kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator.yaml", "Alerting: PagerDuty / OpsGenie", "Opsgenie (no new sales since June 2025)", "    image: grafana/grafana:latest", "docker run prom/prometheus:latest", "tools (Chaos Monkey, Gremlin)"];
   const sreGood = [fence("  - source_matchers: ['alertname=\"ServiceDown\"']"), fence("      - routing_key_file: /etc/alertmanager/secrets/pd"), fence("      - api_url_file: /etc/alertmanager/secrets/slack"),
     fence("      - record: job:http_requests:rate5m"), fence("      - record: job:http_request_duration_seconds:p95_rate5m"), "AWS Fault Injection Service (FIS), renamed from Fault Injection Simulator",
-    "helm install chaos litmuschaos/litmus --namespace=litmus", "Opsgenie (no new sales since June 2025; Atlassian is moving users to Jira Service Management)", "Jira Service Management (which replaces Opsgenie)",
+    "helm install chaos litmuschaos/litmus --namespace=litmus", "Opsgenie (no new sales since June 2025, support ends April 5, 2027; Atlassian is moving users to Jira Service Management)", "Jira Service Management (replaces Opsgenie, whose support ends April 5, 2027)",
     "    image: grafana/grafana:13.4.1", "image: busybox:latest", "Netflix's Chaos Monkey needs Spinnaker", "source_match is deprecated: use source_matchers"];
+  const appBad = ["        image: myapp:latest", "  --image gcr.io/$PROJECT/myapp:latest \\", "oc new-app --image=registry.example.com/team/my-app:latest", "          image: myapp/migrate:latest", '    image: "myregistry.azurecr.io/myapp:latest"'];
+  const appGood = ["        image: myapp:1.4.2", "trivy image myapp:latest", "docker tag myapp:latest myrepo/myapp:v1", "        image: ghcr.io/actions/actions-runner:latest", '          - image: "!*:latest"', "  image: myapplication:latest"];
+  for (const s of appBad) if (appImageScan(s).length === 0) fails.push(`self-test: app image not caught: ${s}`);
+  for (const s of appGood) if (appImageScan(s).length) fails.push(`self-test: app image false alarm: ${s}`);
   for (const s of sreBad) if (sreScan(s).length === 0) fails.push(`self-test: sre not caught: ${s}`);
   for (const s of sreGood) if (sreScan(s).length) fails.push(`self-test: sre false alarm (${sreScan(s)[0].why}): ${s}`);
   if (sreScan("    service_key: x", true).length !== 1) fails.push("self-test: sre allCode (lab) service_key not caught");
@@ -789,7 +804,7 @@ function selfTest() {
   const kbGood = [`> ${KUBENET_NOTE} …\nKubenet: overlay`, "kubenet retires on 31 March 2028", "Azure CNI Overlay"];
   for (const s of kbBad) if (kubenetScan(s).length === 0) fails.push(`self-test: kubenet not caught: ${s}`);
   for (const s of kbGood) if (kubenetScan(s).length) fails.push(`self-test: kubenet false alarm: ${s}`);
-  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + hBad.length + hGood.length + hfBad.length + hfGood.length + 2 + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length + testBad.length + testGood.length + fileBad.length + fileGood.length + sreBad.length + sreGood.length + 1 + sreBlockBad.length + sreBlockGood.length };
+  return { fails, n: dataBad.length + certBad.length + certGood.length + 6 + dataGood.length + 7 + secBad.length + secGood.length + aiBad.length + aiGood.length + lamBad.length + lamGood.length + cloudBad.length + cloudGood.length + kbBad.length + kbGood.length + hBad.length + hGood.length + hfBad.length + hfGood.length + 2 + bad.length + good.length + ingBad.length + ingGood.length + ptBad.length + ptGood.length + k8sBad.length + k8sGood.length + istioBad.length + istioGood.length + testBad.length + testGood.length + fileBad.length + fileGood.length + sreBad.length + sreGood.length + 1 + sreBlockBad.length + sreBlockGood.length + appBad.length + appGood.length };
 }
 
 function walk(dir) {
@@ -809,6 +824,9 @@ function walk(dir) {
     const text = readFileSync(f, "utf8");
     for (const p of [...ingressScan(text), ...promtailScan(text), ...k8sScan(text), ...istioScan(text)]) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   }
+  // LESSON19b: example app images on :latest, on every lesson page.
+  const appImageFiles = walkAll(join(ROOT, "public/content"), /\.md$/);
+  for (const f of appImageFiles) for (const p of appImageScan(readFileSync(f, "utf8"))) problems.push(`${rel(f)}:${p.line}: ${p.why}`);
   const cloudFiles = [...walkAll(join(ROOT, "public/content/cloud"), /\.md$/), ...walkAll(join(ROOT, "lib/data/prep"), /\.ts$/)];
   for (const f of cloudFiles) {
     const text = readFileSync(f, "utf8");
@@ -841,5 +859,5 @@ function walk(dir) {
     for (const p of problems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules + ${SRE_RULES.length} SRE/observability rules and 3 block checks (LESSON19); ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert, ${TESTING_RULES.length} testing-tool (+4 k6/node-alpine block checks on lessons) and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${HEALTH_RULES.length} healthcare E/M/HCC/FY checks + the 99417/G2212 and HCC/V28 file checks on ${healthFiles.length} healthcare lesson/workbook/interview files (LESSON15); unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
+  console.log(`check:lesson-facts — ${files.length} DevOps lesson files (${TECHS.length} technologies), ${RULES.length} rules + ${SRE_RULES.length} SRE/observability rules and 3 block checks (LESSON19); the app-image :latest check on ${appImageFiles.length} lesson files (LESSON19b); ingress-nginx, Promtail and ${K8S_RULES.length} Kubernetes/OpenShift checks + the Istio API check on ${ingressFiles.length} lesson/lab/workbook files; ${CLOUD_RULES.length} cloud checks + the kubenet note on ${cloudFiles.length} cloud lesson/workbook files; ${LAMBDA_RULES.length} Lambda-timeout, ${AI_RULES.length} AI model/cert, ${TESTING_RULES.length} testing-tool (+4 k6/node-alpine block checks on lessons) and ${SECURITY_RULES.length} security-name/DMARC/ATT&CK and ${DATA_RULES.length + 1} data-lesson (LESSON11) checks on ${lambdaFiles.length} lesson/lab/workbook/mock/blog/interview files; ${HEALTH_RULES.length} healthcare E/M/HCC/FY checks + the 99417/G2212 and HCC/V28 file checks on ${healthFiles.length} healthcare lesson/workbook/interview files (LESSON15); unsourced pass marks/fees on ${certFiles.length} certification pages (${baseline.length ? `${baseline.length} baselined, open backlog` : "strict, no baseline"}); ${n} self-tests: OK`);
 }

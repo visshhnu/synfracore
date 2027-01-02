@@ -117,7 +117,7 @@ spec:
       serviceAccountName: my-app   # Pod inherits IAM role
       containers:
       - name: app
-        image: myapp:latest
+        image: myapp:1.4.2
         # App uses AWS SDK — no credentials needed!
 ```
 

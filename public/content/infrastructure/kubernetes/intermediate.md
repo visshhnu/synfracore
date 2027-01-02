@@ -89,7 +89,7 @@ spec:
     spec:
       containers:
       - name: myapp
-        image: myregistry/myapp:latest
+        image: myregistry/myapp:1.4.2
         ports:
         - containerPort: 8080
         resources:

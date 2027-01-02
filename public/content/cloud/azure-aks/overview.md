@@ -214,7 +214,7 @@ spec:
       serviceAccountName: myapp-sa
       containers:
       - name: myapp
-        image: myregistry.azurecr.io/myapp:latest
+        image: myregistry.azurecr.io/myapp:1.4.2
         # SDK automatically gets token — no secrets needed!
 ```
 
