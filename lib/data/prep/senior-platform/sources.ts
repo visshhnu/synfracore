@@ -137,9 +137,10 @@ const LANG: Record<Kind, [string, string]> = {
   py: ["python", "Solution and tests (Python, pytest)"],
   sh: ["bash", "Script with its data and the answer (bash)"],
 };
-const TRY: Record<Kind, string> = {
-  py: `Python 3.10 or newer with \`pip install pytest\`. Download the [starter file](${DL}/README.md) (same tests, empty function bodies), set a timer, make the tests pass, then compare: \`pytest -q -rA <file>.py\`.`,
-  sh: `Any Linux shell with bash, awk, sed, grep and jq (WSL on Windows works). Download the [starter script](${DL}/README.md): the data is in the script; write your answer between the \`# >>> answer\` and \`# <<< answer\` lines and run \`bash <file>.sh\`.`,
+/** The task's own starter in public/downloads, plus the README listing all files. */
+const TRY: Record<Kind, (id: string) => string> = {
+  py: (id) => `Python 3.10 or newer with \`pip install pytest\`. Download the [starter file](${DL}/py/${id}.py) (same tests, empty function bodies; [all files](${DL}/README.md)), set a timer, make the tests pass, then compare: \`pytest -q -rA <file>.py\`.`,
+  sh: (id) => `Any Linux shell with bash, awk, sed, grep and jq (WSL on Windows works). Download the [starter script](${DL}/sh/${id}.sh) ([all files](${DL}/README.md)): the data is in the script; write your answer between the \`# >>> answer\` and \`# <<< answer\` lines and run \`bash <file>.sh\`.`,
 };
 const HOW: Record<Kind, string> = {
   py: "Predeploy re-runs it when the same pytest version is configured; otherwise it checks the file is unchanged since the run.",
@@ -156,7 +157,7 @@ function runTask(kind: Kind, id: string, b: TaskArgs): TaskItem {
   if (!ok(r)) return notYet(id, b, r);
   const [lang, label] = LANG[kind];
   return {
-    ...base(id, b), type: "task", task: b.task, tryIn: b.tryIn ?? TRY[kind], ...(b.hints ? { hints: b.hints } : {}),
+    ...base(id, b), type: "task", task: b.task, tryIn: b.tryIn ?? TRY[kind](id), ...(b.hints ? { hints: b.hints } : {}),
     solution: [{ label: b.codeLabel ?? label, lang, code: r.command }, ...(b.extra ?? [])], after: b.after,
     output: { label: kind === "py" ? "Output of the stored run (pytest -rA, timings removed)" : "Output of the stored run", text: r.output },
     verification: { status: "run-verified", method: `Run by the SynfraCore team on ${r.engine} (${r.date}): this exact file, offline. ${HOW[kind]}`, checkedOn: r.date },
