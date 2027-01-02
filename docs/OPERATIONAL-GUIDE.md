@@ -4297,6 +4297,15 @@ writeup.
     - **Record:** `docs/review/PRAC1-C5-new-questions.md`.
   - **Not covered:** `/daily` keeps question order (today's five are
     chosen by date and shown one at a time); only its options shuffle.
+- **Open (2027-01-02) — backlog: remaining `:latest` images (small, later;
+  owner request).** (1) Pin the 4 vendor tool images still on `:latest` to
+  checked versions: the GitHub Actions runner
+  (devops/github-actions/advanced.md), UBI 9 nginx-120
+  (devops/openshift/certification.md), OpenShift network-tools
+  (devops/openshift/intermediate.md) and the Sonar scanner
+  (security/devsecops/overview.md). (2) The Cloud Run lab in
+  `lib/data/labs/cloud.ts` builds, pushes and deploys `myapp:latest`: use
+  `myapp:1.4.2`, as the lessons do since LESSON19b.
 - **Merged (2027-01-02, LESSON19, fast-forward) — SRE/observability lesson
   deprecations** from `fix/lesson19-sre`, cut from main e06d793. Approved
   by the owner 2027-01-02. Not deployed. Fixes everything in
