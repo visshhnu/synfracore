@@ -1846,7 +1846,30 @@ gate every branch must pass before it can be fast-forwarded to `main`.
       "not executed", against the OpenShift 4.18 docs, "Example output".
     - E-mail only @example.com, no local path or error text in a record,
       the page claims exactly the records, 196 items, a 40-question mock.
-    - 39 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
+    - Starter links (PREP19c/d): every workbook link into the downloads
+      folder points at a file that exists, and every task with a download
+      file named after its id (py/, sh/, read-code/) links that file.
+    - 48 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
+77. **`check:prep-nav`** (NAV1 workbook wayfinding, 2027-01-02) — for all
+    14 prep workbooks, from `lib/data/prep/nav.ts` (the helper the pages
+    use):
+    - Data: unique section slugs; the Prev/Next chain from section 1 visits
+      every section once, in order; each section is "Section N of M" with
+      N = its place; the last section's finish step starts with the
+      workbook's `/practice` mock (the set must exist), plus any "Mock B"
+      section.
+    - Built HTML (when `.next/server/app` has a NAV1 build; an older build
+      is a note): each section page shows the right "Section N of M", the
+      top strip and the "All sections" menu, and links its neighbours; the
+      last section links every finish mock and the workbook home; a banner
+      over 300 characters is collapsed into "About the practice setup"; the
+      workbook home is numbered and has a "Start:" link.
+    - `NO_NAV1` (in `nav.ts`): pages that would go over their page-weight
+      limit with NAV1 (today only `hcc-em/v28-py2027`, owner decision
+      2027-01-02: never raise the limit for NAV1). They must show no strip
+      and no menu; every other section page must show both. The bottom
+      Prev/Next stays everywhere.
+    - 28 in-memory self-tests. Passes on Node 22 (`.nvmrc`) and Node 24.
 
 **Not in `predeploy`, run separately as standalone reports**:
 `audit:readability` (readability scoring) and `report:worker-size` (warns

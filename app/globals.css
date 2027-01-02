@@ -1265,3 +1265,18 @@ html.light .pp-page,html.light .pp-strip{--pc-ink:color-mix(in srgb,var(--pc) 62
 .pp-strip-link{--pc-ink:var(--pc)}
 html.light .pp-strip-link{--pc-ink:color-mix(in srgb,var(--pc) 62%,#000)}
 @media print { .prep-code { background: none; } .prep-code pre { white-space: pre-wrap; overflow: visible; color: #000; } .prep-code pre.prep-grid { white-space: pre; font-size: 8.5px; } }
+
+/* NAV1 (2027-01-02): prep section wayfinding. --wb is the workbook colour, set on the page wrapper. */
+.pn-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:13px;color:var(--text-3);margin:-6px 0 8px}
+.pn-pn{display:flex;gap:14px;font-weight:600}
+.pn-strip a,.pn-menu a,.pn-finish a{color:var(--wb)}
+.pn-menu{font-size:13px;margin-bottom:16px}
+.pn-menu summary{cursor:pointer;color:var(--wb);font-weight:600}
+.pn-menu ol{margin:8px 0 0;padding-left:22px;line-height:1.9;color:var(--text-4)}
+.pn-menu a[aria-current]{font-weight:700;color:var(--text-1)}
+.pn-about{margin-bottom:22px}
+.pn-about summary{cursor:pointer;font-size:13px;color:var(--text-3);font-weight:600;margin-bottom:8px}
+.pn-finish{display:flex;flex-direction:column;gap:8px;margin-top:18px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-2);font-size:15px;font-weight:700}
+.pn-finish strong{color:var(--text-1)}
+.pn-finish .pn-home{font-size:13px;font-weight:600;color:var(--text-3)}
+.pn-go{margin-bottom:16px}
